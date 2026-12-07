@@ -19,9 +19,14 @@
     </div>
     <dl class="stats" id="stats"></dl>
   </div>
+  <nav class="wrap nav" aria-label="Bagian">
+    <a href="#rentang">Rentang hidup</a>
+    <a href="#linimasa">Linimasa</a>
+    <a href="#silsilah">Silsilah keluarga</a>
+  </nav>
 </header>
 
-<section class="band life" aria-labelledby="life-h">
+<section class="band life" id="rentang" aria-labelledby="life-h">
   <div class="wrap">
     <div class="life-head">
       <h2 id="life-h">Rentang hidup</h2>
@@ -33,18 +38,22 @@
   </div>
 </section>
 
-<main class="band">
+<main class="band" id="linimasa">
   <div class="wrap">
+    <h2 class="sec">Linimasa</h2>
     <div class="controls" id="controls">
-      <label class="search">
-        <span class="sr">Cari kejadian</span>
-        <input id="q" type="search" placeholder="Cari tokoh, kejadian, atau fakta" autocomplete="off">
-      </label>
-      <div class="chips" id="cats" role="group" aria-label="Kategori"></div>
-      <div class="toggles">
-        <label class="switch"><input id="personal" type="checkbox"><span>Catatan pribadi</span></label>
-        <button id="order" class="btn" type="button">Terlama dulu</button>
+      <div class="crow">
+        <label class="search">
+          <span class="sr">Cari kejadian</span>
+          <input id="q" type="search" placeholder="Cari tokoh, kejadian, atau fakta" autocomplete="off">
+        </label>
+        <div class="toggles">
+          <label class="switch"><input id="personal" type="checkbox"><span>Catatan pribadi</span></label>
+          <button id="order" class="btn" type="button">Terlama dulu</button>
+          <button id="reset" class="btn link" type="button" hidden>Hapus filter</button>
+        </div>
       </div>
+      <div class="filters" id="filters"></div>
     </div>
     <p class="count" id="count"></p>
     <div class="story">
@@ -53,6 +62,14 @@
     </div>
   </div>
 </main>
+
+<section class="band fams" id="silsilah" aria-labelledby="fam-h">
+  <div class="wrap">
+    <h2 class="sec" id="fam-h">Silsilah keluarga</h2>
+    <p class="intro">Hubungan keluarga antartokoh di linimasa. Nama bergaris bawah bisa diklik untuk membuka kisahnya. Silsilah hanya memuat anggota yang relevan, bukan keluarga lengkap.</p>
+    <div class="famgrid" id="families"></div>
+  </div>
+</section>
 
 <footer class="band foot">
   <div class="wrap">

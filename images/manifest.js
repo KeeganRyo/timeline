@@ -65,5 +65,23 @@ window.IMAGES = {
   "artist": "Unknown authorUnknown author",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg"
+ },
+ "Prabowo Subianto": {
+  "src": "images/prabowo-subianto.jpg",
+  "artist": "Darwis Triadi &amp; Ministry of State Secretariat",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Prabowo_Subianto_2024_official_portrait.jpg"
+ },
+ "Berdirinya Majapahit": {
+  "src": "images/berdirinya-majapahit.jpg",
+  "artist": "source: BP47Dhorifah, svg: Puck04",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Naval_flag_of_Majapahit_Kingdom.svg"
+ },
+ "Gerakan 30 September (G30S/PKI)": {
+  "src": "images/gerakan-30-september-g30s-pki.jpg",
+  "artist": "Si Gam",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Monumen_Pancasila_Sakti.jpg"
  }
 };

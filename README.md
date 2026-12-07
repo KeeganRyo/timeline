@@ -21,3 +21,12 @@ Semua data ada di `data.js`; format lengkapnya dijelaskan di bagian atas file it
 - Tokoh (`people`) otomatis jadi kartu "lahir", kartu "wafat", dan satu batang rentang hidup.
 - Kejadian lain masuk ke `events`.
 - Fakta yang ditulis Claude diberi label **draf**. Setelah lu cek, tambahkan `checked: true` supaya labelnya hilang.
+
+## Filter dan silsilah
+
+- Filter linimasa dibagi tiga kelompok: **Jenis** (Kelahiran, Wafat, Peristiwa), **Wilayah** (Indonesia, Asia, Eropa, Amerika), dan **Bidang** (Politik, Bisnis, Perang & legenda). Klik satu pilihan untuk menampilkan itu saja, klik pilihan lain untuk menambahkannya.
+- **Silsilah keluarga** diatur di bagian `families` pada `data.js`.
+
+## Foto
+
+`python3 scripts/fetch_images.py` mengunduh foto berlisensi bebas dari Wikimedia Commons ke `images/` dan mencatat kreditnya di `images/manifest.js`. Untuk foto sendiri, tambahkan `photo: "images/nama-file.jpg"` di entri tokoh.
