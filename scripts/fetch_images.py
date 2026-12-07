@@ -30,6 +30,14 @@ WIKI = {
   "BCA berdiri": "Bank Central Asia", "Gudang Garam didirikan": "Gudang Garam", "Semburan lumpur Lapindo": "Sidoarjo mud flow",
   "Kerusuhan Mei 1998 dan BCA diambil alih negara": "May 1998 riots of Indonesia", "Asia Pulp & Paper berhenti membayar utang": "Asia Pulp & Paper",
   "Indofood didirikan": "Indomie", "Bogasari didirikan": "Bogasari",
+  "Oei Tiong Ham": "Oei Tiong Ham", "VOC didirikan": "Dutch East India Company", "VOC bangkrut dan dibubarkan": "Batavia, Dutch East Indies",
+  "Kian Gwan didirikan": "Kian Gwan", "Krisis utang Pertamina": "Ibnu Sutowo", "Toko Indomaret pertama dibuka": "Indomaret",
+  "Mobil nasional Timor": "Timor (car)", "Indonesia ambil alih 51% saham Freeport": "Grasberg mine",
+  "Gojek dan Tokopedia merger menjadi GoTo": "GoTo (Indonesian company)", "IPO Bukalapak": "Bukalapak", "IPO GoTo": "Gojek",
+  "Sritex dinyatakan pailit": "Sritex", "Bank Century diselamatkan": "Bank Century", "Indomie pertama diproduksi": "Indomie Mi goreng",
+  "Djoko Tjandra ditangkap": "Djoko Tjandra", "Raja Garuda Mas didirikan": "Royal Golden Eagle", "Barito Pacific didirikan": "Barito Pacific",
+  "Para Group didirikan": "CT Corp", "Bank Mayapada didirikan": "Mayapada", "Bhakti Investama didirikan": "MNC Asia Holding",
+  "IPO Adaro Energy": "Adaro Energy", "CT Corp mengambil alih Carrefour Indonesia": "Transmart", "Bakrie & Brothers didirikan": "Bakrie Group",
 }
 
 def get(url, tries=5):
