@@ -127,6 +127,7 @@ h1{font-size:clamp(44px,6vw,72px);font-weight:400}
 .facts{margin:10px 0 0;padding-left:18px;font-size:15px}
 .facts li{margin:5px 0}
 .facts li::marker{color:var(--muted)}
+.morebtn{display:none}
 .empty{margin:8px 0 0;font-size:14px;color:var(--muted);font-style:italic}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:0 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);line-height:22px}
@@ -212,8 +213,16 @@ h1{font-size:clamp(44px,6vw,72px);font-weight:400}
   .when{grid-column:2;grid-row:1;text-align:left;padding-top:0;font-size:16px}
   .item .dot{grid-column:1;grid-row:1;margin-top:6px}
   .body{grid-column:2}
-  .av.port{width:84px;height:105px;font-size:30px;grid-row:span 3}
-  .body{min-height:105px;column-gap:14px}
+  .body{min-height:0;column-gap:12px}
+  .av.port{width:52px;height:52px;border-radius:50%;font-size:20px;grid-row:span 3}
+  .av.port.has{grid-column:1/-1;grid-row:auto;width:100%;height:auto;aspect-ratio:4/3;border-radius:8px;margin:6px 0 12px}
+  .body:has(.av.port.has){display:block}
+  .body:has(.av.port.has) .av.port{display:block}
+  .item.act .body .av.port{transform:none}
+  .item:not(.open) .facts li:nth-child(n+2){display:none}
+  .facts{font-size:15px;margin-top:8px}
+  .morebtn{display:inline-flex;align-items:center;min-height:36px;margin-top:2px;padding:0;border:0;background:none;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .item .tags{display:none}
   .body .more{grid-column:1/-1}
   .body h4{font-size:20px}
   .era,.gap,.none{padding-left:36px}
