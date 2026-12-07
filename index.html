@@ -6,32 +6,32 @@
 <title>Random Timeline</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="band top">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h1>Random Timeline</h1>
-        <p class="lede" id="lede">Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.</p>
-      </div>
-      <dl class="stats" id="stats"></dl>
+  <div class="wrap head">
+    <div>
+      <h1>Random Timeline</h1>
+      <p class="lede" id="lede">Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.</p>
     </div>
-
-    <section class="life" aria-labelledby="life-h">
-      <div class="life-head">
-        <h2 id="life-h">Rentang hidup</h2>
-        <div class="tabs" id="eras" role="tablist" aria-label="Pilih era"></div>
-      </div>
-      <div class="readout" id="readout" aria-live="polite"></div>
-      <div class="chart" id="chart" tabindex="0" aria-label="Grafik rentang hidup. Geser kursor atau pakai tombol panah untuk memilih tahun."></div>
-      <p class="hint">Arahkan kursor (atau ketuk) ke grafik untuk melihat siapa saja yang hidup di tahun itu. Tombol panah menggeser 1 tahun, Shift + panah 10 tahun.</p>
-    </section>
+    <dl class="stats" id="stats"></dl>
   </div>
 </header>
+
+<section class="band life" aria-labelledby="life-h">
+  <div class="wrap">
+    <div class="life-head">
+      <h2 id="life-h">Rentang hidup</h2>
+      <div class="tabs" id="eras" role="tablist" aria-label="Pilih era"></div>
+    </div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+    <div class="chart" id="chart" tabindex="0" aria-label="Grafik rentang hidup. Geser kursor atau pakai tombol panah untuk memilih tahun."></div>
+    <p class="hint">Geser kursor di grafik untuk melihat siapa yang hidup di tahun itu. Klik nama tokoh untuk melompat ke kisahnya.</p>
+  </div>
+</section>
 
 <main class="band">
   <div class="wrap">
@@ -42,23 +42,28 @@
       </label>
       <div class="chips" id="cats" role="group" aria-label="Kategori"></div>
       <div class="toggles">
-        <label class="switch"><input id="personal" type="checkbox"><span>Tampilkan catatan pribadi</span></label>
-        <button id="order" class="btn" type="button">Urutan: terlama dulu</button>
+        <label class="switch"><input id="personal" type="checkbox"><span>Catatan pribadi</span></label>
+        <button id="order" class="btn" type="button">Terlama dulu</button>
       </div>
     </div>
     <p class="count" id="count"></p>
-    <ol class="tl" id="tl"></ol>
+    <div class="story">
+      <ol class="tl" id="tl"></ol>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
   </div>
 </main>
 
 <footer class="band foot">
   <div class="wrap">
-    <p>Sumber awal: catatan Notion <em>Random Timeline</em>. Kartu berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek. Tanggal yang masih diragukan diberi catatan kecil di bawahnya.</p>
-    <p>Untuk menambah atau mengoreksi kejadian, ubah <code>data.js</code>.</p>
+    <p>Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek.</p>
+    <p>Untuk menambah atau mengoreksi kejadian, ubah <code>data.js</code>. Foto dari Wikimedia Commons; tokoh tanpa foto berlisensi bebas ditampilkan dengan inisial.</p>
+    <details class="credits"><summary>Kredit foto</summary><ul id="credits"></ul></details>
   </div>
 </footer>
 
 <script src="data.js"></script>
+<script src="images/manifest.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

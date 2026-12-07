@@ -1,0 +1,93 @@
+"""Ambil foto dari Wikimedia Commons untuk tokoh & kejadian, simpan ke images/ dan tulis images/manifest.js.
+Pakai: python3 scripts/fetch_images.py   (hanya gambar Commons berlisensi bebas yang diambil)"""
+import json, re, sys, time, urllib.error, urllib.parse, urllib.request, io, os
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "images")
+UA = {"User-Agent": "random-timeline/1.0 (personal project)"}
+
+# key (nama di data.js) -> judul artikel Wikipedia (en, lalu id)
+WIKI = {
+  "Alexander Agung": "Alexander the Great", "Julius Caesar": "Julius Caesar", "Genghis Khan": "Genghis Khan",
+  "Napoleon Bonaparte": "Napoleon", "John D. Rockefeller Sr.": "John D. Rockefeller",
+  "John D. Rockefeller Jr.": "John D. Rockefeller Jr.", "Adolf Hitler": "Adolf Hitler", "Mao Zedong": "Mao Zedong",
+  "Sudono Salim": "Sudono Salim", "Eka Tjipta Widjaja": "Eka Tjipta Widjaja", "Soeharto": "Suharto",
+  "Lee Kuan Yew": "Lee Kuan Yew", "Michael Hartono": "Michael Bambang Hartono", "Budi Hartono": "Robert Budi Hartono",
+  "Prajogo Pangestu": "Prajogo Pangestu", "Putera Sampoerna": "Putera Sampoerna", "Low Tuck Kwong": "Low Tuck Kwong",
+  "Anthony Salim": "Anthony Salim", "Aguan": "Sugianto Kusuma", "Prabowo Subianto": "Prabowo Subianto",
+  "Hashim Djojohadikusumo": "Hashim Djojohadikusumo", "Tomy Winata": "Tomy Winata",
+  "Achilles dan Perang Troya": "Trojan War", "Berdirinya Majapahit": "Majapahit",
+  "Singapura merdeka": "Proclamation of Singapore", "Gerakan 30 September (G30S/PKI)": "30 September Movement",
+  "Supersemar": "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden": "Transition to the New Order",
+  "Soeharto dilantik sebagai Presiden penuh": "New Order (Indonesia)", "Soeharto lengser": "Fall of Suharto",
+}
+
+def get(url, tries=5):
+    for i in range(tries):
+        time.sleep(2.5)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == tries - 1: raise
+            time.sleep(5 * (i + 1))
+
+def summary(lang, title):
+    try:
+        return json.loads(get(f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_"))))
+    except Exception:
+        return {}
+
+def credit(fname):
+    q = "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata&titles=" + urllib.parse.quote("File:" + fname)
+    pages = json.loads(get(q))["query"]["pages"]
+    info = next(iter(pages.values())).get("imageinfo")
+    if not info: return None
+    m = info[0]["extmetadata"]
+    strip = lambda s: re.sub(r"<[^>]+>", "", s or "").strip()
+    lic = strip(m.get("LicenseShortName", {}).get("value"))
+    ok = any(k in lic.lower() for k in ["public domain", "cc0", "cc by", "cc-by", "pd"])
+    return {"artist": strip(m.get("Artist", {}).get("value"))[:120] or "Tidak diketahui", "license": lic, "ok": ok}
+
+def fetch_one(key, title):
+    src = None
+    for lang in ("en", "id"):
+        s = summary(lang, title)
+        u = (s.get("originalimage") or s.get("thumbnail") or {}).get("source", "")
+        if "/wikipedia/commons/" in u:
+            src = re.sub(r"/(\d+)px-", "/500px-", u) if "/thumb/" in u else u; break
+    if not src:
+        print("skip (tidak ada gambar Commons):", key); return
+    fname = urllib.parse.unquote(re.search(r"/commons/(?:thumb/)?[0-9a-f]/[0-9a-f]{2}/([^/?]+)", src).group(1))
+    c = credit(fname)
+    if not c or not c["ok"]:
+        print("skip (lisensi):", key, c and c["license"]); return
+    try:
+        im = Image.open(io.BytesIO(get(src))).convert("RGB")
+    except Exception as e:
+        print("skip (unduh gagal):", key, e); return
+    im.thumbnail((480, 600))
+    slug = re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-")
+    im.save(os.path.join(OUT, slug + ".jpg"), "JPEG", quality=82, optimize=True)
+    manifest[key] = {"src": f"images/{slug}.jpg", "artist": c["artist"], "license": c["license"],
+                     "page": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(fname.replace(" ", "_"))}
+    print("ok:", key, "|", c["license"])
+
+
+manifest = {}
+mf = os.path.join(OUT, "manifest.js")
+if os.path.exists(mf):
+    txt = open(mf).read()
+    manifest = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
+for key, title in WIKI.items():
+    if key in manifest and os.path.exists(os.path.join(ROOT, manifest[key]["src"])):
+        continue
+    try:
+        fetch_one(key, title)
+    except Exception as e:
+        print("skip (error):", key, e)
+
+with open(os.path.join(OUT, "manifest.js"), "w") as f:
+    f.write("// Dibuat oleh scripts/fetch_images.py. Foto dari Wikimedia Commons.\nwindow.IMAGES = " + json.dumps(manifest, ensure_ascii=False, indent=1) + ";\n")
+print(len(manifest), "gambar")
