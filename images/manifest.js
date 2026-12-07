@@ -83,5 +83,17 @@ window.IMAGES = {
   "artist": "Si Gam",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Monumen_Pancasila_Sakti.jpg"
+ },
+ "Genghis Khan": {
+  "src": "images/genghis-khan.jpg",
+  "artist": "AnonymousUnknown author court painter, The Yuan Dynasty (1279–1368)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File%3AGenghis_Khan.jpg"
+ },
+ "Budi Hartono": {
+  "src": "images/budi-hartono.jpg",
+  "artist": "Tokoh Indonesia",
+  "license": "Attribution",
+  "page": "https://commons.wikimedia.org/wiki/File%3ARobert-budi-hartono.jpg"
  }
 };
