@@ -95,5 +95,17 @@ window.IMAGES = {
   "artist": "Tokoh Indonesia",
   "license": "Attribution",
   "page": "https://commons.wikimedia.org/wiki/File%3ARobert-budi-hartono.jpg"
+ },
+ "Napoleon Bonaparte": {
+  "src": "images/napoleon-bonaparte.jpg",
+  "artist": "Jacques-Louis David",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg"
+ },
+ "Tomy Winata": {
+  "src": "images/tomy-winata.jpg",
+  "artist": "Nyong s",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tomy_Winata.jpg"
  }
 };
