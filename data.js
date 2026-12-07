@@ -142,7 +142,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Sudono Salim", aka: "Liem Sioe Liong", region: "indonesia", field: "bisnis",
+      name: "Sudono Salim", photo: "images/own/sudono-salim.jpg", aka: "Liem Sioe Liong", region: "indonesia", field: "bisnis",
       born: "1916-07-16", died: "2012-06-10",
       note: "Sumber berbeda-beda soal tanggal lahirnya.",
       facts: [
@@ -153,7 +153,7 @@ window.TIMELINE = {
       death: ["Wafat di Singapura."]
     },
     {
-      name: "Eka Tjipta Widjaja", aka: "Oei Ek Tjhong", region: "indonesia", field: "bisnis",
+      name: "Eka Tjipta Widjaja", photo: "images/own/eka-tjipta-widjaja.jpg", aka: "Oei Ek Tjhong", region: "indonesia", field: "bisnis",
       born: "1921-02-27", died: "2019-01-26",
       note: "Sumber berbeda-beda soal tanggal lahirnya.",
       facts: [
@@ -183,7 +183,7 @@ window.TIMELINE = {
       death: ["Wafat beberapa bulan sebelum Singapura merayakan 50 tahun kemerdekaan (SG50)."]
     },
     {
-      name: "Michael Hartono", aka: "Oei Hwie Siang", region: "indonesia", field: "bisnis",
+      name: "Michael Hartono", photo: "images/own/michael-hartono.jpg", aka: "Oei Hwie Siang", region: "indonesia", field: "bisnis",
       born: "1939-10-02", died: "2026-03-19",
       facts: [
         "Bersama adiknya, Budi, memimpin Djarum dan menjadi pemegang saham pengendali BCA.",
@@ -202,7 +202,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Prajogo Pangestu", aka: "Phang Djoen Phen", region: "indonesia", field: "bisnis",
+      name: "Prajogo Pangestu", photo: "images/own/prajogo-pangestu.jpg", aka: "Phang Djoen Phen", region: "indonesia", field: "bisnis",
       born: "1944-05-13",
       facts: [
         "Lahir di Kalimantan Barat dan pernah menjadi sopir angkot sebelum terjun ke bisnis kayu.",
@@ -210,7 +210,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Putera Sampoerna", region: "indonesia", field: "bisnis",
+      name: "Putera Sampoerna", photo: "images/own/putera-sampoerna.jpg", region: "indonesia", field: "bisnis",
       born: "1947-10-13",
       facts: [
         "Generasi ketiga keluarga Sampoerna; HM Sampoerna didirikan kakeknya, Liem Seeng Tee, di Surabaya tahun 1913.",
@@ -218,7 +218,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Low Tuck Kwong", region: "indonesia", field: "bisnis",
+      name: "Low Tuck Kwong", photo: "images/own/low-tuck-kwong.jpg", region: "indonesia", field: "bisnis",
       born: "1948-04-17",
       facts: [
         "Lahir di Singapura dan menjadi WNI tahun 1992.",
@@ -226,7 +226,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Anthony Salim", region: "indonesia", field: "bisnis",
+      name: "Anthony Salim", photo: "images/own/anthony-salim.jpg", region: "indonesia", field: "bisnis",
       born: "1949-10-25",
       facts: [
         "Putra Sudono Salim yang meneruskan kepemimpinan Salim Group.",
@@ -234,7 +234,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Aguan", aka: "Sugianto Kusuma", region: "indonesia", field: "bisnis",
+      name: "Aguan", photo: "images/own/aguan.jpg", aka: "Sugianto Kusuma", region: "indonesia", field: "bisnis",
       born: "1951-01-10",
       note: "Tanggal lahir dari catatan Notion.",
       facts: [
@@ -268,7 +268,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Achmad Bakrie", region: "indonesia", field: "bisnis",
+      name: "Achmad Bakrie", photo: "images/own/achmad-bakrie.jpg", region: "indonesia", field: "bisnis",
       born: "1916", died: "1988",
       note: "Tanggal pasti lahir dan wafatnya belum dicek.",
       sources: ["https://bakrie-brothers.com/?p=3380"],
@@ -279,7 +279,7 @@ window.TIMELINE = {
       death: ["Grup Bakrie lalu diteruskan anak-anaknya: Aburizal, Nirwan, dan Indra Bakrie."]
     },
     {
-      name: "William Soeryadjaya", aka: "Tjia Kian Liong", region: "indonesia", field: "bisnis",
+      name: "William Soeryadjaya", photo: "images/own/william-soeryadjaya.jpg", aka: "Tjia Kian Liong", region: "indonesia", field: "bisnis",
       born: "1922-12-20", died: "2010-04-02",
       sources: ["https://en.wikipedia.org/wiki/William_Soeryadjaya", "https://www.thejakartapost.com/news/2010/04/04/william-soeryadjaya-a-modest-businessman-dies-87.html"],
       facts: [
@@ -290,7 +290,7 @@ window.TIMELINE = {
       death: ["Wafat di Jakarta di usia 87 tahun, setelah 10 hari dirawat di rumah sakit."]
     },
     {
-      name: "Surya Wonowidjojo", aka: "Tjoa Ing Hwie", region: "indonesia", field: "bisnis",
+      name: "Surya Wonowidjojo", photo: "images/own/surya-wonowidjojo.jpg", aka: "Tjoa Ing Hwie", region: "indonesia", field: "bisnis",
       born: "1923", died: "1985-08-28",
       sources: ["https://en.wikipedia.org/wiki/Surya_Wonowidjojo"],
       facts: [
@@ -344,7 +344,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Rachman Halim", aka: "Tjoa To Hing", region: "indonesia", field: "bisnis",
+      name: "Rachman Halim", photo: "images/own/rachman-halim.jpg", aka: "Tjoa To Hing", region: "indonesia", field: "bisnis",
       born: "1947-07-30", died: "2008-07-27",
       sources: ["https://en.wikipedia.org/wiki/Rachman_Halim"],
       facts: [
@@ -363,7 +363,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Sukanto Tanoto", region: "indonesia", field: "bisnis",
+      name: "Sukanto Tanoto", photo: "images/own/sukanto-tanoto.jpg", region: "indonesia", field: "bisnis",
       born: "1949-12-25",
       sources: ["https://en.wikipedia.org/wiki/Sukanto_Tanoto"],
       facts: [
@@ -383,7 +383,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Susilo Wonowidjojo", region: "indonesia", field: "bisnis",
+      name: "Susilo Wonowidjojo", photo: "images/own/susilo-wonowidjojo.jpg", region: "indonesia", field: "bisnis",
       born: "1956",
       sources: ["https://en.wikipedia.org/wiki/Susilo_Wonowidjojo"],
       facts: [
@@ -391,7 +391,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "James Riady", region: "indonesia", field: "bisnis",
+      name: "James Riady", photo: "images/own/james-riady.jpg", region: "indonesia", field: "bisnis",
       born: "1957-01-07",
       sources: ["https://en.wikipedia.org/wiki/James_Riady"],
       facts: [
@@ -410,7 +410,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Garibaldi Thohir", aka: "Boy Thohir", region: "indonesia", field: "bisnis",
+      name: "Garibaldi Thohir", photo: "images/own/garibaldi-thohir.jpg", aka: "Boy Thohir", region: "indonesia", field: "bisnis",
       born: "1965-05-01",
       sources: ["https://en.wikipedia.org/wiki/Adaro_Energy"],
       facts: [
