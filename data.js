@@ -268,6 +268,167 @@ window.TIMELINE = {
       ]
     },
     {
+      name: "Achmad Bakrie", region: "indonesia", field: "bisnis",
+      born: "1916", died: "1988",
+      note: "Tanggal pasti lahir dan wafatnya belum dicek.",
+      sources: ["https://bakrie-brothers.com/?p=3380"],
+      facts: [
+        "Mendirikan Bakrie & Brothers tahun 1942 di Telukbetung, Lampung, berawal dari dagang hasil bumi seperti kopi, lada, dan karet.",
+        "Usaha keluarganya berkembang menjadi Grup Bakrie: tambang, energi, perkebunan, telekomunikasi, dan media."
+      ],
+      death: ["Grup Bakrie lalu diteruskan anak-anaknya: Aburizal, Nirwan, dan Indra Bakrie."]
+    },
+    {
+      name: "William Soeryadjaya", aka: "Tjia Kian Liong", region: "indonesia", field: "bisnis",
+      born: "1922-12-20", died: "2010-04-02",
+      sources: ["https://en.wikipedia.org/wiki/William_Soeryadjaya", "https://www.thejakartapost.com/news/2010/04/04/william-soeryadjaya-a-modest-businessman-dies-87.html"],
+      facts: [
+        "Lahir di Majalengka, Jawa Barat; dikenal dengan panggilan Om William.",
+        "Mendirikan Astra pada 1957 bersama adiknya, Tjia Kian Tie, berawal dari dagang hasil bumi di Jakarta.",
+        "Kehilangan Astra tahun 1992 setelah melepas sahamnya untuk menutup utang Bank Summa milik putra sulungnya, Edward."
+      ],
+      death: ["Wafat di Jakarta di usia 87 tahun, setelah 10 hari dirawat di rumah sakit."]
+    },
+    {
+      name: "Surya Wonowidjojo", aka: "Tjoa Ing Hwie", region: "indonesia", field: "bisnis",
+      born: "1923", died: "1985-08-28",
+      sources: ["https://en.wikipedia.org/wiki/Surya_Wonowidjojo"],
+      facts: [
+        "Lahir di Fujian, Tiongkok, lalu merantau ke Jawa Timur saat masih kecil.",
+        "Pernah bekerja di pabrik rokok milik pamannya sebelum mendirikan Gudang Garam di Kediri tahun 1958.",
+        "Tahun 1984 menyerahkan kendali Gudang Garam kepada putranya, Rachman Halim."
+      ],
+      death: ["Wafat di Auckland, Selandia Baru."]
+    },
+    {
+      name: "Mochtar Riady", aka: "Lie Mo Tie", region: "indonesia", field: "bisnis",
+      born: "1929-05-12",
+      note: "Ada sumber yang menyebut 9 Mei 1929.",
+      sources: ["https://en.wikipedia.org/wiki/Mochtar_Riady"],
+      facts: [
+        "Lahir di Malang, Jawa Timur; awalnya berjualan sepeda sebelum masuk dunia perbankan.",
+        "Pernah menjadi bankir di BCA milik Salim, lalu membangun Lippo Group: bank, properti, rumah sakit Siloam, dan ritel.",
+        "Ayah James Riady, dan mertua Dato Sri Tahir."
+      ]
+    },
+    {
+      name: "Bob Hasan", aka: "The Kian Seng", region: "indonesia", field: "bisnis",
+      born: "1931-02-24", died: "2020-03-31",
+      sources: ["https://en.wikipedia.org/wiki/Bob_Hasan", "https://tirto.id/bob-hasan-si-raja-hutan-kepercayaan-soeharto-sejak-dulu-kala-eJXk"],
+      facts: [
+        "Lahir di Semarang; dijuluki raja hutan karena menguasai hak pengusahaan hutan (HPH) yang sangat luas di era Soeharto.",
+        "Sahabat dekat Soeharto sejak lama, dan sempat menjadi Menteri Perindustrian dan Perdagangan di kabinet terakhir Soeharto (1998).",
+        "Tahun 2001 dipenjara karena korupsi dan sempat menjalani hukuman di Nusakambangan."
+      ],
+      death: ["Wafat karena kanker paru di RSPAD Gatot Soebroto, Jakarta, di usia 89 tahun."]
+    },
+    {
+      name: "Ciputra", aka: "Tjie Tjin Hoan", region: "indonesia", field: "bisnis",
+      born: "1931-08-24", died: "2019-11-27",
+      sources: ["https://en.wikipedia.org/wiki/Ciputra", "https://www.thejakartapost.com/news/2019/11/27/property-maestro-ciputra-passes-away-at-88.html"],
+      facts: [
+        "Lahir di Parigi, Sulawesi Tengah; lulusan arsitektur ITB.",
+        "Dijuluki begawan properti: ikut membangun Ancol dan Pondok Indah lewat Jaya dan Metropolitan, lalu mendirikan Ciputra Group.",
+        "Gencar mengampanyekan pendidikan kewirausahaan, termasuk lewat Universitas Ciputra."
+      ],
+      death: ["Wafat di RS Gleneagles, Singapura, di usia 88 tahun; dimakamkan di Jonggol, Jawa Barat."]
+    },
+    {
+      name: "Aburizal Bakrie", aka: "Ical", region: "indonesia", field: "bisnis",
+      born: "1946-11-15",
+      sources: ["https://en.wikipedia.org/wiki/Aburizal_Bakrie"],
+      facts: [
+        "Putra sulung Achmad Bakrie yang membesarkan Grup Bakrie.",
+        "Pernah menjadi Menko Perekonomian, Menko Kesra, dan Ketua Umum Partai Golkar (2009–2014).",
+        "Namanya lekat dengan semburan lumpur Lapindo di Sidoarjo tahun 2006."
+      ]
+    },
+    {
+      name: "Rachman Halim", aka: "Tjoa To Hing", region: "indonesia", field: "bisnis",
+      born: "1947-07-30", died: "2008-07-27",
+      sources: ["https://en.wikipedia.org/wiki/Rachman_Halim"],
+      facts: [
+        "Putra Surya Wonowidjojo; memimpin Gudang Garam sejak 1984.",
+        "Pernah tercatat sebagai orang terkaya di Indonesia."
+      ],
+      death: ["Wafat di Singapura karena penyakit jantung; kepemimpinan beralih ke adiknya, Susilo Wonowidjojo."]
+    },
+    {
+      name: "Edwin Soeryadjaya", region: "indonesia", field: "bisnis",
+      born: "1949-07-17",
+      sources: ["https://en.wikipedia.org/wiki/Edwin_Soeryadjaya"],
+      facts: [
+        "Putra William Soeryadjaya, lahir di Jakarta.",
+        "Mendirikan Saratoga Investama tahun 1998 bersama Sandiaga Uno, dan ikut membesarkan Adaro Energy."
+      ]
+    },
+    {
+      name: "Sukanto Tanoto", region: "indonesia", field: "bisnis",
+      born: "1949-12-25",
+      sources: ["https://en.wikipedia.org/wiki/Sukanto_Tanoto"],
+      facts: [
+        "Lahir di Belawan, Sumatera Utara.",
+        "Mendirikan Raja Garuda Mas tahun 1973, yang kini menjadi Royal Golden Eagle (RGE): pulp dan kertas, sawit, serta energi."
+      ]
+    },
+    {
+      name: "Dato Sri Tahir", aka: "Ang Tjoen Ming", region: "indonesia", field: "bisnis",
+      born: "1952-03-26",
+      note: "Tanggal lahir belum dicek.",
+      sources: ["https://en.wikipedia.org/wiki/Mayapada"],
+      facts: [
+        "Lahir di Surabaya; ayahnya pengusaha becak.",
+        "Menikah dengan Rosy Riady, putri Mochtar Riady.",
+        "Mendirikan Bank Mayapada tahun 1989, cikal bakal Mayapada Group: bank, rumah sakit, properti, dan media."
+      ]
+    },
+    {
+      name: "Susilo Wonowidjojo", region: "indonesia", field: "bisnis",
+      born: "1956",
+      sources: ["https://en.wikipedia.org/wiki/Susilo_Wonowidjojo"],
+      facts: [
+        "Putra Surya Wonowidjojo yang memimpin Gudang Garam setelah kakaknya, Rachman Halim, wafat tahun 2008."
+      ]
+    },
+    {
+      name: "James Riady", region: "indonesia", field: "bisnis",
+      born: "1957-01-07",
+      sources: ["https://en.wikipedia.org/wiki/James_Riady"],
+      facts: [
+        "Putra Mochtar Riady yang kini memimpin Lippo Group.",
+        "Di Amerika Serikat sempat mendirikan Lippo Bank di Los Angeles."
+      ]
+    },
+    {
+      name: "Chairul Tanjung", region: "indonesia", field: "bisnis",
+      born: "1962-06-16",
+      sources: ["https://en.wikipedia.org/wiki/Chairul_Tanjung"],
+      facts: [
+        "Lahir di Jakarta; mulai berbisnis saat kuliah kedokteran gigi di Universitas Indonesia, dengan berjualan buku dan fotokopi.",
+        "Mendirikan Para Group tahun 1987, yang berganti nama menjadi CT Corp tahun 2011: Bank Mega, Trans TV, Trans7, CNN Indonesia, dan Transmart.",
+        "Pernah menjadi Menko Perekonomian tahun 2014."
+      ]
+    },
+    {
+      name: "Garibaldi Thohir", aka: "Boy Thohir", region: "indonesia", field: "bisnis",
+      born: "1965-05-01",
+      sources: ["https://en.wikipedia.org/wiki/Adaro_Energy"],
+      facts: [
+        "Lahir di Bandar Lampung; kakak Erick Thohir.",
+        "Presiden Direktur Adaro Energy, yang IPO-nya tahun 2008 disebut terbesar dalam sejarah pasar modal Indonesia saat itu."
+      ]
+    },
+    {
+      name: "Hary Tanoesoedibjo", aka: "HT", region: "indonesia", field: "bisnis",
+      born: "1965-09-26",
+      sources: ["https://en.wikipedia.org/wiki/Hary_Tanoesoedibjo"],
+      facts: [
+        "Lahir di Surabaya.",
+        "Mendirikan Bhakti Investama tahun 1989, yang kini menjadi MNC Group: RCTI, MNCTV, GTV, dan iNews.",
+        "Mendirikan Partai Perindo tahun 2015."
+      ]
+    },
+    {
       name: "Mum", region: "indonesia", field: "pribadi", personal: true, checked: true,
       born: "1979-04-23",
       facts: []
@@ -343,10 +504,234 @@ window.TIMELINE = {
         "Rupiah anjlok dari sekitar Rp2.400 per dolar AS pada pertengahan 1997 menjadi di atas Rp16.000 pada pertengahan 1998.",
         "Wakil Presiden B.J. Habibie dilantik menjadi presiden pada hari yang sama."
       ]
+    },
+    {
+      title: "HM Sampoerna didirikan", region: "indonesia", field: "bisnis",
+      date: "1913", sources: ["https://en.wikipedia.org/wiki/Sampoerna"],
+      facts: [
+        "Didirikan Liem Seeng Tee di Surabaya; produk legendarisnya, Dji Sam Soe, sudah ada sejak awal.",
+        "Pabrik dan museumnya kini dikenal sebagai House of Sampoerna."
+      ]
+    },
+    {
+      title: "Bakrie & Brothers didirikan", region: "indonesia", field: "bisnis",
+      date: "1942", sources: ["https://bakrie-brothers.com/?p=3380"],
+      facts: ["Didirikan Achmad Bakrie di Telukbetung, Lampung, sebagai usaha dagang hasil bumi."]
+    },
+    {
+      title: "Djarum didirikan", region: "indonesia", field: "bisnis",
+      date: "1951-04-21", sources: ["https://en.wikipedia.org/wiki/Djarum"],
+      facts: [
+        "Oei Wie Gwan membeli usaha kecil bernama Djarum Gramophon di Kudus dan mengganti namanya menjadi Djarum.",
+        "Awalnya hanya punya 10 karyawan."
+      ]
+    },
+    {
+      title: "Astra didirikan", region: "indonesia", field: "bisnis",
+      date: "1957-02-20", sources: ["https://en.wikipedia.org/wiki/Astra_International"],
+      facts: [
+        "Didirikan William Soeryadjaya dan Tjia Kian Tie di Jakarta sebagai usaha dagang.",
+        "Kini menjadi salah satu grup terbesar di Indonesia: otomotif (Toyota, Honda motor), alat berat, sawit, dan keuangan."
+      ]
+    },
+    {
+      title: "BCA berdiri", region: "indonesia", field: "bisnis",
+      date: "1957-02-21", note: "Tanggal belum dicek.",
+      facts: [
+        "Berawal dari usaha di Semarang yang kemudian menjadi Bank Central Asia; keluarga Salim pemilik utamanya.",
+        "Mochtar Riady pernah memimpinnya sebelum mendirikan Lippo."
+      ]
+    },
+    {
+      title: "Gudang Garam didirikan", region: "indonesia", field: "bisnis",
+      date: "1958-06-26", sources: ["https://en.wikipedia.org/wiki/Gudang_Garam"],
+      facts: [
+        "Didirikan Surya Wonowidjojo di Kediri, Jawa Timur.",
+        "Kediri sampai sekarang tetap menjadi pusat pabriknya."
+      ]
+    },
+    {
+      title: "Pabrik Djarum terbakar", region: "indonesia", field: "bisnis",
+      date: "1963", sources: ["https://www.cnbcindonesia.com/entrepreneur/20220301155823-25-319283/raja-rokok-ri-cerita-pabrik-djarum-yang-jarang-orang-tahu"],
+      facts: [
+        "Kebakaran hampir menghancurkan perusahaan, dan tak lama kemudian Oei Wie Gwan wafat.",
+        "Kedua putranya, Michael dan Budi Hartono, membangun Djarum kembali dari nol."
+      ]
+    },
+    {
+      title: "Bogasari didirikan", region: "indonesia", field: "bisnis",
+      date: "1971", sources: ["https://en.wikipedia.org/wiki/Salim_Group"],
+      facts: [
+        "Pabrik tepung terigu milik Salim yang kemudian menjadi produsen terigu terbesar di Indonesia.",
+        "Bahan baku utama mi instan Indomie."
+      ]
+    },
+    {
+      title: "Raja Garuda Mas didirikan", region: "indonesia", field: "bisnis",
+      date: "1973", sources: ["https://en.wikipedia.org/wiki/Royal_Golden_Eagle"],
+      facts: ["Didirikan Sukanto Tanoto; kini bernama Royal Golden Eagle (RGE), dengan usaha pulp dan kertas, sawit, serta energi."]
+    },
+    {
+      title: "Barito Pacific didirikan", region: "indonesia", field: "bisnis",
+      date: "1979", sources: ["https://www.bloomberg.com/billionaires/profiles/prajogo-pangestu/"],
+      facts: [
+        "Didirikan Prajogo Pangestu sebagai perusahaan kayu.",
+        "Tahun 2007 mengambil alih mayoritas saham Chandra Asri, perusahaan petrokimia."
+      ]
+    },
+    {
+      title: "Para Group didirikan", region: "indonesia", field: "bisnis",
+      date: "1987", sources: ["https://en.wikipedia.org/wiki/CT_Corp"],
+      facts: ["Didirikan Chairul Tanjung; resmi berganti nama menjadi CT Corp pada 1 Desember 2011."]
+    },
+    {
+      title: "Bank Mayapada didirikan", region: "indonesia", field: "bisnis",
+      date: "1989-09-07", sources: ["https://en.wikipedia.org/wiki/Mayapada"],
+      facts: ["Didirikan Dato Sri Tahir di Jakarta dan mulai beroperasi 16 Maret 1990."]
+    },
+    {
+      title: "Bhakti Investama didirikan", region: "indonesia", field: "bisnis",
+      date: "1989-11-02", sources: ["https://www.indonesia-investments.com/business/indonesian-companies/mnc-investama/item1216"],
+      facts: ["Didirikan Hary Tanoesoedibjo di Surabaya sebagai perusahaan efek; tahun 2013 berganti nama menjadi MNC Investama."]
+    },
+    {
+      title: "Indofood didirikan", region: "indonesia", field: "bisnis",
+      date: "1990", sources: ["https://en.wikipedia.org/wiki/Sudono_Salim"],
+      facts: [
+        "Perusahaan makanan Salim; kini pembuat Indomie, salah satu mi instan paling laris di dunia.",
+        "Indomie sendiri awalnya dirintis perusahaan lain, Sanmaru, lalu diambil alih Salim."
+      ]
+    },
+    {
+      title: "Bank Summa dilikuidasi", region: "indonesia", field: "bisnis",
+      date: "1992-12-14", sources: ["https://www.viva.co.id/arsip/141400-lepanya-astra-dari-om-willem?page=all"],
+      facts: [
+        "Bank milik Edward Soeryadjaya, putra sulung William, ambruk karena kredit macet di sektor properti.",
+        "Untuk menutup utangnya, William melepas saham Astra kepada kelompok pengusaha termasuk Prajogo Pangestu, dan keluarga Soeryadjaya kehilangan Astra."
+      ]
+    },
+    {
+      title: "Skandal Bapindo (Eddy Tansil)", region: "indonesia", field: "bisnis",
+      date: "1994", sources: ["https://katadata.co.id/ekonopedia/profil/6a300088c8dfd/profil-eddy-tansil-buronan-negara-sejak-1996"],
+      facts: [
+        "Eddy Tansil membobol Bank Bapindo sekitar US$430 juta (Rp1,3 triliun saat itu) lewat kredit untuk Golden Key Group.",
+        "Divonis 20 tahun penjara."
+      ]
+    },
+    {
+      title: "Eddy Tansil kabur dari LP Cipinang", region: "indonesia", field: "bisnis",
+      date: "1996-05-04", note: "Ada sumber yang menyebut 6 Mei 1996.",
+      sources: ["https://tirto.id/pelarian-mulus-eddy-tansil-ke-singapura-efhl"],
+      facts: [
+        "Puluhan petugas penjara diperiksa karena diduga membantu pelariannya.",
+        "Diduga lari ke Singapura lalu Tiongkok; sampai sekarang masih buron."
+      ]
+    },
+    {
+      title: "Kerusuhan Mei 1998 dan BCA diambil alih negara", region: "indonesia", field: "bisnis",
+      date: "1998-05-28", sources: ["https://finansial.bisnis.com/read/20250819/90/1903665/jejak-panjang-bca-pernah-diselamatkan-negara-kini-dalam-dekapan-djarum"],
+      facts: [
+        "Rumah Sudono Salim di Jakarta dijarah dan dibakar dalam kerusuhan Mei 1998, dan nasabah ramai-ramai menarik dana dari BCA.",
+        "Pemerintah mengambil alih BCA lewat BPPN; Salim melepas BCA dan banyak aset lain untuk membayar utang BLBI."
+      ]
+    },
+    {
+      title: "Asia Pulp & Paper berhenti membayar utang", region: "indonesia", field: "bisnis",
+      date: "2001-03-12", sources: ["https://en.wikipedia.org/wiki/Asia_Pulp_%26_Paper"],
+      facts: [
+        "APP, perusahaan kertas Sinar Mas milik keluarga Eka Tjipta Widjaja, gagal bayar utang sekitar US$13,9 miliar.",
+        "Disebut sebagai gagal bayar korporasi terbesar di negara berkembang pada masanya."
+      ]
+    },
+    {
+      title: "Djarum membeli BCA", region: "indonesia", field: "bisnis",
+      date: "2002", sources: ["https://www.upi.com/Business_News/2002/03/14/BCA-goes-to-Farallon/30091016135800/"],
+      facts: [
+        "Konsorsium Farindo (Farallon Capital dan Djarum) memenangkan tender 51% saham BCA dari BPPN senilai US$530 juta.",
+        "Tahun 2007 Djarum membeli bagian Farallon, dan keluarga Hartono menjadi pengendali BCA."
+      ]
+    },
+    {
+      title: "Sampoerna dijual ke Philip Morris", region: "indonesia", field: "bisnis",
+      date: "2005-03", sources: ["https://en.wikipedia.org/wiki/Sampoerna"],
+      facts: ["Nilainya sekitar US$5,2 miliar (Rp48 triliun), transaksi korporasi terbesar di Indonesia tahun itu."]
+    },
+    {
+      title: "Semburan lumpur Lapindo", region: "indonesia", field: "bisnis",
+      date: "2006-05-29", sources: ["https://en.wikipedia.org/wiki/Lapindo_Brantas"],
+      facts: [
+        "Lumpur panas menyembur di dekat sumur Banjarpanji-1 milik Lapindo Brantas, anak usaha Grup Bakrie, di Porong, Sidoarjo.",
+        "Belasan desa tenggelam; penyebabnya (pengeboran atau gempa Yogyakarta dua hari sebelumnya) masih diperdebatkan.",
+        "Pemerintah memberi dana talangan untuk ganti rugi warga, yang sampai sekarang belum lunas dibayar Grup Bakrie."
+      ]
+    },
+    {
+      title: "IPO Adaro Energy", region: "indonesia", field: "bisnis",
+      date: "2008-07-16", sources: ["https://www.thejakartapost.com/news/2018/07/17/adaro-marks-10th-ipo-anniversary.html"],
+      facts: ["Menghimpun sekitar Rp12,3 triliun, IPO terbesar dalam sejarah bursa Indonesia saat itu; sahamnya naik 57% di hari pertama."]
+    },
+    {
+      title: "CT Corp mengambil alih Carrefour Indonesia", region: "indonesia", field: "bisnis",
+      date: "2012-11", sources: ["https://www.thejakartapost.com/news/2012/11/21/ct-corp-completes-carrefour-takeover"],
+      facts: ["Chairul Tanjung membeli seluruh saham Carrefour Indonesia; gerainya kemudian berganti nama menjadi Transmart."]
+    },
+    {
+      title: "Sjamsul Nursalim jadi tersangka BLBI", region: "indonesia", field: "bisnis",
+      date: "2019-06-10", sources: ["https://en.tempo.co/amp/1213519/sjamsul-nursalim-suspect-in-blbi-case-state-loss-up-to-rp4-58tn"],
+      facts: [
+        "KPK menetapkan pemilik BDNI (dan Gajah Tunggal) itu beserta istrinya sebagai tersangka, dengan kerugian negara Rp4,58 triliun.",
+        "Tahun 2021 KPK menghentikan kasusnya; itu SP3 pertama dalam sejarah KPK."
+      ]
+    },
+    {
+      title: "Prajogo Pangestu jadi orang terkaya Indonesia", region: "indonesia", field: "bisnis",
+      date: "2023-11", sources: ["https://katadata.co.id/amp/ekonopedia/profil/6551a4f8a77be/profil-prajogo-pangestu-orang-terkaya-ri-pernah-jadi-sopir-angkot"],
+      facts: ["Menyalip Low Tuck Kwong di daftar Forbes, dengan kekayaan sekitar US$37,4 miliar."]
+    },
+    {
+      title: "Bos Texmaco ditangkap saat hendak kabur", region: "indonesia", field: "bisnis",
+      date: "2024-09", sources: ["https://kabar24.bisnis.com/read/20240910/16/1798328/marimutu-ditangkap-imigrasi-bos-texmaco-ini-utang-blbi-rp92-triliun"],
+      facts: [
+        "Marimutu Sinivasan ditahan imigrasi di Entikong saat hendak ke Malaysia.",
+        "Satgas BLBI menagih utang grup Texmaco sekitar Rp31,7 triliun plus US$3,9 miliar; ia sendiri hanya mengakui Rp8,09 triliun."
+      ]
     }
   ],
 
   places: {
+    "Achmad Bakrie lahir": [-5.73, 105.59, "Kalianda, Lampung"],
+    "William Soeryadjaya lahir": [-6.837, 108.227, "Majalengka, Jawa Barat"],
+    "William Soeryadjaya wafat": [-6.2, 106.83, "Jakarta"],
+    "Surya Wonowidjojo lahir": [26.07, 119.3, "Fujian, Tiongkok"],
+    "Surya Wonowidjojo wafat": [-36.85, 174.76, "Auckland, Selandia Baru"],
+    "Mochtar Riady lahir": [-7.98, 112.63, "Malang"],
+    "Bob Hasan lahir": [-6.99, 110.42, "Semarang"],
+    "Bob Hasan wafat": [-6.176, 106.838, "RSPAD Gatot Soebroto, Jakarta"],
+    "Ciputra lahir": [-0.79, 120.18, "Parigi, Sulawesi Tengah"],
+    "Ciputra wafat": [1.307, 103.82, "RS Gleneagles, Singapura"],
+    "Rachman Halim wafat": [1.31, 103.83, "Singapura"],
+    "Edwin Soeryadjaya lahir": [-6.19, 106.83, "Jakarta"],
+    "Sukanto Tanoto lahir": [3.78, 98.69, "Belawan, Sumatera Utara"],
+    "Dato Sri Tahir lahir": [-7.25, 112.75, "Surabaya"],
+    "James Riady lahir": [-6.18, 106.83, "Jakarta"],
+    "Chairul Tanjung lahir": [-6.21, 106.84, "Jakarta"],
+    "Garibaldi Thohir lahir": [-5.43, 105.26, "Bandar Lampung"],
+    "Hary Tanoesoedibjo lahir": [-7.26, 112.74, "Surabaya"],
+    "HM Sampoerna didirikan": [-7.231, 112.734, "Surabaya"],
+    "Bakrie & Brothers didirikan": [-5.45, 105.27, "Telukbetung, Lampung"],
+    "Djarum didirikan": [-6.805, 110.845, "Kudus"],
+    "Pabrik Djarum terbakar": [-6.806, 110.84, "Kudus"],
+    "Astra didirikan": [-6.15, 106.81, "Jakarta"],
+    "BCA berdiri": [-6.97, 110.42, "Semarang"],
+    "Gudang Garam didirikan": [-7.817, 112.011, "Kediri"],
+    "Bogasari didirikan": [-6.105, 106.885, "Tanjung Priok, Jakarta"],
+    "Raja Garuda Mas didirikan": [3.59, 98.67, "Medan"],
+    "Bhakti Investama didirikan": [-7.27, 112.73, "Surabaya"],
+    "Bank Summa dilikuidasi": [-6.2, 106.82, "Jakarta"],
+    "Eddy Tansil kabur dari LP Cipinang": [-6.214, 106.88, "LP Cipinang, Jakarta"],
+    "Kerusuhan Mei 1998 dan BCA diambil alih negara": [-6.196, 106.823, "Jakarta"],
+    "Semburan lumpur Lapindo": [-7.527, 112.711, "Porong, Sidoarjo"],
+    "Bos Texmaco ditangkap saat hendak kabur": [0.97, 110.37, "Entikong, Kalimantan Barat"],
     "Alexander Agung lahir": [40.755, 22.524, "Pella, Makedonia"],
     "Alexander Agung wafat": [32.536, 44.421, "Babilonia, kini Irak"],
     "Julius Caesar lahir": [41.893, 12.483, "Roma"],
@@ -397,8 +782,15 @@ window.TIMELINE = {
       people: ["Alexander Agung", "Julius Caesar", "Genghis Khan", "Napoleon Bonaparte"] },
     { title: "Asia abad ke-20", desc: "Pemimpin yang membentuk Asia modern, dari Beijing sampai Singapura.",
       people: ["Mao Zedong", "Lee Kuan Yew", "Soeharto"], events: ["Singapura merdeka"] },
+    { title: "Krisis, skandal, dan BLBI", desc: "Bank ambruk, utang raksasa, buronan, dan bencana: sisi gelap para konglomerat.",
+      events: ["Bank Summa dilikuidasi", "Skandal Bapindo (Eddy Tansil)", "Eddy Tansil kabur dari LP Cipinang", "Kerusuhan Mei 1998 dan BCA diambil alih negara",
+        "Asia Pulp & Paper berhenti membayar utang", "Semburan lumpur Lapindo", "Sjamsul Nursalim jadi tersangka BLBI", "Bos Texmaco ditangkap saat hendak kabur", "Soeharto lengser"] },
+    { title: "Raja rokok", desc: "Empat keluarga kretek: Sampoerna, Djarum, Gudang Garam, dan ke mana uangnya kemudian mengalir.",
+      people: ["Putera Sampoerna", "Michael Hartono", "Budi Hartono", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo"],
+      events: ["HM Sampoerna didirikan", "Djarum didirikan", "Gudang Garam didirikan", "Pabrik Djarum terbakar", "Djarum membeli BCA", "Sampoerna dijual ke Philip Morris"] },
     { title: "Dinasti keluarga", desc: "Kekayaan dan kekuasaan yang diwariskan dari orang tua ke anak.",
-      people: ["John D. Rockefeller Sr.", "John D. Rockefeller Jr.", "Michael Hartono", "Budi Hartono", "Sudono Salim", "Anthony Salim", "Putera Sampoerna", "Prabowo Subianto", "Hashim Djojohadikusumo"] }
+      people: ["John D. Rockefeller Sr.", "John D. Rockefeller Jr.", "Michael Hartono", "Budi Hartono", "Sudono Salim", "Anthony Salim", "Putera Sampoerna", "Prabowo Subianto", "Hashim Djojohadikusumo",
+        "William Soeryadjaya", "Edwin Soeryadjaya", "Mochtar Riady", "James Riady", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo", "Achmad Bakrie", "Aburizal Bakrie"] }
   ],
 
   families: [
@@ -415,16 +807,51 @@ window.TIMELINE = {
     {
       name: "Keluarga Hartono (Djarum)",
       tree: { name: "Oei Wie Gwan", years: "w. 1963", info: "Pendiri Djarum di Kudus, 1951",
-        children: [ { ref: "Michael Hartono" }, { ref: "Budi Hartono" } ] }
+        children: [ { ref: "Michael Hartono" }, { ref: "Budi Hartono",
+          children: [ { name: "Victor Rachmat Hartono", info: "Djarum" }, { name: "Martin Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] }
     },
     {
       name: "Keluarga Salim",
-      tree: { ref: "Sudono Salim", children: [ { ref: "Anthony Salim" } ] }
+      tree: { ref: "Sudono Salim", children: [ { name: "Albert Halim" }, { name: "Andree Halim" }, { ref: "Anthony Salim" } ] }
     },
     {
       name: "Keluarga Sampoerna",
       tree: { name: "Liem Seeng Tee", info: "Pendiri HM Sampoerna, Surabaya 1913",
         children: [ { name: "Aga Sampoerna", info: "Liem Swie Ling", children: [ { ref: "Putera Sampoerna" } ] } ] }
+    },
+    {
+      name: "Keluarga Widjaja (Sinar Mas)",
+      tree: { ref: "Eka Tjipta Widjaja", children: [
+        { name: "Teguh Ganda Wijaya", info: "pernah memimpin Asia Pulp & Paper" }, { name: "Indra Widjaja", info: "keuangan dan pulp-kertas" },
+        { name: "Muktar Widjaja", info: "properti, Sinar Mas Land" }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" } ] }
+    },
+    {
+      name: "Keluarga Wonowidjojo (Gudang Garam)",
+      tree: { ref: "Surya Wonowidjojo", children: [ { ref: "Rachman Halim" }, { ref: "Susilo Wonowidjojo" } ] }
+    },
+    {
+      name: "Keluarga Riady (Lippo)",
+      tree: { ref: "Mochtar Riady", children: [ { ref: "James Riady" }, { name: "Stephen Riady", info: "Lippo di Hong Kong dan Singapura" },
+        { name: "Rosy Riady", spouse: { ref: "Dato Sri Tahir" } } ] }
+    },
+    {
+      name: "Keluarga Soeryadjaya (Astra)",
+      tree: { ref: "William Soeryadjaya", spouse: { name: "Lily Anwar" }, children: [
+        { name: "Edward Soeryadjaya", info: "pemilik Bank Summa" }, { ref: "Edwin Soeryadjaya" } ] }
+    },
+    {
+      name: "Keluarga Bakrie",
+      tree: { ref: "Achmad Bakrie", children: [
+        { ref: "Aburizal Bakrie", children: [ { name: "Anindya Bakrie", info: "Ketua Umum Kadin" } ] },
+        { name: "Nirwan Bakrie" }, { name: "Indra Bakrie" } ] }
+    },
+    {
+      name: "Keluarga Ciputra",
+      tree: { ref: "Ciputra", children: [ { name: "Rina Ciputra Sastrawinata" }, { name: "Junita Ciputra" }, { name: "Candra Ciputra" }, { name: "Cakra Ciputra" } ] }
+    },
+    {
+      name: "Keluarga Thohir",
+      tree: { name: "Teddy Thohir", info: "pengusaha, mitra Astra", children: [ { ref: "Garibaldi Thohir" }, { name: "Erick Thohir", info: "pengusaha dan politikus" } ] }
     },
     {
       name: "Keluarga Rockefeller",

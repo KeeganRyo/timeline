@@ -21,6 +21,15 @@ WIKI = {
   "Singapura merdeka": "Proclamation of Singapore", "Gerakan 30 September (G30S/PKI)": "30 September Movement",
   "Supersemar": "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden": "Transition to the New Order",
   "Soeharto dilantik sebagai Presiden penuh": "New Order (Indonesia)", "Soeharto lengser": "Fall of Suharto",
+  "Achmad Bakrie": "Achmad Bakrie", "William Soeryadjaya": "William Soeryadjaya", "Surya Wonowidjojo": "Surya Wonowidjojo",
+  "Mochtar Riady": "Mochtar Riady", "Bob Hasan": "Bob Hasan", "Ciputra": "Ciputra", "Aburizal Bakrie": "Aburizal Bakrie",
+  "Rachman Halim": "Rachman Halim", "Edwin Soeryadjaya": "Edwin Soeryadjaya", "Sukanto Tanoto": "Sukanto Tanoto",
+  "Dato Sri Tahir": "Dato Sri Tahir", "Susilo Wonowidjojo": "Susilo Wonowidjojo", "James Riady": "James Riady",
+  "Chairul Tanjung": "Chairul Tanjung", "Garibaldi Thohir": "Garibaldi Thohir", "Hary Tanoesoedibjo": "Hary Tanoesoedibjo",
+  "HM Sampoerna didirikan": "Sampoerna", "Djarum didirikan": "Djarum", "Astra didirikan": "Astra International",
+  "BCA berdiri": "Bank Central Asia", "Gudang Garam didirikan": "Gudang Garam", "Semburan lumpur Lapindo": "Sidoarjo mud flow",
+  "Kerusuhan Mei 1998 dan BCA diambil alih negara": "May 1998 riots of Indonesia", "Asia Pulp & Paper berhenti membayar utang": "Asia Pulp & Paper",
+  "Indofood didirikan": "Indomie", "Bogasari didirikan": "Bogasari",
 }
 
 def get(url, tries=5):
