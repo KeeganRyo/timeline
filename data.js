@@ -1,0 +1,324 @@
+/*
+  Data linimasa. Ini satu-satunya file yang perlu diubah untuk menambah kejadian.
+
+  Format tanggal (teks):
+    "1769-08-15"   tanggal lengkap
+    "1293"         tahun saja
+    "-356-07-20"   tanda minus = Sebelum Masehi (SM)
+  Kolom opsional:
+    approx: true     tanggal perkiraan (tampil "sekitar ...")
+    end: "..."       untuk rentang waktu
+    note: "..."      catatan kecil di bawah tanggal
+    checked: true    fakta sudah dicek (label "draf" hilang)
+    personal: true   hanya tampil kalau "Tampilkan catatan pribadi" dinyalakan
+
+  Kategori: "dunia", "indonesia", "bisnis", "personal"
+
+  people: tokoh, otomatis jadi kejadian "lahir" dan "wafat" + batang rentang hidup.
+    facts  -> tampil di kartu kelahiran
+    death  -> tampil di kartu wafat
+  events: kejadian yang bukan kelahiran/kematian.
+*/
+window.TIMELINE = {
+  people: [
+    {
+      name: "Alexander Agung", cat: "dunia",
+      born: "-356-07-20", died: "-323-06-10",
+      note: "Sumber kuno menyebut 20 atau 21 Juli.",
+      facts: [
+        "Sejak usia 13 tahun dididik langsung oleh filsuf Aristoteles.",
+        "Dalam sekitar 11 tahun ia membangun salah satu kekaisaran terbesar dunia kuno, dari Yunani sampai barat laut India.",
+        "Mendirikan lebih dari selusin kota bernama Alexandria; yang paling terkenal ada di Mesir."
+      ],
+      death: [
+        "Wafat di Babilonia setelah demam beberapa hari; penyebab pastinya masih diperdebatkan.",
+        "Tidak menunjuk pewaris yang jelas, sehingga kekaisarannya pecah di antara para jenderalnya."
+      ]
+    },
+    {
+      name: "Julius Caesar", cat: "dunia",
+      born: "-100-07-12", died: "-44-03-15",
+      note: "Sumber menyebut 12 atau 13 Juli.",
+      facts: [
+        "Bulan Juli dinamai dari namanya.",
+        "Kalender Julian yang ia berlakukan tahun 46 SM menjadi dasar kalender Masehi yang kita pakai sekarang."
+      ],
+      death: [
+        "Dibunuh pada Ides of March oleh sekelompok senator, termasuk Brutus, di Roma.",
+        "Kematiannya memicu perang saudara yang berujung pada berdirinya Kekaisaran Romawi di bawah Augustus, anak angkatnya."
+      ]
+    },
+    {
+      name: "Genghis Khan", cat: "dunia",
+      born: "1162", approx: true, died: "1227-08-18",
+      note: "Tahun lahir perkiraan; sumber menyebut antara 1155 dan 1167.",
+      facts: [
+        "Nama aslinya Temüjin; gelar Genghis Khan ia terima tahun 1206 setelah menyatukan suku-suku Mongol.",
+        "Kekaisaran Mongol kelak menjadi kekaisaran daratan bersambung terbesar dalam sejarah."
+      ],
+      death: [
+        "Makamnya sampai sekarang belum pernah ditemukan.",
+        "Cucunya, Kubilai Khan, kelak mengirim pasukan ke Jawa, yang berujung pada berdirinya Majapahit."
+      ]
+    },
+    {
+      name: "Napoleon Bonaparte", cat: "dunia",
+      born: "1769-08-15", died: "1821-05-05",
+      facts: [
+        "Lahir di Korsika, setahun setelah pulau itu diserahkan Genoa kepada Prancis.",
+        "Code Napoléon (1804) menjadi dasar hukum perdata Belanda, dan lewat Belanda juga dasar KUH Perdata Indonesia.",
+        "Daendels, pembangun Jalan Raya Pos Anyer–Panarukan, diangkat menjadi Gubernur Jenderal (1808) oleh adik Napoleon, Raja Louis dari Belanda."
+      ],
+      death: [
+        "Wafat dalam pengasingan di Pulau Saint Helena, Samudra Atlantik selatan."
+      ]
+    },
+    {
+      name: "John D. Rockefeller Sr.", cat: "bisnis",
+      born: "1839-07-08", died: "1937-05-23",
+      facts: [
+        "Mendirikan Standard Oil tahun 1870; pada puncaknya perusahaan ini menguasai sekitar 90% pengilangan minyak di AS.",
+        "Sering disebut orang terkaya di zaman modern bila hartanya dibandingkan dengan ukuran ekonomi AS saat itu."
+      ],
+      death: [
+        "Tahun 1911 Mahkamah Agung AS memecah Standard Oil menjadi 34 perusahaan; ExxonMobil dan Chevron adalah keturunannya."
+      ]
+    },
+    {
+      name: "John D. Rockefeller Jr.", cat: "bisnis",
+      born: "1874-01-29", died: "1960-05-11",
+      facts: [
+        "Anak laki-laki satu-satunya Rockefeller Sr.",
+        "Membangun Rockefeller Center di New York pada masa Depresi Besar tahun 1930-an."
+      ],
+      death: [
+        "Menyumbangkan tanah di Manhattan senilai US$8,5 juta yang kini menjadi markas besar PBB."
+      ]
+    },
+    {
+      name: "Adolf Hitler", cat: "dunia",
+      born: "1889-04-20", died: "1945-04-30",
+      facts: [
+        "Lahir di Braunau am Inn, Austria; baru menjadi warga negara Jerman tahun 1932.",
+        "Dua kali ditolak masuk Akademi Seni Rupa Wina, tahun 1907 dan 1908."
+      ],
+      death: [
+        "Bunuh diri di bunker Berlin, delapan hari sebelum Jerman menyerah tanpa syarat pada 8 Mei 1945."
+      ]
+    },
+    {
+      name: "Mao Zedong", cat: "dunia",
+      born: "1893-12-26", died: "1976-09-09",
+      facts: [
+        "Memimpin Long March (1934–1935) dan memproklamasikan Republik Rakyat Tiongkok pada 1 Oktober 1949.",
+        "Program Lompatan Jauh ke Depan (1958–1962) memicu bencana kelaparan dengan korban puluhan juta jiwa."
+      ],
+      death: [
+        "Jenazahnya diawetkan dan masih dipamerkan di mausoleum di Lapangan Tiananmen, Beijing."
+      ]
+    },
+    {
+      name: "Sudono Salim", aka: "Liem Sioe Liong", cat: "bisnis",
+      born: "1916-07-16", died: "2012-06-10",
+      note: "Sumber berbeda-beda soal tanggal lahirnya.",
+      facts: [
+        "Lahir di Fuqing, Fujian, lalu merantau ke Kudus, Jawa Tengah, sekitar tahun 1938.",
+        "Mendirikan Salim Group: Indofood, Bogasari, Indocement, dan dulu juga pemilik BCA.",
+        "Dekat dengan Soeharto sejak masa revolusi, saat ia memasok kebutuhan Divisi Diponegoro."
+      ],
+      death: ["Wafat di Singapura."]
+    },
+    {
+      name: "Eka Tjipta Widjaja", aka: "Oei Ek Tjhong", cat: "bisnis",
+      born: "1921-02-27", died: "2019-01-26",
+      note: "Sumber berbeda-beda soal tanggal lahirnya.",
+      facts: [
+        "Lahir di Quanzhou, Fujian, dan pindah ke Makassar saat masih kecil.",
+        "Memulai usaha dengan berjualan biskuit keliling, lalu membangun Sinar Mas Group (kertas, sawit, keuangan, properti).",
+        "Lahir di tahun yang sama dengan Soeharto."
+      ],
+      death: []
+    },
+    {
+      name: "Soeharto", cat: "indonesia",
+      born: "1921-06-08", died: "2008-01-27",
+      facts: [
+        "Lahir di Kemusuk, Yogyakarta.",
+        "Presiden Indonesia terlama, menjabat 1967–1998, dan dijuluki Bapak Pembangunan.",
+        "Di masanya Indonesia swasembada beras (1984) dan mendapat penghargaan FAO tahun 1985."
+      ],
+      death: ["Wafat di Jakarta dan dimakamkan di Astana Giribangun, Karanganyar."]
+    },
+    {
+      name: "Lee Kuan Yew", cat: "dunia",
+      born: "1923-09-16", died: "2015-03-23",
+      facts: [
+        "Perdana Menteri pertama Singapura, menjabat 31 tahun (1959–1990).",
+        "Lulusan hukum Universitas Cambridge dengan predikat double first."
+      ],
+      death: ["Wafat beberapa bulan sebelum Singapura merayakan 50 tahun kemerdekaan (SG50)."]
+    },
+    {
+      name: "Michael Hartono", aka: "Oei Hwie Siang", cat: "bisnis",
+      born: "1939-10-02", died: "2026-03-19",
+      facts: [
+        "Bersama adiknya, Budi, memimpin Djarum dan menjadi pemegang saham pengendali BCA.",
+        "Bersama Budi, bertahun-tahun tercatat sebagai orang terkaya di Indonesia versi Forbes.",
+        "Meraih medali perunggu cabang bridge di Asian Games 2018 Jakarta, di usia 79 tahun."
+      ],
+      death: [],
+      note: "Tanggal wafat dari catatan Notion; belum diverifikasi."
+    },
+    {
+      name: "Budi Hartono", aka: "Oei Hwie Tjhong", cat: "bisnis",
+      born: "1941-04-28",
+      facts: [
+        "Djarum didirikan ayahnya, Oei Wie Gwan, di Kudus tahun 1951; setelah pabriknya terbakar dan sang ayah wafat (1963), Budi dan Michael membangunnya kembali.",
+        "Grup Djarum juga memiliki Polytron dan klub bulu tangkis PB Djarum."
+      ]
+    },
+    {
+      name: "Prajogo Pangestu", aka: "Phang Djoen Phen", cat: "bisnis",
+      born: "1944-05-13",
+      facts: [
+        "Lahir di Kalimantan Barat dan pernah menjadi sopir angkot sebelum terjun ke bisnis kayu.",
+        "Pendiri Barito Pacific, yang kini menaungi Chandra Asri (petrokimia) dan Barito Renewables."
+      ]
+    },
+    {
+      name: "Putera Sampoerna", cat: "bisnis",
+      born: "1947-10-13",
+      facts: [
+        "Generasi ketiga keluarga Sampoerna; HM Sampoerna didirikan kakeknya, Liem Seeng Tee, di Surabaya tahun 1913.",
+        "Tahun 2005 menjual saham mayoritas Sampoerna ke Philip Morris International, salah satu akuisisi terbesar di Indonesia saat itu."
+      ]
+    },
+    {
+      name: "Low Tuck Kwong", cat: "bisnis",
+      born: "1948-04-17",
+      facts: [
+        "Lahir di Singapura dan menjadi WNI tahun 1992.",
+        "Pendiri Bayan Resources, perusahaan batu bara di Kalimantan Timur; sempat menjadi orang terkaya di Indonesia pada 2023."
+      ]
+    },
+    {
+      name: "Anthony Salim", cat: "bisnis",
+      born: "1949-10-25",
+      facts: [
+        "Putra Sudono Salim yang meneruskan kepemimpinan Salim Group.",
+        "Setelah krisis 1998, keluarga Salim menyerahkan BCA dan banyak aset lain kepada negara untuk melunasi utang BLBI; Anthony lalu membangun ulang grupnya lewat Indofood dan First Pacific."
+      ]
+    },
+    {
+      name: "Aguan", aka: "Sugianto Kusuma", cat: "bisnis",
+      born: "1951-01-10",
+      note: "Tanggal lahir dari catatan Notion.",
+      facts: [
+        "Pendiri Agung Sedayu Group, pengembang properti besar di Jakarta.",
+        "Bersama Salim Group mengembangkan kawasan Pantai Indah Kapuk 2 (PIK 2)."
+      ]
+    },
+    {
+      name: "Prabowo Subianto", cat: "indonesia",
+      born: "1951-10-17",
+      facts: [
+        "Putra ekonom Sumitro Djojohadikusumo dan kakak Hashim Djojohadikusumo.",
+        "Pernah menjadi menantu Soeharto setelah menikah dengan Titiek Soeharto tahun 1983.",
+        "Dilantik sebagai Presiden ke-8 Republik Indonesia pada 20 Oktober 2024."
+      ]
+    },
+    {
+      name: "Hashim Djojohadikusumo", cat: "bisnis",
+      born: "1954-06-05",
+      facts: [
+        "Adik Prabowo dan pemilik Arsari Group.",
+        "Ikut mendirikan Partai Gerindra tahun 2008."
+      ]
+    },
+    {
+      name: "Tomy Winata", aka: "Oe Suat Hong", cat: "bisnis",
+      born: "1958-07-23",
+      facts: [
+        "Lahir di Pontianak, Kalimantan Barat.",
+        "Pendiri Artha Graha Group, yang dikenal lewat Bank Artha Graha dan kawasan SCBD di Jakarta."
+      ]
+    },
+    {
+      name: "Mum", cat: "personal", personal: true, checked: true,
+      born: "1979-04-23",
+      facts: []
+    }
+  ],
+
+  events: [
+    {
+      title: "Achilles dan Perang Troya", cat: "dunia",
+      date: "-1250", end: "-1180", approx: true,
+      note: "Kisah legenda; tahunnya perkiraan para sejarawan.",
+      facts: [
+        "Kisahnya ditulis Homer dalam Iliad sekitar abad ke-8 SM, ratusan tahun setelah perang itu terjadi.",
+        "Situs kota Troya diyakini berada di Hisarlik, Turki, dan mulai digali Heinrich Schliemann tahun 1870.",
+        "Cerita bahwa titik lemah Achilles ada di tumitnya tidak ada di Iliad; cerita itu baru muncul berabad-abad kemudian."
+      ]
+    },
+    {
+      title: "Berdirinya Majapahit", cat: "indonesia",
+      date: "1293-11-10",
+      note: "Tanggal tradisional penobatan Raden Wijaya.",
+      facts: [
+        "Raden Wijaya memanfaatkan pasukan Mongol kiriman Kubilai Khan, cucu Genghis Khan, untuk mengalahkan Jayakatwang, lalu berbalik mengusir pasukan Mongol itu.",
+        "Namanya diambil dari buah maja yang terasa pahit.",
+        "Mencapai puncak kejayaan di bawah Hayam Wuruk dan Mahapatih Gajah Mada, pengucap Sumpah Palapa."
+      ]
+    },
+    {
+      title: "Singapura merdeka", cat: "dunia",
+      date: "1965-08-09",
+      facts: [
+        "Singapura bergabung dengan Malaysia tahun 1963, lalu dikeluarkan dua tahun kemudian.",
+        "Lee Kuan Yew menangis dalam siaran televisi saat mengumumkan pemisahan itu."
+      ]
+    },
+    {
+      title: "Gerakan 30 September (G30S/PKI)", cat: "indonesia",
+      date: "1965-09-30",
+      facts: [
+        "Pada malam 30 September menuju 1 Oktober, enam jenderal dan Lettu Pierre Tendean diculik dan dibunuh; jasad mereka ditemukan di Lubang Buaya.",
+        "Soeharto, yang saat itu menjabat Panglima Kostrad, mengambil alih kendali keamanan.",
+        "Peristiwa ini disusul pembunuhan massal 1965–1966 terhadap orang-orang yang dituduh komunis, dengan korban diperkirakan ratusan ribu jiwa."
+      ]
+    },
+    {
+      title: "Supersemar", cat: "indonesia",
+      date: "1966-03-11",
+      facts: [
+        "Surat Perintah Sebelas Maret dari Presiden Sukarno memberi Soeharto wewenang memulihkan keamanan.",
+        "Sehari kemudian Soeharto memakainya untuk membubarkan PKI.",
+        "Naskah aslinya tidak pernah ditemukan; Arsip Nasional menyimpan beberapa versi yang isinya berbeda."
+      ]
+    },
+    {
+      title: "Soeharto dilantik sebagai Pejabat Presiden", cat: "indonesia",
+      date: "1967-03-12",
+      facts: [
+        "Sidang Istimewa MPRS mencabut kekuasaan Sukarno dan mengangkat Soeharto sebagai Pejabat Presiden."
+      ]
+    },
+    {
+      title: "Soeharto dilantik sebagai Presiden penuh", cat: "indonesia",
+      date: "1968-03-27",
+      facts: [
+        "Setelah ini Soeharto dipilih kembali oleh MPR enam kali berturut-turut, hingga tahun 1998."
+      ]
+    },
+    {
+      title: "Soeharto lengser", cat: "indonesia",
+      date: "1998-05-21",
+      facts: [
+        "Mundur setelah lebih dari 30 tahun berkuasa, di tengah krisis moneter dan Kerusuhan Mei 1998.",
+        "Rupiah anjlok dari sekitar Rp2.400 per dolar AS pada pertengahan 1997 menjadi di atas Rp16.000 pada pertengahan 1998.",
+        "Wakil Presiden B.J. Habibie dilantik menjadi presiden pada hari yang sama."
+      ]
+    }
+  ]
+};
