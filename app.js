@@ -69,7 +69,13 @@
     it.id = "k" + i;
     it.t = dec(it.date);
     it.text = [it.title, it.aka, ...it.facts].join(" ").toLowerCase();
+    const y = it.date.y;
+    it.century = "c" + (y > 0 ? Math.ceil(y / 100) : -Math.ceil(-y / 100));
   });
+  {
+    const cs = [...new Set(items.map(it => it.century))].sort((a, b) => +a.slice(1) - +b.slice(1));
+    GROUPS.push({ key: "century", label: "Abad", opts: Object.fromEntries(cs.map(c => { const n = +c.slice(1); return [c, n < 0 ? `${-n} SM` : `${n}`]; })) });
+  }
 
   // size in px gives a round face; a class name gives a face sized by CSS
   const avatar = (it, size) => {
@@ -261,7 +267,7 @@
     state.personal = personalBox.checked; store.set("personal", state.personal);
     const fs = state.f.field;
     if (!state.personal && fs.size === 1 && fs.has("pribadi")) state.f.field = allOf(GROUPS[2]);
-    syncChips(); renderStats(); drawChart(); renderList();
+    syncChips(); renderStats(); drawChart(); renderList(); renderDaily();
   });
   $("#q").addEventListener("input", ev => { state.q = ev.target.value.trim().toLowerCase(); syncChips(); renderList(); });
   const orderBtn = $("#order");
@@ -411,11 +417,93 @@
     jumpTo(b.dataset.jump);
   });
 
+  // ---- today in history and computed trivia
+  const DAY = 864e5;
+  const todayMid = new Date(TODAY.y, TODAY.m - 1, TODAY.d);
+  const daysUntil = p => {
+    let d = new Date(TODAY.y, p.m - 1, p.d);
+    if (d < todayMid) d = new Date(TODAY.y + 1, p.m - 1, p.d);
+    return Math.round((d - todayMid) / DAY);
+  };
+  const dayLine = it => {
+    const n = daysUntil(it.date);
+    const passed = new Date(TODAY.y, it.date.m - 1, it.date.d) < todayMid;
+    const years = yearsBetween(it.date, { y: TODAY.y + (passed ? 1 : 0) });
+    const when = n === 0 ? "hari ini" : n === 1 ? "besok" : `${n} hari lagi`;
+    const what = it.kind === "born" && !it.person.x ? `genap berusia ${years} tahun` : `genap ${years.toLocaleString("id-ID")} tahun`;
+    return `${it.date.d} ${BULAN[it.date.m - 1]} (${when}): ${what}`;
+  };
+  const dayRow = it => `<button class="drow" type="button" data-jump="${it.id}">
+      ${avatar(it, "day")}
+      <span class="dt"><span class="dw">${esc(dayLine(it))}</span><span class="dn">${esc(it.title)}</span></span>
+    </button>`;
+
+  const seedOf = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  let shuffleN = 0;
+  const trivia = () => {
+    const ps = people.filter(p => state.personal || !p.personal);
+    const out = [];
+    for (const a of ps) for (const b of ps) {
+      if (a === b) continue;
+      const ab = dec(a.b), bb = dec(b.b);
+      if (ab < bb && a.b.y === b.b.y && a.b.m && b.b.m) out.push({ who: [a, b], text: `${a.name} dan ${b.name} lahir di tahun yang sama, ${yr(a.b.y)}.` });
+      if (ab < bb && (!a.x || dec(a.x) > bb)) {
+        const n = age(a.b, b.b);
+        if (n >= 35) out.push({ who: [a, b], text: `Saat ${b.name} lahir (${yr(b.b.y)}), ${a.name} sudah berusia ${n} tahun.` });
+      }
+      if (a.x && dec(a.x) < bb) {
+        const g = yearsBetween(a.x, b.b);
+        if (g <= 25) out.push({ who: [a, b], text: `${a.name} wafat hanya ${g} tahun sebelum ${b.name} lahir.` });
+      }
+      if (ab < bb && a.x && b.x && a.x.y === b.x.y) out.push({ who: [a, b], text: `${a.name} dan ${b.name} wafat di tahun yang sama, ${yr(a.x.y)}.` });
+    }
+    for (const e of items.filter(i => i.kind === "event" && (state.personal || !i.personal) && !i.end)) {
+      for (const p of ps) {
+        if (dec(p.b) >= e.t || (p.x && dec(p.x) < e.t)) continue;
+        const n = age(p.b, e.date);
+        if (n >= 4 && n <= 95 && !e.title.includes(p.name)) out.push({ who: [p], ev: e, text: `Saat ${e.title} (${yr(e.date.y)}), ${p.name} berusia ${n} tahun.` });
+      }
+    }
+    // shuffle with a seed that changes each day and with the button
+    let s = seedOf(`${TODAY.y}-${TODAY.m}-${TODAY.d}#${shuffleN}`);
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+    const pick = [], used = new Set();
+    for (const t of out) {
+      const k = t.who.map(p => p.id).join();
+      if (t.who.some(p => used.has(p.id))) continue;
+      pick.push(t); t.who.forEach(p => used.add(p.id));
+      if (pick.length === 3) break;
+    }
+    return { pick, total: out.length };
+  };
+
+  const renderDaily = () => {
+    const dated = items.filter(it => it.date.m && it.date.d && !it.approx && (state.personal || !it.personal));
+    const now = dated.filter(it => daysUntil(it.date) === 0);
+    const next = dated.filter(it => daysUntil(it.date) > 0).sort((a, b) => daysUntil(a.date) - daysUntil(b.date)).slice(0, now.length ? 3 : 4);
+    $("#dday").textContent = `${TODAY.d} ${BULAN[TODAY.m - 1]} ${TODAY.y}`;
+    $("#today").innerHTML =
+      (now.length ? now.map(dayRow).join("") : `<p class="dnone">Belum ada kejadian tercatat di tanggal ini.</p>`) +
+      (next.length ? `<p class="dsub">Segera</p>${next.map(dayRow).join("")}` : "");
+    const { pick, total } = trivia();
+    $("#trivia").innerHTML = pick.map(t => `<button class="tcard" type="button" data-jump="${t.ev ? t.ev.id : bornItem(t.who[0]).id}">
+        <span class="tfaces">${t.who.map(p => avatar(bornItem(p), "tri")).join("")}${t.ev ? avatar(t.ev, "tri") : ""}</span>
+        <span class="ttext">${esc(t.text)}</span>
+      </button>`).join("") || `<p class="dnone">Tambah lebih banyak tokoh untuk melihat fakta sezaman.</p>`;
+    $("#tcount").textContent = total ? `${total} fakta sezaman dihitung dari data` : "";
+  };
+  $("#shuffle").addEventListener("click", () => { shuffleN++; renderDaily(); });
+  for (const id of ["#today", "#trivia"]) $(id).addEventListener("click", ev => {
+    const b = ev.target.closest("[data-jump]"); if (b) jumpTo(b.dataset.jump);
+  });
+
   // ---- photo credits
   $("#credits").innerHTML = Object.entries(IMG).map(([k, v]) =>
     `<li>${esc(k)}: ${esc(v.artist)}, ${esc(v.license)}, <a href="${esc(v.page)}">Wikimedia Commons</a></li>`).join("") || "<li>Belum ada foto.</li>";
 
   syncOrder();
+  renderDaily();
   syncChips();
   renderStats();
   drawChart();
