@@ -52,11 +52,11 @@ def credit(fname):
 
 def fetch_one(key, title):
     src = None
-    for lang in ("en", "id"):
+    for lang in ("en",):
         s = summary(lang, title)
         u = (s.get("originalimage") or s.get("thumbnail") or {}).get("source", "")
         if "/wikipedia/commons/" in u:
-            src = re.sub(r"/(\d+)px-", "/500px-", u) if "/thumb/" in u else u; break
+            src = re.sub(r"//thumb\.wikimedia\.org/", "//upload.wikimedia.org/", re.sub(r"/(\d+)px-", "/330px-", u)) if "/thumb/" in u else u; break
     if not src:
         print("skip (tidak ada gambar Commons):", key); return
     fname = urllib.parse.unquote(re.search(r"/commons/(?:thumb/)?[0-9a-f]/[0-9a-f]{2}/([^/?]+)", src).group(1))
@@ -72,8 +72,13 @@ def fetch_one(key, title):
     im.save(os.path.join(OUT, slug + ".jpg"), "JPEG", quality=82, optimize=True)
     manifest[key] = {"src": f"images/{slug}.jpg", "artist": c["artist"], "license": c["license"],
                      "page": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(fname.replace(" ", "_"))}
-    print("ok:", key, "|", c["license"])
+    print("ok:", key, "|", c["license"], flush=True)
+    save()
 
+
+def save():
+  with open(os.path.join(OUT, "manifest.js"), "w") as f:
+    f.write("// Dibuat oleh scripts/fetch_images.py. Foto dari Wikimedia Commons.\nwindow.IMAGES = " + json.dumps(manifest, ensure_ascii=False, indent=1) + ";\n")
 
 manifest = {}
 mf = os.path.join(OUT, "manifest.js")
@@ -88,6 +93,5 @@ for key, title in WIKI.items():
     except Exception as e:
         print("skip (error):", key, e)
 
-with open(os.path.join(OUT, "manifest.js"), "w") as f:
-    f.write("// Dibuat oleh scripts/fetch_images.py. Foto dari Wikimedia Commons.\nwindow.IMAGES = " + json.dumps(manifest, ensure_ascii=False, indent=1) + ";\n")
+save()
 print(len(manifest), "gambar")

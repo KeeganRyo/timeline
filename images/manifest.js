@@ -1,0 +1,69 @@
+// Dibuat oleh scripts/fetch_images.py. Foto dari Wikimedia Commons.
+window.IMAGES = {
+ "Julius Caesar": {
+  "src": "images/julius-caesar.jpg",
+  "artist": "Ángel M. Felicísimo from Mérida, España",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_%2826724093101%29_%28cropped%29.jpg"
+ },
+ "John D. Rockefeller Sr.": {
+  "src": "images/john-d-rockefeller-sr.jpg",
+  "artist": "Published by Scientific American Compiling Dep't, New York. 1907.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_J._D._Rockefeller.jpg"
+ },
+ "John D. Rockefeller Jr.": {
+  "src": "images/john-d-rockefeller-jr.jpg",
+  "artist": "Underwood &amp; Underwood",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:John_D._Rockefeller_Jr._cph.3a03736_%28cropped%29.jpg"
+ },
+ "Adolf Hitler": {
+  "src": "images/adolf-hitler.jpg",
+  "artist": "Heinrich Hoffmann",
+  "license": "CC BY-SA 3.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Hitler_portrait_crop_%28cropped%29%282%29.jpg"
+ },
+ "Mao Zedong": {
+  "src": "images/mao-zedong.jpg",
+  "artist": "Chen Zhengqing (1917–1966)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mao_Zedong_1950_Portrait_%283x4_cropped%29%282%29.jpg"
+ },
+ "Lee Kuan Yew": {
+  "src": "images/lee-kuan-yew.jpg",
+  "artist": "White House Photographic Office. 1974-1977",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Lee_Kuan_Yew_of_Singapore_Making_a_Toast_at_a_State_Dinner_Held_in_His_Honor%2C_1975.jpg"
+ },
+ "Hashim Djojohadikusumo": {
+  "src": "images/hashim-djojohadikusumo.jpg",
+  "artist": "Lembaga Pendidikan Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hashim_Djojohadikusumo_%282010s%29.jpg"
+ },
+ "Achilles dan Perang Troya": {
+  "src": "images/achilles-dan-perang-troya.jpg",
+  "artist": "Sosias (potter, signed). Painting attributed to the Sosias Painter (name piece for Beazley, overriding attribution) or t",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Akhilleus_Patroklos_Antikensammlung_Berlin_F2278.jpg"
+ },
+ "Soeharto dilantik sebagai Pejabat Presiden": {
+  "src": "images/soeharto-dilantik-sebagai-pejabat-presiden.jpg",
+  "artist": "Photo's copyright information attributes to Department of Information of the Republic of Indonesia, dated October 2, 196",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Suharto_at_funeral.jpg"
+ },
+ "Soeharto lengser": {
+  "src": "images/soeharto-lengser.jpg",
+  "artist": "Unknown photographer, attributed to the Office of the Vice President of the Republic of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Suharto_resigns.jpg"
+ },
+ "Alexander Agung": {
+  "src": "images/alexander-agung.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg"
+ }
+};
