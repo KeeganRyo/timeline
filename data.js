@@ -22,6 +22,11 @@
   events: kejadian yang bukan kelahiran/kematian.
   families: silsilah. ref = nama tokoh di people (foto & tahun diambil otomatis);
     tanpa ref isi name, years, info sendiri. children = anak, spouse = pasangan.
+  sources: ["https://..."]  tautan sumber untuk cek fakta (boleh di people atau events).
+  places: lokasi untuk peta, kuncinya judul kejadian ("Soeharto lahir", "Supersemar"):
+    [lintang, bujur, "nama tempat"]. Lokasi yang ditulis Claude masih draf, silakan dikoreksi.
+  collections: koleksi/tema. people = nama tokoh, events = judul peristiwa,
+    atau match = { field, region } untuk mengambil semua yang cocok.
 */
 window.TIMELINE = {
   // Baris Notion yang sudah dirapikan di file ini; baris Notion lain otomatis ditambahkan dari notion-data.js.
@@ -339,6 +344,61 @@ window.TIMELINE = {
         "Wakil Presiden B.J. Habibie dilantik menjadi presiden pada hari yang sama."
       ]
     }
+  ],
+
+  places: {
+    "Alexander Agung lahir": [40.755, 22.524, "Pella, Makedonia"],
+    "Alexander Agung wafat": [32.536, 44.421, "Babilonia, kini Irak"],
+    "Julius Caesar lahir": [41.893, 12.483, "Roma"],
+    "Julius Caesar wafat": [41.8955, 12.4768, "Teater Pompeius, Roma"],
+    "Genghis Khan lahir": [48.9, 110.9, "Sekitar Sungai Onon, Mongolia"],
+    "Genghis Khan wafat": [38.47, 106.27, "Wilayah Xia Barat, kini Ningxia"],
+    "Napoleon Bonaparte lahir": [41.919, 8.738, "Ajaccio, Korsika"],
+    "Napoleon Bonaparte wafat": [-15.965, -5.708, "Pulau Saint Helena"],
+    "John D. Rockefeller Sr. lahir": [42.35, -76.2, "Richford, New York"],
+    "John D. Rockefeller Sr. wafat": [29.285, -81.056, "Ormond Beach, Florida"],
+    "John D. Rockefeller Jr. lahir": [41.4993, -81.6944, "Cleveland, Ohio"],
+    "John D. Rockefeller Jr. wafat": [32.2226, -110.9747, "Tucson, Arizona"],
+    "Adolf Hitler lahir": [48.256, 13.043, "Braunau am Inn, Austria"],
+    "Adolf Hitler wafat": [52.5125, 13.381, "Führerbunker, Berlin"],
+    "Mao Zedong lahir": [27.915, 112.527, "Shaoshan, Hunan"],
+    "Mao Zedong wafat": [39.9042, 116.4074, "Beijing"],
+    "Sudono Salim lahir": [25.72, 119.38, "Fuqing, Fujian"],
+    "Sudono Salim wafat": [1.3048, 103.8318, "Singapura"],
+    "Eka Tjipta Widjaja lahir": [24.874, 118.676, "Quanzhou, Fujian"],
+    "Eka Tjipta Widjaja wafat": [-6.21, 106.82, "Jakarta"],
+    "Soeharto lahir": [-7.833, 110.29, "Kemusuk, Yogyakarta"],
+    "Soeharto wafat": [-6.2257, 106.8, "RS Pertamina, Jakarta"],
+    "Lee Kuan Yew lahir": [1.3, 103.86, "Singapura"],
+    "Lee Kuan Yew wafat": [1.2793, 103.8357, "RS Umum Singapura"],
+    "Michael Hartono lahir": [-6.8048, 110.8405, "Kudus"],
+    "Prajogo Pangestu lahir": [0.837, 109.48, "Bengkayang, Kalimantan Barat"],
+    "Putera Sampoerna lahir": [51.917, 4.399, "Schiedam, Belanda"],
+    "Low Tuck Kwong lahir": [1.3521, 103.8198, "Singapura"],
+    "Prabowo Subianto lahir": [-6.2, 106.845, "Jakarta"],
+    "Tomy Winata lahir": [-0.0263, 109.3425, "Pontianak"],
+    "Achilles dan Perang Troya": [39.957, 26.239, "Hisarlik (Troya), Turki"],
+    "Berdirinya Majapahit": [-7.558, 112.381, "Trowulan, Mojokerto"],
+    "Singapura merdeka": [1.2897, 103.8501, "Singapura"],
+    "Gerakan 30 September (G30S/PKI)": [-6.295, 106.905, "Lubang Buaya, Jakarta"],
+    "Supersemar": [-6.598, 106.799, "Istana Bogor"],
+    "Soeharto dilantik sebagai Pejabat Presiden": [-6.21, 106.8, "Gedung MPR, Jakarta"],
+    "Soeharto dilantik sebagai Presiden penuh": [-6.21, 106.8, "Gedung MPR, Jakarta"],
+    "Soeharto lengser": [-6.17, 106.824, "Istana Merdeka, Jakarta"]
+  },
+
+  collections: [
+    { title: "Orde Baru", desc: "Dari malam 30 September sampai lengsernya Soeharto, dan orang-orang di sekitarnya.",
+      people: ["Soeharto", "Prabowo Subianto", "Sudono Salim"],
+      events: ["Gerakan 30 September (G30S/PKI)", "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden", "Soeharto dilantik sebagai Presiden penuh", "Soeharto lengser"] },
+    { title: "Taipan Indonesia", desc: "Para pendiri dan pewaris kerajaan bisnis terbesar di Indonesia.",
+      match: { field: "bisnis", region: "indonesia" } },
+    { title: "Penakluk dunia", desc: "Empat orang yang membangun kekaisaran raksasa lewat perang.",
+      people: ["Alexander Agung", "Julius Caesar", "Genghis Khan", "Napoleon Bonaparte"] },
+    { title: "Asia abad ke-20", desc: "Pemimpin yang membentuk Asia modern, dari Beijing sampai Singapura.",
+      people: ["Mao Zedong", "Lee Kuan Yew", "Soeharto"], events: ["Singapura merdeka"] },
+    { title: "Dinasti keluarga", desc: "Kekayaan dan kekuasaan yang diwariskan dari orang tua ke anak.",
+      people: ["John D. Rockefeller Sr.", "John D. Rockefeller Jr.", "Michael Hartono", "Budi Hartono", "Sudono Salim", "Anthony Salim", "Putera Sampoerna", "Prabowo Subianto", "Hashim Djojohadikusumo"] }
   ],
 
   families: [

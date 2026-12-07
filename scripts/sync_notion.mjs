@@ -59,7 +59,8 @@ export function toRow(page, ancient) {
     title, date, end, approx,
     facts: text(p.Fakta).split("\n").map(s => s.trim()).filter(Boolean),
     region: sel(p.Wilayah), field: sel(p.Bidang), note: text(p.Catatan),
-    personal: !!p.Pribadi?.checkbox
+    personal: !!p.Pribadi?.checkbox,
+    sources: [p.Sumber?.url || "", text(p.Sumber)].join(" ").match(/https?:\/\/\S+/g)?.filter((u, i, a) => a.indexOf(u) === i) || []
   };
 }
 
