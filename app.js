@@ -74,7 +74,7 @@
   // size in px gives a round face; a class name gives a face sized by CSS
   const avatar = (it, size) => {
     const ph = it.photo;
-    const attr = typeof size === "number" ? `class="av" style="--s:${size}px"` : `class="av ${size}"`;
+    const attr = typeof size === "number" ? `class="av" style="--s:${size}px"` : `class="av ${size}${ph ? " has" : ""}"`;
     return `<span ${attr}>${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(it.face))}</span>`;
   };
 
@@ -295,7 +295,7 @@
         <h4>${esc(it.title)}</h4>
         ${it.aka ? `<p class="sub">${esc(it.aka)}</p>` : ""}
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
-        <div class="more">${factsHtml(it)}${tagsHtml(it)}</div>
+        <div class="more">${factsHtml(it)}${it.facts.length > 1 ? `<button class="morebtn" type="button" aria-expanded="false">${it.facts.length - 1} fakta lainnya</button>` : ""}${tagsHtml(it)}</div>
       </div>
     </li>`;
 
@@ -344,7 +344,16 @@
     setActive(li.id);
   });
   tl.addEventListener("focusin", ev => { const li = ev.target.closest(".item"); if (li) setActive(li.id); });
-  tl.addEventListener("click", ev => { const li = ev.target.closest(".item"); if (li) setActive(li.id); });
+  tl.addEventListener("click", ev => {
+    const li = ev.target.closest(".item"); if (!li) return;
+    const mb = ev.target.closest(".morebtn");
+    if (mb) {
+      const open = li.classList.toggle("open");
+      mb.setAttribute("aria-expanded", open);
+      mb.textContent = open ? "Tutup" : `${li.querySelectorAll(".facts li").length - 1} fakta lainnya`;
+    }
+    setActive(li.id);
+  });
   window.addEventListener("scroll", () => { hoverLock = 0; }, { passive: true });
 
   const renderList = () => {
