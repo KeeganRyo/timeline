@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -33,6 +33,7 @@
     <a href="#rentang">Rentang hidup</a>
     <a href="#linimasa">Linimasa</a>
     <a href="#silsilah">Silsilah keluarga</a>
+    <a href="#kuis">Kuis</a>
   </nav>
 </header>
 
@@ -99,6 +100,19 @@
   </div>
 </section>
 
+<section class="band quiz" id="kuis" aria-labelledby="quiz-h">
+  <div class="wrap qwrap">
+    <div>
+      <h2 class="sec" id="quiz-h">Kuis</h2>
+      <p class="intro">Uji ingatan dari isi linimasa lu sendiri. Soal dibuat acak setiap kali, jadi nggak akan habis.</p>
+      <dl class="qscore" id="qscore"></dl>
+    </div>
+    <div class="qcard" id="qcard" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="sheet" id="profile" hidden></div>
+
 <footer class="band foot">
   <div class="wrap">
     <p>Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek.</p>
@@ -107,10 +121,10 @@
   </div>
 </footer>
 
-<script src="data.js?v=5"></script>
-<script src="images/manifest.js?v=5"></script>
-<script src="notion-data.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="images/manifest.js?v=6"></script>
+<script src="notion-data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try {

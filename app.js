@@ -181,7 +181,7 @@
       const a = pct(dec(p.b), e);
       const b = Math.min(100, pct(p.x ? dec(p.x) : dec(TODAY), e));
       return `<div class="row" data-id="${p.id}">
-        <button class="nm" type="button" data-jump="${bornItem(p).id}" title="Lihat kisah ${esc(p.name)}">${avatar(bornItem(p), 30)}<span>${esc(p.name)}</span></button>
+        <button class="nm" type="button" data-profile="${p.id}" title="Profil ${esc(p.name)}">${avatar(bornItem(p), 30)}<span>${esc(p.name)}</span></button>
         <div class="tr"><span class="bar${p.x ? "" : " alive"}" style="left:${a}%;width:${Math.max(.8, b - a)}%"></span><span class="yrs">${esc(`${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}`)}</span></div>
       </div>`;
     }).join("");
@@ -337,7 +337,7 @@
         <h4>${esc(it.title)}</h4>
         ${it.aka ? `<p class="sub">${esc(it.aka)}</p>` : ""}
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
-        <div class="more">${factsHtml(it)}${it.facts.length > 1 ? `<button class="morebtn" type="button" aria-expanded="false">${it.facts.length - 1} fakta lainnya</button>` : ""}${tagsHtml(it)}</div>
+        <div class="more">${factsHtml(it)}${it.facts.length > 1 ? `<button class="morebtn" type="button" aria-expanded="false">${it.facts.length - 1} fakta lainnya</button>` : ""}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${tagsHtml(it)}</div>
       </div>
     </li>`;
 
@@ -358,6 +358,7 @@
       ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
       ${factsHtml(it)}
       ${tagsHtml(it)}
+      ${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}
     </article>`;
   };
 
@@ -440,7 +441,7 @@
     const years = p ? `${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}` : n.years || "";
     const info = n.info || (p && p.aka) || "";
     const inner = `${avatar(it, "fam")}<span class="fn">${esc(name)}</span>${years ? `<span class="fy">${esc(years)}</span>` : ""}${info ? `<span class="fi">${esc(info)}</span>` : ""}`;
-    return p ? `<button class="person linked" type="button" data-jump="${it.id}" title="Lihat kisah ${esc(name)}">${inner}</button>` : `<div class="person">${inner}</div>`;
+    return p ? `<button class="person linked" type="button" data-profile="${p.id}" title="Profil ${esc(name)}">${inner}</button>` : `<div class="person">${inner}</div>`;
   };
   const famTree = n => `<li><div class="couple">${famNode(n)}${n.spouse ? `<span class="amp" aria-label="menikah dengan">&amp;</span>${famNode(n.spouse)}` : ""}</div>${
     n.children && n.children.length ? `<ul>${n.children.map(famTree).join("")}</ul>` : ""}</li>`;
@@ -448,10 +449,6 @@
       <h3>${esc(f.name)}</h3>
       <div class="tree"><ul>${famTree(f.tree)}</ul></div>
     </article>`).join("");
-  $("#families").addEventListener("click", ev => {
-    const b = ev.target.closest("[data-jump]"); if (!b) return;
-    jumpTo(b.dataset.jump);
-  });
 
   // ---- today in history and computed trivia
   const DAY = 864e5;
@@ -534,12 +531,171 @@
     const b = ev.target.closest("[data-jump]"); if (b) jumpTo(b.dataset.jump);
   });
 
+  // ---- person profile (opens as a sheet, address #tokoh-name)
+  const slug = v => String(v).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const sheet = $("#profile");
+  const famLinks = p => {
+    const out = [];
+    const walk = (n, parent, grand, sibs) => {
+      const me = n.ref === p.name || (n.spouse && n.spouse.ref === p.name && "spouse");
+      if (me) {
+        const add = (m, rel) => m && m.ref !== p.name && out.push({ rel, m });
+        if (me === "spouse") add(n, "Pasangan"); else add(n.spouse, "Pasangan");
+        if (me !== "spouse") {
+          if (parent) { add(parent, "Orang tua"); add(parent.spouse, "Orang tua"); }
+          if (grand) add(grand, "Kakek");
+          (sibs || []).filter(x => x !== n).forEach(x => add(x, "Saudara"));
+        }
+        (n.children || []).forEach(c => { add(c, "Anak"); if (me !== "spouse") (c.children || []).forEach(g => add(g, "Cucu")); });
+      }
+      (n.children || []).forEach(c => walk(c, n, parent, n.children));
+    };
+    (D.families || []).forEach(f => walk(f.tree, null, null, null));
+    const seen = new Set();
+    return out.filter(o => { const k = o.rel + (o.m.ref || o.m.name); if (seen.has(k)) return false; seen.add(k); return true; });
+  };
+  const chip = (p, extra) => `<button class="pchip" type="button" data-profile="${p.id}">${avatar(bornItem(p), "chip")}<span><b>${esc(p.name)}</b>${extra ? `<em>${esc(extra)}</em>` : ""}</span></button>`;
+
+  const openProfile = id => {
+    const p = people.find(x => x.id === id);
+    if (!p || (p.personal && !state.personal)) return closeProfile();
+    const born = bornItem(p), died = items.find(it => it.person === p && it.kind === "died");
+    const end = p.x || TODAY;
+    const span = `${fmt(p.b)} – ${p.x ? fmt(p.x) : "sekarang"}`;
+    const ageTxt = p.x ? `Hidup ${age(p.b, p.x)} tahun` : `Kini berusia ${p.b.m ? age(p.b, TODAY) : yearsBetween(p.b, TODAY)} tahun`;
+    const fam = famLinks(p);
+    const others = people.filter(o => o !== p && (state.personal || !o.personal)).map(o => {
+      const a = Math.max(dec(p.b), dec(o.b)), b = Math.min(dec(end), dec(o.x || TODAY));
+      return { o, n: Math.floor(b - a) };
+    }).filter(x => x.n >= 1).sort((a, b) => b.n - a.n).slice(0, 8);
+    const evs = items.filter(it => it.kind === "event" && !it.end && (state.personal || !it.personal) && it.t >= dec(p.b) && it.t <= dec(end));
+    const ph = born.photo;
+    sheet.innerHTML = `<div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="pf-name">
+      <button class="pclose" type="button" aria-label="Tutup profil">Tutup</button>
+      <header class="phead">
+        <div class="ppic">${ph ? `<img src="${esc(ph.src)}" alt="${esc(p.name)}">` : `<span>${esc(initials(p.name))}</span>`}</div>
+        <div class="pinfo">
+          <h2 id="pf-name">${esc(p.name)}</h2>
+          ${p.aka ? `<p class="paka">${esc(p.aka)}</p>` : ""}
+          <p class="pspan">${esc(span)}</p>
+          <p class="page">${esc(ageTxt)}</p>
+          <div class="tags"><span class="tag cat-${esc(p.field)}"><i></i>${esc(LABEL[p.field] || p.field)}</span><span class="tag">${esc(LABEL[p.region] || p.region)}</span></div>
+          ${ph && ph.artist ? `<p class="pcred">Foto: ${esc(ph.artist)}, ${esc(ph.license)}</p>` : ""}
+          <div class="pact"><button class="btn" type="button" data-goto="${born.id}">Lihat di linimasa</button><button class="btn" type="button" id="pcopy">Salin link</button></div>
+        </div>
+      </header>
+      <section><h3>Kehidupan</h3>
+        <div class="plife">
+          <div><p class="plabel">Lahir, ${esc(fmtWhen(born))}</p>${born.note ? `<p class="pnote">${esc(born.note)}</p>` : ""}${factsHtml(born)}</div>
+          ${died ? `<div><p class="plabel">Wafat, ${esc(fmt(died.date))}</p>${died.facts.length ? factsHtml(died) : `<p class="empty">Belum ada catatan.</p>`}</div>` : ""}
+        </div>
+      </section>
+      ${fam.length ? `<section><h3>Keluarga</h3><div class="pchips">${fam.map(f => {
+        const q = f.m.ref ? byName[f.m.ref] : null;
+        return q ? chip(q, f.rel) : `<span class="pchip off"><span class="av chip">${esc(initials(f.m.name))}</span><span><b>${esc(f.m.name)}</b><em>${esc(f.rel)}</em></span></span>`;
+      }).join("")}</div></section>` : ""}
+      ${evs.length ? `<section><h3>Peristiwa di masa hidupnya</h3><ul class="pevents">${evs.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmt(e.date))}</span><b>${esc(e.title)}</b><em>usia ${age(p.b, e.date)} tahun</em></button></li>`).join("")}</ul></section>` : ""}
+      ${others.length ? `<section><h3>Sezaman</h3><div class="pchips">${others.map(x => chip(x.o, `hidup bersamaan ${x.n} tahun`)).join("")}</div></section>` : ""}
+    </div>`;
+    sheet.hidden = false;
+    document.body.classList.add("lock");
+    sheet.scrollTop = 0;
+    const h = "#tokoh-" + slug(p.name);
+    if (location.hash !== h) history.pushState(null, "", h);
+    sheet.querySelector(".pclose").focus();
+    $("#pcopy").addEventListener("click", ev => {
+      const url = location.href.split("#")[0] + h;
+      const done = t => { ev.target.textContent = t; setTimeout(() => (ev.target.textContent = "Salin link"), 1800); };
+      try { navigator.clipboard.writeText(url).then(() => done("Tersalin"), () => done(url)); } catch { done(url); }
+    });
+  };
+  const closeProfile = () => {
+    if (sheet.hidden) return;
+    sheet.hidden = true; sheet.innerHTML = "";
+    document.body.classList.remove("lock");
+    if (location.hash.startsWith("#tokoh-")) history.pushState(null, "", location.pathname + location.search);
+  };
+  const fromHash = () => {
+    const h = location.hash.replace(/^#/, "");
+    if (!h.startsWith("tokoh-")) { if (!sheet.hidden) { sheet.hidden = true; sheet.innerHTML = ""; document.body.classList.remove("lock"); } return; }
+    const p = people.find(x => "tokoh-" + slug(x.name) === h);
+    if (p) openProfile(p.id);
+  };
+  window.addEventListener("hashchange", fromHash);
+  window.addEventListener("popstate", fromHash);
+  sheet.addEventListener("click", ev => {
+    if (ev.target === sheet || ev.target.closest(".pclose")) return closeProfile();
+    const g = ev.target.closest("[data-goto]");
+    if (g) { closeProfile(); jumpTo(g.dataset.goto); }
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeProfile(); });
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-profile]"); if (!b) return;
+    ev.stopPropagation(); openProfile(b.dataset.profile);
+  }, true);
+
+  // ---- quiz
+  const quiz = { score: 0, streak: 0, best: store.get("best", 0), q: null, done: false };
+  const pool = () => items.filter(it => state.personal || !it.personal);
+  const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  const near = (v, n, spread, ok) => {
+    const set = new Set([v]);
+    let guard = 0;
+    while (set.size < n && guard++ < 200) { const d = Math.round((Math.random() * 2 - 1) * spread); if (d && ok(v + d)) set.add(v + d); }
+    return shuffle([...set]);
+  };
+  const makeQ = () => {
+    const P = pool(), kind = rand(["order", "order", "year", "age"]);
+    if (kind === "order") {
+      for (let i = 0; i < 50; i++) {
+        const a = rand(P), b = rand(P);
+        if (a === b || a.person && a.person === b.person || Math.abs(a.t - b.t) < 1) continue;
+        return { text: "Mana yang terjadi lebih dulu?", opts: [a, b].map(it => ({ it, label: it.title, ok: it.t === Math.min(a.t, b.t) })),
+          explain: [a, b].sort((x, y) => x.t - y.t).map(it => `${it.title}: ${fmtWhen(it)}`).join(". ") + "." };
+      }
+    }
+    if (kind === "age") {
+      const p = rand(people.filter(x => x.x && x.b.m && (state.personal || !x.personal)));
+      if (p) {
+        const v = age(p.b, p.x);
+        return { text: `Di usia berapa ${p.name} wafat?`, face: bornItem(p), opts: near(v, 4, 12, x => x > 15).map(x => ({ label: `${x} tahun`, ok: x === v })),
+          explain: `${p.name} lahir ${fmt(p.b)} dan wafat ${fmt(p.x)}, di usia ${v} tahun.` };
+      }
+    }
+    const it = rand(P.filter(x => !x.approx && !x.end));
+    const v = it.date.y;
+    return { text: `Tahun berapa: ${it.title}?`, face: it, opts: near(v, 4, Math.max(8, Math.min(60, Math.abs(v) / 25)), x => x !== 0).map(x => ({ label: yr(x), ok: x === v })),
+      explain: `${it.title}: ${fmtWhen(it)}.` };
+  };
+  const renderQuiz = () => {
+    const q = quiz.q;
+    $("#qscore").innerHTML = [["Skor", quiz.score], ["Beruntun", quiz.streak], ["Terbaik", quiz.best]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    $("#qcard").innerHTML = `
+      ${q.face ? avatar(q.face, "quiz") : ""}
+      <p class="qtext">${esc(q.text)}</p>
+      <div class="qopts ${q.opts.length === 2 ? "two" : ""}">${q.opts.map((o, i) => `<button class="qopt${quiz.done ? (o.ok ? " right" : o.pick ? " wrong" : "") : ""}" type="button" data-i="${i}" ${quiz.done ? "disabled" : ""}>${o.it ? avatar(o.it, "qface") : ""}<span>${esc(o.label)}</span></button>`).join("")}</div>
+      <div class="qfoot">${quiz.done ? `<p class="qexp"><b>${q.opts.some(o => o.pick && o.ok) ? "Benar." : "Kurang tepat."}</b> ${esc(q.explain)}</p><button class="btn qnext" type="button" id="qnext">Soal berikutnya</button>` : ""}</div>`;
+  };
+  const nextQ = () => { quiz.q = makeQ(); quiz.done = false; renderQuiz(); };
+  $("#qcard").addEventListener("click", ev => {
+    if (ev.target.closest("#qnext")) { nextQ(); $("#qcard").querySelector(".qopt")?.focus(); return; }
+    const b = ev.target.closest(".qopt"); if (!b || quiz.done) return;
+    const o = quiz.q.opts[+b.dataset.i]; o.pick = true; quiz.done = true;
+    if (o.ok) { quiz.score++; quiz.streak++; if (quiz.streak > quiz.best) { quiz.best = quiz.streak; store.set("best", quiz.best); } }
+    else quiz.streak = 0;
+    renderQuiz();
+    $("#qnext")?.focus();
+  });
+  nextQ();
+
   // ---- photo credits
   $("#credits").innerHTML = Object.entries(IMG).map(([k, v]) =>
     `<li>${esc(k)}: ${esc(v.artist)}, ${esc(v.license)}, <a href="${esc(v.page)}">Wikimedia Commons</a></li>`).join("") || "<li>Belum ada foto.</li>";
 
   syncOrder();
   renderDaily();
+  fromHash();
   syncChips();
   renderStats();
   drawChart();
