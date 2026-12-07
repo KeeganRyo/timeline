@@ -73,7 +73,12 @@ def fetch_one(key, title):
         s = summary(lang, title)
         u = (s.get("originalimage") or s.get("thumbnail") or {}).get("source", "")
         if "/wikipedia/commons/" in u:
-            src = re.sub(r"//thumb\.wikimedia\.org/", "//upload.wikimedia.org/", re.sub(r"/(\d+)px-", "/330px-", u)) if "/thumb/" in u else u; break
+            if "/thumb/" in u:
+                src = re.sub(r"//thumb\.wikimedia\.org/", "//upload.wikimedia.org/", re.sub(r"/(\d+)px-", "/330px-", u))
+            else:  # original file: ask for a standard 330px thumbnail instead
+                m = re.match(r"(https://upload\.wikimedia\.org/wikipedia/commons/)([0-9a-f]/[0-9a-f]{2}/)([^/?]+)$", u)
+                src = f"{m.group(1)}thumb/{m.group(2)}{m.group(3)}/330px-{m.group(3)}" + (".png" if m.group(3).lower().endswith(".svg") else "") if m else u
+            break
     if not src:
         print("skip (tidak ada gambar Commons):", key); return
     fname = urllib.parse.unquote(re.search(r"/commons/(?:thumb/)?[0-9a-f]/[0-9a-f]{2}/([^/?]+)", src).group(1))
