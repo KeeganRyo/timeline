@@ -30,3 +30,12 @@ Semua data ada di `data.js`; format lengkapnya dijelaskan di bagian atas file it
 ## Foto
 
 `python3 scripts/fetch_images.py` mengunduh foto berlisensi bebas dari Wikimedia Commons ke `images/` dan mencatat kreditnya di `images/manifest.js`. Untuk foto sendiri, tambahkan `photo: "images/nama-file.jpg"` di entri tokoh.
+
+## Sinkron dari Notion
+
+Kejadian baru di database Notion *Random Timeline* otomatis masuk ke webapp tiap jam lewat GitHub Actions (`.github/workflows/sync-notion.yml`).
+
+- Judul `Nama born` / `Nama lahir` dan `Nama died` / `Nama wafat` otomatis jadi tokoh dengan rentang hidup. Judul lain jadi peristiwa.
+- Kolom opsional di Notion: **Fakta** (satu fakta per baris), **Wilayah**, **Bidang**, **Catatan**, **Pribadi**.
+- Baris lama yang sudah dirapikan di `data.js` (daftar `knownNotion`) tidak ditimpa.
+- Butuh secret `NOTION_TOKEN` di repo (Settings → Secrets and variables → Actions).
