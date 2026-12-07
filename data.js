@@ -268,6 +268,17 @@ window.TIMELINE = {
       ]
     },
     {
+      name: "Oei Tiong Ham", region: "indonesia", field: "bisnis",
+      born: "1866-11-19", died: "1924-06-06",
+      sources: ["https://en.wikipedia.org/wiki/Oei_Tiong_Ham", "https://eresources.nlb.gov.sg/infopedia/articles/SIP_1410_2009-01-06.html"],
+      facts: [
+        "Lahir di Semarang; dijuluki raja gula dari Asia, dan sering disebut orang terkaya di Asia Tenggara pada masanya.",
+        "Tahun 1893 mengambil alih Kian Gwan, usaha dagang ayahnya, lalu membesarkannya menjadi Oei Tiong Ham Concern (OTHC), konglomerat pertama di Asia Tenggara.",
+        "Pada 1911–1912 OTHC mengekspor sekitar 200 ribu ton gula, mengalahkan perusahaan-perusahaan Barat."
+      ],
+      death: ["Wafat mendadak di Singapura, tempat ia pindah untuk menghindari pajak warisan Hindia Belanda."]
+    },
+    {
       name: "Achmad Bakrie", photo: "images/own/achmad-bakrie.jpg", region: "indonesia", field: "bisnis",
       born: "1916", died: "1988",
       note: "Tanggal pasti lahir dan wafatnya belum dicek.",
@@ -695,10 +706,189 @@ window.TIMELINE = {
         "Marimutu Sinivasan ditahan imigrasi di Entikong saat hendak ke Malaysia.",
         "Satgas BLBI menagih utang grup Texmaco sekitar Rp31,7 triliun plus US$3,9 miliar; ia sendiri hanya mengakui Rp8,09 triliun."
       ]
+    },
+    {
+      title: "VOC didirikan", region: "indonesia", field: "bisnis",
+      date: "1602-03-20", sources: ["https://en.wikipedia.org/wiki/Dutch_East_India_Company"],
+      facts: [
+        "Kongsi dagang Belanda ini sering disebut perusahaan multinasional pertama dan yang pertama menjual saham ke publik.",
+        "Punya hak istimewa dari negara: mencetak uang, membentuk tentara, dan membuat perjanjian dengan raja-raja Nusantara.",
+        "Pusatnya di Batavia (Jakarta) sejak 1619."
+      ]
+    },
+    {
+      title: "VOC bangkrut dan dibubarkan", region: "indonesia", field: "bisnis",
+      date: "1799-12-31", sources: ["https://en.wikipedia.org/wiki/Dutch_East_India_Company"],
+      facts: [
+        "Bangkrut karena korupsi, utang, dan perang; julukannya diplesetkan menjadi Vergaan Onder Corruptie (runtuh karena korupsi).",
+        "Seluruh wilayah dan utangnya diambil alih pemerintah Belanda, awal mula Hindia Belanda."
+      ]
+    },
+    {
+      title: "Kian Gwan didirikan", region: "indonesia", field: "bisnis",
+      date: "1863", sources: ["https://en.wikipedia.org/wiki/Kian_Gwan"],
+      facts: [
+        "Didirikan Oei Tjie Sien di Semarang, awalnya berdagang karet, kopi, dan gambir.",
+        "Di tangan putranya, Oei Tiong Ham, berkembang menjadi konglomerat gula raksasa."
+      ]
+    },
+    {
+      title: "Oei Tiong Ham Concern disita negara", region: "indonesia", field: "bisnis",
+      date: "1961", sources: ["https://tirto.id/jejak-langkah-sang-raja-gula-dari-semarang-hCQU"],
+      facts: [
+        "Di tengah gelombang nasionalisasi, seluruh aset OTHC di Indonesia disita lewat putusan pengadilan.",
+        "Cabang-cabang Kian Gwan di luar negeri tetap bertahan di bawah keturunan Oei."
+      ]
+    },
+    {
+      title: "Indomie pertama diproduksi", region: "indonesia", field: "bisnis",
+      date: "1972-06", sources: ["https://en.wikipedia.org/wiki/Indomie", "https://tirto.id/berkat-om-liem-kita-semua-jadi-pelahap-indomie-cExq"],
+      facts: [
+        "Dibuat PT Sanmaru Food Manufacturing, bukan Salim; namanya singkatan dari Indonesia mie.",
+        "Salim masuk lewat Sarimi (1977), lalu mengambil alih Indomie pada 1980-an.",
+        "Kini diproduksi miliaran bungkus per tahun dan dijual di lebih dari 100 negara."
+      ]
+    },
+    {
+      title: "Krisis utang Pertamina", region: "indonesia", field: "bisnis",
+      date: "1975", sources: ["https://en.wikipedia.org/wiki/Ibnu_Sutowo"],
+      facts: [
+        "Di bawah Ibnu Sutowo, Pertamina menumpuk utang sekitar US$10,5 miliar, kira-kira 30% PDB Indonesia saat itu.",
+        "Negara hampir bangkrut karenanya; Ibnu Sutowo dicopot tahun 1976."
+      ]
+    },
+    {
+      title: "Toko Indomaret pertama dibuka", region: "indonesia", field: "bisnis",
+      date: "1988-06", sources: ["https://en.wikipedia.org/wiki/Indomaret"],
+      facts: [
+        "Toko pertamanya di Ancol, Jakarta Utara; awalnya untuk melayani karyawan Grup Salim.",
+        "Kini jaringan minimarket terbesar di Indonesia, dengan lebih dari 20 ribu gerai."
+      ]
+    },
+    {
+      title: "Paket Oktober 1988 (Pakto 88)", region: "indonesia", field: "bisnis",
+      date: "1988-10-27", sources: ["https://infobanknews.com/pakto-88-perbankan-solusi-orde-baru-mendongkrak-perekonomian-ri/"],
+      facts: [
+        "Deregulasi yang membuat mendirikan bank jadi sangat mudah.",
+        "Jumlah bank umum melonjak dari sekitar 110 menjadi 240 dalam enam tahun; banyak di antaranya milik konglomerat dan ambruk saat krisis 1997–1998."
+      ]
+    },
+    {
+      title: "Mobil nasional Timor", region: "indonesia", field: "bisnis",
+      date: "1996", note: "Bulan pastinya belum dicek.",
+      facts: [
+        "Tommy Soeharto mendapat hak membuat mobil nasional bebas bea masuk dan pajak barang mewah lewat PT Timor Putra Nasional.",
+        "Mobilnya sebenarnya Kia Sephia dari Korea Selatan; Jepang, AS, dan Uni Eropa menggugatnya ke WTO dan menang."
+      ]
+    },
+    {
+      title: "16 bank dilikuidasi", region: "indonesia", field: "bisnis",
+      date: "1997-11-01", sources: ["https://www.asia-pacific-solidarity.net/news/1997-11-01/indonesia-launches-imf-reforms-closes-16-problem-banks.html"],
+      facts: [
+        "Bagian dari paket IMF; di antaranya Bank Andromeda milik Bambang Trihatmodjo, putra Soeharto.",
+        "Penutupan mendadak ini memicu kepanikan nasabah dan rush ke bank-bank lain.",
+        "Selama krisis, Bank Indonesia mengucurkan BLBI sekitar Rp144,5 triliun ke 48 bank."
+      ]
+    },
+    {
+      title: "Skandal cessie Bank Bali", region: "indonesia", field: "bisnis",
+      date: "1999-01", sources: ["https://nasional.kontan.co.id/news/apa-itu-cessie-yang-sering-disebut-sebut-dalam-kasus-penangkapan-djoko-tjandra"],
+      facts: [
+        "PT Era Giat Prima milik Djoko Tjandra menagih piutang Bank Bali ke BPPN lewat pengalihan hak tagih (cessie); kerugian negara sekitar Rp904 miliar.",
+        "Djoko Tjandra kabur ke luar negeri tahun 2009 setelah divonis Mahkamah Agung."
+      ]
+    },
+    {
+      title: "Bank Century diselamatkan", region: "indonesia", field: "bisnis",
+      date: "2008-11-21", sources: ["https://www.thejakartapost.com/news/2013/12/31/comments-state-lost-rp-7t-bank-century"],
+      facts: [
+        "Pemerintah menyuntik Bank Century sekitar Rp6,7 triliun, jauh di atas perkiraan awal Rp632 miliar.",
+        "Pemiliknya, Robert Tantular, dipenjara; kasus ini jadi skandal politik panjang di DPR."
+      ]
+    },
+    {
+      title: "Suap perizinan Meikarta", region: "indonesia", field: "bisnis",
+      date: "2018-10", sources: ["https://katadata.co.id/berita/nasional/5e9a503b396ea/meikarta-case-leading-to-corporate-crime"],
+      facts: [
+        "KPK menangkap Bupati Bekasi dan Direktur Operasional Lippo Group, Billy Sindoro, terkait suap izin kota baru Meikarta milik Lippo.",
+        "Proyek yang dipromosikan besar-besaran itu terbengkalai; tahun 2026 lahannya direncanakan untuk rusun bersubsidi."
+      ]
+    },
+    {
+      title: "Indonesia ambil alih 51% saham Freeport", region: "indonesia", field: "bisnis",
+      date: "2018-12-21", note: "Tanggal belum dicek.",
+      facts: [
+        "Lewat BUMN tambang Inalum, Indonesia membayar sekitar US$3,85 miliar untuk menjadi pemegang saham mayoritas tambang Grasberg di Papua.",
+        "Grasberg adalah salah satu tambang emas dan tembaga terbesar di dunia."
+      ]
+    },
+    {
+      title: "Djoko Tjandra ditangkap", region: "indonesia", field: "bisnis",
+      date: "2020-07-30", sources: ["https://kabar24.bisnis.com/read/20200731/16/1273419/kisah-djoko-tjandra-buron-11-tahun-akhirnya-ditangkap-pada-malam-takbir-iduladha"],
+      facts: [
+        "Ditangkap di Kuala Lumpur pada malam takbir Iduladha, setelah 11 tahun buron.",
+        "Kasus pelariannya menyeret seorang jaksa dan dua jenderal polisi."
+      ]
+    },
+    {
+      title: "Vonis skandal Jiwasraya", region: "indonesia", field: "bisnis",
+      date: "2020-10", sources: ["https://www.kompas.id/baca/english/2020/10/27/largest-payback-in-corruption-case"],
+      facts: [
+        "Asuransi milik negara Jiwasraya gagal bayar polis karena investasinya dimainkan di saham-saham gorengan.",
+        "Benny Tjokrosaputro dan Heru Hidayat divonis penjara seumur hidup dan diwajibkan membayar ganti rugi Rp6 triliun dan Rp10,7 triliun."
+      ]
+    },
+    {
+      title: "Gojek dan Tokopedia merger menjadi GoTo", region: "indonesia", field: "bisnis",
+      date: "2021-05-17", sources: ["https://techcrunch.com/2021/05/16/gojek-and-tokopedia-merge-to-form-goto-group"],
+      facts: [
+        "Merger dua decacorn Indonesia, bernilai sekitar US$18 miliar; perusahaan internet terbesar di Indonesia.",
+        "Gojek didirikan Nadiem Makarim; Tokopedia didirikan William Tanuwijaya."
+      ]
+    },
+    {
+      title: "IPO Bukalapak", region: "indonesia", field: "bisnis",
+      date: "2021-08-06", sources: ["https://kr-asia.com/goto-to-list-on-indonesian-stock-exchange-in-april"],
+      facts: ["Menghimpun Rp21,9 triliun (US$1,5 miliar), IPO terbesar di Bursa Efek Indonesia saat itu."]
+    },
+    {
+      title: "IPO GoTo", region: "indonesia", field: "bisnis",
+      date: "2022-04-11", sources: ["https://www.thejakartapost.com/business/2022/04/11/indonesia-tech-giant-goto-soars-on-market-debut"],
+      facts: ["Salah satu IPO terbesar di Asia tahun itu; setelahnya harga sahamnya terus anjlok jauh di bawah harga perdana."]
+    },
+    {
+      title: "Sritex dinyatakan pailit", region: "indonesia", field: "bisnis",
+      date: "2024-10-21", sources: ["https://ekonomi.bisnis.com/read/20250301/257/1843650/perjalanan-sritex-raksasa-tekstil-sejak-orde-baru-yang-kini-pailit"],
+      facts: [
+        "Pengadilan Niaga Semarang memailitkan raksasa tekstil asal Sukoharjo itu; utangnya sekitar Rp29,8 triliun.",
+        "Pabriknya tutup total 1 Maret 2025, dan lebih dari 10 ribu pekerja terkena PHK."
+      ]
+    },
+    {
+      title: "Heboh pagar laut Tangerang", region: "indonesia", field: "bisnis",
+      date: "2025-01-09", sources: ["https://kabar24.bisnis.com/read/20250131/16/1835780/abraham-samad-cs-laporkan-proyek-pik-2-ke-kpk"],
+      facts: [
+        "KKP menyegel pagar bambu sepanjang 30 km di laut Tangerang, yang ternyata punya sertifikat HGB dan hak milik.",
+        "Kasus ini menyorot proyek PIK 2 milik Agung Sedayu (Aguan) dan Salim; status Proyek Strategis Nasional PIK 2 dicabut pada September 2025."
+      ]
     }
   ],
 
   places: {
+    "Oei Tiong Ham lahir": [-6.97, 110.42, "Semarang"],
+    "Oei Tiong Ham wafat": [1.29, 103.85, "Singapura"],
+    "VOC didirikan": [52.37, 4.9, "Amsterdam"],
+    "VOC bangkrut dan dibubarkan": [-6.135, 106.813, "Batavia (Kota Tua Jakarta)"],
+    "Kian Gwan didirikan": [-6.97, 110.428, "Semarang"],
+    "Oei Tiong Ham Concern disita negara": [-6.975, 110.42, "Semarang"],
+    "Krisis utang Pertamina": [-6.177, 106.83, "Jakarta"],
+    "Toko Indomaret pertama dibuka": [-6.123, 106.84, "Ancol, Jakarta Utara"],
+    "16 bank dilikuidasi": [-6.182, 106.822, "Bank Indonesia, Jakarta"],
+    "Indonesia ambil alih 51% saham Freeport": [-4.053, 137.116, "Tambang Grasberg, Papua"],
+    "Djoko Tjandra ditangkap": [3.139, 101.687, "Kuala Lumpur"],
+    "Sritex dinyatakan pailit": [-7.68, 110.84, "Sukoharjo, Jawa Tengah"],
+    "Heboh pagar laut Tangerang": [-6.02, 106.6, "Pesisir utara Tangerang"],
+    "Suap perizinan Meikarta": [-6.33, 107.14, "Cikarang, Bekasi"],
     "Achmad Bakrie lahir": [-5.73, 105.59, "Kalianda, Lampung"],
     "William Soeryadjaya lahir": [-6.837, 108.227, "Majalengka, Jawa Barat"],
     "William Soeryadjaya wafat": [-6.2, 106.83, "Jakarta"],
@@ -776,7 +966,7 @@ window.TIMELINE = {
     { title: "Orde Baru", desc: "Dari malam 30 September sampai lengsernya Soeharto, dan orang-orang di sekitarnya.",
       people: ["Soeharto", "Prabowo Subianto", "Sudono Salim"],
       events: ["Gerakan 30 September (G30S/PKI)", "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden", "Soeharto dilantik sebagai Presiden penuh", "Soeharto lengser"] },
-    { title: "Taipan Indonesia", desc: "Para pendiri dan pewaris kerajaan bisnis terbesar di Indonesia.",
+    { title: "Taipan Indonesia", desc: "Dari VOC dan raja gula sampai unicorn: para pendiri dan pewaris kerajaan bisnis terbesar di Indonesia.",
       match: { field: "bisnis", region: "indonesia" } },
     { title: "Penakluk dunia", desc: "Empat orang yang membangun kekaisaran raksasa lewat perang.",
       people: ["Alexander Agung", "Julius Caesar", "Genghis Khan", "Napoleon Bonaparte"] },
@@ -784,7 +974,11 @@ window.TIMELINE = {
       people: ["Mao Zedong", "Lee Kuan Yew", "Soeharto"], events: ["Singapura merdeka"] },
     { title: "Krisis, skandal, dan BLBI", desc: "Bank ambruk, utang raksasa, buronan, dan bencana: sisi gelap para konglomerat.",
       events: ["Bank Summa dilikuidasi", "Skandal Bapindo (Eddy Tansil)", "Eddy Tansil kabur dari LP Cipinang", "Kerusuhan Mei 1998 dan BCA diambil alih negara",
-        "Asia Pulp & Paper berhenti membayar utang", "Semburan lumpur Lapindo", "Sjamsul Nursalim jadi tersangka BLBI", "Bos Texmaco ditangkap saat hendak kabur", "Soeharto lengser"] },
+        "Asia Pulp & Paper berhenti membayar utang", "Semburan lumpur Lapindo", "Sjamsul Nursalim jadi tersangka BLBI", "Bos Texmaco ditangkap saat hendak kabur", "Soeharto lengser",
+        "Krisis utang Pertamina", "16 bank dilikuidasi", "Skandal cessie Bank Bali", "Bank Century diselamatkan", "Suap perizinan Meikarta", "Djoko Tjandra ditangkap",
+        "Vonis skandal Jiwasraya", "Sritex dinyatakan pailit", "Heboh pagar laut Tangerang", "Mobil nasional Timor", "VOC bangkrut dan dibubarkan"] },
+    { title: "Era digital", desc: "Generasi baru: dari ojek online sampai IPO raksasa di bursa.",
+      events: ["Gojek dan Tokopedia merger menjadi GoTo", "IPO Bukalapak", "IPO GoTo"] },
     { title: "Raja rokok", desc: "Empat keluarga kretek: Sampoerna, Djarum, Gudang Garam, dan ke mana uangnya kemudian mengalir.",
       people: ["Putera Sampoerna", "Michael Hartono", "Budi Hartono", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo"],
       events: ["HM Sampoerna didirikan", "Djarum didirikan", "Gudang Garam didirikan", "Pabrik Djarum terbakar", "Djarum membeli BCA", "Sampoerna dijual ke Philip Morris"] },
@@ -812,7 +1006,8 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Salim",
-      tree: { ref: "Sudono Salim", children: [ { name: "Albert Halim" }, { name: "Andree Halim" }, { ref: "Anthony Salim" } ] }
+      tree: { ref: "Sudono Salim", children: [ { name: "Albert Halim", info: "keluar dari Grup Salim tahun 1980-an" }, { name: "Andree Halim", info: "keluar dari Grup Salim tahun 1998" }, { ref: "Anthony Salim" },
+        { name: "Mira Salim", spouse: { name: "Franciscus Welirang", info: "direktur Indofood" } } ] }
     },
     {
       name: "Keluarga Sampoerna",
@@ -822,28 +1017,29 @@ window.TIMELINE = {
     {
       name: "Keluarga Widjaja (Sinar Mas)",
       tree: { ref: "Eka Tjipta Widjaja", children: [
-        { name: "Teguh Ganda Wijaya", info: "pernah memimpin Asia Pulp & Paper" }, { name: "Indra Widjaja", info: "keuangan dan pulp-kertas" },
+        { name: "Teguh Ganda Widjaja", info: "pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "keuangan dan pulp-kertas" },
         { name: "Muktar Widjaja", info: "properti, Sinar Mas Land" }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" } ] }
     },
     {
       name: "Keluarga Wonowidjojo (Gudang Garam)",
-      tree: { ref: "Surya Wonowidjojo", children: [ { ref: "Rachman Halim" }, { ref: "Susilo Wonowidjojo" } ] }
+      tree: { ref: "Surya Wonowidjojo", spouse: { name: "Tan Siok Tjien", years: "w. 2020" }, children: [ { ref: "Rachman Halim" }, { ref: "Susilo Wonowidjojo" },
+        { name: "Sumarto Wonowidjojo" }, { name: "Sigid Sumargo Wonowidjojo" }, { name: "Juni Setiawati Wonowidjojo" }, { name: "Wurniati Wonowidjojo" } ] }
     },
     {
       name: "Keluarga Riady (Lippo)",
       tree: { ref: "Mochtar Riady", children: [ { ref: "James Riady" }, { name: "Stephen Riady", info: "Lippo di Hong Kong dan Singapura" },
-        { name: "Rosy Riady", spouse: { ref: "Dato Sri Tahir" } } ] }
+        { name: "Rosy Riady", spouse: { ref: "Dato Sri Tahir" }, children: [ { name: "Jonathan Tahir", info: "Mayapada Group" } ] } ] }
     },
     {
       name: "Keluarga Soeryadjaya (Astra)",
       tree: { ref: "William Soeryadjaya", spouse: { name: "Lily Anwar" }, children: [
-        { name: "Edward Soeryadjaya", info: "pemilik Bank Summa" }, { ref: "Edwin Soeryadjaya" } ] }
+        { name: "Edward Soeryadjaya", info: "pemilik Bank Summa" }, { ref: "Edwin Soeryadjaya" }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] }
     },
     {
       name: "Keluarga Bakrie",
       tree: { ref: "Achmad Bakrie", children: [
         { ref: "Aburizal Bakrie", children: [ { name: "Anindya Bakrie", info: "Ketua Umum Kadin" } ] },
-        { name: "Nirwan Bakrie" }, { name: "Indra Bakrie" } ] }
+        { name: "Roosmania Odi Bakrie" }, { name: "Nirwan Dermawan Bakrie" }, { name: "Indra Usmansyah Bakrie" } ] }
     },
     {
       name: "Keluarga Ciputra",
@@ -852,6 +1048,11 @@ window.TIMELINE = {
     {
       name: "Keluarga Thohir",
       tree: { name: "Teddy Thohir", info: "pengusaha, mitra Astra", children: [ { ref: "Garibaldi Thohir" }, { name: "Erick Thohir", info: "pengusaha dan politikus" } ] }
+    },
+    {
+      name: "Keluarga Oei (Kian Gwan)",
+      tree: { name: "Oei Tjie Sien", info: "Pendiri Kian Gwan, Semarang 1863",
+        children: [ { ref: "Oei Tiong Ham", children: [ { name: "Oei Hui-lan", info: "istri diplomat Tiongkok Wellington Koo" } ] } ] }
     },
     {
       name: "Keluarga Rockefeller",
