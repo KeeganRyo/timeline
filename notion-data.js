@@ -10,7 +10,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "20f30a6094034d08b310d6b7ab70175a",
@@ -22,7 +23,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf7398801396ced28f18a8cd3d",
@@ -34,7 +36,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf73988017af84f7c58095c9ea",
@@ -46,7 +49,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880188a7cfa80a0aec844",
@@ -58,7 +62,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf7398801eb7c7e6b2434e2695",
@@ -70,7 +75,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf73988022af52f6c651b88934",
@@ -82,7 +88,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf73988025a52dd41a7c3595bf",
@@ -94,7 +101,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf73988030bfc7c1675a4578db",
@@ -106,7 +114,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf7398803593a9dd10acd1666f",
@@ -118,7 +127,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf73988037aafef0d388b082c4",
@@ -130,7 +140,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880388212c16395864ac5",
@@ -142,7 +153,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880488282e6deb1f1e56d",
@@ -154,7 +166,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf7398805a88d7df24b1790c01",
@@ -166,7 +179,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf7398807c8139fc37fca69d82",
@@ -178,7 +192,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf73988088992ce933c9b5eaf7",
@@ -190,7 +205,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf7398808d87d2ed10fc2bcb51",
@@ -202,7 +218,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf7398808e8b46dfadc5bd877a",
@@ -214,7 +231,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf7398809f80ddf4c88113014c",
@@ -226,7 +244,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880a48374d53da9ab5a68",
@@ -238,7 +257,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880ac99f9ddc366723dca",
@@ -250,7 +270,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880b38edbd602a544275b",
@@ -262,7 +283,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880b9b1d7fd23e786ee6d",
@@ -274,7 +296,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880cbb213e90fe4d1621a",
@@ -286,7 +309,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880cc9e25eac110a0d1b3",
@@ -298,7 +322,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880ce932ee3864c02ce29",
@@ -310,7 +335,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880d09d2fe347989b2734",
@@ -322,7 +348,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880d1907ad35be72c5f60",
@@ -334,7 +361,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880dcaf71f9c812915e29",
@@ -346,7 +374,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880dfb201ea1932e4b00a",
@@ -358,7 +387,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880ec8c8dca87b9c547ea",
@@ -370,7 +400,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34756fcf739880fcaef4cc76932198c5",
@@ -382,7 +413,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34856fcf7398801d907ef4b53f386305",
@@ -394,7 +426,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34856fcf739880329a0ff3bc02c35433",
@@ -406,7 +439,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34856fcf7398809f95bddb1dea68d103",
@@ -418,7 +452,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34856fcf739880b298fcebc1ea5387b9",
@@ -430,7 +465,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "34e701f75d3d4dedb256dee8afda29df",
@@ -442,7 +478,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "363ed49ec8394bee8e742845d8128300",
@@ -454,7 +491,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "41776bb5d61040ffb221487d8e113466",
@@ -466,7 +504,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "6dcf7ae26b6e4752a7e0a5c45403aa3b",
@@ -478,7 +517,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "bc40c2a8f49d41cb83339f0fe2ad4e6e",
@@ -490,7 +530,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "bc5a542db04345f998d790ef90a22e86",
@@ -502,7 +543,8 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  },
  {
   "id": "d3455642dde742709a605411677285cf",
@@ -514,6 +556,7 @@ window.NOTION_ROWS = [
   "region": "",
   "field": "",
   "note": "",
-  "personal": false
+  "personal": false,
+  "sources": []
  }
 ];
