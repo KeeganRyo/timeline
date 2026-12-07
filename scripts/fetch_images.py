@@ -20,7 +20,7 @@ WIKI = {
   "Achilles dan Perang Troya": "Trojan War", "Berdirinya Majapahit": "Majapahit",
   "Singapura merdeka": "Proclamation of Singapore", "Gerakan 30 September (G30S/PKI)": "30 September Movement",
   "Supersemar": "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden": "Transition to the New Order",
-  "Soeharto dilantik sebagai Presiden penuh": "New Order (Indonesia)", "Soeharto lengser": "Fall of Suharto",
+  "Soeharto lengser": "Fall of Suharto",
   "Achmad Bakrie": "Achmad Bakrie", "William Soeryadjaya": "William Soeryadjaya", "Surya Wonowidjojo": "Surya Wonowidjojo",
   "Mochtar Riady": "Mochtar Riady", "Bob Hasan": "Bob Hasan", "Ciputra": "Ciputra", "Aburizal Bakrie": "Aburizal Bakrie",
   "Rachman Halim": "Rachman Halim", "Edwin Soeryadjaya": "Edwin Soeryadjaya", "Sukanto Tanoto": "Sukanto Tanoto",
