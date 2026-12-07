@@ -4,7 +4,12 @@
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-  const CATS = { dunia: "Sejarah dunia", indonesia: "Indonesia", bisnis: "Bisnis", personal: "Pribadi" };
+  const GROUPS = [
+    { key: "kind", label: "Jenis", opts: { born: "Kelahiran", died: "Wafat", event: "Peristiwa" } },
+    { key: "region", label: "Wilayah", opts: { indonesia: "Indonesia", asia: "Asia", eropa: "Eropa", amerika: "Amerika" } },
+    { key: "field", label: "Bidang", opts: { politik: "Politik", bisnis: "Bisnis", perang: "Perang & legenda", pribadi: "Pribadi" } }
+  ];
+  const LABEL = Object.assign({}, ...GROUPS.map(g => g.opts));
   const wide = window.matchMedia("(min-width: 980px)");
 
   const now = new Date();
@@ -45,17 +50,17 @@
   for (const p of people) {
     const photo = photoOf(p.name, p.photo);
     items.push({
-      kind: "born", person: p, cat: p.cat, personal: !!p.personal, checked: !!p.checked, photo, face: p.name,
+      kind: "born", person: p, field: p.field, region: p.region, personal: !!p.personal || p.field === "pribadi", checked: !!p.checked, photo, face: p.name,
       title: `${p.name} lahir`, aka: p.aka, date: p.b, approx: p.approx, note: p.note, facts: p.facts || []
     });
     if (p.x) items.push({
-      kind: "died", person: p, cat: p.cat, personal: !!p.personal, checked: !!p.checked, photo, face: p.name,
+      kind: "died", person: p, field: p.field, region: p.region, personal: !!p.personal || p.field === "pribadi", checked: !!p.checked, photo, face: p.name,
       title: `${p.name} wafat`, date: p.x, facts: p.death || []
     });
   }
   for (const e of D.events) {
     items.push({
-      kind: "event", cat: e.cat, personal: !!e.personal || e.cat === "personal", checked: !!e.checked,
+      kind: "event", field: e.field, region: e.region, personal: !!e.personal || e.field === "pribadi", checked: !!e.checked,
       photo: photoOf(e.title, e.photo), face: e.title,
       title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, facts: e.facts || []
     });
@@ -77,7 +82,7 @@
     set(k, v) { try { localStorage.setItem("tl." + k, JSON.stringify(v)); } catch {} }
   };
   const state = {
-    q: "", cats: new Set(Object.keys(CATS)),
+    q: "", f: {},
     personal: store.get("personal", false), asc: store.get("asc", true), era: store.get("era", "modern"),
     year: null, active: null
   };
@@ -199,39 +204,64 @@
     if (ev.key === "ArrowRight") { setYear(state.year + k); ev.preventDefault(); }
     if (ev.key === "ArrowLeft") { setYear(state.year - k); ev.preventDefault(); }
   });
-  chart.addEventListener("click", ev => {
-    const b = ev.target.closest("[data-jump]"); if (!b) return;
-    const it = items.find(i => i.id === b.dataset.jump);
-    if (it && !state.cats.has(it.cat)) { state.cats.add(it.cat); syncChips(); }
-    if (state.q) { state.q = ""; $("#q").value = ""; }
+  const jumpTo = id => {
+    const it = items.find(i => i.id === id);
+    if (it && it.personal && !state.personal) return;
+    if (it && !passes(it)) resetFilters();
+    if (state.q) { state.q = ""; $("#q").value = ""; syncChips(); }
     renderList();
-    const el = document.getElementById(b.dataset.jump);
-    if (el) { el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); setActive(b.dataset.jump); }
+    const el = document.getElementById(id);
+    if (el) { el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); setActive(id); }
+  };
+  chart.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-jump]"); if (b) jumpTo(b.dataset.jump);
   });
   let lastW = 0;
   const ro = new ResizeObserver(() => { if (chart.clientWidth !== lastW) { lastW = chart.clientWidth; drawChart(); } });
   ro.observe(chart);
 
   // ---- controls
-  $("#cats").innerHTML = Object.entries(CATS).map(([k, v]) =>
-    `<button class="chip cat-${k}" type="button" data-cat="${k}" aria-pressed="true"><i></i>${esc(v)}</button>`).join("");
+  const allOf = g => new Set(Object.keys(g.opts));
+  const resetFilters = () => { for (const g of GROUPS) state.f[g.key] = allOf(g); syncChips(); };
+  const passes = it => GROUPS.every(g => state.f[g.key].has(it[g.key]));
+  const filtersEl = $("#filters");
+  filtersEl.innerHTML = GROUPS.map(g => `<div class="fgroup" role="group" aria-label="${g.label}">
+      <span class="flabel">${g.label}</span>
+      <button class="chip all" type="button" data-g="${g.key}" data-v="*">Semua</button>
+      ${Object.entries(g.opts).map(([k, v]) => `<button class="chip ${g.key === "field" ? "cat-" + k : ""}" type="button" data-g="${g.key}" data-v="${k}">${g.key === "field" ? "<i></i>" : ""}${esc(v)}</button>`).join("")}
+    </div>`).join("");
   const syncChips = () => {
-    for (const b of document.querySelectorAll("[data-cat]")) b.setAttribute("aria-pressed", state.cats.has(b.dataset.cat));
-    $('[data-cat="personal"]').hidden = !state.personal;
+    let active = 0;
+    for (const g of GROUPS) {
+      const sel = state.f[g.key], full = sel.size === Object.keys(g.opts).length;
+      if (!full) active++;
+      for (const b of filtersEl.querySelectorAll(`[data-g="${g.key}"]`))
+        b.setAttribute("aria-pressed", b.dataset.v === "*" ? full : !full && sel.has(b.dataset.v));
+    }
+    filtersEl.querySelector('[data-v="pribadi"]').hidden = !state.personal;
+    $("#reset").hidden = !active && !state.q;
   };
-  $("#cats").addEventListener("click", ev => {
-    const b = ev.target.closest("[data-cat]"); if (!b) return;
-    const k = b.dataset.cat;
-    state.cats.has(k) ? state.cats.delete(k) : state.cats.add(k);
+  // first click on a chip shows only that option; further clicks add or remove options
+  filtersEl.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-g]"); if (!b) return;
+    const g = GROUPS.find(x => x.key === b.dataset.g), sel = state.f[g.key], v = b.dataset.v;
+    const full = sel.size === Object.keys(g.opts).length;
+    if (v === "*") state.f[g.key] = allOf(g);
+    else if (full) state.f[g.key] = new Set([v]);
+    else { sel.has(v) ? sel.delete(v) : sel.add(v); if (!sel.size) state.f[g.key] = allOf(g); }
     syncChips(); renderList();
   });
+  $("#reset").addEventListener("click", () => { state.q = ""; $("#q").value = ""; resetFilters(); renderList(); });
+  for (const g of GROUPS) state.f[g.key] = allOf(g);
   const personalBox = $("#personal");
   personalBox.checked = state.personal;
   personalBox.addEventListener("change", () => {
     state.personal = personalBox.checked; store.set("personal", state.personal);
+    const fs = state.f.field;
+    if (!state.personal && fs.size === 1 && fs.has("pribadi")) state.f.field = allOf(GROUPS[2]);
     syncChips(); renderStats(); drawChart(); renderList();
   });
-  $("#q").addEventListener("input", ev => { state.q = ev.target.value.trim().toLowerCase(); renderList(); });
+  $("#q").addEventListener("input", ev => { state.q = ev.target.value.trim().toLowerCase(); syncChips(); renderList(); });
   const orderBtn = $("#order");
   const syncOrder = () => { orderBtn.textContent = state.asc ? "Terlama dulu" : "Terbaru dulu"; };
   orderBtn.addEventListener("click", () => { state.asc = !state.asc; store.set("asc", state.asc); syncOrder(); renderList(); });
@@ -249,12 +279,13 @@
     ? `<ul class="facts">${it.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`
     : it.kind === "died" ? "" : `<p class="empty">Belum ada catatan.</p>`;
   const tagsHtml = it => `<div class="tags">
-      <span class="tag cat-${esc(it.cat)}"><i></i>${esc(CATS[it.cat] || it.cat)}</span>
+      <span class="tag cat-${esc(it.field)}"><i></i>${esc(LABEL[it.field] || it.field)}</span>
+      <span class="tag">${esc(LABEL[it.region] || it.region)}</span>
       <span class="tag">${kindLabel(it)}</span>
       ${it.checked ? "" : `<span class="tag draft">draf</span>`}
     </div>`;
 
-  const itemHtml = it => `<li class="item ${it.kind} cat-${esc(it.cat)}" id="${it.id}" tabindex="0">
+  const itemHtml = it => `<li class="item ${it.kind} cat-${esc(it.field)}" id="${it.id}" tabindex="0">
       <div class="when">${esc(fmtWhen(it))}${it.note ? `<small>${esc(it.note)}</small>` : ""}</div>
       <span class="dot" aria-hidden="true"></span>
       <div class="body">
@@ -316,14 +347,14 @@
 
   const renderList = () => {
     const shown = items
-      .filter(it => (state.personal || !it.personal) && state.cats.has(it.cat) && (!state.q || it.text.includes(state.q)))
+      .filter(it => (state.personal || !it.personal) && passes(it) && (!state.q || it.text.includes(state.q)))
       .sort((a, b) => (state.asc ? a.t - b.t : b.t - a.t));
     const total = visibleAll().length;
     $("#count").textContent = shown.length === total ? `Menampilkan semua ${total} kejadian.` : `Menampilkan ${shown.length} dari ${total} kejadian.`;
     io.disconnect();
     if (!shown.length) {
       tl.classList.remove("live");
-      tl.innerHTML = `<li class="none">Tidak ada kejadian yang cocok. Coba kata kunci lain atau nyalakan kategori lain.</li>`;
+      tl.innerHTML = `<li class="none">Tidak ada kejadian yang cocok dengan filter ini. Coba kata kunci lain atau pilih "Semua".</li>`;
       state.active = null; renderPanel(null);
       return;
     }
@@ -346,6 +377,28 @@
     for (const el of tl.querySelectorAll(".item")) io.observe(el);
   };
   wide.addEventListener("change", () => { const a = state.active; state.active = null; setActive(a); });
+
+  // ---- family trees
+  const byName = Object.fromEntries(people.map(p => [p.name, p]));
+  const famNode = n => {
+    const p = n.ref ? byName[n.ref] : null;
+    const it = p ? bornItem(p) : { photo: null, face: n.name || "?", kind: "born" };
+    const name = p ? p.name : n.name;
+    const years = p ? `${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}` : n.years || "";
+    const info = n.info || (p && p.aka) || "";
+    const inner = `${avatar(it, 52)}<span class="fn">${esc(name)}</span>${years ? `<span class="fy">${esc(years)}</span>` : ""}${info ? `<span class="fi">${esc(info)}</span>` : ""}`;
+    return p ? `<button class="person linked" type="button" data-jump="${it.id}" title="Lihat kisah ${esc(name)}">${inner}</button>` : `<div class="person">${inner}</div>`;
+  };
+  const famTree = n => `<li><div class="couple">${famNode(n)}${n.spouse ? `<span class="amp" aria-label="menikah dengan">&amp;</span>${famNode(n.spouse)}` : ""}</div>${
+    n.children && n.children.length ? `<ul>${n.children.map(famTree).join("")}</ul>` : ""}</li>`;
+  $("#families").innerHTML = (D.families || []).map(f => `<article class="fam">
+      <h3>${esc(f.name)}</h3>
+      <div class="tree"><ul>${famTree(f.tree)}</ul></div>
+    </article>`).join("");
+  $("#families").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-jump]"); if (!b) return;
+    jumpTo(b.dataset.jump);
+  });
 
   // ---- photo credits
   $("#credits").innerHTML = Object.entries(IMG).map(([k, v]) =>

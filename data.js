@@ -10,19 +10,23 @@
     end: "..."       untuk rentang waktu
     note: "..."      catatan kecil di bawah tanggal
     checked: true    fakta sudah dicek (label "draf" hilang)
-    personal: true   hanya tampil kalau "Tampilkan catatan pribadi" dinyalakan
+    personal: true   hanya tampil kalau "Catatan pribadi" dinyalakan
+    photo: "images/x.jpg"  foto sendiri (kalau tidak ada, dicari di images/manifest.js)
 
-  Kategori: "dunia", "indonesia", "bisnis", "personal"
+  region: "indonesia", "asia", "eropa", "amerika"
+  field:  "politik", "bisnis", "perang", "pribadi"
 
   people: tokoh, otomatis jadi kejadian "lahir" dan "wafat" + batang rentang hidup.
     facts  -> tampil di kartu kelahiran
     death  -> tampil di kartu wafat
   events: kejadian yang bukan kelahiran/kematian.
+  families: silsilah. ref = nama tokoh di people (foto & tahun diambil otomatis);
+    tanpa ref isi name, years, info sendiri. children = anak, spouse = pasangan.
 */
 window.TIMELINE = {
   people: [
     {
-      name: "Alexander Agung", cat: "dunia",
+      name: "Alexander Agung", region: "eropa", field: "politik",
       born: "-356-07-20", died: "-323-06-10",
       note: "Sumber kuno menyebut 20 atau 21 Juli.",
       facts: [
@@ -36,7 +40,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Julius Caesar", cat: "dunia",
+      name: "Julius Caesar", region: "eropa", field: "politik",
       born: "-100-07-12", died: "-44-03-15",
       note: "Sumber menyebut 12 atau 13 Juli.",
       facts: [
@@ -49,7 +53,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Genghis Khan", cat: "dunia",
+      name: "Genghis Khan", region: "asia", field: "politik",
       born: "1162", approx: true, died: "1227-08-18",
       note: "Tahun lahir perkiraan; sumber menyebut antara 1155 dan 1167.",
       facts: [
@@ -62,7 +66,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Napoleon Bonaparte", cat: "dunia",
+      name: "Napoleon Bonaparte", region: "eropa", field: "politik",
       born: "1769-08-15", died: "1821-05-05",
       facts: [
         "Lahir di Korsika, setahun setelah pulau itu diserahkan Genoa kepada Prancis.",
@@ -74,7 +78,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "John D. Rockefeller Sr.", cat: "bisnis",
+      name: "John D. Rockefeller Sr.", region: "amerika", field: "bisnis",
       born: "1839-07-08", died: "1937-05-23",
       facts: [
         "Mendirikan Standard Oil tahun 1870; pada puncaknya perusahaan ini menguasai sekitar 90% pengilangan minyak di AS.",
@@ -85,7 +89,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "John D. Rockefeller Jr.", cat: "bisnis",
+      name: "John D. Rockefeller Jr.", region: "amerika", field: "bisnis",
       born: "1874-01-29", died: "1960-05-11",
       facts: [
         "Anak laki-laki satu-satunya Rockefeller Sr.",
@@ -96,7 +100,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Adolf Hitler", cat: "dunia",
+      name: "Adolf Hitler", region: "eropa", field: "politik",
       born: "1889-04-20", died: "1945-04-30",
       facts: [
         "Lahir di Braunau am Inn, Austria; baru menjadi warga negara Jerman tahun 1932.",
@@ -107,7 +111,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Mao Zedong", cat: "dunia",
+      name: "Mao Zedong", region: "asia", field: "politik",
       born: "1893-12-26", died: "1976-09-09",
       facts: [
         "Memimpin Long March (1934–1935) dan memproklamasikan Republik Rakyat Tiongkok pada 1 Oktober 1949.",
@@ -118,7 +122,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Sudono Salim", aka: "Liem Sioe Liong", cat: "bisnis",
+      name: "Sudono Salim", aka: "Liem Sioe Liong", region: "indonesia", field: "bisnis",
       born: "1916-07-16", died: "2012-06-10",
       note: "Sumber berbeda-beda soal tanggal lahirnya.",
       facts: [
@@ -129,7 +133,7 @@ window.TIMELINE = {
       death: ["Wafat di Singapura."]
     },
     {
-      name: "Eka Tjipta Widjaja", aka: "Oei Ek Tjhong", cat: "bisnis",
+      name: "Eka Tjipta Widjaja", aka: "Oei Ek Tjhong", region: "indonesia", field: "bisnis",
       born: "1921-02-27", died: "2019-01-26",
       note: "Sumber berbeda-beda soal tanggal lahirnya.",
       facts: [
@@ -140,7 +144,7 @@ window.TIMELINE = {
       death: []
     },
     {
-      name: "Soeharto", cat: "indonesia",
+      name: "Soeharto", region: "indonesia", field: "politik",
       born: "1921-06-08", died: "2008-01-27",
       facts: [
         "Lahir di Kemusuk, Yogyakarta.",
@@ -150,7 +154,7 @@ window.TIMELINE = {
       death: ["Wafat di Jakarta dan dimakamkan di Astana Giribangun, Karanganyar."]
     },
     {
-      name: "Lee Kuan Yew", cat: "dunia",
+      name: "Lee Kuan Yew", region: "asia", field: "politik",
       born: "1923-09-16", died: "2015-03-23",
       facts: [
         "Perdana Menteri pertama Singapura, menjabat 31 tahun (1959–1990).",
@@ -159,7 +163,7 @@ window.TIMELINE = {
       death: ["Wafat beberapa bulan sebelum Singapura merayakan 50 tahun kemerdekaan (SG50)."]
     },
     {
-      name: "Michael Hartono", aka: "Oei Hwie Siang", cat: "bisnis",
+      name: "Michael Hartono", aka: "Oei Hwie Siang", region: "indonesia", field: "bisnis",
       born: "1939-10-02", died: "2026-03-19",
       facts: [
         "Bersama adiknya, Budi, memimpin Djarum dan menjadi pemegang saham pengendali BCA.",
@@ -170,7 +174,7 @@ window.TIMELINE = {
       note: "Tanggal wafat dari catatan Notion; belum diverifikasi."
     },
     {
-      name: "Budi Hartono", aka: "Oei Hwie Tjhong", cat: "bisnis",
+      name: "Budi Hartono", aka: "Oei Hwie Tjhong", region: "indonesia", field: "bisnis",
       born: "1941-04-28",
       facts: [
         "Djarum didirikan ayahnya, Oei Wie Gwan, di Kudus tahun 1951; setelah pabriknya terbakar dan sang ayah wafat (1963), Budi dan Michael membangunnya kembali.",
@@ -178,7 +182,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Prajogo Pangestu", aka: "Phang Djoen Phen", cat: "bisnis",
+      name: "Prajogo Pangestu", aka: "Phang Djoen Phen", region: "indonesia", field: "bisnis",
       born: "1944-05-13",
       facts: [
         "Lahir di Kalimantan Barat dan pernah menjadi sopir angkot sebelum terjun ke bisnis kayu.",
@@ -186,7 +190,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Putera Sampoerna", cat: "bisnis",
+      name: "Putera Sampoerna", region: "indonesia", field: "bisnis",
       born: "1947-10-13",
       facts: [
         "Generasi ketiga keluarga Sampoerna; HM Sampoerna didirikan kakeknya, Liem Seeng Tee, di Surabaya tahun 1913.",
@@ -194,7 +198,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Low Tuck Kwong", cat: "bisnis",
+      name: "Low Tuck Kwong", region: "indonesia", field: "bisnis",
       born: "1948-04-17",
       facts: [
         "Lahir di Singapura dan menjadi WNI tahun 1992.",
@@ -202,7 +206,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Anthony Salim", cat: "bisnis",
+      name: "Anthony Salim", region: "indonesia", field: "bisnis",
       born: "1949-10-25",
       facts: [
         "Putra Sudono Salim yang meneruskan kepemimpinan Salim Group.",
@@ -210,7 +214,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Aguan", aka: "Sugianto Kusuma", cat: "bisnis",
+      name: "Aguan", aka: "Sugianto Kusuma", region: "indonesia", field: "bisnis",
       born: "1951-01-10",
       note: "Tanggal lahir dari catatan Notion.",
       facts: [
@@ -219,7 +223,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Prabowo Subianto", cat: "indonesia",
+      name: "Prabowo Subianto", region: "indonesia", field: "politik",
       born: "1951-10-17",
       facts: [
         "Putra ekonom Sumitro Djojohadikusumo dan kakak Hashim Djojohadikusumo.",
@@ -228,7 +232,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Hashim Djojohadikusumo", cat: "bisnis",
+      name: "Hashim Djojohadikusumo", region: "indonesia", field: "bisnis",
       born: "1954-06-05",
       facts: [
         "Adik Prabowo dan pemilik Arsari Group.",
@@ -236,7 +240,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Tomy Winata", aka: "Oe Suat Hong", cat: "bisnis",
+      name: "Tomy Winata", aka: "Oe Suat Hong", region: "indonesia", field: "bisnis",
       born: "1958-07-23",
       facts: [
         "Lahir di Pontianak, Kalimantan Barat.",
@@ -244,7 +248,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Mum", cat: "personal", personal: true, checked: true,
+      name: "Mum", region: "indonesia", field: "pribadi", personal: true, checked: true,
       born: "1979-04-23",
       facts: []
     }
@@ -252,7 +256,7 @@ window.TIMELINE = {
 
   events: [
     {
-      title: "Achilles dan Perang Troya", cat: "dunia",
+      title: "Achilles dan Perang Troya", region: "eropa", field: "perang",
       date: "-1250", end: "-1180", approx: true,
       note: "Kisah legenda; tahunnya perkiraan para sejarawan.",
       facts: [
@@ -262,7 +266,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Berdirinya Majapahit", cat: "indonesia",
+      title: "Berdirinya Majapahit", region: "indonesia", field: "politik",
       date: "1293-11-10",
       note: "Tanggal tradisional penobatan Raden Wijaya.",
       facts: [
@@ -272,7 +276,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Singapura merdeka", cat: "dunia",
+      title: "Singapura merdeka", region: "asia", field: "politik",
       date: "1965-08-09",
       facts: [
         "Singapura bergabung dengan Malaysia tahun 1963, lalu dikeluarkan dua tahun kemudian.",
@@ -280,7 +284,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Gerakan 30 September (G30S/PKI)", cat: "indonesia",
+      title: "Gerakan 30 September (G30S/PKI)", region: "indonesia", field: "politik",
       date: "1965-09-30",
       facts: [
         "Pada malam 30 September menuju 1 Oktober, enam jenderal dan Lettu Pierre Tendean diculik dan dibunuh; jasad mereka ditemukan di Lubang Buaya.",
@@ -289,7 +293,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Supersemar", cat: "indonesia",
+      title: "Supersemar", region: "indonesia", field: "politik",
       date: "1966-03-11",
       facts: [
         "Surat Perintah Sebelas Maret dari Presiden Sukarno memberi Soeharto wewenang memulihkan keamanan.",
@@ -298,27 +302,70 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Soeharto dilantik sebagai Pejabat Presiden", cat: "indonesia",
+      title: "Soeharto dilantik sebagai Pejabat Presiden", region: "indonesia", field: "politik",
       date: "1967-03-12",
       facts: [
         "Sidang Istimewa MPRS mencabut kekuasaan Sukarno dan mengangkat Soeharto sebagai Pejabat Presiden."
       ]
     },
     {
-      title: "Soeharto dilantik sebagai Presiden penuh", cat: "indonesia",
+      title: "Soeharto dilantik sebagai Presiden penuh", region: "indonesia", field: "politik",
       date: "1968-03-27",
       facts: [
         "Setelah ini Soeharto dipilih kembali oleh MPR enam kali berturut-turut, hingga tahun 1998."
       ]
     },
     {
-      title: "Soeharto lengser", cat: "indonesia",
+      title: "Soeharto lengser", region: "indonesia", field: "politik",
       date: "1998-05-21",
       facts: [
         "Mundur setelah lebih dari 30 tahun berkuasa, di tengah krisis moneter dan Kerusuhan Mei 1998.",
         "Rupiah anjlok dari sekitar Rp2.400 per dolar AS pada pertengahan 1997 menjadi di atas Rp16.000 pada pertengahan 1998.",
         "Wakil Presiden B.J. Habibie dilantik menjadi presiden pada hari yang sama."
       ]
+    }
+  ],
+
+  families: [
+    {
+      name: "Keluarga Soeharto",
+      tree: { ref: "Soeharto", spouse: { name: "Tien Soeharto", years: "1923–1996", info: "Siti Hartinah" },
+        children: [ { name: "Titiek Soeharto", years: "l. 1959", info: "Siti Hediati Hariyadi, salah satu dari enam anak", spouse: { ref: "Prabowo Subianto" } } ] }
+    },
+    {
+      name: "Keluarga Djojohadikusumo",
+      tree: { name: "Sumitro Djojohadikusumo", years: "1917–2001", info: "Ekonom, menteri di era Sukarno dan Soeharto",
+        children: [ { ref: "Prabowo Subianto", spouse: { name: "Titiek Soeharto", info: "putri Soeharto" } }, { ref: "Hashim Djojohadikusumo" } ] }
+    },
+    {
+      name: "Keluarga Hartono (Djarum)",
+      tree: { name: "Oei Wie Gwan", years: "w. 1963", info: "Pendiri Djarum di Kudus, 1951",
+        children: [ { ref: "Michael Hartono" }, { ref: "Budi Hartono" } ] }
+    },
+    {
+      name: "Keluarga Salim",
+      tree: { ref: "Sudono Salim", children: [ { ref: "Anthony Salim" } ] }
+    },
+    {
+      name: "Keluarga Sampoerna",
+      tree: { name: "Liem Seeng Tee", info: "Pendiri HM Sampoerna, Surabaya 1913",
+        children: [ { name: "Aga Sampoerna", info: "Liem Swie Ling", children: [ { ref: "Putera Sampoerna" } ] } ] }
+    },
+    {
+      name: "Keluarga Rockefeller",
+      tree: { ref: "John D. Rockefeller Sr.", children: [ { ref: "John D. Rockefeller Jr." } ] }
+    },
+    {
+      name: "Keluarga Bonaparte",
+      tree: { name: "Carlo Buonaparte", years: "1746–1785",
+        children: [ { ref: "Napoleon Bonaparte" },
+          { name: "Louis Bonaparte", info: "Raja Belanda 1806–1810", children: [ { name: "Napoleon III", info: "Kaisar Prancis 1852–1870" } ] } ] }
+    },
+    {
+      name: "Keluarga Genghis Khan",
+      tree: { ref: "Genghis Khan",
+        children: [ { name: "Tolui", info: "putra bungsu",
+          children: [ { name: "Kubilai Khan", info: "Pendiri Dinasti Yuan; mengirim pasukan ke Jawa 1292–1293" } ] } ] }
     }
   ]
 };
