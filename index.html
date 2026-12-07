@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -29,11 +29,30 @@
     <dl class="stats" id="stats"></dl>
   </div>
   <nav class="wrap nav" aria-label="Bagian">
+    <a href="#hari-ini">Hari ini</a>
     <a href="#rentang">Rentang hidup</a>
     <a href="#linimasa">Linimasa</a>
     <a href="#silsilah">Silsilah keluarga</a>
   </nav>
 </header>
+
+<section class="band daily" id="hari-ini">
+  <div class="wrap dgrid">
+    <div>
+      <h2 class="sec">Hari ini dalam sejarah</h2>
+      <p class="dday" id="dday"></p>
+      <div id="today"></div>
+    </div>
+    <div>
+      <div class="dhead">
+        <h2 class="sec">Tahukah kamu?</h2>
+        <button id="shuffle" class="btn" type="button">Acak lagi</button>
+      </div>
+      <p class="dday" id="tcount"></p>
+      <div class="trivia" id="trivia"></div>
+    </div>
+  </div>
+</section>
 
 <section class="band life" id="rentang" aria-labelledby="life-h">
   <div class="wrap">
@@ -88,9 +107,9 @@
   </div>
 </footer>
 
-<script src="data.js?v=4"></script>
-<script src="images/manifest.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="images/manifest.js?v=5"></script>
+<script src="app.js?v=5"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try {
