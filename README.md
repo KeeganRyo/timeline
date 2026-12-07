@@ -27,6 +27,13 @@ Semua data ada di `data.js`; format lengkapnya dijelaskan di bagian atas file it
 - Filter linimasa dibagi tiga kelompok: **Jenis** (Kelahiran, Wafat, Peristiwa), **Wilayah** (Indonesia, Asia, Eropa, Amerika), dan **Bidang** (Politik, Bisnis, Perang & legenda). Klik satu pilihan untuk menampilkan itu saja, klik pilihan lain untuk menambahkannya.
 - **Silsilah keluarga** diatur di bagian `families` pada `data.js`.
 
+## Koleksi, mode cerita, peta, cek fakta
+
+- Koleksi diatur di `collections` dalam `data.js` (daftar tokoh, peristiwa, atau `match`).
+- Mode cerita memutar kejadian yang sedang tampil, satu per layar (panah kiri/kanan atau geser).
+- Peta memakai `places` di `data.js`, kuncinya judul kejadian. Lokasi yang ditulis Claude masih draf.
+- Filter "Cek fakta" memisahkan fakta yang sudah dicek (`checked: true`) dan draf. Tautan sumber: `sources` di `data.js` atau kolom **Sumber** di Notion.
+
 ## Foto
 
 `python3 scripts/fetch_images.py` mengunduh foto berlisensi bebas dari Wikimedia Commons ke `images/` dan mencatat kreditnya di `images/manifest.js`. Untuk foto sendiri, tambahkan `photo: "images/nama-file.jpg"` di entri tokoh.

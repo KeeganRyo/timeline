@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -30,8 +31,10 @@
   </div>
   <nav class="wrap nav" aria-label="Bagian">
     <a href="#hari-ini">Hari ini</a>
+    <a href="#koleksi">Koleksi</a>
     <a href="#rentang">Rentang hidup</a>
     <a href="#linimasa">Linimasa</a>
+    <a href="#peta">Peta</a>
     <a href="#silsilah">Silsilah keluarga</a>
     <a href="#kuis">Kuis</a>
   </nav>
@@ -52,6 +55,14 @@
       <p class="dday" id="tcount"></p>
       <div class="trivia" id="trivia"></div>
     </div>
+  </div>
+</section>
+
+<section class="band cols" id="koleksi" aria-labelledby="col-h">
+  <div class="wrap">
+    <h2 class="sec" id="col-h">Koleksi</h2>
+    <p class="intro">Kumpulan kejadian dengan satu tema. Putar sebagai cerita, satu kejadian per layar, atau tampilkan saja di linimasa.</p>
+    <div class="colgrid" id="collections"></div>
   </div>
 </section>
 
@@ -79,9 +90,11 @@
         <div class="toggles">
           <label class="switch"><input id="personal" type="checkbox"><span>Catatan pribadi</span></label>
           <button id="order" class="btn" type="button">Terlama dulu</button>
+          <button id="storybtn" class="btn dark" type="button">Mode cerita</button>
           <button id="reset" class="btn link" type="button" hidden>Hapus filter</button>
         </div>
       </div>
+      <p class="colchip" id="colchip" hidden></p>
       <div class="filters" id="filters"></div>
     </div>
     <p class="count" id="count"></p>
@@ -91,6 +104,15 @@
     </div>
   </div>
 </main>
+
+<section class="band mapband" id="peta" aria-labelledby="map-h">
+  <div class="wrap">
+    <h2 class="sec" id="map-h">Peta</h2>
+    <p class="intro" id="mapnote"></p>
+    <div class="map" id="map" role="region" aria-label="Peta lokasi kejadian"></div>
+    <p class="hint">Klik penanda untuk melihat kejadian di tempat itu. Lokasi yang ditulis Claude masih draf.</p>
+  </div>
+</section>
 
 <section class="band fams" id="silsilah" aria-labelledby="fam-h">
   <div class="wrap">
@@ -112,19 +134,21 @@
 </section>
 
 <div class="sheet" id="profile" hidden></div>
+<div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="Mode cerita" hidden></div>
 
 <footer class="band foot">
   <div class="wrap">
-    <p>Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek.</p>
+    <p>Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek; filter "Cek fakta" menampilkan mana yang sudah dan belum. Peta: &copy; OpenStreetMap, CARTO; Leaflet.</p>
     <p>Untuk menambah atau mengoreksi kejadian, ubah <code>data.js</code>. Foto dari Wikimedia Commons; tokoh tanpa foto berlisensi bebas ditampilkan dengan inisial.</p>
     <details class="credits"><summary>Kredit foto</summary><ul id="credits"></ul></details>
   </div>
 </footer>
 
-<script src="data.js?v=6"></script>
-<script src="images/manifest.js?v=6"></script>
-<script src="notion-data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="images/manifest.js?v=7"></script>
+<script src="notion-data.js?v=7"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js?v=7"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try {

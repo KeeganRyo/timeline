@@ -62,10 +62,11 @@
         let p = D.people.find(x => norm(x.name) === norm(name) || norm(x.aka) === norm(name));
         if (!p) { p = { name, region, field, personal, checked: true, facts: [], death: [], fromNotion: true }; D.people.push(p); }
         if (mb && !p.born) { p.born = r.date; p.approx = r.approx; if (r.note) p.note = r.note; p.facts = (p.facts || []).concat(r.facts); }
+        if (r.sources && r.sources.length) p.sources = (p.sources || []).concat(r.sources);
         else if (md && !p.died) { p.died = r.date; p.death = (p.death || []).concat(r.facts); }
         else pending.push(r);
       } else pending.push(r);
-      for (const q of pending.splice(0)) D.events.push({ title: q.title, date: q.date, end: q.end, approx: q.approx, note: q.note, facts: q.facts,
+      for (const q of pending.splice(0)) D.events.push({ title: q.title, date: q.date, end: q.end, approx: q.approx, note: q.note, facts: q.facts, sources: q.sources || [],
         region: RG[q.region] || "lain", field: FD[q.field] || "lain", personal: q.personal || q.field === "Pribadi", checked: true });
     }
     // a death recorded without a birth stays a plain event
@@ -87,23 +88,25 @@
     const photo = photoOf(p.name, p.photo);
     items.push({
       kind: "born", person: p, field: p.field, region: p.region, personal: !!p.personal || p.field === "pribadi", checked: !!p.checked, photo, face: p.name,
-      title: `${p.name} lahir`, aka: p.aka, date: p.b, approx: p.approx, note: p.note, facts: p.facts || []
+      sources: p.sources || [], title: `${p.name} lahir`, aka: p.aka, date: p.b, approx: p.approx, note: p.note, facts: p.facts || []
     });
     if (p.x) items.push({
       kind: "died", person: p, field: p.field, region: p.region, personal: !!p.personal || p.field === "pribadi", checked: !!p.checked, photo, face: p.name,
-      title: `${p.name} wafat`, date: p.x, facts: p.death || []
+      sources: p.sources || [], title: `${p.name} wafat`, date: p.x, facts: p.death || []
     });
   }
   for (const e of D.events) {
     items.push({
       kind: "event", field: e.field, region: e.region, personal: !!e.personal || e.field === "pribadi", checked: !!e.checked,
-      photo: photoOf(e.title, e.photo), face: e.title,
+      photo: photoOf(e.title, e.photo), face: e.title, sources: e.sources || [],
       title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, facts: e.facts || []
     });
   }
   items.forEach((it, i) => {
     it.id = "k" + i;
     it.t = dec(it.date);
+    it.status = it.checked ? "checked" : "draft";
+    it.place = (D.places || {})[it.title] || null;
     it.text = [it.title, it.aka, ...it.facts].join(" ").toLowerCase();
     const y = it.date.y;
     it.century = "c" + (y > 0 ? Math.ceil(y / 100) : -Math.ceil(-y / 100));
@@ -111,6 +114,7 @@
   {
     const cs = [...new Set(items.map(it => it.century))].sort((a, b) => +a.slice(1) - +b.slice(1));
     GROUPS.push({ key: "century", label: "Abad", opts: Object.fromEntries(cs.map(c => { const n = +c.slice(1); return [c, n < 0 ? `${-n} SM` : `${n}`]; })) });
+    GROUPS.push({ key: "status", label: "Cek fakta", opts: { checked: "Sudah dicek", draft: "Draf" } });
   }
 
   // size in px gives a round face; a class name gives a face sized by CSS
@@ -128,8 +132,9 @@
   const state = {
     q: "", f: {},
     personal: store.get("personal", false), asc: store.get("asc", true), era: store.get("era", "modern"),
-    year: null, active: null
+    year: null, active: null, col: null
   };
+  const hooks = [];
   const visibleAll = () => items.filter(it => state.personal || !it.personal);
 
   // ---- header
@@ -266,8 +271,8 @@
 
   // ---- controls
   const allOf = g => new Set(Object.keys(g.opts));
-  const resetFilters = () => { for (const g of GROUPS) state.f[g.key] = allOf(g); syncChips(); };
-  const passes = it => GROUPS.every(g => state.f[g.key].has(it[g.key]));
+  const resetFilters = () => { for (const g of GROUPS) state.f[g.key] = allOf(g); state.col = null; syncChips(); };
+  const passes = it => GROUPS.every(g => state.f[g.key].has(it[g.key])) && (!state.col || state.col.set.has(it));
   const filtersEl = $("#filters");
   filtersEl.innerHTML = GROUPS.map(g => `<div class="fgroup" role="group" aria-label="${g.label}">
       <span class="flabel">${g.label}</span>
@@ -283,7 +288,10 @@
         b.setAttribute("aria-pressed", b.dataset.v === "*" ? full : !full && sel.has(b.dataset.v));
     }
     filtersEl.querySelector('[data-v="pribadi"]').hidden = !state.personal;
-    $("#reset").hidden = !active && !state.q;
+    $("#reset").hidden = !active && !state.q && !state.col;
+    const cc = $("#colchip");
+    cc.hidden = !state.col;
+    if (state.col) cc.innerHTML = `Koleksi: <b>${esc(state.col.title)}</b> <button type="button" class="x" aria-label="Lepas koleksi">×</button>`;
   };
   // first click on a chip shows only that option; further clicks add or remove options
   filtersEl.addEventListener("click", ev => {
@@ -295,6 +303,7 @@
     else { sel.has(v) ? sel.delete(v) : sel.add(v); if (!sel.size) state.f[g.key] = allOf(g); }
     syncChips(); renderList();
   });
+  $("#colchip").addEventListener("click", ev => { if (ev.target.closest(".x")) { state.col = null; syncChips(); renderList(); } });
   $("#reset").addEventListener("click", () => { state.q = ""; $("#q").value = ""; resetFilters(); renderList(); });
   for (const g of GROUPS) state.f[g.key] = allOf(g);
   const personalBox = $("#personal");
@@ -303,7 +312,7 @@
     state.personal = personalBox.checked; store.set("personal", state.personal);
     const fs = state.f.field;
     if (!state.personal && fs.size === 1 && fs.has("pribadi")) state.f.field = allOf(GROUPS[2]);
-    syncChips(); renderStats(); drawChart(); renderList(); renderDaily();
+    syncChips(); renderStats(); drawChart(); renderList(); renderDaily(); renderCollections();
   });
   $("#q").addEventListener("input", ev => { state.q = ev.target.value.trim().toLowerCase(); syncChips(); renderList(); });
   const orderBtn = $("#order");
@@ -322,6 +331,9 @@
   const factsHtml = it => it.facts.length
     ? `<ul class="facts">${it.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`
     : it.kind === "died" ? "" : `<p class="empty">Belum ada catatan.</p>`;
+  const wikiQ = it => `https://id.wikipedia.org/w/index.php?search=${encodeURIComponent(it.person ? it.person.name : it.title)}`;
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+  const srcHtml = it => `<p class="src">${it.checked ? "Sudah dicek" : "Draf, belum dicek"}${it.sources.length ? ". Sumber: " + it.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join(", ") : ""}. <a href="${wikiQ(it)}" target="_blank" rel="noopener">Cek di Wikipedia</a></p>`;
   const tagsHtml = it => `<div class="tags">
       <span class="tag cat-${esc(it.field)}"><i></i>${esc(LABEL[it.field] || it.field)}</span>
       <span class="tag">${esc(LABEL[it.region] || it.region)}</span>
@@ -357,7 +369,9 @@
       ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
       ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
       ${factsHtml(it)}
+      ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
       ${tagsHtml(it)}
+      ${srcHtml(it)}
       ${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}
     </article>`;
   };
@@ -399,10 +413,12 @@
   });
   window.addEventListener("scroll", () => { hoverLock = 0; }, { passive: true });
 
-  const renderList = () => {
-    const shown = items
-      .filter(it => (state.personal || !it.personal) && passes(it) && (!state.q || it.text.includes(state.q)))
-      .sort((a, b) => (state.asc ? a.t - b.t : b.t - a.t));
+  const shownItems = () => items
+    .filter(it => (state.personal || !it.personal) && passes(it) && (!state.q || it.text.includes(state.q)))
+    .sort((a, b) => (state.asc ? a.t - b.t : b.t - a.t));
+  const renderList = () => { renderListInner(); hooks.forEach(f => f()); };
+  const renderListInner = () => {
+    const shown = shownItems();
     const total = visibleAll().length;
     $("#count").textContent = shown.length === total ? `Menampilkan semua ${total} kejadian.` : `Menampilkan ${shown.length} dari ${total} kejadian.`;
     io.disconnect();
@@ -612,12 +628,12 @@
   const closeProfile = () => {
     if (sheet.hidden) return;
     sheet.hidden = true; sheet.innerHTML = "";
-    document.body.classList.remove("lock");
+    if (reel.hidden) document.body.classList.remove("lock");
     if (location.hash.startsWith("#tokoh-")) history.pushState(null, "", location.pathname + location.search);
   };
   const fromHash = () => {
     const h = location.hash.replace(/^#/, "");
-    if (!h.startsWith("tokoh-")) { if (!sheet.hidden) { sheet.hidden = true; sheet.innerHTML = ""; document.body.classList.remove("lock"); } return; }
+    if (!h.startsWith("tokoh-")) { if (!sheet.hidden) { sheet.hidden = true; sheet.innerHTML = ""; if (reel.hidden) document.body.classList.remove("lock"); } return; }
     const p = people.find(x => "tokoh-" + slug(x.name) === h);
     if (p) openProfile(p.id);
   };
@@ -689,12 +705,173 @@
   });
   nextQ();
 
+  // ---- story mode: one entry per screen, like slides
+  const reel = $("#reel");
+  const story = { list: [], i: 0, timer: null, title: "" };
+  const STORY_MS = 8000;
+  const slideHtml = it => {
+    const ph = it.photo;
+    return `<div class="slide ${ph ? "" : "nopic"}">
+      <figure class="spic">${ph ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}">` : `<span>${esc(it.kind === "event" ? yr(it.date.y) : initials(it.face))}</span>`}</figure>
+      <div class="stext">
+        <p class="swhen">${esc(fmtWhen(it))}</p>
+        <h2>${esc(it.title)}</h2>
+        ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
+        ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
+        ${factsHtml(it)}
+        <div class="sact"><button class="btn" type="button" data-goto="${it.id}">Lihat di linimasa</button>${it.person ? `<button class="btn" type="button" data-profile="${it.person.id}">Profil</button>` : ""}</div>
+      </div>
+    </div>`;
+  };
+  const showSlide = () => {
+    const it = story.list[story.i];
+    reel.querySelector(".rstage").innerHTML = slideHtml(it);
+    reel.querySelector(".rcount").textContent = `${story.i + 1} / ${story.list.length}`;
+    reel.querySelector(".rbar i").style.width = ((story.i + 1) / story.list.length * 100) + "%";
+    reel.querySelector(".rprev").disabled = story.i === 0;
+    reel.querySelector(".rnext").disabled = story.i === story.list.length - 1;
+  };
+  const stopPlay = () => { clearInterval(story.timer); story.timer = null; reel.querySelector(".rplay").textContent = "Putar otomatis"; };
+  const step = d => {
+    const n = story.i + d;
+    if (n < 0 || n >= story.list.length) { if (d > 0) stopPlay(); return; }
+    story.i = n; showSlide();
+  };
+  const openStory = (list, title) => {
+    list = list.filter(it => state.personal || !it.personal).sort((a, b) => a.t - b.t);
+    if (!list.length) return;
+    story.list = list; story.i = 0; story.title = title;
+    reel.innerHTML = `<div class="rtop"><p class="rtitle">${esc(title)}</p><p class="rcount"></p><button class="btn rplay" type="button">Putar otomatis</button><button class="btn rclose" type="button">Tutup</button></div>
+      <div class="rbar"><i></i></div>
+      <div class="rstage" aria-live="polite"></div>
+      <div class="rnav"><button class="btn rprev" type="button">Sebelumnya</button><button class="btn rnext" type="button">Berikutnya</button></div>`;
+    reel.hidden = false; document.body.classList.add("lock");
+    showSlide();
+    reel.querySelector(".rnext").focus();
+  };
+  const closeStory = () => { if (reel.hidden) return; stopPlay(); reel.hidden = true; reel.innerHTML = ""; if (sheet.hidden) document.body.classList.remove("lock"); };
+  reel.addEventListener("click", ev => {
+    if (ev.target.closest(".rclose")) return closeStory();
+    if (ev.target.closest(".rprev")) { stopPlay(); return step(-1); }
+    if (ev.target.closest(".rnext")) { stopPlay(); return step(1); }
+    if (ev.target.closest(".rplay")) {
+      if (story.timer) return stopPlay();
+      if (story.i === story.list.length - 1) { story.i = 0; showSlide(); }
+      story.timer = setInterval(() => step(1), STORY_MS);
+      ev.target.textContent = "Jeda";
+      return;
+    }
+    const g = ev.target.closest("[data-goto]");
+    if (g) { closeStory(); jumpTo(g.dataset.goto); }
+  });
+  let sx = null;
+  reel.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse") sx = ev.clientX; });
+  reel.addEventListener("pointerup", ev => {
+    if (sx == null) return;
+    const dx = ev.clientX - sx; sx = null;
+    if (Math.abs(dx) > 60) { stopPlay(); step(dx < 0 ? 1 : -1); }
+  });
+  document.addEventListener("keydown", ev => {
+    if (reel.hidden || !sheet.hidden) return;
+    if (ev.key === "Escape") closeStory();
+    if (ev.key === "ArrowRight") { stopPlay(); step(1); }
+    if (ev.key === "ArrowLeft") { stopPlay(); step(-1); }
+  });
+  $("#storybtn").addEventListener("click", () => {
+    const list = shownItems();
+    openStory(list, state.col ? state.col.title : list.length === visibleAll().length ? "Seluruh linimasa" : "Linimasa terfilter");
+  });
+
+  // ---- collections
+  const collections = (D.collections || []).map((c, i) => {
+    const set = new Set(items.filter(it =>
+      (c.people || []).includes(it.person && it.person.name) || (c.events || []).includes(it.title) ||
+      (c.match && Object.entries(c.match).every(([k, v]) => it[k] === v))));
+    return { ...c, i, set };
+  });
+  const renderCollections = () => {
+    $("#collections").innerHTML = collections.map(c => {
+      const list = [...c.set].filter(it => state.personal || !it.personal).sort((a, b) => a.t - b.t);
+      if (!list.length) return "";
+      const faces = []; const seen = new Set();
+      for (const it of list) { const k = it.person ? it.person.name : it.title; if (seen.has(k) || !it.photo) continue; seen.add(k); faces.push(it); if (faces.length === 4) break; }
+      return `<article class="col">
+        <div class="cfaces">${faces.map(it => `<img src="${esc(it.photo.src)}" alt="">`).join("") || `<span>${esc(c.title[0])}</span>`}</div>
+        <div class="cbody">
+          <h3>${esc(c.title)}</h3>
+          <p class="cdesc">${esc(c.desc || "")}</p>
+          <p class="cmeta">${list.length} kejadian, ${esc(yr(list[0].date.y))} sampai ${esc(yr(list[list.length - 1].date.y))}</p>
+          <div class="cact"><button class="btn dark" type="button" data-story="${c.i}">Putar cerita</button><button class="btn" type="button" data-col="${c.i}">Lihat di linimasa</button></div>
+        </div>
+      </article>`;
+    }).join("");
+  };
+  $("#collections").addEventListener("click", ev => {
+    const s1 = ev.target.closest("[data-story]");
+    if (s1) { const c = collections[+s1.dataset.story]; return openStory([...c.set], c.title); }
+    const b = ev.target.closest("[data-col]"); if (!b) return;
+    const c = collections[+b.dataset.col];
+    for (const g of GROUPS) state.f[g.key] = allOf(g);
+    state.q = ""; $("#q").value = "";
+    state.col = c; syncChips(); renderList();
+    $("#linimasa").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // ---- map (Leaflet, loaded only when the section comes near)
+  const mapEl = $("#map");
+  let map = null, layer = null, lastKey = "";
+  const drawMap = () => {
+    if (!map) return;
+    const list = shownItems().filter(it => it.place);
+    const all = shownItems();
+    $("#mapnote").textContent = `${list.length} dari ${all.length} kejadian yang tampil punya lokasi. Peta mengikuti filter di linimasa.`;
+    const groups = new Map();
+    for (const it of list) {
+      const k = it.place[0].toFixed(2) + "," + it.place[1].toFixed(2);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(it);
+    }
+    layer.clearLayers();
+    for (const [, g] of groups) {
+      g.sort((a, b) => a.t - b.t);
+      const it = g[0], ph = it.photo;
+      const icon = L.divIcon({
+        className: "mk", iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -20],
+        html: `<span class="mkf cat-${esc(it.field)}">${ph ? `<img src="${esc(ph.src)}" alt="">` : esc(initials(it.face))}</span>${g.length > 1 ? `<b>${g.length}</b>` : ""}`
+      });
+      L.marker([it.place[0], it.place[1]], { icon, title: g.map(x => x.title).join(", "), keyboard: true })
+        .bindPopup(`<div class="mpop"><p class="mplace">${esc(it.place[2])}</p><ul>${g.map(x => `<li><button type="button" data-goto="${x.id}"><span>${esc(fmtWhen(x))}</span><b>${esc(x.title)}</b></button></li>`).join("")}</ul></div>`, { maxWidth: 280 })
+        .addTo(layer);
+    }
+    const key = [...groups.keys()].join("|");
+    if (key !== lastKey && list.length) {
+      lastKey = key;
+      map.fitBounds(L.latLngBounds(list.map(it => [it.place[0], it.place[1]])), { padding: [40, 40], maxZoom: 6 });
+    }
+  };
+  const initMap = () => {
+    if (map || !window.L) return;
+    map = L.map(mapEl, { scrollWheelZoom: false, worldCopyJump: true, zoomSnap: 0.5 }).setView([10, 60], 2);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd", maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+    const zoomCls = () => mapEl.classList.toggle("far", map.getZoom() < 4);
+    map.on("zoomend", zoomCls);
+    drawMap(); zoomCls();
+  };
+  hooks.push(drawMap);
+  mapEl.addEventListener("click", ev => { const g = ev.target.closest("[data-goto]"); if (g) jumpTo(g.dataset.goto); });
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { initMap(); o.disconnect(); } }, { rootMargin: "400px" }).observe(mapEl);
+
   // ---- photo credits
   $("#credits").innerHTML = Object.entries(IMG).map(([k, v]) =>
     `<li>${esc(k)}: ${esc(v.artist)}, ${esc(v.license)}, <a href="${esc(v.page)}">Wikimedia Commons</a></li>`).join("") || "<li>Belum ada foto.</li>";
 
   syncOrder();
   renderDaily();
+  renderCollections();
   fromHash();
   syncChips();
   renderStats();
