@@ -138,8 +138,56 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Jakarta_riot_14_May_1998.jpg"
  },
- "Indofood didirikan": {
-  "src": "images/indofood-didirikan.jpg",
+ "Aburizal Bakrie": {
+  "src": "images/aburizal-bakrie.jpg",
+  "artist": "A. Irianto",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aburizal_Bakrie_-_March_2011.jpeg"
+ },
+ "Dato Sri Tahir": {
+  "src": "images/dato-sri-tahir.jpg",
+  "artist": "Presidential Advisory Council",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dato_Sri_Tahir.png"
+ },
+ "Chairul Tanjung": {
+  "src": "images/chairul-tanjung.jpg",
+  "artist": "Coordinating Ministry for Economic Affairs (Indonesia)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:KIBII_Chairul_Tanjung.jpg"
+ },
+ "Oei Tiong Ham": {
+  "src": "images/oei-tiong-ham.jpg",
+  "artist": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Oei_Tiong_Ham.jpg"
+ },
+ "VOC didirikan": {
+  "src": "images/voc-didirikan.jpg",
+  "artist": "Himasaram",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dutch_East_India_Company.svg"
+ },
+ "Krisis utang Pertamina": {
+  "src": "images/krisis-utang-pertamina.jpg",
+  "artist": "Minister of Energy and Mineral Resource (Indonesia)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Menteri_Minyak%2C_Gas_dan_Bumi_Ibnu_Sutowo.jpg"
+ },
+ "Indonesia ambil alih 51% saham Freeport": {
+  "src": "images/indonesia-ambil-alih-51-saham-freeport.jpg",
+  "artist": "Alfindra Primaldhi",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grasberg_mine.jpg"
+ },
+ "Gojek dan Tokopedia merger menjadi GoTo": {
+  "src": "images/gojek-dan-tokopedia-merger-menjadi-goto.jpg",
+  "artist": "™/®GoTo Group",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:GoTo_Logo.png"
+ },
+ "Indomie pertama diproduksi": {
+  "src": "images/indomie-pertama-diproduksi.jpg",
   "artist": "Indofood",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Indomie_Logo.png"
