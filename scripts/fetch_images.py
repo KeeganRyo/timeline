@@ -1,6 +1,6 @@
 """Ambil foto dari Wikimedia Commons untuk tokoh & kejadian, simpan ke images/ dan tulis images/manifest.js.
 Pakai: python3 scripts/fetch_images.py   (hanya gambar Commons berlisensi bebas yang diambil)"""
-import json, re, sys, time, urllib.error, urllib.parse, urllib.request, io, os
+import html, json, re, sys, time, urllib.error, urllib.parse, urllib.request, io, os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,7 +45,7 @@ def credit(fname):
     info = next(iter(pages.values())).get("imageinfo")
     if not info: return None
     m = info[0]["extmetadata"]
-    strip = lambda s: re.sub(r"<[^>]+>", "", s or "").strip()
+    strip = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
     lic = strip(m.get("LicenseShortName", {}).get("value"))
     ok = any(k in lic.lower() for k in ["public domain", "cc0", "cc by", "cc-by", "pd"])
     return {"artist": strip(m.get("Artist", {}).get("value"))[:120] or "Tidak diketahui", "license": lic, "ok": ok}
