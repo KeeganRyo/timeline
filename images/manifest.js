@@ -107,5 +107,41 @@ window.IMAGES = {
   "artist": "Nyong s",
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tomy_Winata.jpg"
+ },
+ "Bob Hasan": {
+  "src": "images/bob-hasan.jpg",
+  "artist": "Bengkalis Regency Communication and Information Office, Riau Province, Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bob_Hasan.jpg"
+ },
+ "Edwin Soeryadjaya": {
+  "src": "images/edwin-soeryadjaya.jpg",
+  "artist": "Kungkang",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Edwin_Soeryadjaya.jpg"
+ },
+ "Hary Tanoesoedibjo": {
+  "src": "images/hary-tanoesoedibjo.jpg",
+  "artist": "KPU (General Election Commission)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:KPU_Hary_Tanoesoedibjo.jpg"
+ },
+ "Gudang Garam didirikan": {
+  "src": "images/gudang-garam-didirikan.jpg",
+  "artist": "consigliere ivan",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_of_Gudang_Garam_Headquarters_in_Kediri%2C_photo_by_Koko_Trisilo_2018-09-08.jpg"
+ },
+ "Kerusuhan Mei 1998 dan BCA diambil alih negara": {
+  "src": "images/kerusuhan-mei-1998-dan-bca-diambil-alih-negara.jpg",
+  "artist": "Office of the Vice President\n\nThe Republic of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jakarta_riot_14_May_1998.jpg"
+ },
+ "Indofood didirikan": {
+  "src": "images/indofood-didirikan.jpg",
+  "artist": "Indofood",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Indomie_Logo.png"
  }
 };
