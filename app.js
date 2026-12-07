@@ -42,6 +42,42 @@
   const century = y => (y > 0 ? `Abad ke-${Math.ceil(y / 100)}` : `Abad ke-${Math.ceil(-y / 100)} SM`);
   const initials = name => name.replace(/\(.*?\)/g, "").split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
+
+  // ---- rows added in Notion that this file does not know yet
+  {
+    const known = new Set(D.knownNotion || []);
+    const RG = { Indonesia: "indonesia", Asia: "asia", Eropa: "eropa", Amerika: "amerika" };
+    const FD = { Politik: "politik", Bisnis: "bisnis", "Perang & legenda": "perang", Pribadi: "pribadi" };
+    const norm = v => String(v || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const BORN = /^(.+?)\s+(?:was\s+)?(?:born|lahir)$/i;
+    const DIED = /^(.+?)\s+(?:died|passed away|wafat|meninggal(?:\s+dunia)?|tewas)$/i;
+    const pending = [];
+    for (const r of window.NOTION_ROWS || []) {
+      if (known.has(r.id)) continue;
+      const region = RG[r.region] || "lain", field = FD[r.field] || "lain";
+      const personal = r.personal || field === "pribadi";
+      const mb = BORN.exec(r.title), md = DIED.exec(r.title);
+      if (mb || md) {
+        const name = (mb || md)[1].trim();
+        let p = D.people.find(x => norm(x.name) === norm(name) || norm(x.aka) === norm(name));
+        if (!p) { p = { name, region, field, personal, checked: true, facts: [], death: [], fromNotion: true }; D.people.push(p); }
+        if (mb && !p.born) { p.born = r.date; p.approx = r.approx; if (r.note) p.note = r.note; p.facts = (p.facts || []).concat(r.facts); }
+        else if (md && !p.died) { p.died = r.date; p.death = (p.death || []).concat(r.facts); }
+        else pending.push(r);
+      } else pending.push(r);
+      for (const q of pending.splice(0)) D.events.push({ title: q.title, date: q.date, end: q.end, approx: q.approx, note: q.note, facts: q.facts,
+        region: RG[q.region] || "lain", field: FD[q.field] || "lain", personal: q.personal || q.field === "Pribadi", checked: true });
+    }
+    // a death recorded without a birth stays a plain event
+    for (const p of D.people.filter(x => !x.born)) {
+      D.events.push({ title: `${p.name} wafat`, date: p.died, facts: p.death, region: p.region, field: p.field, personal: p.personal, checked: true });
+      D.people.splice(D.people.indexOf(p), 1);
+    }
+    if ([...D.people, ...D.events].some(x => x.region === "lain")) GROUPS[1].opts.lain = "Lainnya";
+    if ([...D.people, ...D.events].some(x => x.field === "lain")) GROUPS[2].opts.lain = "Lainnya";
+    LABEL.lain = "Lainnya";
+  }
+
   // ---- people and timeline items
   const people = D.people.map((p, i) => ({ ...p, id: "p" + i, b: parse(p.born), x: p.died ? parse(p.died) : null }));
   const photoOf = (key, own) => (own ? { src: own } : IMG[key] || null);
