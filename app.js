@@ -71,9 +71,11 @@
     it.text = [it.title, it.aka, ...it.facts].join(" ").toLowerCase();
   });
 
+  // size in px gives a round face; a class name gives a face sized by CSS
   const avatar = (it, size) => {
     const ph = it.photo;
-    return `<span class="av" style="--s:${size}px">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(it.face))}</span>`;
+    const attr = typeof size === "number" ? `class="av" style="--s:${size}px"` : `class="av ${size}"`;
+    return `<span ${attr}>${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(it.face))}</span>`;
   };
 
   // ---- state
@@ -137,7 +139,7 @@
       const a = pct(dec(p.b), e);
       const b = Math.min(100, pct(p.x ? dec(p.x) : dec(TODAY), e));
       return `<div class="row" data-id="${p.id}">
-        <button class="nm" type="button" data-jump="${bornItem(p).id}" title="Lihat kisah ${esc(p.name)}">${avatar(bornItem(p), 22)}<span>${esc(p.name)}</span></button>
+        <button class="nm" type="button" data-jump="${bornItem(p).id}" title="Lihat kisah ${esc(p.name)}">${avatar(bornItem(p), 30)}<span>${esc(p.name)}</span></button>
         <div class="tr"><span class="bar${p.x ? "" : " alive"}" style="left:${a}%;width:${Math.max(.8, b - a)}%"></span><span class="yrs">${esc(`${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}`)}</span></div>
       </div>`;
     }).join("");
@@ -178,7 +180,7 @@
       const on = y >= p.b.y && y <= (p.x ? p.x.y : TODAY.y);
       const row = chart.querySelector(`[data-id="${p.id}"]`);
       if (row) row.classList.toggle("off", !on);
-      if (on) alive.push(`<span class="who">${avatar(bornItem(p), 22)}${esc(p.name)} <em>${yearsBetween(p.b, { y })}</em></span>`);
+      if (on) alive.push(`<span class="who">${avatar(bornItem(p), 34)}${esc(p.name)} <em>${yearsBetween(p.b, { y })}</em></span>`);
     }
     const near = items.filter(it => it.kind === "event" && (state.personal || !it.personal) &&
       (it.end ? y >= it.date.y && y <= it.end.y : it.date.y === y));
@@ -289,7 +291,7 @@
       <div class="when">${esc(fmtWhen(it))}${it.note ? `<small>${esc(it.note)}</small>` : ""}</div>
       <span class="dot" aria-hidden="true"></span>
       <div class="body">
-        ${avatar(it, 60)}
+        ${avatar(it, "port")}
         <h4>${esc(it.title)}</h4>
         ${it.aka ? `<p class="sub">${esc(it.aka)}</p>` : ""}
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
@@ -386,7 +388,7 @@
     const name = p ? p.name : n.name;
     const years = p ? `${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}` : n.years || "";
     const info = n.info || (p && p.aka) || "";
-    const inner = `${avatar(it, 52)}<span class="fn">${esc(name)}</span>${years ? `<span class="fy">${esc(years)}</span>` : ""}${info ? `<span class="fi">${esc(info)}</span>` : ""}`;
+    const inner = `${avatar(it, "fam")}<span class="fn">${esc(name)}</span>${years ? `<span class="fy">${esc(years)}</span>` : ""}${info ? `<span class="fi">${esc(info)}</span>` : ""}`;
     return p ? `<button class="person linked" type="button" data-jump="${it.id}" title="Lihat kisah ${esc(name)}">${inner}</button>` : `<div class="person">${inner}</div>`;
   };
   const famTree = n => `<li><div class="couple">${famNode(n)}${n.spouse ? `<span class="amp" aria-label="menikah dengan">&amp;</span>${famNode(n.spouse)}` : ""}</div>${

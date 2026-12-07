@@ -14,7 +14,7 @@ window.IMAGES = {
  },
  "John D. Rockefeller Jr.": {
   "src": "images/john-d-rockefeller-jr.jpg",
-  "artist": "Underwood &amp; Underwood",
+  "artist": "Underwood & Underwood",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:John_D._Rockefeller_Jr._cph.3a03736_%28cropped%29.jpg"
  },
@@ -68,7 +68,7 @@ window.IMAGES = {
  },
  "Prabowo Subianto": {
   "src": "images/prabowo-subianto.jpg",
-  "artist": "Darwis Triadi &amp; Ministry of State Secretariat",
+  "artist": "Darwis Triadi & Ministry of State Secretariat",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Prabowo_Subianto_2024_official_portrait.jpg"
  },
