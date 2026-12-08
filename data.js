@@ -1367,9 +1367,9 @@ window.TIMELINE = {
         children: [
           { name: "Siti Hardijanti Rukmana", info: "Tutut; Citra Lamtoro Gung, jalan tol" },
           { name: "Sigit Harjojudanto", info: "putra sulung" },
-          { name: "Bambang Trihatmodjo", info: "Bimantara, salah satu pendiri RCTI" },
-          { name: "Titiek Soeharto", years: "l. 1959", info: "Siti Hediati Hariyadi", spouse: { ref: "Prabowo Subianto" } },
-          { name: "Tommy Soeharto", info: "Hutomo Mandala Putra; Humpuss, mobil Timor" },
+          { name: "Bambang Trihatmodjo", info: "Bimantara, salah satu pendiri RCTI", spouse: { name: "Mayangsari", info: "menikah 2000; sebelumnya Halimah Agustina Kamil" }, children: [ { name: "Khirani Siti Hartina Trihatmodjo" } ] },
+          { name: "Titiek Soeharto", years: "l. 1959", info: "Siti Hediati Hariyadi", spouse: { ref: "Prabowo Subianto" }, children: [ { name: "Didit Hediprasetyo", years: "l. 1984" } ] },
+          { name: "Tommy Soeharto", info: "Hutomo Mandala Putra; Humpuss, mobil Timor", spouse: { name: "Ardhia Pramesti Regita Cahyani", info: "Tata; menikah 1997, cerai 2006" } },
           { name: "Mamiek Soeharto", info: "Siti Hutami Endang Adiningsih" } ] },
       biz: { group: "Bisnis keluarga Cendana", companies: [
         { pt: "PT Bimantara Citra", info: "Bambang Trihatmodjo; media, telekomunikasi. Kini MNC (PT MNC Asia Holding)", past: true, products: ["RCTI (awal)"] },
@@ -1379,8 +1379,13 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Djojohadikusumo",
-      tree: { name: "Sumitro Djojohadikusumo", years: "1917–2001", info: "Ekonom, menteri di era Sukarno dan Soeharto",
-        children: [ { ref: "Prabowo Subianto", spouse: { name: "Titiek Soeharto", info: "putri Soeharto" } }, { ref: "Hashim Djojohadikusumo" } ] },
+      tree: { name: "Sumitro Djojohadikusumo", years: "1917–2001", info: "Ekonom, menteri di era Sukarno dan Soeharto", spouse: { name: "Dora Marie Sigar" },
+        children: [
+          { name: "Biantiningsih Djiwandono", info: "Bianti", spouse: { name: "J. Soedradjad Djiwandono", info: "Gubernur BI 1993–1998" } },
+          { name: "Mayrani Ekowati" },
+          { ref: "Prabowo Subianto", spouse: { name: "Titiek Soeharto", info: "putri Soeharto" }, children: [ { name: "Didit Hediprasetyo", years: "l. 1984", info: "perancang busana, anak tunggal" } ] },
+          { ref: "Hashim Djojohadikusumo", spouse: { name: "Anie Hashim Djojohadikusumo" }, children: [
+            { name: "Aryo Djojohadikusumo", info: "politikus Gerindra" }, { name: "Rahayu Saraswati", info: "Sara; politikus Gerindra" }, { name: "Siti Indrawati Djojohadikusumo" } ] } ] },
       biz: { group: "Arsari Group", companies: [
         { pt: "Arsari Group", info: "Hashim; energi, sumber daya alam, perkebunan" },
         { pt: "PT Kiani Kertas", info: "pabrik pulp di Kalimantan Timur, pernah dipegang Prabowo (dulu milik Bob Hasan)", past: true } ] }
@@ -1402,8 +1407,8 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Salim",
-      tree: { ref: "Sudono Salim", children: [ { name: "Albert Halim", info: "keluar dari Grup Salim tahun 1980-an" }, { name: "Andree Halim", info: "keluar dari Grup Salim tahun 1998" },
-        { ref: "Anthony Salim", children: [ { name: "Axton Salim", info: "direksi Indofood" } ] },
+      tree: { ref: "Sudono Salim", spouse: { name: "Lie Las Nio", info: "Lilani, putri pedagang cengkih" }, children: [ { name: "Albert Halim", info: "keluar dari Grup Salim tahun 1980-an" }, { name: "Andree Halim", info: "keluar dari Grup Salim tahun 1998" },
+        { ref: "Anthony Salim", spouse: { name: "Siti Margareth Jusuf" }, children: [ { name: "Axton Salim", info: "putra sulung; direksi Indofood" } ] },
         { name: "Mira Salim", spouse: { name: "Franciscus Welirang", info: "direktur Indofood" } } ] },
       biz: { group: "Grup Salim", companies: [
         { pt: "PT Indofood Sukses Makmur Tbk", code: "INDF", info: "pangan terpadu, induk Indofood", products: ["Bogasari (Segitiga Biru, Cakra Kembar)", "Bimoli"] },
@@ -1427,9 +1432,9 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Widjaja (Sinar Mas)",
-      tree: { ref: "Eka Tjipta Widjaja", info: "cucunya antara lain Fuganto Widjaja (Golden Energy Mines, air mineral Pristine)", children: [
-        { name: "Teguh Ganda Widjaja", info: "pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "keuangan dan pulp-kertas" },
-        { name: "Muktar Widjaja", info: "properti, Sinar Mas Land" }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" } ] },
+      tree: { ref: "Eka Tjipta Widjaja", children: [
+        { name: "Teguh Ganda Widjaja", info: "pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "Oei Pheng Lian; keuangan", children: [ { name: "Fuganto Widjaja", info: "CEO Golden Energy and Resources; pendiri air Pristine" } ] },
+        { name: "Muktar Widjaja", info: "Oei Siong Lian; properti", children: [ { name: "Michael Widjaja", info: "CEO Sinar Mas Land" } ] }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" } ] },
       biz: { group: "Sinar Mas", companies: [
         { pt: "PT Indah Kiat Pulp & Paper Tbk", code: "INKP", info: "pulp dan kertas (Asia Pulp & Paper)" },
         { pt: "PT Pabrik Kertas Tjiwi Kimia Tbk", code: "TKIM", info: "kertas dan alat tulis", products: ["Sinar Dunia (SiDU)", "Paseo"] },
@@ -1449,8 +1454,8 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Riady (Lippo)",
-      tree: { ref: "Mochtar Riady", children: [ { ref: "James Riady", spouse: { name: "Aileen Hambali" }, children: [ { name: "John Riady", info: "putra tertua; CEO Lippo Karawaci" } ] }, { name: "Stephen Riady", info: "Lippo di Hong Kong dan Singapura" },
-        { name: "Rosy Riady", spouse: { ref: "Dato Sri Tahir" }, children: [ { name: "Jonathan Tahir", info: "Mayapada Group" } ] } ] },
+      tree: { ref: "Mochtar Riady", spouse: { name: "Suryawati Lidya" }, info: "enam anak", children: [ { ref: "James Riady", spouse: { name: "Aileen Hambali" }, children: [ { name: "John Riady", info: "putra tertua; CEO Lippo Karawaci" } ] }, { name: "Andrew Riady" }, { name: "Liliane Riady" }, { name: "Stephen Riady", info: "Executive Chairman OUE Singapura", spouse: { name: "Shincee Leonardi" }, children: [ { name: "Brian Riady" }, { name: "Jennifer Riady" }, { name: "Jessica Riady" } ] }, { name: "Minny Riady" },
+        { name: "Rosy Riady", info: "putri sulung; menikah 23 Maret 1974", spouse: { ref: "Dato Sri Tahir" } } ] },
       biz: { group: "Lippo Group", companies: [
         { pt: "PT Lippo Karawaci Tbk", code: "LPKR", info: "properti", products: ["Lippo Village", "Lippo Mall"] },
         { pt: "PT Lippo Cikarang Tbk", code: "LPCK", info: "kota mandiri", products: ["Meikarta"] },
@@ -1465,7 +1470,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Tahir (Mayapada)",
-      tree: { ref: "Dato Sri Tahir", spouse: { name: "Rosy Riady", info: "putri Mochtar Riady" }, children: [ { name: "Jonathan Tahir", info: "Mayapada Group" } ] },
+      tree: { ref: "Dato Sri Tahir", spouse: { name: "Rosy Riady", info: "putri sulung Mochtar Riady; menikah 1974" }, children: [ { name: "Grace Tahir", info: "direktur Mayapada Hospital" }, { name: "Jane Tahir" }, { name: "Victoria Tahir" }, { name: "Jonathan Tahir", info: "Mayapada Group" } ] },
       biz: { group: "Mayapada Group", companies: [
         { pt: "PT Bank Mayapada Internasional Tbk", code: "MAYA", info: "bank" },
         { pt: "Mayapada Hospital", info: "rumah sakit" },
@@ -1474,7 +1479,7 @@ window.TIMELINE = {
     {
       name: "Keluarga Soeryadjaya (Astra)",
       tree: { ref: "William Soeryadjaya", spouse: { name: "Lily Anwar" }, children: [
-        { name: "Edward Soeryadjaya", info: "pemilik Bank Summa" }, { ref: "Edwin Soeryadjaya" }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] },
+        { name: "Edward Soeryadjaya", info: "putra sulung; pemilik Bank Summa", spouse: { name: "Atilah Soeryadjaya", info: "menikah 1998" } }, { ref: "Edwin Soeryadjaya" }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] },
       biz: { group: "Astra lalu Saratoga", companies: [
         { pt: "PT Astra International Tbk", code: "ASII", info: "otomotif dan konglomerasi; lepas dari keluarga 1992, kini Jardine", past: true, products: ["Toyota", "Daihatsu", "Honda (motor)", "Isuzu", "United Tractors", "Astra Agro", "AstraPay"] },
         { pt: "PT Bank Summa", info: "milik Edward; dilikuidasi 1992", past: true },
@@ -1495,7 +1500,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Ciputra",
-      tree: { ref: "Ciputra", spouse: { name: "Dian Sumeler" }, children: [ { name: "Rina Ciputra Sastrawinata" }, { name: "Junita Ciputra" }, { name: "Candra Ciputra" }, { name: "Cakra Ciputra" } ] },
+      tree: { ref: "Ciputra", spouse: { name: "Dian Sumeler" }, children: [ { name: "Rina Ciputra Sastrawinata", info: "putri sulung", spouse: { name: "Budiarsa Sastrawinata", info: "CEO Ciputra Development" }, children: [ { name: "Anindya Ciputra Sastrawinata" }, { name: "Lalitya Ciputra Sastrawinata" }, { name: "Nararya Ciputra Sastrawinata", info: "generasi ketiga paling aktif" }, { name: "Aditya Ciputra Sastrawinata" } ] }, { name: "Junita Ciputra" }, { name: "Candra Ciputra", info: "Presiden Direktur Ciputra Development" }, { name: "Cakra Ciputra" } ] },
       biz: { group: "Ciputra Group, Jaya, Metropolitan", companies: [
         { pt: "PT Ciputra Development Tbk", code: "CTRA", info: "properti", products: ["CitraLand", "CitraRaya", "Ciputra World", "Ciputra Hospital"] },
         { pt: "PT Pembangunan Jaya Ancol Tbk", code: "PJAA", info: "kongsi dengan Pemprov DKI", products: ["Dufan", "Ancol", "Sea World"] },
@@ -1504,7 +1509,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Thohir",
-      tree: { name: "Teddy Thohir", info: "pengusaha, mitra Astra", children: [ { ref: "Garibaldi Thohir" }, { name: "Erick Thohir", info: "pengusaha dan politikus" } ] },
+      tree: { name: "Teddy Thohir", info: "pengusaha, mitra Astra", children: [ { ref: "Garibaldi Thohir" }, { name: "Erick Thohir", info: "pengusaha dan politikus", spouse: { name: "Elizabeth Tjandra", info: "menikah 1998" }, children: [ { name: "Mahatma Arfala Thohir" }, { name: "Mahendra Agakhan Thohir" }, { name: "Makayla Amadia Thohir" }, { name: "Magisha Afryea Thohir" } ] } ] },
       biz: { group: "Adaro dan Mahaka", companies: [
         { pt: "PT AlamTri Resources Indonesia Tbk", code: "ADRO", info: "dulu Adaro Energy; mineral dan energi" },
         { pt: "PT Adaro Andalan Indonesia Tbk", code: "AADI", info: "batu bara termal, dipisah 2024" },
