@@ -188,10 +188,11 @@ window.TIMELINE = {
       facts: [
         "Bersama adiknya, Budi, memimpin Djarum dan menjadi pemegang saham pengendali BCA.",
         "Bersama Budi, bertahun-tahun tercatat sebagai orang terkaya di Indonesia versi Forbes.",
-        "Meraih medali perunggu cabang bridge di Asian Games 2018 Jakarta, di usia 79 tahun."
+        "Meraih medali perunggu cabang bridge di Asian Games 2018 Jakarta, di usia 79 tahun.",
+        "Lewat SENT Entertainment, Djarum ikut memiliki klub Italia Como 1907 sejak 2019."
       ],
-      death: [],
-      note: "Tanggal wafat dari catatan Notion; belum diverifikasi."
+      death: ["Wafat di Singapura pada usia 86 tahun; Bloomberg dan The Jakarta Post menyebutnya pemilik mayoritas bank terbesar Indonesia."],
+      sources: ["https://www.thejakartapost.com/business/2026/03/19/djarum-owner-michael-hartono-dies-at-86", "https://www.bloomberg.com/news/articles/2026-03-19/michael-hartono-billionaire-indonesian-bank-owner-has-died"]
     },
     {
       name: "Budi Hartono", aka: "Oei Hwie Tjhong", region: "indonesia", field: "bisnis",
@@ -972,10 +973,143 @@ window.TIMELINE = {
       title: "Danantara diluncurkan", region: "indonesia", field: "bisnis",
       date: "2025-02-24", sources: ["https://setkab.go.id/presiden-prabowo-luncurkan-danantara-wujud-komitmen-pengelolaan-investasi-berkelanjutan/"],
       facts: ["Presiden Prabowo meluncurkan Badan Pengelola Investasi Daya Anagata Nusantara di Istana, didampingi Jokowi dan SBY.", "Sovereign wealth fund yang menyatukan aset BUMN strategis; diatur PP Nomor 10 Tahun 2025."]
+    },
+    {
+      title: "Indocement didirikan", region: "indonesia", field: "bisnis",
+      date: "1975", sources: ["https://www.indocement.co.id/media/post/lowres-ebook-hut-50th-indocement-20250728.pdf", "https://en.wikipedia.org/wiki/Gang_of_Four_(Indonesia)"],
+      facts: [
+        "Dirintis 'Gang of Four': Liem Sioe Liong, Djuhar Sutanto, Sudwikatmono, dan Ibrahim Risjad, awalnya bernama PT Distinct Indonesia Cement Enterprise.",
+        "Pabriknya di Citeureup, Bogor, kemudian jadi kompleks semen terbesar di Indonesia."
+      ]
+    },
+    {
+      title: "Mochtar Riady memimpin BCA", region: "indonesia", field: "bisnis",
+      date: "1975", sources: ["https://insight.kontan.co.id/news/mochtar-riady-ada-teman-teman-menantang-saya-1"],
+      facts: [
+        "Liem Sioe Liong merekrut Mochtar dari Bank Panin; di tangannya BCA tumbuh dari bank kecil jadi bank swasta terbesar.",
+        "Mochtar memimpin BCA sampai 1991."
+      ]
+    },
+    {
+      title: "First Pacific didirikan di Hong Kong", region: "indonesia", field: "bisnis",
+      date: "1981", sources: ["https://en.wikipedia.org/wiki/First_Pacific", "https://www.encyclopedia.com/books/politics-and-business-magazines/first-pacific-company-limited"],
+      facts: [
+        "Kendaraan Salim untuk berinvestasi ke luar negeri, dengan Manuel V. Pangilinan dari Filipina sebagai pengelola.",
+        "Kini memegang Indofood, PLDT, dan Metro Pacific; Anthony Salim jadi ketuanya sejak 2003."
+      ]
+    },
+    {
+      title: "Mochtar Riady membeli Bank Perniagaan Indonesia", region: "indonesia", field: "bisnis",
+      date: "1981", sources: ["https://insight.kontan.co.id/news/mochtar-riady-ada-teman-teman-menantang-saya-1"],
+      facts: [
+        "Mochtar membeli 49% saham bank milik Hasjim Ning, sambil tetap memimpin BCA."
+      ]
+    },
+    {
+      title: "Lippo Bank lahir", region: "indonesia", field: "bisnis",
+      date: "1989-03", sources: ["https://en.wikipedia.org/wiki/Lippo_Group", "https://www.merdeka.com/uang/mochtar-riady-sang-penyelamat-bank.html"],
+      facts: [
+        "Bank Perniagaan Indonesia digabung dengan Bank Umum Asia dan berganti nama menjadi Lippo Bank.",
+        "Tahun 2008 Lippo Bank dilebur ke CIMB Niaga."
+      ]
+    },
+    {
+      title: "Mochtar Riady keluar dari BCA", region: "indonesia", field: "bisnis",
+      date: "1991", sources: ["https://voi.id/en/amp/139552"],
+      facts: [
+        "Setelah 16 tahun, Mochtar mundur dan fokus membesarkan Lippo Group: bank, properti (Lippo Karawaci), rumah sakit Siloam, sampai ritel."
+      ]
+    },
+    {
+      title: "Keluarga Soeryadjaya melepas Astra", region: "indonesia", field: "bisnis",
+      date: "1992", sources: ["https://en.wikipedia.org/wiki/William_Soeryadjaya", "https://www.viva.co.id/arsip/141400-lepanya-astra-dari-om-willem?page=all"],
+      facts: [
+        "William Soeryadjaya menjual sebagian besar saham keluarga (dulu sekitar 82%) demi menanggung utang Bank Summa milik putranya, Edward.",
+        "Astra lalu dipegang konsorsium pengusaha, termasuk Prajogo Pangestu dan Salim."
+      ]
+    },
+    {
+      title: "Cycle & Carriage menguasai Astra", region: "indonesia", field: "bisnis",
+      date: "2000-03", sources: ["https://www.avcj.com/avcj/analysis/53642/indonesia-case-study-astra-international", "https://www.scmp.com/article/311966/astra-buy-puts-jardines-back-asia-prowl"],
+      note: "Tanggal pasti pengumuman pemenang belum ketemu; sekitar akhir Maret 2000.",
+      facts: [
+        "Konsorsium pimpinan Cycle & Carriage (grup Jardine) memenangi tender BPPN atas sekitar 40% saham Astra senilai kira-kira 506 juta dolar AS.",
+        "Kini Jardine Cycle & Carriage memegang lebih dari 50% Astra."
+      ]
+    },
+    {
+      title: "Trans TV mengudara resmi", region: "indonesia", field: "bisnis",
+      date: "2001-12-15", sources: ["https://en.wikipedia.org/wiki/Trans_TV"],
+      facts: [
+        "Televisi milik Chairul Tanjung (Para Group) mulai siaran nasional pukul 18.30 WIB, setelah uji coba sejak Oktober 2001.",
+        "Tahun 2006 Para Group membeli TV7 dari Kompas Gramedia dan mengubahnya jadi Trans7."
+      ]
+    },
+    {
+      title: "Bakrie membeli Kaltim Prima Coal", region: "indonesia", field: "bisnis",
+      date: "2003-07-21", sources: ["https://www.petromindo.com/news/article/press-release-bp-completes-sale-of-kpc-stake-to-bumi-resources"],
+      facts: [
+        "BP dan Rio Tinto menjual masing-masing 50% saham KPC ke Bumi Resources milik Bakrie, senilai 500 juta dolar AS termasuk utang.",
+        "Transaksi rampung Oktober 2003; KPC di Sangatta jadi salah satu tambang batu bara terbesar di dunia."
+      ]
+    },
+    {
+      title: "Bakrie dan Rothschild membentuk Bumi plc", region: "indonesia", field: "bisnis",
+      date: "2010-11", sources: ["https://www.gem.wiki/Vallar_plc", "https://finance.detik.com/bursa-dan-valas/d-1764860/bakrie-dan-rothschild-perang-dingin"],
+      facts: [
+        "Vallar, perusahaan cangkang Nathaniel Rothschild di London, membeli 25% Bumi Resources dan 75% Berau Coal senilai 3 miliar dolar; namanya jadi Bumi plc (rampung April 2011).",
+        "Dua tahun kemudian berubah jadi perseteruan sengit: Rothschild menuding penyimpangan dana, dan keluarga Bakrie akhirnya keluar dari Bumi plc."
+      ]
+    },
+    {
+      title: "Blibli didirikan", region: "indonesia", field: "bisnis",
+      date: "2011", sources: ["https://market.bisnis.com/read/20221018/192/1588711/profil-kusumo-martanto-orang-kepercayaan-djarum-di-blibli-beli", "https://en.wikipedia.org/wiki/Blibli"],
+      facts: [
+        "Unit e-commerce Djarum dengan modal awal 10 juta dolar AS, dipimpin Kusumo Martanto; Martin Hartono ikut mendirikan.",
+        "Kemudian membeli tiket.com (2017) dan Ranch Market, lalu IPO dengan kode BELI pada 2022."
+      ]
+    },
+    {
+      title: "CT Corp membeli detik.com", region: "indonesia", field: "bisnis",
+      date: "2011-08-03", sources: ["https://en.wikipedia.org/wiki/Detik.com", "https://kabar24.bisnis.com/read/20110707/186/36618/budiono-darsono-jadi-miliarder-baru"],
+      facts: [
+        "Trans Corp milik Chairul Tanjung mengakuisisi PT Agranet Multicitra Siberkom, pengelola detik.com; nilainya disebut sekitar 60 juta dolar AS.",
+        "Pendirinya, Budiono Darsono, mendadak jadi miliarder."
+      ]
+    },
+    {
+      title: "Djarum membeli Como 1907", region: "indonesia", field: "bisnis",
+      date: "2019-04-04", sources: ["https://www.cnbcindonesia.com/news/20191101180438-4-112093/cerita-orang-terkaya-ri-yang-beli-klub-bola-demi-tanah-air"],
+      facts: [
+        "Lewat SENT Entertainment di London, keluarga Hartono membeli klub kasta bawah Italia Como 1907.",
+        "Como kemudian promosi ke Serie A pada 2024."
+      ]
+    },
+    {
+      title: "Indofood membeli Pinehill", region: "indonesia", field: "bisnis",
+      date: "2020-05-22", sources: ["https://www.thejakartapost.com/news/2020/02/13/indofood-cbp-plans-to-acquire-manufacturer-of-indomie-in-middle-east-africa", "https://market.bisnis.com/read/20200523/192/1244093/indofood-pinehill-dan-ambisi-jadi-raja-mi-instan-dunia"],
+      facts: [
+        "Indofood CBP meneken pembelian Pinehill, produsen Indomie di Timur Tengah dan Afrika, senilai 2,998 miliar dolar AS.",
+        "Akuisisi terbesar Grup Salim dalam beberapa dekade; disetujui pemegang saham Agustus 2020."
+      ]
+    },
+    {
+      title: "IPO Barito Renewables (BREN)", region: "indonesia", field: "bisnis",
+      date: "2023-10-09", sources: ["https://market.bisnis.com/read/20231002/192/1699975/bren-pasang-harga-ipo-rp780-per-saham-potensi-raup-dana-rp31-triliun", "https://www.kompas.id/baca/english/2023/10/09/en-saham-bren-rajai-sektor-energi-terbarukan-di-bursa"],
+      facts: [
+        "Perusahaan panas bumi Prajogo Pangestu melantai dengan harga Rp780 per saham, meraup Rp3,13 triliun; penawarannya kelebihan permintaan 135 kali.",
+        "Sahamnya meroket dan dalam beberapa hari kapitalisasinya tembus Rp200 triliun."
+      ]
     }
   ],
 
   places: {
+    "Michael Hartono wafat": [1.3, 103.83, "Singapura"],
+    "Indocement didirikan": [-6.49, 106.88, "Citeureup, Bogor"],
+    "First Pacific didirikan di Hong Kong": [22.28, 114.16, "Hong Kong"],
+    "Bakrie membeli Kaltim Prima Coal": [0.51, 117.6, "Sangatta, Kalimantan Timur"],
+    "Bakrie dan Rothschild membentuk Bumi plc": [51.507, -0.128, "London"],
+    "Djarum membeli Como 1907": [45.81, 9.08, "Como, Italia"],
     "Djoko Susanto lahir": [-6.17, 106.81, "Jakarta"],
     "Arifin Panigoro lahir": [-6.917, 107.619, "Bandung"],
     "Arifin Panigoro wafat": [44.022, -92.466, "Mayo Clinic, Rochester, AS"],
@@ -1089,9 +1223,14 @@ window.TIMELINE = {
         "Krisis utang Pertamina", "16 bank dilikuidasi", "Skandal cessie Bank Bali", "Bank Century diselamatkan", "Suap perizinan Meikarta", "Djoko Tjandra ditangkap",
         "Vonis skandal Jiwasraya", "Sritex dinyatakan pailit", "Heboh pagar laut Tangerang", "Mobil nasional Timor", "VOC bangkrut dan dibubarkan"] },
     { title: "Era digital", desc: "Generasi baru: dari ojek online sampai IPO raksasa di bursa.",
-      events: ["Tokopedia didirikan", "Gojek didirikan", "Bukalapak didirikan", "Traveloka didirikan", "Gojek dan Tokopedia merger menjadi GoTo", "IPO Bukalapak", "IPO GoTo"] },
+      events: ["Tokopedia didirikan", "Gojek didirikan", "Bukalapak didirikan", "Blibli didirikan", "Traveloka didirikan", "Gojek dan Tokopedia merger menjadi GoTo", "IPO Bukalapak", "IPO GoTo"] },
     { title: "Bursa dan pasar modal", desc: "Dari bursa kolonial di Batavia sampai IPO raksasa dan dana kekayaan negara.",
-      events: ["Bursa efek pertama dibuka di Batavia", "Bursa Efek Jakarta diaktifkan kembali", "Paket Oktober 1988 (Pakto 88)", "Indosat dijual ke STT Singapura", "IPO Adaro Energy", "IPO Bukalapak", "IPO GoTo", "Danantara diluncurkan"] },
+      events: ["Bursa efek pertama dibuka di Batavia", "Bursa Efek Jakarta diaktifkan kembali", "Paket Oktober 1988 (Pakto 88)", "Indosat dijual ke STT Singapura", "IPO Adaro Energy", "IPO Bukalapak", "IPO GoTo", "IPO Barito Renewables (BREN)", "Danantara diluncurkan"] },
+    { title: "Akuisisi dan langkah besar", desc: "Beli, jual, merger, dan ekspansi: langkah bisnis yang mengubah peta konglomerat.",
+      events: ["Indocement didirikan", "Mochtar Riady memimpin BCA", "First Pacific didirikan di Hong Kong", "Mochtar Riady membeli Bank Perniagaan Indonesia", "Lippo Bank lahir", "Mochtar Riady keluar dari BCA",
+        "Keluarga Soeryadjaya melepas Astra", "Cycle & Carriage menguasai Astra", "Djarum membeli BCA", "Indosat dijual ke STT Singapura", "Bakrie membeli Kaltim Prima Coal", "Sampoerna dijual ke Philip Morris",
+        "Bakrie dan Rothschild membentuk Bumi plc", "CT Corp membeli detik.com", "CT Corp mengambil alih Carrefour Indonesia", "Indonesia ambil alih 51% saham Freeport", "Djarum membeli Como 1907",
+        "Indofood membeli Pinehill", "Gojek dan Tokopedia merger menjadi GoTo"] },
     { title: "Raja rokok", desc: "Empat keluarga kretek: Sampoerna, Djarum, Gudang Garam, dan ke mana uangnya kemudian mengalir.",
       people: ["Putera Sampoerna", "Michael Hartono", "Budi Hartono", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo"],
       events: ["HM Sampoerna didirikan", "Djarum didirikan", "Gudang Garam didirikan", "Pabrik Djarum terbakar", "Djarum membeli BCA", "Sampoerna dijual ke Philip Morris"] },
