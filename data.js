@@ -482,6 +482,76 @@ window.TIMELINE = {
       ]
     },
     {
+      name: "Eddy Kusnadi Sariaatmadja", region: "indonesia", field: "bisnis",
+      born: "1953-08-23",
+      sources: ["https://en.wikipedia.org/wiki/Eddy_Kusnadi_Sariaatmadja", "https://finance.detik.com/sosok/d-6436198/kisah-eddy-sariaatmadja-konglomerat-stasiun-tv-yang-dulunya-jualan-komputer"],
+      facts: [
+        "Lahir di Jakarta; memulai Emtek tahun 1983 sebagai distributor komputer Compaq.",
+        "Lewat Emtek menguasai SCTV (2002) dan Indosiar (2011–2013), lalu Vidio, Bukalapak, dan dompet digital DANA."
+      ]
+    },
+    {
+      name: "Jogi Hendra Atmadja", region: "indonesia", field: "bisnis",
+      born: "1946", approx: true,
+      sources: ["https://en.wikipedia.org/wiki/Jogi_Hendra_Atmadja", "https://www.cnnindonesia.com/ekonomi/20210723131118-92-671267/jogi-hendra-atmadja-kaya-raya-dari-camilan"],
+      facts: [
+        "Mulai dari biskuit rumahan, lalu mendirikan PT Mayora Indah 17 Februari 1977 bersama Raden Soedigdo dan Darmawan Kurnia.",
+        "Mayora punya lebih dari 50 merek: Roma, Kopiko, Danisa, Beng-Beng, Energen, Torabika, Le Minerale."
+      ]
+    },
+    {
+      name: "Harjo Sutanto", region: "indonesia", field: "bisnis",
+      born: "1923", approx: true, died: "2025-09-10",
+      note: "Tahun lahir dihitung dari usia 102 saat wafat.",
+      sources: ["https://market.bisnis.com/read/20250912/192/1910708/harjo-sutanto-tutup-usia-ini-rekam-jejak-sang-pendiri-wings-group"],
+      facts: [
+        "Asal Tulungagung; tahun 1948 mendirikan Fa Wings di Surabaya bersama Johannes Ferdinand Katuari, memproduksi sabun batangan dari rumah.",
+        "Wings kemudian jadi raksasa sabun, deterjen, dan Mie Sedaap."
+      ]
+    },
+    {
+      name: "Sjamsul Nursalim", region: "indonesia", field: "bisnis",
+      born: "1942", approx: true,
+      aka: "Liem Tjoen Ho",
+      sources: ["https://katadata.co.id/amp/berita/nasional/5e9a51884ab48/gurita-bisnis-sjamsul-nursalim-yang-jadi-tersangka-kpk", "https://kumparan.com/kumparannews/profil-sjamsul-nursalim-tersangka-blbi-yang-jadi-orang-pertama-dapat-sp3-kpk-1vTATRC1tu0"],
+      facts: [
+        "Lahir di Lampung dengan nama Liem Tjoen Ho, anak pedagang karet, lada, dan kopi.",
+        "Pemilik Gajah Tunggal dan Bank Dagang Nasional Indonesia (BDNI), salah satu penerima BLBI terbesar saat krisis 1998.",
+        "Bersama istrinya, Itjih, jadi tersangka KPK 2019; penyidikannya dihentikan (SP3) tahun 2021."
+      ]
+    },
+    {
+      name: "Theodore Rachmat", region: "indonesia", field: "bisnis",
+      born: "1943-12", approx: true,
+      aka: "Theodore Permadi Rachmat",
+      note: "Sumber beda soal tanggal lahir: 5 atau 15 Desember 1943.",
+      sources: ["https://www.tatlerasia.com/people/theodore-permadi-rachmat", "https://investortrust.id/business/87776/laborare-ex-oratione-kerja-adalah-buah-dari-doa-catatan-ulang-tahun-ke-82-theodore-permadi-tp-rachmat"],
+      facts: [
+        "Dikenal sebagai TP Rachmat; lama jadi orang kepercayaan William Soeryadjaya dan pernah memimpin Astra.",
+        "Mendirikan Triputra Group (sawit, karet, komponen otomotif) dan ikut memiliki Adaro."
+      ]
+    },
+    {
+      name: "Murdaya Poo", region: "indonesia", field: "bisnis",
+      born: "1941", approx: true, died: "2025-04-07",
+      note: "Sumber beda soal tahun lahir: 1941 atau 1946.",
+      sources: ["https://en.wikipedia.org/wiki/Murdaya_Poo", "https://finance.detik.com/sosok/d-7858125/murdaya-poo-pemilik-jiexpo-meninggal-dunia"],
+      facts: [
+        "Lahir di Blitar; dari tukang koran jadi pendiri Central Cipta Murdaya.",
+        "Pemilik JIExpo Kemayoran dan Pondok Indah Mall; menikah dengan Siti Hartati tahun 1971."
+      ]
+    },
+    {
+      name: "Peter Sondakh", region: "indonesia", field: "bisnis",
+      born: "1953-06-23",
+      note: "Sumber beda soal tempat lahir: Manado atau Surabaya.",
+      sources: ["https://en.wikipedia.org/wiki/Rajawali_Corpora", "https://www.cermati.com/artikel/peter-sondakh"],
+      facts: [
+        "Mendirikan PT Rajawali Wira Bhakti Utama (kini Rajawali Corpora) tahun 1984.",
+        "Ikut mendirikan RCTI; pernah memiliki rokok Bentoel, yang dijual ke British American Tobacco tahun 2009."
+      ]
+    },
+    {
       name: "Mum", region: "indonesia", field: "pribadi", personal: true, checked: true,
       born: "1979-04-23",
       facts: []
@@ -1100,10 +1170,61 @@ window.TIMELINE = {
         "Perusahaan panas bumi Prajogo Pangestu melantai dengan harga Rp780 per saham, meraup Rp3,13 triliun; penawarannya kelebihan permintaan 135 kali.",
         "Sahamnya meroket dan dalam beberapa hari kapitalisasinya tembus Rp200 triliun."
       ]
+    },
+    {
+      title: "Wings didirikan di Surabaya", region: "indonesia", field: "bisnis",
+      date: "1948-09-21", sources: ["https://en.wikipedia.org/wiki/Wings_(Indonesian_company)", "https://industri.kontan.co.id/news/kisah-sukses-wings-grup-mulai-bisnis-jualan-sabun-dari-rumah-ke-rumah"],
+      facts: [
+        "Fa Wings didirikan Johannes Ferdinand Katuari dan Harjo Sutanto, membuat sabun batangan di rumah lalu dijual dari pintu ke pintu.",
+        "Kini produsen sabun colek Ekonomi, So Klin, Daia, Nuvo, sampai Mie Sedaap."
+      ]
+    },
+    {
+      title: "Gajah Tunggal didirikan", region: "indonesia", field: "bisnis",
+      date: "1951", sources: ["https://katadata.co.id/amp/berita/nasional/5e9a51884ab48/gurita-bisnis-sjamsul-nursalim-yang-jadi-tersangka-kpk"],
+      facts: [
+        "Berawal sebagai pembuat ban sepeda NV Hok Thay Hin; kini PT Gajah Tunggal Tbk, produsen ban terbesar di Asia Tenggara (GT Radial)."
+      ]
+    },
+    {
+      title: "Mayora didirikan", region: "indonesia", field: "bisnis",
+      date: "1977-02-17", sources: ["https://en.wikipedia.org/wiki/Mayora_Indah"],
+      facts: [
+        "Jogi Hendra Atmadja dan dua rekannya mendirikan PT Mayora Indah dengan pabrik pertama di Tangerang; produk awalnya biskuit Roma.",
+        "Permen Kopiko kemudian jadi andalan ekspor, sampai disebut 'permen kopi dari Indonesia' di banyak negara."
+      ]
+    },
+    {
+      title: "Emtek didirikan", region: "indonesia", field: "bisnis",
+      date: "1983", sources: ["https://en.wikipedia.org/wiki/Emtek"],
+      facts: [
+        "Elang Mahkota Teknologi dimulai Eddy Kusnadi Sariaatmadja sebagai distributor komputer Compaq.",
+        "Kemudian menguasai SCTV (2002) dan Indosiar, dan kini dipimpin putranya, Alvin Sariaatmadja."
+      ]
+    },
+    {
+      title: "Rajawali didirikan", region: "indonesia", field: "bisnis",
+      date: "1984", sources: ["https://en.wikipedia.org/wiki/Rajawali_Corpora"],
+      facts: [
+        "Peter Sondakh mendirikan PT Rajawali Wira Bhakti Utama; portofolionya pernah mencakup RCTI, Bentoel, hotel, dan taksi Express."
+      ]
+    },
+    {
+      title: "Bentoel dijual ke British American Tobacco", region: "indonesia", field: "bisnis",
+      date: "2009", sources: ["https://en.wikipedia.org/wiki/Rajawali_Corpora"],
+      facts: [
+        "Rajawali milik Peter Sondakh melepas mayoritas saham Bentoel, produsen rokok asal Malang, ke BAT."
+      ]
     }
   ],
 
   places: {
+    "Eddy Kusnadi Sariaatmadja lahir": [-6.2, 106.83, "Jakarta"],
+    "Sjamsul Nursalim lahir": [-5.42, 105.26, "Lampung"],
+    "Murdaya Poo lahir": [-8.1, 112.16, "Blitar"],
+    "Murdaya Poo wafat": [1.3, 103.83, "Singapura"],
+    "Wings didirikan di Surabaya": [-7.25, 112.75, "Surabaya"],
+    "Mayora didirikan": [-6.18, 106.63, "Tangerang"],
     "Michael Hartono wafat": [1.3, 103.83, "Singapura"],
     "Indocement didirikan": [-6.49, 106.88, "Citeureup, Bogor"],
     "First Pacific didirikan di Hong Kong": [22.28, 114.16, "Hong Kong"],
@@ -1492,6 +1613,62 @@ window.TIMELINE = {
         { pt: "PT Nusamba", info: "holding yang ikut dimiliki yayasan Soeharto", past: true },
         { pt: "PT Kiani Kertas", info: "pulp", past: true },
         { pt: "Asosiasi Panel Kayu Indonesia (Apkindo)", info: "kartel kayu lapis era Orde Baru", past: true } ] }
+    },
+    {
+      name: "Keluarga Sariaatmadja (Emtek)",
+      tree: { ref: "Eddy Kusnadi Sariaatmadja", spouse: { name: "Sofi Wijaya" }, children: [ { name: "Alvin Sariaatmadja", years: "l. 1983", info: "Presiden Direktur Emtek" }, { name: "Adi Sariaatmadja" } ] },
+      biz: { group: "Emtek Group", companies: [
+        { pt: "PT Elang Mahkota Teknologi Tbk", code: "EMTK", info: "induk; media, teknologi, kesehatan" },
+        { pt: "PT Surya Citra Media Tbk", code: "SCMA", info: "televisi dan streaming", products: ["SCTV", "Indosiar", "Vidio", "Moji"] },
+        { pt: "PT Bukalapak.com Tbk", code: "BUKA", info: "e-commerce; Emtek pemegang saham terbesar", products: ["Bukalapak"] },
+        { pt: "PT Espay Debit Indonesia Koe", info: "dompet digital, patungan dengan Ant Group", products: ["DANA"] },
+        { pt: "PT Sarana Meditama Metropolitan Tbk", code: "SAME", info: "rumah sakit", products: ["Omni Hospitals"] } ] }
+    },
+    {
+      name: "Keluarga Atmadja (Mayora)",
+      tree: { ref: "Jogi Hendra Atmadja", children: [ { name: "Andra Sukrendra Atmadja", info: "direksi Mayora" }, { name: "Hendarta Atmadja", info: "direksi Mayora" }, { name: "Wardhana Atmadja", info: "direksi Mayora" } ] },
+      biz: { group: "Mayora Group", companies: [
+        { pt: "PT Mayora Indah Tbk", code: "MYOR", info: "makanan dan minuman", products: ["Roma", "Kopiko", "Danisa", "Beng-Beng", "Energen", "Torabika", "Le Minerale", "Teh Pucuk Harum", "Slai O'lai"] } ] }
+    },
+    {
+      name: "Keluarga Katuari dan Sutanto (Wings)",
+      tree: { name: "Johannes Ferdinand Katuari", info: "pendiri Wings bersama Harjo Sutanto", children: [ { name: "Eddy William Katuari", info: "bos Wings, pemilik The Apurva Kempinski Bali" } ] },
+      biz: { group: "Wings Group", companies: [
+        { pt: "PT Wings Surya", info: "sabun, deterjen, produk rumah tangga", products: ["Ekonomi", "So Klin", "Daia", "Nuvo", "Giv", "Emeron", "Mama Lemon"] },
+        { pt: "PT Prakarsa Alam Segar", info: "makanan dan minuman", products: ["Mie Sedaap", "Top Coffee", "Floridina", "Ale-Ale"] } ] }
+    },
+    {
+      name: "Keluarga Nursalim (Gajah Tunggal)",
+      tree: { ref: "Sjamsul Nursalim", spouse: { name: "Itjih Nursalim" } },
+      biz: { group: "Grup Gajah Tunggal", companies: [
+        { pt: "PT Gajah Tunggal Tbk", code: "GJTL", info: "ban", products: ["GT Radial", "Zeneos", "IRC"] },
+        { pt: "PT Bank Dagang Nasional Indonesia", info: "BDNI; ditutup 1998, utang BLBI", past: true },
+        { pt: "PT Mitra Adiperkasa Tbk", code: "MAPI", info: "ritel gaya hidup, dikaitkan dengan keluarga Nursalim", products: ["Zara", "Starbucks Indonesia", "SOGO", "Sports Station"] } ] }
+    },
+    {
+      name: "Keluarga Rachmat (Triputra)",
+      tree: { ref: "Theodore Rachmat", children: [ { name: "Christian Ariano Rachmat", info: "Wapresdir AlamTri (Adaro)" }, { name: "Arif Patrick Rachmat", info: "Triputra" }, { name: "Ayu Patricia Rachmat" } ] },
+      biz: { group: "Triputra Group", companies: [
+        { pt: "PT Triputra Agro Persada Tbk", code: "TAPG", info: "perkebunan sawit" },
+        { pt: "PT Dharma Polimetal Tbk", code: "DRMA", info: "komponen otomotif" },
+        { pt: "PT Kirana Megatara", info: "karet remah" } ] }
+    },
+    {
+      name: "Keluarga Murdaya",
+      tree: { ref: "Murdaya Poo", spouse: { name: "Siti Hartati Murdaya", info: "menikah 1971" }, children: [ { name: "Prajna Murdaya" }, { name: "Metta Murdaya" }, { name: "Upekkha Murdaya" }, { name: "Karuna Murdaya" } ] },
+      biz: { group: "Central Cipta Murdaya", companies: [
+        { pt: "PT Jakarta International Expo", info: "pameran", products: ["JIExpo Kemayoran", "Jakarta Fair"] },
+        { pt: "PT Metropolitan Kentjana Tbk", code: "MKPI", info: "properti", products: ["Pondok Indah Mall"] },
+        { pt: "PT Hardaya Inti Plantations", info: "sawit, Sulawesi Tengah" } ] }
+    },
+    {
+      name: "Keluarga Sondakh (Rajawali)",
+      tree: { ref: "Peter Sondakh", info: "empat anak" },
+      biz: { group: "Rajawali Corpora", companies: [
+        { pt: "PT Eagle High Plantations Tbk", code: "BWPT", info: "sawit" },
+        { pt: "PT Express Transindo Utama Tbk", code: "TAXI", info: "taksi", products: ["Express"] },
+        { pt: "PT Bentoel Internasional Investama", info: "rokok; dijual ke BAT 2009", past: true, products: ["Bentoel"] },
+        { pt: "RCTI", info: "ikut didirikan 1989", past: true } ] }
     },
     {
       name: "Keluarga Oei (Kian Gwan)",

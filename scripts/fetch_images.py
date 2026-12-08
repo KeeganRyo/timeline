@@ -38,6 +38,17 @@ WIKI = {
   "Djoko Tjandra ditangkap": "Djoko Tjandra", "Raja Garuda Mas didirikan": "Royal Golden Eagle", "Barito Pacific didirikan": "Barito Pacific",
   "Para Group didirikan": "CT Corp", "Bank Mayapada didirikan": "Mayapada", "Bhakti Investama didirikan": "MNC Asia Holding",
   "CT Corp mengambil alih Carrefour Indonesia": "Transmart", "Bakrie & Brothers didirikan": "Bakrie Group",
+  "Djoko Susanto": "Djoko Susanto", "Arifin Panigoro": "Arifin Panigoro", "Kartini Muljadi": "Kartini Muljadi",
+  "Boenjamin Setiawan": "Boenjamin Setiawan", "Kalbe Farma didirikan": "Kalbe Farma", "RCTI, TV swasta pertama, diresmikan": "RCTI",
+  "Alfa Toko Gudang Rabat berdiri": "Alfamart", "Wilmar didirikan": "Wilmar International", "Indosat dijual ke STT Singapura": "Indosat",
+  "Tokopedia didirikan": "Tokopedia", "Gojek didirikan": "Gojek", "Bukalapak didirikan": "Bukalapak", "Traveloka didirikan": "Traveloka",
+  "Danantara diluncurkan": "Danantara", "Bursa Efek Jakarta diaktifkan kembali": "Indonesia Stock Exchange",
+  "Bursa efek pertama dibuka di Batavia": "Indonesia Stock Exchange", "Indocement didirikan": "Indocement",
+  "First Pacific didirikan di Hong Kong": "First Pacific", "Lippo Bank lahir": "Lippo Group", "Cycle & Carriage menguasai Astra": "Jardine Cycle & Carriage",
+  "Trans TV mengudara resmi": "Trans TV", "Bakrie membeli Kaltim Prima Coal": "Kaltim Prima Coal", "Blibli didirikan": "Blibli",
+  "CT Corp membeli detik.com": "Detik.com", "Djarum membeli Como 1907": "Como 1907", "Indofood membeli Pinehill": "Indofood",
+  "IPO Barito Renewables (BREN)": "Barito Renewables Energy", "Keluarga Soeryadjaya melepas Astra": "William Soeryadjaya",
+  "Mochtar Riady memimpin BCA": "Mochtar Riady",
 }
 
 def get(url, tries=5):
