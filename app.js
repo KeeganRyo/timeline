@@ -431,6 +431,7 @@
       mb.setAttribute("aria-expanded", open);
       mb.textContent = open ? "Tutup" : `${li.querySelectorAll(".facts li").length - 1} fakta lainnya`;
     }
+    jumpLock = Date.now() + 800;
     setActive(li.id);
   });
   window.addEventListener("scroll", () => { hoverLock = 0; }, { passive: true });
