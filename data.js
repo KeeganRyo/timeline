@@ -1443,7 +1443,7 @@ window.TIMELINE = {
       tree: { name: "Liem Seeng Tee", years: "w. 1956", info: "Pendiri HM Sampoerna, Surabaya 1913", spouse: { name: "Siem Tjiang Nio" },
         children: [ { name: "Liem Swie Hwa" },
           { name: "Aga Sampoerna", info: "Liem Swie Ling", children: [ { ref: "Putera Sampoerna", spouse: { name: "Katie Sampoerna", info: "Kathleen Chow Liem" }, info: "empat anak", children: [
-            { name: "Michelle Sampoerna", info: "ketua Putera Sampoerna Foundation" }, { name: "Michael Sampoerna", info: "putra bungsu; memimpin bisnis sejak 2000" } ] } ] },
+            { name: "Jonathan Bradford Sampoerna" }, { name: "Michelle Sampoerna", info: "Acqueline Michelle; ketua Putera Sampoerna Foundation" }, { name: "Michael Sampoerna", info: "putra bungsu; memimpin bisnis sejak 2000" } ] } ] },
           { name: "Liem Sien Nio" }, { name: "Liem Hwee Nio" }, { name: "Liem Kwang Nio" } ] },
       biz: { group: "Sampoerna Strategic", companies: [
         { pt: "PT Hanjaya Mandala Sampoerna Tbk", code: "HMSP", info: "rokok; dijual ke Philip Morris 2005", past: true, products: ["Dji Sam Soe", "Sampoerna A Mild", "U Mild"] },
@@ -1491,7 +1491,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Tahir (Mayapada)",
-      tree: { ref: "Dato Sri Tahir", spouse: { name: "Rosy Riady", info: "putri sulung Mochtar Riady; menikah 1974" }, children: [ { name: "Grace Tahir", info: "direktur Mayapada Hospital" }, { name: "Jane Tahir" }, { name: "Victoria Tahir" }, { name: "Jonathan Tahir", info: "Mayapada Group" } ] },
+      tree: { ref: "Dato Sri Tahir", info: "4 anak, 12 cucu (2025)", spouse: { name: "Rosy Riady", info: "putri sulung Mochtar Riady; menikah 1974" }, children: [ { name: "Grace Tahir", info: "direktur Mayapada Hospital" }, { name: "Jane Tahir" }, { name: "Victoria Tahir" }, { name: "Jonathan Tahir", info: "CEO Mayapada Group; lulusan NUS, berbasis di Singapura" } ] },
       biz: { group: "Mayapada Group", companies: [
         { pt: "PT Bank Mayapada Internasional Tbk", code: "MAYA", info: "bank" },
         { pt: "Mayapada Hospital", info: "rumah sakit" },
@@ -1500,7 +1500,7 @@ window.TIMELINE = {
     {
       name: "Keluarga Soeryadjaya (Astra)",
       tree: { ref: "William Soeryadjaya", spouse: { name: "Lily Anwar" }, children: [
-        { name: "Edward Soeryadjaya", info: "putra sulung; pemilik Bank Summa", spouse: { name: "Atilah Soeryadjaya", info: "menikah 1998" } }, { ref: "Edwin Soeryadjaya", spouse: { name: "Julie Hendarto", info: "menikah 1985" }, children: [ { name: "Michael Soeryadjaya", years: "l. 1986", info: "Saratoga, direksi Adaro" }, { name: "Marissa Lily Soeryadjaya" }, { name: "Michele Julianne Soeryadjaya", info: "William & Lily Foundation" } ] }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] },
+        { name: "Edward Soeryadjaya", info: "putra sulung; pemilik Bank Summa", spouse: { name: "Atilah Soeryadjaya", info: "menikah 1998; sutradara teater, pernikahan keduanya" } }, { ref: "Edwin Soeryadjaya", spouse: { name: "Julie Hendarto", info: "menikah 1985" }, children: [ { name: "Michael Soeryadjaya", years: "l. 1986", info: "Saratoga, direksi Adaro" }, { name: "Marissa Lily Soeryadjaya" }, { name: "Michele Julianne Soeryadjaya", info: "William & Lily Foundation" } ] }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] },
       biz: { group: "Astra lalu Saratoga", companies: [
         { pt: "PT Astra International Tbk", code: "ASII", info: "otomotif dan konglomerasi; lepas dari keluarga 1992, kini Jardine", past: true, products: ["Toyota", "Daihatsu", "Honda (motor)", "Isuzu", "United Tractors", "Astra Agro", "AstraPay"] },
         { pt: "PT Bank Summa", info: "milik Edward; dilikuidasi 1992", past: true },
@@ -1521,7 +1521,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Ciputra",
-      tree: { ref: "Ciputra", spouse: { name: "Dian Sumeler" }, children: [ { name: "Rina Ciputra Sastrawinata", info: "putri sulung", spouse: { name: "Budiarsa Sastrawinata", info: "CEO Ciputra Development" }, children: [ { name: "Anindya Ciputra Sastrawinata" }, { name: "Lalitya Ciputra Sastrawinata" }, { name: "Nararya Ciputra Sastrawinata", info: "generasi ketiga paling aktif" }, { name: "Aditya Ciputra Sastrawinata" } ] }, { name: "Junita Ciputra" }, { name: "Candra Ciputra", info: "Presiden Direktur Ciputra Development" }, { name: "Cakra Ciputra" } ] },
+      tree: { ref: "Ciputra", info: "saat wafat (2019) meninggalkan 4 anak, 4 menantu, 10 cucu, 4 cucu menantu, 7 cicit", spouse: { name: "Dian Sumeler" }, children: [ { name: "Rina Ciputra Sastrawinata", info: "putri sulung", spouse: { name: "Budiarsa Sastrawinata", info: "CEO Ciputra Development" }, children: [ { name: "Anindya Ciputra Sastrawinata" }, { name: "Lalitya Ciputra Sastrawinata" }, { name: "Nararya Ciputra Sastrawinata", info: "generasi ketiga paling aktif" }, { name: "Aditya Ciputra Sastrawinata" } ] }, { name: "Junita Ciputra", spouse: { name: "Harun Hajadi" }, children: [ { name: "Cipta Ciputra Harun", info: "putra sulung; aktif di Ciputra Group" }, { name: "Pitra Ciputra Harun" }, { name: "Tri Ciputra Harun" } ] }, { name: "Candra Ciputra", info: "Presiden Direktur Ciputra Development", spouse: { name: "Sandra Hendharto", info: "komisaris CTRA" }, children: [ { name: "Isabella Alexandra Ciputra" }, { name: "William Hendharto Ciputra" } ] }, { name: "Cakra Ciputra" } ] },
       biz: { group: "Ciputra Group, Jaya, Metropolitan", companies: [
         { pt: "PT Ciputra Development Tbk", code: "CTRA", info: "properti", products: ["CitraLand", "CitraRaya", "Ciputra World", "Ciputra Hospital"] },
         { pt: "PT Pembangunan Jaya Ancol Tbk", code: "PJAA", info: "kongsi dengan Pemprov DKI", products: ["Dufan", "Ancol", "Sea World"] },
@@ -1530,7 +1530,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Thohir",
-      tree: { name: "Teddy Thohir", years: "w. 2016", info: "pengusaha, mitra Astra", spouse: { name: "Edna Thohir" }, children: [ { name: "Rika Thohir", years: "l. 1961", info: "Hireka Vitaya" }, { ref: "Garibaldi Thohir", spouse: { name: "Alinda Thohir" }, children: [ { name: "Gabriella Thohir" }, { name: "Giovanna Thohir" }, { name: "Gamma Thohir" } ] }, { name: "Erick Thohir", info: "pengusaha dan politikus", spouse: { name: "Elizabeth Tjandra", info: "menikah 1998" }, children: [ { name: "Mahatma Arfala Thohir" }, { name: "Mahendra Agakhan Thohir" }, { name: "Makayla Amadia Thohir" }, { name: "Magisha Afryea Thohir" } ] } ] },
+      tree: { name: "Teddy Thohir", years: "w. 2016", info: "pengusaha, mitra Astra", spouse: { name: "Edna Thohir" }, children: [ { name: "Rika Thohir", years: "l. 1961", info: "Hireka Vitaya" }, { ref: "Garibaldi Thohir", spouse: { name: "Alinda Thohir" }, children: [ { name: "Gabriella Aliifa Thohir" }, { name: "Giovanna Aanisa Thohir" }, { name: "Gamma Abdurrahman Thohir" } ] }, { name: "Erick Thohir", info: "pengusaha dan politikus", spouse: { name: "Elizabeth Tjandra", info: "menikah 1998" }, children: [ { name: "Mahendra Agakhan Thohir", info: "anak sulung" }, { name: "Mahatma Arfala Thohir" }, { name: "Makayla Amadia Thohir" }, { name: "Magisha Afryea Thohir" } ] } ] },
       biz: { group: "Adaro dan Mahaka", companies: [
         { pt: "PT AlamTri Resources Indonesia Tbk", code: "ADRO", info: "dulu Adaro Energy; mineral dan energi" },
         { pt: "PT Adaro Andalan Indonesia Tbk", code: "AADI", info: "batu bara termal, dipisah 2024" },
@@ -1599,7 +1599,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Low Tuck Kwong (Bayan)",
-      tree: { ref: "Low Tuck Kwong", spouse: { name: "Dewi Kam" }, children: [ { name: "David Low Yi Ngo", info: "direksi Bayan (satu sumber)" }, { name: "Elaine Low", info: "pemegang 22% saham Bayan (2024)" } ] },
+      tree: { ref: "Low Tuck Kwong", spouse: { name: "Dewi Kam" }, children: [ { name: "David Low Yi Ngo", info: "direksi Bayan (satu sumber)" }, { name: "Elaine Low", info: "menerima saham Bayan senilai sekitar 6,6 miliar dolar AS dari ayahnya (Agustus 2024); ikut menjual total 30,25% saham Bayan ke Jhonlin Baratama milik Haji Isam (2026)" } ] },
       biz: { group: "Bayan", companies: [
         { pt: "PT Bayan Resources Tbk", code: "BYAN", info: "batu bara, Kalimantan Timur; 30,25% dijual ke Haji Isam 2026" } ] }
     },

@@ -1,6 +1,6 @@
 // Network first, so a new version shows as soon as it is online; the cache is only a fallback when offline.
-const CACHE = "timeline-v19";
-const SHELL = ["./", "index.html", "styles.css?v=20", "app.js?v=20", "data.js?v=20", "images/manifest.js?v=20", "notion-data.js?v=20", "manifest.webmanifest", "icons/icon-192.png", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+const CACHE = "timeline-v20";
+const SHELL = ["./", "index.html", "styles.css?v=21", "app.js?v=21", "data.js?v=21", "images/manifest.js?v=21", "notion-data.js?v=21", "manifest.webmanifest", "icons/icon-192.png", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

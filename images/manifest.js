@@ -281,5 +281,11 @@ window.IMAGES = {
   "artist": "GLRafly7",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Menara_Rajawali.jpg"
+ },
+ "Mochtar Riady": {
+  "src": "images/mochtar-riady.jpg",
+  "artist": "Pablo Bila",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mochtar_Riady%2C_2019_%28cropped%29.jpg"
  }
 };
