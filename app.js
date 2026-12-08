@@ -101,7 +101,7 @@
     items.push({
       kind: "event", field: e.field, region: e.region, personal: !!e.personal || e.field === "pribadi", checked: !!e.checked,
       photo: photoOf(e.title, e.photo), face: e.title, sources: e.sources || [],
-      title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, facts: e.facts || [], effects: e.effects || []
+      title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, context: e.context, facts: e.facts || [], effects: e.effects || []
     });
   }
   items.forEach((it, i) => {
@@ -109,7 +109,8 @@
     it.t = dec(it.date);
     it.status = it.checked ? "checked" : "draft";
     it.place = (D.places || {})[it.title] || null;
-    it.text = [it.title, it.aka, ...it.facts].join(" ").toLowerCase();
+    if (!it.context && it.person && it.kind === "born") it.context = it.person.context;
+    it.text = [it.title, it.aka, it.context, ...it.facts].join(" ").toLowerCase();
     it.out = []; it.in = [];
     const y = it.date.y;
     it.century = "c" + (y > 0 ? Math.ceil(y / 100) : -Math.ceil(-y / 100));
@@ -343,6 +344,8 @@
     return p.b.m ? `Kini berusia ${age(p.b, TODAY)} tahun.` : `Kini sekitar ${yearsBetween(p.b, TODAY)} tahun.`;
   };
   const kindLabel = it => (it.kind === "born" ? "Kelahiran" : it.kind === "died" ? "Wafat" : "Peristiwa");
+  const ctxHtml = it => it.context ? `<div class="ctx"><h5>Konteks</h5><p>${esc(it.context)}</p></div>` : "";
+  const moreLabel = it => (it.context ? "Konteks & " : "") + (it.facts.length > 1 ? `${it.facts.length - 1} fakta lainnya` : "selengkapnya");
   const factsHtml = it => it.facts.length
     ? `<ul class="facts">${it.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`
     : it.kind === "died" ? "" : `<p class="empty">Belum ada catatan.</p>`;
@@ -367,7 +370,7 @@
         <h4>${esc(it.title)}</h4>
         ${it.aka ? `<p class="sub">${esc(it.aka)}</p>` : ""}
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
-        <div class="more">${factsHtml(it)}${it.facts.length > 1 ? `<button class="morebtn" type="button" aria-expanded="false">${it.facts.length - 1} fakta lainnya</button>` : ""}${linksHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${tagsHtml(it)}</div>
+        <div class="more">${factsHtml(it)}${ctxHtml(it)}${it.facts.length > 1 || it.context ? `<button class="morebtn" type="button" aria-expanded="false" data-label="${esc(moreLabel(it))}">${esc(moreLabel(it))}</button>` : ""}${linksHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${tagsHtml(it)}</div>
       </div>
     </li>`;
 
@@ -387,6 +390,7 @@
       ${it.aka ? `<p class="aka">${esc(it.aka)}</p>` : ""}
       ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
       ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
+      ${ctxHtml(it)}
       ${factsHtml(it)}
       ${linksHtml(it)}
       ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
@@ -429,7 +433,7 @@
     if (mb) {
       const open = li.classList.toggle("open");
       mb.setAttribute("aria-expanded", open);
-      mb.textContent = open ? "Tutup" : `${li.querySelectorAll(".facts li").length - 1} fakta lainnya`;
+      mb.textContent = open ? "Tutup" : mb.dataset.label;
     }
     jumpLock = Date.now() + 800;
     setActive(li.id);
@@ -630,6 +634,7 @@
           <div class="pact"><button class="btn" type="button" data-goto="${born.id}">Lihat di linimasa</button><button class="btn" type="button" id="pcopy">Salin link</button></div>
         </div>
       </header>
+      ${p.context ? `<section><h3>Konteks</h3><p class="pctx">${esc(p.context)}</p></section>` : ""}
       <section><h3>Kehidupan</h3>
         <div class="plife">
           <div><p class="plabel">Lahir, ${esc(fmtWhen(born))}</p>${born.note ? `<p class="pnote">${esc(born.note)}</p>` : ""}${factsHtml(born)}</div>
@@ -749,6 +754,7 @@
         <h2>${esc(it.title)}</h2>
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
         ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
+        ${ctxHtml(it)}
         ${factsHtml(it)}
         <div class="sact"><button class="btn" type="button" data-goto="${it.id}">Lihat di linimasa</button>${it.person ? `<button class="btn" type="button" data-profile="${it.person.id}">Profil</button>` : ""}</div>
       </div>
