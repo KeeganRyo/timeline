@@ -440,6 +440,47 @@ window.TIMELINE = {
       ]
     },
     {
+      name: "Djoko Susanto", aka: "Kwok Kwie Fo", region: "indonesia", field: "bisnis",
+      born: "1950-02-09",
+      sources: ["https://en.wikipedia.org/wiki/Djoko_Susanto", "https://www.fortuneidn.com/business/siapa-pemilik-alfamart-d7w02-00-fykp7-5x21rm"],
+      facts: [
+        "Lahir di Jakarta; cuma sekolah sampai kelas 1 SD, lalu menjaga kios keluarga di Pasar Arjuna.",
+        "Tahun 1989 mendirikan Alfa Toko Gudang Rabat bersama Putera Sampoerna, cikal bakal Alfamart.",
+        "Kemitraan dengan Sampoerna berakhir 2005, saat saham Sampoerna di Alfamart ikut dijual ke Philip Morris."
+      ]
+    },
+    {
+      name: "Arifin Panigoro", region: "indonesia", field: "bisnis",
+      born: "1945-03-14", died: "2022-02-27",
+      note: "Wafat 27 Februari waktu AS (28 Februari dini hari WIB).",
+      sources: ["https://market.bisnis.com/read/20220228/192/1505429/pendiri-grup-medco-arifin-panigoro-meninggal-dunia"],
+      facts: [
+        "Lahir di Bandung; dijuluki raja minyak Indonesia.",
+        "Mendirikan Medco (Meta Epsi Drilling Company) sekitar 1980, kini PT Medco Energi Internasional Tbk.",
+        "Pernah menjadi anggota Wantimpres; wafat di Mayo Clinic, Rochester, AS, pada usia 76 tahun."
+      ]
+    },
+    {
+      name: "Boenjamin Setiawan", region: "indonesia", field: "bisnis",
+      born: "1933-09-23", died: "2023-04-04",
+      sources: ["https://market.bisnis.com/read/20230404/192/1643726/pendiri-kalbe-farma-klbf-boenjamin-setiawan-meninggal-dunia", "https://tirto.id/profil-boenjamin-setiawan-8-orang-terkaya-versi-majalah-forbes-gEuy"],
+      facts: [
+        "Lahir di Tegal; seorang dokter yang jadi salah satu orang terkaya Indonesia.",
+        "Tahun 1966 mendirikan Kalbe Farma bersama saudara-saudaranya, mulai dari sebuah garasi."
+      ]
+    },
+    {
+      name: "Kartini Muljadi", region: "indonesia", field: "bisnis",
+      born: "1930", approx: true, died: "2025-10-20",
+      note: "Tahun lahir dihitung dari usia 95 saat wafat.",
+      sources: ["https://www.thejakartapost.com/business/2025/10/21/tempo-scan-group-founder-kartini-muljadi-passes-away-at-95", "https://en.wikipedia.org/wiki/Kartini_Muljadi"],
+      facts: [
+        "Awalnya hakim di Jakarta, lalu notaris dan pengacara; membuka firma Kartini Muljadi & Rekan tahun 1990.",
+        "Pemilik Tempo Scan Group (Bodrex, Hemaviton, Marina); Tempo Scan Pacific tercatat di bursa Mei 1994.",
+        "Lama tercatat sebagai satu-satunya perempuan di daftar 50 orang terkaya Indonesia versi Forbes."
+      ]
+    },
+    {
       name: "Mum", region: "indonesia", field: "pribadi", personal: true, checked: true,
       born: "1979-04-23",
       facts: []
@@ -871,10 +912,80 @@ window.TIMELINE = {
         "KKP menyegel pagar bambu sepanjang 30 km di laut Tangerang, yang ternyata punya sertifikat HGB dan hak milik.",
         "Kasus ini menyorot proyek PIK 2 milik Agung Sedayu (Aguan) dan Salim; status Proyek Strategis Nasional PIK 2 dicabut pada September 2025."
       ]
+    },
+    {
+      title: "Bursa efek pertama dibuka di Batavia", region: "indonesia", field: "bisnis",
+      date: "1912-12", sources: ["https://en.wikipedia.org/wiki/Indonesia_Stock_Exchange"],
+      facts: ["Didirikan pemerintah kolonial Belanda, terutama untuk saham perusahaan perkebunan.", "Sempat tutup saat Perang Dunia dan vakum total 1956 sampai 1977."]
+    },
+    {
+      title: "Kalbe Farma didirikan", region: "indonesia", field: "bisnis",
+      date: "1966", sources: ["https://market.bisnis.com/read/20230404/192/1643767/mengenang-boenjamin-setiawan-dokter-terkaya-pendiri-kalbe-farma-klbf"],
+      facts: ["Dimulai dari garasi rumah oleh dr. Boenjamin Setiawan dan saudara-saudaranya; kini perusahaan farmasi terbesar yang tercatat di bursa Indonesia."]
+    },
+    {
+      title: "Bursa Efek Jakarta diaktifkan kembali", region: "indonesia", field: "bisnis",
+      date: "1977-08-10", sources: ["https://market.bisnis.com/read/20240811/192/1789837/jejak-semen-cibinong-smcb-menandai-47-tahun-pasar-modal-indonesia"],
+      facts: ["Diresmikan Presiden Soeharto di bawah Bapepam; emiten pertamanya PT Semen Cibinong (SMCB).", "Sepuluh tahun pertama sangat sepi: hanya 24 emiten sampai 1987, sebelum Pakto 88 dan deregulasi."]
+    },
+    {
+      title: "RCTI, TV swasta pertama, diresmikan", region: "indonesia", field: "bisnis",
+      date: "1989-08-24", sources: ["https://en.wikipedia.org/wiki/RCTI", "https://voi.id/en/amp/203778"],
+      facts: ["Diresmikan Presiden Soeharto; awalnya siaran berbayar pakai dekoder.", "Pendirinya antara lain Bambang Trihatmodjo (Bimantara) dan Peter Sondakh (Rajawali); kini milik MNC Hary Tanoesoedibjo."]
+    },
+    {
+      title: "Alfa Toko Gudang Rabat berdiri", region: "indonesia", field: "bisnis",
+      date: "1989-08-27", sources: ["https://www.fortuneidn.com/business/siapa-pemilik-alfamart-d7w02-00-fykp7-5x21rm"],
+      facts: ["Didirikan Djoko Susanto dan Putera Sampoerna; minimarket Alfa muncul 1999 dan berganti nama jadi Alfamart 2002.", "Kini PT Sumber Alfaria Trijaya Tbk (AMRT) dengan lebih dari 20 ribu gerai."]
+    },
+    {
+      title: "Wilmar didirikan", region: "indonesia", field: "bisnis",
+      date: "1991-04-01", sources: ["https://en.wikipedia.org/wiki/Wilmar_International"],
+      facts: ["Didirikan di Singapura oleh Kuok Khoon Hong (keponakan Robert Kuok) dan Martua Sitorus asal Pematangsiantar.", "Nama Wilmar gabungan nama depan pendirinya: WILliam (Kuok) dan MARtua."]
+    },
+    {
+      title: "Indosat dijual ke STT Singapura", region: "indonesia", field: "bisnis",
+      date: "2002-12-15", sources: ["https://www.temasek.com.sg/content/dam/temasek-corporate/news-and-views/news/files/kppu_timeline_09may.pdf"],
+      facts: ["Pemerintah menjual 41,94% saham Indosat ke ST Telemedia (anak Temasek) lewat tender dua putaran.", "Divestasi era Megawati ini jadi salah satu privatisasi BUMN paling kontroversial."]
+    },
+    {
+      title: "Tokopedia didirikan", region: "indonesia", field: "bisnis",
+      date: "2009", sources: ["https://en.wikipedia.org/wiki/Tokopedia"],
+      facts: ["Didirikan William Tanuwijaya dan Leontinus Alpha Edison.", "Tanggal 17 Agustus 2017 menerima investasi 1,1 miliar dolar AS dari Alibaba."]
+    },
+    {
+      title: "Gojek didirikan", region: "indonesia", field: "bisnis",
+      date: "2010", sources: ["https://en.wikipedia.org/wiki/GoTo_(Indonesian_company)"],
+      facts: ["Dimulai Nadiem Makarim sebagai call center ojek; aplikasinya baru meluncur 2015.", "Nadiem kemudian jadi Mendikbud (2019)."]
+    },
+    {
+      title: "Bukalapak didirikan", region: "indonesia", field: "bisnis",
+      date: "2010", sources: ["https://en.wikipedia.org/wiki/Bukalapak"],
+      facts: ["Didirikan Achmad Zaky, Nugroho Heru Cahyono, dan Fajrin Rasyid di sebuah kamar kos, sebagai marketplace untuk UMKM."]
+    },
+    {
+      title: "Traveloka didirikan", region: "indonesia", field: "bisnis",
+      date: "2012", sources: ["https://en.wikipedia.org/wiki/Traveloka"],
+      facts: ["Didirikan Ferry Unardi bersama dua temannya; menyandang status unicorn sejak Juli 2017."]
+    },
+    {
+      title: "Danantara diluncurkan", region: "indonesia", field: "bisnis",
+      date: "2025-02-24", sources: ["https://setkab.go.id/presiden-prabowo-luncurkan-danantara-wujud-komitmen-pengelolaan-investasi-berkelanjutan/"],
+      facts: ["Presiden Prabowo meluncurkan Badan Pengelola Investasi Daya Anagata Nusantara di Istana, didampingi Jokowi dan SBY.", "Sovereign wealth fund yang menyatukan aset BUMN strategis; diatur PP Nomor 10 Tahun 2025."]
     }
   ],
 
   places: {
+    "Djoko Susanto lahir": [-6.17, 106.81, "Jakarta"],
+    "Arifin Panigoro lahir": [-6.917, 107.619, "Bandung"],
+    "Arifin Panigoro wafat": [44.022, -92.466, "Mayo Clinic, Rochester, AS"],
+    "Boenjamin Setiawan lahir": [-6.869, 109.14, "Tegal"],
+    "Kartini Muljadi wafat": [-6.2, 106.82, "Jakarta"],
+    "Bursa efek pertama dibuka di Batavia": [-6.137, 106.813, "Batavia"],
+    "Bursa Efek Jakarta diaktifkan kembali": [-6.17, 106.83, "Jakarta"],
+    "RCTI, TV swasta pertama, diresmikan": [-6.19, 106.77, "Kebon Jeruk, Jakarta"],
+    "Wilmar didirikan": [1.29, 103.85, "Singapura"],
+    "Danantara diluncurkan": [-6.17, 106.824, "Istana Kepresidenan, Jakarta"],
     "Oei Tiong Ham lahir": [-6.97, 110.42, "Semarang"],
     "Oei Tiong Ham wafat": [1.29, 103.85, "Singapura"],
     "VOC didirikan": [52.37, 4.9, "Amsterdam"],
@@ -978,7 +1089,9 @@ window.TIMELINE = {
         "Krisis utang Pertamina", "16 bank dilikuidasi", "Skandal cessie Bank Bali", "Bank Century diselamatkan", "Suap perizinan Meikarta", "Djoko Tjandra ditangkap",
         "Vonis skandal Jiwasraya", "Sritex dinyatakan pailit", "Heboh pagar laut Tangerang", "Mobil nasional Timor", "VOC bangkrut dan dibubarkan"] },
     { title: "Era digital", desc: "Generasi baru: dari ojek online sampai IPO raksasa di bursa.",
-      events: ["Gojek dan Tokopedia merger menjadi GoTo", "IPO Bukalapak", "IPO GoTo"] },
+      events: ["Tokopedia didirikan", "Gojek didirikan", "Bukalapak didirikan", "Traveloka didirikan", "Gojek dan Tokopedia merger menjadi GoTo", "IPO Bukalapak", "IPO GoTo"] },
+    { title: "Bursa dan pasar modal", desc: "Dari bursa kolonial di Batavia sampai IPO raksasa dan dana kekayaan negara.",
+      events: ["Bursa efek pertama dibuka di Batavia", "Bursa Efek Jakarta diaktifkan kembali", "Paket Oktober 1988 (Pakto 88)", "Indosat dijual ke STT Singapura", "IPO Adaro Energy", "IPO Bukalapak", "IPO GoTo", "Danantara diluncurkan"] },
     { title: "Raja rokok", desc: "Empat keluarga kretek: Sampoerna, Djarum, Gudang Garam, dan ke mana uangnya kemudian mengalir.",
       people: ["Putera Sampoerna", "Michael Hartono", "Budi Hartono", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo"],
       events: ["HM Sampoerna didirikan", "Djarum didirikan", "Gudang Garam didirikan", "Pabrik Djarum terbakar", "Djarum membeli BCA", "Sampoerna dijual ke Philip Morris"] },
