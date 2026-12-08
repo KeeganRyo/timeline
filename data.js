@@ -223,7 +223,8 @@ window.TIMELINE = {
       born: "1948-04-17",
       facts: [
         "Lahir di Singapura dan menjadi WNI tahun 1992.",
-        "Pendiri Bayan Resources, perusahaan batu bara di Kalimantan Timur; sempat menjadi orang terkaya di Indonesia pada 2023."
+        "Pendiri Bayan Resources, perusahaan batu bara di Kalimantan Timur; sempat menjadi orang terkaya di Indonesia pada 2023.",
+        "Tahun 2026 menjual 30,25% saham Bayan ke Haji Isam dan mundur dari kursi direktur utama (23 November 2026)."
       ]
     },
     {
@@ -1215,10 +1216,27 @@ window.TIMELINE = {
       facts: [
         "Rajawali milik Peter Sondakh melepas mayoritas saham Bentoel, produsen rokok asal Malang, ke BAT."
       ]
+    },
+    {
+      title: "Haji Isam membeli 30% saham Bayan", region: "indonesia", field: "bisnis",
+      date: "2026-10-07", sources: ["https://market.bisnis.com/read/20261012/192/2011969/saham-dibeli-haji-isam-bayan-byan-pastikan-low-tuck-kwong-tetap-pengendali", "https://www.cnnindonesia.com/ekonomi/20260918105540-92-1405347/kronologi-haji-isam-caplok-saham-bayan-milik-low-tuck-kwong"],
+      facts: [
+        "PT Jhonlin Baratama milik Andi Syamsuddin Arsyad (Haji Isam) menuntaskan pembelian 30,25% saham Bayan dari Low Tuck Kwong dan putrinya, Elaine, senilai sekitar Rp26,1 triliun.",
+        "Perjanjian diteken 16 September 2026; Bayan menyatakan pengendalian tidak berubah."
+      ]
+    },
+    {
+      title: "Ahli waris Michael Hartono menerima saham Dwimuria", region: "indonesia", field: "bisnis",
+      date: "2026-08-12", sources: ["https://www.bloomberg.com/news/articles/2026-08-12/four-heirs-of-indonesia-s-richest-family-inherit-3-billion-each", "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/08/12/four-heirs-of-indonesias-richest-family-inherit-us3bil-each"],
+      facts: [
+        "Saham 49% Michael di PT Dwimuria Investama Andalan, pengendali BCA, dibagi rata ke empat anaknya: masing-masing minimal 2,93 miliar dolar AS.",
+        "Di saat yang sama, Victor Hartono (putra sulung Budi) resmi jadi CEO PT Djarum."
+      ]
     }
   ],
 
   places: {
+    "Haji Isam membeli 30% saham Bayan": [-6.2, 106.82, "Jakarta"],
     "Eddy Kusnadi Sariaatmadja lahir": [-6.2, 106.83, "Jakarta"],
     "Sjamsul Nursalim lahir": [-5.42, 105.26, "Lampung"],
     "Murdaya Poo lahir": [-8.1, 112.16, "Blitar"],
@@ -1351,7 +1369,7 @@ window.TIMELINE = {
       events: ["Indocement didirikan", "Mochtar Riady memimpin BCA", "First Pacific didirikan di Hong Kong", "Mochtar Riady membeli Bank Perniagaan Indonesia", "Lippo Bank lahir", "Mochtar Riady keluar dari BCA",
         "Keluarga Soeryadjaya melepas Astra", "Cycle & Carriage menguasai Astra", "Djarum membeli BCA", "Indosat dijual ke STT Singapura", "Bakrie membeli Kaltim Prima Coal", "Sampoerna dijual ke Philip Morris",
         "Bakrie dan Rothschild membentuk Bumi plc", "CT Corp membeli detik.com", "CT Corp mengambil alih Carrefour Indonesia", "Indonesia ambil alih 51% saham Freeport", "Djarum membeli Como 1907",
-        "Indofood membeli Pinehill", "Gojek dan Tokopedia merger menjadi GoTo"] },
+        "Indofood membeli Pinehill", "Gojek dan Tokopedia merger menjadi GoTo", "Ahli waris Michael Hartono menerima saham Dwimuria", "Haji Isam membeli 30% saham Bayan"] },
     { title: "Raja rokok", desc: "Empat keluarga kretek: Sampoerna, Djarum, Gudang Garam, dan ke mana uangnya kemudian mengalir.",
       people: ["Putera Sampoerna", "Michael Hartono", "Budi Hartono", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo"],
       events: ["HM Sampoerna didirikan", "Djarum didirikan", "Gudang Garam didirikan", "Pabrik Djarum terbakar", "Djarum membeli BCA", "Sampoerna dijual ke Philip Morris"] },
@@ -1365,8 +1383,8 @@ window.TIMELINE = {
       name: "Keluarga Soeharto (Cendana)",
       tree: { ref: "Soeharto", spouse: { name: "Tien Soeharto", years: "1923–1996", info: "Siti Hartinah" },
         children: [
-          { name: "Siti Hardijanti Rukmana", info: "Tutut; Citra Lamtoro Gung, jalan tol" },
-          { name: "Sigit Harjojudanto", info: "putra sulung" },
+          { name: "Siti Hardijanti Rukmana", info: "Tutut; Citra Lamtoro Gung, jalan tol; Menteri Sosial 1998", spouse: { name: "Indra Rukmana", info: "almarhum" }, children: [ { name: "Dandy Rukmana", years: "l. 1973" }, { name: "Danty Rukmana", years: "l. 1975" }, { name: "Danny Rukmana", years: "l. 1978" }, { name: "Danvy Sekartaji Rukmana" } ] },
+          { name: "Sigit Harjojudanto", info: "putra sulung", spouse: { name: "Elsje Anneke Ratnawati" }, children: [ { name: "Ari Sigit" }, { name: "Aryo Sigit" }, { name: "Eno Sigit" } ] },
           { name: "Bambang Trihatmodjo", info: "Bimantara, salah satu pendiri RCTI", spouse: { name: "Mayangsari", info: "menikah 2000; sebelumnya Halimah Agustina Kamil" }, children: [ { name: "Khirani Siti Hartina Trihatmodjo" } ] },
           { name: "Titiek Soeharto", years: "l. 1959", info: "Siti Hediati Hariyadi", spouse: { ref: "Prabowo Subianto" }, children: [ { name: "Didit Hediprasetyo", years: "l. 1984" } ] },
           { name: "Tommy Soeharto", info: "Hutomo Mandala Putra; Humpuss, mobil Timor", spouse: { name: "Ardhia Pramesti Regita Cahyani", info: "Tata; menikah 1997, cerai 2006" } },
@@ -1393,8 +1411,8 @@ window.TIMELINE = {
     {
       name: "Keluarga Hartono (Djarum)",
       tree: { name: "Oei Wie Gwan", years: "w. 1963", info: "Pendiri Djarum di Kudus, 1951",
-        children: [ { ref: "Michael Hartono", info: "empat anak; masing-masing mewarisi sekitar 3 miliar dolar AS (2026)" }, { ref: "Budi Hartono",
-          children: [ { name: "Victor Rachmat Hartono", info: "pengendali Djarum, Presdir Djarum Foundation" }, { name: "Martin Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] },
+        children: [ { ref: "Michael Hartono", info: "empat anak; masing-masing mewarisi 49% saham Dwimuria (pengendali BCA) dibagi rata, sekitar 2,9 miliar dolar AS (2026)" }, { ref: "Budi Hartono", spouse: { name: "Widowati Hartono", info: "Giok Hartono" },
+          children: [ { name: "Victor Rachmat Hartono", info: "putra sulung; CEO PT Djarum sejak 2026, Presdir Djarum Foundation" }, { name: "Martin Basuki Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] },
       biz: { group: "Grup Djarum", companies: [
         { pt: "PT Djarum", info: "rokok kretek, Kudus", products: ["Djarum Super", "Djarum 76", "LA Lights", "MLD"] },
         { pt: "PT Bank Central Asia Tbk", code: "BBCA", info: "bank swasta terbesar, dikendalikan sejak 2002", products: ["BCA mobile", "KlikBCA", "Flazz"] },
@@ -1422,8 +1440,11 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Sampoerna",
-      tree: { name: "Liem Seeng Tee", info: "Pendiri HM Sampoerna, Surabaya 1913",
-        children: [ { name: "Aga Sampoerna", info: "Liem Swie Ling", children: [ { ref: "Putera Sampoerna", children: [ { name: "Michael Sampoerna", info: "penerus, Sampoerna Strategic" } ] } ] } ] },
+      tree: { name: "Liem Seeng Tee", years: "w. 1956", info: "Pendiri HM Sampoerna, Surabaya 1913", spouse: { name: "Siem Tjiang Nio" },
+        children: [ { name: "Liem Swie Hwa" },
+          { name: "Aga Sampoerna", info: "Liem Swie Ling", children: [ { ref: "Putera Sampoerna", spouse: { name: "Katie Sampoerna", info: "Kathleen Chow Liem" }, info: "empat anak", children: [
+            { name: "Michelle Sampoerna", info: "ketua Putera Sampoerna Foundation" }, { name: "Michael Sampoerna", info: "putra bungsu; memimpin bisnis sejak 2000" } ] } ] },
+          { name: "Liem Sien Nio" }, { name: "Liem Hwee Nio" }, { name: "Liem Kwang Nio" } ] },
       biz: { group: "Sampoerna Strategic", companies: [
         { pt: "PT Hanjaya Mandala Sampoerna Tbk", code: "HMSP", info: "rokok; dijual ke Philip Morris 2005", past: true, products: ["Dji Sam Soe", "Sampoerna A Mild", "U Mild"] },
         { pt: "PT Sampoerna Agro Tbk", code: "SGRO", info: "perkebunan sawit dan sagu" },
@@ -1432,9 +1453,9 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Widjaja (Sinar Mas)",
-      tree: { ref: "Eka Tjipta Widjaja", children: [
+      tree: { ref: "Eka Tjipta Widjaja", spouse: { name: "Trinidewi Lasuki", years: "w. 2017", info: "delapan anak, 26 cucu" }, info: "total 15 anak lebih dari beberapa pernikahan", children: [
         { name: "Teguh Ganda Widjaja", info: "pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "Oei Pheng Lian; keuangan", children: [ { name: "Fuganto Widjaja", info: "CEO Golden Energy and Resources; pendiri air Pristine" } ] },
-        { name: "Muktar Widjaja", info: "Oei Siong Lian; properti", children: [ { name: "Michael Widjaja", info: "CEO Sinar Mas Land" } ] }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" } ] },
+        { name: "Muktar Widjaja", info: "Oei Siong Lian; properti", children: [ { name: "Michael Widjaja", info: "CEO Sinar Mas Land" } ] }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" }, { name: "Sukmawati Widjaja" }, { name: "Freddy Widjaja", info: "dari istri lain (Lidia Herawaty Rusli); menggugat warisan 2020" } ] },
       biz: { group: "Sinar Mas", companies: [
         { pt: "PT Indah Kiat Pulp & Paper Tbk", code: "INKP", info: "pulp dan kertas (Asia Pulp & Paper)" },
         { pt: "PT Pabrik Kertas Tjiwi Kimia Tbk", code: "TKIM", info: "kertas dan alat tulis", products: ["Sinar Dunia (SiDU)", "Paseo"] },
@@ -1446,7 +1467,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Wonowidjojo (Gudang Garam)",
-      tree: { ref: "Surya Wonowidjojo", spouse: { name: "Tan Siok Tjien", years: "w. 2020" }, children: [ { ref: "Rachman Halim" }, { ref: "Susilo Wonowidjojo" },
+      tree: { ref: "Surya Wonowidjojo", spouse: { name: "Tan Siok Tjien", years: "w. 2020" }, children: [ { ref: "Rachman Halim", spouse: { name: "Feni Olivia" } }, { ref: "Susilo Wonowidjojo", spouse: { name: "Melinda Setyo" }, children: [ { name: "Indra Wonowidjojo" } ] },
         { name: "Sumarto Wonowidjojo" }, { name: "Sigid Sumargo Wonowidjojo" }, { name: "Juni Setiawati Wonowidjojo", info: "Presiden Komisaris Gudang Garam" }, { name: "Wurniati Wonowidjojo" } ] },
       biz: { group: "Grup Gudang Garam", companies: [
         { pt: "PT Gudang Garam Tbk", code: "GGRM", info: "rokok kretek, Kediri", products: ["Gudang Garam Merah", "Gudang Garam International", "Surya", "Surya Pro", "Signature"] },
@@ -1479,7 +1500,7 @@ window.TIMELINE = {
     {
       name: "Keluarga Soeryadjaya (Astra)",
       tree: { ref: "William Soeryadjaya", spouse: { name: "Lily Anwar" }, children: [
-        { name: "Edward Soeryadjaya", info: "putra sulung; pemilik Bank Summa", spouse: { name: "Atilah Soeryadjaya", info: "menikah 1998" } }, { ref: "Edwin Soeryadjaya" }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] },
+        { name: "Edward Soeryadjaya", info: "putra sulung; pemilik Bank Summa", spouse: { name: "Atilah Soeryadjaya", info: "menikah 1998" } }, { ref: "Edwin Soeryadjaya", spouse: { name: "Julie Hendarto", info: "menikah 1985" }, children: [ { name: "Michael Soeryadjaya", years: "l. 1986", info: "Saratoga, direksi Adaro" }, { name: "Marissa Lily Soeryadjaya" }, { name: "Michele Julianne Soeryadjaya", info: "William & Lily Foundation" } ] }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] },
       biz: { group: "Astra lalu Saratoga", companies: [
         { pt: "PT Astra International Tbk", code: "ASII", info: "otomotif dan konglomerasi; lepas dari keluarga 1992, kini Jardine", past: true, products: ["Toyota", "Daihatsu", "Honda (motor)", "Isuzu", "United Tractors", "Astra Agro", "AstraPay"] },
         { pt: "PT Bank Summa", info: "milik Edward; dilikuidasi 1992", past: true },
@@ -1487,8 +1508,8 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Bakrie",
-      tree: { ref: "Achmad Bakrie", children: [
-        { ref: "Aburizal Bakrie", spouse: { name: "Tatty Murnitriati" }, children: [ { name: "Anindya Bakrie", info: "Ketua Umum Kadin, bos VIVA" }, { name: "Anindhita Anestya Bakrie" }, { name: "Ardi Bakrie", info: "Anindra Ardiansyah; Wapresdir Bakrie & Brothers", spouse: { name: "Nia Ramadhani", info: "aktris; menikah 2010" } } ] },
+      tree: { ref: "Achmad Bakrie", spouse: { name: "Roosniah Nasution", info: "menikah 1945" }, children: [
+        { ref: "Aburizal Bakrie", spouse: { name: "Tatty Murnitriati" }, children: [ { name: "Anindya Bakrie", info: "cucu tertua; Ketua Umum Kadin, pemimpin Bakrie Group", spouse: { name: "Firdani Saugi" }, children: [ { name: "Alisha Anastasia Bakrie" }, { name: "Azra Fadilla Bakrie" }, { name: "Akila Abunindya Bakrie" } ] }, { name: "Anindhita Anestya Bakrie" }, { name: "Ardi Bakrie", info: "Anindra Ardiansyah; Wapresdir Bakrie & Brothers", spouse: { name: "Nia Ramadhani", info: "aktris; menikah 2010, tiga anak" } } ] },
         { name: "Roosniah Odi Bakrie" }, { name: "Nirwan Dermawan Bakrie", info: "co-chairman Bakrie Group", children: [ { name: "Adika Nuraga Bakrie", info: "Aga" }, { name: "Adhika Andrayudha Bakrie" } ] }, { name: "Indra Usmansyah Bakrie", info: "co-chairman Bakrie Group" } ] },
       biz: { group: "Kelompok Usaha Bakrie", companies: [
         { pt: "PT Bakrie & Brothers Tbk", code: "BNBR", info: "induk; berawal dari dagang hasil bumi di Lampung, 1942" },
@@ -1509,7 +1530,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Thohir",
-      tree: { name: "Teddy Thohir", info: "pengusaha, mitra Astra", children: [ { ref: "Garibaldi Thohir" }, { name: "Erick Thohir", info: "pengusaha dan politikus", spouse: { name: "Elizabeth Tjandra", info: "menikah 1998" }, children: [ { name: "Mahatma Arfala Thohir" }, { name: "Mahendra Agakhan Thohir" }, { name: "Makayla Amadia Thohir" }, { name: "Magisha Afryea Thohir" } ] } ] },
+      tree: { name: "Teddy Thohir", years: "w. 2016", info: "pengusaha, mitra Astra", spouse: { name: "Edna Thohir" }, children: [ { name: "Rika Thohir", years: "l. 1961", info: "Hireka Vitaya" }, { ref: "Garibaldi Thohir", spouse: { name: "Alinda Thohir" }, children: [ { name: "Gabriella Thohir" }, { name: "Giovanna Thohir" }, { name: "Gamma Thohir" } ] }, { name: "Erick Thohir", info: "pengusaha dan politikus", spouse: { name: "Elizabeth Tjandra", info: "menikah 1998" }, children: [ { name: "Mahatma Arfala Thohir" }, { name: "Mahendra Agakhan Thohir" }, { name: "Makayla Amadia Thohir" }, { name: "Magisha Afryea Thohir" } ] } ] },
       biz: { group: "Adaro dan Mahaka", companies: [
         { pt: "PT AlamTri Resources Indonesia Tbk", code: "ADRO", info: "dulu Adaro Energy; mineral dan energi" },
         { pt: "PT Adaro Andalan Indonesia Tbk", code: "AADI", info: "batu bara termal, dipisah 2024" },
@@ -1518,7 +1539,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Pangestu (Barito)",
-      tree: { ref: "Prajogo Pangestu", spouse: { name: "Herlina Tjandinegara" }, children: [ { name: "Agus Salim Pangestu", info: "Presiden Direktur Barito Pacific" }, { name: "Nancy Pangestu" }, { name: "Baritono Pangestu" } ] },
+      tree: { ref: "Prajogo Pangestu", spouse: { name: "Herlina Tjandinegara" }, children: [ { name: "Agus Salim Pangestu", info: "putra sulung; Presdir Barito Pacific sejak 2013" }, { name: "Nancy Pangestu Tabardel", info: "family office dan Green Era, Singapura" }, { name: "Baritono Pangestu", info: "Wapresdir Chandra Asri" } ] },
       biz: { group: "Barito Pacific", companies: [
         { pt: "PT Barito Pacific Tbk", code: "BRPT", info: "induk; berawal dari kayu, 1979" },
         { pt: "PT Chandra Asri Pacific Tbk", code: "TPIA", info: "petrokimia terbesar di Indonesia" },
@@ -1578,9 +1599,9 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Low Tuck Kwong (Bayan)",
-      tree: { ref: "Low Tuck Kwong" },
+      tree: { ref: "Low Tuck Kwong", spouse: { name: "Dewi Kam" }, children: [ { name: "David Low Yi Ngo", info: "direksi Bayan (satu sumber)" }, { name: "Elaine Low", info: "pemegang 22% saham Bayan (2024)" } ] },
       biz: { group: "Bayan", companies: [
-        { pt: "PT Bayan Resources Tbk", code: "BYAN", info: "batu bara, Kalimantan Timur" } ] }
+        { pt: "PT Bayan Resources Tbk", code: "BYAN", info: "batu bara, Kalimantan Timur; 30,25% dijual ke Haji Isam 2026" } ] }
     },
     {
       name: "Keluarga Sugianto Kusuma (Agung Sedayu)",
@@ -1591,7 +1612,7 @@ window.TIMELINE = {
     },
     {
       name: "Tomy Winata (Artha Graha)",
-      tree: { ref: "Tomy Winata" },
+      tree: { ref: "Tomy Winata", info: "lima anak", children: [ { name: "Andi Winata" }, { name: "Panji Winata" } ] },
       biz: { group: "Artha Graha Network", companies: [
         { pt: "PT Bank Artha Graha Internasional Tbk", code: "INPC", info: "bank" },
         { pt: "PT Danayasa Arthatama", info: "properti", products: ["SCBD"] },
@@ -1599,9 +1620,11 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Setiawan (Kalbe)",
-      tree: { ref: "Boenjamin Setiawan", info: "mendirikan Kalbe bersama saudara-saudaranya" },
+      tree: { ref: "Boenjamin Setiawan", info: "anak ke-4 dari 6; KALBE dari inisial Khouw Liep Boen dan Khouw Liep Bing", spouse: { name: "Poppy Hadiman" }, children: [ { name: "Shinta Deviyanti Setiawan", info: "komisaris Mitra Keluarga" }, { name: "Sanadi Boenjamin", info: "komisaris Enseval" } ] },
       biz: { group: "Kalbe Group", companies: [
         { pt: "PT Kalbe Farma Tbk", code: "KLBF", info: "farmasi dan nutrisi", products: ["Promag", "Mixagrip", "Fatigon", "Extra Joss", "Prenagen", "Diabetasol", "Hydro Coco", "Woods"] },
+        { pt: "PT Enseval Putera Megatrading Tbk", code: "EPMT", info: "distribusi farmasi dan konsumen" },
+        { pt: "PT Mitra Keluarga Karyasehat Tbk", code: "MIKA", info: "rumah sakit, dimiliki keluarga pendiri Kalbe", products: ["RS Mitra Keluarga"] },
         { pt: "PT Bifarma Adiluhung", info: "biofarmasi" },
         { pt: "Stem Cell and Cancer Institute", info: "riset, dirintis Boenjamin" } ] }
     },
@@ -1613,7 +1636,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Bob Hasan",
-      tree: { ref: "Bob Hasan" },
+      tree: { ref: "Bob Hasan", info: "anak angkat Jenderal Gatot Soebroto", spouse: { name: "Pertiwi Hasan" }, children: [ { name: "Siti Taskiyah" }, { name: "Mohamad Satya Permadi" }, { name: "Mohamad Prasandi Iqro" } ] },
       biz: { group: "Nusamba dan Kalimanis", companies: [
         { pt: "PT Nusamba", info: "holding yang ikut dimiliki yayasan Soeharto", past: true },
         { pt: "PT Kiani Kertas", info: "pulp", past: true },
@@ -1644,10 +1667,11 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Nursalim (Gajah Tunggal)",
-      tree: { ref: "Sjamsul Nursalim", spouse: { name: "Itjih Nursalim" } },
+      tree: { ref: "Sjamsul Nursalim", spouse: { name: "Itjih Nursalim" }, children: [ { name: "Michelle Liem Mei Fung", info: "putri sulung; direktur Tuan Sing", spouse: { name: "David Lee Kay Tuan", info: "memimpin Tuan Sing sejak 2003" } }, { name: "Liem Mei Kim" }, { name: "Cherie Nursalim", info: "GITI Tire" }, { name: "William Nursalim", info: "putra bungsu; CEO Tuan Sing sejak 2008" } ] },
       biz: { group: "Grup Gajah Tunggal", companies: [
         { pt: "PT Gajah Tunggal Tbk", code: "GJTL", info: "ban", products: ["GT Radial", "Zeneos", "IRC"] },
         { pt: "PT Bank Dagang Nasional Indonesia", info: "BDNI; ditutup 1998, utang BLBI", past: true },
+        { pt: "Tuan Sing Holdings", info: "properti di Singapura, dipimpin anak dan menantu" },
         { pt: "PT Mitra Adiperkasa Tbk", code: "MAPI", info: "ritel gaya hidup, dikaitkan dengan keluarga Nursalim", products: ["Zara", "Starbucks Indonesia", "SOGO", "Sports Station"] } ] }
     },
     {
@@ -1678,7 +1702,7 @@ window.TIMELINE = {
     {
       name: "Keluarga Oei (Kian Gwan)",
       tree: { name: "Oei Tjie Sien", info: "Pendiri Kian Gwan, Semarang 1863",
-        children: [ { ref: "Oei Tiong Ham", children: [ { name: "Oei Hui-lan", info: "istri diplomat Tiongkok Wellington Koo" } ] } ] },
+        children: [ { ref: "Oei Tiong Ham", info: "8 istri, sekitar 26 anak", spouse: { name: "Goei Bing Nio", info: "istri pertama" }, children: [ { name: "Oei Tjong-lan", info: "Gwendoline" }, { name: "Oei Hui-lan", info: "istri diplomat Tiongkok Wellington Koo" }, { name: "Oei Tjong Swan", info: "dari istri lain" }, { name: "Oei Tjong Hauw", info: "dari istri lain; pemimpin OTHC" } ] } ] },
       biz: { group: "Oei Tiong Ham Concern", companies: [
         { pt: "NV Handel Maatschappij Kian Gwan", info: "dagang gula, disita negara 1961", past: true },
         { pt: "PT Rajawali Nusantara Indonesia", info: "BUMN penerus aset OTHC; kini ID FOOD", products: ["Gula", "Kina", "Rajawali"] } ] }
