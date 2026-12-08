@@ -753,6 +753,7 @@ window.TIMELINE = {
     },
     {
       title: "Kerusuhan Mei 1998 dan BCA diambil alih negara", region: "indonesia", field: "bisnis",
+      effects: [["BPPN dibentuk", "BCA yang kolaps masuk ke BPPN."]],
       date: "1998-05-28", sources: ["https://finansial.bisnis.com/read/20250819/90/1903665/jejak-panjang-bca-pernah-diselamatkan-negara-kini-dalam-dekapan-djarum"],
       facts: [
         "Rumah Sudono Salim di Jakarta dijarah dan dibakar dalam kerusuhan Mei 1998, dan nasabah ramai-ramai menarik dana dari BCA.",
@@ -822,6 +823,7 @@ window.TIMELINE = {
     },
     {
       title: "VOC didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Gelembung tulip pecah di Belanda", "Kekayaan dagang VOC membanjiri Amsterdam dan memicu spekulasi."]],
       date: "1602-03-20", sources: ["https://en.wikipedia.org/wiki/Dutch_East_India_Company"],
       facts: [
         "Kongsi dagang Belanda ini sering disebut perusahaan multinasional pertama dan yang pertama menjual saham ke publik.",
@@ -864,6 +866,7 @@ window.TIMELINE = {
     },
     {
       title: "Krisis utang Pertamina", region: "indonesia", field: "bisnis",
+      effects: [["Harga minyak anjlok 1986", "Ketergantungan anggaran pada minyak membuat Indonesia rentan saat harga jatuh."]],
       date: "1975", sources: ["https://en.wikipedia.org/wiki/Ibnu_Sutowo"],
       facts: [
         "Di bawah Ibnu Sutowo, Pertamina menumpuk utang sekitar US$10,5 miliar, kira-kira 30% PDB Indonesia saat itu.",
@@ -880,6 +883,7 @@ window.TIMELINE = {
     },
     {
       title: "Paket Oktober 1988 (Pakto 88)", region: "indonesia", field: "bisnis",
+      effects: [["16 bank dilikuidasi", "Bank baru menjamur tanpa pengawasan ketat, banyak yang tumbang saat krisis."]],
       date: "1988-10-27", sources: ["https://infobanknews.com/pakto-88-perbankan-solusi-orde-baru-mendongkrak-perekonomian-ri/"],
       facts: [
         "Deregulasi yang membuat mendirikan bank jadi sangat mudah.",
@@ -896,6 +900,7 @@ window.TIMELINE = {
     },
     {
       title: "16 bank dilikuidasi", region: "indonesia", field: "bisnis",
+      effects: [["Kerusuhan Mei 1998 dan BCA diambil alih negara", "Penutupan bank tanpa penjaminan memicu rush ke bank lain, termasuk BCA."]],
       date: "1997-11-01", sources: ["https://www.asia-pacific-solidarity.net/news/1997-11-01/indonesia-launches-imf-reforms-closes-16-problem-banks.html"],
       facts: [
         "Bagian dari paket IMF; di antaranya Bank Andromeda milik Bambang Trihatmodjo, putra Soeharto.",
@@ -1232,10 +1237,636 @@ window.TIMELINE = {
         "Saham 49% Michael di PT Dwimuria Investama Andalan, pengendali BCA, dibagi rata ke empat anaknya: masing-masing minimal 2,93 miliar dolar AS.",
         "Di saat yang sama, Victor Hartono (putra sulung Budi) resmi jadi CEO PT Djarum."
       ]
+    },
+    {
+      title: "Gelembung tulip pecah di Belanda", region: "eropa", field: "ekonomi",
+      date: "1637-02", approx: true, sources: ["https://en.wikipedia.org/wiki/Tulip_mania"],
+      facts: [
+        "Harga satu umbi tulip langka sempat setara rumah di Amsterdam, lalu ambruk dalam hitungan minggu pada Februari 1637.",
+        "Sering disebut gelembung spekulasi pertama yang tercatat, walau sejarawan kini menilai dampaknya ke ekonomi Belanda tidak separah legendanya.",
+        "Terjadi di masa keemasan Belanda, ketika VOC yang didirikan 1602 sedang menguasai perdagangan rempah."
+      ]
+    },
+    {
+      title: "Gelembung South Sea pecah", region: "eropa", field: "ekonomi",
+      date: "1720-09", approx: true, sources: ["https://en.wikipedia.org/wiki/South_Sea_Company"],
+      facts: [
+        "Saham South Sea Company naik sekitar sepuluh kali lipat dalam setahun, lalu runtuh pada musim gugur 1720.",
+        "Isaac Newton ikut rugi besar dan konon berkata ia bisa menghitung gerak benda langit, tapi tidak kegilaan manusia.",
+        "Parlemen Inggris lalu membuat Bubble Act yang membatasi pendirian perusahaan saham selama lebih dari seabad."
+      ]
+    },
+    {
+      title: "Adam Smith menerbitkan The Wealth of Nations", region: "eropa", field: "ekonomi",
+      date: "1776-03-09", sources: ["https://en.wikipedia.org/wiki/The_Wealth_of_Nations"],
+      facts: [
+        "Buku ini memperkenalkan gagasan 'tangan tak terlihat' dan pembagian kerja, contoh terkenalnya pabrik peniti.",
+        "Smith mengkritik monopoli dagang seperti East India Company; VOC dan perusahaan sejenis jadi contoh buruk di bukunya.",
+        "Terbit di tahun yang sama dengan Deklarasi Kemerdekaan Amerika Serikat."
+      ]
+    },
+    {
+      title: "Bank sentral Amerika (The Fed) dibentuk", region: "amerika", field: "ekonomi",
+      date: "1913-12-23", sources: ["https://en.wikipedia.org/wiki/Federal_Reserve_Act"],
+      facts: [
+        "Federal Reserve Act ditandatangani Presiden Woodrow Wilson setelah Kepanikan 1907, saat J.P. Morgan sendirian harus menalangi bank-bank New York.",
+        "Kebijakan suku bunga The Fed sejak itu ikut menggerakkan arus modal dan kurs rupiah."
+      ]
+    },
+    {
+      title: "Crash Wall Street dan awal Depresi Besar", region: "amerika", field: "ekonomi",
+      date: "1929-10-29", sources: ["https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929", "https://en.wikipedia.org/wiki/Great_Depression"],
+      note: "Black Tuesday",
+      facts: [
+        "Pada Black Tuesday, Dow Jones turun sekitar 12 persen dalam sehari; dalam tiga tahun indeks itu kehilangan hampir 90 persen nilainya.",
+        "Pengangguran di Amerika mencapai sekitar 25 persen pada 1933 dan ribuan bank tutup.",
+        "Depresi menjalar ke seluruh dunia lewat jatuhnya harga komoditas dan perang tarif seperti Smoot-Hawley (1930)."
+      ],
+      effects: [
+        ["Malaise melanda Hindia Belanda", "Harga gula, karet, dan kopi dunia anjlok, ekspor koloni ikut runtuh."],
+        ["New Deal Roosevelt", "Depresi memaksa Amerika memakai belanja negara besar-besaran untuk memulihkan ekonomi."],
+        ["Konferensi Bretton Woods", "Trauma perang dagang dan devaluasi 1930-an jadi alasan dunia membangun sistem moneter bersama."]
+      ]
+    },
+    {
+      title: "Malaise melanda Hindia Belanda", region: "indonesia", field: "ekonomi",
+      date: "1930", approx: true, sources: ["https://en.wikipedia.org/wiki/Great_Depression"],
+      note: "Zaman meleset",
+      facts: [
+        "Orang Jawa menyebutnya 'zaman meleset'. Ekspor Hindia Belanda turun lebih dari separuh antara 1929 dan 1933.",
+        "Industri gula Jawa, salah satu eksportir gula terbesar dunia, menutup sebagian besar pabriknya.",
+        "Pemerintah kolonial bertahan di standar emas sampai 1936, sehingga ekspor makin tidak bersaing dan krisisnya lebih panjang."
+      ]
+    },
+    {
+      title: "New Deal Roosevelt", region: "amerika", field: "ekonomi",
+      date: "1933-03-04", sources: ["https://en.wikipedia.org/wiki/New_Deal"],
+      note: "Roosevelt dilantik",
+      facts: [
+        "Franklin D. Roosevelt dilantik dan dalam '100 hari pertama' meloloskan program bank, pekerjaan umum, dan jaminan sosial.",
+        "Amerika melepas standar emas untuk warga pada 1933, langkah yang mempercepat pemulihan.",
+        "Lahir pula lembaga penjamin simpanan FDIC, cikal bakal ide yang kelak ditiru LPS di Indonesia (2005)."
+      ]
+    },
+    {
+      title: "Konferensi Bretton Woods", region: "dunia", field: "ekonomi",
+      date: "1944-07-01", end: "1944-07-22", sources: ["https://en.wikipedia.org/wiki/Bretton_Woods_system"],
+      facts: [
+        "Delegasi 44 negara sekutu bertemu di New Hampshire dan sepakat mematok kurs ke dolar AS, sementara dolar dipatok ke emas (35 dolar per ons).",
+        "Konferensi ini melahirkan IMF dan Bank Dunia. Ekonom John Maynard Keynes memimpin delegasi Inggris.",
+        "IMF kemudian berperan besar di Indonesia, dari era Orde Baru sampai krisis 1997–1998."
+      ],
+      effects: [
+        ["Marshall Plan", "Tatanan Bretton Woods ditopang bantuan Amerika untuk membangun kembali Eropa."],
+        ["Nixon menghentikan konversi dolar ke emas", "Patokan dolar–emas dari Bretton Woods akhirnya tidak bisa dipertahankan."],
+        ["Soeharto menandatangani kesepakatan IMF", "IMF yang lahir di Bretton Woods menjadi penolong sekaligus pendikte Indonesia saat krisis."]
+      ]
+    },
+    {
+      title: "Marshall Plan", region: "eropa", field: "ekonomi",
+      date: "1948-04-03", sources: ["https://en.wikipedia.org/wiki/Marshall_Plan"],
+      note: "Ditandatangani Presiden Truman",
+      facts: [
+        "Amerika menyalurkan sekitar 13 miliar dolar (lebih dari 150 miliar dolar nilai kini) untuk memulihkan Eropa Barat.",
+        "Sebagian dana untuk Belanda sempat dipersoalkan karena Belanda sedang berperang melawan Republik Indonesia.",
+        "Tekanan Amerika, termasuk ancaman menghentikan bantuan Marshall, ikut mendorong Belanda ke meja perundingan dan pengakuan kedaulatan Indonesia (1949)."
+      ]
+    },
+    {
+      title: "Nasionalisasi perusahaan Belanda", region: "indonesia", field: "ekonomi",
+      date: "1957-12", approx: true, sources: ["https://en.wikipedia.org/wiki/Guided_Democracy_in_Indonesia"],
+      facts: [
+        "Setelah sengketa Irian Barat, buruh dan tentara mengambil alih ratusan perusahaan Belanda, dari perkebunan, bank, sampai perusahaan pelayaran KPM.",
+        "Aset itu menjadi cikal bakal banyak BUMN, misalnya perkebunan negara (PTPN) dan bank-bank milik negara.",
+        "Banyak manajer Belanda pulang, produksi merosot, dan tentara mulai berperan besar dalam bisnis."
+      ],
+      effects: [
+        ["Sanering uang 1959", "Produksi turun dan defisit negara melebar, inflasi terus naik."],
+        ["Oei Tiong Ham Concern disita negara", "Semangat nasionalisasi berlanjut ke konglomerat swasta terbesar warisan kolonial."]
+      ]
+    },
+    {
+      title: "Sanering uang 1959", region: "indonesia", field: "ekonomi",
+      date: "1959-08-25", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
+      facts: [
+        "Uang kertas Rp500 dan Rp1.000 dipotong nilainya menjadi Rp50 dan Rp100 dalam semalam.",
+        "Simpanan bank di atas Rp25.000 juga dibekukan sebagian untuk menyedot uang beredar.",
+        "Langkah ini gagal menahan inflasi karena pemerintah terus mencetak uang untuk menutup defisit."
+      ],
+      effects: [
+        ["Redenominasi rupiah 1965", "Inflasi tidak terbendung, enam tahun kemudian nol di rupiah dipangkas lagi."]
+      ]
+    },
+    {
+      title: "Redenominasi rupiah 1965", region: "indonesia", field: "ekonomi",
+      date: "1965-12-13", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
+      facts: [
+        "Uang Rp1.000 lama ditukar dengan Rp1 'rupiah baru'.",
+        "Harga barang tetap melonjak; inflasi 1966 diperkirakan sekitar 600 persen setahun.",
+        "Kekacauan ekonomi ini ikut meruntuhkan wibawa Sukarno setelah peristiwa G30S."
+      ],
+      effects: [
+        ["UU Penanaman Modal Asing 1967", "Hiperinflasi membuat pemerintah baru berbalik membuka diri pada modal asing dan bantuan Barat."]
+      ]
+    },
+    {
+      title: "UU Penanaman Modal Asing 1967", region: "indonesia", field: "ekonomi",
+      date: "1967-01-10", sources: ["https://en.wikipedia.org/wiki/Widjojo_Nitisastro"],
+      note: "UU No. 1 Tahun 1967",
+      facts: [
+        "Undang-undang pertama Orde Baru di bidang ekonomi, disusun tim ekonom UI yang dijuluki 'Mafia Berkeley' dipimpin Widjojo Nitisastro.",
+        "Sebulan kemudian negara donor membentuk IGGI untuk memberi pinjaman tahunan ke Indonesia.",
+        "Kontrak karya pertama yang lahir dari UU ini adalah tambang Freeport di Papua (April 1967)."
+      ],
+      effects: [
+        ["Kontrak Karya Freeport", "Investor asing pertama yang masuk lewat UU baru ini."],
+        ["Peristiwa Malari", "Banjir investasi asing, terutama Jepang, memicu kemarahan mahasiswa tujuh tahun kemudian."]
+      ]
+    },
+    {
+      title: "Kontrak Karya Freeport", region: "indonesia", field: "ekonomi",
+      date: "1967-04-07", sources: ["https://en.wikipedia.org/wiki/Freeport-McMoRan", "https://en.wikipedia.org/wiki/Grasberg_mine"],
+      facts: [
+        "Freeport Sulphur dari Amerika mendapat hak menambang tembaga Ertsberg di Papua selama 30 tahun.",
+        "Tahun 1988 ditemukan cadangan Grasberg, salah satu tambang emas dan tembaga terbesar di dunia.",
+        "Lima puluh satu tahun kemudian, lewat Inalum, Indonesia mengambil alih 51 persen sahamnya."
+      ],
+      effects: [
+        ["Indonesia ambil alih 51% saham Freeport", "Kontrak era 1967 akhirnya dinegosiasi ulang dan sahamnya dibeli negara."]
+      ]
+    },
+    {
+      title: "OPEC didirikan", region: "asia", field: "ekonomi",
+      date: "1960-09-14", sources: ["https://en.wikipedia.org/wiki/OPEC"],
+      facts: [
+        "Didirikan di Bagdad oleh Irak, Iran, Kuwait, Arab Saudi, dan Venezuela untuk melawan dominasi perusahaan minyak Barat.",
+        "Indonesia bergabung tahun 1962, keluar 2009 setelah menjadi importir minyak, sempat kembali 2016 lalu menangguhkan keanggotaannya lagi."
+      ],
+      effects: [
+        ["Embargo minyak 1973", "Kartel minyak yang dibentuk 1960 untuk pertama kali memakai minyak sebagai senjata politik."]
+      ]
+    },
+    {
+      title: "Nixon menghentikan konversi dolar ke emas", region: "amerika", field: "ekonomi",
+      date: "1971-08-15", sources: ["https://en.wikipedia.org/wiki/Nixon_shock"],
+      note: "Nixon shock",
+      facts: [
+        "Presiden Richard Nixon mengumumkan lewat televisi bahwa dolar tidak lagi bisa ditukar emas oleh bank sentral negara lain.",
+        "Sistem Bretton Woods berakhir; sejak 1973 kurs mata uang utama dunia mengambang.",
+        "Sejak itu nilai uang bergantung pada kepercayaan terhadap negara penerbitnya, bukan pada emas."
+      ],
+      effects: [
+        ["Embargo minyak 1973", "Dolar yang melemah ikut mendorong negara minyak menaikkan harga."]
+      ]
+    },
+    {
+      title: "Embargo minyak 1973", region: "asia", field: "ekonomi",
+      date: "1973-10-17", sources: ["https://en.wikipedia.org/wiki/1973_oil_crisis"],
+      facts: [
+        "Negara-negara Arab menghentikan ekspor minyak ke Amerika dan sekutunya karena mendukung Israel dalam Perang Yom Kippur.",
+        "Harga minyak naik sekitar empat kali lipat dalam beberapa bulan.",
+        "Bagi Indonesia ini durian runtuh: pendapatan minyak membiayai sekolah Inpres, puskesmas, dan swasembada beras."
+      ],
+      effects: [
+        ["Krisis utang Pertamina", "Banjir uang minyak membuat Pertamina berutang dan berekspansi tanpa kendali."],
+        ["Devaluasi Kenop 15", "Rupiah yang ditopang dolar minyak membuat ekspor non-migas kalah bersaing."],
+        ["Volcker menaikkan suku bunga", "Lonjakan harga minyak memicu inflasi tinggi di Amerika sepanjang 1970-an."]
+      ]
+    },
+    {
+      title: "Peristiwa Malari", region: "indonesia", field: "politik",
+      date: "1974-01-15", sources: ["https://en.wikipedia.org/wiki/Malari_incident"],
+      facts: [
+        "Demonstrasi mahasiswa saat kunjungan PM Jepang Kakuei Tanaka berubah menjadi kerusuhan di Jakarta.",
+        "Mobil dan gedung terkait Jepang dibakar, sedikitnya 11 orang tewas.",
+        "Pemerintah lalu mewajibkan investor asing menggandeng mitra lokal, aturan yang ikut membesarkan konglomerat pribumi dan Tionghoa yang dekat dengan kekuasaan."
+      ]
+    },
+    {
+      title: "Deng Xiaoping membuka ekonomi Tiongkok", region: "asia", field: "ekonomi",
+      date: "1978-12-18", sources: ["https://en.wikipedia.org/wiki/Chinese_economic_reform"],
+      facts: [
+        "Sidang Pleno Ketiga Komite Sentral Partai Komunis memulai era 'reformasi dan keterbukaan'.",
+        "Zona ekonomi khusus Shenzhen dibuka 1980; kota nelayan itu kini berpenduduk lebih dari 17 juta jiwa.",
+        "Pengusaha Tionghoa perantauan, termasuk dari Indonesia seperti Liem Sioe Liong dan Mochtar Riady, termasuk investor awal di kampung halaman mereka."
+      ],
+      effects: [
+        ["Tiongkok masuk WTO", "Dua dekade reformasi membawa Tiongkok ke perdagangan dunia."]
+      ]
+    },
+    {
+      title: "Devaluasi Kenop 15", region: "indonesia", field: "ekonomi",
+      date: "1978-11-15", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
+      facts: [
+        "Rupiah didevaluasi dari Rp415 menjadi Rp625 per dolar AS, sekitar 50 persen.",
+        "Tujuannya menyelamatkan ekspor non-migas yang tertekan rupiah mahal di era bonanza minyak.",
+        "Disusul devaluasi Maret 1983 (Rp702 ke Rp970) dan September 1986 (Rp1.134 ke Rp1.644)."
+      ]
+    },
+    {
+      title: "Volcker menaikkan suku bunga", region: "amerika", field: "ekonomi",
+      date: "1979-10-06", sources: ["https://en.wikipedia.org/wiki/Paul_Volcker"],
+      facts: [
+        "Ketua The Fed Paul Volcker mengubah kebijakan untuk mematikan inflasi; suku bunga acuan sempat mendekati 20 persen pada 1981.",
+        "Inflasi Amerika turun, tapi negara berkembang yang berutang dolar terjepit, dari Meksiko (1982) sampai Amerika Latin."
+      ],
+      effects: [
+        ["Harga minyak anjlok 1986", "Bunga tinggi dan resesi menekan permintaan minyak sepanjang 1980-an."]
+      ]
+    },
+    {
+      title: "Plaza Accord", region: "dunia", field: "ekonomi",
+      date: "1985-09-22", sources: ["https://en.wikipedia.org/wiki/Plaza_Accord"],
+      facts: [
+        "Lima negara ekonomi besar sepakat melemahkan dolar AS di Hotel Plaza, New York.",
+        "Yen menguat hampir dua kali lipat dalam dua tahun; pabrik Jepang pindah besar-besaran ke Asia Tenggara, termasuk Indonesia dan Thailand.",
+        "Gelombang investasi Jepang ini ikut membentuk era 'keajaiban Asia' akhir 1980-an."
+      ],
+      effects: [
+        ["Gelembung ekonomi Jepang pecah", "Bank Jepang menurunkan bunga untuk meredam yen kuat, memicu gelembung aset."],
+        ["Paket Oktober 1988 (Pakto 88)", "Masuknya modal dan pabrik Jepang mendorong Indonesia membuka sektor keuangan."]
+      ]
+    },
+    {
+      title: "Harga minyak anjlok 1986", region: "dunia", field: "ekonomi",
+      date: "1986", approx: true, sources: ["https://en.wikipedia.org/wiki/1980s_oil_glut"],
+      facts: [
+        "Harga minyak jatuh dari sekitar 30 dolar menjadi di bawah 10 dolar per barel setelah Arab Saudi membanjiri pasar.",
+        "Penerimaan negara Indonesia, yang sekitar 70 persen dari migas, langsung terpukul.",
+        "Pemerintah berbalik ke deregulasi agar ekspor non-migas dan swasta menjadi penggerak ekonomi."
+      ],
+      effects: [
+        ["Paket Oktober 1988 (Pakto 88)", "Kehilangan uang minyak memaksa deregulasi perbankan agar tabungan swasta bergerak."],
+        ["Runtuhnya Uni Soviet", "Ekonomi Soviet yang bergantung pada ekspor minyak kehilangan sumber devisa."]
+      ]
+    },
+    {
+      title: "Black Monday", region: "amerika", field: "ekonomi",
+      date: "1987-10-19", sources: ["https://en.wikipedia.org/wiki/Black_Monday_(1987)"],
+      facts: [
+        "Dow Jones jatuh 22,6 persen dalam sehari, rekor penurunan harian terbesar sampai sekarang.",
+        "Penjualan otomatis oleh program komputer disebut ikut memperparah kejatuhan; bursa kemudian memasang 'circuit breaker'."
+      ]
+    },
+    {
+      title: "Gelembung ekonomi Jepang pecah", region: "asia", field: "ekonomi",
+      date: "1989-12-29", sources: ["https://en.wikipedia.org/wiki/Japanese_asset_price_bubble"],
+      note: "Nikkei di puncak",
+      facts: [
+        "Indeks Nikkei ditutup di 38.915 pada hari perdagangan terakhir 1989, lalu anjlok; rekor itu baru terlampaui 34 tahun kemudian, Februari 2024.",
+        "Pada puncaknya, tanah di sekitar Istana Kaisar Tokyo disebut bernilai lebih mahal dari seluruh tanah California.",
+        "Jepang masuk 'dekade yang hilang'; bank-bank Jepang menarik kredit dari Asia, salah satu bahan bakar krisis 1997."
+      ],
+      effects: [
+        ["Krisis Asia dimulai di Thailand", "Bank Jepang yang terluka mulai menarik pinjaman jangka pendek dari Asia Tenggara."]
+      ]
+    },
+    {
+      title: "Runtuhnya Uni Soviet", region: "eropa", field: "politik",
+      date: "1991-12-26", sources: ["https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union"],
+      facts: [
+        "Uni Soviet resmi bubar sehari setelah Mikhail Gorbachev mundur; 15 negara baru lahir.",
+        "Privatisasi kilat melahirkan para oligark Rusia yang menguasai minyak, gas, dan logam.",
+        "Ekonomi Rusia menyusut hampir 40 persen sepanjang 1990-an dan berujung gagal bayar 1998."
+      ],
+      effects: [
+        ["Rusia gagal bayar utang", "Transisi yang kacau meninggalkan negara dengan anggaran bolong dan utang menumpuk."]
+      ]
+    },
+    {
+      title: "Black Wednesday dan George Soros", region: "eropa", field: "ekonomi",
+      date: "1992-09-16", sources: ["https://en.wikipedia.org/wiki/Black_Wednesday"],
+      facts: [
+        "Inggris terpaksa keluar dari mekanisme kurs Eropa setelah poundsterling diserang spekulan.",
+        "George Soros disebut meraup sekitar 1 miliar dolar dalam sehari dan dijuluki 'orang yang membangkrutkan Bank of England'.",
+        "Lima tahun kemudian Mahathir Mohamad menuding Soros ikut menjatuhkan mata uang Asia."
+      ]
+    },
+    {
+      title: "WTO berdiri", region: "dunia", field: "ekonomi",
+      date: "1995-01-01", sources: ["https://en.wikipedia.org/wiki/World_Trade_Organization"],
+      facts: [
+        "Organisasi Perdagangan Dunia menggantikan GATT yang berlaku sejak 1948; Indonesia termasuk anggota pendiri.",
+        "WTO kelak menjadi arena sengketa larangan ekspor nikel Indonesia dengan Uni Eropa."
+      ],
+      effects: [
+        ["Tiongkok masuk WTO", "Pintu perdagangan global terbuka bagi pabrik terbesar dunia."]
+      ]
+    },
+    {
+      title: "Krisis Asia dimulai di Thailand", region: "asia", field: "ekonomi",
+      date: "1997-07-02", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis"],
+      facts: [
+        "Setelah cadangan devisanya habis melawan spekulan, Thailand melepas patokan baht ke dolar; baht anjlok sekitar 20 persen hari itu.",
+        "Krisis menjalar ke Indonesia, Malaysia, Filipina, dan Korea Selatan dalam hitungan bulan.",
+        "Thailand, Indonesia, dan Korea Selatan akhirnya meminta bantuan IMF."
+      ],
+      effects: [
+        ["Rupiah dilepas mengambang", "Investor menarik dolar dari seluruh Asia Tenggara, Bank Indonesia kewalahan menjaga rupiah."],
+        ["Rusia gagal bayar utang", "Kepanikan pasar negara berkembang menjalar sampai Moskow."],
+        ["G20 dibentuk", "Krisis menunjukkan negara berkembang perlu duduk di meja yang sama dengan negara kaya."]
+      ]
+    },
+    {
+      title: "Rupiah dilepas mengambang", region: "indonesia", field: "ekonomi",
+      date: "1997-08-14", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis"],
+      facts: [
+        "Bank Indonesia menghapus rentang intervensi dan membiarkan rupiah mengambang bebas.",
+        "Rupiah yang sekitar Rp2.400 per dolar AS pada pertengahan 1997 jatuh ke atas Rp16.000 pada Juni 1998.",
+        "Utang dolar swasta yang tidak dilindungi nilai, banyak milik konglomerat, membengkak berlipat-lipat."
+      ],
+      effects: [
+        ["16 bank dilikuidasi", "Pemerintah meminta IMF turun tangan; syarat pertama adalah menutup bank-bank bermasalah."],
+        ["Soeharto menandatangani kesepakatan IMF", "Rupiah terus jatuh, kesepakatan pertama dengan IMF tidak memulihkan kepercayaan."]
+      ]
+    },
+    {
+      title: "Soeharto menandatangani kesepakatan IMF", region: "indonesia", field: "ekonomi",
+      date: "1998-01-15", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis", "https://en.wikipedia.org/wiki/Michel_Camdessus"],
+      facts: [
+        "Foto Direktur IMF Michel Camdessus bersedekap di samping Soeharto yang menandatangani Letter of Intent menjadi simbol runtuhnya wibawa Orde Baru.",
+        "Isinya 50 butir reformasi, antara lain mencabut monopoli cengkih (BPPC), tata niaga Bulog, dan fasilitas mobil nasional Timor milik Tommy Soeharto.",
+        "Paket bantuan IMF dan donor lain untuk Indonesia bernilai sekitar 43 miliar dolar AS."
+      ],
+      effects: [
+        ["BPPN dibentuk", "Program IMF mensyaratkan badan khusus untuk menyehatkan dan menjual aset bank."],
+        ["Soeharto lengser", "Kenaikan harga BBM sesuai program IMF (Mei 1998) menyulut demonstrasi yang berujung kejatuhannya."],
+        ["Mobil nasional Timor", "Fasilitas istimewa Timor wajib dicabut dalam kesepakatan ini."]
+      ]
+    },
+    {
+      title: "BPPN dibentuk", region: "indonesia", field: "ekonomi",
+      date: "1998-01-26", sources: ["https://en.wikipedia.org/wiki/Indonesian_Bank_Restructuring_Agency"],
+      facts: [
+        "Badan Penyehatan Perbankan Nasional menampung bank-bank sakit dan aset jaminan para obligor BLBI.",
+        "BPPN menjual aset-aset besar seperti BCA (ke Djarum lewat Farindo, 2002), Bank Niaga, dan Bank Danamon.",
+        "Badan ini dibubarkan Februari 2004; penjualan aset murah dan SKL bagi obligor masih jadi perkara sampai kini."
+      ],
+      effects: [
+        ["Djarum membeli BCA", "BPPN melepas 51 persen saham BCA lewat tender."],
+        ["Sjamsul Nursalim jadi tersangka BLBI", "Surat lunas (SKL) dari BPPN untuk obligor BLBI kemudian dipersoalkan KPK."]
+      ]
+    },
+    {
+      title: "Rusia gagal bayar utang", region: "eropa", field: "ekonomi",
+      date: "1998-08-17", sources: ["https://en.wikipedia.org/wiki/1998_Russian_financial_crisis"],
+      facts: [
+        "Rusia mendevaluasi rubel dan menghentikan pembayaran utang dalam negeri.",
+        "Dana lindung nilai LTCM di Amerika, yang dikelola dua peraih Nobel ekonomi, nyaris bangkrut dan harus diselamatkan konsorsium bank atas prakarsa The Fed.",
+        "Harga minyak yang anjlok ke sekitar 11 dolar per barel memperparah krisis Rusia."
+      ]
+    },
+    {
+      title: "G20 dibentuk", region: "dunia", field: "ekonomi",
+      date: "1999-12-15", sources: ["https://en.wikipedia.org/wiki/G20"],
+      facts: [
+        "Dibentuk September 1999 sebagai forum menteri keuangan dan gubernur bank sentral setelah Krisis Asia; Indonesia salah satu anggotanya.",
+        "Naik menjadi pertemuan kepala negara setelah krisis 2008.",
+        "Indonesia memegang presidensi G20 tahun 2022, puncaknya KTT di Bali."
+      ]
+    },
+    {
+      title: "Euro diluncurkan", region: "eropa", field: "ekonomi",
+      date: "1999-01-01", sources: ["https://en.wikipedia.org/wiki/Euro"],
+      facts: [
+        "Sebelas negara mengunci kurs dan memakai euro untuk transaksi nontunai; uang kertas dan koin baru beredar 1 Januari 2002.",
+        "Negara anggota tidak bisa lagi mendevaluasi mata uang sendiri saat krisis, kelemahan yang terbuka di krisis Yunani."
+      ],
+      effects: [
+        ["Krisis utang Yunani", "Bunga murah ala Jerman membuat Yunani berutang besar tanpa bisa mendevaluasi mata uang."]
+      ]
+    },
+    {
+      title: "Gelembung dot-com pecah", region: "amerika", field: "ekonomi",
+      date: "2000-03-10", sources: ["https://en.wikipedia.org/wiki/Dot-com_bubble"],
+      note: "Nasdaq di puncak",
+      facts: [
+        "Indeks Nasdaq mencapai 5.048 lalu kehilangan hampir 80 persen nilainya sampai Oktober 2002.",
+        "Ratusan startup internet bangkrut, tapi Amazon dan Google bertahan dan menjadi raksasa.",
+        "Satu dekade kemudian giliran startup Indonesia seperti Tokopedia dan Gojek tumbuh dengan modal ventura."
+      ]
+    },
+    {
+      title: "Tiongkok masuk WTO", region: "asia", field: "ekonomi",
+      date: "2001-12-11", sources: ["https://en.wikipedia.org/wiki/China_and_the_World_Trade_Organization"],
+      facts: [
+        "Ekspor Tiongkok melonjak hampir tujuh kali lipat dalam satu dekade; negara itu menjadi 'pabrik dunia'.",
+        "Kebutuhan bahan bakunya memicu 'supercycle' komoditas: batu bara, sawit, nikel, dan karet Indonesia laris.",
+        "Di Amerika, ekonom menyebut gelombang impor ini sebagai 'China shock' yang menutup banyak pabrik."
+      ],
+      effects: [
+        ["Bakrie membeli Kaltim Prima Coal", "Permintaan batu bara Tiongkok membuat tambang Kalimantan jadi rebutan."],
+        ["IPO Adaro Energy", "Boom batu bara mengantar IPO terbesar Bursa Efek Indonesia saat itu."],
+        ["Larangan ekspor bijih nikel", "Kebutuhan baja dan baterai Tiongkok mendorong Indonesia menahan nikel agar diolah di dalam negeri."]
+      ]
+    },
+    {
+      title: "Lehman Brothers bangkrut", region: "amerika", field: "ekonomi",
+      date: "2008-09-15", sources: ["https://en.wikipedia.org/wiki/Bankruptcy_of_Lehman_Brothers"],
+      facts: [
+        "Bank investasi berumur 158 tahun itu bangkrut dengan aset sekitar 600 miliar dolar, kebangkrutan terbesar dalam sejarah Amerika.",
+        "Pemicunya kredit perumahan subprime yang dikemas menjadi surat berharga dan tersebar ke seluruh dunia.",
+        "Di Indonesia, saham-saham Grup Bakrie anjlok dan perdagangan Bursa Efek Indonesia dihentikan tiga hari pada Oktober 2008."
+      ],
+      effects: [
+        ["Bank Century diselamatkan", "Kepanikan krisis global jadi alasan pemerintah menyelamatkan bank kecil agar tidak menular."],
+        ["G20 menjadi KTT kepala negara", "Krisis 2008 menaikkan G20 menjadi forum para presiden."],
+        ["Krisis utang Yunani", "Resesi global membongkar defisit Yunani yang selama ini disembunyikan."],
+        ["Taper tantrum", "The Fed mencetak uang besar-besaran; isyarat menghentikannya kemudian mengguncang pasar."]
+      ]
+    },
+    {
+      title: "G20 menjadi KTT kepala negara", region: "dunia", field: "ekonomi",
+      date: "2008-11-15", sources: ["https://en.wikipedia.org/wiki/2008_G20_Washington_summit"],
+      facts: [
+        "KTT pertama G20 digelar di Washington; Presiden SBY ikut hadir.",
+        "Negara anggota sepakat stimulus besar-besaran dan memperkuat IMF."
+      ],
+      effects: [
+        ["KTT G20 Bali", "Forum yang naik kelas setelah 2008 kemudian dipimpin Indonesia."]
+      ]
+    },
+    {
+      title: "Krisis utang Yunani", region: "eropa", field: "ekonomi",
+      date: "2010-05-02", sources: ["https://en.wikipedia.org/wiki/Greek_government-debt_crisis"],
+      facts: [
+        "Yunani menerima paket talangan pertama 110 miliar euro dari Uni Eropa dan IMF.",
+        "Pemerintah baru mengakui defisit anggaran ternyata jauh lebih besar dari yang dilaporkan.",
+        "Tahun 2015 Yunani menjadi negara maju pertama yang menunggak pembayaran ke IMF."
+      ]
+    },
+    {
+      title: "Taper tantrum", region: "amerika", field: "ekonomi",
+      date: "2013-05-22", sources: ["https://en.wikipedia.org/wiki/Taper_tantrum"],
+      facts: [
+        "Ketua The Fed Ben Bernanke mengisyaratkan pengurangan pembelian obligasi; modal asing kabur dari negara berkembang.",
+        "Indonesia masuk kelompok 'Fragile Five' bersama Brasil, India, Turki, dan Afrika Selatan.",
+        "Rupiah melemah dari sekitar Rp9.700 ke atas Rp12.000 per dolar AS dalam beberapa bulan."
+      ]
+    },
+    {
+      title: "Tax amnesty Indonesia", region: "indonesia", field: "ekonomi",
+      date: "2016-07-01", end: "2017-03-31", sources: ["https://en.wikipedia.org/wiki/Tax_amnesty"],
+      facts: [
+        "Program pengampunan pajak menjaring deklarasi harta sekitar Rp4.800 triliun, salah satu yang terbesar di dunia.",
+        "Banyak konglomerat ikut, sebagian memulangkan dana dari Singapura."
+      ]
+    },
+    {
+      title: "Perang dagang Amerika–Tiongkok", region: "dunia", field: "ekonomi",
+      date: "2018-07-06", sources: ["https://en.wikipedia.org/wiki/China–United_States_trade_war"],
+      facts: [
+        "Amerika mengenakan tarif 25 persen atas barang Tiongkok senilai 34 miliar dolar, Tiongkok langsung membalas.",
+        "Sebagian pabrik pindah dari Tiongkok ke Vietnam, Meksiko, dan Indonesia."
+      ],
+      effects: [
+        ["Tarif 'Liberation Day' Trump", "Babak kedua perang tarif, kali ini menyasar hampir semua negara termasuk Indonesia."]
+      ]
+    },
+    {
+      title: "Larangan ekspor bijih nikel", region: "indonesia", field: "ekonomi",
+      date: "2020-01-01", sources: ["https://en.wikipedia.org/wiki/Nickel_mining_in_Indonesia"],
+      facts: [
+        "Indonesia, pemilik cadangan nikel terbesar dunia, melarang ekspor bijih mentah agar diolah di smelter dalam negeri.",
+        "Nilai ekspor produk nikel olahan melonjak dari sekitar 3 miliar dolar (2019) menjadi lebih dari 30 miliar dolar per tahun.",
+        "Uni Eropa menggugat ke WTO dan menang di tingkat panel (2022); Indonesia banding."
+      ]
+    },
+    {
+      title: "WHO menyatakan pandemi COVID-19", region: "dunia", field: "ekonomi",
+      date: "2020-03-11", sources: ["https://en.wikipedia.org/wiki/COVID-19_pandemic"],
+      facts: [
+        "Sembilan hari sebelumnya Indonesia mengumumkan dua kasus pertama.",
+        "Ekonomi dunia menyusut sekitar 3 persen pada 2020, resesi terdalam sejak Depresi Besar.",
+        "Bank sentral di seluruh dunia memangkas bunga dan mencetak uang; e-commerce dan bank digital melesat."
+      ],
+      effects: [
+        ["Indonesia resmi resesi", "Pembatasan sosial menghentikan konsumsi dan investasi."],
+        ["The Fed menaikkan bunga tercepat dalam 40 tahun", "Stimulus jumbo dan rantai pasok yang putus memicu inflasi."],
+        ["Sritex dinyatakan pailit", "Permintaan tekstil runtuh saat pandemi, utang Sritex macet sejak 2021."]
+      ]
+    },
+    {
+      title: "Indonesia resmi resesi", region: "indonesia", field: "ekonomi",
+      date: "2020-11-05", sources: ["https://en.wikipedia.org/wiki/COVID-19_recession"],
+      facts: [
+        "BPS mengumumkan ekonomi kuartal III 2020 minus 3,49 persen, setelah minus 5,32 persen di kuartal II.",
+        "Ini resesi pertama Indonesia sejak krisis 1998.",
+        "Sebulan sebelumnya DPR mengesahkan UU Cipta Kerja (5 Oktober 2020) dengan alasan mempercepat pemulihan."
+      ]
+    },
+    {
+      title: "Rusia menginvasi Ukraina", region: "eropa", field: "perang",
+      date: "2022-02-24", sources: ["https://en.wikipedia.org/wiki/Economic_impact_of_the_Russian_invasion_of_Ukraine"],
+      facts: [
+        "Harga gas Eropa, gandum, dan minyak melonjak; harga batu bara Newcastle sempat di atas 400 dolar per ton.",
+        "Penambang batu bara Indonesia mencetak laba rekor; Low Tuck Kwong (Bayan) melesat ke jajaran orang terkaya.",
+        "Indonesia sempat melarang ekspor minyak goreng (April–Mei 2022) setelah harga CPO melonjak."
+      ],
+      effects: [
+        ["The Fed menaikkan bunga tercepat dalam 40 tahun", "Harga energi dan pangan mendorong inflasi Amerika ke 9,1 persen."]
+      ]
+    },
+    {
+      title: "The Fed menaikkan bunga tercepat dalam 40 tahun", region: "amerika", field: "ekonomi",
+      date: "2022-03-16", sources: ["https://en.wikipedia.org/wiki/2021–2023_inflation_surge"],
+      facts: [
+        "Suku bunga acuan naik dari hampir nol ke 5,25–5,5 persen dalam 16 bulan.",
+        "Dolar menguat; rupiah sempat melemah melewati Rp15.700 per dolar, dan Bank Indonesia ikut menaikkan bunga.",
+        "Valuasi startup teknologi anjlok; saham GoTo dan Bukalapak jatuh jauh di bawah harga IPO."
+      ],
+      effects: [
+        ["Silicon Valley Bank runtuh", "Kenaikan bunga memukul nilai obligasi yang dipegang bank."]
+      ]
+    },
+    {
+      title: "KTT G20 Bali", region: "indonesia", field: "politik",
+      date: "2022-11-15", end: "2022-11-16", sources: ["https://en.wikipedia.org/wiki/2022_G20_Bali_summit"],
+      facts: [
+        "Pertama kalinya Indonesia memegang presidensi G20; Presiden Jokowi menjadi tuan rumah.",
+        "Diluncurkan Pandemic Fund dan kemitraan transisi energi JETP senilai 20 miliar dolar AS untuk Indonesia."
+      ]
+    },
+    {
+      title: "Silicon Valley Bank runtuh", region: "amerika", field: "ekonomi",
+      date: "2023-03-10", sources: ["https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank"],
+      facts: [
+        "Nasabah menarik 42 miliar dolar dalam sehari setelah bank rugi dari obligasi; salah satu kebangkrutan bank terbesar dalam sejarah Amerika.",
+        "Dua hari kemudian Signature Bank ditutup, dan seminggu kemudian Credit Suisse diambil alih UBS."
+      ]
+    },
+    {
+      title: "Indonesia bergabung dengan BRICS", region: "indonesia", field: "ekonomi",
+      date: "2025-01-06", sources: ["https://en.wikipedia.org/wiki/BRICS"],
+      facts: [
+        "Indonesia menjadi anggota penuh BRICS, kelompok yang dimotori Brasil, Rusia, India, Tiongkok, dan Afrika Selatan.",
+        "Langkah ini diumumkan di awal pemerintahan Presiden Prabowo Subianto."
+      ]
+    },
+    {
+      title: "Tarif 'Liberation Day' Trump", region: "amerika", field: "ekonomi",
+      date: "2025-04-02", sources: ["https://en.wikipedia.org/wiki/Liberation_Day_tariffs"],
+      facts: [
+        "Presiden Donald Trump mengumumkan tarif impor untuk hampir semua negara; Indonesia awalnya dikenai 32 persen.",
+        "Bursa dunia anjlok dua hari berturut-turut, IHSG sempat dihentikan perdagangannya saat dibuka setelah libur Lebaran.",
+        "Lewat negosiasi, tarif untuk Indonesia turun menjadi 19 persen pada Juli 2025."
+      ]
     }
   ],
 
   places: {
+    "Gelembung tulip pecah di Belanda": [52.37, 4.9, "Amsterdam"],
+    "Gelembung South Sea pecah": [51.513, -0.088, "London"],
+    "Adam Smith menerbitkan The Wealth of Nations": [55.953, -3.188, "Edinburgh"],
+    "Bank sentral Amerika (The Fed) dibentuk": [38.893, -77.045, "Washington, D.C."],
+    "Crash Wall Street dan awal Depresi Besar": [40.707, -74.011, "Wall Street, New York"],
+    "Malaise melanda Hindia Belanda": [-6.2, 106.816, "Batavia"],
+    "New Deal Roosevelt": [38.897, -77.036, "Washington, D.C."],
+    "Konferensi Bretton Woods": [44.258, -71.441, "Bretton Woods, New Hampshire"],
+    "Marshall Plan": [38.897, -77.036, "Washington, D.C."],
+    "Nasionalisasi perusahaan Belanda": [-6.175, 106.827, "Jakarta"],
+    "Sanering uang 1959": [-6.175, 106.827, "Jakarta"],
+    "Redenominasi rupiah 1965": [-6.175, 106.827, "Jakarta"],
+    "UU Penanaman Modal Asing 1967": [-6.175, 106.827, "Jakarta"],
+    "Kontrak Karya Freeport": [-4.053, 137.116, "Grasberg, Papua"],
+    "OPEC didirikan": [33.315, 44.366, "Bagdad"],
+    "Nixon menghentikan konversi dolar ke emas": [38.897, -77.036, "Washington, D.C."],
+    "Embargo minyak 1973": [24.713, 46.675, "Riyadh"],
+    "Peristiwa Malari": [-6.186, 106.823, "Jakarta"],
+    "Deng Xiaoping membuka ekonomi Tiongkok": [39.904, 116.407, "Beijing"],
+    "Devaluasi Kenop 15": [-6.183, 106.822, "Bank Indonesia, Jakarta"],
+    "Volcker menaikkan suku bunga": [38.893, -77.045, "Washington, D.C."],
+    "Plaza Accord": [40.764, -73.974, "Hotel Plaza, New York"],
+    "Harga minyak anjlok 1986": [24.713, 46.675, "Riyadh"],
+    "Black Monday": [40.707, -74.011, "Wall Street, New York"],
+    "Gelembung ekonomi Jepang pecah": [35.681, 139.767, "Tokyo"],
+    "Runtuhnya Uni Soviet": [55.752, 37.617, "Moskow"],
+    "Black Wednesday dan George Soros": [51.514, -0.089, "Bank of England, London"],
+    "WTO berdiri": [46.224, 6.141, "Jenewa"],
+    "Krisis Asia dimulai di Thailand": [13.756, 100.502, "Bangkok"],
+    "Rupiah dilepas mengambang": [-6.183, 106.822, "Bank Indonesia, Jakarta"],
+    "Soeharto menandatangani kesepakatan IMF": [-6.17, 106.824, "Istana Merdeka, Jakarta"],
+    "BPPN dibentuk": [-6.214, 106.821, "Jakarta"],
+    "Rusia gagal bayar utang": [55.752, 37.617, "Moskow"],
+    "G20 dibentuk": [52.52, 13.405, "Berlin (pertemuan pertama)"],
+    "Euro diluncurkan": [50.11, 8.682, "Bank Sentral Eropa, Frankfurt"],
+    "Gelembung dot-com pecah": [40.757, -73.986, "Nasdaq, New York"],
+    "Tiongkok masuk WTO": [25.285, 51.531, "Doha (KTT WTO)"],
+    "Lehman Brothers bangkrut": [40.76, -73.983, "New York"],
+    "G20 menjadi KTT kepala negara": [38.897, -77.036, "Washington, D.C."],
+    "Krisis utang Yunani": [37.976, 23.736, "Athena"],
+    "Taper tantrum": [38.893, -77.045, "Washington, D.C."],
+    "Tax amnesty Indonesia": [-6.209, 106.8, "Direktorat Jenderal Pajak, Jakarta"],
+    "Perang dagang Amerika–Tiongkok": [38.897, -77.036, "Washington, D.C."],
+    "Larangan ekspor bijih nikel": [-2.79, 122.15, "Morowali, Sulawesi Tengah"],
+    "WHO menyatakan pandemi COVID-19": [46.233, 6.134, "WHO, Jenewa"],
+    "Indonesia resmi resesi": [-6.175, 106.83, "Badan Pusat Statistik, Jakarta"],
+    "Rusia menginvasi Ukraina": [50.45, 30.523, "Kyiv"],
+    "The Fed menaikkan bunga tercepat dalam 40 tahun": [38.893, -77.045, "Washington, D.C."],
+    "KTT G20 Bali": [-8.79, 115.215, "Nusa Dua, Bali"],
+    "Silicon Valley Bank runtuh": [37.386, -122.083, "Santa Clara, California"],
+    "Indonesia bergabung dengan BRICS": [-6.175, 106.827, "Jakarta"],
+    "Tarif 'Liberation Day' Trump": [38.897, -77.036, "Gedung Putih, Washington"],
     "Haji Isam membeli 30% saham Bayan": [-6.2, 106.82, "Jakarta"],
     "Eddy Kusnadi Sariaatmadja lahir": [-6.2, 106.83, "Jakarta"],
     "Sjamsul Nursalim lahir": [-5.42, 105.26, "Lampung"],
@@ -1347,6 +1978,9 @@ window.TIMELINE = {
   },
 
   collections: [
+    { title: "Ekonomi negara: rantai sebab-akibat", desc: "Dari gelembung tulip sampai tarif Trump: krisis, kebijakan, dan keputusan yang saling memicu, dan dampaknya ke Indonesia.",
+      match: { field: "ekonomi" },
+      events: ["VOC didirikan", "VOC bangkrut dan dibubarkan", "Krisis utang Pertamina", "Paket Oktober 1988 (Pakto 88)", "16 bank dilikuidasi", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Mobil nasional Timor", "Peristiwa Malari", "Runtuhnya Uni Soviet", "KTT G20 Bali", "Rusia menginvasi Ukraina", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bank Century diselamatkan", "Djarum membeli BCA", "Sjamsul Nursalim jadi tersangka BLBI", "Indonesia ambil alih 51% saham Freeport", "Sritex dinyatakan pailit", "Danantara diluncurkan", "Bursa Efek Jakarta diaktifkan kembali"] },
     { title: "Orde Baru", desc: "Dari malam 30 September sampai lengsernya Soeharto, dan orang-orang di sekitarnya.",
       people: ["Soeharto", "Prabowo Subianto", "Sudono Salim"],
       events: ["Gerakan 30 September (G30S/PKI)", "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden", "Soeharto dilantik sebagai Presiden penuh", "Soeharto lengser"] },

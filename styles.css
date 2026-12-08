@@ -16,6 +16,7 @@
   --c-politik:#34466f;
   --c-perang:#9a2232;
   --c-bisnis:#8a6a2b;
+  --c-ekonomi:#2d6a5a;
   --c-pribadi:#6b4f7a;
   --namew:15em;
   --serif:Newsreader,Georgia,"Times New Roman",serif;
@@ -356,7 +357,7 @@ body.lock{overflow:hidden}
 .leaflet-container{font-family:Inter,system-ui,sans-serif}
 .mk{background:none;border:0}
 .mkf{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--paper);border:3px solid var(--ink);font:500 14px var(--serif);color:var(--ink);box-shadow:0 2px 6px rgb(0 0 0/.25)}
-.mkf.cat-politik{border-color:var(--c-politik)}.mkf.cat-perang{border-color:var(--c-perang)}.mkf.cat-bisnis{border-color:var(--c-bisnis)}.mkf.cat-pribadi{border-color:var(--c-pribadi)}
+.mkf.cat-politik{border-color:var(--c-politik)}.mkf.cat-perang{border-color:var(--c-perang)}.mkf.cat-bisnis{border-color:var(--c-bisnis)}.mkf.cat-ekonomi{border-color:var(--c-ekonomi)}.mkf.cat-pribadi{border-color:var(--c-pribadi)}
 .mkf img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .mkf,.mk b{transition:transform .2s}
 .map.far .mkf{transform:scale(.62)}
@@ -380,6 +381,7 @@ body.lock{overflow:hidden}
 .cat-politik{--c:var(--c-politik)}
 .cat-perang{--c:var(--c-perang)}
 .cat-bisnis{--c:var(--c-bisnis)}
+.cat-ekonomi{--c:var(--c-ekonomi)}
 .cat-pribadi{--c:var(--c-pribadi)}
 
 @media(max-width:700px){
@@ -414,3 +416,14 @@ body.lock{overflow:hidden}
   .stats dd{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){.row,.item,.item .dot,.body .av,.av.port,.body .av img{transition:none}.plate.swap{animation:none}}
+
+/* sebab-akibat antar kejadian */
+.links{margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.links h5{margin:0 0 6px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.links ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.links li button{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;cursor:pointer}
+.links li button b{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.links li button:hover b{text-decoration-color:var(--ink)}
+.links .ldir{font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.links em{flex-basis:100%;font-style:normal;font-size:12.5px;color:var(--muted)}
+.links li p{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
