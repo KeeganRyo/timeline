@@ -461,9 +461,16 @@
   };
   const famTree = n => `<li><div class="couple">${famNode(n)}${n.spouse ? `<span class="amp" aria-label="menikah dengan">&amp;</span>${famNode(n.spouse)}` : ""}</div>${
     n.children && n.children.length ? `<ul>${n.children.map(famTree).join("")}</ul>` : ""}</li>`;
+  const bizHtml = b => `<div class="biz"><h4>${esc(b.group || "Bisnis keluarga")}</h4><ul>${(b.companies || []).map(c => `<li${c.past ? ' class="past"' : ""}>
+      <p class="bpt"><b>${esc(c.pt)}</b>${c.code ? `<span class="bcode">${esc(c.code)}</span>` : ""}${c.past ? `<span class="bpast">dulu</span>` : ""}</p>
+      ${c.info ? `<p class="binfo">${esc(c.info)}</p>` : ""}
+      ${c.products && c.products.length ? `<p class="bprod">${c.products.map(x => `<span>${esc(x)}</span>`).join("")}</p>` : ""}</li>`).join("")}</ul></div>`;
+  const inTree = (n, name) => !!n && (n.ref === name || inTree(n.spouse, name) || (n.children || []).some(c => inTree(c, name)));
+  const bizOf = p => (D.families || []).filter(f => f.biz && inTree(f.tree, p.name));
   $("#families").innerHTML = (D.families || []).map(f => `<article class="fam">
       <h3>${esc(f.name)}</h3>
       <div class="tree"><ul>${famTree(f.tree)}</ul></div>
+      ${f.biz ? bizHtml(f.biz) : ""}
     </article>`).join("");
 
   // ---- today in history and computed trivia
@@ -610,6 +617,7 @@
         const q = f.m.ref ? byName[f.m.ref] : null;
         return q ? chip(q, f.rel) : `<span class="pchip off"><span class="av chip">${esc(initials(f.m.name))}</span><span><b>${esc(f.m.name)}</b><em>${esc(f.rel)}</em></span></span>`;
       }).join("")}</div></section>` : ""}
+      ${bizOf(p).length ? `<section><h3>Bisnis keluarga</h3>${bizOf(p).map(f => bizHtml(f.biz)).join("")}</section>` : ""}
       ${evs.length ? `<section><h3>Peristiwa di masa hidupnya</h3><ul class="pevents">${evs.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmt(e.date))}</span><b>${esc(e.title)}</b><em>usia ${age(p.b, e.date)} tahun</em></button></li>`).join("")}</ul></section>` : ""}
       ${others.length ? `<section><h3>Sezaman</h3><div class="pchips">${others.map(x => chip(x.o, `hidup bersamaan ${x.n} tahun`)).join("")}</div></section>` : ""}
     </div>`;
