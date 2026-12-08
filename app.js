@@ -6,8 +6,8 @@
   const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
   const GROUPS = [
     { key: "kind", label: "Jenis", opts: { born: "Kelahiran", died: "Wafat", event: "Peristiwa" } },
-    { key: "region", label: "Wilayah", opts: { indonesia: "Indonesia", asia: "Asia", eropa: "Eropa", amerika: "Amerika" } },
-    { key: "field", label: "Bidang", opts: { politik: "Politik", bisnis: "Bisnis", perang: "Perang & legenda", pribadi: "Pribadi" } }
+    { key: "region", label: "Wilayah", opts: { indonesia: "Indonesia", asia: "Asia", eropa: "Eropa", amerika: "Amerika", dunia: "Global" } },
+    { key: "field", label: "Bidang", opts: { politik: "Politik", ekonomi: "Ekonomi", bisnis: "Bisnis", perang: "Perang & legenda", pribadi: "Pribadi" } }
   ];
   const LABEL = Object.assign({}, ...GROUPS.map(g => g.opts));
   const wide = window.matchMedia("(min-width: 980px)");
@@ -34,7 +34,9 @@
   const fmtWhen = it => {
     if (it.end) {
       const a = it.date, b = it.end;
-      const span = a.y < 0 && b.y < 0 ? `${-a.y}–${-b.y} SM` : `${yr(a.y)}–${yr(b.y)}`;
+      const span = a.y < 0 && b.y < 0 ? `${-a.y}–${-b.y} SM`
+        : a.y === b.y && a.m && b.m ? (a.m === b.m && a.d && b.d ? `${a.d}–${b.d} ${BULAN[a.m - 1]} ${yr(a.y)}` : `${a.d ? a.d + " " : ""}${BULAN[a.m - 1]} – ${fmt(b)}`)
+        : a.y === b.y ? yr(a.y) : `${yr(a.y)}–${yr(b.y)}`;
       return (it.approx ? "sekitar " : "") + span;
     }
     return (it.approx ? "sekitar " : "") + fmt(it.date);
@@ -46,8 +48,8 @@
   // ---- rows added in Notion that this file does not know yet
   {
     const known = new Set(D.knownNotion || []);
-    const RG = { Indonesia: "indonesia", Asia: "asia", Eropa: "eropa", Amerika: "amerika" };
-    const FD = { Politik: "politik", Bisnis: "bisnis", "Perang & legenda": "perang", Pribadi: "pribadi" };
+    const RG = { Indonesia: "indonesia", Asia: "asia", Eropa: "eropa", Amerika: "amerika", Global: "dunia", Dunia: "dunia" };
+    const FD = { Politik: "politik", Ekonomi: "ekonomi", Bisnis: "bisnis", "Perang & legenda": "perang", Pribadi: "pribadi" };
     const norm = v => String(v || "").toLowerCase().replace(/[^a-z0-9]/g, "");
     const BORN = /^(.+?)\s+(?:was\s+)?(?:born|lahir)$/i;
     const DIED = /^(.+?)\s+(?:died|passed away|wafat|meninggal(?:\s+dunia)?|tewas)$/i;
@@ -99,7 +101,7 @@
     items.push({
       kind: "event", field: e.field, region: e.region, personal: !!e.personal || e.field === "pribadi", checked: !!e.checked,
       photo: photoOf(e.title, e.photo), face: e.title, sources: e.sources || [],
-      title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, facts: e.facts || []
+      title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, facts: e.facts || [], effects: e.effects || []
     });
   }
   items.forEach((it, i) => {
@@ -108,9 +110,20 @@
     it.status = it.checked ? "checked" : "draft";
     it.place = (D.places || {})[it.title] || null;
     it.text = [it.title, it.aka, ...it.facts].join(" ").toLowerCase();
+    it.out = []; it.in = [];
     const y = it.date.y;
     it.century = "c" + (y > 0 ? Math.ceil(y / 100) : -Math.ceil(-y / 100));
   });
+  {
+    // sebab-akibat: effects: [["Judul kejadian lain", "bagaimana pengaruhnya"]]
+    const byTitle = new Map(items.filter(it => it.kind === "event").map(it => [it.title, it]));
+    for (const it of items) for (const [t, why] of it.effects || []) {
+      const to = byTitle.get(t);
+      if (!to) { console.warn("effects: tidak ketemu", t); continue; }
+      it.out.push({ it: to, why }); to.in.push({ it, why });
+    }
+    for (const it of items) it.text += " " + [...it.out, ...it.in].map(l => l.why || "").join(" ").toLowerCase();
+  }
   {
     const cs = [...new Set(items.map(it => it.century))].sort((a, b) => +a.slice(1) - +b.slice(1));
     GROUPS.push({ key: "century", label: "Abad", opts: Object.fromEntries(cs.map(c => { const n = +c.slice(1); return [c, n < 0 ? `${-n} SM` : `${n}`]; })) });
@@ -253,6 +266,7 @@
     if (ev.key === "ArrowRight") { setYear(state.year + k); ev.preventDefault(); }
     if (ev.key === "ArrowLeft") { setYear(state.year - k); ev.preventDefault(); }
   });
+  let jumpLock = 0;
   const jumpTo = id => {
     const it = items.find(i => i.id === id);
     if (it && it.personal && !state.personal) return;
@@ -260,6 +274,7 @@
     if (state.q) { state.q = ""; $("#q").value = ""; syncChips(); }
     renderList();
     const el = document.getElementById(id);
+    jumpLock = Date.now() + 1500;
     if (el) { el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); setActive(id); }
   };
   chart.addEventListener("click", ev => {
@@ -331,6 +346,9 @@
   const factsHtml = it => it.facts.length
     ? `<ul class="facts">${it.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`
     : it.kind === "died" ? "" : `<p class="empty">Belum ada catatan.</p>`;
+  const linkLi = (l, dir) => `<li><button type="button" data-goto="${l.it.id}"><span class="ldir">${dir}</span><b>${esc(l.it.title)}</b><em>${esc(fmtWhen(l.it))}</em></button>${l.why ? `<p>${esc(l.why)}</p>` : ""}</li>`;
+  const linksHtml = it => it.in.length || it.out.length
+    ? `<div class="links"><h5>Saling memengaruhi</h5><ul>${it.in.map(l => linkLi(l, "Dipicu")).join("")}${it.out.map(l => linkLi(l, "Memicu")).join("")}</ul></div>` : "";
   const wikiQ = it => `https://id.wikipedia.org/w/index.php?search=${encodeURIComponent(it.person ? it.person.name : it.title)}`;
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   const srcHtml = it => `<p class="src">${it.checked ? "Sudah dicek" : "Draf, belum dicek"}${it.sources.length ? ". Sumber: " + it.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join(", ") : ""}. <a href="${wikiQ(it)}" target="_blank" rel="noopener">Cek di Wikipedia</a></p>`;
@@ -349,11 +367,12 @@
         <h4>${esc(it.title)}</h4>
         ${it.aka ? `<p class="sub">${esc(it.aka)}</p>` : ""}
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
-        <div class="more">${factsHtml(it)}${it.facts.length > 1 ? `<button class="morebtn" type="button" aria-expanded="false">${it.facts.length - 1} fakta lainnya</button>` : ""}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${tagsHtml(it)}</div>
+        <div class="more">${factsHtml(it)}${it.facts.length > 1 ? `<button class="morebtn" type="button" aria-expanded="false">${it.facts.length - 1} fakta lainnya</button>` : ""}${linksHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${tagsHtml(it)}</div>
       </div>
     </li>`;
 
   const panel = $("#panel");
+  panel.addEventListener("click", ev => { const g = ev.target.closest("[data-goto]"); if (g) jumpTo(g.dataset.goto); });
   const renderPanel = it => {
     if (!it) { panel.innerHTML = ""; return; }
     const ph = it.photo;
@@ -369,6 +388,7 @@
       ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
       ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
       ${factsHtml(it)}
+      ${linksHtml(it)}
       ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
       ${tagsHtml(it)}
       ${srcHtml(it)}
@@ -388,7 +408,7 @@
   // the entry crossing a line 40% down the screen becomes active while scrolling
   let hoverLock = 0;
   const io = new IntersectionObserver(entries => {
-    if (Date.now() < hoverLock) return;
+    if (Date.now() < hoverLock || Date.now() < jumpLock) return;
     const hit = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
     if (hit) setActive(hit.target.id);
   }, { rootMargin: "-38% 0px -58% 0px" });
@@ -403,6 +423,8 @@
   tl.addEventListener("focusin", ev => { const li = ev.target.closest(".item"); if (li) setActive(li.id); });
   tl.addEventListener("click", ev => {
     const li = ev.target.closest(".item"); if (!li) return;
+    const lk = ev.target.closest("[data-goto]");
+    if (lk) { ev.stopPropagation(); jumpTo(lk.dataset.goto); return; }
     const mb = ev.target.closest(".morebtn");
     if (mb) {
       const open = li.classList.toggle("open");
