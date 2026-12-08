@@ -1241,74 +1241,272 @@ window.TIMELINE = {
 
   families: [
     {
-      name: "Keluarga Soeharto",
+      name: "Keluarga Soeharto (Cendana)",
       tree: { ref: "Soeharto", spouse: { name: "Tien Soeharto", years: "1923–1996", info: "Siti Hartinah" },
-        children: [ { name: "Titiek Soeharto", years: "l. 1959", info: "Siti Hediati Hariyadi, salah satu dari enam anak", spouse: { ref: "Prabowo Subianto" } } ] }
+        children: [
+          { name: "Siti Hardijanti Rukmana", info: "Tutut; Citra Lamtoro Gung, jalan tol" },
+          { name: "Sigit Harjojudanto", info: "putra sulung" },
+          { name: "Bambang Trihatmodjo", info: "Bimantara, salah satu pendiri RCTI" },
+          { name: "Titiek Soeharto", years: "l. 1959", info: "Siti Hediati Hariyadi", spouse: { ref: "Prabowo Subianto" } },
+          { name: "Tommy Soeharto", info: "Hutomo Mandala Putra; Humpuss, mobil Timor" },
+          { name: "Mamiek Soeharto", info: "Siti Hutami Endang Adiningsih" } ] },
+      biz: { group: "Bisnis keluarga Cendana", companies: [
+        { pt: "PT Bimantara Citra", info: "Bambang Trihatmodjo; media, telekomunikasi. Kini MNC (PT MNC Asia Holding)", past: true, products: ["RCTI (awal)"] },
+        { pt: "PT Humpuss", info: "Tommy Soeharto; pelayaran, minyak", products: ["Humpuss Intermoda"] },
+        { pt: "PT Citra Marga Nusaphala Persada Tbk", code: "CMNP", info: "jalan tol, dirintis Tutut", products: ["Tol dalam kota Jakarta"] },
+        { pt: "PT Timor Putra Nasional", info: "mobil nasional, bubar setelah 1998", past: true, products: ["Timor S515"] } ] }
     },
     {
       name: "Keluarga Djojohadikusumo",
       tree: { name: "Sumitro Djojohadikusumo", years: "1917–2001", info: "Ekonom, menteri di era Sukarno dan Soeharto",
-        children: [ { ref: "Prabowo Subianto", spouse: { name: "Titiek Soeharto", info: "putri Soeharto" } }, { ref: "Hashim Djojohadikusumo" } ] }
+        children: [ { ref: "Prabowo Subianto", spouse: { name: "Titiek Soeharto", info: "putri Soeharto" } }, { ref: "Hashim Djojohadikusumo" } ] },
+      biz: { group: "Arsari Group", companies: [
+        { pt: "Arsari Group", info: "Hashim; energi, sumber daya alam, perkebunan" },
+        { pt: "PT Kiani Kertas", info: "pabrik pulp di Kalimantan Timur, pernah dipegang Prabowo (dulu milik Bob Hasan)", past: true } ] }
     },
     {
       name: "Keluarga Hartono (Djarum)",
       tree: { name: "Oei Wie Gwan", years: "w. 1963", info: "Pendiri Djarum di Kudus, 1951",
         children: [ { ref: "Michael Hartono" }, { ref: "Budi Hartono",
-          children: [ { name: "Victor Rachmat Hartono", info: "Djarum" }, { name: "Martin Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] }
+          children: [ { name: "Victor Rachmat Hartono", info: "Djarum" }, { name: "Martin Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] },
+      biz: { group: "Grup Djarum", companies: [
+        { pt: "PT Djarum", info: "rokok kretek, Kudus", products: ["Djarum Super", "Djarum 76", "LA Lights", "MLD"] },
+        { pt: "PT Bank Central Asia Tbk", code: "BBCA", info: "bank swasta terbesar, dikendalikan sejak 2002", products: ["BCA mobile", "KlikBCA", "Flazz"] },
+        { pt: "PT Hartono Istana Teknologi", info: "elektronik", products: ["Polytron"] },
+        { pt: "PT Global Digital Niaga Tbk", code: "BELI", info: "e-commerce", products: ["Blibli", "tiket.com", "Ranch Market"] },
+        { pt: "PT Sarana Menara Nusantara Tbk", code: "TOWR", info: "menara telekomunikasi", products: ["Protelindo"] },
+        { pt: "GDP Venture", info: "modal ventura Martin Hartono", products: ["Kaskus", "kumparan"] },
+        { pt: "PT Grand Indonesia", info: "properti", products: ["Grand Indonesia", "Hotel Indonesia Kempinski"] },
+        { pt: "Como 1907", info: "klub sepak bola Italia, lewat SENT Entertainment" } ] }
     },
     {
       name: "Keluarga Salim",
-      tree: { ref: "Sudono Salim", children: [ { name: "Albert Halim", info: "keluar dari Grup Salim tahun 1980-an" }, { name: "Andree Halim", info: "keluar dari Grup Salim tahun 1998" }, { ref: "Anthony Salim" },
-        { name: "Mira Salim", spouse: { name: "Franciscus Welirang", info: "direktur Indofood" } } ] }
+      tree: { ref: "Sudono Salim", children: [ { name: "Albert Halim", info: "keluar dari Grup Salim tahun 1980-an" }, { name: "Andree Halim", info: "keluar dari Grup Salim tahun 1998" },
+        { ref: "Anthony Salim", children: [ { name: "Axton Salim", info: "direksi Indofood" } ] },
+        { name: "Mira Salim", spouse: { name: "Franciscus Welirang", info: "direktur Indofood" } } ] },
+      biz: { group: "Grup Salim", companies: [
+        { pt: "PT Indofood Sukses Makmur Tbk", code: "INDF", info: "pangan terpadu, induk Indofood", products: ["Bogasari (Segitiga Biru, Cakra Kembar)", "Bimoli"] },
+        { pt: "PT Indofood CBP Sukses Makmur Tbk", code: "ICBP", info: "produk konsumen bermerek", products: ["Indomie", "Supermi", "Sarimi", "Pop Mie", "Chitato", "Qtela", "Indomilk", "Cap Enaak"] },
+        { pt: "PT Salim Ivomas Pratama Tbk", code: "SIMP", info: "perkebunan sawit dan minyak goreng", products: ["Bimoli", "Delima"] },
+        { pt: "PT Indomarco Prismatama", info: "minimarket", products: ["Indomaret", "Indogrosir"] },
+        { pt: "PT Nippon Indosari Corpindo Tbk", code: "ROTI", info: "roti, kongsi dengan Shikishima Jepang", products: ["Sari Roti"] },
+        { pt: "First Pacific Company", info: "Hong Kong; PLDT, Metro Pacific, Indofood" },
+        { pt: "PT Indocement Tunggal Prakarsa Tbk", code: "INTP", info: "semen; dijual ke HeidelbergCement 2001", past: true, products: ["Semen Tiga Roda"] },
+        { pt: "PT Bank Central Asia", info: "milik Salim sampai diambil alih negara 1998", past: true } ] }
     },
     {
       name: "Keluarga Sampoerna",
       tree: { name: "Liem Seeng Tee", info: "Pendiri HM Sampoerna, Surabaya 1913",
-        children: [ { name: "Aga Sampoerna", info: "Liem Swie Ling", children: [ { ref: "Putera Sampoerna" } ] } ] }
+        children: [ { name: "Aga Sampoerna", info: "Liem Swie Ling", children: [ { ref: "Putera Sampoerna", children: [ { name: "Michael Sampoerna", info: "penerus, Sampoerna Strategic" } ] } ] } ] },
+      biz: { group: "Sampoerna Strategic", companies: [
+        { pt: "PT Hanjaya Mandala Sampoerna Tbk", code: "HMSP", info: "rokok; dijual ke Philip Morris 2005", past: true, products: ["Dji Sam Soe", "Sampoerna A Mild", "U Mild"] },
+        { pt: "PT Sampoerna Agro Tbk", code: "SGRO", info: "perkebunan sawit dan sagu" },
+        { pt: "PT Bank Sahabat Sampoerna", info: "bank" },
+        { pt: "Sampoerna Foundation", info: "pendidikan", products: ["Sampoerna University", "Sampoerna Academy"] } ] }
     },
     {
       name: "Keluarga Widjaja (Sinar Mas)",
       tree: { ref: "Eka Tjipta Widjaja", children: [
         { name: "Teguh Ganda Widjaja", info: "pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "keuangan dan pulp-kertas" },
-        { name: "Muktar Widjaja", info: "properti, Sinar Mas Land" }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" } ] }
+        { name: "Muktar Widjaja", info: "properti, Sinar Mas Land" }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" } ] },
+      biz: { group: "Sinar Mas", companies: [
+        { pt: "PT Indah Kiat Pulp & Paper Tbk", code: "INKP", info: "pulp dan kertas (Asia Pulp & Paper)" },
+        { pt: "PT Pabrik Kertas Tjiwi Kimia Tbk", code: "TKIM", info: "kertas dan alat tulis", products: ["Sinar Dunia (SiDU)", "Paseo"] },
+        { pt: "PT Sinar Mas Agro Resources and Technology Tbk", code: "SMAR", info: "sawit (Golden Agri-Resources)", products: ["Filma", "Kunci Mas", "Palmvita"] },
+        { pt: "PT Bumi Serpong Damai Tbk", code: "BSDE", info: "properti (Sinar Mas Land)", products: ["BSD City", "ITC"] },
+        { pt: "PT Smartfren Telecom Tbk", code: "FREN", info: "telekomunikasi; merger dengan XL jadi XLSmart 2025", products: ["Smartfren"] },
+        { pt: "PT Sinar Mas Multiartha Tbk", code: "SMMA", info: "keuangan", products: ["Bank Sinarmas", "Asuransi Sinar Mas", "Simas"] },
+        { pt: "PT Dian Swastatika Sentosa Tbk", code: "DSSA", info: "energi, batu bara, dan TV kabel" } ] }
     },
     {
       name: "Keluarga Wonowidjojo (Gudang Garam)",
       tree: { ref: "Surya Wonowidjojo", spouse: { name: "Tan Siok Tjien", years: "w. 2020" }, children: [ { ref: "Rachman Halim" }, { ref: "Susilo Wonowidjojo" },
-        { name: "Sumarto Wonowidjojo" }, { name: "Sigid Sumargo Wonowidjojo" }, { name: "Juni Setiawati Wonowidjojo" }, { name: "Wurniati Wonowidjojo" } ] }
+        { name: "Sumarto Wonowidjojo" }, { name: "Sigid Sumargo Wonowidjojo" }, { name: "Juni Setiawati Wonowidjojo" }, { name: "Wurniati Wonowidjojo" } ] },
+      biz: { group: "Grup Gudang Garam", companies: [
+        { pt: "PT Gudang Garam Tbk", code: "GGRM", info: "rokok kretek, Kediri", products: ["Gudang Garam Merah", "Gudang Garam International", "Surya", "Surya Pro", "Signature"] },
+        { pt: "PT Surya Dhoho Investama", info: "infrastruktur", products: ["Bandara Dhoho Kediri"] } ] }
     },
     {
       name: "Keluarga Riady (Lippo)",
-      tree: { ref: "Mochtar Riady", children: [ { ref: "James Riady" }, { name: "Stephen Riady", info: "Lippo di Hong Kong dan Singapura" },
-        { name: "Rosy Riady", spouse: { ref: "Dato Sri Tahir" }, children: [ { name: "Jonathan Tahir", info: "Mayapada Group" } ] } ] }
+      tree: { ref: "Mochtar Riady", children: [ { ref: "James Riady", children: [ { name: "John Riady", info: "CEO Lippo Karawaci" } ] }, { name: "Stephen Riady", info: "Lippo di Hong Kong dan Singapura" },
+        { name: "Rosy Riady", spouse: { ref: "Dato Sri Tahir" }, children: [ { name: "Jonathan Tahir", info: "Mayapada Group" } ] } ] },
+      biz: { group: "Lippo Group", companies: [
+        { pt: "PT Lippo Karawaci Tbk", code: "LPKR", info: "properti", products: ["Lippo Village", "Lippo Mall"] },
+        { pt: "PT Lippo Cikarang Tbk", code: "LPCK", info: "kota mandiri", products: ["Meikarta"] },
+        { pt: "PT Siloam International Hospitals Tbk", code: "SILO", info: "rumah sakit", products: ["Siloam Hospitals"] },
+        { pt: "PT Matahari Department Store Tbk", code: "LPPF", info: "ritel", products: ["Matahari"] },
+        { pt: "PT Matahari Putra Prima Tbk", code: "MPPA", info: "ritel", products: ["Hypermart", "Foodmart"] },
+        { pt: "PT Bank Nationalnobu Tbk", code: "NOBU", info: "bank", products: ["Nobu Bank"] },
+        { pt: "PT Link Net Tbk", info: "TV kabel dan internet", past: true, products: ["First Media"] },
+        { pt: "Universitas Pelita Harapan", info: "pendidikan", products: ["UPH", "Sekolah Pelita Harapan"] },
+        { pt: "PT Bank Lippo Tbk", info: "dilebur ke CIMB Niaga 2008", past: true, products: ["Lippo Bank"] },
+        { pt: "OVO", info: "dompet digital, sebagian sahamnya dilepas ke Grab", past: true } ] }
+    },
+    {
+      name: "Keluarga Tahir (Mayapada)",
+      tree: { ref: "Dato Sri Tahir", spouse: { name: "Rosy Riady", info: "putri Mochtar Riady" }, children: [ { name: "Jonathan Tahir", info: "Mayapada Group" } ] },
+      biz: { group: "Mayapada Group", companies: [
+        { pt: "PT Bank Mayapada Internasional Tbk", code: "MAYA", info: "bank" },
+        { pt: "Mayapada Hospital", info: "rumah sakit" },
+        { pt: "Tahir Foundation", info: "filantropi" } ] }
     },
     {
       name: "Keluarga Soeryadjaya (Astra)",
       tree: { ref: "William Soeryadjaya", spouse: { name: "Lily Anwar" }, children: [
-        { name: "Edward Soeryadjaya", info: "pemilik Bank Summa" }, { ref: "Edwin Soeryadjaya" }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] }
+        { name: "Edward Soeryadjaya", info: "pemilik Bank Summa" }, { ref: "Edwin Soeryadjaya" }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] },
+      biz: { group: "Astra lalu Saratoga", companies: [
+        { pt: "PT Astra International Tbk", code: "ASII", info: "otomotif dan konglomerasi; lepas dari keluarga 1992, kini Jardine", past: true, products: ["Toyota", "Daihatsu", "Honda (motor)", "Isuzu", "United Tractors", "Astra Agro", "AstraPay"] },
+        { pt: "PT Bank Summa", info: "milik Edward; dilikuidasi 1992", past: true },
+        { pt: "PT Saratoga Investama Sedaya Tbk", code: "SRTG", info: "investasi Edwin bersama Sandiaga Uno", products: ["saham Adaro", "Merdeka Copper Gold", "Mitra Pinasthika Mustika"] } ] }
     },
     {
       name: "Keluarga Bakrie",
       tree: { ref: "Achmad Bakrie", children: [
-        { ref: "Aburizal Bakrie", children: [ { name: "Anindya Bakrie", info: "Ketua Umum Kadin" } ] },
-        { name: "Roosmania Odi Bakrie" }, { name: "Nirwan Dermawan Bakrie" }, { name: "Indra Usmansyah Bakrie" } ] }
+        { ref: "Aburizal Bakrie", spouse: { name: "Tatty Murnitriati" }, children: [ { name: "Anindya Bakrie", info: "Ketua Umum Kadin, bos VIVA" }, { name: "Anindhita Anestya Bakrie" }, { name: "Ardi Bakrie", info: "Anindra Ardiansyah" } ] },
+        { name: "Roosmania Odi Bakrie" }, { name: "Nirwan Dermawan Bakrie" }, { name: "Indra Usmansyah Bakrie" } ] },
+      biz: { group: "Kelompok Usaha Bakrie", companies: [
+        { pt: "PT Bakrie & Brothers Tbk", code: "BNBR", info: "induk; berawal dari dagang hasil bumi di Lampung, 1942" },
+        { pt: "PT Bumi Resources Tbk", code: "BUMI", info: "batu bara", products: ["Kaltim Prima Coal", "Arutmin"] },
+        { pt: "PT Energi Mega Persada Tbk", code: "ENRG", info: "minyak dan gas", products: ["Lapindo Brantas (dulu)"] },
+        { pt: "PT Bakrie Sumatera Plantations Tbk", code: "UNSP", info: "sawit dan karet" },
+        { pt: "PT Visi Media Asia Tbk", code: "VIVA", info: "media", products: ["tvOne", "ANTV", "VIVA.co.id"] },
+        { pt: "PT Bakrie Telecom Tbk", code: "BTEL", info: "telekomunikasi", past: true, products: ["Esia"] } ] }
     },
     {
       name: "Keluarga Ciputra",
-      tree: { ref: "Ciputra", children: [ { name: "Rina Ciputra Sastrawinata" }, { name: "Junita Ciputra" }, { name: "Candra Ciputra" }, { name: "Cakra Ciputra" } ] }
+      tree: { ref: "Ciputra", spouse: { name: "Dian Sumeler" }, children: [ { name: "Rina Ciputra Sastrawinata" }, { name: "Junita Ciputra" }, { name: "Candra Ciputra" }, { name: "Cakra Ciputra" } ] },
+      biz: { group: "Ciputra Group, Jaya, Metropolitan", companies: [
+        { pt: "PT Ciputra Development Tbk", code: "CTRA", info: "properti", products: ["CitraLand", "CitraRaya", "Ciputra World", "Ciputra Hospital"] },
+        { pt: "PT Pembangunan Jaya Ancol Tbk", code: "PJAA", info: "kongsi dengan Pemprov DKI", products: ["Dufan", "Ancol", "Sea World"] },
+        { pt: "PT Metropolitan Development", info: "dengan Salim dan Sudwikatmono", products: ["Pondok Indah"] },
+        { pt: "Universitas Ciputra", info: "pendidikan kewirausahaan" } ] }
     },
     {
       name: "Keluarga Thohir",
-      tree: { name: "Teddy Thohir", info: "pengusaha, mitra Astra", children: [ { ref: "Garibaldi Thohir" }, { name: "Erick Thohir", info: "pengusaha dan politikus" } ] }
+      tree: { name: "Teddy Thohir", info: "pengusaha, mitra Astra", children: [ { ref: "Garibaldi Thohir" }, { name: "Erick Thohir", info: "pengusaha dan politikus" } ] },
+      biz: { group: "Adaro dan Mahaka", companies: [
+        { pt: "PT AlamTri Resources Indonesia Tbk", code: "ADRO", info: "dulu Adaro Energy; mineral dan energi" },
+        { pt: "PT Adaro Andalan Indonesia Tbk", code: "AADI", info: "batu bara termal, dipisah 2024" },
+        { pt: "PT Mahaka Media Tbk", code: "ABBA", info: "Erick; media", products: ["Prambors"] },
+        { pt: "Inter Milan", info: "dimiliki Erick 2013–2019", past: true } ] }
+    },
+    {
+      name: "Keluarga Pangestu (Barito)",
+      tree: { ref: "Prajogo Pangestu", spouse: { name: "Herlina Tjandinegara" }, children: [ { name: "Agus Salim Pangestu", info: "Presiden Direktur Barito Pacific" }, { name: "Nancy Pangestu" }, { name: "Baritono Pangestu" } ] },
+      biz: { group: "Barito Pacific", companies: [
+        { pt: "PT Barito Pacific Tbk", code: "BRPT", info: "induk; berawal dari kayu, 1979" },
+        { pt: "PT Chandra Asri Pacific Tbk", code: "TPIA", info: "petrokimia terbesar di Indonesia" },
+        { pt: "PT Barito Renewables Energy Tbk", code: "BREN", info: "panas bumi", products: ["Star Energy Geothermal"] },
+        { pt: "PT Petrindo Jaya Kreasi Tbk", code: "CUAN", info: "tambang batu bara dan mineral" },
+        { pt: "PT Petrosea Tbk", code: "PTRO", info: "jasa tambang" } ] }
+    },
+    {
+      name: "Keluarga Tanoto (RGE)",
+      tree: { ref: "Sukanto Tanoto", spouse: { name: "Tinah Bingei Tanoto" }, children: [ { name: "Imelda Tanoto" }, { name: "Andre Tanoto" }, { name: "Belinda Tanoto" }, { name: "Anderson Tanoto", info: "direktur RGE" } ] },
+      biz: { group: "Royal Golden Eagle (dulu Raja Garuda Mas)", companies: [
+        { pt: "APRIL / PT Riau Andalan Pulp and Paper", info: "pulp dan kertas", products: ["PaperOne"] },
+        { pt: "Asian Agri", info: "perkebunan sawit" },
+        { pt: "Apical", info: "pengolahan minyak sawit" },
+        { pt: "Bracell", info: "pulp, Brasil" },
+        { pt: "Sateri", info: "serat viscose" },
+        { pt: "PT Inti Indorayon Utama", info: "kini Toba Pulp Lestari", past: true },
+        { pt: "Tanoto Foundation", info: "pendidikan" } ] }
+    },
+    {
+      name: "Keluarga Tanoesoedibjo (MNC)",
+      tree: { ref: "Hary Tanoesoedibjo", spouse: { name: "Liliana Tanaja" }, children: [ { name: "Angela Tanoesoedibjo", years: "l. 1987", info: "Ketua Umum Perindo" }, { name: "Valencia Tanoesoedibjo" }, { name: "Jessica Tanoesoedibjo" }, { name: "Clarissa Tanoesoedibjo" }, { name: "Warren Tanoesoedibjo" } ] },
+      biz: { group: "MNC Group", companies: [
+        { pt: "PT MNC Asia Holding Tbk", code: "BHIT", info: "induk, dulu Bhakti Investama" },
+        { pt: "PT Media Nusantara Citra Tbk", code: "MNCN", info: "televisi", products: ["RCTI", "MNCTV", "GTV", "iNews", "RCTI+"] },
+        { pt: "PT MNC Vision Networks Tbk", code: "IPTV", info: "TV berbayar dan streaming", products: ["Vision+", "MNC Vision"] },
+        { pt: "PT MNC Kapital Indonesia Tbk", code: "BCAP", info: "keuangan", products: ["MNC Bank", "MNC Sekuritas"] },
+        { pt: "PT MNC Land Tbk", code: "KPIG", info: "properti", products: ["Lido (MNC Lido City)"] } ] }
+    },
+    {
+      name: "Keluarga Tanjung (CT Corp)",
+      tree: { name: "A.G. Tanjung", spouse: { name: "Halimah" }, children: [
+        { ref: "Chairul Tanjung", spouse: { name: "Anita Ratnasari Tanjung" }, children: [ { name: "Putri Indahsari Tanjung", info: "CEO Creativepreneur" }, { name: "Rahmat Dwiputra Tanjung" } ] } ] },
+      biz: { group: "CT Corp (dulu Para Group)", companies: [
+        { pt: "PT Bank Mega Tbk", code: "MEGA", info: "bank" },
+        { pt: "PT Allo Bank Indonesia Tbk", code: "BBHI", info: "bank digital", products: ["Allo Bank"] },
+        { pt: "PT Trans Media Corpora", info: "media", products: ["Trans TV", "Trans7", "CNN Indonesia", "CNBC Indonesia", "detikcom", "Haibunda"] },
+        { pt: "PT Trans Retail Indonesia", info: "ritel", products: ["Transmart (dulu Carrefour)"] },
+        { pt: "Trans Studio", info: "taman hiburan", products: ["Trans Studio Bandung", "Trans Studio Makassar"] } ] }
+    },
+    {
+      name: "Keluarga Panigoro (Medco)",
+      tree: { name: "Jusuf Panigoro", spouse: { name: "Soehanna" }, info: "11 anak", children: [
+        { ref: "Arifin Panigoro", children: [ { name: "Maera Panigoro" }, { name: "Yaser Raimi Panigoro" } ] },
+        { name: "Hilmi Panigoro", years: "l. 1955", info: "Presiden Direktur Medco" } ] },
+      biz: { group: "Medco Group", companies: [
+        { pt: "PT Medco Energi Internasional Tbk", code: "MEDC", info: "minyak dan gas" },
+        { pt: "PT Amman Mineral Internasional Tbk", code: "AMMN", info: "tembaga dan emas, tambang Batu Hijau (bersama AP Investment)" },
+        { pt: "Medco Power Indonesia", info: "listrik, termasuk panas bumi" } ] }
+    },
+    {
+      name: "Keluarga Djoko Susanto (Alfamart)",
+      tree: { ref: "Djoko Susanto" },
+      biz: { group: "Grup Alfa", companies: [
+        { pt: "PT Sumber Alfaria Trijaya Tbk", code: "AMRT", info: "minimarket", products: ["Alfamart", "Alfagift", "Dan+Dan", "Lawson"] },
+        { pt: "PT Midi Utama Indonesia Tbk", code: "MIDI", info: "supermarket kecil", products: ["Alfamidi", "Alfa Express"] } ] }
+    },
+    {
+      name: "Keluarga Low Tuck Kwong (Bayan)",
+      tree: { ref: "Low Tuck Kwong" },
+      biz: { group: "Bayan", companies: [
+        { pt: "PT Bayan Resources Tbk", code: "BYAN", info: "batu bara, Kalimantan Timur" } ] }
+    },
+    {
+      name: "Keluarga Sugianto Kusuma (Agung Sedayu)",
+      tree: { ref: "Aguan" },
+      biz: { group: "Agung Sedayu Group", companies: [
+        { pt: "PT Pantai Indah Kapuk Dua Tbk", code: "PANI", info: "properti", products: ["PIK 2"] },
+        { pt: "Agung Sedayu Group", info: "properti", products: ["Pantai Indah Kapuk"] } ] }
+    },
+    {
+      name: "Tomy Winata (Artha Graha)",
+      tree: { ref: "Tomy Winata" },
+      biz: { group: "Artha Graha Network", companies: [
+        { pt: "PT Bank Artha Graha Internasional Tbk", code: "INPC", info: "bank" },
+        { pt: "PT Danayasa Arthatama", info: "properti", products: ["SCBD"] },
+        { pt: "Tambling Wildlife Nature Conservation", info: "konservasi di Lampung" } ] }
+    },
+    {
+      name: "Keluarga Setiawan (Kalbe)",
+      tree: { ref: "Boenjamin Setiawan", info: "mendirikan Kalbe bersama saudara-saudaranya" },
+      biz: { group: "Kalbe Group", companies: [
+        { pt: "PT Kalbe Farma Tbk", code: "KLBF", info: "farmasi dan nutrisi", products: ["Promag", "Mixagrip", "Fatigon", "Extra Joss", "Prenagen", "Diabetasol", "Hydro Coco", "Woods"] },
+        { pt: "PT Bifarma Adiluhung", info: "biofarmasi" },
+        { pt: "Stem Cell and Cancer Institute", info: "riset, dirintis Boenjamin" } ] }
+    },
+    {
+      name: "Keluarga Muljadi (Tempo Scan)",
+      tree: { ref: "Kartini Muljadi" },
+      biz: { group: "Tempo Scan Group", companies: [
+        { pt: "PT Tempo Scan Pacific Tbk", code: "TSPC", info: "farmasi dan produk konsumen", products: ["Bodrex", "Hemaviton", "Marina", "My Baby", "Vidoran", "Bodrexin"] } ] }
+    },
+    {
+      name: "Keluarga Bob Hasan",
+      tree: { ref: "Bob Hasan" },
+      biz: { group: "Nusamba dan Kalimanis", companies: [
+        { pt: "PT Nusamba", info: "holding yang ikut dimiliki yayasan Soeharto", past: true },
+        { pt: "PT Kiani Kertas", info: "pulp", past: true },
+        { pt: "Asosiasi Panel Kayu Indonesia (Apkindo)", info: "kartel kayu lapis era Orde Baru", past: true } ] }
     },
     {
       name: "Keluarga Oei (Kian Gwan)",
       tree: { name: "Oei Tjie Sien", info: "Pendiri Kian Gwan, Semarang 1863",
-        children: [ { ref: "Oei Tiong Ham", children: [ { name: "Oei Hui-lan", info: "istri diplomat Tiongkok Wellington Koo" } ] } ] }
+        children: [ { ref: "Oei Tiong Ham", children: [ { name: "Oei Hui-lan", info: "istri diplomat Tiongkok Wellington Koo" } ] } ] },
+      biz: { group: "Oei Tiong Ham Concern", companies: [
+        { pt: "NV Handel Maatschappij Kian Gwan", info: "dagang gula, disita negara 1961", past: true },
+        { pt: "PT Rajawali Nusantara Indonesia", info: "BUMN penerus aset OTHC; kini ID FOOD", products: ["Gula", "Kina", "Rajawali"] } ] }
     },
     {
       name: "Keluarga Rockefeller",
-      tree: { ref: "John D. Rockefeller Sr.", children: [ { ref: "John D. Rockefeller Jr." } ] }
+      tree: { ref: "John D. Rockefeller Sr.", children: [ { ref: "John D. Rockefeller Jr." } ] },
+      biz: { group: "Standard Oil", companies: [
+        { pt: "Standard Oil", info: "dipecah Mahkamah Agung AS 1911", past: true, products: ["kini ExxonMobil", "Chevron", "Marathon"] },
+        { pt: "Rockefeller Center", info: "New York, dibangun Jr. 1930-an" } ] }
     },
     {
       name: "Keluarga Bonaparte",
