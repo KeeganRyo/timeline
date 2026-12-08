@@ -191,5 +191,53 @@ window.IMAGES = {
   "artist": "Indofood",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Indomie_Logo.png"
+ },
+ "Singapura merdeka": {
+  "src": "images/singapura-merdeka.jpg",
+  "artist": "Smuconlaw",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Proclamation_of_Singapore%2C_Supreme_Court_of_Singapore_-_20151118.jpg"
+ },
+ "James Riady": {
+  "src": "images/james-riady.jpg",
+  "artist": "World Economic Forum; Ms. Sikarin Thanachaiary",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:James_Riady.jpg"
+ },
+ "Semburan lumpur Lapindo": {
+  "src": "images/semburan-lumpur-lapindo.jpg",
+  "artist": "The original uploader was Arifhidayat at English Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Home_sunk_by_mud_flow.JPG"
+ },
+ "Alfa Toko Gudang Rabat berdiri": {
+  "src": "images/alfa-toko-gudang-rabat-berdiri.jpg",
+  "artist": "Nur Cholis",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alfamart_KTM_Jonggol%2C_Cileungsi_-_panoramio.jpg"
+ },
+ "Bursa Efek Jakarta diaktifkan kembali": {
+  "src": "images/bursa-efek-jakarta-diaktifkan-kembali.jpg",
+  "artist": "IDX",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo-idx.png"
+ },
+ "Indocement didirikan": {
+  "src": "images/indocement-didirikan.jpg",
+  "artist": "PT Indocement Tunggal Prakarsa Tbk.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_Indocement_Tiga_Roda.svg"
+ },
+ "Blibli didirikan": {
+  "src": "images/blibli-didirikan.jpg",
+  "artist": "PT Global Digital Niaga Tbk",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Blibli_%282023%29.svg"
+ },
+ "Djarum membeli Como 1907": {
+  "src": "images/djarum-membeli-como-1907.jpg",
+  "artist": "Como 1907 srl",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Calcio_Como_-_logo_%28Italy%2C_2019-%29.svg"
  }
 };

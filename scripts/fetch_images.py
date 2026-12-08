@@ -43,12 +43,16 @@ WIKI = {
   "Alfa Toko Gudang Rabat berdiri": "Alfamart", "Wilmar didirikan": "Wilmar International", "Indosat dijual ke STT Singapura": "Indosat",
   "Tokopedia didirikan": "Tokopedia", "Gojek didirikan": "Gojek", "Bukalapak didirikan": "Bukalapak", "Traveloka didirikan": "Traveloka",
   "Danantara diluncurkan": "Danantara", "Bursa Efek Jakarta diaktifkan kembali": "Indonesia Stock Exchange",
-  "Bursa efek pertama dibuka di Batavia": "Indonesia Stock Exchange", "Indocement didirikan": "Indocement",
+   "Indocement didirikan": "Indocement",
   "First Pacific didirikan di Hong Kong": "First Pacific", "Lippo Bank lahir": "Lippo Group", "Cycle & Carriage menguasai Astra": "Jardine Cycle & Carriage",
   "Trans TV mengudara resmi": "Trans TV", "Bakrie membeli Kaltim Prima Coal": "Kaltim Prima Coal", "Blibli didirikan": "Blibli",
   "CT Corp membeli detik.com": "Detik.com", "Djarum membeli Como 1907": "Como 1907", "Indofood membeli Pinehill": "Indofood",
   "IPO Barito Renewables (BREN)": "Barito Renewables Energy", "Keluarga Soeryadjaya melepas Astra": "William Soeryadjaya",
   "Mochtar Riady memimpin BCA": "Mochtar Riady",
+  "Eddy Kusnadi Sariaatmadja": "Eddy Kusnadi Sariaatmadja", "Jogi Hendra Atmadja": "Jogi Hendra Atmadja", "Murdaya Poo": "Murdaya Poo",
+  "Peter Sondakh": "Peter Sondakh", "Theodore Rachmat": "Theodore Permadi Rachmat", "Sjamsul Nursalim": "Sjamsul Nursalim",
+  "Wings didirikan di Surabaya": "Wings (Indonesian company)", "Mayora didirikan": "Mayora Indah", "Gajah Tunggal didirikan": "Gajah Tunggal",
+  "Emtek didirikan": "Emtek", "Rajawali didirikan": "Rajawali Corpora", "Bentoel dijual ke British American Tobacco": "Bentoel Group",
 }
 
 def get(url, tries=5):
@@ -97,7 +101,8 @@ def fetch_one(key, title):
     if not c or not c["ok"]:
         print("skip (lisensi):", key, c and c["license"]); return
     try:
-        im = Image.open(io.BytesIO(get(src))).convert("RGB")
+        im = Image.open(io.BytesIO(get(src))).convert("RGBA")
+        bg = Image.new("RGBA", im.size, (255, 255, 255, 255)); bg.alpha_composite(im); im = bg.convert("RGB")
     except Exception as e:
         print("skip (unduh gagal):", key, e); return
     im.thumbnail((480, 600))
