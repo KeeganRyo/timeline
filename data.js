@@ -1410,7 +1410,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Hartono (Djarum)",
-      tree: { name: "Oei Wie Gwan", years: "w. 1963", info: "Pendiri Djarum di Kudus, 1951",
+      tree: { name: "Oei Wie Gwan", years: "w. 1963", info: "Pendiri Djarum di Kudus, 1951; sebelumnya usaha mercon Cap Leo di Rembang", spouse: { name: "Goei Tjoe Nio" },
         children: [ { ref: "Michael Hartono", info: "empat anak; masing-masing mewarisi 49% saham Dwimuria (pengendali BCA) dibagi rata, sekitar 2,9 miliar dolar AS (2026)" }, { ref: "Budi Hartono", spouse: { name: "Widowati Hartono", info: "Giok Hartono" },
           children: [ { name: "Victor Rachmat Hartono", info: "putra sulung; CEO PT Djarum sejak 2026, Presdir Djarum Foundation" }, { name: "Martin Basuki Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] },
       biz: { group: "Grup Djarum", companies: [
@@ -1425,9 +1425,9 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Salim",
-      tree: { ref: "Sudono Salim", spouse: { name: "Lie Las Nio", info: "Lilani, putri pedagang cengkih" }, children: [ { name: "Albert Halim", info: "keluar dari Grup Salim tahun 1980-an" }, { name: "Andree Halim", info: "keluar dari Grup Salim tahun 1998" },
-        { ref: "Anthony Salim", spouse: { name: "Siti Margareth Jusuf" }, children: [ { name: "Axton Salim", info: "putra sulung; direksi Indofood" } ] },
-        { name: "Mira Salim", spouse: { name: "Franciscus Welirang", info: "direktur Indofood" } } ] },
+      tree: { ref: "Sudono Salim", info: "anak kedua dari tiga bersaudara: kakak Liem Sioe Hie (lebih dulu merantau ke Kudus), adik Liem Sioe Kong", spouse: { name: "Lie Las Nio", info: "Lilani, putri pedagang cengkih" }, children: [ { name: "Albert Halim", years: "l. 1945", info: "Liem Sien Pin; keluar dari Grup Salim tahun 1980-an" }, { name: "Andree Halim", info: "keluar dari Grup Salim tahun 1998" },
+        { ref: "Anthony Salim", spouse: { name: "Siti Margareth Jusuf" }, children: [ { name: "Axton Salim", years: "l. 1979", info: "putra sulung; direksi Indofood" }, { name: "Astrid Salim", years: "l. 1983" }, { name: "Alston Salim", years: "l. 1987" } ] },
+        { name: "Mira Salim", years: "l. 1951", spouse: { name: "Franciscus Welirang", info: "direktur Indofood" } } ] },
       biz: { group: "Grup Salim", companies: [
         { pt: "PT Indofood Sukses Makmur Tbk", code: "INDF", info: "pangan terpadu, induk Indofood", products: ["Bogasari (Segitiga Biru, Cakra Kembar)", "Bimoli"] },
         { pt: "PT Indofood CBP Sukses Makmur Tbk", code: "ICBP", info: "produk konsumen bermerek", products: ["Indomie", "Supermi", "Sarimi", "Pop Mie", "Chitato", "Qtela", "Indomilk", "Cap Enaak"] },
@@ -1455,7 +1455,7 @@ window.TIMELINE = {
       name: "Keluarga Widjaja (Sinar Mas)",
       tree: { ref: "Eka Tjipta Widjaja", spouse: { name: "Trinidewi Lasuki", years: "w. 2017", info: "delapan anak, 26 cucu" }, info: "total 15 anak lebih dari beberapa pernikahan", children: [
         { name: "Teguh Ganda Widjaja", info: "pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "Oei Pheng Lian; keuangan", children: [ { name: "Fuganto Widjaja", info: "CEO Golden Energy and Resources; pendiri air Pristine" } ] },
-        { name: "Muktar Widjaja", info: "Oei Siong Lian; properti", children: [ { name: "Michael Widjaja", info: "CEO Sinar Mas Land" } ] }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" }, { name: "Sukmawati Widjaja" }, { name: "Freddy Widjaja", info: "dari istri lain (Lidia Herawaty Rusli); menggugat warisan 2020" } ] },
+        { name: "Muktar Widjaja", info: "Oei Siong Lian; properti", children: [ { name: "Margaretha Natalia Widjaja" }, { name: "Marcellyna Junita Widjaja" }, { name: "Michael Widjaja", info: "anak ketiga; CEO Sinar Mas Land" } ] }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" }, { name: "Sukmawati Widjaja" }, { name: "Freddy Widjaja", info: "dari istri lain (Lidia Herawaty Rusli); menggugat warisan 2020" } ] },
       biz: { group: "Sinar Mas", companies: [
         { pt: "PT Indah Kiat Pulp & Paper Tbk", code: "INKP", info: "pulp dan kertas (Asia Pulp & Paper)" },
         { pt: "PT Pabrik Kertas Tjiwi Kimia Tbk", code: "TKIM", info: "kertas dan alat tulis", products: ["Sinar Dunia (SiDU)", "Paseo"] },
@@ -1467,7 +1467,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Wonowidjojo (Gudang Garam)",
-      tree: { ref: "Surya Wonowidjojo", spouse: { name: "Tan Siok Tjien", years: "w. 2020" }, children: [ { ref: "Rachman Halim", spouse: { name: "Feni Olivia" } }, { ref: "Susilo Wonowidjojo", spouse: { name: "Melinda Setyo" }, children: [ { name: "Indra Wonowidjojo" } ] },
+      tree: { ref: "Surya Wonowidjojo", info: "belajar usaha kretek di pabrik Cap 93 milik pamannya, Tjoa Kok Tjiang, di Kediri; keluar 1956", spouse: { name: "Tan Siok Tjien", years: "w. 2020" }, children: [ { ref: "Rachman Halim", spouse: { name: "Feni Olivia" } }, { ref: "Susilo Wonowidjojo", spouse: { name: "Melinda Setyo" }, children: [ { name: "Indra Wonowidjojo" } ] },
         { name: "Sumarto Wonowidjojo" }, { name: "Sigid Sumargo Wonowidjojo" }, { name: "Juni Setiawati Wonowidjojo", info: "Presiden Komisaris Gudang Garam" }, { name: "Wurniati Wonowidjojo" } ] },
       biz: { group: "Grup Gudang Garam", companies: [
         { pt: "PT Gudang Garam Tbk", code: "GGRM", info: "rokok kretek, Kediri", products: ["Gudang Garam Merah", "Gudang Garam International", "Surya", "Surya Pro", "Signature"] },
@@ -1475,8 +1475,8 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Riady (Lippo)",
-      tree: { ref: "Mochtar Riady", spouse: { name: "Suryawati Lidya" }, info: "enam anak", children: [ { ref: "James Riady", spouse: { name: "Aileen Hambali" }, children: [ { name: "John Riady", info: "putra tertua; CEO Lippo Karawaci" } ] }, { name: "Andrew Riady" }, { name: "Liliane Riady" }, { name: "Stephen Riady", info: "Executive Chairman OUE Singapura", spouse: { name: "Shincee Leonardi" }, children: [ { name: "Brian Riady" }, { name: "Jennifer Riady" }, { name: "Jessica Riady" } ] }, { name: "Minny Riady" },
-        { name: "Rosy Riady", info: "putri sulung; menikah 23 Maret 1974", spouse: { ref: "Dato Sri Tahir" } } ] },
+      tree: { name: "Liapi", years: "1887–1959", info: "Li A Pi, pedagang batik asal Fujian", spouse: { name: "Sibelau", years: "1889–1937" }, children: [ { ref: "Mochtar Riady", spouse: { name: "Suryawati Lidya" }, info: "enam anak", children: [ { ref: "James Riady", spouse: { name: "Aileen Hambali", info: "menikah 1982" }, children: [ { name: "John Riady", info: "putra tertua; CEO Lippo Karawaci", spouse: { name: "Chew Xuan Wei", info: "menikah 2015; empat anak" } }, { name: "Stephanie Riady" }, { name: "Caroline Riady", info: "memimpin Siloam Hospitals" }, { name: "Henry Riady", info: "BeritaSatu, First Media", spouse: { name: "Alexandra Yasa", info: "keponakan bos Orang Tua Group" } } ] }, { name: "Andrew Riady" }, { name: "Liliane Riady" }, { name: "Stephen Riady", info: "Executive Chairman OUE Singapura", spouse: { name: "Shincee Leonardi" }, children: [ { name: "Brian Riady" }, { name: "Jennifer Riady" }, { name: "Jessica Riady" } ] }, { name: "Minny Riady" },
+        { name: "Rosy Riady", info: "putri sulung; menikah 23 Maret 1974", spouse: { ref: "Dato Sri Tahir" } } ] } ] },
       biz: { group: "Lippo Group", companies: [
         { pt: "PT Lippo Karawaci Tbk", code: "LPKR", info: "properti", products: ["Lippo Village", "Lippo Mall"] },
         { pt: "PT Lippo Cikarang Tbk", code: "LPCK", info: "kota mandiri", products: ["Meikarta"] },
@@ -1549,7 +1549,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Tanoto (RGE)",
-      tree: { ref: "Sukanto Tanoto", spouse: { name: "Tinah Bingei Tanoto" }, children: [ { name: "Imelda Tanoto" }, { name: "Andre Tanoto" }, { name: "Belinda Tanoto" }, { name: "Anderson Tanoto", info: "direktur RGE" } ] },
+      tree: { ref: "Sukanto Tanoto", spouse: { name: "Tinah Bingei Tanoto" }, children: [ { name: "Imelda Tanoto", info: "putri sulung; MD RGE dan Pacific Eagle Asset Management" }, { name: "Andre Tanoto", info: "penasihat Tanoto Foundation, private equity" }, { name: "Belinda Tanoto", info: "MD RGE" }, { name: "Anderson Tanoto", info: "MD RGE, disebut calon penerus" } ] },
       biz: { group: "Royal Golden Eagle (dulu Raja Garuda Mas)", companies: [
         { pt: "APRIL / PT Riau Andalan Pulp and Paper", info: "pulp dan kertas", products: ["PaperOne"] },
         { pt: "Asian Agri", info: "perkebunan sawit" },
@@ -1561,7 +1561,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Tanoesoedibjo (MNC)",
-      tree: { ref: "Hary Tanoesoedibjo", spouse: { name: "Liliana Tanaja" }, children: [ { name: "Angela Tanoesoedibjo", years: "l. 1987", info: "Ketua Umum Perindo" }, { name: "Valencia Tanoesoedibjo" }, { name: "Jessica Tanoesoedibjo" }, { name: "Clarissa Tanoesoedibjo" }, { name: "Warren Tanoesoedibjo" } ] },
+      tree: { name: "Ahmad Tanoesoedibjo", info: "pengusaha, Surabaya", spouse: { name: "Liliek Yohana" }, children: [ { ref: "Hary Tanoesoedibjo", spouse: { name: "Liliana Tanaja", info: "menikah 1986" }, children: [ { name: "Angela Tanoesoedibjo", years: "l. 1987", info: "Ketua Umum Perindo", spouse: { name: "Michael Dharmajaya", info: "direktur MNC Land; menikah 2012" } }, { name: "Valencia Tanoesoedibjo", spouse: { name: "Kevin Sanjaya Sukamuljo", info: "atlet bulu tangkis" } }, { name: "Jessica Tanoesoedibjo" }, { name: "Clarissa Tanoesoedibjo" }, { name: "Warren Haryputra Tanoesoedibjo", info: "putra satu-satunya" } ] } ] },
       biz: { group: "MNC Group", companies: [
         { pt: "PT MNC Asia Holding Tbk", code: "BHIT", info: "induk, dulu Bhakti Investama" },
         { pt: "PT Media Nusantara Citra Tbk", code: "MNCN", info: "televisi", products: ["RCTI", "MNCTV", "GTV", "iNews", "RCTI+"] },
@@ -1572,7 +1572,7 @@ window.TIMELINE = {
     {
       name: "Keluarga Tanjung (CT Corp)",
       tree: { name: "A.G. Tanjung", spouse: { name: "Halimah" }, children: [
-        { ref: "Chairul Tanjung", spouse: { name: "Anita Ratnasari Tanjung" }, children: [ { name: "Putri Indahsari Tanjung", info: "CEO Creativepreneur" }, { name: "Rahmat Dwiputra Tanjung" } ] } ] },
+        { ref: "Chairul Tanjung", spouse: { name: "Anita Ratnasari Tanjung" }, children: [ { name: "Putri Indahsari Tanjung", info: "CEO Creativepreneur", spouse: { name: "Guinandra Jatikusumo", info: "menikah 20 Maret 2022" } }, { name: "Rahmat Dwiputra Tanjung" } ] } ] },
       biz: { group: "CT Corp (dulu Para Group)", companies: [
         { pt: "PT Bank Mega Tbk", code: "MEGA", info: "bank" },
         { pt: "PT Allo Bank Indonesia Tbk", code: "BBHI", info: "bank digital", products: ["Allo Bank"] },
@@ -1583,7 +1583,7 @@ window.TIMELINE = {
     {
       name: "Keluarga Panigoro (Medco)",
       tree: { name: "Jusuf Panigoro", spouse: { name: "Soehanna" }, info: "11 anak", children: [
-        { ref: "Arifin Panigoro", children: [ { name: "Maera Panigoro" }, { name: "Yaser Raimi Panigoro" } ] },
+        { ref: "Arifin Panigoro", spouse: { name: "Raisis Kartiwa" }, children: [ { name: "Maera Panigoro" }, { name: "Yaser Raimi Panigoro" } ] }, { name: "Dedi Sjahrir Panigoro" }, { name: "Yani Yuhani Panigoro" },
         { name: "Hilmi Panigoro", years: "l. 1955", info: "Presiden Direktur Medco" } ] },
       biz: { group: "Medco Group", companies: [
         { pt: "PT Medco Energi Internasional Tbk", code: "MEDC", info: "minyak dan gas" },
@@ -1592,7 +1592,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Djoko Susanto (Alfamart)",
-      tree: { ref: "Djoko Susanto", children: [ { name: "Feny Djoko Susanto", info: "Presiden Komisaris Alfamart" } ] },
+      tree: { ref: "Djoko Susanto", spouse: { name: "Tan Lie Tjen", info: "Liliana Tanuwijaya" }, children: [ { name: "Hanto Djoko Susanto" }, { name: "Rita Djoko Susanto" }, { name: "Feny Djoko Susanto", info: "Presiden Komisaris Alfamart" }, { name: "Budiyanto Djoko Susanto", info: "komisaris Alfamart" }, { name: "Harryanto Susanto" } ] },
       biz: { group: "Grup Alfa", companies: [
         { pt: "PT Sumber Alfaria Trijaya Tbk", code: "AMRT", info: "minimarket", products: ["Alfamart", "Alfagift", "Dan+Dan", "Lawson"] },
         { pt: "PT Midi Utama Indonesia Tbk", code: "MIDI", info: "supermarket kecil", products: ["Alfamidi", "Alfa Express"] } ] }
@@ -1605,7 +1605,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Sugianto Kusuma (Agung Sedayu)",
-      tree: { ref: "Aguan", children: [ { name: "Richard Halim Kusuma", info: "direktur Agung Sedayu" }, { name: "Alexander Halim Kusuma", info: "Komisaris Utama Erajaya" } ] },
+      tree: { ref: "Aguan", spouse: { name: "Rebecca Halim", info: "Li Ping" }, children: [ { name: "Alexander Halim Kusuma", info: "putra sulung; Komut Erajaya" }, { name: "Richard Halim Kusuma", info: "direktur Agung Sedayu, komisaris PANI" }, { name: "Lareina Halim Kusuma" }, { name: "Luvena Katherine Halim" } ] },
       biz: { group: "Agung Sedayu Group", companies: [
         { pt: "PT Pantai Indah Kapuk Dua Tbk", code: "PANI", info: "properti", products: ["PIK 2"] },
         { pt: "Agung Sedayu Group", info: "properti", products: ["Pantai Indah Kapuk"] } ] }
