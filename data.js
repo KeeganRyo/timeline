@@ -1411,7 +1411,7 @@ window.TIMELINE = {
     {
       name: "Keluarga Hartono (Djarum)",
       tree: { name: "Oei Wie Gwan", years: "w. 1963", info: "Pendiri Djarum di Kudus, 1951; sebelumnya usaha mercon Cap Leo di Rembang", spouse: { name: "Goei Tjoe Nio" },
-        children: [ { ref: "Michael Hartono", info: "empat anak; masing-masing mewarisi 49% saham Dwimuria (pengendali BCA) dibagi rata, sekitar 2,9 miliar dolar AS (2026)" }, { ref: "Budi Hartono", spouse: { name: "Widowati Hartono", info: "Giok Hartono" },
+        children: [ { ref: "Michael Hartono", spouse: { name: "Ikawati Budiarto" }, info: "empat anak; masing-masing mewarisi 49% saham Dwimuria (pengendali BCA) dibagi rata, sekitar 2,9 miliar dolar AS (2026)" }, { ref: "Budi Hartono", spouse: { name: "Widowati Hartono", info: "Giok Hartono" },
           children: [ { name: "Victor Rachmat Hartono", info: "putra sulung; CEO PT Djarum sejak 2026, Presdir Djarum Foundation" }, { name: "Martin Basuki Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] },
       biz: { group: "Grup Djarum", companies: [
         { pt: "PT Djarum", info: "rokok kretek, Kudus", products: ["Djarum Super", "Djarum 76", "LA Lights", "MLD"] },
@@ -1453,9 +1453,9 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Widjaja (Sinar Mas)",
-      tree: { ref: "Eka Tjipta Widjaja", spouse: { name: "Trinidewi Lasuki", years: "w. 2017", info: "delapan anak, 26 cucu" }, info: "total 15 anak lebih dari beberapa pernikahan", children: [
-        { name: "Teguh Ganda Widjaja", info: "pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "Oei Pheng Lian; keuangan", children: [ { name: "Fuganto Widjaja", info: "CEO Golden Energy and Resources; pendiri air Pristine" } ] },
-        { name: "Muktar Widjaja", info: "Oei Siong Lian; properti", children: [ { name: "Margaretha Natalia Widjaja" }, { name: "Marcellyna Junita Widjaja" }, { name: "Michael Widjaja", info: "anak ketiga; CEO Sinar Mas Land" } ] }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" }, { name: "Sukmawati Widjaja" }, { name: "Freddy Widjaja", info: "dari istri lain (Lidia Herawaty Rusli); menggugat warisan 2020" } ] },
+      tree: { ref: "Eka Tjipta Widjaja", spouse: { name: "Trinidewi Lasuki", years: "w. 2017", info: "delapan anak, 26 cucu" }, info: "istri kedua Mellie Pirieh (w. 2009) memberinya tujuh anak: Nanny, Lanny, Jimmy, Fenny, Inneke, Meilay, Jetty; ada pula anak dari hubungan lain (mis. Freddy). Jumlah total anak berbeda antar sumber (15 hingga 40-an)", children: [
+        { name: "Teguh Ganda Widjaja", info: "Oei Tjie Goan; putra sulung, pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "Oei Pheng Lian; keuangan", children: [ { name: "Fuganto Widjaja", info: "CEO Golden Energy and Resources; pendiri air Pristine" } ] },
+        { name: "Muktar Widjaja", info: "Oei Siong Lian; properti", children: [ { name: "Margaretha Natalia Widjaja" }, { name: "Marcellyna Junita Widjaja" }, { name: "Michael Widjaja", info: "anak ketiga; CEO Sinar Mas Land" } ] }, { name: "Franky Oesman Widjaja", info: "agribisnis, memimpin Golden Agri sejak 1996; dua istri, 15 anak (Bisnis.com)" }, { name: "Sukmawati Widjaja" }, { name: "Freddy Widjaja", info: "dari istri lain (Lidia Herawaty Rusli); menggugat warisan 2020" } ] },
       biz: { group: "Sinar Mas", companies: [
         { pt: "PT Indah Kiat Pulp & Paper Tbk", code: "INKP", info: "pulp dan kertas (Asia Pulp & Paper)" },
         { pt: "PT Pabrik Kertas Tjiwi Kimia Tbk", code: "TKIM", info: "kertas dan alat tulis", products: ["Sinar Dunia (SiDU)", "Paseo"] },
@@ -1549,7 +1549,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Tanoto (RGE)",
-      tree: { ref: "Sukanto Tanoto", spouse: { name: "Tinah Bingei Tanoto" }, children: [ { name: "Imelda Tanoto", info: "putri sulung; MD RGE dan Pacific Eagle Asset Management" }, { name: "Andre Tanoto", info: "penasihat Tanoto Foundation, private equity" }, { name: "Belinda Tanoto", info: "MD RGE" }, { name: "Anderson Tanoto", info: "MD RGE, disebut calon penerus" } ] },
+      tree: { ref: "Sukanto Tanoto", spouse: { name: "Tinah Bingei Tanoto" }, children: [ { name: "Imelda Tanoto", info: "putri sulung; MD RGE dan Pacific Eagle Asset Management" }, { name: "Andre Tanoto", info: "anak tertua; usaha makanan-minuman sendiri; penasihat Tanoto Foundation, private equity" }, { name: "Belinda Tanoto", info: "MD RGE" }, { name: "Anderson Tanoto", info: "MD RGE, disebut calon penerus" } ] },
       biz: { group: "Royal Golden Eagle (dulu Raja Garuda Mas)", companies: [
         { pt: "APRIL / PT Riau Andalan Pulp and Paper", info: "pulp dan kertas", products: ["PaperOne"] },
         { pt: "Asian Agri", info: "perkebunan sawit" },
@@ -1584,7 +1584,7 @@ window.TIMELINE = {
       name: "Keluarga Panigoro (Medco)",
       tree: { name: "Jusuf Panigoro", spouse: { name: "Soehanna" }, info: "11 anak", children: [
         { ref: "Arifin Panigoro", spouse: { name: "Raisis Kartiwa" }, children: [ { name: "Maera Panigoro" }, { name: "Yaser Raimi Panigoro" } ] }, { name: "Dedi Sjahrir Panigoro" }, { name: "Yani Yuhani Panigoro" },
-        { name: "Hilmi Panigoro", years: "l. 1955", info: "Presiden Direktur Medco" } ] },
+        { name: "Hilmi Panigoro", years: "l. 4 Apr 1955", info: "lahir di Bandung; Presiden Direktur Medco sejak 2015" } ] },
       biz: { group: "Medco Group", companies: [
         { pt: "PT Medco Energi Internasional Tbk", code: "MEDC", info: "minyak dan gas" },
         { pt: "PT Amman Mineral Internasional Tbk", code: "AMMN", info: "tembaga dan emas, tambang Batu Hijau (bersama AP Investment)" },
