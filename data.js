@@ -883,7 +883,7 @@ window.TIMELINE = {
     },
     {
       title: "Paket Oktober 1988 (Pakto 88)", region: "indonesia", field: "bisnis",
-      effects: [["16 bank dilikuidasi", "Bank baru menjamur tanpa pengawasan ketat, banyak yang tumbang saat krisis."]],
+      effects: [["Lippo Bank lahir", "Izin bank baru dipermudah, Grup Lippo menggabungkan dan membesarkan banknya."], ["Bank Mayapada didirikan", "Cukup dengan modal Rp10 miliar, banyak pengusaha mendirikan bank sendiri."], ["16 bank dilikuidasi", "Bank baru menjamur tanpa pengawasan ketat, banyak yang tumbang saat krisis."]],
       date: "1988-10-27", sources: ["https://infobanknews.com/pakto-88-perbankan-solusi-orde-baru-mendongkrak-perekonomian-ri/"],
       facts: [
         "Deregulasi yang membuat mendirikan bank jadi sangat mudah.",
@@ -1530,6 +1530,7 @@ window.TIMELINE = {
         "Ekonomi Rusia menyusut hampir 40 persen sepanjang 1990-an dan berujung gagal bayar 1998."
       ],
       effects: [
+        ["India membuka ekonominya", "India kehilangan mitra dagang utamanya saat Soviet runtuh."],
         ["Rusia gagal bayar utang", "Transisi yang kacau meninggalkan negara dengan anggaran bolong dan utang menumpuk."]
       ]
     },
@@ -1562,6 +1563,8 @@ window.TIMELINE = {
         "Thailand, Indonesia, dan Korea Selatan akhirnya meminta bantuan IMF."
       ],
       effects: [
+        ["Korea Selatan meminta bantuan IMF", "Investor menarik dana dari seluruh Asia, Korea kehabisan devisa."],
+        ["Malaysia menolak IMF dan mematok ringgit", "Ringgit ikut anjlok, Mahathir memilih jalan sendiri."],
         ["Rupiah dilepas mengambang", "Investor menarik dolar dari seluruh Asia Tenggara, Bank Indonesia kewalahan menjaga rupiah."],
         ["Rusia gagal bayar utang", "Kepanikan pasar negara berkembang menjalar sampai Moskow."],
         ["G20 dibentuk", "Krisis menunjukkan negara berkembang perlu duduk di meja yang sama dengan negara kaya."]
@@ -1589,6 +1592,8 @@ window.TIMELINE = {
         "Paket bantuan IMF dan donor lain untuk Indonesia bernilai sekitar 43 miliar dolar AS."
       ],
       effects: [
+        ["Bank Indonesia menjadi independen", "Kemandirian bank sentral menjadi salah satu syarat IMF."],
+        ["Indosat dijual ke STT Singapura", "Privatisasi BUMN untuk menambal APBN pascakrisis termasuk dalam program IMF."],
         ["BPPN dibentuk", "Program IMF mensyaratkan badan khusus untuk menyehatkan dan menjual aset bank."],
         ["Soeharto lengser", "Kenaikan harga BBM sesuai program IMF (Mei 1998) menyulut demonstrasi yang berujung kejatuhannya."],
         ["Mobil nasional Timor", "Fasilitas istimewa Timor wajib dicabut dalam kesepakatan ini."]
@@ -1603,12 +1608,15 @@ window.TIMELINE = {
         "Badan ini dibubarkan Februari 2004; penjualan aset murah dan SKL bagi obligor masih jadi perkara sampai kini."
       ],
       effects: [
+        ["Cycle & Carriage menguasai Astra", "BPPN melepas saham Astra yang disita dari para debitur."],
+        ["Skandal cessie Bank Bali", "Tagihan Bank Bali ke bank-bank yang dikelola BPPN dicairkan lewat makelar, berujung skandal."],
         ["Djarum membeli BCA", "BPPN melepas 51 persen saham BCA lewat tender."],
         ["Sjamsul Nursalim jadi tersangka BLBI", "Surat lunas (SKL) dari BPPN untuk obligor BLBI kemudian dipersoalkan KPK."]
       ]
     },
     {
       title: "Rusia gagal bayar utang", region: "eropa", field: "ekonomi",
+      effects: [["Argentina gagal bayar utang", "Krisis menjalar ke Brasil yang mendevaluasi real (1999), memukul ekspor Argentina yang peso-nya dipatok ke dolar."]],
       date: "1998-08-17", sources: ["https://en.wikipedia.org/wiki/1998_Russian_financial_crisis"],
       facts: [
         "Rusia mendevaluasi rubel dan menghentikan pembayaran utang dalam negeri.",
@@ -1655,6 +1663,7 @@ window.TIMELINE = {
         "Di Amerika, ekonom menyebut gelombang impor ini sebagai 'China shock' yang menutup banyak pabrik."
       ],
       effects: [
+        ["Tiongkok menyalip Jepang", "Satu dekade ekspor besar-besaran menjadikannya ekonomi nomor dua dunia."],
         ["Bakrie membeli Kaltim Prima Coal", "Permintaan batu bara Tiongkok membuat tambang Kalimantan jadi rebutan."],
         ["IPO Adaro Energy", "Boom batu bara mengantar IPO terbesar Bursa Efek Indonesia saat itu."],
         ["Larangan ekspor bijih nikel", "Kebutuhan baja dan baterai Tiongkok mendorong Indonesia menahan nikel agar diolah di dalam negeri."]
@@ -1669,6 +1678,7 @@ window.TIMELINE = {
         "Di Indonesia, saham-saham Grup Bakrie anjlok dan perdagangan Bursa Efek Indonesia dihentikan tiga hari pada Oktober 2008."
       ],
       effects: [
+        ["Bank-bank Islandia runtuh", "Pasar kredit beku, bank Islandia yang hidup dari pinjaman jangka pendek tidak bisa membayar."],
         ["Bank Century diselamatkan", "Kepanikan krisis global jadi alasan pemerintah menyelamatkan bank kecil agar tidak menular."],
         ["G20 menjadi KTT kepala negara", "Krisis 2008 menaikkan G20 menjadi forum para presiden."],
         ["Krisis utang Yunani", "Resesi global membongkar defisit Yunani yang selama ini disembunyikan."],
@@ -1811,10 +1821,240 @@ window.TIMELINE = {
         "Bursa dunia anjlok dua hari berturut-turut, IHSG sempat dihentikan perdagangannya saat dibuka setelah libur Lebaran.",
         "Lewat negosiasi, tarif untuk Indonesia turun menjadi 19 persen pada Juli 2025."
       ]
+    },
+    {
+      title: "Hiperinflasi Jerman", region: "eropa", field: "ekonomi",
+      date: "1923-11-15", sources: ["https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic"],
+      note: "Rentenmark diterbitkan",
+      facts: [
+        "Pada November 1923 satu dolar AS setara sekitar 4,2 triliun mark kertas; orang membawa uang gaji dengan gerobak.",
+        "Pemicunya pemerintah Weimar mencetak uang untuk membayar pampasan Perang Dunia I dan menggaji pekerja yang mogok di Ruhr.",
+        "Rentenmark baru (1 Rentenmark = 1 triliun mark lama) menghentikan inflasi, tapi tabungan kelas menengah sudah lenyap, lahan subur bagi Hitler."
+      ],
+      effects: [
+        ["Crash Wall Street dan awal Depresi Besar", "Jerman hidup dari pinjaman Amerika setelah 1924; begitu kredit itu berhenti pada 1929, ekonominya ambruk lagi."]
+      ]
+    },
+    {
+      title: "Oeang Republik Indonesia (ORI) diterbitkan", region: "indonesia", field: "ekonomi",
+      date: "1946-10-30", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
+      note: "Kini diperingati sebagai Hari Oeang",
+      facts: [
+        "Uang pertama Republik Indonesia, ditandatangani Menteri Keuangan A.A. Maramis.",
+        "Di Jawa dan Madura, 1 rupiah ORI ditukar dengan 50 rupiah uang Jepang.",
+        "Selama revolusi beredar bersamaan dengan uang NICA milik Belanda dan uang daerah (ORIDA), sehingga kurs dan harga kacau."
+      ],
+      effects: [
+        ["Gunting Sjafruddin", "Banyaknya jenis uang dan uang beredar membuat pemerintah perlu memotong dan menyatukannya."]
+      ]
+    },
+    {
+      title: "Gunting Sjafruddin", region: "indonesia", field: "ekonomi",
+      date: "1950-03-10", sources: ["https://en.wikipedia.org/wiki/Sjafruddin_Prawiranegara"],
+      facts: [
+        "Menteri Keuangan Sjafruddin Prawiranegara memerintahkan uang kertas Rp5 ke atas digunting dua.",
+        "Bagian kiri tetap berlaku dengan setengah nilai, bagian kanan ditukar dengan obligasi negara.",
+        "Tujuannya menyedot uang beredar dan menekan inflasi dalam sekali jalan."
+      ]
+    },
+    {
+      title: "Program Benteng", region: "indonesia", field: "ekonomi",
+      date: "1950-04", approx: true, sources: ["https://en.wikipedia.org/wiki/Benteng_program"],
+      facts: [
+        "Pemerintah memberi lisensi impor dan kredit khusus kepada pengusaha pribumi untuk menandingi dominasi perusahaan Belanda dan Tionghoa.",
+        "Banyak penerima lisensi hanya meminjamkan nama ke pengusaha Tionghoa, praktik yang dijuluki 'Ali-Baba'.",
+        "Program dihentikan 1957; pola bisnis yang bergantung pada izin dan kedekatan dengan pejabat terus hidup di era Orde Baru."
+      ],
+      effects: [
+        ["Nasionalisasi perusahaan Belanda", "Kegagalan membangun pengusaha nasional lewat lisensi berujung pada pengambilalihan langsung."]
+      ]
+    },
+    {
+      title: "Bank Indonesia berdiri", region: "indonesia", field: "ekonomi",
+      date: "1953-07-01", sources: ["https://en.wikipedia.org/wiki/Bank_Indonesia"],
+      facts: [
+        "Menggantikan De Javasche Bank, bank sirkulasi zaman Belanda yang didirikan 1828 dan dinasionalisasi 1951.",
+        "Gubernur pertamanya Sjafruddin Prawiranegara.",
+        "Baru menjadi bank sentral yang independen dari pemerintah lewat UU 1999, salah satu syarat IMF."
+      ],
+      effects: [
+        ["Bank Indonesia menjadi independen", "Lima puluh tahun di bawah kendali pemerintah sebelum dipisahkan."]
+      ]
+    },
+    {
+      title: "Kudeta Park Chung-hee dan lahirnya chaebol", region: "asia", field: "politik",
+      date: "1961-05-16", sources: ["https://en.wikipedia.org/wiki/Park_Chung_Hee", "https://en.wikipedia.org/wiki/Chaebol"],
+      facts: [
+        "Jenderal Park Chung-hee merebut kekuasaan; saat itu Korea Selatan lebih miskin dari banyak negara Afrika.",
+        "Negara mengarahkan kredit murah ke grup keluarga seperti Samsung, Hyundai, LG, dan Daewoo dengan target ekspor.",
+        "Pendapatan per kapita Korea melonjak puluhan kali lipat dalam tiga dekade, dijuluki 'Keajaiban Sungai Han'."
+      ],
+      effects: [
+        ["Korea Selatan meminta bantuan IMF", "Chaebol tumbuh dengan utang besar; saat krisis 1997 banyak yang tidak sanggup bayar."]
+      ]
+    },
+    {
+      title: "Temasek didirikan", region: "asia", field: "ekonomi",
+      date: "1974-06-25", sources: ["https://en.wikipedia.org/wiki/Temasek_Holdings"],
+      facts: [
+        "Dana investasi milik pemerintah Singapura untuk mengelola saham negara di Singapore Airlines, DBS, SingTel, dan lainnya.",
+        "Portofolionya kini sekitar 400 miliar dolar Singapura.",
+        "Model Temasek jadi rujukan Malaysia (Khazanah) dan Indonesia (Danantara)."
+      ],
+      effects: [
+        ["Indosat dijual ke STT Singapura", "Anak usaha Temasek, ST Telemedia, membeli 41,94% saham Indosat."],
+        ["Danantara diluncurkan", "Danantara dibentuk meniru pola Temasek: BUMN dikelola satu holding investasi."]
+      ]
+    },
+    {
+      title: "Revolusi Iran dan guncangan minyak kedua", region: "asia", field: "ekonomi",
+      date: "1979-01-16", sources: ["https://en.wikipedia.org/wiki/1979_oil_crisis"],
+      note: "Shah meninggalkan Iran",
+      facts: [
+        "Produksi minyak Iran terhenti; harga minyak dunia naik lebih dari dua kali lipat sampai 1980.",
+        "Indonesia kembali menikmati bonanza minyak, yang membiayai proyek-proyek industri berat era 1980-an."
+      ],
+      effects: [
+        ["Volcker menaikkan suku bunga", "Lonjakan harga minyak kedua membuat inflasi Amerika menembus 13 persen."]
+      ]
+    },
+    {
+      title: "India membuka ekonominya", region: "asia", field: "ekonomi",
+      date: "1991-07-24", sources: ["https://en.wikipedia.org/wiki/Economic_liberalisation_in_India"],
+      note: "Anggaran Manmohan Singh",
+      facts: [
+        "Cadangan devisa India hanya cukup untuk sekitar tiga minggu impor; 47 ton emas digadaikan ke Bank of England dan Bank of Japan.",
+        "Menteri Keuangan Manmohan Singh menghapus sebagian besar 'Licence Raj', izin berlapis yang mengatur industri sejak 1950-an.",
+        "India kemudian menjadi salah satu ekonomi besar dengan pertumbuhan tercepat dunia."
+      ]
+    },
+    {
+      title: "Krisis Tequila di Meksiko", region: "amerika", field: "ekonomi",
+      date: "1994-12-20", sources: ["https://en.wikipedia.org/wiki/Mexican_peso_crisis"],
+      facts: [
+        "Meksiko mendevaluasi peso; dalam beberapa minggu nilainya hilang sekitar separuh.",
+        "Amerika dan IMF menyiapkan paket penyelamatan sekitar 50 miliar dolar.",
+        "Krisis ini jadi pratinjau pola yang terulang di Asia 1997: utang jangka pendek dolar dan kurs yang dipatok."
+      ]
+    },
+    {
+      title: "Korea Selatan meminta bantuan IMF", region: "asia", field: "ekonomi",
+      date: "1997-12-03", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis"],
+      facts: [
+        "Paket penyelamatan sekitar 57 miliar dolar, terbesar dalam sejarah IMF saat itu.",
+        "Sekitar 3,5 juta warga menyumbangkan perhiasan emas dalam kampanye pengumpulan emas untuk membantu negara membayar utang.",
+        "Korea melunasi pinjaman IMF pada Agustus 2001, lebih cepat dari jadwal."
+      ],
+      effects: [
+        ["Daewoo runtuh", "Program IMF menuntut chaebol berutang besar dirombak atau dibiarkan jatuh."]
+      ]
+    },
+    {
+      title: "Malaysia menolak IMF dan mematok ringgit", region: "asia", field: "ekonomi",
+      date: "1998-09-01", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis", "https://en.wikipedia.org/wiki/Mahathir_Mohamad"],
+      facts: [
+        "Perdana Menteri Mahathir Mohamad memberlakukan kontrol modal dan mematok ringgit di 3,80 per dolar AS.",
+        "Sehari kemudian ia memecat wakilnya, Anwar Ibrahim, yang berbeda pendapat soal penanganan krisis.",
+        "Patokan ringgit baru dilepas 21 Juli 2005; para ekonom masih memperdebatkan apakah kontrol modal itu berhasil."
+      ]
+    },
+    {
+      title: "Bank Indonesia menjadi independen", region: "indonesia", field: "ekonomi",
+      date: "1999-05-17", sources: ["https://en.wikipedia.org/wiki/Bank_Indonesia"],
+      note: "UU No. 23 Tahun 1999",
+      facts: [
+        "Bank Indonesia tidak lagi boleh diperintah presiden dan tidak boleh membiayai defisit pemerintah.",
+        "Tugas tunggalnya menjaga kestabilan nilai rupiah.",
+        "Pengawasan bank kemudian dipindahkan ke Otoritas Jasa Keuangan (OJK) mulai 2014."
+      ]
+    },
+    {
+      title: "Daewoo runtuh", region: "asia", field: "ekonomi",
+      date: "1999-08", approx: true, sources: ["https://en.wikipedia.org/wiki/Daewoo"],
+      facts: [
+        "Grup terbesar kedua Korea Selatan itu bangkrut dengan utang sekitar 80 miliar dolar, kebangkrutan korporasi terbesar di dunia saat itu.",
+        "Pendirinya, Kim Woo-choong, kabur ke luar negeri dan baru pulang 2005, lalu dihukum karena penipuan akuntansi.",
+        "Divisi otomotifnya dibeli General Motors."
+      ]
+    },
+    {
+      title: "Argentina gagal bayar utang", region: "amerika", field: "ekonomi",
+      date: "2001-12-23", sources: ["https://en.wikipedia.org/wiki/1998–2002_Argentine_great_depression"],
+      facts: [
+        "Argentina menyatakan gagal bayar sekitar 93 miliar dolar, terbesar dalam sejarah sampai saat itu.",
+        "Sebelumnya pemerintah membatasi penarikan tabungan ('corralito'); kerusuhan menjatuhkan lima presiden dalam dua minggu.",
+        "Patokan 1 peso = 1 dolar dilepas Januari 2002 dan peso kehilangan sekitar 70 persen nilainya."
+      ],
+      effects: [
+        ["Javier Milei menang pemilu Argentina", "Dua dekade inflasi dan gagal bayar berulang membuat pemilih memilih kandidat paling radikal."]
+      ]
+    },
+    {
+      title: "Hiperinflasi Zimbabwe", region: "dunia", field: "ekonomi",
+      date: "2008-11", sources: ["https://en.wikipedia.org/wiki/Hyperinflation_in_Zimbabwe"],
+      facts: [
+        "Inflasi bulanan mencapai sekitar 79,6 miliar persen; harga naik dua kali lipat kira-kira setiap sehari.",
+        "Bank sentral mencetak uang kertas 100 triliun dolar Zimbabwe pada Januari 2009.",
+        "Bermula dari reformasi tanah 2000 yang meruntuhkan pertanian; April 2009 Zimbabwe meninggalkan mata uangnya sendiri dan memakai dolar AS."
+      ]
+    },
+    {
+      title: "Bank-bank Islandia runtuh", region: "eropa", field: "ekonomi",
+      date: "2008-10-06", sources: ["https://en.wikipedia.org/wiki/2008–2011_Icelandic_financial_crisis"],
+      facts: [
+        "Tiga bank terbesar, Glitnir, Landsbanki, dan Kaupthing, ambruk dalam seminggu; asetnya sekitar sepuluh kali PDB Islandia.",
+        "Perdana Menteri Geir Haarde menutup pidatonya dengan 'Tuhan memberkati Islandia'.",
+        "Islandia membiarkan bank-banknya bangkrut dan mengadili para bankirnya, berbeda dari negara lain yang menalangi."
+      ]
+    },
+    {
+      title: "Tiongkok menyalip Jepang", region: "asia", field: "ekonomi",
+      date: "2010-08-16", sources: ["https://en.wikipedia.org/wiki/Economy_of_China"],
+      facts: [
+        "Data kuartal II 2010 menunjukkan ekonomi Tiongkok melewati Jepang dan menjadi terbesar kedua di dunia.",
+        "Tiongkok menjadi mitra dagang terbesar Indonesia, pembeli utama batu bara, sawit, dan nikel."
+      ]
+    },
+    {
+      title: "Evergrande gagal bayar", region: "asia", field: "ekonomi",
+      date: "2021-12-09", sources: ["https://en.wikipedia.org/wiki/Evergrande_Group"],
+      facts: [
+        "Pengembang properti terbesar Tiongkok itu dinyatakan gagal bayar dengan kewajiban sekitar 300 miliar dolar.",
+        "Krisis properti Tiongkok menekan permintaan baja dan bahan bangunan, termasuk nikel dan batu bara dari Indonesia.",
+        "Pengadilan Hong Kong memerintahkan likuidasi Evergrande pada Januari 2024."
+      ]
+    },
+    {
+      title: "Javier Milei menang pemilu Argentina", region: "amerika", field: "politik",
+      date: "2023-11-19", sources: ["https://en.wikipedia.org/wiki/Javier_Milei"],
+      facts: [
+        "Ekonom libertarian yang berkampanye dengan gergaji mesin itu menjanjikan pemangkasan besar-besaran belanja negara.",
+        "Inflasi tahunan Argentina saat itu di atas 140 persen; ia mendevaluasi peso lebih dari 50 persen di bulan pertama."
+      ]
     }
   ],
 
   places: {
+    "Hiperinflasi Jerman": [52.52, 13.405, "Berlin"],
+    "Oeang Republik Indonesia (ORI) diterbitkan": [-7.797, 110.37, "Yogyakarta"],
+    "Gunting Sjafruddin": [-6.175, 106.827, "Jakarta"],
+    "Program Benteng": [-6.175, 106.827, "Jakarta"],
+    "Bank Indonesia berdiri": [-6.183, 106.822, "Jakarta"],
+    "Kudeta Park Chung-hee dan lahirnya chaebol": [37.566, 126.978, "Seoul"],
+    "Temasek didirikan": [1.279, 103.85, "Singapura"],
+    "Revolusi Iran dan guncangan minyak kedua": [35.689, 51.389, "Teheran"],
+    "India membuka ekonominya": [28.614, 77.209, "New Delhi"],
+    "Krisis Tequila di Meksiko": [19.433, -99.133, "Mexico City"],
+    "Korea Selatan meminta bantuan IMF": [37.566, 126.978, "Seoul"],
+    "Malaysia menolak IMF dan mematok ringgit": [3.139, 101.687, "Kuala Lumpur"],
+    "Bank Indonesia menjadi independen": [-6.183, 106.822, "Bank Indonesia, Jakarta"],
+    "Daewoo runtuh": [37.566, 126.978, "Seoul"],
+    "Argentina gagal bayar utang": [-34.608, -58.437, "Buenos Aires"],
+    "Hiperinflasi Zimbabwe": [-17.829, 31.053, "Harare"],
+    "Bank-bank Islandia runtuh": [64.147, -21.942, "Reykjavík"],
+    "Tiongkok menyalip Jepang": [39.904, 116.407, "Beijing"],
+    "Evergrande gagal bayar": [22.543, 114.058, "Shenzhen"],
+    "Javier Milei menang pemilu Argentina": [-34.608, -58.437, "Buenos Aires"],
     "Gelembung tulip pecah di Belanda": [52.37, 4.9, "Amsterdam"],
     "Gelembung South Sea pecah": [51.513, -0.088, "London"],
     "Adam Smith menerbitkan The Wealth of Nations": [55.953, -3.188, "Edinburgh"],
