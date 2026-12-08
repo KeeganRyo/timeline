@@ -239,5 +239,47 @@ window.IMAGES = {
   "artist": "Como 1907 srl",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Calcio_Como_-_logo_%28Italy%2C_2019-%29.svg"
+ },
+ "Bhakti Investama didirikan": {
+  "src": "images/bhakti-investama-didirikan.jpg",
+  "artist": "SatpamOnline",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MNC_TOWER.jpg"
+ },
+ "Bakrie & Brothers didirikan": {
+  "src": "images/bakrie-brothers-didirikan.jpg",
+  "artist": "Agungkodok",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bakrie_Logo.png"
+ },
+ "Kalbe Farma didirikan": {
+  "src": "images/kalbe-farma-didirikan.jpg",
+  "artist": "PT Kalbe Farma Tbk",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Kalbe_Farma.svg"
+ },
+ "Lippo Bank lahir": {
+  "src": "images/lippo-bank-lahir.jpg",
+  "artist": "Lippo Group",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo-lippo.svg"
+ },
+ "CT Corp membeli detik.com": {
+  "src": "images/ct-corp-membeli-detik-com.jpg",
+  "artist": "PT Trans Corpora dan PT AGRANET MULTICITRA SIBERKOM",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Logodetikcom.png"
+ },
+ "Wings didirikan di Surabaya": {
+  "src": "images/wings-didirikan-di-surabaya.jpg",
+  "artist": "Wings Indonesia corporation",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Wings_%28Indonesian_company%29_logo.svg"
+ },
+ "Rajawali didirikan": {
+  "src": "images/rajawali-didirikan.jpg",
+  "artist": "GLRafly7",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Menara_Rajawali.jpg"
  }
 };
