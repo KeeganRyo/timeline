@@ -1267,8 +1267,8 @@ window.TIMELINE = {
     {
       name: "Keluarga Hartono (Djarum)",
       tree: { name: "Oei Wie Gwan", years: "w. 1963", info: "Pendiri Djarum di Kudus, 1951",
-        children: [ { ref: "Michael Hartono" }, { ref: "Budi Hartono",
-          children: [ { name: "Victor Rachmat Hartono", info: "Djarum" }, { name: "Martin Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] },
+        children: [ { ref: "Michael Hartono", info: "empat anak; masing-masing mewarisi sekitar 3 miliar dolar AS (2026)" }, { ref: "Budi Hartono",
+          children: [ { name: "Victor Rachmat Hartono", info: "pengendali Djarum, Presdir Djarum Foundation" }, { name: "Martin Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] },
       biz: { group: "Grup Djarum", companies: [
         { pt: "PT Djarum", info: "rokok kretek, Kudus", products: ["Djarum Super", "Djarum 76", "LA Lights", "MLD"] },
         { pt: "PT Bank Central Asia Tbk", code: "BBCA", info: "bank swasta terbesar, dikendalikan sejak 2002", products: ["BCA mobile", "KlikBCA", "Flazz"] },
@@ -1306,7 +1306,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Widjaja (Sinar Mas)",
-      tree: { ref: "Eka Tjipta Widjaja", children: [
+      tree: { ref: "Eka Tjipta Widjaja", info: "cucunya antara lain Fuganto Widjaja (Golden Energy Mines, air mineral Pristine)", children: [
         { name: "Teguh Ganda Widjaja", info: "pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "keuangan dan pulp-kertas" },
         { name: "Muktar Widjaja", info: "properti, Sinar Mas Land" }, { name: "Franky Oesman Widjaja", info: "agribisnis, Golden Agri" } ] },
       biz: { group: "Sinar Mas", companies: [
@@ -1321,14 +1321,14 @@ window.TIMELINE = {
     {
       name: "Keluarga Wonowidjojo (Gudang Garam)",
       tree: { ref: "Surya Wonowidjojo", spouse: { name: "Tan Siok Tjien", years: "w. 2020" }, children: [ { ref: "Rachman Halim" }, { ref: "Susilo Wonowidjojo" },
-        { name: "Sumarto Wonowidjojo" }, { name: "Sigid Sumargo Wonowidjojo" }, { name: "Juni Setiawati Wonowidjojo" }, { name: "Wurniati Wonowidjojo" } ] },
+        { name: "Sumarto Wonowidjojo" }, { name: "Sigid Sumargo Wonowidjojo" }, { name: "Juni Setiawati Wonowidjojo", info: "Presiden Komisaris Gudang Garam" }, { name: "Wurniati Wonowidjojo" } ] },
       biz: { group: "Grup Gudang Garam", companies: [
         { pt: "PT Gudang Garam Tbk", code: "GGRM", info: "rokok kretek, Kediri", products: ["Gudang Garam Merah", "Gudang Garam International", "Surya", "Surya Pro", "Signature"] },
         { pt: "PT Surya Dhoho Investama", info: "infrastruktur", products: ["Bandara Dhoho Kediri"] } ] }
     },
     {
       name: "Keluarga Riady (Lippo)",
-      tree: { ref: "Mochtar Riady", children: [ { ref: "James Riady", children: [ { name: "John Riady", info: "CEO Lippo Karawaci" } ] }, { name: "Stephen Riady", info: "Lippo di Hong Kong dan Singapura" },
+      tree: { ref: "Mochtar Riady", children: [ { ref: "James Riady", spouse: { name: "Aileen Hambali" }, children: [ { name: "John Riady", info: "putra tertua; CEO Lippo Karawaci" } ] }, { name: "Stephen Riady", info: "Lippo di Hong Kong dan Singapura" },
         { name: "Rosy Riady", spouse: { ref: "Dato Sri Tahir" }, children: [ { name: "Jonathan Tahir", info: "Mayapada Group" } ] } ] },
       biz: { group: "Lippo Group", companies: [
         { pt: "PT Lippo Karawaci Tbk", code: "LPKR", info: "properti", products: ["Lippo Village", "Lippo Mall"] },
@@ -1362,8 +1362,8 @@ window.TIMELINE = {
     {
       name: "Keluarga Bakrie",
       tree: { ref: "Achmad Bakrie", children: [
-        { ref: "Aburizal Bakrie", spouse: { name: "Tatty Murnitriati" }, children: [ { name: "Anindya Bakrie", info: "Ketua Umum Kadin, bos VIVA" }, { name: "Anindhita Anestya Bakrie" }, { name: "Ardi Bakrie", info: "Anindra Ardiansyah" } ] },
-        { name: "Roosmania Odi Bakrie" }, { name: "Nirwan Dermawan Bakrie" }, { name: "Indra Usmansyah Bakrie" } ] },
+        { ref: "Aburizal Bakrie", spouse: { name: "Tatty Murnitriati" }, children: [ { name: "Anindya Bakrie", info: "Ketua Umum Kadin, bos VIVA" }, { name: "Anindhita Anestya Bakrie" }, { name: "Ardi Bakrie", info: "Anindra Ardiansyah; Wapresdir Bakrie & Brothers", spouse: { name: "Nia Ramadhani", info: "aktris; menikah 2010" } } ] },
+        { name: "Roosniah Odi Bakrie" }, { name: "Nirwan Dermawan Bakrie", info: "co-chairman Bakrie Group", children: [ { name: "Adika Nuraga Bakrie", info: "Aga" }, { name: "Adhika Andrayudha Bakrie" } ] }, { name: "Indra Usmansyah Bakrie", info: "co-chairman Bakrie Group" } ] },
       biz: { group: "Kelompok Usaha Bakrie", companies: [
         { pt: "PT Bakrie & Brothers Tbk", code: "BNBR", info: "induk; berawal dari dagang hasil bumi di Lampung, 1942" },
         { pt: "PT Bumi Resources Tbk", code: "BUMI", info: "batu bara", products: ["Kaltim Prima Coal", "Arutmin"] },
@@ -1445,7 +1445,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Djoko Susanto (Alfamart)",
-      tree: { ref: "Djoko Susanto" },
+      tree: { ref: "Djoko Susanto", children: [ { name: "Feny Djoko Susanto", info: "Presiden Komisaris Alfamart" } ] },
       biz: { group: "Grup Alfa", companies: [
         { pt: "PT Sumber Alfaria Trijaya Tbk", code: "AMRT", info: "minimarket", products: ["Alfamart", "Alfagift", "Dan+Dan", "Lawson"] },
         { pt: "PT Midi Utama Indonesia Tbk", code: "MIDI", info: "supermarket kecil", products: ["Alfamidi", "Alfa Express"] } ] }
@@ -1458,7 +1458,7 @@ window.TIMELINE = {
     },
     {
       name: "Keluarga Sugianto Kusuma (Agung Sedayu)",
-      tree: { ref: "Aguan" },
+      tree: { ref: "Aguan", children: [ { name: "Richard Halim Kusuma", info: "direktur Agung Sedayu" }, { name: "Alexander Halim Kusuma", info: "Komisaris Utama Erajaya" } ] },
       biz: { group: "Agung Sedayu Group", companies: [
         { pt: "PT Pantai Indah Kapuk Dua Tbk", code: "PANI", info: "properti", products: ["PIK 2"] },
         { pt: "Agung Sedayu Group", info: "properti", products: ["Pantai Indah Kapuk"] } ] }
