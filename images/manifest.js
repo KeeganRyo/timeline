@@ -1505,5 +1505,65 @@ window.IMAGES = {
   "artist": "Ministry of Finance of Indonesia",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Alexander_andries_maramis.jpg"
+ },
+ "IPO Barito Renewables (BREN)": {
+  "src": "images/ipo-barito-renewables-bren.jpg",
+  "artist": "niet bekend / unknown (Fotograaf/photographer). Lux Fotostudio (Fotostudio).",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Bij_de_exploitatie_van_de_energiebronnen_van_de_vulkaan_Kawah_Kamodjang_stijgt_de_uit_waterdamp_betaande_gaskolom_boven_de_boonkruinen_uit_Oost-Java_TMnr_10004505.jpg"
+ },
+ "Larangan ekspor mineral mentah 2014": {
+  "src": "images/larangan-ekspor-mineral-mentah-2014.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Garni%C3%A9rite_Camp_Des_Sapins.jpg"
+ },
+ "Referendum Brexit": {
+  "src": "images/referendum-brexit.jpg",
+  "artist": "Furfur",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Location_map_of_the_United_Kingdom_and_the_European_Union.svg"
+ },
+ "Jepang menduduki Hindia Belanda": {
+  "src": "images/jepang-menduduki-hindia-belanda.jpg",
+  "artist": "Tidak diketahui",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:USA-C-EIndies-5.jpg"
+ },
+ "Euro diluncurkan": {
+  "src": "images/euro-diluncurkan.jpg",
+  "artist": "European Union",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Common_face_of_one_euro_coin.png"
+ },
+ "Sumur minyak Telaga Said": {
+  "src": "images/sumur-minyak-telaga-said.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Met_behulp_van_een_olifant_die_de_wals_trekt_wordt_een_weg_te_Pangkalan_Brandan_plat_gewalst_Langkat_Sumatra_TMnr_10006620.jpg"
+ },
+ "Lompatan Jauh ke Depan": {
+  "src": "images/lompatan-jauh-ke-depan.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Backyard_furnace.jpg"
+ },
+ "Ciputra mendirikan Pembangunan Jaya": {
+  "src": "images/ciputra-mendirikan-pembangunan-jaya.jpg",
+  "artist": "Midori",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Festival_beach_Ancol_Jakarta.jpg"
+ },
+ "Bayan Resources melantai di bursa": {
+  "src": "images/bayan-resources-melantai-di-bursa.jpg",
+  "artist": "IDX",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo-idx.png"
+ },
+ "UU Cipta Kerja disahkan": {
+  "src": "images/uu-cipta-kerja-disahkan.jpg",
+  "artist": "Barkah Yusuf",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_People%27s_Representative_Council_of_Indonesia.svg"
  }
 };
