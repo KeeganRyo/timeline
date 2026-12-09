@@ -1349,5 +1349,161 @@ window.IMAGES = {
   "artist": "Pattynotheme",
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:MBG_Smakenza.jpg"
+ },
+ "Proklamasi Kemerdekaan Indonesia": {
+  "src": "images/proklamasi-kemerdekaan-indonesia.jpg",
+  "artist": "Frans Mendur (also Frans Mendoer) (1913 – 1971)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Indonesia_declaration_of_independence_17_August_1945.jpg"
+ },
+ "Redenominasi rupiah 1965": {
+  "src": "images/redenominasi-rupiah-1965.jpg",
+  "artist": "Government of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jusuf_Muda_Dalam.jpg"
+ },
+ "Bogasari didirikan": {
+  "src": "images/bogasari-didirikan.jpg",
+  "artist": "Hullie",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tanjung_priok2.jpg"
+ },
+ "Raja Garuda Mas didirikan": {
+  "src": "images/raja-garuda-mas-didirikan.jpg",
+  "artist": "SecarikKertas",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:APRIL_Logo.jpg"
+ },
+ "CT Corp mengambil alih Carrefour Indonesia": {
+  "src": "images/ct-corp-mengambil-alih-carrefour-indonesia.jpg",
+  "artist": "Medelam",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Menara_Bank_Mega_Jakarta.jpg"
+ },
+ "Paket Oktober 1988 (Pakto 88)": {
+  "src": "images/paket-oktober-1988-pakto-88.jpg",
+  "artist": "Indonesia Embassy in Brussels, Belgium\n\n Foreign Ministry of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Indonesia_Ambassador_to_Belgium_Adrianus_Mooy.jpg"
+ },
+ "India membuka ekonominya": {
+  "src": "images/india-membuka-ekonominya.jpg",
+  "artist": "Christian Lambiotte - European Commission",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Visit_of_Narasimha_Rao,_Indian_Minister_for_Foreign_Affairs,_to_the_CEC_(cropped).jpg"
+ },
+ "Korea Selatan meminta bantuan IMF": {
+  "src": "images/korea-selatan-meminta-bantuan-imf.jpg",
+  "artist": "US Dept of Treasury. Note that while the IMF is independent, at its creation in 1945 it asked the US DoT to create the l",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:IMF-Seal_ENG_RGB.svg"
+ },
+ "Revolusi Kebudayaan": {
+  "src": "images/revolusi-kebudayaan.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Guards_Armband_Calligraphy.svg"
+ },
+ "Otonomi daerah berlaku": {
+  "src": "images/otonomi-daerah-berlaku.jpg",
+  "artist": "This vector image includes elements that have been taken or adapted from this file:",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Ministry_of_Internal_Affairs_of_the_Republic_of_Indonesia_(2020_version).svg"
+ },
+ "Prabowo dilantik menjadi presiden": {
+  "src": "images/prabowo-dilantik-menjadi-presiden.jpg",
+  "artist": "Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Kabinet_Merah_Putih_Prabowo-Gibran_2024.jpg"
+ },
+ "Medco didirikan": {
+  "src": "images/medco-didirikan.jpg",
+  "artist": "Nur Cholis",
+  "license": "CC-BY-SA-3.0",
+  "page": "https://en.wikipedia.org/wiki/File:Graha_Energy,_The_Energy,_SCBD_-_panoramio.jpg"
+ },
+ "Ciputra Development didirikan": {
+  "src": "images/ciputra-development-didirikan.jpg",
+  "artist": "Ya, saya inBaliTimur",
+  "license": "CC-BY-SA-2.0",
+  "page": "https://en.wikipedia.org/wiki/File:Ciputra_World_I.jpg"
+ },
+ "Astra didirikan": {
+  "src": "images/astra-didirikan.jpg",
+  "artist": "MrRamChandra",
+  "license": "CC-BY-SA-4.0",
+  "page": "https://en.wikipedia.org/wiki/File:Menara_Astra_(9_to_16).jpg"
+ },
+ "Asia Pulp & Paper berhenti membayar utang": {
+  "src": "images/asia-pulp-paper-berhenti-membayar-utang.jpg",
+  "artist": "Sinar Mas Group",
+  "license": "PD",
+  "page": "https://en.wikipedia.org/wiki/File:Asia_Pulp_%26_Paper_logo.jpeg"
+ },
+ "Djarum membeli BCA": {
+  "src": "images/djarum-membeli-bca.jpg",
+  "artist": "Ya, saya inBaliTimur",
+  "license": "CC-BY-SA-2.0",
+  "page": "https://en.wikipedia.org/wiki/File:Menara_BCA.jpg"
+ },
+ "16 bank dilikuidasi": {
+  "src": "images/16-bank-dilikuidasi.jpg",
+  "artist": "CEphoto, Uwe Aranas",
+  "license": "CC-BY-SA-3.0",
+  "page": "https://en.wikipedia.org/wiki/File:Jakarta_Indonesia_Central-Bank-of-Indonesia-02.jpg"
+ },
+ "Indosat dijual ke STT Singapura": {
+  "src": "images/indosat-dijual-ke-stt-singapura.jpg",
+  "artist": "CEphoto, Uwe Aranas",
+  "license": "CC-BY-SA-3.0",
+  "page": "https://en.wikipedia.org/wiki/File:Jakarta_Indonesia_Kantor-Pusat-PT-Indosat-01.jpg"
+ },
+ "First Pacific didirikan di Hong Kong": {
+  "src": "images/first-pacific-didirikan-di-hong-kong.jpg",
+  "artist": "Tidak diketahui",
+  "license": "PD",
+  "page": "https://en.wikipedia.org/wiki/File:First_Pacific_logo.svg"
+ },
+ "Ahli waris Michael Hartono menerima saham Dwimuria": {
+  "src": "images/ahli-waris-michael-hartono-menerima-saham-dwimuria.jpg",
+  "artist": "Baqotun0023",
+  "license": "CC-BY-SA-4.0",
+  "page": "https://en.wikipedia.org/wiki/File:Grand_Indonesia_Mall.jpg"
+ },
+ "Daewoo runtuh": {
+  "src": "images/daewoo-runtuh.jpg",
+  "artist": "Seoul Institute",
+  "license": "CC-BY-4.0",
+  "page": "https://en.wikipedia.org/wiki/File:Daewoo_Building_(1995).jpg"
+ },
+ "Skandal Bapindo (Eddy Tansil)": {
+  "src": "images/skandal-bapindo-eddy-tansil.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plaza_Bapindo_-_panoramio.jpg"
+ },
+ "Keluarga Soeryadjaya melepas Astra": {
+  "src": "images/keluarga-soeryadjaya-melepas-astra.jpg",
+  "artist": "Andra Febrian",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1997_Toyota_Kijang_1.8_SSX_(Indonesia)_front_view.jpg"
+ },
+ "Trans TV mengudara resmi": {
+  "src": "images/trans-tv-mengudara-resmi.jpg",
+  "artist": "Medelam",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gedung_Transmedia_(2025).jpg"
+ },
+ "Haji Isam membeli 30% saham Bayan": {
+  "src": "images/haji-isam-membeli-30-saham-bayan.jpg",
+  "artist": "Pemerintah Kabupaten Kota Baru",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Andi_Syamsudin_Arsyad_saat_menerima_Gelar_Tanda_Jasa_Kehormatan_Bintang_Mahaputera_Utama.jpg"
+ },
+ "Oeang Republik Indonesia (ORI) diterbitkan": {
+  "src": "images/oeang-republik-indonesia-ori-diterbitkan.jpg",
+  "artist": "Ministry of Finance of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Alexander_andries_maramis.jpg"
  }
 };
