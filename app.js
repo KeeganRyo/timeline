@@ -357,8 +357,28 @@
     ? `<ul class="facts">${it.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`
     : it.kind === "died" ? "" : `<p class="empty">Belum ada catatan.</p>`;
   const linkLi = (l, dir) => `<li><button type="button" data-goto="${l.it.id}"><span class="ldir">${dir}</span><b>${esc(l.it.title)}</b><em>${esc(fmtWhen(l.it))}</em></button>${l.why ? `<p>${esc(l.why)}</p>` : ""}</li>`;
+  // rantai sebab-akibat: semua pemicu (ke belakang) dan akibat (ke depan) sebuah kejadian.
+  // Kalau terlalu panjang untuk diputar, kedalamannya dikurangi sampai muat.
+  const CHAIN_MAX = 30;
+  const chainOf = it => {
+    if (it.chain) return it.chain;
+    const walk = (dir, depth) => {
+      const seen = new Map([[it, 0]]), q = [it];
+      while (q.length) {
+        const x = q.shift(), d = seen.get(x);
+        if (d < depth) for (const l of x[dir]) if (!seen.has(l.it)) { seen.set(l.it, d + 1); q.push(l.it); }
+      }
+      return [...seen.keys()];
+    };
+    let set;
+    for (let depth = 8; depth >= 1; depth--) {
+      set = new Set([...walk("in", depth), ...walk("out", depth)]);
+      if (set.size <= CHAIN_MAX) break;
+    }
+    return (it.chain = [...set]);
+  };
   const linksHtml = it => it.in.length || it.out.length
-    ? `<div class="links"><h5>Saling memengaruhi</h5><ul>${it.in.map(l => linkLi(l, "Dipicu")).join("")}${it.out.map(l => linkLi(l, "Memicu")).join("")}</ul></div>` : "";
+    ? `<div class="links"><h5>Saling memengaruhi</h5><ul>${it.in.map(l => linkLi(l, "Dipicu")).join("")}${it.out.map(l => linkLi(l, "Memicu")).join("")}</ul><button class="btn chainbtn" type="button" data-chain="${it.id}">Putar rantai sebab-akibat · ${chainOf(it).length} kejadian</button></div>` : "";
   const whoHtml = it => it.who && it.who.length
     ? `<div class="who"><h5>Tokoh terlibat</h5><div class="pchips">${it.who.filter(q => state.personal || !q.personal).map(q => chip(q)).join("")}</div></div>` : "";
   const wikiQ = it => `https://id.wikipedia.org/w/index.php?search=${encodeURIComponent(it.person ? it.person.name : it.title)}`;
@@ -757,6 +777,11 @@
   const reel = $("#reel");
   const story = { list: [], i: 0, timer: null, title: "" };
   const STORY_MS = 8000;
+  // di cerita, tampilkan dulu "kenapa terjadi": pemicu yang juga ada di cerita ini
+  const whyHtml = it => {
+    const ls = it.in.filter(l => story.list.includes(l.it));
+    return ls.length ? `<div class="swhy"><h5>Kenapa terjadi</h5><ul>${ls.map(l => `<li><b>${esc(l.it.title)}</b> (${esc(yr(l.it.date.y))}): ${esc(l.why || "")}</li>`).join("")}</ul></div>` : "";
+  };
   const slideHtml = it => {
     const ph = it.photo;
     return `<div class="slide ${ph ? "" : "nopic"}">
@@ -766,6 +791,7 @@
         <h2>${esc(it.title)}</h2>
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
         ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
+        ${whyHtml(it)}
         ${ctxHtml(it)}
         ${factsHtml(it)}
         <div class="sact"><button class="btn" type="button" data-goto="${it.id}">Lihat di linimasa</button>${it.person ? `<button class="btn" type="button" data-profile="${it.person.id}">Profil</button>` : ""}</div>
@@ -826,6 +852,12 @@
     if (ev.key === "ArrowRight") { stopPlay(); step(1); }
     if (ev.key === "ArrowLeft") { stopPlay(); step(-1); }
   });
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-chain]"); if (!b) return;
+    ev.stopPropagation();
+    const it = items.find(i => i.id === b.dataset.chain);
+    if (it) openStory(chainOf(it), "Rantai: " + it.title);
+  }, true);
   $("#storybtn").addEventListener("click", () => {
     const list = shownItems();
     openStory(list, state.col ? state.col.title : list.length === visibleAll().length ? "Seluruh linimasa" : "Linimasa terfilter");
