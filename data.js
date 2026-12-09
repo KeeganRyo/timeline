@@ -634,6 +634,7 @@ window.TIMELINE = {
     },
     {
       title: "Singapura merdeka", region: "asia", field: "politik",
+      effects: [["Temasek didirikan", "Negara kecil yang baru merdeka membangun perusahaan-perusahaan negara, lalu menyatukannya di Temasek."]],
       who: ["Lee Kuan Yew"],
       context: "Singapura bergabung dengan Malaysia untuk keamanan dan pasar, tapi bentrok soal politik ras dengan Kuala Lumpur. Terpaksa berdiri sendiri tanpa sumber daya alam, Singapura memilih jadi pusat dagang dan keuangan, kelak tujuan utama modal konglomerat Indonesia.",
       date: "1965-08-09",
@@ -689,7 +690,7 @@ window.TIMELINE = {
     {
       title: "Soeharto lengser", region: "indonesia", field: "politik",
       who: ["Soeharto"],
-      effects: [["Pemilu 1999", "Penggantinya, Habibie, mempercepat pemilu dan membebaskan pendirian partai."], ["Bank Indonesia menjadi independen", "Pemerintahan Habibie mengesahkan UU BI yang baru."]],
+      effects: [["Bob Hasan divonis korupsi", "Setelah Soeharto jatuh, kroni-kroninya mulai diadili."], ["Pemilu 1999", "Penggantinya, Habibie, mempercepat pemilu dan membebaskan pendirian partai."], ["Bank Indonesia menjadi independen", "Pemerintahan Habibie mengesahkan UU BI yang baru."]],
       context: "Krisis moneter, kenaikan harga BBM, penembakan mahasiswa Trisakti, dan kerusuhan Mei membuat dukungan terhadap Soeharto runtuh. Mundurnya Soeharto mengakhiri Orde Baru dan membuka era Reformasi.",
       date: "1998-05-21",
       facts: [
@@ -700,6 +701,7 @@ window.TIMELINE = {
     },
     {
       title: "HM Sampoerna didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Sampoerna dijual ke Philip Morris", "Setelah tiga generasi, keluarga Sampoerna menjual perusahaannya ke raksasa rokok Amerika."]],
       context: "Awal abad ke-20, kretek, rokok campuran tembakau dan cengkih khas Jawa, sedang naik daun. Liem Seeng Tee, imigran dari Fujian, memulainya dari usaha rumahan di Surabaya dan menjadikannya salah satu merek kretek tertua.",
       date: "1913", sources: ["https://en.wikipedia.org/wiki/Sampoerna"],
       facts: [
@@ -709,6 +711,7 @@ window.TIMELINE = {
     },
     {
       title: "Bakrie & Brothers didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Bakrie membeli Kaltim Prima Coal", "Usaha dagang Achmad Bakrie berkembang menjadi grup yang membeli tambang batu bara terbesar Indonesia."], ["Semburan lumpur Lapindo", "Lapindo Brantas, pemilik sumur di Porong, adalah anak usaha Grup Bakrie."]],
       who: ["Achmad Bakrie"],
       context: "Di masa pendudukan Jepang dan revolusi, pedagang pribumi mulai mengisi celah yang ditinggalkan perusahaan Belanda. Achmad Bakrie memulai dari dagang hasil bumi di Lampung, yang kelak menjadi salah satu grup usaha pribumi terbesar.",
       date: "1942", sources: ["https://bakrie-brothers.com/?p=3380"],
@@ -726,6 +729,7 @@ window.TIMELINE = {
     },
     {
       title: "Astra didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Keluarga Soeryadjaya melepas Astra", "Perusahaan yang dibangun William dari nol terpaksa dilepas untuk menutup utang Bank Summa."]],
       who: ["William Soeryadjaya"],
       context: "Akhir 1950-an Indonesia kekurangan barang dan devisa, sehingga usaha dagang yang dekat dengan izin impor bisa tumbuh cepat. Astra mulai sebagai pedagang hasil bumi sebelum menjadi agen Toyota dan grup otomotif terbesar Indonesia.",
       date: "1957-02-20", sources: ["https://en.wikipedia.org/wiki/Astra_International"],
@@ -736,6 +740,7 @@ window.TIMELINE = {
     },
     {
       title: "BCA berdiri", region: "indonesia", field: "bisnis",
+      effects: [["Mochtar Riady memimpin BCA", "Salim merekrut bankir Mochtar Riady untuk membesarkan BCA."]],
       who: ["Sudono Salim"],
       context: "Di akhir 1950-an banyak bank kecil didirikan pengusaha Tionghoa untuk melayani komunitas dagangnya. BCA berawal dari usaha rajutan di Semarang, lalu dibesarkan Liem Sioe Liong di Jakarta menjadi bank swasta terbesar.",
       date: "1957-02-21", note: "Tanggal belum dicek.",
@@ -746,6 +751,7 @@ window.TIMELINE = {
     },
     {
       title: "Gudang Garam didirikan", region: "indonesia", field: "bisnis",
+      effects: [["IPO Gudang Garam", "Pabrik kretek rumahan di Kediri tumbuh menjadi perusahaan yang melantai di bursa."], ["Bandara Dhoho Kediri beroperasi", "Laba kretek puluhan tahun membiayai bandara swasta di kota asal Gudang Garam."]],
       who: ["Surya Wonowidjojo"],
       context: "Persaingan kretek di Jawa Timur sangat ketat, dan banyak pabrik lahir dari pekerja yang memisahkan diri. Surya Wonowidjojo keluar dari pabrik pamannya, Cap 93, dan mendirikan pabrik sendiri di Kediri.",
       date: "1958-06-26", sources: ["https://en.wikipedia.org/wiki/Gudang_Garam"],
@@ -766,6 +772,7 @@ window.TIMELINE = {
     },
     {
       title: "Bogasari didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Indomie pertama diproduksi", "Tepung terigu Bogasari yang melimpah memungkinkan industri mi instan tumbuh."]],
       who: ["Sudono Salim"],
       context: "Indonesia menerima bantuan gandum dari Amerika, tapi belum punya pabrik untuk menggilingnya. Hak monopoli penggilingan diberikan kepada Liem Sioe Liong, salah satu pondasi kerajaan bisnis Salim.",
       date: "1971", sources: ["https://en.wikipedia.org/wiki/Salim_Group"],
@@ -776,6 +783,7 @@ window.TIMELINE = {
     },
     {
       title: "Raja Garuda Mas didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Kasus pajak Asian Agri", "Asian Agri adalah bisnis sawit kelompok usaha Sukanto Tanoto."]],
       who: ["Sukanto Tanoto"],
       context: "Orde Baru membagikan konsesi hutan luas kepada pengusaha. Sukanto Tanoto, yang mulai dari pemasok suku cadang di Medan, membangun kerajaan kayu lapis, pulp, dan sawit di atasnya.",
       date: "1973", sources: ["https://en.wikipedia.org/wiki/Royal_Golden_Eagle"],
@@ -783,6 +791,7 @@ window.TIMELINE = {
     },
     {
       title: "Barito Pacific didirikan", region: "indonesia", field: "bisnis",
+      effects: [["IPO Barito Renewables (BREN)", "Dari kayu lapis, Barito merambah petrokimia lalu panas bumi, yang kemudian dicatatkan sebagai BREN."]],
       who: ["Prajogo Pangestu"],
       context: "Konsesi hutan di Kalimantan menjadi sumber kekayaan baru di era Orde Baru. Prajogo Pangestu, mantan sopir angkot, membangun Barito dari bisnis kayu sebelum beralih ke petrokimia dan energi terbarukan.",
       date: "1979", sources: ["https://www.bloomberg.com/billionaires/profiles/prajogo-pangestu/"],
@@ -793,6 +802,7 @@ window.TIMELINE = {
     },
     {
       title: "Para Group didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Trans TV mengudara resmi", "Para Group masuk ke media lewat Trans TV."], ["CT Corp mengambil alih Carrefour Indonesia", "Grup Chairul Tanjung membeli 40 persen Carrefour Indonesia pada 2010, lalu seluruhnya dua tahun kemudian."]],
       who: ["Chairul Tanjung"],
       context: "Chairul Tanjung mulai berbisnis sejak kuliah, dari fotokopi sampai sepatu. Para Group menjadi pondasi CT Corp yang kini mencakup Bank Mega, Trans TV, dan Transmart.",
       date: "1987", sources: ["https://en.wikipedia.org/wiki/CT_Corp"],
@@ -814,6 +824,7 @@ window.TIMELINE = {
     },
     {
       title: "Indofood didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Indofood membeli Pinehill", "Indofood memperluas pasar Indomie ke Timur Tengah dan Afrika lewat Pinehill."]],
       who: ["Sudono Salim", "Anthony Salim"],
       context: "Salim menggabungkan bisnis mi instan dan makanan olahannya di bawah satu perusahaan. Indofood menjadi produsen mi instan terbesar di dunia.",
       date: "1990", sources: ["https://en.wikipedia.org/wiki/Sudono_Salim"],
@@ -834,6 +845,7 @@ window.TIMELINE = {
     },
     {
       title: "Skandal Bapindo (Eddy Tansil)", region: "indonesia", field: "bisnis",
+      effects: [["Eddy Tansil kabur dari LP Cipinang", "Terpidana kasus Bapindo itu kabur dua tahun setelah divonis."]],
       context: "Bank-bank negara di era Orde Baru sering menyalurkan kredit atas 'katebelece' pejabat. Kredit raksasa ke Eddy Tansil yang dibobol menjadi salah satu skandal perbankan terbesar sebelum krisis.",
       date: "1994", sources: ["https://katadata.co.id/ekonopedia/profil/6a300088c8dfd/profil-eddy-tansil-buronan-negara-sejak-1996"],
       facts: [
@@ -962,6 +974,7 @@ window.TIMELINE = {
     },
     {
       title: "Kian Gwan didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Oei Tiong Ham Concern disita negara", "Kerajaan bisnis yang tumbuh dari Kian Gwan akhirnya disita negara hampir seabad kemudian."]],
       who: ["Oei Tiong Ham"],
       context: "Di abad ke-19 perdagangan Hindia Belanda dikuasai perusahaan Eropa, sementara pedagang Tionghoa menjadi perantara. Kian Gwan di Semarang tumbuh dari perantara menjadi salah satu konglomerat pertama di Asia Tenggara yang menyaingi perusahaan Eropa, terutama lewat gula.",
       date: "1863", sources: ["https://en.wikipedia.org/wiki/Kian_Gwan"],
@@ -981,6 +994,7 @@ window.TIMELINE = {
     },
     {
       title: "Indomie pertama diproduksi", region: "indonesia", field: "bisnis",
+      effects: [["Indofood didirikan", "Setelah mengambil alih Indomie, Salim menyatukan bisnis mi instannya di Indofood."]],
       context: "Mi instan ditemukan di Jepang tahun 1958 dan masuk Indonesia awal 1970-an, saat tepung terigu mulai melimpah dari Bogasari. Indomie dari Sanmaru Food kemudian dibeli Salim dan menjadi merek mi instan terbesar dunia.",
       date: "1972-06", sources: ["https://en.wikipedia.org/wiki/Indomie", "https://tirto.id/berkat-om-liem-kita-semua-jadi-pelahap-indomie-cExq"],
       facts: [
@@ -1001,6 +1015,7 @@ window.TIMELINE = {
     },
     {
       title: "Toko Indomaret pertama dibuka", region: "indonesia", field: "bisnis",
+      effects: [["Alfa Minimart pertama dibuka", "Indomaret membuktikan pasar minimarket di Indonesia; jaringan Alfa menyusul sebagai pesaing utamanya."]],
       context: "Akhir 1980-an orang kota mulai berbelanja di toko modern. Salim membuka Indomaret untuk menyalurkan produk-produk Indofood, lalu menyebarkannya ke seluruh Indonesia.",
       date: "1988-06", sources: ["https://en.wikipedia.org/wiki/Indomaret"],
       facts: [
@@ -1042,6 +1057,7 @@ window.TIMELINE = {
     },
     {
       title: "Skandal cessie Bank Bali", region: "indonesia", field: "bisnis",
+      effects: [["Djoko Tjandra ditangkap", "Djoko Tjandra buron sejak 2009 setelah dihukum dalam kasus cessie Bank Bali."]],
       context: "Di tengah penyelamatan bank, tagihan Bank Bali kepada bank yang dikelola BPPN dicairkan lewat perantara yang terkait partai penguasa. Skandal ini mengguncang pemerintahan Habibie menjelang pemilu 1999.",
       date: "1999-01", sources: ["https://nasional.kontan.co.id/news/apa-itu-cessie-yang-sering-disebut-sebut-dalam-kasus-penangkapan-djoko-tjandra"],
       facts: [
@@ -1098,6 +1114,7 @@ window.TIMELINE = {
     },
     {
       title: "Gojek dan Tokopedia merger menjadi GoTo", region: "indonesia", field: "bisnis",
+      effects: [["IPO GoTo", "Perusahaan hasil merger melantai di BEI kurang dari setahun kemudian."]],
       context: "Dua startup terbesar Indonesia sama-sama butuh skala untuk bersaing dengan Grab dan Shopee dan untuk melantai di bursa. Penggabungan ini melahirkan grup teknologi terbesar di Indonesia.",
       date: "2021-05-17", sources: ["https://techcrunch.com/2021/05/16/gojek-and-tokopedia-merge-to-form-goto-group"],
       facts: [
@@ -1138,6 +1155,7 @@ window.TIMELINE = {
     },
     {
       title: "Bursa efek pertama dibuka di Batavia", region: "indonesia", field: "bisnis",
+      effects: [["Bursa Efek Jakarta diaktifkan kembali", "Bursa kolonial yang tutup karena perang dan nasionalisasi dihidupkan lagi oleh Orde Baru."]],
       context: "Perusahaan perkebunan dan tambang Belanda butuh modal, sementara investor di Hindia ingin memperdagangkan saham tanpa harus ke Amsterdam. Bursa ini sempat tutup karena dua perang dunia dan baru benar-benar hidup lagi pada 1977.",
       date: "1912-12", sources: ["https://en.wikipedia.org/wiki/Indonesia_Stock_Exchange"],
       facts: ["Didirikan pemerintah kolonial Belanda, terutama untuk saham perusahaan perkebunan.", "Sempat tutup saat Perang Dunia dan vakum total 1956 sampai 1977."]
@@ -1151,6 +1169,7 @@ window.TIMELINE = {
     },
     {
       title: "Bursa Efek Jakarta diaktifkan kembali", region: "indonesia", field: "bisnis",
+      effects: [["BEJ dan BES bergabung menjadi BEI", "Bursa Jakarta yang makin besar akhirnya menyatu dengan bursa Surabaya."]],
       who: ["Soeharto"],
       context: "Orde Baru ingin perusahaan menarik dana dari publik, bukan hanya dari bank dan pemerintah. Namun selama satu dekade hanya segelintir perusahaan yang melantai, sampai deregulasi 1987–1988.",
       date: "1977-08-10", sources: ["https://market.bisnis.com/read/20240811/192/1789837/jejak-semen-cibinong-smcb-menandai-47-tahun-pasar-modal-indonesia"],
@@ -1186,18 +1205,21 @@ window.TIMELINE = {
     },
     {
       title: "Tokopedia didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Gojek dan Tokopedia merger menjadi GoTo", "Tokopedia menjadi separuh dari GoTo."]],
       context: "Akses internet mulai meluas, tapi belanja daring masih jarang dan orang tidak percaya transaksi. Tokopedia berdiri sebagai pasar daring yang menjamin pembayaran, didanai awal oleh Indonusa milik Victor Fungkong.",
       date: "2009", sources: ["https://en.wikipedia.org/wiki/Tokopedia"],
       facts: ["Didirikan William Tanuwijaya dan Leontinus Alpha Edison.", "Tanggal 17 Agustus 2017 menerima investasi 1,1 miliar dolar AS dari Alibaba."]
     },
     {
       title: "Gojek didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Gojek dan Tokopedia merger menjadi GoTo", "Gojek menjadi separuh dari GoTo."]],
       context: "Ojek pangkalan adalah transportasi andalan kota yang macet tapi sulit dipesan. Gojek mulai dari layanan telepon, lalu meledak setelah meluncurkan aplikasi tahun 2015.",
       date: "2010", sources: ["https://en.wikipedia.org/wiki/GoTo_(Indonesian_company)"],
       facts: ["Dimulai Nadiem Makarim sebagai call center ojek; aplikasinya baru meluncur 2015.", "Nadiem kemudian jadi Mendikbud (2019)."]
     },
     {
       title: "Bukalapak didirikan", region: "indonesia", field: "bisnis",
+      effects: [["IPO Bukalapak", "Sebelas tahun setelah berdiri, Bukalapak menjadi unicorn pertama yang melantai di BEI."]],
       context: "Akses internet mulai meluas dan pedagang kecil butuh tempat berjualan daring. Bukalapak lahir sebagai pasar daring untuk UMKM dan kelak didukung Emtek.",
       date: "2010", sources: ["https://en.wikipedia.org/wiki/Bukalapak"],
       facts: ["Didirikan Achmad Zaky, Nugroho Heru Cahyono, dan Fajrin Rasyid di sebuah kamar kos, sebagai marketplace untuk UMKM."]
@@ -1227,6 +1249,7 @@ window.TIMELINE = {
     },
     {
       title: "Mochtar Riady memimpin BCA", region: "indonesia", field: "bisnis",
+      effects: [["Mochtar Riady keluar dari BCA", "Setelah 16 tahun membesarkan BCA, Mochtar memilih fokus ke banknya sendiri."]],
       who: ["Mochtar Riady", "Sudono Salim"],
       context: "Liem Sioe Liong punya bank tapi butuh bankir profesional untuk membesarkannya. Mochtar Riady, yang sudah sukses di Panin, menjadikan BCA bank swasta terbesar dalam 15 tahun.",
       date: "1975", sources: ["https://insight.kontan.co.id/news/mochtar-riady-ada-teman-teman-menantang-saya-1"],
@@ -1247,6 +1270,7 @@ window.TIMELINE = {
     },
     {
       title: "Mochtar Riady membeli Bank Perniagaan Indonesia", region: "indonesia", field: "bisnis",
+      effects: [["Lippo Bank lahir", "Bank Perniagaan menjadi inti Lippo Bank."]],
       who: ["Mochtar Riady"],
       context: "Sambil memimpin BCA, Mochtar Riady mulai membangun bank miliknya sendiri. Bank ini kemudian digabung menjadi Lippo Bank, cikal bakal Grup Lippo.",
       date: "1981", sources: ["https://insight.kontan.co.id/news/mochtar-riady-ada-teman-teman-menantang-saya-1"],
@@ -1275,6 +1299,7 @@ window.TIMELINE = {
     },
     {
       title: "Keluarga Soeryadjaya melepas Astra", region: "indonesia", field: "bisnis",
+      effects: [["Cycle & Carriage menguasai Astra", "Para pemilik baru Astra ikut terpukul krisis 1998, dan saham mereka berakhir di BPPN."]],
       who: ["William Soeryadjaya", "Edwin Soeryadjaya", "Prajogo Pangestu"],
       context: "Bank Summa milik putra William Soeryadjaya terlilit kredit macet. Untuk menanggung utangnya, keluarga itu menjual saham Astra, perusahaan yang mereka bangun.",
       date: "1992", sources: ["https://en.wikipedia.org/wiki/William_Soeryadjaya", "https://www.viva.co.id/arsip/141400-lepanya-astra-dari-om-willem?page=all"],
@@ -1295,6 +1320,7 @@ window.TIMELINE = {
     },
     {
       title: "Trans TV mengudara resmi", region: "indonesia", field: "bisnis",
+      effects: [["CT Corp membeli detik.com", "Setelah televisi, Chairul Tanjung memperluas medianya ke portal berita daring."]],
       who: ["Chairul Tanjung"],
       context: "Era Reformasi membuka izin siaran untuk pemain baru. Chairul Tanjung masuk ke media lewat Trans TV, yang kemudian membesar menjadi Trans Media.",
       date: "2001-12-15", sources: ["https://en.wikipedia.org/wiki/Trans_TV"],
@@ -1305,6 +1331,7 @@ window.TIMELINE = {
     },
     {
       title: "Bakrie membeli Kaltim Prima Coal", region: "indonesia", field: "bisnis",
+      effects: [["Bakrie dan Rothschild membentuk Bumi plc", "KPC milik Bumi Resources menjadi aset utama yang ditawarkan kepada Rothschild."]],
       who: ["Aburizal Bakrie"],
       context: "Harga batu bara mulai naik karena permintaan Tiongkok. Grup Bakrie membeli tambang besar di Kalimantan Timur dari BP dan Rio Tinto, yang menjadi pondasi Bumi Resources.",
       date: "2003-07-21", sources: ["https://www.petromindo.com/news/article/press-release-bp-completes-sale-of-kpc-stake-to-bumi-resources"],
@@ -1364,6 +1391,7 @@ window.TIMELINE = {
     },
     {
       title: "IPO Barito Renewables (BREN)", region: "indonesia", field: "bisnis",
+      effects: [["Prajogo Pangestu jadi orang terkaya Indonesia", "Harga saham BREN melonjak berlipat-lipat setelah IPO dan mendongkrak kekayaan Prajogo."]],
       who: ["Prajogo Pangestu"],
       context: "Energi panas bumi Indonesia termasuk terbesar dunia. Saham BREN milik Prajogo Pangestu naik berkali lipat setelah IPO, mengantar Prajogo menjadi orang terkaya Indonesia.",
       date: "2023-10-09", sources: ["https://market.bisnis.com/read/20231002/192/1699975/bren-pasang-harga-ipo-rp780-per-saham-potensi-raup-dana-rp31-triliun", "https://www.kompas.id/baca/english/2023/10/09/en-saham-bren-rajai-sektor-energi-terbarukan-di-bursa"],
@@ -1413,6 +1441,7 @@ window.TIMELINE = {
     },
     {
       title: "Rajawali didirikan", region: "indonesia", field: "bisnis",
+      effects: [["RCTI, TV swasta pertama, diresmikan", "Rajawali milik Peter Sondakh termasuk pendiri RCTI."], ["Bentoel dijual ke British American Tobacco", "Rajawali membeli Bentoel yang terpuruk, membenahinya, lalu menjualnya."]],
       who: ["Peter Sondakh"],
       context: "Peter Sondakh membangun Rajawali di era ketika izin dan kedekatan dengan pemerintah menentukan bisnis. Grup ini dikenal lihai membeli perusahaan, membesarkannya, lalu menjual dengan untung, seperti Bentoel.",
       date: "1984", sources: ["https://en.wikipedia.org/wiki/Rajawali_Corpora"],
@@ -1461,6 +1490,7 @@ window.TIMELINE = {
     },
     {
       title: "Gelembung South Sea pecah", region: "eropa", field: "ekonomi",
+      effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith mengkritik monopoli dagang dan perusahaan saham gabungan, termasuk South Sea Company."]],
       context: "Inggris ingin mengurangi utang perangnya dengan menukarnya menjadi saham perusahaan dagang. Janji keuntungan dari perdagangan dengan Amerika Selatan memicu demam saham yang melibatkan bangsawan sampai rakyat biasa.",
       date: "1720-09", approx: true, sources: ["https://en.wikipedia.org/wiki/South_Sea_Company"],
       facts: [
@@ -1471,6 +1501,7 @@ window.TIMELINE = {
     },
     {
       title: "Adam Smith menerbitkan The Wealth of Nations", region: "eropa", field: "ekonomi",
+      effects: [["Undang-Undang Agraria 1870", "Gagasan pasar bebas ala Smith menjadi pegangan kaum liberal Belanda yang mengakhiri monopoli negara."]],
       context: "Saat itu negara-negara Eropa percaya kekayaan berarti menumpuk emas dan membatasi impor (merkantilisme). Smith berargumen bahwa pasar bebas dan pembagian kerja yang membuat bangsa kaya, gagasan yang menjadi dasar ilmu ekonomi modern.",
       date: "1776-03-09", sources: ["https://en.wikipedia.org/wiki/The_Wealth_of_Nations"],
       facts: [
@@ -1481,6 +1512,7 @@ window.TIMELINE = {
     },
     {
       title: "Bank sentral Amerika (The Fed) dibentuk", region: "amerika", field: "ekonomi",
+      effects: [["Crash Wall Street dan awal Depresi Besar", "The Fed menaikkan bunga pada 1928–1929 lalu gagal menyelamatkan ribuan bank yang runtuh."]],
       context: "Amerika berkali-kali dilanda kepanikan bank karena tidak punya bank sentral yang bisa meminjamkan uang darurat. The Fed dibentuk sebagai 'penolong terakhir', dan kini keputusannya menggerakkan pasar seluruh dunia.",
       date: "1913-12-23", sources: ["https://en.wikipedia.org/wiki/Federal_Reserve_Act"],
       facts: [
@@ -1656,6 +1688,7 @@ window.TIMELINE = {
         "Bagi Indonesia ini durian runtuh: pendapatan minyak membiayai sekolah Inpres, puskesmas, dan swasembada beras."
       ],
       effects: [
+        ["Medco didirikan", "Bonanza minyak membuka peluang bagi kontraktor pengeboran milik orang Indonesia."],
         ["Indonesia swasembada beras", "Uang minyak membiayai irigasi, pupuk bersubsidi, dan program Bimas."],
         ["Krisis utang Pertamina", "Banjir uang minyak membuat Pertamina berutang dan berekspansi tanpa kendali."],
         ["Devaluasi Kenop 15", "Rupiah yang ditopang dolar minyak membuat ekspor non-migas kalah bersaing."],
@@ -1774,6 +1807,7 @@ window.TIMELINE = {
     },
     {
       title: "Black Wednesday dan George Soros", region: "eropa", field: "ekonomi",
+      effects: [["Euro diluncurkan", "Inggris keluar dari mekanisme kurs Eropa dan tidak pernah memakai euro."]],
       context: "Inggris mematok pound ke mark Jerman, sementara Jerman menaikkan bunga untuk membiayai reunifikasi. Spekulan bertaruh Inggris tak akan sanggup bertahan, dan mereka benar.",
       date: "1992-09-16", sources: ["https://en.wikipedia.org/wiki/Black_Wednesday"],
       facts: [
@@ -1854,6 +1888,7 @@ window.TIMELINE = {
         "Badan ini dibubarkan Februari 2004; penjualan aset murah dan SKL bagi obligor masih jadi perkara sampai kini."
       ],
       effects: [
+        ["Bos Texmaco ditangkap saat hendak kabur", "Utang Texmaco dari era krisis yang ditangani BPPN masih ditagih negara puluhan tahun kemudian."],
         ["Kerusuhan Mei 1998 dan BCA diambil alih negara", "Saat rush menimpa BCA, bank itu diambil alih lewat BPPN."],
         ["Cycle & Carriage menguasai Astra", "BPPN melepas saham Astra yang disita dari para debitur."],
         ["Skandal cessie Bank Bali", "Tagihan Bank Bali ke bank-bank yang dikelola BPPN dicairkan lewat makelar, berujung skandal."],
@@ -1896,6 +1931,7 @@ window.TIMELINE = {
     },
     {
       title: "Gelembung dot-com pecah", region: "amerika", field: "ekonomi",
+      effects: [["Lehman Brothers bangkrut", "The Fed memangkas bunga setelah dot-com pecah, ikut memicu gelembung perumahan."]],
       context: "Internet baru menyebar dan investor membayar mahal saham perusahaan yang bahkan belum untung. Bunga yang naik dan laba yang tak kunjung datang memecahkan gelembung itu.",
       date: "2000-03-10", sources: ["https://en.wikipedia.org/wiki/Dot-com_bubble"],
       note: "Nasdaq di puncak",
@@ -3234,6 +3270,7 @@ window.TIMELINE = {
         "Ia memangkas subsidi BBM pada November 2014 dan mengalihkan dananya ke infrastruktur."
       ],
       effects: [
+        ["UU Ibu Kota Negara disahkan", "Pemindahan ibu kota menjadi proyek terbesar Jokowi di periode keduanya."],
         ["Tax amnesty Indonesia", "Pemerintahan Jokowi butuh penerimaan pajak untuk membiayai infrastruktur."],
         ["Indonesia ambil alih 51% saham Freeport", "Pemerintah memaksa divestasi lewat izin ekspor konsentrat."],
         ["UU Cipta Kerja disahkan", "Periode kedua Jokowi memprioritaskan kemudahan investasi."]
@@ -3389,10 +3426,12 @@ window.TIMELINE = {
         "Dibangun Gudang Garam lewat PT Surya Dhoho Investama dengan investasi sekitar Rp13 triliun; penerbangan komersial pertama dari Soekarno-Hatta oleh Citilink.",
         "Bandara ini sempat berhenti beroperasi, lalu kembali melayani penerbangan pada November 2025."
       ]
-    }
+    },
+
   ],
 
   places: {
+
     "Tempo Scan Pacific melantai di bursa": [-6.224, 106.809, "Bursa Efek Jakarta"],
     "Triputra Group didirikan": [-6.175, 106.827, "Jakarta"],
     "Partai Gerindra didirikan": [-6.175, 106.827, "Jakarta"],
