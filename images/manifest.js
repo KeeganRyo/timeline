@@ -287,5 +287,485 @@ window.IMAGES = {
   "artist": "Pablo Bila",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Mochtar_Riady%2C_2019_%28cropped%29.jpg"
+ },
+ "Soeharto": {
+  "src": "images/soeharto.jpg",
+  "artist": "State Secretariat of the Republic of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:President_Suharto,_1993.jpg"
+ },
+ "Ciputra": {
+  "src": "images/ciputra.jpg",
+  "artist": "Ministry of Youth and Sport of the Republic of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Chairman_of_Jaya_Raya_Foundation,_Ciputra_in_the_inauguration_of_the_PB_Jaya_Raya_Sports_Building_(2016).jpg"
+ },
+ "Eddy Kusnadi Sariaatmadja": {
+  "src": "images/eddy-kusnadi-sariaatmadja.jpg",
+  "artist": "Department of Foreign Affairs and Trade",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eddy_Kusnadi_Sariaatmadja.jpg"
+ },
+ "Supersemar": {
+  "src": "images/supersemar.jpg",
+  "artist": "davidelit",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Supersemar_I.JPG"
+ },
+ "Soeharto dilantik sebagai Presiden penuh": {
+  "src": "images/soeharto-dilantik-sebagai-presiden-penuh.jpg",
+  "artist": "Pusat Sejarah dan Tradisi ABRI Markas Besar Angkatan Bersenjata Republik Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Suharto_1978.jpg"
+ },
+ "HM Sampoerna didirikan": {
+  "src": "images/hm-sampoerna-didirikan.jpg",
+  "artist": "consigliere ivan from Bontang, Indonesia",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:House_of_Sampoerna_Mei_2015.jpg"
+ },
+ "Para Group didirikan": {
+  "src": "images/para-group-didirikan.jpg",
+  "artist": "Medelam",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Menara_Bank_Mega_Jakarta.jpg"
+ },
+ "Sampoerna dijual ke Philip Morris": {
+  "src": "images/sampoerna-dijual-ke-philip-morris.jpg",
+  "artist": "SimonDes",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PM_Lausanne.jpg"
+ },
+ "IPO Adaro Energy": {
+  "src": "images/ipo-adaro-energy.jpg",
+  "artist": "Ahdyt",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:AlamTri_logo.webp"
+ },
+ "Sjamsul Nursalim jadi tersangka BLBI": {
+  "src": "images/sjamsul-nursalim-jadi-tersangka-blbi.jpg",
+  "artist": "Gunkarta",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:KPK_Logo.svg"
+ },
+ "VOC bangkrut dan dibubarkan": {
+  "src": "images/voc-bangkrut-dan-dibubarkan.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Collectie_NMvWereldculturen,_TM-60036462,_Foto,_%27De_Kali_Besar_Zuid_in_de_Chinese_wijk_van_Batavia%27,_fotograaf_onbekend,_1925-1938.jpg"
+ },
+ "Suap perizinan Meikarta": {
+  "src": "images/suap-perizinan-meikarta.jpg",
+  "artist": "Rudiwaka",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Meikarta_Tower_Distrik_1.jpg"
+ },
+ "IPO GoTo": {
+  "src": "images/ipo-goto.jpg",
+  "artist": "™/®GoTo Group",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:GoTo_Logo.png"
+ },
+ "Danantara diluncurkan": {
+  "src": "images/danantara-diluncurkan.jpg",
+  "artist": "Medelam",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wisma_Danantara_Indonesia_(2025)_01.jpg"
+ },
+ "Mochtar Riady memimpin BCA": {
+  "src": "images/mochtar-riady-memimpin-bca.jpg",
+  "artist": "Pablo Bila",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mochtar_Riady,_2019_(cropped).jpg"
+ },
+ "Mochtar Riady membeli Bank Perniagaan Indonesia": {
+  "src": "images/mochtar-riady-membeli-bank-perniagaan-indonesia.jpg",
+  "artist": "Lippo Group",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo-lippo.svg"
+ },
+ "Mochtar Riady keluar dari BCA": {
+  "src": "images/mochtar-riady-keluar-dari-bca.jpg",
+  "artist": "Pablo Bila",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mochtar_Riady,_2019_(cropped).jpg"
+ },
+ "Cycle & Carriage menguasai Astra": {
+  "src": "images/cycle-carriage-menguasai-astra.jpg",
+  "artist": "Jardine_House.jpg: Ohconfucius\nderivative work: Niklem",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Jardine_House-2.jpg"
+ },
+ "Bakrie dan Rothschild membentuk Bumi plc": {
+  "src": "images/bakrie-dan-rothschild-membentuk-bumi-plc.jpg",
+  "artist": "Lyg 2001",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nat_Rothschild.jpg"
+ },
+ "Indofood membeli Pinehill": {
+  "src": "images/indofood-membeli-pinehill.jpg",
+  "artist": "Indofood",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Indomie_Logo.png"
+ },
+ "Emtek didirikan": {
+  "src": "images/emtek-didirikan.jpg",
+  "artist": "Firzafp",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SCTV_Tower,_Senayan_City_-_Jakarta.jpg"
+ },
+ "Bentoel dijual ke British American Tobacco": {
+  "src": "images/bentoel-dijual-ke-british-american-tobacco.jpg",
+  "artist": "H005",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:British_American_Tobacco_Headquarters.jpg"
+ },
+ "Gelembung tulip pecah di Belanda": {
+  "src": "images/gelembung-tulip-pecah-di-belanda.jpg",
+  "artist": "Jan Brueghel the Younger",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jan_Brueghel_the_Younger,_Satire_on_Tulip_Mania,_c._1640.jpg"
+ },
+ "Gelembung South Sea pecah": {
+  "src": "images/gelembung-south-sea-pecah.jpg",
+  "artist": "MostEpic",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arms_of_the_South_Sea_Company.svg"
+ },
+ "Adam Smith menerbitkan The Wealth of Nations": {
+  "src": "images/adam-smith-menerbitkan-the-wealth-of-nations.jpg",
+  "artist": "Gerhard Streminger",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Wealth_of_Nations.jpg"
+ },
+ "Bank sentral Amerika (The Fed) dibentuk": {
+  "src": "images/bank-sentral-amerika-the-fed-dibentuk.jpg",
+  "artist": "U.S. Government",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Reserve_System.svg"
+ },
+ "Crash Wall Street dan awal Depresi Besar": {
+  "src": "images/crash-wall-street-dan-awal-depresi-besar.jpg",
+  "artist": "US-gov",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Crowd_outside_nyse.jpg"
+ },
+ "Malaise melanda Hindia Belanda": {
+  "src": "images/malaise-melanda-hindia-belanda.jpg",
+  "artist": "Unknown authorUnknown author or not provided",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone,_02-1931_-_NARA_-_541927.jpg"
+ },
+ "New Deal Roosevelt": {
+  "src": "images/new-deal-roosevelt.jpg",
+  "artist": "LordHarris at English Wikipedia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:New_Deal_collage.jpg"
+ },
+ "Konferensi Bretton Woods": {
+  "src": "images/konferensi-bretton-woods.jpg",
+  "artist": "rickpilot_2000 from Hooksett, USA",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mt._Washington_Hotel.jpg"
+ },
+ "Nasionalisasi perusahaan Belanda": {
+  "src": "images/nasionalisasi-perusahaan-belanda.jpg",
+  "artist": "Germenfer",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:House_Flag_of_the_Royal_Packet_Navigation_Company_(KPM).svg"
+ },
+ "UU Penanaman Modal Asing 1967": {
+  "src": "images/uu-penanaman-modal-asing-1967.jpg",
+  "artist": "Rob C. Croes / Anefo",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Widjojo_Nitisastro_(1977).jpg"
+ },
+ "Kontrak Karya Freeport": {
+  "src": "images/kontrak-karya-freeport.jpg",
+  "artist": "Alfindra Primaldhi",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grasberg_mine.jpg"
+ },
+ "OPEC didirikan": {
+  "src": "images/opec-didirikan.jpg",
+  "artist": "Zscout370",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_OPEC.svg"
+ },
+ "Nixon menghentikan konversi dolar ke emas": {
+  "src": "images/nixon-menghentikan-konversi-dolar-ke-emas.jpg",
+  "artist": "Oliver F. Atkins",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nixon_30-0316a.jpg"
+ },
+ "Embargo minyak 1973": {
+  "src": "images/embargo-minyak-1973.jpg",
+  "artist": "Isochrone",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:West_Texas_Intermediate_oil_prices_1950%E2%80%932000_(with_1973_highlight).svg"
+ },
+ "Peristiwa Malari": {
+  "src": "images/peristiwa-malari.jpg",
+  "artist": "Information Ministry, Republic of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:MalariRiotsJakarta1.jpg"
+ },
+ "Deng Xiaoping membuka ekonomi Tiongkok": {
+  "src": "images/deng-xiaoping-membuka-ekonomi-tiongkok.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Deng_Xiaoping_at_the_arrival_ceremony_for_the_Vice_Premier_of_China_(cropped).jpg"
+ },
+ "Devaluasi Kenop 15": {
+  "src": "images/devaluasi-kenop-15.jpg",
+  "artist": "Rob C. Croes / Anefo",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Widjojo_Nitisastro_(1977).jpg"
+ },
+ "Volcker menaikkan suku bunga": {
+  "src": "images/volcker-menaikkan-suku-bunga.jpg",
+  "artist": "Universitätsarchiv St.Gallen (HSG)",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Paul_A._Volcker_(James_D._Wolfensohn)_am_19._Symposium_1989-HSGH_022-000765_(cropped)_(2).jpg"
+ },
+ "Harga minyak anjlok 1986": {
+  "src": "images/harga-minyak-anjlok-1986.jpg",
+  "artist": "Macrotrends",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Crude-oil-price-history-chart-2022.webp"
+ },
+ "Black Monday": {
+  "src": "images/black-monday.jpg",
+  "artist": "Mark Carlson, US Federal Reserve Board of Governors",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:S%26P_500_index_around_the_time_of_the_crash.png"
+ },
+ "Runtuhnya Uni Soviet": {
+  "src": "images/runtuhnya-uni-soviet.jpg",
+  "artist": "Special:Contributions/Saul ip. Derivative work by Σ (talk)",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Map_of_USSR_with_SSR_names.svg"
+ },
+ "Black Wednesday dan George Soros": {
+  "src": "images/black-wednesday-dan-george-soros.jpg",
+  "artist": "Aris Oikonomou / European Commission",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:George_Soros,_Founder_and_Chairman_of_the_Open_Society_Foundations,_visits_the_EC_(3x4_cropped).jpg"
+ },
+ "WTO berdiri": {
+  "src": "images/wto-berdiri.jpg",
+  "artist": "BlankMap-World6.svg: Happenstance et al / derivative work: Danlaycock",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:WTO_members_and_observers.svg"
+ },
+ "Krisis Asia dimulai di Thailand": {
+  "src": "images/krisis-asia-dimulai-di-thailand.jpg",
+  "artist": "Original: Max Roser, Low vision version: Angkun-ane",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Asienkrise-accessible.svg"
+ },
+ "Soeharto menandatangani kesepakatan IMF": {
+  "src": "images/soeharto-menandatangani-kesepakatan-imf.jpg",
+  "artist": "Rama",
+  "license": "CC BY-SA 2.0 fr",
+  "page": "https://commons.wikimedia.org/wiki/File:Michel_Camdessus-IMG_3655.jpg"
+ },
+ "G20 dibentuk": {
+  "src": "images/g20-dibentuk.jpg",
+  "artist": "Dati Bendo / European Communities, 2025 / EC - Audiovisual Service",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2025_G20_Johannesburg_summit_Family_Photo.jpg"
+ },
+ "Gelembung dot-com pecah": {
+  "src": "images/gelembung-dot-com-pecah.jpg",
+  "artist": "Lalala666 at English Wikipedia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nasdaq_Composite_dot-com_bubble.svg"
+ },
+ "Lehman Brothers bangkrut": {
+  "src": "images/lehman-brothers-bangkrut.jpg",
+  "artist": "David Shankbone",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lehman_Brothers_Times_Square_by_David_Shankbone.jpg"
+ },
+ "G20 menjadi KTT kepala negara": {
+  "src": "images/g20-menjadi-ktt-kepala-negara.jpg",
+  "artist": "No mention",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cumbre_de_Washington.jpg"
+ },
+ "Krisis utang Yunani": {
+  "src": "images/krisis-utang-yunani.jpg",
+  "artist": "G1B71",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Greek_government_bond_yields.svg"
+ },
+ "Taper tantrum": {
+  "src": "images/taper-tantrum.jpg",
+  "artist": "United States Federal Reserve",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ben_Bernanke_official_portrait.jpg"
+ },
+ "Tax amnesty Indonesia": {
+  "src": "images/tax-amnesty-indonesia.jpg",
+  "artist": "Kementerian Keuangan Republik Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sri_Mulyani,_Menteri_Keuangan_(2021).jpg"
+ },
+ "Larangan ekspor bijih nikel": {
+  "src": "images/larangan-ekspor-bijih-nikel.jpg",
+  "artist": "Famhar1968",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_part_of_nickel_industry_in_Kolaka,_South_East_Sulawesi_Province.jpg"
+ },
+ "WHO menyatakan pandemi COVID-19": {
+  "src": "images/who-menyatakan-pandemi-covid-19.jpg",
+  "artist": "Gustavo Basso",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Covid-19_SP_-_UTI_V._Nova_Cachoeirinha.jpg"
+ },
+ "Indonesia resmi resesi": {
+  "src": "images/indonesia-resmi-resesi.jpg",
+  "artist": "Official Website of West Sumatra Indonesia's Province",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pelaksanaan_Tes_Swab_di_Badan_Keuangan_Daerah_Sumbar.jpg"
+ },
+ "Rusia menginvasi Ukraina": {
+  "src": "images/rusia-menginvasi-ukraina.jpg",
+  "artist": "Viewsridge",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2022_Russian_invasion_of_Ukraine.svg"
+ },
+ "The Fed menaikkan bunga tercepat dalam 40 tahun": {
+  "src": "images/the-fed-menaikkan-bunga-tercepat-dalam-40-tahun.jpg",
+  "artist": "Federalreserve",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jerome_H._Powell,_Federal_Reserve_Chair_(cropped).jpg"
+ },
+ "KTT G20 Bali": {
+  "src": "images/ktt-g20-bali.jpg",
+  "artist": "G20 Indonesia Committee",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:G20_Indonesia_2022_logo.svg"
+ },
+ "Silicon Valley Bank runtuh": {
+  "src": "images/silicon-valley-bank-runtuh.jpg",
+  "artist": "Minh Nguyen",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:3003_West_Tasman_Drive_entrance_2,_Santa_Clara,_California.jpg"
+ },
+ "Tarif 'Liberation Day' Trump": {
+  "src": "images/tarif-liberation-day-trump.jpg",
+  "artist": "The White House",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:President_Trump_Participates_in_the_Make_America_Wealthy_Again_Event_(cropped).png"
+ },
+ "Hiperinflasi Jerman": {
+  "src": "images/hiperinflasi-jerman.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY-SA 3.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R1215-506,_Berlin,_Reichsbank,_Geldauflieferungsstelle.jpg"
+ },
+ "Program Benteng": {
+  "src": "images/program-benteng.jpg",
+  "artist": "Korsps Cacad Veteran Republik Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Soemitro_Djojohadikusumo,_Menneg_Riset_-_Anggota_Kabinet_Pembangunan_II.jpg"
+ },
+ "Bank Indonesia berdiri": {
+  "src": "images/bank-indonesia-berdiri.jpg",
+  "artist": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Museum-Bank-Indonesia-02.jpg"
+ },
+ "Kudeta Park Chung-hee dan lahirnya chaebol": {
+  "src": "images/kudeta-park-chung-hee-dan-lahirnya-chaebol.jpg",
+  "artist": "Korea.net / Korean Culture and Information Service",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Park_Chung_Hee_(%EB%B0%95%EC%A0%95%ED%9D%AC)_Presidential_Portrait_(cropped).jpg"
+ },
+ "Temasek didirikan": {
+  "src": "images/temasek-didirikan.jpg",
+  "artist": "Terence Ong",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Atrium_@_Orchard.JPG"
+ },
+ "Revolusi Iran dan guncangan minyak kedua": {
+  "src": "images/revolusi-iran-dan-guncangan-minyak-kedua.jpg",
+  "artist": "U.S. Energy Information Administration",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Top_Oil_Producing_Countries.png"
+ },
+ "Malaysia menolak IMF dan mematok ringgit": {
+  "src": "images/malaysia-menolak-imf-dan-mematok-ringgit.jpg",
+  "artist": "kremlin.ru",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mahathir_Mohamad_13112018_(cropped).jpg"
+ },
+ "Argentina gagal bayar utang": {
+  "src": "images/argentina-gagal-bayar-utang.jpg",
+  "artist": "Max Roser",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Argentinienkrise.svg"
+ },
+ "Hiperinflasi Zimbabwe": {
+  "src": "images/hiperinflasi-zimbabwe.jpg",
+  "artist": "en:User:Discott",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Zimbabwe_Hyperinflation_2008_notes.jpg"
+ },
+ "Bank-bank Islandia runtuh": {
+  "src": "images/bank-bank-islandia-runtuh.jpg",
+  "artist": "Johannes Jansson",
+  "license": "CC BY 2.5 dk",
+  "page": "https://commons.wikimedia.org/wiki/File:Geir_H._Haarde_statsminister_Island_pa_pressmote_under_Nordiska_radets_session_i_Helsingfors_2008-10-27_(1).jpg"
+ },
+ "Tiongkok menyalip Jepang": {
+  "src": "images/tiongkok-menyalip-jepang.jpg",
+  "artist": "King of Hearts",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_panorama.jpg"
+ },
+ "Evergrande gagal bayar": {
+  "src": "images/evergrande-gagal-bayar.jpg",
+  "artist": "CRCHF",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Evergrande_Center.jpg"
+ },
+ "Javier Milei menang pemilu Argentina": {
+  "src": "images/javier-milei-menang-pemilu-argentina.jpg",
+  "artist": "The White House",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Javier_Milei_in_pull-aside_meeting_at_the_United_Nations_Headquarters_(3x4_cropped).jpg"
+ },
+ "LPS mulai menjamin simpanan": {
+  "src": "images/lps-mulai-menjamin-simpanan.jpg",
+  "artist": "This vector image includes elements that have been taken or adapted from this file:",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_Lembaga_Penjamin_Simpanan_(2018).svg"
+ },
+ "Indonesia melunasi utang IMF": {
+  "src": "images/indonesia-melunasi-utang-imf.jpg",
+  "artist": "US Dept of Treasury. Note that while the IMF is independent, at its creation in 1945 it asked the US DoT to create the l",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:IMF-Seal_ENG_RGB.svg"
+ },
+ "BEJ dan BES bergabung menjadi BEI": {
+  "src": "images/bej-dan-bes-bergabung-menjadi-bei.jpg",
+  "artist": "IDX",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo-idx.png"
+ },
+ "OJK dibentuk": {
+  "src": "images/ojk-dibentuk.jpg",
+  "artist": "Baaqii",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:OJK.jpg"
+ },
+ "Larangan ekspor batu bara sebulan": {
+  "src": "images/larangan-ekspor-batu-bara-sebulan.jpg",
+  "artist": "Ember",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Indonesia%27s_coal_production_has_reached_record_highs_for_three_consecutive_years.svg"
  }
 };
