@@ -917,5 +917,389 @@ window.IMAGES = {
   "artist": "Ministry of Finance, Indonesia",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Ministry_of_Finance_of_the_Republic_of_Indonesia.svg"
+ },
+ "Pertempuran Gaugamela": {
+  "src": "images/pertempuran-gaugamela.jpg",
+  "artist": "Pietro da Cortona",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pietro_da_Cortona_-_Battle_of_Alexander_versus_Darius_-_Google_Art_Project.jpg"
+ },
+ "Caesar menyeberangi Sungai Rubicon": {
+  "src": "images/caesar-menyeberangi-sungai-rubicon.jpg",
+  "artist": "Jacob Abbott",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Crossing_the_Rubicon.jpg"
+ },
+ "Augustus menjadi kaisar pertama Romawi": {
+  "src": "images/augustus-menjadi-kaisar-pertama-romawi.jpg",
+  "artist": "Justin Benttinen",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Augustus_of_Prima_Porta.jpg"
+ },
+ "Temujin dinobatkan menjadi Genghis Khan": {
+  "src": "images/temujin-dinobatkan-menjadi-genghis-khan.jpg",
+  "artist": "Vaiz Ha",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Genghis_Khan_Equestrian_Statue,_photo_by_Vaiz_Ha.jpg"
+ },
+ "Pasukan Mongol menyerbu Jawa": {
+  "src": "images/pasukan-mongol-menyerbu-jawa.jpg",
+  "artist": "Akinneyfluorse",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mongol_invasion_of_java_(map).png"
+ },
+ "Revolusi Prancis": {
+  "src": "images/revolusi-prancis.jpg",
+  "artist": "Unidentified painter",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Prise_de_la_Bastille.jpg"
+ },
+ "Daendels menjadi Gubernur Jenderal Hindia Belanda": {
+  "src": "images/daendels-menjadi-gubernur-jenderal-hindia-belanda.jpg",
+  "artist": "Raden Sarief Bastaman Saleh",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Posthuum_portret_van_Herman_Willem_Daendels_(1762-1818)._Gouverneur-generaal_(1808-10)_Rijksmuseum_SK-A-3790.jpeg"
+ },
+ "Inggris merebut Jawa": {
+  "src": "images/inggris-merebut-jawa.jpg",
+  "artist": "George Francis Joseph",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:George_Francis_Joseph_-_Sir_Thomas_Stamford_Bingley_Raffles.jpg"
+ },
+ "Pertempuran Waterloo": {
+  "src": "images/pertempuran-waterloo.jpg",
+  "artist": "William Sadler",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Waterloo_1815.PNG"
+ },
+ "Hindia Belanda dikembalikan ke Belanda": {
+  "src": "images/hindia-belanda-dikembalikan-ke-belanda.jpg",
+  "artist": "Cornelis Kruseman",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Godart_Alexander_Gerard_Philip_Baron_van_der_Capellen_(1778-1848)._Gouverneur-generaal_(1816-26)_Rijksmuseum_SK-A-3795.jpeg"
+ },
+ "Standard Oil didirikan": {
+  "src": "images/standard-oil-didirikan.jpg",
+  "artist": "Gryffindor",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:26_Broadway_004.JPG"
+ },
+ "Politik Etis": {
+  "src": "images/politik-etis.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Deventer,_C._Th_van.jpg"
+ },
+ "Budi Utomo didirikan": {
+  "src": "images/budi-utomo-didirikan.jpg",
+  "artist": "ColdCuzAC",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Budi_Utomo.png"
+ },
+ "Perang Dunia I pecah": {
+  "src": "images/perang-dunia-i-pecah.jpg",
+  "artist": "Collection DocAnciens/docpix.fr",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bataille_de_Verdun_1916.jpg"
+ },
+ "Tragedi Ludlow": {
+  "src": "images/tragedi-ludlow.jpg",
+  "artist": "Bain News Service",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_Ludlow_restored.jpg"
+ },
+ "Revolusi Bolshevik di Rusia": {
+  "src": "images/revolusi-bolshevik-di-rusia.jpg",
+  "artist": "Pyotr Novitsky",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:After_the_capture_of_the_Winter_Palace_26_October_1917.jpg"
+ },
+ "Perjanjian Versailles": {
+  "src": "images/perjanjian-versailles.jpg",
+  "artist": "David Lloyd George, Woodrow Wilson and Georges Clemenceau",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Treaty_of_Versailles,_English_version.jpg"
+ },
+ "Sumpah Pemuda": {
+  "src": "images/sumpah-pemuda.jpg",
+  "artist": "Sania Amalia",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Youthpledge.jpg"
+ },
+ "Hitler menjadi Kanselir Jerman": {
+  "src": "images/hitler-menjadi-kanselir-jerman.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hitler_as_young_man.jpg"
+ },
+ "Perang Dunia II pecah di Eropa": {
+  "src": "images/perang-dunia-ii-pecah-di-eropa.jpg",
+  "artist": "Ai6z83xl3g",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Poland.png"
+ },
+ "Embargo minyak Amerika terhadap Jepang": {
+  "src": "images/embargo-minyak-amerika-terhadap-jepang.jpg",
+  "artist": "Harris & Ewing, photographer",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:HULL,_CORDELL._HONORABLE_LCCN2016862713_(cropped)(2).jpg"
+ },
+ "Serangan Pearl Harbor": {
+  "src": "images/serangan-pearl-harbor.jpg",
+  "artist": "Imperial Japanese Navy",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Attack_on_Pearl_Harbor_Japanese_planes_view.jpg"
+ },
+ "Bom atom Hiroshima dan Nagasaki": {
+  "src": "images/bom-atom-hiroshima-dan-nagasaki.jpg",
+  "artist": "George R. Caron / Charles Levy",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Atomic_bombing_of_Japan.jpg"
+ },
+ "Konferensi Meja Bundar": {
+  "src": "images/konferensi-meja-bundar.jpg",
+  "artist": "Daan Noske / Anefo",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ronde_Tafel_Conferentie_,_slotzitting_in_Ridderzaal,_Hatta_tekent,_Bestanddeelnr_903-6874.jpg"
+ },
+ "Republik Rakyat Tiongkok berdiri": {
+  "src": "images/republik-rakyat-tiongkok-berdiri.jpg",
+  "artist": "Orihara1",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mao_Proclaiming_New_China.JPG"
+ },
+ "Perang Korea": {
+  "src": "images/perang-korea.jpg",
+  "artist": "Photo by Corporal Peter McDonald, USMC",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Chosin.jpg"
+ },
+ "Konferensi Asia-Afrika di Bandung": {
+  "src": "images/konferensi-asia-afrika-di-bandung.jpg",
+  "artist": "Foreign Ministry of the Republic of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Plenary_session_during_the_Bandung_Conference.png"
+ },
+ "Dekret Presiden 5 Juli 1959": {
+  "src": "images/dekret-presiden-5-juli-1959.jpg",
+  "artist": "User Davidelit on en.wikipedia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:1959_Sukarno%27s_Presidential_Decree.jpg"
+ },
+ "Economic Development Board Singapura dibentuk": {
+  "src": "images/economic-development-board-singapura-dibentuk.jpg",
+  "artist": "Bert Verhoeff for Anefo",
+  "license": "CC BY-SA 3.0 nl",
+  "page": "https://commons.wikimedia.org/wiki/File:Albert_Winsemius_(1971).jpg"
+ },
+ "Konfrontasi Indonesia–Malaysia": {
+  "src": "images/konfrontasi-indonesia-malaysia.jpg",
+  "artist": "British Army official photographer",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:British_forces_in_Borneo_during_Confrontation.jpg"
+ },
+ "Pelita I dimulai": {
+  "src": "images/pelita-i-dimulai.jpg",
+  "artist": "Rob C. Croes / Anefo",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Widjojo_Nitisastro_(1977).jpg"
+ },
+ "Paket Juni 1983 (Pakjun 83)": {
+  "src": "images/paket-juni-1983-pakjun-83.jpg",
+  "artist": "Rob Bogaerts for Anefo",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Radius_Prawiro_(1983).jpg"
+ },
+ "Indonesia swasembada beras": {
+  "src": "images/indonesia-swasembada-beras.jpg",
+  "artist": "Gunawan Kartapranata",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rice_plantation_in_Java.jpg"
+ },
+ "Devaluasi rupiah 1986": {
+  "src": "images/devaluasi-rupiah-1986.jpg",
+  "artist": "Kementerian Pendayagunaan Aparatur Negara Dan Reformasi Birokrasi Republik Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jb_sumarlin.jpg"
+ },
+ "Danayasa Arthatama didirikan untuk membangun SCBD": {
+  "src": "images/danayasa-arthatama-didirikan-untuk-membangun-scbd.jpg",
+  "artist": "Medelam",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Scyscrappers_from_Hutan_Kota_GBK.jpg"
+ },
+ "Tembok Berlin runtuh": {
+  "src": "images/tembok-berlin-runtuh.jpg",
+  "artist": "Unknown photographer, Reproduction by Lear 21 at English Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg"
+ },
+ "IPO Gudang Garam": {
+  "src": "images/ipo-gudang-garam.jpg",
+  "artist": "consigliere ivan",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_of_Gudang_Garam_Headquarters_in_Kediri,_photo_by_Koko_Trisilo_2018-09-08.jpg"
+ },
+ "Bob Hasan menjadi menteri": {
+  "src": "images/bob-hasan-menjadi-menteri.jpg",
+  "artist": "Bengkalis Regency Communication and Information Office, Riau Province, Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bob_Hasan.jpg"
+ },
+ "Pemilu 1999": {
+  "src": "images/pemilu-1999.jpg",
+  "artist": "Twotwofourtysix",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1999_Indonesian_legislative_election_results_map_by_province.svg"
+ },
+ "Alfa Minimart pertama dibuka": {
+  "src": "images/alfa-minimart-pertama-dibuka.jpg",
+  "artist": "Nur Cholis",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alfamart_KTM_Jonggol,_Cileungsi_-_panoramio.jpg"
+ },
+ "James Riady mengaku bersalah soal dana kampanye AS": {
+  "src": "images/james-riady-mengaku-bersalah-soal-dana-kampanye-as.jpg",
+  "artist": "World Economic Forum; Ms. Sikarin Thanachaiary",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:James_Riady.jpg"
+ },
+ "Serangan 11 September": {
+  "src": "images/serangan-11-september.jpg",
+  "artist": "Flickr user Michael Foran",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WTC_smoking_on_9-11.jpeg"
+ },
+ "Bom Bali": {
+  "src": "images/bom-bali.jpg",
+  "artist": "Jonathan Liem",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bali_memorial.jpg"
+ },
+ "KPK dibentuk": {
+  "src": "images/kpk-dibentuk.jpg",
+  "artist": "Gunkarta",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:KPK_Logo.svg"
+ },
+ "Tsunami Aceh": {
+  "src": "images/tsunami-aceh.jpg",
+  "artist": "U.S. Navy photo by Photographer's Mate 2nd Class Philip A. McDaniel",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:US_Navy_050102-N-9593M-040_A_village_near_the_coast_of_Sumatra_lays_in_ruin_after_the_Tsunami_that_struck_South_East_Asia.jpg"
+ },
+ "iPhone diluncurkan": {
+  "src": "images/iphone-diluncurkan.jpg",
+  "artist": "Rafael Fernandez",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:IPhone_1st_Gen.svg"
+ },
+ "Bitcoin lahir": {
+  "src": "images/bitcoin-lahir.jpg",
+  "artist": "Grayliptrot",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bitcoin.svg"
+ },
+ "Kasus pajak Asian Agri": {
+  "src": "images/kasus-pajak-asian-agri.jpg",
+  "artist": "Mahar Mulyadi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:AALogo.jpg"
+ },
+ "Hartati Murdaya divonis suap Bupati Buol": {
+  "src": "images/hartati-murdaya-divonis-suap-bupati-buol.jpg",
+  "artist": "Erfo12",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hartati_Murdaya-Ketum_WALUBI-HD-Transparent.png"
+ },
+ "Tiongkok meluncurkan Belt and Road": {
+  "src": "images/tiongkok-meluncurkan-belt-and-road.jpg",
+  "artist": "未来智者",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%22Belt_and_Road%22_economic_corridor_and_its_path_city_topographic_map.jpg"
+ },
+ "Jokowi dilantik menjadi presiden": {
+  "src": "images/jokowi-dilantik-menjadi-presiden.jpg",
+  "artist": "Ministry of State Secretariat of the Republic of Indonesia (Kementerian Sekretariat Negara Republik Indonesia)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Joko_Widodo_2019_official_portrait.jpg"
+ },
+ "Smelter nikel Morowali diresmikan": {
+  "src": "images/smelter-nikel-morowali-diresmikan.jpg",
+  "artist": "Marwan Mohamad",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kawasan_Pelabuhan_PT._IMIP_di_Labota,_Morowali.jpg"
+ },
+ "UU Ibu Kota Negara disahkan": {
+  "src": "images/uu-ibu-kota-negara-disahkan.jpg",
+  "artist": "PUPR Permukiman Kaltim (East Kalimantan Public Works and Public Housing Office)as watermarked in the video",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nusantara,_June_2024.png"
+ },
+ "Larangan ekspor minyak goreng dan CPO": {
+  "src": "images/larangan-ekspor-minyak-goreng-dan-cpo.jpg",
+  "artist": "Achmad Rabin Taim from Jakarta, Indonesia",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Oil_palm_plantation_in_Cigudeg-03.jpg"
+ },
+ "ChatGPT dirilis": {
+  "src": "images/chatgpt-dirilis.jpg",
+  "artist": "OpenAI",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_2025_(symbol).svg"
+ },
+ "PIK 2 Tropical Coastland jadi Proyek Strategis Nasional": {
+  "src": "images/pik-2-tropical-coastland-jadi-proyek-strategis-nasional.jpg",
+  "artist": "Ya, saya inBaliTimur",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PIK_Centre.jpg"
+ },
+ "Bandara Dhoho Kediri beroperasi": {
+  "src": "images/bandara-dhoho-kediri-beroperasi.jpg",
+  "artist": "InJourney Airports",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_of_Dhoho_Airport.png"
+ },
+ "Djarum didirikan": {
+  "src": "images/djarum-didirikan.jpg",
+  "artist": "PL09Puryono",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Masjid_Menara_Kudus.jpg"
+ },
+ "RCTI, TV swasta pertama, diresmikan": {
+  "src": "images/rcti-tv-swasta-pertama-diresmikan.jpg",
+  "artist": "Gunawan Kartapranata",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TV_News_Media_in_GBK_Stadium,_Jakarta,_RCTI.jpg"
+ },
+ "Marshall Plan": {
+  "src": "images/marshall-plan.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:General_George_C._Marshall,_official_military_photo,_1946_(cropped)(c).JPEG"
+ },
+ "Sanering uang 1959": {
+  "src": "images/sanering-uang-1959.jpg",
+  "artist": "Unknow photographer",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Djuanda_Kartawidjaja_1962.jpg"
+ },
+ "Rupiah dilepas mengambang": {
+  "src": "images/rupiah-dilepas-mengambang.jpg",
+  "artist": "Department of Information",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sixth_Development_Cabinet_Poster_(Sudrajad_Djiwandono).jpg"
+ },
+ "Rusia gagal bayar utang": {
+  "src": "images/rusia-gagal-bayar-utang.jpg",
+  "artist": "The original uploader was Sover.spb at Russian Wikipedia.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:USD-1998-2.jpg"
+ },
+ "Bank Indonesia menjadi independen": {
+  "src": "images/bank-indonesia-menjadi-independen.jpg",
+  "artist": "Chainwit.",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bank_Indonesia_Museum_-_Jakarta_(2025)_-_img_02.jpg"
  }
 };
