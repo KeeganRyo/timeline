@@ -767,5 +767,155 @@ window.IMAGES = {
   "artist": "Ember",
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Indonesia%27s_coal_production_has_reached_record_highs_for_three_consecutive_years.svg"
+ },
+ "Barito Pacific didirikan": {
+  "src": "images/barito-pacific-didirikan.jpg",
+  "artist": "Bystander",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Spruce_plywood.JPG"
+ },
+ "Prajogo Pangestu jadi orang terkaya Indonesia": {
+  "src": "images/prajogo-pangestu-jadi-orang-terkaya-indonesia.jpg",
+  "artist": "niet bekend / unknown (Fotograaf/photographer). Lux Fotostudio (Fotostudio).",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Bij_de_exploitatie_van_de_energiebronnen_van_de_vulkaan_Kawah_Kamodjang_stijgt_de_uit_waterdamp_betaande_gaskolom_boven_de_boonkruinen_uit_Oost-Java_TMnr_10004505.jpg"
+ },
+ "Bos Texmaco ditangkap saat hendak kabur": {
+  "src": "images/bos-texmaco-ditangkap-saat-hendak-kabur.jpg",
+  "artist": "Attorney Office of Indonesia. Vector by RaFaDa20631",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Insignia_of_the_Attorney_Office_of_the_Republic_of_Indonesia.svg"
+ },
+ "Kian Gwan didirikan": {
+  "src": "images/kian-gwan-didirikan.jpg",
+  "artist": "Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Oei_Tiong_Ham.jpg"
+ },
+ "Mobil nasional Timor": {
+  "src": "images/mobil-nasional-timor.jpg",
+  "artist": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kia_Sephia_front_20071205.jpg"
+ },
+ "Skandal cessie Bank Bali": {
+  "src": "images/skandal-cessie-bank-bali.jpg",
+  "artist": "Office of the Vice PresidentThe Republic of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:B._J._Habibie,_President_of_Indonesia_portrait.jpg"
+ },
+ "Bank Century diselamatkan": {
+  "src": "images/bank-century-diselamatkan.jpg",
+  "artist": "Government of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_Boediono,_2009.jpg"
+ },
+ "Djoko Tjandra ditangkap": {
+  "src": "images/djoko-tjandra-ditangkap.jpg",
+  "artist": "Indonesian National Police",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Insignia_of_the_Indonesian_National_Police.svg"
+ },
+ "IPO Bukalapak": {
+  "src": "images/ipo-bukalapak.jpg",
+  "artist": "Arimbi Lestari",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Achmad_Zaky.jpg"
+ },
+ "Sritex dinyatakan pailit": {
+  "src": "images/sritex-dinyatakan-pailit.jpg",
+  "artist": "Jeffrey Beall",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sukoharjo_Regency,_Central_Java,_Indonesia.JPG"
+ },
+ "Wilmar didirikan": {
+  "src": "images/wilmar-didirikan.jpg",
+  "artist": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Elaeis_guineensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-056.jpg"
+ },
+ "Tokopedia didirikan": {
+  "src": "images/tokopedia-didirikan.jpg",
+  "artist": "Priscilla anais",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:William_Tanuwijaya_1.jpg"
+ },
+ "Gojek didirikan": {
+  "src": "images/gojek-didirikan.jpg",
+  "artist": "Ministry of Education, Culture, Research, and Technology of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nadiem_Minister.jpg"
+ },
+ "Bukalapak didirikan": {
+  "src": "images/bukalapak-didirikan.jpg",
+  "artist": "Arimbi Lestari",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Achmad_Zaky.jpg"
+ },
+ "Traveloka didirikan": {
+  "src": "images/traveloka-didirikan.jpg",
+  "artist": "Gunawan Kartapranata",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Soekarno-Hatta_Airport_aerial_view.jpg"
+ },
+ "Gajah Tunggal didirikan": {
+  "src": "images/gajah-tunggal-didirikan.jpg",
+  "artist": "Anselm Schüler",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Large_tyre.jpg"
+ },
+ "Plaza Accord": {
+  "src": "images/plaza-accord.jpg",
+  "artist": "Yarl",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:New_York_-_Manhattan_-_Plaza_Hotel.jpg"
+ },
+ "Tiongkok masuk WTO": {
+  "src": "images/tiongkok-masuk-wto.jpg",
+  "artist": "Bruno Corpet (Quoique)",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shanghai-Yangshan-Port-Containers2013-01.JPG"
+ },
+ "Perang dagang Amerika–Tiongkok": {
+  "src": "images/perang-dagang-amerika-tiongkok.jpg",
+  "artist": "Don Ramey Logan",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Port_of_Long_Beach_by_Don_Ramey_Logan.jpg"
+ },
+ "Krisis Tequila di Meksiko": {
+  "src": "images/krisis-tequila-di-meksiko.jpg",
+  "artist": "David Ross Zundel",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ernesto_Zedillo_Ponce_de_Leon_Official_Photo_1999_(cropped)(2).jpg"
+ },
+ "Indofood didirikan": {
+  "src": "images/indofood-didirikan.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plaza_Sudirman-Marein_-_panoramio.jpg"
+ },
+ "Gelembung ekonomi Jepang pecah": {
+  "src": "images/gelembung-ekonomi-jepang-pecah.jpg",
+  "artist": "Wikideas1",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nikkei_225_Index.webp"
+ },
+ "Gunting Sjafruddin": {
+  "src": "images/gunting-sjafruddin.jpg",
+  "artist": "Fotograaf Onbekend / DLC",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Syafruddin_Prawiranegara,_minister_van_Financi%C3%ABn_(Menteri_Keuangan)_in_het_kabin,_Bestanddeelnr_11876_(cropped).jpg"
+ },
+ "Harga BBM subsidi naik 2022": {
+  "src": "images/harga-bbm-subsidi-naik-2022.jpg",
+  "artist": "NaidNdeso",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PertaminaHO1.jpg"
+ },
+ "PPN 12 persen untuk barang mewah": {
+  "src": "images/ppn-12-persen-untuk-barang-mewah.jpg",
+  "artist": "Ministry of Finance, Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Ministry_of_Finance_of_the_Republic_of_Indonesia.svg"
  }
 };
