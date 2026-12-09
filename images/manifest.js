@@ -1565,5 +1565,143 @@ window.IMAGES = {
   "artist": "Barkah Yusuf",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_the_People%27s_Representative_Council_of_Indonesia.svg"
+ },
+ "Sukarno": {
+  "src": "images/sukarno.jpg",
+  "artist": "Onbekend/Anonymous",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Presiden_Sukarno_(3x4_cropped).jpg"
+ },
+ "Mohammad Hatta": {
+  "src": "images/mohammad-hatta.jpg",
+  "artist": "Uncredited, possibly employee(s) of Gunung Agung",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mohammad_Hatta,_Pekan_Buku_Indonesia_1954,_p242.jpg"
+ },
+ "Sumitro Djojohadikusumo": {
+  "src": "images/sumitro-djojohadikusumo.jpg",
+  "artist": "Badan Riset dan Inovasi Nasional",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Soemitro_Djojohadikoesoemo,_Menteri_Negara_Riset_(1973)_(cropped).jpg"
+ },
+ "Widjojo Nitisastro": {
+  "src": "images/widjojo-nitisastro.jpg",
+  "artist": "Rob C. Croes / Anefo",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Widjojo_Nitisastro_(1977).jpg"
+ },
+ "B. J. Habibie": {
+  "src": "images/b-j-habibie.jpg",
+  "artist": "Office of the Vice PresidentThe Republic of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:B._J._Habibie,_President_of_Indonesia_portrait.jpg"
+ },
+ "Joko Widodo": {
+  "src": "images/joko-widodo.jpg",
+  "artist": "Ministry of State Secretariat of the Republic of Indonesia (Kementerian Sekretariat Negara Republik Indonesia)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Joko_Widodo_2019_official_portrait.jpg"
+ },
+ "Perang Candu Pertama": {
+  "src": "images/perang-candu-pertama.jpg",
+  "artist": "Edward Duncan",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Destroying_Chinese_war_junks,_by_E._Duncan_(1843).jpg"
+ },
+ "Pemberontakan Taiping": {
+  "src": "images/pemberontakan-taiping.jpg",
+  "artist": "Wu Youru",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Regaining_the_Provincial_City_Anqing2.jpg"
+ },
+ "Terusan Suez dibuka": {
+  "src": "images/terusan-suez-dibuka.jpg",
+  "artist": "NASA",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Iss016e019375.jpg"
+ },
+ "Perang Aceh": {
+  "src": "images/perang-aceh.jpg",
+  "artist": "Geschilderd naar Jules Garnier (Collectie Koninklijk Huisarchief in bruikleen aan museum Bronbeek)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Samalanga_1878.jpg"
+ },
+ "Agresi Militer Belanda II": {
+  "src": "images/agresi-militer-belanda-ii.jpg",
+  "artist": "Nationaal Archief",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nederlandse_troepen_trekken_Djokjakarta_binnen._Links_een_brandende_auto,_Bestanddeelnr_5111.jpg"
+ },
+ "Operasi Trikora": {
+  "src": "images/operasi-trikora.jpg",
+  "artist": "Lou Sander",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yos_Sudarso_Postage_Stamp.jpg"
+ },
+ "Perang Vietnam": {
+  "src": "images/perang-vietnam.jpg",
+  "artist": "U.S. Air Force (Operation Holly 1970 (Folder 13 of 15), sheet 182)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:U.S._Army_UH-1H_Hueys_insert_ARVN_troops_at_Kh%C3%A2m_%C4%90%E1%BB%A9c,_Vietnam,_12_July_1970_(79431435).jpg"
+ },
+ "IGGI dibentuk": {
+  "src": "images/iggi-dibentuk.jpg",
+  "artist": "Rob Croes / Anefo",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Minister_Schoo_(Ontwikkelingssamenwerking)_in_gesprek_met_de_delegatieleider_van,_Bestanddeelnr_932-6190.jpg"
+ },
+ "Operasi Seroja (invasi Timor Timur)": {
+  "src": "images/operasi-seroja-invasi-timor-timur.jpg",
+  "artist": "J. Patrick Fischer and Borysk5",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Timor_-_Indonesian_Invasion.png"
+ },
+ "Referendum Timor Timur": {
+  "src": "images/referendum-timor-timur.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bulletin_Timor_1999.png"
+ },
+ "GAM dideklarasikan": {
+  "src": "images/gam-dideklarasikan.jpg",
+  "artist": "Rozal Nawafil, S.Tr.IP",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hasan_di_Tiro.jpg"
+ },
+ "Perjanjian damai Helsinki": {
+  "src": "images/perjanjian-damai-helsinki.jpg",
+  "artist": "Markku Niskanen",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Martti_Ahtisaari_M%C3%A4ntyniemess%C3%A4_(cropped).jpg"
+ },
+ "Perang Yom Kippur": {
+  "src": "images/perang-yom-kippur.jpg",
+  "artist": "Raul654",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Yom_Kippur_War_map.svg"
+ },
+ "Perang Teluk": {
+  "src": "images/perang-teluk.jpg",
+  "artist": "US Air Force",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:USAF_F-16A_F-15C_F-15E_Desert_Storm_edit2.jpg"
+ },
+ "Gebrakan Sumarlin: uang ketat 1991": {
+  "src": "images/gebrakan-sumarlin-uang-ketat-1991.jpg",
+  "artist": "Kementerian Pendayagunaan Aparatur Negara Dan Reformasi Birokrasi Republik Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jb_sumarlin.jpg"
+ },
+ "Perang Israel–Hamas pecah": {
+  "src": "images/perang-israel-hamas-pecah.jpg",
+  "artist": "Ecrusized, influenced by user Rr016.",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:October_2023_Gaza%E2%88%92Israel_conflict.svg"
+ },
+ "Invasi Amerika ke Irak": {
+  "src": "images/invasi-amerika-ke-irak.jpg",
+  "artist": "Lance Cpl. Brian L. Wickliffe, U.S. Marine Corps",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:U.S._Marines_with_Iraqi_POWs_-_March_21,_2003.jpg"
  }
 };
