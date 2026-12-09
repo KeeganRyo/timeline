@@ -1301,5 +1301,53 @@ window.IMAGES = {
   "artist": "Chainwit.",
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bank_Indonesia_Museum_-_Jakarta_(2025)_-_img_02.jpg"
+ },
+ "Perang Diponegoro": {
+  "src": "images/perang-diponegoro.jpg",
+  "artist": "J.P. van de Veer",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bestorming_van_Pleret.jpg"
+ },
+ "Tanam Paksa (Cultuurstelsel) dimulai": {
+  "src": "images/tanam-paksa-cultuurstelsel-dimulai.jpg",
+  "artist": "Raden Saleh",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Raden_Sarief_Bastaman_Saleh_-_Johannes_Graaf_van_den_Bosch.jpg"
+ },
+ "Standard Oil dipecah": {
+  "src": "images/standard-oil-dipecah.jpg",
+  "artist": "James E. Purdy / Adam Cuerden",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ida_M._Tarbell_crop.jpg"
+ },
+ "Devaluasi rupiah 1983": {
+  "src": "images/devaluasi-rupiah-1983.jpg",
+  "artist": "Korsps Cacad Veteran Republik Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ali_Wardhana,_Menkeu_-_Anggota_Kabinet_Pembangunan_II.jpg"
+ },
+ "Tragedi Trisakti": {
+  "src": "images/tragedi-trisakti.jpg",
+  "artist": "Crisco 1492",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Trisakti_shooting_schematics.png"
+ },
+ "SBY dilantik, presiden pilihan langsung pertama": {
+  "src": "images/sby-dilantik-presiden-pilihan-langsung-pertama.jpg",
+  "artist": "Government of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Susilo_Bambang_Yudhoyono,_official_presidential_portrait_(2009).jpg"
+ },
+ "Kereta Cepat Whoosh diresmikan": {
+  "src": "images/kereta-cepat-whoosh-diresmikan.jpg",
+  "artist": "Dwifa Bagaskoro S A",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:KCIC_400-5_with_Whoosh_logo.jpg"
+ },
+ "Program Makan Bergizi Gratis dimulai": {
+  "src": "images/program-makan-bergizi-gratis-dimulai.jpg",
+  "artist": "Pattynotheme",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MBG_Smakenza.jpg"
  }
 };
