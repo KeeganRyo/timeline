@@ -634,6 +634,7 @@ window.TIMELINE = {
     },
     {
       title: "Singapura merdeka", region: "asia", field: "politik",
+      who: ["Lee Kuan Yew"],
       context: "Singapura bergabung dengan Malaysia untuk keamanan dan pasar, tapi bentrok soal politik ras dengan Kuala Lumpur. Terpaksa berdiri sendiri tanpa sumber daya alam, Singapura memilih jadi pusat dagang dan keuangan, kelak tujuan utama modal konglomerat Indonesia.",
       date: "1965-08-09",
       facts: [
@@ -643,6 +644,8 @@ window.TIMELINE = {
     },
     {
       title: "Gerakan 30 September (G30S/PKI)", region: "indonesia", field: "politik",
+      who: ["Soeharto"],
+      effects: [["Supersemar", "Kekacauan setelah G30S melemahkan Sukarno dan menaikkan posisi Soeharto."]],
       context: "Di tengah persaingan tajam antara Angkatan Darat dan PKI, ekonomi yang hancur dan inflasi ratusan persen, enam jenderal dibunuh malam itu. Peristiwa ini berujung pembunuhan massal anggota dan simpatisan PKI dan naiknya Soeharto.",
       date: "1965-09-30",
       facts: [
@@ -653,6 +656,8 @@ window.TIMELINE = {
     },
     {
       title: "Supersemar", region: "indonesia", field: "politik",
+      who: ["Soeharto"],
+      effects: [["Soeharto dilantik sebagai Pejabat Presiden", "Wewenang dari Supersemar dipakai Soeharto untuk menyingkirkan lawan-lawan politiknya."], ["UU Penanaman Modal Asing 1967", "Pemerintahan baru berbalik membuka diri bagi modal Barat."]],
       context: "Setelah G30S, Sukarno masih presiden tapi kekuasaannya melemah. Surat perintah ini menjadi dasar Soeharto membubarkan PKI dan mengambil alih kendali pemerintahan secara bertahap.",
       date: "1966-03-11",
       facts: [
@@ -663,6 +668,8 @@ window.TIMELINE = {
     },
     {
       title: "Soeharto dilantik sebagai Pejabat Presiden", region: "indonesia", field: "politik",
+      who: ["Soeharto"],
+      effects: [["Soeharto dilantik sebagai Presiden penuh", "Setahun menjabat, MPRS mengukuhkannya sebagai presiden."]],
       context: "MPRS mencabut mandat Sukarno setelah pidato pertanggungjawabannya ditolak. Soeharto memimpin dengan dukungan militer dan para ekonom yang merancang pemulihan ekonomi.",
       date: "1967-03-12",
       facts: [
@@ -671,6 +678,8 @@ window.TIMELINE = {
     },
     {
       title: "Soeharto dilantik sebagai Presiden penuh", region: "indonesia", field: "politik",
+      who: ["Soeharto"],
+      effects: [["Pelita I dimulai", "Soeharto mulai menjalankan pembangunan terencana."]],
       context: "Setelah setahun sebagai pejabat presiden, Soeharto resmi berkuasa penuh. Inilah awal Orde Baru yang berlangsung 30 tahun, era tumbuhnya konglomerat yang dekat dengan kekuasaan.",
       date: "1968-03-27",
       facts: [
@@ -679,6 +688,8 @@ window.TIMELINE = {
     },
     {
       title: "Soeharto lengser", region: "indonesia", field: "politik",
+      who: ["Soeharto"],
+      effects: [["Pemilu 1999", "Penggantinya, Habibie, mempercepat pemilu dan membebaskan pendirian partai."], ["Bank Indonesia menjadi independen", "Pemerintahan Habibie mengesahkan UU BI yang baru."]],
       context: "Krisis moneter, kenaikan harga BBM, penembakan mahasiswa Trisakti, dan kerusuhan Mei membuat dukungan terhadap Soeharto runtuh. Mundurnya Soeharto mengakhiri Orde Baru dan membuka era Reformasi.",
       date: "1998-05-21",
       facts: [
@@ -698,12 +709,14 @@ window.TIMELINE = {
     },
     {
       title: "Bakrie & Brothers didirikan", region: "indonesia", field: "bisnis",
+      who: ["Achmad Bakrie"],
       context: "Di masa pendudukan Jepang dan revolusi, pedagang pribumi mulai mengisi celah yang ditinggalkan perusahaan Belanda. Achmad Bakrie memulai dari dagang hasil bumi di Lampung, yang kelak menjadi salah satu grup usaha pribumi terbesar.",
       date: "1942", sources: ["https://bakrie-brothers.com/?p=3380"],
       facts: ["Didirikan Achmad Bakrie di Telukbetung, Lampung, sebagai usaha dagang hasil bumi."]
     },
     {
       title: "Djarum didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Djarum membeli BCA", "Laba puluhan tahun dari kretek membiayai pembelian bank terbesar swasta."]],
       context: "Kudus adalah pusat industri kretek sejak awal abad ke-20. Oei Wie Gwan membeli pabrik kecil yang hampir bangkrut di sana; anak-anaknya, Budi dan Michael Hartono, kelak menjadikannya sumber kekayaan keluarga terkaya Indonesia.",
       date: "1951-04-21", sources: ["https://en.wikipedia.org/wiki/Djarum"],
       facts: [
@@ -713,6 +726,7 @@ window.TIMELINE = {
     },
     {
       title: "Astra didirikan", region: "indonesia", field: "bisnis",
+      who: ["William Soeryadjaya"],
       context: "Akhir 1950-an Indonesia kekurangan barang dan devisa, sehingga usaha dagang yang dekat dengan izin impor bisa tumbuh cepat. Astra mulai sebagai pedagang hasil bumi sebelum menjadi agen Toyota dan grup otomotif terbesar Indonesia.",
       date: "1957-02-20", sources: ["https://en.wikipedia.org/wiki/Astra_International"],
       facts: [
@@ -722,6 +736,7 @@ window.TIMELINE = {
     },
     {
       title: "BCA berdiri", region: "indonesia", field: "bisnis",
+      who: ["Sudono Salim"],
       context: "Di akhir 1950-an banyak bank kecil didirikan pengusaha Tionghoa untuk melayani komunitas dagangnya. BCA berawal dari usaha rajutan di Semarang, lalu dibesarkan Liem Sioe Liong di Jakarta menjadi bank swasta terbesar.",
       date: "1957-02-21", note: "Tanggal belum dicek.",
       facts: [
@@ -731,6 +746,7 @@ window.TIMELINE = {
     },
     {
       title: "Gudang Garam didirikan", region: "indonesia", field: "bisnis",
+      who: ["Surya Wonowidjojo"],
       context: "Persaingan kretek di Jawa Timur sangat ketat, dan banyak pabrik lahir dari pekerja yang memisahkan diri. Surya Wonowidjojo keluar dari pabrik pamannya, Cap 93, dan mendirikan pabrik sendiri di Kediri.",
       date: "1958-06-26", sources: ["https://en.wikipedia.org/wiki/Gudang_Garam"],
       facts: [
@@ -740,6 +756,7 @@ window.TIMELINE = {
     },
     {
       title: "Pabrik Djarum terbakar", region: "indonesia", field: "bisnis",
+      who: ["Michael Hartono", "Budi Hartono"],
       context: "Kebakaran ini terjadi saat Djarum masih pabrik kecil di Kudus dan pendirinya sakit. Dari reruntuhan itu Budi dan Michael Hartono mengambil alih dan membangun ulang perusahaan.",
       date: "1963", sources: ["https://www.cnbcindonesia.com/entrepreneur/20220301155823-25-319283/raja-rokok-ri-cerita-pabrik-djarum-yang-jarang-orang-tahu"],
       facts: [
@@ -749,6 +766,7 @@ window.TIMELINE = {
     },
     {
       title: "Bogasari didirikan", region: "indonesia", field: "bisnis",
+      who: ["Sudono Salim"],
       context: "Indonesia menerima bantuan gandum dari Amerika, tapi belum punya pabrik untuk menggilingnya. Hak monopoli penggilingan diberikan kepada Liem Sioe Liong, salah satu pondasi kerajaan bisnis Salim.",
       date: "1971", sources: ["https://en.wikipedia.org/wiki/Salim_Group"],
       facts: [
@@ -758,12 +776,14 @@ window.TIMELINE = {
     },
     {
       title: "Raja Garuda Mas didirikan", region: "indonesia", field: "bisnis",
+      who: ["Sukanto Tanoto"],
       context: "Orde Baru membagikan konsesi hutan luas kepada pengusaha. Sukanto Tanoto, yang mulai dari pemasok suku cadang di Medan, membangun kerajaan kayu lapis, pulp, dan sawit di atasnya.",
       date: "1973", sources: ["https://en.wikipedia.org/wiki/Royal_Golden_Eagle"],
       facts: ["Didirikan Sukanto Tanoto; kini bernama Royal Golden Eagle (RGE), dengan usaha pulp dan kertas, sawit, serta energi."]
     },
     {
       title: "Barito Pacific didirikan", region: "indonesia", field: "bisnis",
+      who: ["Prajogo Pangestu"],
       context: "Konsesi hutan di Kalimantan menjadi sumber kekayaan baru di era Orde Baru. Prajogo Pangestu, mantan sopir angkot, membangun Barito dari bisnis kayu sebelum beralih ke petrokimia dan energi terbarukan.",
       date: "1979", sources: ["https://www.bloomberg.com/billionaires/profiles/prajogo-pangestu/"],
       facts: [
@@ -773,24 +793,28 @@ window.TIMELINE = {
     },
     {
       title: "Para Group didirikan", region: "indonesia", field: "bisnis",
+      who: ["Chairul Tanjung"],
       context: "Chairul Tanjung mulai berbisnis sejak kuliah, dari fotokopi sampai sepatu. Para Group menjadi pondasi CT Corp yang kini mencakup Bank Mega, Trans TV, dan Transmart.",
       date: "1987", sources: ["https://en.wikipedia.org/wiki/CT_Corp"],
       facts: ["Didirikan Chairul Tanjung; resmi berganti nama menjadi CT Corp pada 1 Desember 2011."]
     },
     {
       title: "Bank Mayapada didirikan", region: "indonesia", field: "bisnis",
+      who: ["Dato Sri Tahir"],
       context: "Pakto 88 membuat banyak pengusaha mendirikan bank. Tahir, menantu Mochtar Riady, membangun Mayapada yang kemudian merambah rumah sakit dan media.",
       date: "1989-09-07", sources: ["https://en.wikipedia.org/wiki/Mayapada"],
       facts: ["Didirikan Dato Sri Tahir di Jakarta dan mulai beroperasi 16 Maret 1990."]
     },
     {
       title: "Bhakti Investama didirikan", region: "indonesia", field: "bisnis",
+      who: ["Hary Tanoesoedibjo"],
       context: "Akhir 1980-an pasar modal Indonesia mulai ramai setelah deregulasi. Bhakti Investama bermula sebagai perusahaan efek dan kelak diambil alih Hary Tanoesoedibjo menjadi induk MNC Group.",
       date: "1989-11-02", sources: ["https://www.indonesia-investments.com/business/indonesian-companies/mnc-investama/item1216"],
       facts: ["Didirikan Hary Tanoesoedibjo di Surabaya sebagai perusahaan efek; tahun 2013 berganti nama menjadi MNC Investama."]
     },
     {
       title: "Indofood didirikan", region: "indonesia", field: "bisnis",
+      who: ["Sudono Salim", "Anthony Salim"],
       context: "Salim menggabungkan bisnis mi instan dan makanan olahannya di bawah satu perusahaan. Indofood menjadi produsen mi instan terbesar di dunia.",
       date: "1990", sources: ["https://en.wikipedia.org/wiki/Sudono_Salim"],
       facts: [
@@ -800,6 +824,7 @@ window.TIMELINE = {
     },
     {
       title: "Bank Summa dilikuidasi", region: "indonesia", field: "bisnis",
+      who: ["William Soeryadjaya"],
       context: "Bank Summa tumbuh cepat dengan kredit properti di era bank-bank baru pasca-Pakto 88. Kejatuhannya jadi peringatan awal soal bank yang meminjamkan ke grupnya sendiri, lima tahun sebelum krisis besar.",
       date: "1992-12-14", sources: ["https://www.viva.co.id/arsip/141400-lepanya-astra-dari-om-willem?page=all"],
       facts: [
@@ -828,6 +853,7 @@ window.TIMELINE = {
     },
     {
       title: "Kerusuhan Mei 1998 dan BCA diambil alih negara", region: "indonesia", field: "bisnis",
+      who: ["Sudono Salim", "Anthony Salim"],
       context: "Kerusuhan menyasar warga Tionghoa dan rumah Liem Sioe Liong dibakar. Nasabah menyerbu BCA karena dianggap milik keluarga Cendana dan Salim, sehingga negara mengambil alihnya.",
       date: "1998-05-28", sources: ["https://finansial.bisnis.com/read/20250819/90/1903665/jejak-panjang-bca-pernah-diselamatkan-negara-kini-dalam-dekapan-djarum"],
       facts: [
@@ -837,6 +863,7 @@ window.TIMELINE = {
     },
     {
       title: "Asia Pulp & Paper berhenti membayar utang", region: "indonesia", field: "bisnis",
+      who: ["Eka Tjipta Widjaja"],
       context: "Sinar Mas membangun pabrik kertas raksasa dengan utang dolar besar di 1990-an. Setelah krisis, APP gagal bayar sekitar 14 miliar dolar, salah satu gagal bayar korporasi terbesar di negara berkembang.",
       date: "2001-03-12", sources: ["https://en.wikipedia.org/wiki/Asia_Pulp_%26_Paper"],
       facts: [
@@ -846,6 +873,8 @@ window.TIMELINE = {
     },
     {
       title: "Djarum membeli BCA", region: "indonesia", field: "bisnis",
+      who: ["Michael Hartono", "Budi Hartono"],
+      effects: [["Djarum membeli Como 1907", "Kekayaan Hartono yang melonjak bersama saham BCA dipakai merambah bisnis di luar negeri."]],
       context: "BPPN harus menjual BCA untuk mengembalikan uang negara. Konsorsium Farindo yang dimotori Djarum menang tender, dan BCA menjadi mesin kekayaan utama keluarga Hartono.",
       date: "2002", sources: ["https://www.upi.com/Business_News/2002/03/14/BCA-goes-to-Farallon/30091016135800/"],
       facts: [
@@ -855,12 +884,14 @@ window.TIMELINE = {
     },
     {
       title: "Sampoerna dijual ke Philip Morris", region: "indonesia", field: "bisnis",
+      who: ["Putera Sampoerna"],
       context: "Putera Sampoerna melihat bisnis rokok akan makin diatur ketat. Ia menjual perusahaan warisan kakeknya ke Philip Morris dengan harga sangat tinggi, lalu beralih ke investasi lain.",
       date: "2005-03", sources: ["https://en.wikipedia.org/wiki/Sampoerna"],
       facts: ["Nilainya sekitar US$5,2 miliar (Rp48 triliun), transaksi korporasi terbesar di Indonesia tahun itu."]
     },
     {
       title: "Semburan lumpur Lapindo", region: "indonesia", field: "bisnis",
+      who: ["Aburizal Bakrie"],
       context: "Semburan terjadi di dekat sumur gas milik Lapindo Brantas yang terkait Grup Bakrie. Perdebatan apakah penyebabnya pengeboran atau gempa menentukan siapa yang menanggung ganti rugi ribuan warga.",
       date: "2006-05-29", sources: ["https://en.wikipedia.org/wiki/Lapindo_Brantas"],
       facts: [
@@ -871,18 +902,21 @@ window.TIMELINE = {
     },
     {
       title: "IPO Adaro Energy", region: "indonesia", field: "bisnis",
+      who: ["Edwin Soeryadjaya", "Garibaldi Thohir"],
       context: "Harga batu bara sedang tinggi berkat permintaan Asia. Adaro, milik konsorsium yang dipimpin Edwin Soeryadjaya, Boy Thohir, dan lainnya, melantai di bursa tepat sebelum krisis global.",
       date: "2008-07-16", sources: ["https://www.thejakartapost.com/news/2018/07/17/adaro-marks-10th-ipo-anniversary.html"],
       facts: ["Menghimpun sekitar Rp12,3 triliun, IPO terbesar dalam sejarah bursa Indonesia saat itu; sahamnya naik 57% di hari pertama."]
     },
     {
       title: "CT Corp mengambil alih Carrefour Indonesia", region: "indonesia", field: "bisnis",
+      who: ["Chairul Tanjung"],
       context: "Pengecer asing mulai kesulitan bersaing dan menghadapi aturan kepemilikan. Chairul Tanjung membeli Carrefour Indonesia dan kemudian mengubahnya menjadi Transmart.",
       date: "2012-11", sources: ["https://www.thejakartapost.com/news/2012/11/21/ct-corp-completes-carrefour-takeover"],
       facts: ["Chairul Tanjung membeli seluruh saham Carrefour Indonesia; gerainya kemudian berganti nama menjadi Transmart."]
     },
     {
       title: "Sjamsul Nursalim jadi tersangka BLBI", region: "indonesia", field: "bisnis",
+      who: ["Sjamsul Nursalim"],
       context: "Dua dekade setelah krisis, KPK mengusut surat keterangan lunas yang diberikan BPPN kepada obligor BLBI. Kasusnya kemudian dihentikan setelah putusan bebas mantan Kepala BPPN.",
       date: "2019-06-10", sources: ["https://en.tempo.co/amp/1213519/sjamsul-nursalim-suspect-in-blbi-case-state-loss-up-to-rp4-58tn"],
       facts: [
@@ -892,6 +926,7 @@ window.TIMELINE = {
     },
     {
       title: "Prajogo Pangestu jadi orang terkaya Indonesia", region: "indonesia", field: "bisnis",
+      who: ["Prajogo Pangestu", "Low Tuck Kwong"],
       context: "Kenaikan tajam saham-saham grup Barito membuat kekayaan Prajogo melonjak. Untuk pertama kalinya keluarga Hartono tergeser dari puncak daftar orang terkaya.",
       date: "2023-11", sources: ["https://katadata.co.id/amp/ekonopedia/profil/6551a4f8a77be/profil-prajogo-pangestu-orang-terkaya-ri-pernah-jadi-sopir-angkot"],
       facts: ["Menyalip Low Tuck Kwong di daftar Forbes, dengan kekayaan sekitar US$37,4 miliar."]
@@ -927,6 +962,7 @@ window.TIMELINE = {
     },
     {
       title: "Kian Gwan didirikan", region: "indonesia", field: "bisnis",
+      who: ["Oei Tiong Ham"],
       context: "Di abad ke-19 perdagangan Hindia Belanda dikuasai perusahaan Eropa, sementara pedagang Tionghoa menjadi perantara. Kian Gwan di Semarang tumbuh dari perantara menjadi salah satu konglomerat pertama di Asia Tenggara yang menyaingi perusahaan Eropa, terutama lewat gula.",
       date: "1863", sources: ["https://en.wikipedia.org/wiki/Kian_Gwan"],
       facts: [
@@ -975,7 +1011,7 @@ window.TIMELINE = {
     {
       title: "Paket Oktober 1988 (Pakto 88)", region: "indonesia", field: "bisnis",
       context: "Setelah harga minyak jatuh, pemerintah perlu menggerakkan tabungan masyarakat lewat bank. Pakto 88 membuat bank sangat mudah didirikan, memicu ledakan bank milik grup usaha yang banyak di antaranya runtuh pada 1997.",
-      effects: [["Lippo Bank lahir", "Izin bank baru dipermudah, Grup Lippo menggabungkan dan membesarkan banknya."], ["Bank Mayapada didirikan", "Cukup dengan modal Rp10 miliar, banyak pengusaha mendirikan bank sendiri."], ["16 bank dilikuidasi", "Bank baru menjamur tanpa pengawasan ketat, banyak yang tumbang saat krisis."]],
+      effects: [["IPO Gudang Garam", "Deregulasi pasar modal dan perbankan memicu gelombang IPO 1989–1990."], ["Lippo Bank lahir", "Izin bank baru dipermudah, Grup Lippo menggabungkan dan membesarkan banknya."], ["Bank Mayapada didirikan", "Cukup dengan modal Rp10 miliar, banyak pengusaha mendirikan bank sendiri."], ["16 bank dilikuidasi", "Bank baru menjamur tanpa pengawasan ketat, banyak yang tumbang saat krisis."]],
       date: "1988-10-27", sources: ["https://infobanknews.com/pakto-88-perbankan-solusi-orde-baru-mendongkrak-perekonomian-ri/"],
       facts: [
         "Deregulasi yang membuat mendirikan bank jadi sangat mudah.",
@@ -984,6 +1020,7 @@ window.TIMELINE = {
     },
     {
       title: "Mobil nasional Timor", region: "indonesia", field: "bisnis",
+      who: ["Soeharto"],
       effects: [["Soeharto menandatangani kesepakatan IMF", "Fasilitas istimewa Timor menjadi salah satu monopoli yang wajib dicabut dalam kesepakatan IMF."]],
       context: "Soeharto ingin Indonesia punya mobil nasional, tapi proyeknya diberikan kepada putranya, Tommy, dengan pembebasan pajak. Jepang dan Amerika menggugat ke WTO, dan IMF mencabut fasilitas itu saat krisis.",
       date: "1996", note: "Bulan pastinya belum dicek.",
@@ -1024,6 +1061,7 @@ window.TIMELINE = {
     },
     {
       title: "Suap perizinan Meikarta", region: "indonesia", field: "bisnis",
+      who: ["James Riady"],
       context: "Lippo membangun kota baru Meikarta dengan promosi besar-besaran sebelum izinnya lengkap. Kasus suap ke pejabat Bekasi menyeret petinggi Lippo dan mempertanyakan proyek raksasa itu.",
       date: "2018-10", sources: ["https://katadata.co.id/berita/nasional/5e9a503b396ea/meikarta-case-leading-to-corporate-crime"],
       facts: [
@@ -1090,6 +1128,7 @@ window.TIMELINE = {
     },
     {
       title: "Heboh pagar laut Tangerang", region: "indonesia", field: "bisnis",
+      who: ["Aguan"],
       context: "Pagar bambu sepanjang 30 kilometer muncul di laut utara Tangerang, dekat proyek properti PIK 2. Terungkap ada sertifikat tanah di atas laut, memicu pertanyaan soal mafia tanah dan proyek strategis nasional.",
       date: "2025-01-09", sources: ["https://kabar24.bisnis.com/read/20250131/16/1835780/abraham-samad-cs-laporkan-proyek-pik-2-ke-kpk"],
       facts: [
@@ -1105,30 +1144,36 @@ window.TIMELINE = {
     },
     {
       title: "Kalbe Farma didirikan", region: "indonesia", field: "bisnis",
+      who: ["Boenjamin Setiawan"],
       context: "Pertengahan 1960-an obat-obatan langka dan mahal karena krisis devisa. Enam bersaudara keluarga Boenjamin Setiawan memulai pabrik obat di garasi rumah di Jakarta.",
       date: "1966", sources: ["https://market.bisnis.com/read/20230404/192/1643767/mengenang-boenjamin-setiawan-dokter-terkaya-pendiri-kalbe-farma-klbf"],
       facts: ["Dimulai dari garasi rumah oleh dr. Boenjamin Setiawan dan saudara-saudaranya; kini perusahaan farmasi terbesar yang tercatat di bursa Indonesia."]
     },
     {
       title: "Bursa Efek Jakarta diaktifkan kembali", region: "indonesia", field: "bisnis",
+      who: ["Soeharto"],
       context: "Orde Baru ingin perusahaan menarik dana dari publik, bukan hanya dari bank dan pemerintah. Namun selama satu dekade hanya segelintir perusahaan yang melantai, sampai deregulasi 1987–1988.",
       date: "1977-08-10", sources: ["https://market.bisnis.com/read/20240811/192/1789837/jejak-semen-cibinong-smcb-menandai-47-tahun-pasar-modal-indonesia"],
       facts: ["Diresmikan Presiden Soeharto di bawah Bapepam; emiten pertamanya PT Semen Cibinong (SMCB).", "Sepuluh tahun pertama sangat sepi: hanya 24 emiten sampai 1987, sebelum Pakto 88 dan deregulasi."]
     },
     {
       title: "RCTI, TV swasta pertama, diresmikan", region: "indonesia", field: "bisnis",
+      who: ["Peter Sondakh", "Soeharto"],
       context: "Selama puluhan tahun hanya TVRI milik negara yang boleh siaran. Izin TV swasta pertama jatuh ke perusahaan yang terkait keluarga Cendana, menandai awal industri media komersial di Indonesia.",
       date: "1989-08-24", sources: ["https://en.wikipedia.org/wiki/RCTI", "https://voi.id/en/amp/203778"],
       facts: ["Diresmikan Presiden Soeharto; awalnya siaran berbayar pakai dekoder.", "Pendirinya antara lain Bambang Trihatmodjo (Bimantara) dan Peter Sondakh (Rajawali); kini milik MNC Hary Tanoesoedibjo."]
     },
     {
       title: "Alfa Toko Gudang Rabat berdiri", region: "indonesia", field: "bisnis",
+      who: ["Djoko Susanto", "Putera Sampoerna"],
+      effects: [["Alfa Minimart pertama dibuka", "Jaringan Alfa beralih dari gudang rabat ke minimarket."]],
       context: "Djoko Susanto sudah lama berdagang dan menjadi mitra Sampoerna. Bersama Sampoerna ia mendirikan Alfa, yang kelak berkembang menjadi Alfamart, pesaing utama Indomaret.",
       date: "1989-08-27", sources: ["https://www.fortuneidn.com/business/siapa-pemilik-alfamart-d7w02-00-fykp7-5x21rm"],
       facts: ["Didirikan Djoko Susanto dan Putera Sampoerna; minimarket Alfa muncul 1999 dan berganti nama jadi Alfamart 2002.", "Kini PT Sumber Alfaria Trijaya Tbk (AMRT) dengan lebih dari 20 ribu gerai."]
     },
     {
       title: "Wilmar didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Larangan ekspor minyak goreng dan CPO", "Wilmar termasuk eksportir yang kemudian dihukum dalam kasus izin ekspor CPO."]],
       context: "Pasar minyak sawit dunia tumbuh cepat dan Indonesia serta Malaysia menjadi produsen terbesarnya. Martua Sitorus dan Kuok Khoon Hong mendirikan Wilmar, kelak pedagang sawit terbesar di dunia.",
       date: "1991-04-01", sources: ["https://en.wikipedia.org/wiki/Wilmar_International"],
       facts: ["Didirikan di Singapura oleh Kuok Khoon Hong (keponakan Robert Kuok) dan Martua Sitorus asal Pematangsiantar.", "Nama Wilmar gabungan nama depan pendirinya: WILliam (Kuok) dan MARtua."]
@@ -1165,12 +1210,14 @@ window.TIMELINE = {
     },
     {
       title: "Danantara diluncurkan", region: "indonesia", field: "bisnis",
+      who: ["Prabowo Subianto"],
       context: "Presiden Prabowo ingin BUMN dikelola satu holding investasi agar dividennya bisa dipakai untuk proyek besar. Danantara meniru pola Temasek di Singapura dan mengelola aset ratusan miliar dolar.",
       date: "2025-02-24", sources: ["https://setkab.go.id/presiden-prabowo-luncurkan-danantara-wujud-komitmen-pengelolaan-investasi-berkelanjutan/"],
       facts: ["Presiden Prabowo meluncurkan Badan Pengelola Investasi Daya Anagata Nusantara di Istana, didampingi Jokowi dan SBY.", "Sovereign wealth fund yang menyatukan aset BUMN strategis; diatur PP Nomor 10 Tahun 2025."]
     },
     {
       title: "Indocement didirikan", region: "indonesia", field: "bisnis",
+      who: ["Sudono Salim"],
       context: "Pembangunan besar-besaran era bonanza minyak butuh semen dalam jumlah besar. Salim dan rekan-rekannya membangun pabrik di Citeureup, yang kemudian menjadi produsen semen terbesar di Indonesia.",
       date: "1975", sources: ["https://www.indocement.co.id/media/post/lowres-ebook-hut-50th-indocement-20250728.pdf", "https://en.wikipedia.org/wiki/Gang_of_Four_(Indonesia)"],
       facts: [
@@ -1180,6 +1227,7 @@ window.TIMELINE = {
     },
     {
       title: "Mochtar Riady memimpin BCA", region: "indonesia", field: "bisnis",
+      who: ["Mochtar Riady", "Sudono Salim"],
       context: "Liem Sioe Liong punya bank tapi butuh bankir profesional untuk membesarkannya. Mochtar Riady, yang sudah sukses di Panin, menjadikan BCA bank swasta terbesar dalam 15 tahun.",
       date: "1975", sources: ["https://insight.kontan.co.id/news/mochtar-riady-ada-teman-teman-menantang-saya-1"],
       facts: [
@@ -1189,6 +1237,7 @@ window.TIMELINE = {
     },
     {
       title: "First Pacific didirikan di Hong Kong", region: "indonesia", field: "bisnis",
+      who: ["Sudono Salim", "Anthony Salim"],
       context: "Konglomerat Tionghoa-Indonesia mulai menyebar aset ke luar negeri untuk mengurangi risiko politik di dalam negeri. First Pacific menjadi kendaraan Salim yang terbukti penting saat krisis 1998.",
       date: "1981", sources: ["https://en.wikipedia.org/wiki/First_Pacific", "https://www.encyclopedia.com/books/politics-and-business-magazines/first-pacific-company-limited"],
       facts: [
@@ -1198,6 +1247,7 @@ window.TIMELINE = {
     },
     {
       title: "Mochtar Riady membeli Bank Perniagaan Indonesia", region: "indonesia", field: "bisnis",
+      who: ["Mochtar Riady"],
       context: "Sambil memimpin BCA, Mochtar Riady mulai membangun bank miliknya sendiri. Bank ini kemudian digabung menjadi Lippo Bank, cikal bakal Grup Lippo.",
       date: "1981", sources: ["https://insight.kontan.co.id/news/mochtar-riady-ada-teman-teman-menantang-saya-1"],
       facts: [
@@ -1206,6 +1256,7 @@ window.TIMELINE = {
     },
     {
       title: "Lippo Bank lahir", region: "indonesia", field: "bisnis",
+      who: ["Mochtar Riady", "James Riady"],
       context: "Pakto 88 membuka keran pendirian bank. Mochtar Riady menggabungkan Bank Perniagaan Indonesia dan Bank Umum Asia menjadi Lippo Bank, pusat grup Lippo.",
       date: "1989-03", sources: ["https://en.wikipedia.org/wiki/Lippo_Group", "https://www.merdeka.com/uang/mochtar-riady-sang-penyelamat-bank.html"],
       facts: [
@@ -1215,6 +1266,7 @@ window.TIMELINE = {
     },
     {
       title: "Mochtar Riady keluar dari BCA", region: "indonesia", field: "bisnis",
+      who: ["Mochtar Riady"],
       context: "Setelah 16 tahun membesarkan BCA, Mochtar Riady memilih fokus pada grupnya sendiri, Lippo. Kepergiannya terjadi di puncak ekspansi perbankan pasca-Pakto 88.",
       date: "1991", sources: ["https://voi.id/en/amp/139552"],
       facts: [
@@ -1223,6 +1275,7 @@ window.TIMELINE = {
     },
     {
       title: "Keluarga Soeryadjaya melepas Astra", region: "indonesia", field: "bisnis",
+      who: ["William Soeryadjaya", "Edwin Soeryadjaya", "Prajogo Pangestu"],
       context: "Bank Summa milik putra William Soeryadjaya terlilit kredit macet. Untuk menanggung utangnya, keluarga itu menjual saham Astra, perusahaan yang mereka bangun.",
       date: "1992", sources: ["https://en.wikipedia.org/wiki/William_Soeryadjaya", "https://www.viva.co.id/arsip/141400-lepanya-astra-dari-om-willem?page=all"],
       facts: [
@@ -1242,6 +1295,7 @@ window.TIMELINE = {
     },
     {
       title: "Trans TV mengudara resmi", region: "indonesia", field: "bisnis",
+      who: ["Chairul Tanjung"],
       context: "Era Reformasi membuka izin siaran untuk pemain baru. Chairul Tanjung masuk ke media lewat Trans TV, yang kemudian membesar menjadi Trans Media.",
       date: "2001-12-15", sources: ["https://en.wikipedia.org/wiki/Trans_TV"],
       facts: [
@@ -1251,6 +1305,7 @@ window.TIMELINE = {
     },
     {
       title: "Bakrie membeli Kaltim Prima Coal", region: "indonesia", field: "bisnis",
+      who: ["Aburizal Bakrie"],
       context: "Harga batu bara mulai naik karena permintaan Tiongkok. Grup Bakrie membeli tambang besar di Kalimantan Timur dari BP dan Rio Tinto, yang menjadi pondasi Bumi Resources.",
       date: "2003-07-21", sources: ["https://www.petromindo.com/news/article/press-release-bp-completes-sale-of-kpc-stake-to-bumi-resources"],
       facts: [
@@ -1260,6 +1315,7 @@ window.TIMELINE = {
     },
     {
       title: "Bakrie dan Rothschild membentuk Bumi plc", region: "indonesia", field: "bisnis",
+      who: ["Aburizal Bakrie"],
       context: "Grup Bakrie mencari modal internasional untuk bisnis batu baranya, sementara Nathaniel Rothschild ingin kendaraan investasi tambang. Kongsi ini berakhir dengan pertikaian pahit dan rugi besar.",
       date: "2010-11", sources: ["https://www.gem.wiki/Vallar_plc", "https://finance.detik.com/bursa-dan-valas/d-1764860/bakrie-dan-rothschild-perang-dingin"],
       facts: [
@@ -1278,6 +1334,7 @@ window.TIMELINE = {
     },
     {
       title: "CT Corp membeli detik.com", region: "indonesia", field: "bisnis",
+      who: ["Chairul Tanjung"],
       context: "Media daring mulai menyaingi koran dan TV. Chairul Tanjung membeli portal berita terbesar Indonesia untuk melengkapi kerajaan medianya.",
       date: "2011-08-03", sources: ["https://en.wikipedia.org/wiki/Detik.com", "https://kabar24.bisnis.com/read/20110707/186/36618/budiono-darsono-jadi-miliarder-baru"],
       facts: [
@@ -1287,6 +1344,7 @@ window.TIMELINE = {
     },
     {
       title: "Djarum membeli Como 1907", region: "indonesia", field: "bisnis",
+      who: ["Michael Hartono", "Budi Hartono"],
       context: "Keluarga Hartono melebarkan investasi ke luar negeri dan ke olahraga. Klub kecil di tepi Danau Como dibawa naik ke Serie A dan kini dikenal di seluruh dunia.",
       date: "2019-04-04", sources: ["https://www.cnbcindonesia.com/news/20191101180438-4-112093/cerita-orang-terkaya-ri-yang-beli-klub-bola-demi-tanah-air"],
       facts: [
@@ -1296,6 +1354,7 @@ window.TIMELINE = {
     },
     {
       title: "Indofood membeli Pinehill", region: "indonesia", field: "bisnis",
+      who: ["Anthony Salim"],
       context: "Indofood ingin tumbuh di luar Indonesia, terutama di Afrika dan Timur Tengah yang gemar mi instan. Pinehill memiliki pabrik Indomie di negara-negara itu.",
       date: "2020-05-22", sources: ["https://www.thejakartapost.com/news/2020/02/13/indofood-cbp-plans-to-acquire-manufacturer-of-indomie-in-middle-east-africa", "https://market.bisnis.com/read/20200523/192/1244093/indofood-pinehill-dan-ambisi-jadi-raja-mi-instan-dunia"],
       facts: [
@@ -1305,6 +1364,7 @@ window.TIMELINE = {
     },
     {
       title: "IPO Barito Renewables (BREN)", region: "indonesia", field: "bisnis",
+      who: ["Prajogo Pangestu"],
       context: "Energi panas bumi Indonesia termasuk terbesar dunia. Saham BREN milik Prajogo Pangestu naik berkali lipat setelah IPO, mengantar Prajogo menjadi orang terkaya Indonesia.",
       date: "2023-10-09", sources: ["https://market.bisnis.com/read/20231002/192/1699975/bren-pasang-harga-ipo-rp780-per-saham-potensi-raup-dana-rp31-triliun", "https://www.kompas.id/baca/english/2023/10/09/en-saham-bren-rajai-sektor-energi-terbarukan-di-bursa"],
       facts: [
@@ -1314,6 +1374,7 @@ window.TIMELINE = {
     },
     {
       title: "Wings didirikan di Surabaya", region: "indonesia", field: "bisnis",
+      who: ["Harjo Sutanto"],
       context: "Setelah kemerdekaan, barang konsumsi sehari-hari seperti sabun masih banyak diimpor. Wings mulai dari sabun cuci rumahan di Surabaya dan kelak menjadi pesaing utama Unilever di Indonesia.",
       date: "1948-09-21", sources: ["https://en.wikipedia.org/wiki/Wings_(Indonesian_company)", "https://industri.kontan.co.id/news/kisah-sukses-wings-grup-mulai-bisnis-jualan-sabun-dari-rumah-ke-rumah"],
       facts: [
@@ -1323,6 +1384,7 @@ window.TIMELINE = {
     },
     {
       title: "Gajah Tunggal didirikan", region: "indonesia", field: "bisnis",
+      who: ["Sjamsul Nursalim"],
       context: "Tahun 1950-an pemerintah mendorong industri lokal untuk mengganti barang impor. Gajah Tunggal mulai dari ban sepeda dan becak, sebelum menjadi produsen ban terbesar di Asia Tenggara di bawah Sjamsul Nursalim.",
       date: "1951", sources: ["https://katadata.co.id/amp/berita/nasional/5e9a51884ab48/gurita-bisnis-sjamsul-nursalim-yang-jadi-tersangka-kpk"],
       facts: [
@@ -1331,6 +1393,7 @@ window.TIMELINE = {
     },
     {
       title: "Mayora didirikan", region: "indonesia", field: "bisnis",
+      who: ["Jogi Hendra Atmadja"],
       context: "Akhir 1970-an kelas menengah kota tumbuh dan pasar makanan kemasan berkembang. Jogi Hendra Atmadja memulai pabrik biskuit di Tangerang yang kemudian melahirkan Roma, Kopiko, dan Torabika.",
       date: "1977-02-17", sources: ["https://en.wikipedia.org/wiki/Mayora_Indah"],
       facts: [
@@ -1340,6 +1403,7 @@ window.TIMELINE = {
     },
     {
       title: "Emtek didirikan", region: "indonesia", field: "bisnis",
+      who: ["Eddy Kusnadi Sariaatmadja"],
       context: "Awal 1980-an komputer pribadi mulai masuk Indonesia. Eddy Sariaatmadja memulai Emtek sebagai distributor komputer, yang kelak memiliki SCTV, Indosiar, dan Bukalapak.",
       date: "1983", sources: ["https://en.wikipedia.org/wiki/Emtek"],
       facts: [
@@ -1349,6 +1413,7 @@ window.TIMELINE = {
     },
     {
       title: "Rajawali didirikan", region: "indonesia", field: "bisnis",
+      who: ["Peter Sondakh"],
       context: "Peter Sondakh membangun Rajawali di era ketika izin dan kedekatan dengan pemerintah menentukan bisnis. Grup ini dikenal lihai membeli perusahaan, membesarkannya, lalu menjual dengan untung, seperti Bentoel.",
       date: "1984", sources: ["https://en.wikipedia.org/wiki/Rajawali_Corpora"],
       facts: [
@@ -1357,6 +1422,7 @@ window.TIMELINE = {
     },
     {
       title: "Bentoel dijual ke British American Tobacco", region: "indonesia", field: "bisnis",
+      who: ["Peter Sondakh"],
       context: "Rajawali membeli Bentoel saat terpuruk, membenahinya, lalu menjualnya. Perusahaan rokok asing terus masuk ke pasar kretek Indonesia yang sangat besar.",
       date: "2009", sources: ["https://en.wikipedia.org/wiki/Rajawali_Corpora"],
       facts: [
@@ -1365,6 +1431,7 @@ window.TIMELINE = {
     },
     {
       title: "Haji Isam membeli 30% saham Bayan", region: "indonesia", field: "bisnis",
+      who: ["Low Tuck Kwong"],
       context: "Bayan Resources adalah salah satu penambang batu bara paling menguntungkan di dunia. Pembelian oleh Haji Isam, pengusaha Kalimantan Selatan yang dekat dengan pemerintahan, menggeser peta kepemilikan batu bara Indonesia.",
       date: "2026-10-07", sources: ["https://market.bisnis.com/read/20261012/192/2011969/saham-dibeli-haji-isam-bayan-byan-pastikan-low-tuck-kwong-tetap-pengendali", "https://www.cnnindonesia.com/ekonomi/20260918105540-92-1405347/kronologi-haji-isam-caplok-saham-bayan-milik-low-tuck-kwong"],
       facts: [
@@ -1374,6 +1441,7 @@ window.TIMELINE = {
     },
     {
       title: "Ahli waris Michael Hartono menerima saham Dwimuria", region: "indonesia", field: "bisnis",
+      who: ["Michael Hartono", "Budi Hartono"],
       context: "Wafatnya Michael Hartono membuka pembagian warisan keluarga terkaya Indonesia. Dwimuria adalah perusahaan induk yang memegang saham pengendali BCA.",
       date: "2026-08-12", sources: ["https://www.bloomberg.com/news/articles/2026-08-12/four-heirs-of-indonesia-s-richest-family-inherit-3-billion-each", "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/08/12/four-heirs-of-indonesias-richest-family-inherit-us3bil-each"],
       facts: [
@@ -1588,6 +1656,7 @@ window.TIMELINE = {
         "Bagi Indonesia ini durian runtuh: pendapatan minyak membiayai sekolah Inpres, puskesmas, dan swasembada beras."
       ],
       effects: [
+        ["Indonesia swasembada beras", "Uang minyak membiayai irigasi, pupuk bersubsidi, dan program Bimas."],
         ["Krisis utang Pertamina", "Banjir uang minyak membuat Pertamina berutang dan berekspansi tanpa kendali."],
         ["Devaluasi Kenop 15", "Rupiah yang ditopang dolar minyak membuat ekspor non-migas kalah bersaing."],
         ["Volcker menaikkan suku bunga", "Lonjakan harga minyak memicu inflasi tinggi di Amerika sepanjang 1970-an."]
@@ -1662,6 +1731,7 @@ window.TIMELINE = {
         "Pemerintah berbalik ke deregulasi agar ekspor non-migas dan swasta menjadi penggerak ekonomi."
       ],
       effects: [
+        ["Devaluasi rupiah 1986", "Ekspor dan penerimaan negara anjlok, sehingga rupiah didevaluasi."],
         ["Paket Oktober 1988 (Pakto 88)", "Kehilangan uang minyak memaksa deregulasi perbankan agar tabungan swasta bergerak."],
         ["Runtuhnya Uni Soviet", "Ekonomi Soviet yang bergantung pada ekspor minyak kehilangan sumber devisa."]
       ]
@@ -1734,6 +1804,7 @@ window.TIMELINE = {
         "Thailand, Indonesia, dan Korea Selatan akhirnya meminta bantuan IMF."
       ],
       effects: [
+        ["Asia Pulp & Paper berhenti membayar utang", "Utang dolar APP membengkak saat rupiah ambruk."],
         ["Korea Selatan meminta bantuan IMF", "Investor menarik dana dari seluruh Asia, Korea kehabisan devisa."],
         ["Malaysia menolak IMF dan mematok ringgit", "Ringgit ikut anjlok, Mahathir memilih jalan sendiri."],
         ["Rupiah dilepas mengambang", "Investor menarik dolar dari seluruh Asia Tenggara, Bank Indonesia kewalahan menjaga rupiah."],
@@ -1757,6 +1828,7 @@ window.TIMELINE = {
     },
     {
       title: "Soeharto menandatangani kesepakatan IMF", region: "indonesia", field: "ekonomi",
+      who: ["Soeharto"],
       context: "Kesepakatan pertama dengan IMF (Oktober 1997) gagal karena tidak dijalankan sungguh-sungguh. Kali ini IMF menuntut pembongkaran monopoli bisnis keluarga dan kroni, menyentuh langsung jantung kekuasaan Orde Baru.",
       date: "1998-01-15", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis", "https://en.wikipedia.org/wiki/Michel_Camdessus"],
       facts: [
@@ -1843,6 +1915,7 @@ window.TIMELINE = {
         "Di Amerika, ekonom menyebut gelombang impor ini sebagai 'China shock' yang menutup banyak pabrik."
       ],
       effects: [
+        ["Bayan Resources melantai di bursa", "Pabrik-pabrik Tiongkok yang melesat menyedot batu bara Indonesia."],
         ["Tiongkok menyalip Jepang", "Satu dekade ekspor besar-besaran menjadikannya ekonomi nomor dua dunia."],
         ["Bakrie membeli Kaltim Prima Coal", "Permintaan batu bara Tiongkok membuat tambang Kalimantan jadi rebutan."],
         ["IPO Adaro Energy", "Boom batu bara mengantar IPO terbesar Bursa Efek Indonesia saat itu."],
@@ -1859,6 +1932,7 @@ window.TIMELINE = {
         "Di Indonesia, saham-saham Grup Bakrie anjlok dan perdagangan Bursa Efek Indonesia dihentikan tiga hari pada Oktober 2008."
       ],
       effects: [
+        ["Bitcoin lahir", "Krisis dan dana talangan bank menjadi latar lahirnya uang digital tanpa bank."],
         ["Bank-bank Islandia runtuh", "Pasar kredit beku, bank Islandia yang hidup dari pinjaman jangka pendek tidak bisa membayar."],
         ["Bank Century diselamatkan", "Kepanikan krisis global jadi alasan pemerintah menyelamatkan bank kecil agar tidak menular."],
         ["G20 menjadi KTT kepala negara", "Krisis 2008 menaikkan G20 menjadi forum para presiden."],
@@ -1880,6 +1954,7 @@ window.TIMELINE = {
     },
     {
       title: "Krisis utang Yunani", region: "eropa", field: "ekonomi",
+      effects: [["Referendum Brexit", "Krisis zona euro memperbesar keraguan warga Inggris terhadap Uni Eropa."]],
       context: "Masuk euro membuat Yunani bisa meminjam semurah Jerman meski ekonominya lemah. Setelah krisis 2008, terungkap angka defisitnya dimanipulasi, dan pasar menolak meminjami lagi.",
       date: "2010-05-02", sources: ["https://en.wikipedia.org/wiki/Greek_government-debt_crisis"],
       facts: [
@@ -1939,6 +2014,7 @@ window.TIMELINE = {
         "Bank sentral di seluruh dunia memangkas bunga dan mencetak uang; e-commerce dan bank digital melesat."
       ],
       effects: [
+        ["Gojek dan Tokopedia merger menjadi GoTo", "Pandemi mendorong belanja dan pesan antar daring, sekaligus mendorong konsolidasi startup."],
         ["Indonesia resmi resesi", "Pembatasan sosial menghentikan konsumsi dan investasi."],
         ["The Fed menaikkan bunga tercepat dalam 40 tahun", "Stimulus jumbo dan rantai pasok yang putus memicu inflasi."],
         ["Sritex dinyatakan pailit", "Permintaan tekstil runtuh saat pandemi, utang Sritex macet sejak 2021."]
@@ -1964,6 +2040,7 @@ window.TIMELINE = {
         "Indonesia sempat melarang ekspor minyak goreng (April–Mei 2022) setelah harga CPO melonjak."
       ],
       effects: [
+        ["Larangan ekspor minyak goreng dan CPO", "Pasokan minyak bunga matahari Ukraina terputus dan harga minyak nabati dunia melonjak."],
         ["Harga BBM subsidi naik 2022", "Harga minyak yang melonjak membuat subsidi BBM membengkak."],
         ["The Fed menaikkan bunga tercepat dalam 40 tahun", "Harga energi dan pangan mendorong inflasi Amerika ke 9,1 persen."]
       ]
@@ -2001,6 +2078,7 @@ window.TIMELINE = {
     },
     {
       title: "Indonesia bergabung dengan BRICS", region: "indonesia", field: "ekonomi",
+      who: ["Prabowo Subianto"],
       context: "BRICS ingin menjadi penyeimbang dominasi Barat dan dolar dalam ekonomi dunia. Indonesia, yang menganut politik bebas aktif, memilih masuk sambil tetap menjalin hubungan dengan Barat.",
       date: "2025-01-06", sources: ["https://en.wikipedia.org/wiki/BRICS"],
       facts: [
@@ -2020,6 +2098,7 @@ window.TIMELINE = {
     },
     {
       title: "Hiperinflasi Jerman", region: "eropa", field: "ekonomi",
+      who: ["Adolf Hitler"],
       context: "Jerman kalah perang dan dibebani pampasan besar oleh Perjanjian Versailles. Ketika Prancis menduduki Ruhr karena pembayaran tertunda, pemerintah membayar pekerja yang mogok dengan uang cetakan baru.",
       date: "1923-11-15", sources: ["https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic"],
       note: "Rentenmark diterbitkan",
@@ -2066,6 +2145,7 @@ window.TIMELINE = {
         "Program dihentikan 1957; pola bisnis yang bergantung pada izin dan kedekatan dengan pejabat terus hidup di era Orde Baru."
       ],
       effects: [
+        ["PP 10/1959 melarang pedagang asing di desa", "Semangat 'ekonomi nasional' Program Benteng berlanjut ke pembatasan pedagang asing."],
         ["Nasionalisasi perusahaan Belanda", "Kegagalan membangun pengusaha nasional lewat lisensi berujung pada pengambilalihan langsung."]
       ]
     },
@@ -2097,6 +2177,7 @@ window.TIMELINE = {
     },
     {
       title: "Temasek didirikan", region: "asia", field: "ekonomi",
+      who: ["Lee Kuan Yew"],
       context: "Singapura yang baru merdeka membangun banyak perusahaan negara. Pemerintah memisahkan kepemilikan dari pengelolaan lewat Temasek agar perusahaan-perusahaan itu dijalankan secara komersial.",
       date: "1974-06-25", sources: ["https://en.wikipedia.org/wiki/Temasek_Holdings"],
       facts: [
@@ -2308,16 +2389,1094 @@ window.TIMELINE = {
     },
     {
       title: "PPN 12 persen untuk barang mewah", region: "indonesia", field: "ekonomi",
+      who: ["Prabowo Subianto"],
       date: "2025-01-01", sources: ["https://en.wikipedia.org/wiki/Taxation_in_Indonesia"],
       context: "UU Harmonisasi Perpajakan 2021 menjadwalkan kenaikan PPN dari 11 ke 12 persen. Setelah protes luas, pemerintah Prabowo membatasinya hanya untuk barang mewah di malam pergantian tahun.",
       facts: [
         "Pengumuman pembatasan disampaikan Presiden Prabowo pada 31 Desember 2024, beberapa jam sebelum berlaku.",
         "PPN pernah 10 persen sejak 1984, naik ke 11 persen pada April 2022."
       ]
+    },
+    {
+      title: "Pertempuran Gaugamela", region: "asia", field: "perang",
+      date: "-331-10-01", sources: ["https://en.wikipedia.org/wiki/Battle_of_Gaugamela"],
+      who: ["Alexander Agung"],
+      context: "Persia adalah kekaisaran terbesar di dunia saat itu. Alexander, raja muda Makedonia, menyeberang ke Asia dengan alasan membalas invasi Persia ke Yunani satu setengah abad sebelumnya.",
+      facts: [
+        "Pasukan Alexander yang jauh lebih kecil mengalahkan tentara Raja Darius III di dataran dekat Mosul, Irak sekarang.",
+        "Darius melarikan diri lalu dibunuh bawahannya; Kekaisaran Akhemeniyah runtuh dan Alexander menguasai Babilonia, Susa, dan Persepolis."
+      ]
+    },
+    {
+      title: "Caesar menyeberangi Sungai Rubicon", region: "eropa", field: "politik",
+      date: "-49-01-10", sources: ["https://en.wikipedia.org/wiki/Crossing_the_Rubicon"],
+      who: ["Julius Caesar"],
+      context: "Senat Roma memerintahkan Caesar membubarkan pasukannya setelah ia menaklukkan Galia. Membawa tentara melewati Sungai Rubicon ke Italia berarti melanggar hukum dan menyatakan perang saudara.",
+      facts: [
+        "Ungkapan 'alea iacta est' (dadu sudah dilempar) dikaitkan dengan momen ini.",
+        "Caesar memenangi perang saudara melawan Pompeius dan menjadi diktator seumur hidup, sampai dibunuh pada Idus Maret 44 SM."
+      ],
+      effects: [
+        ["Augustus menjadi kaisar pertama Romawi", "Pembunuhan Caesar memicu perang saudara baru yang dimenangi anak angkatnya, Oktavianus."]
+      ]
+    },
+    {
+      title: "Augustus menjadi kaisar pertama Romawi", region: "eropa", field: "politik",
+      date: "-27-01-16", sources: ["https://en.wikipedia.org/wiki/Augustus"],
+      context: "Setelah Caesar dibunuh, Roma kembali dilanda perang saudara. Pemenangnya, Oktavianus, mengakhiri republik tanpa pernah menyebut dirinya raja.",
+      facts: [
+        "Senat memberinya gelar Augustus; ia memerintah sampai wafat tahun 14 M.",
+        "Masa damai panjang yang disebut Pax Romana dimulai dan berlangsung sekitar dua abad."
+      ]
+    },
+    {
+      title: "Temujin dinobatkan menjadi Genghis Khan", region: "asia", field: "politik",
+      date: "1206", sources: ["https://en.wikipedia.org/wiki/Genghis_Khan"],
+      who: ["Genghis Khan"],
+      context: "Suku-suku stepa Mongolia selama berabad-abad saling berperang. Temujin menyatukan mereka lewat aliansi dan penaklukan, lalu memimpin mereka keluar dari stepa.",
+      facts: [
+        "Kurultai (dewan para kepala suku) di hulu Sungai Onon mengangkatnya sebagai Genghis Khan.",
+        "Dari sini lahir Kekaisaran Mongol, kekaisaran darat bersambung terbesar dalam sejarah."
+      ],
+      effects: [
+        ["Pasukan Mongol menyerbu Jawa", "Cucunya, Kubilai Khan, mewarisi ambisi menundukkan negeri-negeri di selatan, termasuk Jawa."]
+      ]
+    },
+    {
+      title: "Pasukan Mongol menyerbu Jawa", region: "indonesia", field: "perang",
+      date: "1293", sources: ["https://en.wikipedia.org/wiki/Mongol_invasion_of_Java"],
+      context: "Kubilai Khan marah karena utusannya dilukai Raja Kertanegara dari Singasari. Ia mengirim armada besar ke Jawa, tapi ketika armada tiba, Kertanegara sudah tewas dibunuh Jayakatwang dari Kediri.",
+      facts: [
+        "Raden Wijaya, menantu Kertanegara, bersekutu dengan pasukan Mongol untuk menumbangkan Jayakatwang.",
+        "Setelah Kediri jatuh, Wijaya berbalik menyerang pasukan Mongol hingga mereka pulang ke Tiongkok."
+      ],
+      effects: [
+        ["Berdirinya Majapahit", "Raden Wijaya memakai kekuatan Mongol untuk mengalahkan Kediri, lalu mendirikan Majapahit."]
+      ]
+    },
+    {
+      title: "Revolusi Prancis", region: "eropa", field: "politik",
+      date: "1789-07-14", sources: ["https://en.wikipedia.org/wiki/French_Revolution"],
+      context: "Prancis bangkrut setelah membiayai perang, termasuk membantu kemerdekaan Amerika, sementara rakyat kelaparan karena harga roti melambung. Kemarahan pada raja dan kaum bangsawan meledak di Paris.",
+      facts: [
+        "Rakyat Paris menyerbu penjara Bastille, simbol kekuasaan raja.",
+        "Monarki dihapus dan Raja Louis XVI dipancung (1793); kekacauan sesudahnya membuka jalan bagi Napoleon."
+      ],
+      effects: [
+        ["VOC bangkrut dan dibubarkan", "Tentara revolusi menduduki Belanda (1795); Republik Batavia yang pro-Prancis menasionalisasi VOC yang sudah bangkrut."],
+        ["Daendels menjadi Gubernur Jenderal Hindia Belanda", "Belanda menjadi negara satelit Prancis, dan Hindia diperintah orang pilihan rezim Bonaparte."]
+      ]
+    },
+    {
+      title: "Daendels menjadi Gubernur Jenderal Hindia Belanda", region: "indonesia", field: "politik",
+      date: "1808-01", sources: ["https://en.wikipedia.org/wiki/Herman_Willem_Daendels"],
+      context: "Belanda saat itu diperintah Louis Bonaparte, adik Napoleon. Jawa harus dipertahankan dari serangan Inggris, dan Herman Willem Daendels dikirim untuk memerintah dengan tangan besi.",
+      facts: [
+        "Daendels tiba di Jawa awal Januari 1808.",
+        "Ia membangun Jalan Raya Pos Anyer–Panarukan sepanjang sekitar 1.000 km dengan kerja paksa yang menelan banyak korban.",
+        "Untuk mengisi kas, ia menjual tanah-tanah negara kepada swasta, cikal bakal tanah partikelir."
+      ],
+      effects: [
+        ["Inggris merebut Jawa", "Benteng dan jalan Daendels tak mampu menahan Inggris; penggantinya, Janssens, menyerah tiga tahun kemudian."]
+      ]
+    },
+    {
+      title: "Inggris merebut Jawa", region: "indonesia", field: "perang",
+      date: "1811-09-18", sources: ["https://en.wikipedia.org/wiki/Invasion_of_Java_(1811)"],
+      context: "Setelah Belanda dicaplok Prancis, Inggris menyerang koloni-koloni Belanda agar tidak dijadikan pangkalan Napoleon di Asia.",
+      facts: [
+        "Gubernur Jenderal Janssens menyerah di Tuntang, dekat Salatiga.",
+        "Thomas Stamford Raffles memerintah Jawa sebagai Letnan Gubernur dan memperkenalkan pajak tanah (landrente)."
+      ]
+    },
+    {
+      title: "Pertempuran Waterloo", region: "eropa", field: "perang",
+      date: "1815-06-18", sources: ["https://en.wikipedia.org/wiki/Battle_of_Waterloo"],
+      who: ["Napoleon Bonaparte"],
+      context: "Napoleon kabur dari pengasingan di Elba dan kembali berkuasa selama 'Seratus Hari'. Negara-negara Eropa mengerahkan pasukan untuk menghentikannya untuk terakhir kali.",
+      facts: [
+        "Pasukan Inggris pimpinan Wellington dan Prusia pimpinan Blücher mengalahkan Napoleon di dekat Brussel.",
+        "Napoleon dibuang ke Pulau Saint Helena sampai wafat."
+      ],
+      effects: [
+        ["Hindia Belanda dikembalikan ke Belanda", "Dengan Napoleon kalah, Inggris menyerahkan Jawa kembali agar Belanda kuat sebagai penyangga terhadap Prancis."]
+      ]
+    },
+    {
+      title: "Hindia Belanda dikembalikan ke Belanda", region: "indonesia", field: "politik",
+      date: "1816-08-19", sources: ["https://en.wikipedia.org/wiki/Anglo-Dutch_Treaty_of_1814"],
+      context: "Setelah Napoleon kalah, Inggris ingin Belanda kuat sebagai penyangga di Eropa, sehingga koloni-koloninya dikembalikan sesuai Konvensi London 1814.",
+      facts: [
+        "Raffles digantikan, dan Jawa diserahkan kepada komisaris jenderal Belanda di Batavia.",
+        "Belanda kini mengelola Hindia sebagai koloni negara, bukan lewat kongsi dagang seperti VOC."
+      ],
+      effects: [
+        ["Perang Diponegoro", "Pemerintah kolonial yang baru makin mencampuri urusan keraton dan tanah di Jawa tengah-selatan."]
+      ]
+    },
+    {
+      title: "Perang Diponegoro", region: "indonesia", field: "perang",
+      date: "1825-07-20", end: "1830-03-28", sources: ["https://en.wikipedia.org/wiki/Java_War"],
+      context: "Pangeran Diponegoro dari Yogyakarta marah pada campur tangan Belanda di keraton, beban pajak yang mencekik petani, dan pembangunan jalan yang melewati makam leluhurnya di Tegalrejo.",
+      facts: [
+        "Perang lima tahun ini menewaskan sekitar 200 ribu orang Jawa dan sekitar 15 ribu tentara pemerintah kolonial.",
+        "Diponegoro ditangkap lewat tipu daya saat berunding di Magelang, lalu dibuang ke Manado dan Makassar."
+      ],
+      effects: [
+        ["Tanam Paksa (Cultuurstelsel) dimulai", "Perang menguras kas Belanda; tanam paksa dirancang untuk mengisinya kembali."]
+      ]
+    },
+    {
+      title: "Tanam Paksa (Cultuurstelsel) dimulai", region: "indonesia", field: "ekonomi",
+      date: "1830", sources: ["https://en.wikipedia.org/wiki/Cultivation_System"],
+      context: "Belanda nyaris bangkrut akibat Perang Diponegoro dan lepasnya Belgia. Gubernur Jenderal Van den Bosch mewajibkan desa-desa di Jawa menanam tanaman ekspor untuk pemerintah.",
+      facts: [
+        "Desa wajib menyisihkan sekitar seperlima tanahnya untuk kopi, gula, nila, dan tanaman ekspor lain, yang dijual ke pemerintah dengan harga yang ditetapkan.",
+        "Hasilnya menutup utang Belanda dan membiayai rel kereta di negeri Belanda; di Jawa terjadi kelaparan, seperti di Cirebon (1843) dan Demak–Grobogan (1849–1850)."
+      ],
+      effects: [
+        ["Undang-Undang Agraria 1870", "Kritik atas tanam paksa, seperti novel Max Havelaar (1860), mendorong penghapusannya dan pembukaan Hindia bagi modal swasta."]
+      ]
+    },
+    {
+      title: "Undang-Undang Agraria 1870", region: "indonesia", field: "ekonomi",
+      date: "1870", sources: ["https://en.wikipedia.org/wiki/Liberal_Period_(Dutch_East_Indies)"],
+      context: "Kaum liberal di parlemen Belanda ingin mengakhiri monopoli negara dan membuka Hindia bagi pengusaha swasta.",
+      facts: [
+        "Pengusaha swasta boleh menyewa tanah dari pemerintah sampai 75 tahun (hak erfpacht).",
+        "Perkebunan swasta tebu, tembakau Deli, kopi, dan teh tumbuh pesat; di era ini pula kerajaan gula Oei Tiong Ham membesar."
+      ],
+      effects: [
+        ["Politik Etis", "Laba besar perkebunan swasta di tengah rakyat yang tetap miskin memicu tuntutan 'utang budi'."]
+      ]
+    },
+    {
+      title: "Standard Oil didirikan", region: "amerika", field: "bisnis",
+      date: "1870-01-10", sources: ["https://en.wikipedia.org/wiki/Standard_Oil"],
+      who: ["John D. Rockefeller Sr."],
+      context: "Setelah minyak ditemukan di Pennsylvania (1859), ratusan kilang kecil bersaing liar dan harga naik-turun tajam. Rockefeller menggabungkan kilang-kilang dan menekan biaya serendah mungkin.",
+      facts: [
+        "Didirikan di Cleveland, Ohio, oleh John D. Rockefeller bersama saudaranya William, Henry Flagler, dan rekan lain.",
+        "Pada 1880 Standard Oil menguasai sekitar 90 persen penyulingan minyak di Amerika."
+      ],
+      effects: [
+        ["Sumur minyak Telaga Said", "Minyak tanah Standard Oil membanjiri Asia; perusahaan Belanda berlomba mencari minyak sendiri di Hindia."],
+        ["Standard Oil dipecah", "Monopoli yang terlalu besar akhirnya digugat pemerintah Amerika."]
+      ]
+    },
+    {
+      title: "Sumur minyak Telaga Said", region: "indonesia", field: "bisnis",
+      date: "1885-06-15", sources: ["https://en.wikipedia.org/wiki/Royal_Dutch_Petroleum"],
+      context: "Permintaan minyak tanah untuk lampu melonjak di seluruh dunia. Aeilko Zijlker, manajer perkebunan tembakau, mencari minyak di Langkat, Sumatra Utara.",
+      facts: [
+        "Sumur Telaga Tunggal I menjadi sumur minyak komersial pertama di Hindia Belanda.",
+        "Konsesi Zijlker menjadi cikal bakal Royal Dutch (1890), yang bergabung dengan Shell pada 1907 untuk melawan Standard Oil."
+      ],
+      effects: [
+        ["Embargo minyak Amerika terhadap Jepang", "Ladang-ladang minyak Hindia yang dibuka sejak 1885 menjadi incaran Jepang saat pasokan minyaknya diputus."]
+      ]
+    },
+    {
+      title: "Politik Etis", region: "indonesia", field: "politik",
+      date: "1901-09-17", sources: ["https://en.wikipedia.org/wiki/Dutch_Ethical_Policy"],
+      context: "Kritik bahwa Belanda berutang budi kepada Hindia, dipopulerkan Conrad van Deventer, diterima pemerintah. Ratu Wilhelmina mengumumkan kebijakan 'balas budi' dalam pidato tahunannya.",
+      facts: [
+        "Tiga programnya: irigasi, edukasi, dan emigrasi (transmigrasi).",
+        "Sekolah bagi bumiputra bertambah dan melahirkan kaum terpelajar yang kelak memimpin pergerakan nasional."
+      ],
+      effects: [
+        ["Budi Utomo didirikan", "Pelajar STOVIA, hasil pendidikan era Politik Etis, mendirikan organisasi modern pertama."]
+      ]
+    },
+    {
+      title: "Budi Utomo didirikan", region: "indonesia", field: "politik",
+      date: "1908-05-20", sources: ["https://en.wikipedia.org/wiki/Budi_Utomo"],
+      context: "Pelajar sekolah dokter STOVIA ingin memajukan bangsanya lewat pendidikan dan kebudayaan. Tanggal berdirinya kini diperingati sebagai Hari Kebangkitan Nasional.",
+      facts: [
+        "Didirikan Soetomo dan kawan-kawan di STOVIA, Batavia, terinspirasi dokter Wahidin Sudirohusodo.",
+        "Disusul organisasi lain seperti Sarekat Islam dan Indische Partij."
+      ],
+      effects: [
+        ["Sumpah Pemuda", "Organisasi-organisasi pergerakan melahirkan generasi pemuda yang ingin bersatu sebagai satu bangsa."]
+      ]
+    },
+    {
+      title: "Standard Oil dipecah", region: "amerika", field: "bisnis",
+      date: "1911-05-15", sources: ["https://en.wikipedia.org/wiki/Standard_Oil_Co._of_New_Jersey_v._United_States"],
+      who: ["John D. Rockefeller Sr."],
+      context: "Monopoli Standard Oil memicu kemarahan publik, terutama setelah liputan jurnalis Ida Tarbell. Pemerintah AS menggugatnya dengan Undang-Undang Antimonopoli Sherman.",
+      facts: [
+        "Mahkamah Agung AS memerintahkan Standard Oil dipecah menjadi 34 perusahaan.",
+        "Pecahannya kini antara lain ExxonMobil dan Chevron; nilai saham pecahan itu justru naik dan Rockefeller makin kaya."
+      ]
+    },
+    {
+      title: "Perang Dunia I pecah", region: "eropa", field: "perang",
+      date: "1914-07-28", sources: ["https://en.wikipedia.org/wiki/World_War_I"],
+      context: "Pembunuhan pewaris takhta Austria-Hongaria, Franz Ferdinand, di Sarajevo memicu rantai aliansi yang menyeret negara-negara besar Eropa ke dalam perang.",
+      facts: [
+        "Sekitar 17 juta orang tewas; empat kekaisaran runtuh: Jerman, Austria-Hongaria, Rusia, dan Utsmaniyah.",
+        "Belanda netral, tapi perdagangan Hindia terganggu blokade sehingga Hindia mulai membangun industri sendiri."
+      ],
+      effects: [
+        ["Revolusi Bolshevik di Rusia", "Kekalahan, kelaparan, dan korban perang menjatuhkan Tsar dan membuka jalan bagi Lenin."],
+        ["Perjanjian Versailles", "Pemenang perang menetapkan syarat damai yang berat bagi Jerman."]
+      ]
+    },
+    {
+      title: "Tragedi Ludlow", region: "amerika", field: "bisnis",
+      date: "1914-04-20", sources: ["https://en.wikipedia.org/wiki/Ludlow_massacre"],
+      who: ["John D. Rockefeller Jr."],
+      context: "Penambang batu bara di Colorado mogok menuntut upah dan kondisi kerja yang lebih baik di tambang Colorado Fuel & Iron, perusahaan yang dikendalikan keluarga Rockefeller.",
+      facts: [
+        "Garda nasional dan penjaga tambang menyerang perkemahan pemogok di Ludlow; sekitar 21 orang tewas, termasuk perempuan dan anak-anak.",
+        "Rockefeller Jr. dikecam luas, lalu memperkenalkan perwakilan pekerja dan mulai membangun citra filantropis keluarganya."
+      ]
+    },
+    {
+      title: "Revolusi Bolshevik di Rusia", region: "eropa", field: "politik",
+      date: "1917-11-07", sources: ["https://en.wikipedia.org/wiki/October_Revolution"],
+      context: "Rusia kalah dan kelaparan dalam Perang Dunia I, dan Tsar sudah turun takhta pada Februari 1917. Partai Bolshevik pimpinan Lenin merebut kekuasaan dari pemerintahan sementara.",
+      facts: [
+        "Lenin menarik Rusia dari perang dan menasionalisasi tanah, bank, dan industri.",
+        "Uni Soviet dibentuk pada 1922 dan menjadi model ekonomi terencana yang ditiru banyak negara, termasuk Tiongkok di bawah Mao."
+      ],
+      effects: [
+        ["Republik Rakyat Tiongkok berdiri", "Partai Komunis Tiongkok, didirikan 1921 dengan bantuan Komintern, meniru model partai dan ekonomi Soviet."],
+        ["Runtuhnya Uni Soviet", "Ekonomi terencana yang lahir dari revolusi ini akhirnya macet dan negaranya bubar 74 tahun kemudian."]
+      ]
+    },
+    {
+      title: "Perjanjian Versailles", region: "eropa", field: "politik",
+      date: "1919-06-28", sources: ["https://en.wikipedia.org/wiki/Treaty_of_Versailles"],
+      context: "Pemenang perang ingin Jerman membayar seluruh kerugian. Ekonom John Maynard Keynes memperingatkan bahwa beban itu akan menghancurkan ekonomi Jerman dan memicu dendam.",
+      facts: [
+        "Jerman kehilangan wilayah dan koloni, angkatan bersenjatanya dibatasi, dan wajib membayar pampasan perang (ditetapkan 132 miliar mark emas pada 1921).",
+        "Rasa dipermalukan atas perjanjian ini dimanfaatkan Hitler dalam propaganda Nazi."
+      ],
+      effects: [
+        ["Hiperinflasi Jerman", "Beban pampasan mendorong pemerintah Weimar mencetak uang."],
+        ["Hitler menjadi Kanselir Jerman", "Dendam atas Versailles menjadi bahan bakar utama propaganda Nazi."]
+      ]
+    },
+    {
+      title: "Sumpah Pemuda", region: "indonesia", field: "politik",
+      date: "1928-10-28", sources: ["https://en.wikipedia.org/wiki/Youth_Pledge"],
+      context: "Organisasi pemuda masih terpecah menurut daerah, seperti Jong Java dan Jong Sumatranen Bond. Kongres Pemuda II menyatukan cita-cita satu tanah air, satu bangsa, dan satu bahasa: Indonesia.",
+      facts: [
+        "Diikrarkan di Batavia pada penutupan Kongres Pemuda II.",
+        "Lagu Indonesia Raya karya W.R. Supratman pertama kali diperdengarkan di kongres ini."
+      ],
+      effects: [
+        ["Proklamasi Kemerdekaan Indonesia", "Gagasan satu bangsa Indonesia menjadi dasar negara yang diproklamasikan 17 tahun kemudian."]
+      ]
+    },
+    {
+      title: "Hitler menjadi Kanselir Jerman", region: "eropa", field: "politik",
+      date: "1933-01-30", sources: ["https://en.wikipedia.org/wiki/Adolf_Hitler%27s_rise_to_power"],
+      who: ["Adolf Hitler"],
+      context: "Depresi Besar membuat sekitar enam juta orang Jerman menganggur. Partai Nazi menjadi partai terbesar di parlemen, dan para politisi konservatif mengira bisa mengendalikan Hitler.",
+      facts: [
+        "Presiden Hindenburg mengangkat Hitler sebagai kanselir.",
+        "Undang-Undang Pemberian Kuasa (Maret 1933) memberinya kekuasaan diktator; proyek persenjataan dan jalan tol menurunkan pengangguran sambil menyiapkan perang."
+      ],
+      effects: [
+        ["Perang Dunia II pecah di Eropa", "Ambisi wilayah Hitler berujung pada serbuan ke Polandia."]
+      ]
+    },
+    {
+      title: "Perang Dunia II pecah di Eropa", region: "eropa", field: "perang",
+      date: "1939-09-01", sources: ["https://en.wikipedia.org/wiki/World_War_II"],
+      who: ["Adolf Hitler"],
+      context: "Jerman di bawah Hitler mencaplok Austria dan Cekoslowakia tanpa perlawanan berarti. Saat Jerman menyerbu Polandia, Inggris dan Prancis akhirnya menyatakan perang.",
+      facts: [
+        "Jerman menyerbu Polandia pada 1 September 1939; Inggris dan Prancis menyatakan perang dua hari kemudian.",
+        "Belanda diduduki Jerman pada Mei 1940, sehingga Hindia Belanda terputus dari negeri induknya."
+      ],
+      effects: [
+        ["Jepang menduduki Hindia Belanda", "Dengan Belanda diduduki Jerman, Hindia nyaris sendirian menghadapi Jepang."],
+        ["Konferensi Bretton Woods", "Sekutu merancang tatanan ekonomi pascaperang agar kekacauan 1930-an tak terulang."],
+        ["Marshall Plan", "Eropa hancur oleh perang dan perlu dibangun kembali."]
+      ]
+    },
+    {
+      title: "Embargo minyak Amerika terhadap Jepang", region: "amerika", field: "ekonomi",
+      date: "1941-08-01", sources: ["https://en.wikipedia.org/wiki/Events_leading_to_the_attack_on_Pearl_Harbor"],
+      context: "Jepang menduduki Indocina Prancis. Amerika membalas dengan membekukan aset Jepang dan menghentikan ekspor minyak, padahal sebagian besar minyak Jepang berasal dari Amerika.",
+      facts: [
+        "Pemerintah Hindia Belanda di pengasingan ikut menolak memenuhi permintaan minyak Jepang.",
+        "Tanpa minyak, armada Jepang hanya bertahan sekitar dua tahun, sehingga Jepang memutuskan merebut ladang minyak Hindia Belanda."
+      ],
+      effects: [
+        ["Serangan Pearl Harbor", "Untuk merebut minyak Asia Tenggara, Jepang memutuskan melumpuhkan armada Amerika lebih dulu."],
+        ["Jepang menduduki Hindia Belanda", "Minyak Sumatra dan Kalimantan menjadi sasaran utama Jepang."]
+      ]
+    },
+    {
+      title: "Serangan Pearl Harbor", region: "amerika", field: "perang",
+      date: "1941-12-07", sources: ["https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor"],
+      context: "Untuk merebut minyak dan sumber daya Asia Tenggara, Jepang perlu melumpuhkan armada Pasifik Amerika terlebih dahulu.",
+      facts: [
+        "Pesawat dari kapal induk Jepang menyerang pangkalan Angkatan Laut Amerika di Hawaii; sekitar 2.400 orang Amerika tewas.",
+        "Amerika memasuki Perang Dunia II; dalam hitungan jam Jepang juga menyerbu Malaya dan Filipina."
+      ],
+      effects: [
+        ["Jepang menduduki Hindia Belanda", "Dengan armada Amerika lumpuh, Jepang bebas bergerak ke selatan."]
+      ]
+    },
+    {
+      title: "Jepang menduduki Hindia Belanda", region: "indonesia", field: "perang",
+      date: "1942-03-08", sources: ["https://en.wikipedia.org/wiki/Japanese_occupation_of_the_Dutch_East_Indies"],
+      context: "Jepang membutuhkan minyak Sumatra dan Kalimantan untuk perangnya. Pertahanan Sekutu di Asia Tenggara runtuh dalam beberapa minggu.",
+      facts: [
+        "Belanda menyerah tanpa syarat di Kalijati, Subang.",
+        "Jepang membebaskan Sukarno dan Hatta untuk menggalang dukungan, membentuk PETA, dan memaksa jutaan orang menjadi romusha."
+      ],
+      effects: [
+        ["Proklamasi Kemerdekaan Indonesia", "Pendudukan Jepang menghancurkan kekuasaan Belanda dan melatih para pemuda secara militer."]
+      ]
+    },
+    {
+      title: "Bom atom Hiroshima dan Nagasaki", region: "asia", field: "perang",
+      date: "1945-08-06", sources: ["https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki"],
+      context: "Amerika ingin mengakhiri perang tanpa menyerbu daratan Jepang, yang diperkirakan menelan banyak korban di kedua pihak.",
+      facts: [
+        "Bom atom dijatuhkan di Hiroshima (6 Agustus) dan Nagasaki (9 Agustus); lebih dari 100 ribu orang tewas seketika.",
+        "Kaisar Hirohito mengumumkan penyerahan Jepang pada 15 Agustus 1945."
+      ],
+      effects: [
+        ["Proklamasi Kemerdekaan Indonesia", "Kekosongan kekuasaan setelah Jepang menyerah dimanfaatkan para pemuda untuk mendesak proklamasi."]
+      ]
+    },
+    {
+      title: "Proklamasi Kemerdekaan Indonesia", region: "indonesia", field: "politik",
+      date: "1945-08-17", sources: ["https://en.wikipedia.org/wiki/Proclamation_of_Indonesian_Independence"],
+      context: "Jepang menyerah dua hari sebelumnya dan pasukan Sekutu belum tiba. Para pemuda membawa Sukarno dan Hatta ke Rengasdengklok agar proklamasi segera dilakukan tanpa menunggu restu Jepang.",
+      facts: [
+        "Dibacakan Sukarno didampingi Hatta di Jalan Pegangsaan Timur 56, Jakarta.",
+        "Sehari kemudian PPKI mengesahkan UUD 1945 dan memilih Sukarno sebagai presiden dan Hatta sebagai wakil presiden."
+      ],
+      effects: [
+        ["Oeang Republik Indonesia (ORI) diterbitkan", "Negara baru butuh uangnya sendiri untuk menggantikan uang Jepang dan NICA."],
+        ["Konferensi Meja Bundar", "Belanda tidak mengakui proklamasi; perang dan diplomasi berlangsung empat tahun."]
+      ]
+    },
+    {
+      title: "Konferensi Meja Bundar", region: "indonesia", field: "politik",
+      date: "1949-11-02", sources: ["https://en.wikipedia.org/wiki/Dutch%E2%80%93Indonesian_Round_Table_Conference"],
+      context: "Setelah dua agresi militer Belanda serta tekanan PBB dan Amerika, Belanda bersedia berunding di Den Haag.",
+      facts: [
+        "Belanda mengakui kedaulatan Republik Indonesia Serikat pada 27 Desember 1949; status Papua Barat ditunda.",
+        "Indonesia setuju menanggung utang Hindia Belanda sekitar 4,3 miliar gulden; perusahaan-perusahaan Belanda tetap beroperasi."
+      ],
+      effects: [
+        ["Gunting Sjafruddin", "Pemerintah baru menanggung utang besar dengan kas kosong, sehingga uang dipotong untuk menekan defisit."],
+        ["Program Benteng", "Ekonomi masih dikuasai perusahaan Belanda, sehingga pemerintah membina pengusaha pribumi."],
+        ["Nasionalisasi perusahaan Belanda", "Sengketa Papua Barat yang ditunda di KMB memicu pengambilalihan perusahaan Belanda."]
+      ]
+    },
+    {
+      title: "Republik Rakyat Tiongkok berdiri", region: "asia", field: "politik",
+      date: "1949-10-01", sources: ["https://en.wikipedia.org/wiki/Proclamation_of_the_People%27s_Republic_of_China"],
+      who: ["Mao Zedong"],
+      context: "Partai Komunis Tiongkok memenangi perang saudara melawan Kuomintang pimpinan Chiang Kai-shek, yang mundur ke Taiwan.",
+      facts: [
+        "Mao Zedong memproklamasikan RRT di Lapangan Tiananmen, Beijing.",
+        "Indonesia termasuk negara pertama yang mengakui RRT (1950); hubungan diplomatik dibekukan pada 1967 dan baru dipulihkan pada 1990."
+      ],
+      effects: [
+        ["Lompatan Jauh ke Depan", "Mao ingin membuktikan Tiongkok komunis bisa cepat menyusul negara industri."]
+      ]
+    },
+    {
+      title: "Perang Korea", region: "asia", field: "perang",
+      date: "1950-06-25", end: "1953-07-27", sources: ["https://en.wikipedia.org/wiki/Korean_War"],
+      context: "Korea terbelah setelah Perang Dunia II: utara didukung Soviet dan Tiongkok, selatan didukung Amerika. Korea Utara menyerbu ke selatan.",
+      facts: [
+        "Perang berakhir dengan gencatan senjata, dan Korea tetap terbelah hingga kini.",
+        "Permintaan karet dan timah untuk perang melambungkan harga komoditas; Indonesia menikmati 'bonanza Korea' 1950–1951."
+      ],
+      effects: [
+        ["Kudeta Park Chung-hee dan lahirnya chaebol", "Korea Selatan yang hancur dan miskin setelah perang menjadi latar kudeta militer."]
+      ]
+    },
+    {
+      title: "Konferensi Asia-Afrika di Bandung", region: "indonesia", field: "politik",
+      date: "1955-04-18", sources: ["https://en.wikipedia.org/wiki/Asian%E2%80%93African_Conference"],
+      context: "Banyak negara Asia dan Afrika baru merdeka dan tak ingin terseret persaingan blok Amerika dan Soviet.",
+      facts: [
+        "Dihadiri 29 negara, antara lain Nehru (India), Zhou Enlai (Tiongkok), dan Nasser (Mesir).",
+        "Dasasila Bandung menjadi cikal bakal Gerakan Non-Blok (1961)."
+      ]
+    },
+    {
+      title: "Lompatan Jauh ke Depan", region: "asia", field: "ekonomi",
+      date: "1958", end: "1962", sources: ["https://en.wikipedia.org/wiki/Great_Leap_Forward"],
+      who: ["Mao Zedong"],
+      context: "Mao ingin Tiongkok menyusul produksi baja Inggris dalam 15 tahun lewat mobilisasi massa. Petani dikumpulkan ke komune rakyat dan dikerahkan melebur besi di tungku halaman.",
+      facts: [
+        "Laporan panen yang dilebih-lebihkan membuat negara menyita gandum terlalu banyak dari desa.",
+        "Kelaparan besar yang menyusul menewaskan sekitar 15 sampai 45 juta orang, menurut berbagai perkiraan."
+      ],
+      effects: [
+        ["Revolusi Kebudayaan", "Dikritik atas kegagalan ini, Mao melancarkan Revolusi Kebudayaan untuk menyingkirkan lawan-lawannya di partai."]
+      ]
+    },
+    {
+      title: "Dekret Presiden 5 Juli 1959", region: "indonesia", field: "politik",
+      date: "1959-07-05", sources: ["https://en.wikipedia.org/wiki/Guided_Democracy_in_Indonesia"],
+      context: "Konstituante gagal menyepakati UUD baru setelah bertahun-tahun bersidang, sementara pemberontakan daerah PRRI/Permesta mengguncang negara.",
+      facts: [
+        "Sukarno membubarkan Konstituante dan memberlakukan kembali UUD 1945.",
+        "Dimulailah Demokrasi Terpimpin dengan kekuasaan besar di tangan presiden."
+      ],
+      effects: [
+        ["Sanering uang 1959", "Di bawah Demokrasi Terpimpin, pemerintah mengambil langkah drastis memotong nilai uang untuk melawan inflasi."],
+        ["Konfrontasi Indonesia–Malaysia", "Politik luar negeri Demokrasi Terpimpin makin konfrontatif terhadap Barat."]
+      ]
+    },
+    {
+      title: "PP 10/1959 melarang pedagang asing di desa", region: "indonesia", field: "ekonomi",
+      date: "1959-11-16", sources: ["https://en.wikipedia.org/wiki/Chinese_Indonesians"],
+      context: "Pemerintah ingin perdagangan eceran di pedesaan dikuasai pribumi. Aturan ini terutama mengenai pedagang Tionghoa yang berkewarganegaraan asing.",
+      facts: [
+        "Peraturan Presiden No. 10 Tahun 1959 melarang usaha eceran oleh orang asing di luar ibu kota daerah.",
+        "Sekitar 100 ribu orang Tionghoa pindah ke Tiongkok pada 1960–1961 dengan kapal yang dikirim Beijing; banyak yang lain pindah ke kota-kota besar."
+      ]
+    },
+    {
+      title: "Economic Development Board Singapura dibentuk", region: "asia", field: "ekonomi",
+      date: "1961-08-01", sources: ["https://en.wikipedia.org/wiki/Economic_Development_Board"],
+      who: ["Lee Kuan Yew"],
+      context: "Singapura punya pengangguran tinggi dan nyaris tanpa sumber daya alam. Pemerintah Lee Kuan Yew memutuskan menarik pabrik-pabrik asing.",
+      facts: [
+        "Dirancang atas saran misi PBB yang dipimpin ekonom Belanda Albert Winsemius.",
+        "EDB menarik perusahaan multinasional ke kawasan industri Jurong; Singapura beralih dari pelabuhan transit menjadi pusat manufaktur."
+      ],
+      effects: [
+        ["Temasek didirikan", "Perusahaan negara yang tumbuh dari industrialisasi ini kemudian dikelola lewat Temasek."]
+      ]
+    },
+    {
+      title: "Ciputra mendirikan Pembangunan Jaya", region: "indonesia", field: "bisnis",
+      date: "1961-09-03", sources: ["https://en.wikipedia.org/wiki/Ciputra"],
+      who: ["Ciputra"],
+      context: "Jakarta yang baru menjadi ibu kota butuh kawasan-kawasan baru. Ciputra muda meyakinkan Pemerintah DKI untuk bermitra dengan swasta membangun kota.",
+      facts: [
+        "PT Pembangunan Jaya adalah kongsi Pemerintah DKI Jakarta dan pengusaha swasta; proyek awalnya kawasan Senen.",
+        "Grup ini kemudian membangun Taman Impian Jaya Ancol, termasuk Dunia Fantasi."
+      ],
+      effects: [
+        ["Ciputra Development didirikan", "Pengalaman di Jaya menjadi bekal Ciputra membangun grup keluarganya sendiri."]
+      ]
+    },
+    {
+      title: "Konfrontasi Indonesia–Malaysia", region: "indonesia", field: "politik",
+      date: "1963-01-20", end: "1966-08-11", sources: ["https://en.wikipedia.org/wiki/Indonesia%E2%80%93Malaysia_confrontation"],
+      context: "Sukarno menentang pembentukan Federasi Malaysia, yang dianggapnya proyek kolonial Inggris.",
+      facts: [
+        "Sukarno menyerukan 'Ganyang Malaysia' dan mengirim pasukan dan sukarelawan ke Kalimantan Utara dan Semenanjung.",
+        "Biaya militer dan putusnya perdagangan dengan Singapura memperparah defisit dan inflasi; konfrontasi diakhiri pemerintahan Soeharto pada 1966."
+      ],
+      effects: [
+        ["Redenominasi rupiah 1965", "Biaya konfrontasi dibiayai dengan mencetak uang, sehingga inflasi meledak."]
+      ]
+    },
+    {
+      title: "Revolusi Kebudayaan", region: "asia", field: "politik",
+      date: "1966-05-16", end: "1976-10-06", sources: ["https://en.wikipedia.org/wiki/Cultural_Revolution"],
+      who: ["Mao Zedong"],
+      context: "Mao merasa tersisih setelah kegagalan Lompatan Jauh ke Depan. Ia menggerakkan kaum muda untuk menyerang 'unsur borjuis' di partai dan masyarakat.",
+      facts: [
+        "Pengawal Merah menyerang guru, intelektual, dan pejabat partai; sekolah dan universitas lumpuh bertahun-tahun.",
+        "Berakhir setelah Mao wafat dan 'Komplotan Empat' ditangkap pada Oktober 1976; Deng Xiaoping sendiri sempat dua kali disingkirkan."
+      ],
+      effects: [
+        ["Deng Xiaoping membuka ekonomi Tiongkok", "Kehancuran ekonomi dan trauma Revolusi Kebudayaan mendorong jalan reformasi yang pragmatis."]
+      ]
+    },
+    {
+      title: "Pelita I dimulai", region: "indonesia", field: "ekonomi",
+      date: "1969-04-01", sources: ["https://en.wikipedia.org/wiki/New_Order_(Indonesia)"],
+      who: ["Soeharto"],
+      context: "Setelah inflasi 1966 yang di atas 600 persen berhasil ditekan, Orde Baru mulai membangun secara terencana. Rancangannya disusun para ekonom UI yang dijuluki 'Mafia Berkeley', dipimpin Widjojo Nitisastro.",
+      facts: [
+        "Rencana Pembangunan Lima Tahun pertama memprioritaskan pertanian, pangan, dan infrastruktur.",
+        "Dibiayai bantuan negara donor lewat forum IGGI dan, sejak 1974, lonjakan pendapatan minyak."
+      ],
+      effects: [
+        ["Indonesia swasembada beras", "Prioritas pertanian Pelita berbuah swasembada lima belas tahun kemudian."]
+      ]
+    },
+    {
+      title: "Medco didirikan", region: "indonesia", field: "bisnis",
+      date: "1980-06-09", sources: ["https://en.wikipedia.org/wiki/MedcoEnergi"],
+      who: ["Arifin Panigoro"],
+      context: "Era bonanza minyak didominasi kontraktor asing. Arifin Panigoro, insinyur lulusan ITB, mendirikan perusahaan pengeboran milik orang Indonesia.",
+      facts: [
+        "Berawal sebagai PT Meta Epsi Pribumi Drilling Company, kontraktor pengeboran pertama milik swasta Indonesia.",
+        "Kini MedcoEnergi menjadi produsen migas swasta nasional terbesar, dan grupnya juga memiliki saham tambang tembaga-emas Amman Mineral di Sumbawa."
+      ]
+    },
+    {
+      title: "Ciputra Development didirikan", region: "indonesia", field: "bisnis",
+      date: "1981-10-22", sources: ["https://en.wikipedia.org/wiki/Ciputra"],
+      who: ["Ciputra"],
+      context: "Setelah sukses di Jaya dan Metropolitan Development, Ciputra membangun grup keluarganya sendiri bersama istri dan anak-anaknya.",
+      facts: [
+        "Berawal dengan nama PT Citra Habitat Indonesia, berganti nama menjadi PT Ciputra Development pada 1990.",
+        "Kini mengembangkan kota-kota mandiri seperti CitraLand di banyak kota di Indonesia."
+      ]
+    },
+    {
+      title: "Devaluasi rupiah 1983", region: "indonesia", field: "ekonomi",
+      date: "1983-03-30", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
+      context: "Harga minyak mulai turun dan neraca pembayaran memburuk. Pemerintah melemahkan rupiah agar ekspor nonmigas lebih bersaing.",
+      facts: [
+        "Rupiah didevaluasi sekitar 28 persen, dari Rp702 menjadi Rp970 per dolar AS.",
+        "Dua bulan kemudian disusul deregulasi perbankan Paket 1 Juni 1983."
+      ],
+      effects: [
+        ["Paket Juni 1983 (Pakjun 83)", "Saat uang minyak menyusut, pemerintah mencari sumber dana baru dari tabungan masyarakat."]
+      ]
+    },
+    {
+      title: "Paket Juni 1983 (Pakjun 83)", region: "indonesia", field: "ekonomi",
+      date: "1983-06-01", sources: ["https://en.wikipedia.org/wiki/Economy_of_Indonesia"],
+      context: "Bank-bank negara bergantung pada kredit likuiditas Bank Indonesia dengan bunga dan pagu yang diatur. Saat uang minyak menyusut, bank perlu menghimpun dana masyarakat sendiri.",
+      facts: [
+        "Bank boleh menentukan sendiri suku bunga deposito dan kredit, dan pagu kredit dihapus.",
+        "Ini paket pertama dari rangkaian deregulasi perbankan yang berpuncak pada Pakto 88."
+      ],
+      effects: [
+        ["Paket Oktober 1988 (Pakto 88)", "Deregulasi bunga 1983 disusul pelonggaran izin bank lima tahun kemudian."]
+      ]
+    },
+    {
+      title: "Indonesia swasembada beras", region: "indonesia", field: "ekonomi",
+      date: "1984", sources: ["https://en.wikipedia.org/wiki/Agriculture_in_Indonesia"],
+      who: ["Soeharto"],
+      context: "Indonesia pernah menjadi importir beras terbesar dunia pada 1970-an. Uang minyak dipakai untuk irigasi, pupuk bersubsidi, bibit unggul, dan penyuluhan lewat program Bimas.",
+      facts: [
+        "Produksi beras mencapai sekitar 25,8 juta ton pada 1984 dan Indonesia berhenti mengimpor beras.",
+        "Soeharto diundang berpidato di konferensi FAO di Roma pada November 1985."
+      ]
+    },
+    {
+      title: "Devaluasi rupiah 1986", region: "indonesia", field: "ekonomi",
+      date: "1986-09-12", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
+      context: "Harga minyak anjlok ke sekitar 10 dolar per barel, padahal minyak dan gas menyumbang sebagian besar ekspor dan penerimaan negara.",
+      facts: [
+        "Rupiah didevaluasi sekitar 31 persen, dari Rp1.134 menjadi Rp1.644 per dolar AS.",
+        "Pemerintah sekaligus mendorong ekspor nonmigas seperti tekstil, kayu lapis, dan sepatu."
+      ],
+      effects: [
+        ["Paket Oktober 1988 (Pakto 88)", "Ketergantungan pada minyak harus diakhiri, sehingga ekonomi dibuka lebih lebar."]
+      ]
+    },
+    {
+      title: "Danayasa Arthatama didirikan untuk membangun SCBD", region: "indonesia", field: "bisnis",
+      date: "1987-04-01", sources: ["https://en.wikipedia.org/wiki/Sudirman_Central_Business_District"],
+      who: ["Tomy Winata"],
+      context: "Jakarta butuh kawasan bisnis baru di koridor Sudirman. Grup Artha Graha milik Tomy Winata mengembangkan lahan 45 hektare di Senayan.",
+      facts: [
+        "Pembangunan kawasan Sudirman Central Business District dimulai sekitar 1992.",
+        "Gedung Artha Graha (1995) termasuk perkantoran pertama di sana; kini SCBD menjadi pusat keuangan dan gaya hidup Jakarta."
+      ]
+    },
+    {
+      title: "Tembok Berlin runtuh", region: "eropa", field: "politik",
+      date: "1989-11-09", sources: ["https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"],
+      context: "Ekonomi blok Timur macet dan Mikhail Gorbachev menolak mengirim tank untuk menyelamatkan rezim-rezim komunis Eropa Timur.",
+      facts: [
+        "Penjaga perbatasan Jerman Timur membuka pintu setelah pengumuman aturan perjalanan yang keliru; ribuan orang menyeberang ke Berlin Barat malam itu.",
+        "Jerman bersatu kembali pada 3 Oktober 1990."
+      ],
+      effects: [
+        ["Runtuhnya Uni Soviet", "Lepasnya Eropa Timur mempercepat bubarnya Uni Soviet dua tahun kemudian."]
+      ]
+    },
+    {
+      title: "IPO Gudang Garam", region: "indonesia", field: "bisnis",
+      date: "1990-08-27", sources: ["https://en.wikipedia.org/wiki/Gudang_Garam"],
+      who: ["Rachman Halim"],
+      context: "Deregulasi pasar modal 1987–1988 membuat bursa Jakarta ramai. Perusahaan-perusahaan keluarga besar mulai mencari dana dari publik.",
+      facts: [
+        "Penawaran umum dilakukan Juli 1990 dengan harga Rp10.250 per saham; saham tercatat di bursa 27 Agustus 1990.",
+        "Saingannya, HM Sampoerna, lebih dulu melantai pada 15 Agustus 1990."
+      ]
+    },
+    {
+      title: "Bob Hasan menjadi menteri", region: "indonesia", field: "politik",
+      date: "1998-03-16", sources: ["https://en.wikipedia.org/wiki/Bob_Hasan"],
+      who: ["Bob Hasan", "Soeharto"],
+      context: "Di tengah krisis, Soeharto membentuk kabinet berisi orang-orang terdekatnya, termasuk putrinya Tutut dan sahabat lamanya, pengusaha kayu Bob Hasan.",
+      facts: [
+        "Bob Hasan menjadi Menteri Perindustrian dan Perdagangan di Kabinet Pembangunan VII, yang hanya bertahan sekitar dua bulan.",
+        "Ia dikenal sebagai 'raja hutan' yang memimpin asosiasi kayu lapis Apkindo dan menguasai konsesi hutan yang sangat luas."
+      ],
+      effects: [
+        ["Soeharto lengser", "Kabinet kroni di tengah krisis memperburuk kepercayaan pasar dan publik."]
+      ]
+    },
+    {
+      title: "Tragedi Trisakti", region: "indonesia", field: "politik",
+      date: "1998-05-12", sources: ["https://en.wikipedia.org/wiki/Trisakti_shootings"],
+      context: "Harga-harga melonjak, termasuk BBM yang dinaikkan awal Mei 1998 sesuai program IMF. Mahasiswa di seluruh Indonesia berdemonstrasi menuntut Soeharto mundur.",
+      facts: [
+        "Empat mahasiswa Universitas Trisakti tewas ditembak saat berdemonstrasi di kampus Grogol, Jakarta.",
+        "Sehari kemudian kerusuhan besar meletus di Jakarta dan kota-kota lain."
+      ],
+      effects: [
+        ["Kerusuhan Mei 1998 dan BCA diambil alih negara", "Kematian mahasiswa menyulut kerusuhan besar 13–15 Mei."],
+        ["Soeharto lengser", "Gelombang protes setelah Trisakti membuat Soeharto kehilangan dukungan."]
+      ]
+    },
+    {
+      title: "Pemilu 1999", region: "indonesia", field: "politik",
+      date: "1999-06-07", sources: ["https://en.wikipedia.org/wiki/1999_Indonesian_legislative_election"],
+      context: "Pemilu bebas pertama sejak 1955, setelah pembatasan partai era Orde Baru dicabut.",
+      facts: [
+        "Diikuti 48 partai; PDI Perjuangan pimpinan Megawati meraih suara terbanyak, sekitar 34 persen.",
+        "MPR kemudian memilih Abdurrahman Wahid (Gus Dur) sebagai presiden pada Oktober 1999."
+      ],
+      effects: [
+        ["Otonomi daerah berlaku", "Pemerintahan hasil pemilu menyerahkan banyak kewenangan ke daerah."]
+      ]
+    },
+    {
+      title: "Alfa Minimart pertama dibuka", region: "indonesia", field: "bisnis",
+      date: "1999-10-18", sources: ["https://en.wikipedia.org/wiki/Alfamart"],
+      who: ["Djoko Susanto"],
+      context: "Setelah krisis 1998, minimarket menjadi cara cepat memperluas jaringan ritel. Djoko Susanto dan Sampoerna membawa merek Alfa dari gudang rabat ke minimarket.",
+      facts: [
+        "Gerai pertamanya di Jalan Beringin Raya, Karawaci, Tangerang.",
+        "Namanya menjadi Alfamart sejak 2002–2003; kini bersaing ketat dengan Indomaret dengan lebih dari 20 ribu gerai."
+      ]
+    },
+    {
+      title: "Otonomi daerah berlaku", region: "indonesia", field: "politik",
+      date: "2001-01-01", sources: ["https://en.wikipedia.org/wiki/Regency_(Indonesia)"],
+      context: "Setelah sentralisasi Orde Baru, daerah menuntut kewenangan lebih besar dan bagian lebih adil dari kekayaan alamnya.",
+      facts: [
+        "UU 22/1999 dan UU 25/1999 menyerahkan banyak kewenangan ke kabupaten dan kota, termasuk izin tambang dan perkebunan.",
+        "Jumlah kabupaten dan kota bertambah pesat lewat pemekaran, begitu pula izin tambang yang diterbitkan daerah."
+      ],
+      effects: [
+        ["Hartati Murdaya divonis suap Bupati Buol", "Kewenangan izin di tangan bupati membuka celah suap perizinan perkebunan."]
+      ]
+    },
+    {
+      title: "James Riady mengaku bersalah soal dana kampanye AS", region: "amerika", field: "bisnis",
+      date: "2001-01-11", sources: ["https://en.wikipedia.org/wiki/James_Riady", "https://www.justice.gov/archive/opa/pr/2001/January/017crm.htm"],
+      who: ["James Riady"],
+      context: "Keluarga Riady dekat dengan Bill Clinton sejak ia Gubernur Arkansas. Penyelidikan dana kampanye 1996 menemukan sumbangan yang dibayar dengan uang perusahaan asing.",
+      facts: [
+        "Ia mengaku menggunakan dana perusahaan Lippo untuk mengganti uang para penyumbang kampanye Clinton 1992.",
+        "Ia didenda 8,6 juta dolar AS, denda terbesar dalam kasus dana kampanye di AS saat itu."
+      ]
+    },
+    {
+      title: "Bob Hasan divonis korupsi", region: "indonesia", field: "bisnis",
+      date: "2001-02", sources: ["https://en.wikipedia.org/wiki/Bob_Hasan", "https://www.hukumonline.com/berita/a/vonis-bob-hasan-dianggap-terlalu-ringan-hol1846/"],
+      who: ["Bob Hasan"],
+      context: "Setelah Soeharto lengser, kroni-kroninya mulai diadili. Bob Hasan didakwa merugikan negara dalam proyek pemotretan udara hutan yang dibiayai dana reboisasi.",
+      facts: [
+        "Pengadilan Negeri Jakarta Pusat menjatuhkan vonis dua tahun penjara; jaksa menuntut delapan tahun dan mengajukan banding.",
+        "Ia menjadi kroni Soeharto pertama yang dipenjara dan sempat menjalani hukuman di Nusakambangan."
+      ]
+    },
+    {
+      title: "Serangan 11 September", region: "amerika", field: "politik",
+      date: "2001-09-11", sources: ["https://en.wikipedia.org/wiki/September_11_attacks"],
+      context: "Al-Qaeda pimpinan Osama bin Laden ingin memukul simbol kekuatan ekonomi dan militer Amerika.",
+      facts: [
+        "Empat pesawat dibajak; menara kembar World Trade Center runtuh dan hampir 3.000 orang tewas.",
+        "Amerika melancarkan 'perang melawan teror' ke Afganistan (2001) dan Irak (2003)."
+      ],
+      effects: [
+        ["Bom Bali", "Jaringan Jemaah Islamiyah yang terkait al-Qaeda menyasar turis Barat di Asia Tenggara."],
+        ["Lehman Brothers bangkrut", "The Fed memangkas bunga tajam setelah 2001; kredit murah ikut menggelembungkan pasar perumahan Amerika."]
+      ]
+    },
+    {
+      title: "Bom Bali", region: "indonesia", field: "politik",
+      date: "2002-10-12", sources: ["https://en.wikipedia.org/wiki/2002_Bali_bombings"],
+      context: "Jaringan Jemaah Islamiyah, yang terhubung dengan al-Qaeda, menyasar turis asing di kawasan hiburan Kuta.",
+      facts: [
+        "202 orang tewas, 88 di antaranya warga Australia.",
+        "Pariwisata Bali anjlok; Polri membentuk Detasemen Khusus 88 Antiteror pada 2003."
+      ]
+    },
+    {
+      title: "KPK dibentuk", region: "indonesia", field: "politik",
+      date: "2002-12-27", sources: ["https://en.wikipedia.org/wiki/Corruption_Eradication_Commission"],
+      context: "Kejaksaan dan kepolisian dinilai gagal memberantas korupsi warisan Orde Baru. Lembaga baru dibentuk dengan kewenangan menyadap dan menuntut sendiri.",
+      facts: [
+        "UU No. 30 Tahun 2002 disahkan; pimpinan pertamanya dilantik Desember 2003.",
+        "Revisi UU KPK tahun 2019 menempatkannya di bawah rumpun eksekutif dan memicu demonstrasi besar #ReformasiDikorupsi."
+      ],
+      effects: [
+        ["Hartati Murdaya divonis suap Bupati Buol", "KPK menangkap Bupati Buol dan menjerat pengusaha penyuapnya."],
+        ["Suap perizinan Meikarta", "Operasi tangkap tangan KPK membongkar suap izin Meikarta."],
+        ["Sjamsul Nursalim jadi tersangka BLBI", "KPK membuka lagi perkara BLBI yang lama mandek."]
+      ]
+    },
+    {
+      title: "SBY dilantik, presiden pilihan langsung pertama", region: "indonesia", field: "politik",
+      date: "2004-10-20", sources: ["https://en.wikipedia.org/wiki/2004_Indonesian_presidential_election"],
+      context: "Amandemen UUD memungkinkan rakyat memilih presiden secara langsung. Susilo Bambang Yudhoyono, mantan menteri koordinator politik dan keamanan, mengalahkan petahana Megawati.",
+      facts: [
+        "SBY menang di putaran kedua dengan sekitar 61 persen suara.",
+        "Di masa SBY, Indonesia melunasi utang IMF, ikut KTT G20, dan tumbuh rata-rata hampir 6 persen per tahun."
+      ],
+      effects: [
+        ["Indonesia melunasi utang IMF", "Pemerintah SBY memilih melunasi pinjaman IMF lebih cepat."]
+      ]
+    },
+    {
+      title: "Tsunami Aceh", region: "indonesia", field: "politik",
+      date: "2004-12-26", sources: ["https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami"],
+      context: "Gempa bermagnitudo 9,1 di lepas pantai barat Sumatra memicu tsunami di seluruh Samudra Hindia.",
+      facts: [
+        "Sekitar 230 ribu orang tewas di 14 negara, lebih dari 160 ribu di antaranya di Aceh.",
+        "Bencana ini mempercepat perundingan damai pemerintah dan GAM, yang ditandatangani di Helsinki pada 15 Agustus 2005."
+      ]
+    },
+    {
+      title: "iPhone diluncurkan", region: "amerika", field: "bisnis",
+      date: "2007-01-09", sources: ["https://en.wikipedia.org/wiki/IPhone_(1st_generation)"],
+      context: "Ponsel masih didominasi Nokia dan BlackBerry dengan tombol fisik. Steve Jobs memperkenalkan ponsel layar sentuh penuh dengan internet sebagai pusatnya.",
+      facts: [
+        "Diperkenalkan di Macworld, San Francisco; toko aplikasi App Store menyusul pada 2008.",
+        "Ponsel pintar Android yang lebih murah kemudian membawa internet ke ratusan juta orang Indonesia."
+      ],
+      effects: [
+        ["Gojek dan Tokopedia merger menjadi GoTo", "Ponsel pintar murah membuat aplikasi seperti Gojek dan Tokopedia bisa menjangkau puluhan juta pengguna."]
+      ]
+    },
+    {
+      title: "Bayan Resources melantai di bursa", region: "indonesia", field: "bisnis",
+      date: "2008-08-12", sources: ["https://en.wikipedia.org/wiki/Low_Tuck_Kwong"],
+      who: ["Low Tuck Kwong"],
+      context: "Harga batu bara mencapai rekor pada pertengahan 2008 karena permintaan Tiongkok dan India. Banyak penambang buru-buru menjual saham ke publik.",
+      facts: [
+        "Bayan meraup sekitar Rp4,8 triliun, di bawah target awal Rp6,4 triliun, karena pasar mulai goyah.",
+        "Setelah IPO, Low Tuck Kwong memegang sekitar 56 persen saham; sebulan kemudian Lehman Brothers bangkrut."
+      ],
+      effects: [
+        ["Haji Isam membeli 30% saham Bayan", "Bayan yang sudah melantai menjadi raksasa batu bara bernilai ratusan triliun rupiah."]
+      ]
+    },
+    {
+      title: "Bitcoin lahir", region: "dunia", field: "ekonomi",
+      date: "2009-01-03", sources: ["https://en.wikipedia.org/wiki/Bitcoin"],
+      context: "Krisis 2008 menggerus kepercayaan pada bank dan bank sentral. Satoshi Nakamoto, yang identitasnya tak pernah diketahui, merancang uang digital tanpa perantara bank.",
+      facts: [
+        "Blok pertamanya (genesis block) memuat judul koran The Times tentang dana talangan kedua bagi bank-bank Inggris.",
+        "Di Indonesia kripto boleh diperdagangkan sebagai aset, tapi bukan alat pembayaran; pengawasannya pindah dari Bappebti ke OJK pada Januari 2025."
+      ]
+    },
+    {
+      title: "Kasus pajak Asian Agri", region: "indonesia", field: "bisnis",
+      date: "2012-12-18", sources: ["https://mongabay.co.id/2012/12/28/gelapkan-pajak-asian-agri-dihukum-denda-rp25-triliun/"],
+      who: ["Sukanto Tanoto"],
+      context: "Asian Agri adalah bisnis sawit grup Royal Golden Eagle milik Sukanto Tanoto. Kasus ini menjadi perkara penggelapan pajak terbesar di Indonesia saat itu.",
+      facts: [
+        "Mahkamah Agung menghukum 14 perusahaan Asian Agri membayar denda sekitar Rp2,5 triliun, dua kali pajak yang digelapkan; mantan manajer pajaknya dihukum percobaan.",
+        "Kasus terbongkar setelah mantan pengawas keuangannya, Vincentius Amin Sutanto, membocorkan dokumen pada 2006; denda dilunasi September 2014."
+      ],
+      effects: [
+        ["Tax amnesty Indonesia", "Kasus pengemplangan besar menunjukkan banyak harta wajib pajak belum dilaporkan."]
+      ]
+    },
+    {
+      title: "Hartati Murdaya divonis suap Bupati Buol", region: "indonesia", field: "bisnis",
+      date: "2013-02-04", sources: ["https://nasional.kontan.co.id/news/hartati-murdaya-divonis-2-tahun-8-bulan-penjara"],
+      context: "Perusahaan sawit milik Siti Hartati Murdaya, istri Murdaya Poo, mengurus izin hak guna usaha di Buol, Sulawesi Tengah. KPK menangkap Bupati Buol setelah menerima uang.",
+      facts: [
+        "Pengadilan Tipikor Jakarta memvonisnya 2 tahun 8 bulan penjara karena menyuap Bupati Buol Amran Batalipu Rp3 miliar.",
+        "Hartati sebelumnya anggota Dewan Pembina Partai Demokrat; Amran divonis 7,5 tahun."
+      ]
+    },
+    {
+      title: "Tiongkok meluncurkan Belt and Road", region: "asia", field: "ekonomi",
+      date: "2013-09-07", sources: ["https://en.wikipedia.org/wiki/Belt_and_Road_Initiative"],
+      context: "Tiongkok punya kelebihan kapasitas baja, semen, dan konstruksi, serta cadangan devisa terbesar dunia. Presiden Xi Jinping menawarkan pinjaman dan proyek infrastruktur ke banyak negara.",
+      facts: [
+        "Xi mengumumkan jalur darat di Kazakhstan, lalu jalur laut ('Jalur Sutra Maritim') di depan DPR Indonesia pada Oktober 2013.",
+        "Proyek terkait di Indonesia antara lain kawasan nikel Morowali dan Kereta Cepat Jakarta–Bandung."
+      ],
+      effects: [
+        ["Smelter nikel Morowali diresmikan", "Investor Tiongkok, terutama Tsingshan, membangun smelter di Morowali."],
+        ["Kereta Cepat Whoosh diresmikan", "Proyek kereta cepat dibangun konsorsium Tiongkok dengan pinjaman China Development Bank."]
+      ]
+    },
+    {
+      title: "Larangan ekspor mineral mentah 2014", region: "indonesia", field: "ekonomi",
+      date: "2014-01-12", sources: ["https://en.wikipedia.org/wiki/Mining_in_Indonesia"],
+      context: "UU Minerba 2009 mewajibkan mineral diolah di dalam negeri dalam lima tahun. Saat tenggatnya tiba, banyak perusahaan belum membangun smelter.",
+      facts: [
+        "Ekspor bijih mentah seperti nikel dan bauksit dilarang, sementara konsentrat tembaga Freeport dan Newmont masih diberi kelonggaran.",
+        "Larangan bijih nikel sempat dilonggarkan pada 2017, lalu diberlakukan penuh lagi mulai 2020."
+      ],
+      effects: [
+        ["Smelter nikel Morowali diresmikan", "Tanpa boleh ekspor bijih, investor membangun smelter di dekat tambang."],
+        ["Larangan ekspor bijih nikel", "Larangan 2014 yang sempat dilonggarkan diberlakukan penuh lagi."]
+      ]
+    },
+    {
+      title: "Jokowi dilantik menjadi presiden", region: "indonesia", field: "politik",
+      date: "2014-10-20", sources: ["https://en.wikipedia.org/wiki/Joko_Widodo"],
+      context: "Mantan Wali Kota Solo dan Gubernur DKI ini menjadi presiden pertama yang bukan berasal dari elite militer atau partai lama. Ia mengalahkan Prabowo Subianto dalam Pemilu 2014.",
+      facts: [
+        "Prioritasnya pembangunan infrastruktur: jalan tol, bendungan, pelabuhan, dan bandara.",
+        "Ia memangkas subsidi BBM pada November 2014 dan mengalihkan dananya ke infrastruktur."
+      ],
+      effects: [
+        ["Tax amnesty Indonesia", "Pemerintahan Jokowi butuh penerimaan pajak untuk membiayai infrastruktur."],
+        ["Indonesia ambil alih 51% saham Freeport", "Pemerintah memaksa divestasi lewat izin ekspor konsentrat."],
+        ["UU Cipta Kerja disahkan", "Periode kedua Jokowi memprioritaskan kemudahan investasi."]
+      ]
+    },
+    {
+      title: "Smelter nikel Morowali diresmikan", region: "indonesia", field: "bisnis",
+      date: "2015-05-29", sources: ["https://en.wikipedia.org/wiki/Indonesia_Morowali_Industrial_Park"],
+      context: "Larangan ekspor bijih membuat investor, terutama dari Tiongkok, membangun pabrik pengolahan di dekat tambang. Kawasan Industri Morowali (IMIP) adalah kongsi Bintang Delapan dan Tsingshan.",
+      facts: [
+        "Presiden Jokowi meresmikan smelter PT Sulawesi Mining Investment di Desa Fatufia, Bahodopo, Morowali.",
+        "Kawasan ini kemudian menjadi pusat baja nirkarat dan bahan baterai dengan puluhan ribu pekerja."
+      ],
+      effects: [
+        ["Larangan ekspor bijih nikel", "Keberhasilan hilirisasi di Morowali mendorong larangan penuh ekspor bijih nikel."]
+      ]
+    },
+    {
+      title: "Referendum Brexit", region: "eropa", field: "politik",
+      date: "2016-06-23", sources: ["https://en.wikipedia.org/wiki/2016_United_Kingdom_European_Union_membership_referendum"],
+      context: "Krisis utang zona euro dan gelombang imigrasi memperbesar ketidakpuasan pada Uni Eropa. Perdana Menteri David Cameron menjanjikan referendum untuk meredam sayap kanan partainya.",
+      facts: [
+        "Sebanyak 51,9 persen pemilih memilih keluar dari Uni Eropa.",
+        "Poundsterling anjlok ke titik terendah dalam 31 tahun sehari setelahnya; Inggris resmi keluar 31 Januari 2020."
+      ]
+    },
+    {
+      title: "UU Cipta Kerja disahkan", region: "indonesia", field: "politik",
+      date: "2020-10-05", sources: ["https://en.wikipedia.org/wiki/Omnibus_Law_on_Job_Creation"],
+      context: "Pemerintah ingin menarik investasi dengan merombak puluhan undang-undang yang dianggap menghambat izin usaha dan aturan ketenagakerjaan.",
+      facts: [
+        "DPR mengesahkan omnibus law yang mengubah sekitar 79 undang-undang; demonstrasi besar terjadi di banyak kota.",
+        "Mahkamah Konstitusi menyatakannya inkonstitusional bersyarat (November 2021); pemerintah lalu menerbitkan Perppu yang disahkan menjadi undang-undang pada 2023."
+      ]
+    },
+    {
+      title: "UU Ibu Kota Negara disahkan", region: "indonesia", field: "politik",
+      date: "2022-01-18", sources: ["https://en.wikipedia.org/wiki/Nusantara_(city)"],
+      context: "Jakarta tenggelam, macet, dan terlalu padat, sementara pembangunan terpusat di Jawa. Pemerintah Jokowi memutuskan memindahkan ibu kota ke Kalimantan Timur.",
+      facts: [
+        "Ibu kota baru diberi nama Nusantara, di Penajam Paser Utara dan Kutai Kartanegara.",
+        "Upacara HUT RI pertama kali digelar di IKN pada 17 Agustus 2024; pembangunannya melambat di bawah pemerintahan berikutnya."
+      ]
+    },
+    {
+      title: "Larangan ekspor minyak goreng dan CPO", region: "indonesia", field: "ekonomi",
+      date: "2022-04-28", end: "2022-05-23", sources: ["https://en.wikipedia.org/wiki/Palm_oil_production_in_Indonesia", "https://www.thejakartapost.com/indonesia/2025/09/27/supreme-court-annuls-palm-oil-giants-corruption-acquittal.html"],
+      context: "Harga minyak sawit dunia melonjak setelah perang Ukraina, dan minyak goreng langka di dalam negeri meski Indonesia produsen sawit terbesar dunia.",
+      facts: [
+        "Presiden Jokowi melarang ekspor CPO dan minyak goreng selama hampir sebulan.",
+        "Kejaksaan membongkar korupsi izin ekspor; pada September 2025 Mahkamah Agung menghukum grup Wilmar, Musim Mas, dan Permata Hijau membayar ganti rugi sekitar Rp17,7 triliun, sekitar Rp11,9 triliun di antaranya Wilmar."
+      ]
+    },
+    {
+      title: "ChatGPT dirilis", region: "amerika", field: "bisnis",
+      date: "2022-11-30", sources: ["https://en.wikipedia.org/wiki/ChatGPT"],
+      context: "Model bahasa besar sudah dikembangkan bertahun-tahun, tapi baru menjadi fenomena saat OpenAI membukanya untuk umum dalam bentuk percakapan.",
+      facts: [
+        "Mencapai sekitar 100 juta pengguna dalam dua bulan, tercepat untuk aplikasi konsumen saat itu.",
+        "Ledakan AI membuat Nvidia, pembuat chip AI, sempat menjadi perusahaan paling bernilai di dunia pada 2024."
+      ]
+    },
+    {
+      title: "Kereta Cepat Whoosh diresmikan", region: "indonesia", field: "bisnis",
+      date: "2023-10-02", sources: ["https://en.wikipedia.org/wiki/Jakarta%E2%80%93Bandung_high-speed_railway"],
+      context: "Indonesia memilih tawaran Tiongkok ketimbang Jepang pada 2015, karena dijanjikan tanpa jaminan APBN. Biayanya kemudian membengkak dan proyek terlambat bertahun-tahun.",
+      facts: [
+        "Jalur Halim (Jakarta)–Tegalluar (Bandung) sepanjang sekitar 142 km, dengan kecepatan hingga 350 km per jam.",
+        "Biayanya membengkak menjadi sekitar 7,3 miliar dolar AS; utang kepada China Development Bank menjadi beban KAI dan BUMN lain."
+      ],
+      effects: [
+        ["Danantara diluncurkan", "Utang kereta cepat menjadi salah satu beban BUMN yang kemudian ditangani Danantara."]
+      ]
+    },
+    {
+      title: "PIK 2 Tropical Coastland jadi Proyek Strategis Nasional", region: "indonesia", field: "bisnis",
+      date: "2024-03-18", sources: ["https://finance.detik.com/infrastruktur/d-8158322/pik-2-milik-aguan-dicoret-dari-daftar-proyek-strategis-nasional-prabowo"],
+      who: ["Aguan", "Anthony Salim"],
+      context: "Pantai Indah Kapuk 2 dikembangkan Agung Sedayu milik Aguan bersama Grup Salim di pesisir utara Kabupaten Tangerang. Status PSN memudahkan pembebasan lahan dan perizinan.",
+      facts: [
+        "Diputuskan dalam rapat bersama Presiden Jokowi, lalu dicantumkan dalam Permenko Perekonomian No. 12/2024 sebagai proyek ekowisata senilai sekitar Rp65 triliun.",
+        "Sebagian besar lahannya disebut berada di kawasan hutan lindung; status PSN-nya dicabut lewat Permenko 16/2025 pada September 2025."
+      ],
+      effects: [
+        ["Heboh pagar laut Tangerang", "Pagar bambu di laut ditemukan di pesisir yang berdekatan dengan kawasan PIK 2."]
+      ]
+    },
+    {
+      title: "Prabowo dilantik menjadi presiden", region: "indonesia", field: "politik",
+      date: "2024-10-20", sources: ["https://en.wikipedia.org/wiki/Prabowo_Subianto"],
+      who: ["Prabowo Subianto"],
+      context: "Setelah dua kali kalah dari Jokowi (2014, 2019), Prabowo menjadi menteri pertahanannya, lalu menang Pemilu 2024 berpasangan dengan Gibran Rakabuming Raka, putra Jokowi.",
+      facts: [
+        "Ia menang dalam satu putaran dengan sekitar 58,6 persen suara.",
+        "Program unggulannya antara lain Makan Bergizi Gratis dan pembentukan Danantara."
+      ],
+      effects: [
+        ["Danantara diluncurkan", "Danantara adalah janji Prabowo untuk mengonsolidasikan aset BUMN."],
+        ["Indonesia bergabung dengan BRICS", "Pemerintahan baru langsung menyatakan minat bergabung dengan BRICS."],
+        ["Program Makan Bergizi Gratis dimulai", "Janji kampanye utama Prabowo dimulai kurang dari tiga bulan setelah pelantikan."],
+        ["PPN 12 persen untuk barang mewah", "Pemerintahan baru membatasi kenaikan PPN setelah protes luas."]
+      ]
+    },
+    {
+      title: "Program Makan Bergizi Gratis dimulai", region: "indonesia", field: "ekonomi",
+      date: "2025-01-06", sources: ["https://en.wikipedia.org/wiki/Free_Nutritious_Meals"],
+      who: ["Prabowo Subianto"],
+      context: "Janji kampanye utama Prabowo untuk mengatasi tengkes (stunting) dan gizi buruk anak. Anggarannya ratusan triliun rupiah per tahun, sehingga menekan ruang fiskal.",
+      facts: [
+        "Dimulai di sekitar 190 dapur umum (SPPG) di 26 provinsi, dikelola Badan Gizi Nasional.",
+        "Anggaran tahun pertama sekitar Rp71 triliun lalu diperbesar; kasus keracunan massal di sejumlah daerah memicu kritik."
+      ]
+    },
+    {
+      title: "Tempo Scan Pacific melantai di bursa", region: "indonesia", field: "bisnis",
+      date: "1994-06-17", sources: ["https://en.wikipedia.org/wiki/Kartini_Muljadi"],
+      who: ["Kartini Muljadi"],
+      context: "Tempo Scan, pembuat Bodrex, Hemaviton, dan kosmetik Marina, berkembang dari usaha farmasi keluarga. Di bawah Kartini Muljadi, grup ini ikut gelombang IPO pertengahan 1990-an.",
+      facts: [
+        "Bapepam menyatakan IPO efektif pada 24 Mei 1994, dan saham TSPC tercatat di bursa 17 Juni 1994.",
+        "Kartini Muljadi lama tercatat sebagai satu-satunya perempuan di daftar orang terkaya Indonesia versi Forbes."
+      ]
+    },
+    {
+      title: "Triputra Group didirikan", region: "indonesia", field: "bisnis",
+      date: "1998", sources: ["https://market.bisnis.com/read/20251209/7/1935200/cerita-tp-rachmat-perjalanan-panjang-dari-astra-hingga-bangun-triputra-group"],
+      who: ["Theodore Rachmat"],
+      context: "Setelah 14 tahun memimpin Astra (1984–1998), TP Rachmat membangun usahanya sendiri bersama mantan rekan-rekannya di Astra.",
+      facts: [
+        "Induknya, PT Triputra Investindo Arya, awalnya memegang Adira Mobil dan Adira Finance.",
+        "Rachmat sempat dipanggil kembali memimpin Astra pada 2000–2002 untuk memulihkannya dari krisis; Triputra kini bergerak di karet, sawit, batu bara, dan manufaktur."
+      ]
+    },
+    {
+      title: "Partai Gerindra didirikan", region: "indonesia", field: "politik",
+      date: "2008-02-06", sources: ["https://en.wikipedia.org/wiki/Gerindra_Party"],
+      who: ["Prabowo Subianto", "Hashim Djojohadikusumo"],
+      context: "Prabowo gagal menjadi calon presiden lewat konvensi Golkar 2004. Adiknya, Hashim, mengusulkan partai baru sebagai kendaraan politik dan menjadi penyandang dana utamanya.",
+      facts: [
+        "Hashim mengusulkan kata 'Gerakan' dalam nama Gerakan Indonesia Raya dan membiayai iklan televisinya menjelang Pemilu 2009.",
+        "Gerindra menjadi kendaraan Prabowo dalam pemilu presiden 2014, 2019, dan 2024."
+      ],
+      effects: [
+        ["Prabowo dilantik menjadi presiden", "Lewat Gerindra, Prabowo maju tiga kali sampai akhirnya menang pada 2024."]
+      ]
+    },
+    {
+      title: "Bandara Dhoho Kediri beroperasi", region: "indonesia", field: "bisnis",
+      date: "2024-04-05", sources: ["https://www.cnbcindonesia.com/news/20240405160453-4-528819/bandara-dhoho-kediri-rp-13-t-milik-gudang-garam-akhirnya-beroperasi"],
+      who: ["Susilo Wonowidjojo"],
+      context: "Di bawah Susilo Wonowidjojo, Gudang Garam mencari bisnis di luar rokok yang makin dibatasi aturan dan cukai. Bandara swasta ini dibangun dekat basis pabriknya di Kediri.",
+      facts: [
+        "Dibangun Gudang Garam lewat PT Surya Dhoho Investama dengan investasi sekitar Rp13 triliun; penerbangan komersial pertama dari Soekarno-Hatta oleh Citilink.",
+        "Bandara ini sempat berhenti beroperasi, lalu kembali melayani penerbangan pada November 2025."
+      ]
     }
   ],
 
   places: {
+    "Tempo Scan Pacific melantai di bursa": [-6.224, 106.809, "Bursa Efek Jakarta"],
+    "Triputra Group didirikan": [-6.175, 106.827, "Jakarta"],
+    "Partai Gerindra didirikan": [-6.175, 106.827, "Jakarta"],
+    "Bandara Dhoho Kediri beroperasi": [-7.73, 111.98, "Kediri, Jawa Timur"],
+    "Pertempuran Gaugamela": [36.57, 43.43, "Gaugamela, dekat Mosul, Irak"],
+    "Caesar menyeberangi Sungai Rubicon": [44.06, 12.4, "Sungai Rubicon, Italia"],
+    "Augustus menjadi kaisar pertama Romawi": [41.893, 12.483, "Roma"],
+    "Temujin dinobatkan menjadi Genghis Khan": [48.8, 110.5, "Hulu Sungai Onon, Mongolia"],
+    "Pasukan Mongol menyerbu Jawa": [-6.9, 112.05, "Tuban, Jawa Timur"],
+    "Revolusi Prancis": [48.853, 2.369, "Bastille, Paris"],
+    "Daendels menjadi Gubernur Jenderal Hindia Belanda": [-6.135, 106.81, "Batavia"],
+    "Inggris merebut Jawa": [-7.27, 110.44, "Tuntang, Jawa Tengah"],
+    "Pertempuran Waterloo": [50.68, 4.41, "Waterloo, Belgia"],
+    "Hindia Belanda dikembalikan ke Belanda": [-6.135, 106.81, "Batavia"],
+    "Perang Diponegoro": [-7.79, 110.36, "Yogyakarta"],
+    "Tanam Paksa (Cultuurstelsel) dimulai": [-6.6, 106.8, "Buitenzorg (Bogor)"],
+    "Undang-Undang Agraria 1870": [-6.6, 106.8, "Buitenzorg (Bogor)"],
+    "Standard Oil didirikan": [41.499, -81.694, "Cleveland, Ohio"],
+    "Sumur minyak Telaga Said": [3.97, 98.2, "Telaga Said, Langkat, Sumatra Utara"],
+    "Politik Etis": [52.08, 4.31, "Den Haag, Belanda"],
+    "Budi Utomo didirikan": [-6.178, 106.84, "STOVIA, Jakarta Pusat"],
+    "Standard Oil dipecah": [38.89, -77.004, "Washington, D.C."],
+    "Perang Dunia I pecah": [43.856, 18.413, "Sarajevo"],
+    "Tragedi Ludlow": [37.34, -104.58, "Ludlow, Colorado"],
+    "Revolusi Bolshevik di Rusia": [59.94, 30.31, "Petrograd (Sankt-Peterburg)"],
+    "Perjanjian Versailles": [48.805, 2.12, "Versailles, Prancis"],
+    "Sumpah Pemuda": [-6.183, 106.84, "Jalan Kramat Raya 106, Jakarta"],
+    "Hitler menjadi Kanselir Jerman": [52.512, 13.383, "Berlin"],
+    "Perang Dunia II pecah di Eropa": [52.23, 21.01, "Polandia"],
+    "Embargo minyak Amerika terhadap Jepang": [38.89, -77.03, "Washington, D.C."],
+    "Serangan Pearl Harbor": [21.364, -157.95, "Pearl Harbor, Hawaii"],
+    "Jepang menduduki Hindia Belanda": [-6.53, 107.66, "Kalijati, Subang"],
+    "Bom atom Hiroshima dan Nagasaki": [34.395, 132.454, "Hiroshima"],
+    "Proklamasi Kemerdekaan Indonesia": [-6.2, 106.845, "Jalan Pegangsaan Timur 56, Jakarta"],
+    "Konferensi Meja Bundar": [52.08, 4.31, "Den Haag, Belanda"],
+    "Republik Rakyat Tiongkok berdiri": [39.905, 116.391, "Lapangan Tiananmen, Beijing"],
+    "Perang Korea": [37.95, 126.67, "Panmunjom, Korea"],
+    "Konferensi Asia-Afrika di Bandung": [-6.921, 107.609, "Gedung Merdeka, Bandung"],
+    "Lompatan Jauh ke Depan": [39.905, 116.391, "Tiongkok"],
+    "Dekret Presiden 5 Juli 1959": [-6.17, 106.825, "Istana Merdeka, Jakarta"],
+    "PP 10/1959 melarang pedagang asing di desa": [-6.175, 106.827, "Jakarta"],
+    "Economic Development Board Singapura dibentuk": [1.33, 103.72, "Jurong, Singapura"],
+    "Ciputra mendirikan Pembangunan Jaya": [-6.123, 106.833, "Ancol, Jakarta Utara"],
+    "Konfrontasi Indonesia–Malaysia": [1.5, 110.3, "Perbatasan Kalimantan"],
+    "Revolusi Kebudayaan": [39.905, 116.391, "Beijing"],
+    "Pelita I dimulai": [-6.175, 106.827, "Jakarta"],
+    "Medco didirikan": [-6.175, 106.827, "Jakarta"],
+    "Ciputra Development didirikan": [-6.175, 106.827, "Jakarta"],
+    "Devaluasi rupiah 1983": [-6.175, 106.827, "Jakarta"],
+    "Paket Juni 1983 (Pakjun 83)": [-6.175, 106.827, "Jakarta"],
+    "Indonesia swasembada beras": [-6.3, 107.3, "Karawang, Jawa Barat"],
+    "Devaluasi rupiah 1986": [-6.175, 106.827, "Jakarta"],
+    "Danayasa Arthatama didirikan untuk membangun SCBD": [-6.225, 106.808, "SCBD, Jakarta Selatan"],
+    "Tembok Berlin runtuh": [52.516, 13.377, "Gerbang Brandenburg, Berlin"],
+    "IPO Gudang Garam": [-7.816, 112.012, "Kediri, Jawa Timur"],
+    "Bob Hasan menjadi menteri": [-6.17, 106.825, "Istana Merdeka, Jakarta"],
+    "Tragedi Trisakti": [-6.167, 106.79, "Universitas Trisakti, Grogol, Jakarta"],
+    "Pemilu 1999": [-6.175, 106.827, "Jakarta"],
+    "Alfa Minimart pertama dibuka": [-6.22, 106.6, "Karawaci, Tangerang"],
+    "Otonomi daerah berlaku": [-6.175, 106.827, "Jakarta"],
+    "James Riady mengaku bersalah soal dana kampanye AS": [38.89, -77.03, "Washington, D.C."],
+    "Bob Hasan divonis korupsi": [-6.17, 106.84, "Jakarta Pusat"],
+    "Serangan 11 September": [40.712, -74.013, "New York"],
+    "Bom Bali": [-8.717, 115.17, "Kuta, Bali"],
+    "KPK dibentuk": [-6.214, 106.835, "Gedung Merah Putih KPK, Jakarta"],
+    "SBY dilantik, presiden pilihan langsung pertama": [-6.17, 106.825, "Jakarta"],
+    "Tsunami Aceh": [5.55, 95.32, "Banda Aceh"],
+    "iPhone diluncurkan": [37.784, -122.401, "San Francisco"],
+    "Bayan Resources melantai di bursa": [-6.224, 106.809, "Bursa Efek Indonesia, Jakarta"],
+    "Kasus pajak Asian Agri": [-6.175, 106.827, "Jakarta"],
+    "Hartati Murdaya divonis suap Bupati Buol": [1.17, 121.43, "Buol, Sulawesi Tengah"],
+    "Tiongkok meluncurkan Belt and Road": [51.17, 71.45, "Astana, Kazakhstan"],
+    "Larangan ekspor mineral mentah 2014": [-6.175, 106.827, "Jakarta"],
+    "Jokowi dilantik menjadi presiden": [-6.17, 106.825, "Jakarta"],
+    "Smelter nikel Morowali diresmikan": [-2.83, 122.16, "Morowali, Sulawesi Tengah"],
+    "Referendum Brexit": [51.5, -0.127, "London"],
+    "UU Cipta Kerja disahkan": [-6.21, 106.8, "Gedung DPR, Jakarta"],
+    "UU Ibu Kota Negara disahkan": [-0.97, 116.7, "Nusantara, Kalimantan Timur"],
+    "Larangan ekspor minyak goreng dan CPO": [-6.175, 106.827, "Jakarta"],
+    "ChatGPT dirilis": [37.763, -122.41, "San Francisco"],
+    "Kereta Cepat Whoosh diresmikan": [-6.266, 106.89, "Stasiun Halim, Jakarta"],
+    "PIK 2 Tropical Coastland jadi Proyek Strategis Nasional": [-6.03, 106.62, "Pesisir Kabupaten Tangerang"],
+    "Prabowo dilantik menjadi presiden": [-6.21, 106.8, "Gedung MPR, Jakarta"],
+    "Program Makan Bergizi Gratis dimulai": [-6.175, 106.827, "Jakarta"],
     "LPS mulai menjamin simpanan": [-6.214, 106.82, "Jakarta"],
     "Indonesia melunasi utang IMF": [-6.175, 106.827, "Jakarta"],
     "BEJ dan BES bergabung menjadi BEI": [-6.224, 106.809, "Bursa Efek Indonesia, Jakarta"],
@@ -2508,18 +3667,31 @@ window.TIMELINE = {
   },
 
   collections: [
+    { title: "Dari kongsi dagang ke merdeka", desc: "Rantai panjang dari Revolusi Prancis, Daendels, tanam paksa, dan Perang Dunia sampai proklamasi dan pengakuan kedaulatan.",
+      events: ["VOC didirikan", "Revolusi Prancis", "VOC bangkrut dan dibubarkan", "Daendels menjadi Gubernur Jenderal Hindia Belanda", "Inggris merebut Jawa", "Pertempuran Waterloo", "Hindia Belanda dikembalikan ke Belanda", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Undang-Undang Agraria 1870", "Sumur minyak Telaga Said", "Politik Etis", "Budi Utomo didirikan", "Sumpah Pemuda", "Malaise melanda Hindia Belanda", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Proklamasi Kemerdekaan Indonesia", "Oeang Republik Indonesia (ORI) diterbitkan", "Konferensi Meja Bundar"] },
+    { title: "Dua perang dunia dan minyak", desc: "Bagaimana Versailles, Depresi Besar, dan perebutan minyak menyeret dunia, dan Hindia Belanda, ke dalam perang.",
+      people: ["John D. Rockefeller Sr.", "Adolf Hitler"],
+      events: ["Standard Oil didirikan", "Sumur minyak Telaga Said", "Standard Oil dipecah", "Perang Dunia I pecah", "Revolusi Bolshevik di Rusia", "Perjanjian Versailles", "Hiperinflasi Jerman", "Crash Wall Street dan awal Depresi Besar", "Hitler menjadi Kanselir Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Serangan Pearl Harbor", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Konferensi Bretton Woods", "Marshall Plan"] },
+    { title: "Reformasi dan sesudahnya", desc: "Dari peluru di Trisakti sampai pemilu langsung, KPK, otonomi daerah, dan tiga presiden pilihan rakyat.",
+      people: ["Prabowo Subianto", "Hashim Djojohadikusumo"],
+      events: ["Tragedi Trisakti", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Pemilu 1999", "Bank Indonesia menjadi independen", "Otonomi daerah berlaku", "KPK dibentuk", "Bom Bali", "SBY dilantik, presiden pilihan langsung pertama", "Tsunami Aceh", "Partai Gerindra didirikan", "Jokowi dilantik menjadi presiden", "UU Cipta Kerja disahkan", "UU Ibu Kota Negara disahkan", "Prabowo dilantik menjadi presiden", "Program Makan Bergizi Gratis dimulai", "Danantara diluncurkan"] },
+    { title: "Hilirisasi, Tiongkok, dan komoditas", desc: "Batu bara, nikel, sawit: bagaimana permintaan Tiongkok dan larangan ekspor mengubah peta kekayaan Indonesia.",
+      people: ["Low Tuck Kwong", "Prajogo Pangestu", "Garibaldi Thohir"],
+      events: ["Deng Xiaoping membuka ekonomi Tiongkok", "Tiongkok masuk WTO", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bayan Resources melantai di bursa", "Tiongkok menyalip Jepang", "Tiongkok meluncurkan Belt and Road", "Larangan ekspor mineral mentah 2014", "Smelter nikel Morowali diresmikan", "Larangan ekspor bijih nikel", "Larangan ekspor batu bara sebulan", "Larangan ekspor minyak goreng dan CPO", "Kereta Cepat Whoosh diresmikan", "Prajogo Pangestu jadi orang terkaya Indonesia", "Haji Isam membeli 30% saham Bayan"] },
     { title: "Ekonomi negara: rantai sebab-akibat", desc: "Dari gelembung tulip sampai tarif Trump: krisis, kebijakan, dan keputusan yang saling memicu, dan dampaknya ke Indonesia.",
       match: { field: "ekonomi" },
       events: ["VOC didirikan", "VOC bangkrut dan dibubarkan", "Krisis utang Pertamina", "Paket Oktober 1988 (Pakto 88)", "16 bank dilikuidasi", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Mobil nasional Timor", "Peristiwa Malari", "Runtuhnya Uni Soviet", "KTT G20 Bali", "Rusia menginvasi Ukraina", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bank Century diselamatkan", "Djarum membeli BCA", "Sjamsul Nursalim jadi tersangka BLBI", "Indonesia ambil alih 51% saham Freeport", "Sritex dinyatakan pailit", "Danantara diluncurkan", "Bursa Efek Jakarta diaktifkan kembali"] },
     { title: "Orde Baru", desc: "Dari malam 30 September sampai lengsernya Soeharto, dan orang-orang di sekitarnya.",
       people: ["Soeharto", "Prabowo Subianto", "Sudono Salim"],
-      events: ["Gerakan 30 September (G30S/PKI)", "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden", "Soeharto dilantik sebagai Presiden penuh", "Soeharto lengser"] },
+      events: ["Gerakan 30 September (G30S/PKI)", "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden", "UU Penanaman Modal Asing 1967", "Soeharto dilantik sebagai Presiden penuh", "Pelita I dimulai", "Peristiwa Malari", "Indonesia swasembada beras", "Bob Hasan menjadi menteri", "Tragedi Trisakti", "Soeharto lengser"] },
     { title: "Taipan Indonesia", desc: "Dari VOC dan raja gula sampai unicorn: para pendiri dan pewaris kerajaan bisnis terbesar di Indonesia.",
       match: { field: "bisnis", region: "indonesia" } },
     { title: "Penakluk dunia", desc: "Empat orang yang membangun kekaisaran raksasa lewat perang.",
-      people: ["Alexander Agung", "Julius Caesar", "Genghis Khan", "Napoleon Bonaparte"] },
+      people: ["Alexander Agung", "Julius Caesar", "Genghis Khan", "Napoleon Bonaparte"],
+      events: ["Pertempuran Gaugamela", "Caesar menyeberangi Sungai Rubicon", "Augustus menjadi kaisar pertama Romawi", "Temujin dinobatkan menjadi Genghis Khan", "Pasukan Mongol menyerbu Jawa", "Berdirinya Majapahit", "Revolusi Prancis", "Pertempuran Waterloo"] },
     { title: "Asia abad ke-20", desc: "Pemimpin yang membentuk Asia modern, dari Beijing sampai Singapura.",
-      people: ["Mao Zedong", "Lee Kuan Yew", "Soeharto"], events: ["Singapura merdeka"] },
+      people: ["Mao Zedong", "Lee Kuan Yew", "Soeharto"],
+      events: ["Republik Rakyat Tiongkok berdiri", "Perang Korea", "Konferensi Asia-Afrika di Bandung", "Lompatan Jauh ke Depan", "Economic Development Board Singapura dibentuk", "Singapura merdeka", "Konfrontasi Indonesia–Malaysia", "Revolusi Kebudayaan", "Temasek didirikan", "Deng Xiaoping membuka ekonomi Tiongkok", "Pelita I dimulai", "Indonesia swasembada beras"] },
     { title: "Krisis, skandal, dan BLBI", desc: "Bank ambruk, utang raksasa, buronan, dan bencana: sisi gelap para konglomerat.",
       events: ["Bank Summa dilikuidasi", "Skandal Bapindo (Eddy Tansil)", "Eddy Tansil kabur dari LP Cipinang", "Kerusuhan Mei 1998 dan BCA diambil alih negara",
         "Asia Pulp & Paper berhenti membayar utang", "Semburan lumpur Lapindo", "Sjamsul Nursalim jadi tersangka BLBI", "Bos Texmaco ditangkap saat hendak kabur", "Soeharto lengser",
