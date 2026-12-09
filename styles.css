@@ -418,6 +418,10 @@ body.lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.row,.item,.item .dot,.body .av,.av.port,.body .av img{transition:none}.plate.swap{animation:none}}
 
 /* sebab-akibat antar kejadian */
+.who{margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.who h5{margin:0 0 8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.who .pchip{padding:4px 12px 4px 4px}
+.who .pchip b{font-size:14px}
 .links{margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
 .links h5{margin:0 0 6px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .links ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -433,5 +437,5 @@ body.lock{overflow:hidden}
 .ctx h5{margin:0 0 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .ctx p{margin:0;font-size:14.5px;line-height:1.55}
 .plate .ctx{margin:10px 0 4px}
-@media (max-width: 700px){ .item:not(.open) .ctx, .item:not(.open) .links{display:none} }
+@media (max-width: 700px){ .item:not(.open) .ctx, .item:not(.open) .links, .item:not(.open) .who{display:none} }
 .pctx{margin:0;font-size:15.5px;line-height:1.6}

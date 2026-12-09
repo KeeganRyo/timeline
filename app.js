@@ -101,7 +101,7 @@
     items.push({
       kind: "event", field: e.field, region: e.region, personal: !!e.personal || e.field === "pribadi", checked: !!e.checked,
       photo: photoOf(e.title, e.photo), face: e.title, sources: e.sources || [],
-      title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, context: e.context, facts: e.facts || [], effects: e.effects || []
+      title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, context: e.context, facts: e.facts || [], effects: e.effects || [], whoNames: e.who || []
     });
   }
   items.forEach((it, i) => {
@@ -123,6 +123,13 @@
       if (!to) { console.warn("effects: tidak ketemu", t); continue; }
       it.out.push({ it: to, why }); to.in.push({ it, why });
     }
+    // tokoh terlibat: who: ["Nama tokoh di people"]
+    const pn = new Map(people.map(p => [p.name, p]));
+    for (const it of items) {
+      it.who = (it.whoNames || []).map(n => { const q = pn.get(n); if (!q) console.warn("who: tidak ketemu", n); return q; }).filter(Boolean);
+      for (const q of it.who) (q.involved = q.involved || []).push(it);
+    }
+    for (const it of items) it.text += " " + it.who.map(q => q.name).join(" ").toLowerCase();
     for (const it of items) it.text += " " + [...it.out, ...it.in].map(l => l.why || "").join(" ").toLowerCase();
   }
   {
@@ -352,6 +359,8 @@
   const linkLi = (l, dir) => `<li><button type="button" data-goto="${l.it.id}"><span class="ldir">${dir}</span><b>${esc(l.it.title)}</b><em>${esc(fmtWhen(l.it))}</em></button>${l.why ? `<p>${esc(l.why)}</p>` : ""}</li>`;
   const linksHtml = it => it.in.length || it.out.length
     ? `<div class="links"><h5>Saling memengaruhi</h5><ul>${it.in.map(l => linkLi(l, "Dipicu")).join("")}${it.out.map(l => linkLi(l, "Memicu")).join("")}</ul></div>` : "";
+  const whoHtml = it => it.who && it.who.length
+    ? `<div class="who"><h5>Tokoh terlibat</h5><div class="pchips">${it.who.filter(q => state.personal || !q.personal).map(q => chip(q)).join("")}</div></div>` : "";
   const wikiQ = it => `https://id.wikipedia.org/w/index.php?search=${encodeURIComponent(it.person ? it.person.name : it.title)}`;
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   const srcHtml = it => `<p class="src">${it.checked ? "Sudah dicek" : "Draf, belum dicek"}${it.sources.length ? ". Sumber: " + it.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join(", ") : ""}. <a href="${wikiQ(it)}" target="_blank" rel="noopener">Cek di Wikipedia</a></p>`;
@@ -370,7 +379,7 @@
         <h4>${esc(it.title)}</h4>
         ${it.aka ? `<p class="sub">${esc(it.aka)}</p>` : ""}
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
-        <div class="more">${factsHtml(it)}${ctxHtml(it)}${it.facts.length > 1 || it.context ? `<button class="morebtn" type="button" aria-expanded="false" data-label="${esc(moreLabel(it))}">${esc(moreLabel(it))}</button>` : ""}${linksHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${tagsHtml(it)}</div>
+        <div class="more">${factsHtml(it)}${ctxHtml(it)}${it.facts.length > 1 || it.context ? `<button class="morebtn" type="button" aria-expanded="false" data-label="${esc(moreLabel(it))}">${esc(moreLabel(it))}</button>` : ""}${whoHtml(it)}${linksHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${tagsHtml(it)}</div>
       </div>
     </li>`;
 
@@ -392,6 +401,7 @@
       ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
       ${ctxHtml(it)}
       ${factsHtml(it)}
+      ${whoHtml(it)}
       ${linksHtml(it)}
       ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
       ${tagsHtml(it)}
@@ -618,7 +628,8 @@
       const a = Math.max(dec(p.b), dec(o.b)), b = Math.min(dec(end), dec(o.x || TODAY));
       return { o, n: Math.floor(b - a) };
     }).filter(x => x.n >= 1).sort((a, b) => b.n - a.n).slice(0, 8);
-    const evs = items.filter(it => it.kind === "event" && !it.end && (state.personal || !it.personal) && it.t >= dec(p.b) && it.t <= dec(end));
+    const inv = (p.involved || []).filter(it => state.personal || !it.personal).sort((a, b) => a.t - b.t);
+    const evs = items.filter(it => it.kind === "event" && !inv.includes(it) && !it.end && (state.personal || !it.personal) && it.t >= dec(p.b) && it.t <= dec(end));
     const ph = born.photo;
     sheet.innerHTML = `<div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="pf-name">
       <button class="pclose" type="button" aria-label="Tutup profil">Tutup</button>
@@ -646,7 +657,8 @@
         return q ? chip(q, f.rel) : `<span class="pchip off"><span class="av chip">${esc(initials(f.m.name))}</span><span><b>${esc(f.m.name)}</b><em>${esc(f.rel)}</em></span></span>`;
       }).join("")}</div></section>` : ""}
       ${bizOf(p).length ? `<section><h3>Bisnis keluarga</h3>${bizOf(p).map(f => bizHtml(f.biz)).join("")}</section>` : ""}
-      ${evs.length ? `<section><h3>Peristiwa di masa hidupnya</h3><ul class="pevents">${evs.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmt(e.date))}</span><b>${esc(e.title)}</b><em>usia ${age(p.b, e.date)} tahun</em></button></li>`).join("")}</ul></section>` : ""}
+      ${inv.length ? `<section><h3>Terlibat langsung</h3><ul class="pevents">${inv.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmtWhen(e))}</span><b>${esc(e.title)}</b><em>${e.t >= dec(p.b) ? `usia ${age(p.b, e.date)} tahun` : p.x && e.t > dec(p.x) ? `${yearsBetween(p.x, e.date)} tahun setelah wafat` : ""}</em></button></li>`).join("")}</ul></section>` : ""}
+      ${evs.length ? `<section><h3>Peristiwa lain di masa hidupnya</h3><ul class="pevents">${evs.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmt(e.date))}</span><b>${esc(e.title)}</b><em>usia ${age(p.b, e.date)} tahun</em></button></li>`).join("")}</ul></section>` : ""}
       ${others.length ? `<section><h3>Sezaman</h3><div class="pchips">${others.map(x => chip(x.o, `hidup bersamaan ${x.n} tahun`)).join("")}</div></section>` : ""}
     </div>`;
     sheet.hidden = false;
