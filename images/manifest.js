@@ -1703,5 +1703,227 @@ window.IMAGES = {
   "artist": "Lance Cpl. Brian L. Wickliffe, U.S. Marine Corps",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:U.S._Marines_with_Iraqi_POWs_-_March_21,_2003.jpg"
+ },
+ "Kubilai Khan": {
+  "src": "images/kubilai-khan.jpg",
+  "artist": "Araniko",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumKhubilaiPortrait.jpg"
+ },
+ "Mayer Amschel Rothschild": {
+  "src": "images/mayer-amschel-rothschild.jpg",
+  "artist": "Elbert Hubbard - no picture credit",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mayer_Amschel_Rothschild.jpg"
+ },
+ "J. P. Morgan": {
+  "src": "images/j-p-morgan.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:J.P._Morgan_(cropped).jpg"
+ },
+ "Nathaniel Rothschild": {
+  "src": "images/nathaniel-rothschild.jpg",
+  "artist": "Lyg 2001",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nat_Rothschild.jpg"
+ },
+ "Koin pertama dicetak di Lydia": {
+  "src": "images/koin-pertama-dicetak-di-lydia.jpg",
+  "artist": "Marco Prins",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Croesus_portrait.jpg"
+ },
+ "Uang kertas jiaozi di Tiongkok": {
+  "src": "images/uang-kertas-jiaozi-di-tiongkok.jpg",
+  "artist": "John E. Sandrock",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hue-tzu_(Song_Dynasty_government_issue),_1023_-_John_E._Sandrock.jpg"
+ },
+ "Kubilai Khan menerbitkan uang kertas chao": {
+  "src": "images/kubilai-khan-menerbitkan-uang-kertas-chao.jpg",
+  "artist": "PHGCOM",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yuan_dynasty_banknote_with_its_printing_plate_1287.jpg"
+ },
+ "Marco Polo singgah di Sumatra": {
+  "src": "images/marco-polo-singgah-di-sumatra.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Frontispice_%C3%A9dition_de_Nuremberg_1477_(cropped).png"
+ },
+ "Dinasti Ming berdiri": {
+  "src": "images/dinasti-ming-berdiri.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_assis_de_l%27empereur_Ming_Taizu.jpg"
+ },
+ "Ekspedisi Cheng Ho": {
+  "src": "images/ekspedisi-cheng-ho.jpg",
+  "artist": "Marcin Konsek",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2016_Malakka,_Stadhuys_(09).jpg"
+ },
+ "Bank Medici didirikan": {
+  "src": "images/bank-medici-didirikan.jpg",
+  "artist": "Heralder",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Augmented_Arms_of_Medici.svg"
+ },
+ "Perak Potosí ditemukan": {
+  "src": "images/perak-potos-ditemukan.jpg",
+  "artist": "Parallelepiped09",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vista_de_la_Villa_Imperial_de_Potos%C3%AD.jpg"
+ },
+ "Wisselbank Amsterdam didirikan": {
+  "src": "images/wisselbank-amsterdam-didirikan.jpg",
+  "artist": "Pieter Jansz. Saenredam",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Saenredam_-_Het_oude_stadhuis_te_Amsterdam.jpeg"
+ },
+ "Bank of England didirikan": {
+  "src": "images/bank-of-england-didirikan.jpg",
+  "artist": "acediscovery",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bank-of-England.jpg"
+ },
+ "Gelembung Mississippi John Law pecah": {
+  "src": "images/gelembung-mississippi-john-law-pecah.jpg",
+  "artist": "Rama",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Law-Casimir_Balthazar_mg_8450.jpg"
+ },
+ "Kemerdekaan Amerika Serikat": {
+  "src": "images/kemerdekaan-amerika-serikat.jpg",
+  "artist": "original: w:Second Continental Congress; reproduction: William Stone",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:United_States_Declaration_of_Independence.jpg"
+ },
+ "Nathan Rothschild membiayai pasukan Wellington": {
+  "src": "images/nathan-rothschild-membiayai-pasukan-wellington.jpg",
+  "artist": "Thomas Lawrence",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sir_Arthur_Wellesley,_1st_Duke_of_Wellington.jpg"
+ },
+ "Javasche Bank didirikan": {
+  "src": "images/javasche-bank-didirikan.jpg",
+  "artist": "Chainwit.",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bank_Indonesia_Museum_-_Jakarta_(2025)_-_img_02.jpg"
+ },
+ "Greenback dicetak untuk Perang Saudara Amerika": {
+  "src": "images/greenback-dicetak-untuk-perang-saudara-amerika.jpg",
+  "artist": "Tidak diketahui",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:USNotes.jpg"
+ },
+ "Perang Prancis–Prusia": {
+  "src": "images/perang-prancis-prusia.jpg",
+  "artist": "Anton von Werner",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:A_v_Werner_-_Kaiserproklamation_am_18_Januar_1871_(3._Fassung_1885).jpg"
+ },
+ "Jerman beralih ke standar emas": {
+  "src": "images/jerman-beralih-ke-standar-emas.jpg",
+  "artist": "Wolfgang26",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ein_Tausend_Mark_21-04-1910_-_1.jpg"
+ },
+ "Rio Tinto didirikan": {
+  "src": "images/rio-tinto-didirikan.jpg",
+  "artist": "No machine-readable author provided. Riotinto2006~commonswiki assumed (based on copyright claims).",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Riotintodesdeelaire.jpg"
+ },
+ "Inggris membeli saham Terusan Suez dengan pinjaman Rothschild": {
+  "src": "images/inggris-membeli-saham-terusan-suez-dengan-pinjaman-rothschild.jpg",
+  "artist": "Tidak diketahui",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lionel_Nathan_de_Rothschild.jpg"
+ },
+ "Royal Dutch didirikan untuk minyak Sumatra": {
+  "src": "images/royal-dutch-didirikan-untuk-minyak-sumatra.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Henri_Wilhelm_August_Deterding.jpg"
+ },
+ "Kapal tanker Murex melewati Suez": {
+  "src": "images/kapal-tanker-murex-melewati-suez.jpg",
+  "artist": "London Stereoscopic and Photographic Company",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Marcus_Samuel_mw179354_(cropped).jpg"
+ },
+ "Royal Dutch dan Shell bergabung": {
+  "src": "images/royal-dutch-dan-shell-bergabung.jpg",
+  "artist": "Reading Tom from Reading, UK",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Shell_Centre_(8709496019).jpg"
+ },
+ "Panik 1907 dan J. P. Morgan": {
+  "src": "images/panik-1907-dan-j-p-morgan.jpg",
+  "artist": "Soerfm",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1907_Panic_crop.png"
+ },
+ "Belanda keluar dari standar emas": {
+  "src": "images/belanda-keluar-dari-standar-emas.jpg",
+  "artist": "Bain News Service, publisher;",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hendrik_Colijn_(1925).jpg"
+ },
+ "BNI didirikan sebagai bank sentral Republik": {
+  "src": "images/bni-didirikan-sebagai-bank-sentral-republik.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kantor_Besar_Bank_Negara_Indonesia_1946_-_panoramio.jpg"
+ },
+ "Nasionalisasi De Javasche Bank": {
+  "src": "images/nasionalisasi-de-javasche-bank.jpg",
+  "artist": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Museum-Bank-Indonesia-02.jpg"
+ },
+ "Shell menjual aset Indonesia ke Permina": {
+  "src": "images/shell-menjual-aset-indonesia-ke-permina.jpg",
+  "artist": "En rouge",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:House_Flag_of_the_Batavian_Oil_Company.svg"
+ },
+ "Pertamina dibentuk": {
+  "src": "images/pertamina-dibentuk.jpg",
+  "artist": "Minister of Energy and Mineral Resource (Indonesia)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Menteri_Minyak,_Gas_dan_Bumi_Ibnu_Sutowo.jpg"
+ },
+ "Petrodolar: kesepakatan Amerika–Arab Saudi": {
+  "src": "images/petrodolar-kesepakatan-amerika-arab-saudi.jpg",
+  "artist": "U.S. Energy Information Administration (edited by Patrug)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Opecrev.gif"
+ },
+ "Bank Mandiri didirikan": {
+  "src": "images/bank-mandiri-didirikan.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plaza_Bapindo_-_panoramio.jpg"
+ },
+ "QRIS diluncurkan": {
+  "src": "images/qris-diluncurkan.jpg",
+  "artist": "Bank Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_QRIS.svg"
+ },
+ "Purbaya menggantikan Sri Mulyani": {
+  "src": "images/purbaya-menggantikan-sri-mulyani.jpg",
+  "artist": "Kementerian Keuangan Republik Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Purbaya_Yudhi_Sadewa,_Menteri_Keuangan_(2025).jpg"
+ },
+ "Harga emas menembus 4.000 dolar": {
+  "src": "images/harga-emas-menembus-4-000-dolar.jpg",
+  "artist": "Szaaman",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gold_bullion_2.jpg"
  }
 };
