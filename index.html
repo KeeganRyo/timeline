@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=33">
+<link rel="stylesheet" href="styles.css?v=34">
 </head>
 <body>
 
@@ -30,6 +30,7 @@
     <dl class="stats" id="stats"></dl>
   </div>
   <nav class="wrap nav" aria-label="Bagian">
+    <a href="#kamus">Mulai dari sini</a>
     <a href="#hari-ini">Hari ini</a>
     <a href="#koleksi">Koleksi</a>
     <a href="#rentang">Rentang hidup</a>
@@ -54,6 +55,24 @@
       </div>
       <p class="dday" id="tcount"></p>
       <div class="trivia" id="trivia"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band kamus" id="kamus" aria-labelledby="kamus-h">
+  <div class="wrap kgrid">
+    <div>
+      <h2 class="sec" id="kamus-h">Mulai dari sini</h2>
+      <p class="intro">Belum pernah belajar ekonomi? Baca langkah-langkah singkat ini dulu. Setelah itu linimasa akan jauh lebih masuk akal. Kata bergaris titik di mana pun bisa diketuk untuk melihat artinya.</p>
+      <div class="primer" id="primer"></div>
+    </div>
+    <div>
+      <div class="dhead">
+        <h2 class="sec">Kamus istilah</h2>
+        <span class="dday" id="gcount"></span>
+      </div>
+      <label class="gsearch"><span class="sr">Cari istilah</span><input id="gq" type="search" placeholder="Cari istilah, misalnya inflasi" autocomplete="off"></label>
+      <dl class="glist" id="glist"></dl>
     </div>
   </div>
 </section>
@@ -144,11 +163,12 @@
   </div>
 </footer>
 
-<script src="data.js?v=33"></script>
-<script src="images/manifest.js?v=33"></script>
-<script src="notion-data.js?v=33"></script>
+<script src="data.js?v=34"></script>
+<script src="explain.js?v=34"></script>
+<script src="images/manifest.js?v=34"></script>
+<script src="notion-data.js?v=34"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js?v=33"></script>
+<script src="app.js?v=34"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try {
