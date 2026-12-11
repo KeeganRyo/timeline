@@ -3,6 +3,29 @@
   const IMG = window.IMAGES || {};
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // penjelasan untuk orang awam (explain.js): primer, kamus istilah, cerita koleksi, "Gampangnya"
+  const EX = Object.assign({ primer: [], glossary: [], stories: {}, simple: {} }, window.EXPLAIN || {});
+  const GL = EX.glossary;
+  const aliasMap = new Map();
+  GL.forEach((g, i) => g.alias.forEach(a => aliasMap.set(a.toLowerCase(), i)));
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const aliasRe = aliasMap.size
+    ? new RegExp("(?<![\\p{L}\\d])(" + [...aliasMap.keys()].sort((a, b) => b.length - a.length).map(reEsc).join("|") + ")(?![\\p{L}\\d])", "giu")
+    : null;
+  // teks biasa -> HTML, dengan istilah pertama (per kartu) bisa diketuk untuk melihat artinya
+  const gloss = (str, used = new Set()) => {
+    if (!str) return "";
+    if (!aliasRe) return esc(str);
+    let out = "", last = 0;
+    for (const m of str.matchAll(aliasRe)) {
+      const gi = aliasMap.get(m[0].toLowerCase());
+      if (gi == null || used.has(gi)) continue;
+      used.add(gi);
+      out += esc(str.slice(last, m.index)) + `<button type="button" class="term" data-term="${gi}">${esc(m[0])}</button>`;
+      last = m.index + m[0].length;
+    }
+    return out + esc(str.slice(last));
+  };
   const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
   const GROUPS = [
     { key: "kind", label: "Jenis", opts: { born: "Kelahiran", died: "Wafat", event: "Peristiwa" } },
@@ -101,7 +124,7 @@
     items.push({
       kind: "event", field: e.field, region: e.region, personal: !!e.personal || e.field === "pribadi", checked: !!e.checked,
       photo: photoOf(e.title, e.photo), face: e.title, sources: e.sources || [],
-      title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, context: e.context, facts: e.facts || [], effects: e.effects || [], whoNames: e.who || []
+      title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, context: e.context, facts: e.facts || [], effects: e.effects || [], whoNames: e.who || [], simple: EX.simple[e.title] || ""
     });
   }
   items.forEach((it, i) => {
@@ -110,7 +133,7 @@
     it.status = it.checked ? "checked" : "draft";
     it.place = (D.places || {})[it.title] || null;
     if (!it.context && it.person && it.kind === "born") it.context = it.person.context;
-    it.text = [it.title, it.aka, it.context, ...it.facts].join(" ").toLowerCase();
+    it.text = [it.title, it.aka, it.context, it.simple, ...it.facts].join(" ").toLowerCase();
     it.out = []; it.in = [];
     const y = it.date.y;
     it.century = "c" + (y > 0 ? Math.ceil(y / 100) : -Math.ceil(-y / 100));
@@ -351,10 +374,11 @@
     return p.b.m ? `Kini berusia ${age(p.b, TODAY)} tahun.` : `Kini sekitar ${yearsBetween(p.b, TODAY)} tahun.`;
   };
   const kindLabel = it => (it.kind === "born" ? "Kelahiran" : it.kind === "died" ? "Wafat" : "Peristiwa");
-  const ctxHtml = it => it.context ? `<div class="ctx"><h5>Konteks</h5><p>${esc(it.context)}</p></div>` : "";
+  const simpleHtml = (it, u) => it.simple ? `<div class="simple"><h5>Gampangnya</h5><p>${gloss(it.simple, u)}</p></div>` : "";
+  const ctxHtml = (it, u) => it.context ? `<div class="ctx"><h5>Konteks</h5><p>${gloss(it.context, u)}</p></div>` : "";
   const moreLabel = it => (it.context ? "Konteks & " : "") + (it.facts.length > 1 ? `${it.facts.length - 1} fakta lainnya` : "selengkapnya");
-  const factsHtml = it => it.facts.length
-    ? `<ul class="facts">${it.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`
+  const factsHtml = (it, u) => it.facts.length
+    ? `<ul class="facts">${it.facts.map(f => `<li>${u ? gloss(f, u) : esc(f)}</li>`).join("")}</ul>`
     : it.kind === "died" ? "" : `<p class="empty">Belum ada catatan.</p>`;
   const linkLi = (l, dir) => `<li><button type="button" data-goto="${l.it.id}"><span class="ldir">${dir}</span><b>${esc(l.it.title)}</b><em>${esc(fmtWhen(l.it))}</em></button>${l.why ? `<p>${esc(l.why)}</p>` : ""}</li>`;
   // rantai sebab-akibat: semua pemicu (ke belakang) dan akibat (ke depan) sebuah kejadian.
@@ -391,7 +415,7 @@
       ${it.checked ? "" : `<span class="tag draft">draf</span>`}
     </div>`;
 
-  const itemHtml = it => `<li class="item ${it.kind} cat-${esc(it.field)}" id="${it.id}" tabindex="0">
+  const itemHtml = (it, u = new Set()) => `<li class="item ${it.kind} cat-${esc(it.field)}" id="${it.id}" tabindex="0">
       <div class="when">${esc(fmtWhen(it))}${it.note ? `<small>${esc(it.note)}</small>` : ""}</div>
       <span class="dot" aria-hidden="true"></span>
       <div class="body">
@@ -399,7 +423,7 @@
         <h4>${esc(it.title)}</h4>
         ${it.aka ? `<p class="sub">${esc(it.aka)}</p>` : ""}
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
-        <div class="more">${factsHtml(it)}${ctxHtml(it)}${it.facts.length > 1 || it.context ? `<button class="morebtn" type="button" aria-expanded="false" data-label="${esc(moreLabel(it))}">${esc(moreLabel(it))}</button>` : ""}${whoHtml(it)}${linksHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${tagsHtml(it)}</div>
+        ${simpleHtml(it, u)}<div class="more">${factsHtml(it, u)}${ctxHtml(it, u)}${it.facts.length > 1 || it.context ? `<button class="morebtn" type="button" aria-expanded="false" data-label="${esc(moreLabel(it))}">${esc(moreLabel(it))}</button>` : ""}${whoHtml(it)}${linksHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${tagsHtml(it)}</div>
       </div>
     </li>`;
 
@@ -407,6 +431,7 @@
   panel.addEventListener("click", ev => { const g = ev.target.closest("[data-goto]"); if (g) jumpTo(g.dataset.goto); });
   const renderPanel = it => {
     if (!it) { panel.innerHTML = ""; return; }
+    const used = new Set();
     const ph = it.photo;
     const pic = ph
       ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}">`
@@ -419,8 +444,9 @@
       ${it.aka ? `<p class="aka">${esc(it.aka)}</p>` : ""}
       ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
       ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
-      ${ctxHtml(it)}
-      ${factsHtml(it)}
+      ${simpleHtml(it, used)}
+      ${ctxHtml(it, used)}
+      ${factsHtml(it, used)}
       ${whoHtml(it)}
       ${linksHtml(it)}
       ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
@@ -783,6 +809,15 @@
     return ls.length ? `<div class="swhy"><h5>Kenapa terjadi</h5><ul>${ls.map(l => `<li><b>${esc(l.it.title)}</b> (${esc(yr(l.it.date.y))}): ${esc(l.why || "")}</li>`).join("")}</ul></div>` : "";
   };
   const slideHtml = it => {
+    if (it.intro) return `<div class="slide sintro">
+      <div class="stext">
+        <p class="swhen">Pengantar cerita</p>
+        <h2>${esc(it.title)}</h2>
+        ${it.paras.map(p => `<p class="lead">${gloss(p)}</p>`).join("")}
+        <p class="sub">${it.n} kejadian, ${esc(it.span)}. Tekan Berikutnya untuk mulai.</p>
+      </div>
+    </div>`;
+    const used = new Set();
     const ph = it.photo;
     return `<div class="slide ${ph ? "" : "nopic"}">
       <figure class="spic">${ph ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}">` : `<span>${esc(it.kind === "event" ? yr(it.date.y) : initials(it.face))}</span>`}</figure>
@@ -791,9 +826,10 @@
         <h2>${esc(it.title)}</h2>
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
         ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
+        ${simpleHtml(it, used)}
         ${whyHtml(it)}
-        ${ctxHtml(it)}
-        ${factsHtml(it)}
+        ${ctxHtml(it, used)}
+        ${factsHtml(it, used)}
         <div class="sact"><button class="btn" type="button" data-goto="${it.id}">Lihat di linimasa</button>${it.person ? `<button class="btn" type="button" data-profile="${it.person.id}">Profil</button>` : ""}</div>
       </div>
     </div>`;
@@ -815,6 +851,8 @@
   const openStory = (list, title) => {
     list = list.filter(it => state.personal || !it.personal).sort((a, b) => a.t - b.t);
     if (!list.length) return;
+    const paras = EX.stories[title];
+    if (paras) list = [{ intro: true, title, paras, n: list.length, span: `${yr(list[0].date.y)} sampai ${yr(list[list.length - 1].date.y)}`, in: [] }, ...list];
     story.list = list; story.i = 0; story.title = title;
     reel.innerHTML = `<div class="rtop"><p class="rtitle">${esc(title)}</p><p class="rcount"></p><button class="btn rplay" type="button">Putar otomatis</button><button class="btn rclose" type="button">Tutup</button></div>
       <div class="rbar"><i></i></div>
@@ -881,6 +919,7 @@
         <div class="cbody">
           <h3>${esc(c.title)}</h3>
           <p class="cdesc">${esc(c.desc || "")}</p>
+          ${EX.stories[c.title] ? `<details class="cstory"><summary>Baca pengantarnya</summary>${EX.stories[c.title].map(p => `<p>${gloss(p)}</p>`).join("")}</details>` : ""}
           <p class="cmeta">${list.length} kejadian, ${esc(yr(list[0].date.y))} sampai ${esc(yr(list[list.length - 1].date.y))}</p>
           <div class="cact"><button class="btn dark" type="button" data-story="${c.i}">Putar cerita</button><button class="btn" type="button" data-col="${c.i}">Lihat di linimasa</button></div>
         </div>
@@ -945,6 +984,82 @@
   hooks.push(drawMap);
   mapEl.addEventListener("click", ev => { const g = ev.target.closest("[data-goto]"); if (g) jumpTo(g.dataset.goto); });
   new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { initMap(); o.disconnect(); } }, { rootMargin: "400px" }).observe(mapEl);
+
+  // ---- mulai dari sini: primer dasar + kamus istilah
+  const evByTitle = new Map(items.filter(it => it.kind === "event").map(it => [it.title, it]));
+  const kamus = $("#kamus");
+  if (kamus) {
+    $("#primer").innerHTML = EX.primer.map((st, i) => {
+      const see = (st.see || []).map(t => evByTitle.get(t)).filter(it => it && (state.personal || !it.personal));
+      return `<details class="pstep"${i === 0 ? " open" : ""}>
+        <summary><span class="pnum">${i + 1}</span>${esc(st.title)}</summary>
+        <div class="pbody">${st.body.map(b => `<p>${gloss(b)}</p>`).join("")}
+        ${see.length ? `<p class="psee">Contohnya di linimasa:</p><ul class="pseel">${see.map(it => `<li><button type="button" data-goto="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>` : ""}</div>
+      </details>`;
+    }).join("");
+    const order = GL.map((g, i) => i).sort((a, b) => GL[a].term.localeCompare(GL[b].term, "id"));
+    const renderGloss = q => {
+      q = (q || "").trim().toLowerCase();
+      const named = i => [GL[i].term, ...GL[i].alias].join(" ").toLowerCase().includes(q);
+      const starts = i => GL[i].term.toLowerCase().startsWith(q);
+      const hit = !q ? order : [...order.filter(starts), ...order.filter(i => !starts(i) && named(i)), ...order.filter(i => !named(i) && GL[i].plain.toLowerCase().includes(q))];
+      $("#glist").innerHTML = hit.map(i => {
+        const g = GL[i];
+        return `<div class="gitem" id="istilah-${i}"><dt>${esc(g.term)}</dt><dd><p>${esc(g.plain)}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">Cari di linimasa</button>` : ""}</dd></div>`;
+      }).join("") || `<p class="empty">Istilah tidak ditemukan.</p>`;
+      $("#gcount").textContent = `${hit.length} istilah`;
+    };
+    renderGloss("");
+    $("#gq").addEventListener("input", ev => renderGloss(ev.target.value));
+    kamus.addEventListener("click", ev => {
+      const g = ev.target.closest("[data-goto]"); if (g) return jumpTo(g.dataset.goto);
+      const s = ev.target.closest("[data-gsearch]"); if (s) searchTerm(+s.dataset.gsearch);
+    });
+  }
+  // cari semua kejadian yang memakai sebuah istilah
+  const searchTerm = i => {
+    const g = GL[i]; if (!g || !g.alias.length) return;
+    const q = $("#q"); q.value = g.alias[0]; q.dispatchEvent(new Event("input", { bubbles: true }));
+    $("#linimasa").scrollIntoView({ behavior: "smooth" });
+  };
+  // popover arti istilah: ketuk kata bergaris titik di mana saja
+  const gpop = document.createElement("div");
+  gpop.className = "gpop"; gpop.hidden = true; gpop.setAttribute("role", "dialog");
+  document.body.appendChild(gpop);
+  let gFrom = null;
+  const closeGpop = () => { if (gpop.hidden) return; gpop.hidden = true; if (gFrom) gFrom.setAttribute("aria-expanded", "false"); gFrom = null; };
+  const openGpop = btn => {
+    const i = +btn.dataset.term, g = GL[i]; if (!g) return;
+    if (gFrom === btn) return closeGpop();
+    closeGpop();
+    gpop.innerHTML = `<p class="gterm">${esc(g.term)}</p><p>${esc(g.plain)}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}
+      <div class="gact">${g.alias.length ? `<button type="button" class="btn" data-gsearch="${i}">Cari kejadian lain</button>` : ""}<button type="button" class="btn" data-gkamus="${i}">Buka kamus</button><button type="button" class="btn gx" aria-label="Tutup">Tutup</button></div>`;
+    gpop.hidden = false; gFrom = btn; btn.setAttribute("aria-expanded", "true");
+    const r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
+    gpop.style.width = w + "px";
+    gpop.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + "px";
+    const h = gpop.offsetHeight;
+    gpop.style.top = (r.bottom + 8 + h > innerHeight - 8 && r.top - 8 - h > 8 ? r.top - 8 - h : Math.min(r.bottom + 8, innerHeight - h - 8)) + "px";
+  };
+  document.addEventListener("click", ev => {
+    const t = ev.target.closest(".term");
+    if (t) { ev.stopPropagation(); ev.preventDefault(); return openGpop(t); }
+    if (!gpop.contains(ev.target)) return closeGpop();
+    ev.stopPropagation();
+    const s = ev.target.closest("[data-gsearch]"), k = ev.target.closest("[data-gkamus]");
+    closeGpop();
+    if (!s && !k) return;
+    if (!reel.hidden) closeStory();
+    if (!sheet.hidden) closeProfile();
+    if (s) return searchTerm(+s.dataset.gsearch);
+    $("#gq").value = ""; renderGlossAll();
+    const el = document.getElementById("istilah-" + k.dataset.gkamus);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); }
+  }, true);
+  const renderGlossAll = () => $("#gq").dispatchEvent(new Event("input"));
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !gpop.hidden) { ev.stopImmediatePropagation(); closeGpop(); } }, true);
+  document.addEventListener("scroll", closeGpop, { passive: true, capture: true });
+  addEventListener("resize", closeGpop);
 
   // ---- photo credits
   $("#credits").innerHTML = Object.entries(IMG).map(([k, v]) =>
