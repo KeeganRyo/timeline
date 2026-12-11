@@ -671,6 +671,60 @@ window.TIMELINE = {
         "Wali Kota Solo (2005–2012), Gubernur DKI Jakarta (2012–2014), dan Presiden ketujuh (2014–2024).",
         "Putranya, Gibran Rakabuming Raka, menjadi wakil presiden mendampingi Prabowo pada 2024."
       ]
+    },
+    {
+      name: "Kubilai Khan", region: "asia", field: "politik",
+      context: "Cucu Genghis Khan yang mendirikan Dinasti Yuan dan memerintah Tiongkok dari Khanbaliq (Beijing). Ia menjadikan uang kertas alat bayar utama kekaisarannya dan mengirim armada ke Jepang, Vietnam, dan Jawa.",
+      born: "1215-09-23", died: "1294-02-18",
+      facts: [
+        "Putra Tolui, anak bungsu Genghis Khan.",
+        "Menjadi khan agung tahun 1260 dan memproklamasikan Dinasti Yuan tahun 1271.",
+        "Ekspedisinya ke Jawa (1293) malah dimanfaatkan Raden Wijaya untuk mendirikan Majapahit."
+      ],
+      death: ["Wafat di Khanbaliq dalam usia 78 tahun."]
+    },
+    {
+      name: "Mayer Amschel Rothschild", region: "eropa", field: "bisnis",
+      context: "Pedagang koin dari ghetto Yahudi Frankfurt yang menjadi agen keuangan istana Hesse. Ia mengirim lima putranya ke lima kota Eropa dan membangun jaringan bank keluarga lintas negara pertama.",
+      born: "1744-02-23", died: "1812-09-19",
+      facts: [
+        "Lahir di Judengasse, Frankfurt; awalnya disiapkan menjadi rabi sebelum magang di bank Oppenheim di Hannover.",
+        "Lima putranya mendirikan cabang di Frankfurt, Wina, London, Napoli, dan Paris.",
+        "Keluarganya memakai lambang lima anak panah, simbol lima bersaudara."
+      ],
+      death: ["Wafat di Frankfurt."]
+    },
+    {
+      name: "Nathan Mayer Rothschild", region: "eropa", field: "bisnis",
+      context: "Putra ketiga Mayer Amschel yang pindah ke Inggris sebagai pedagang tekstil di Manchester, lalu menjadi bankir di London. Ia menyalurkan uang perang Inggris melawan Napoleon dan menjadikan N M Rothschild salah satu bank terbesar di masanya.",
+      born: "1777-09-16", died: "1836-07-28",
+      facts: [
+        "Pindah ke Inggris tahun 1798 dan mendirikan N M Rothschild & Sons di London tahun 1809–1811.",
+        "Menyalurkan emas untuk pasukan Wellington dan subsidi Inggris untuk sekutu-sekutunya (1814–1815).",
+        "Kisah ia meraup untung besar dari kabar Waterloo adalah mitos yang dikarang tahun 1846."
+      ],
+      death: ["Wafat di Frankfurt saat menghadiri pernikahan putranya, Lionel."]
+    },
+    {
+      name: "J. P. Morgan", region: "amerika", field: "bisnis",
+      context: "Bankir paling berkuasa di Amerika pada masanya. Ia mendanai dan menyatukan perusahaan rel kereta, listrik, dan baja, termasuk mendirikan US Steel, dan dua kali menyelamatkan sistem keuangan Amerika sebelum ada bank sentral.",
+      born: "1837-04-17", died: "1913-03-31",
+      facts: [
+        "Lahir di Hartford, Connecticut, dari keluarga bankir.",
+        "Mendirikan US Steel (1901), perusahaan pertama di dunia bernilai lebih dari satu miliar dolar.",
+        "Menalangi pemerintah Amerika saat krisis emas 1895 dan menghentikan Panik 1907."
+      ],
+      death: ["Wafat di Roma beberapa bulan sebelum The Fed dibentuk."]
+    },
+    {
+      name: "Nathaniel Rothschild", region: "eropa", field: "bisnis",
+      context: "Keturunan cabang London keluarga Rothschild yang menjadi investor dan pengelola dana. Kongsinya dengan keluarga Bakrie lewat Bumi plc berakhir dengan pertikaian terbuka dan rugi besar.",
+      born: "1971-07-12",
+      facts: [
+        "Putra Jacob Rothschild; menjadi Baron Rothschild ke-5 setelah ayahnya wafat tahun 2024.",
+        "Pernah menjadi salah satu pimpinan dana lindung nilai Atticus Capital.",
+        "Mendirikan Vallar plc (2010), perusahaan cangkang yang menjadi Bumi plc."
+      ]
     }
   ],
 
@@ -912,7 +966,7 @@ window.TIMELINE = {
     },
     {
       title: "Skandal Bapindo (Eddy Tansil)", region: "indonesia", field: "bisnis",
-      effects: [["Eddy Tansil kabur dari LP Cipinang", "Terpidana kasus Bapindo itu kabur dua tahun setelah divonis."]],
+      effects: [["Bank Mandiri didirikan", "Bapindo yang dibobol menjadi salah satu dari empat bank BUMN bangkrut yang dilebur menjadi Mandiri."], ["Eddy Tansil kabur dari LP Cipinang", "Terpidana kasus Bapindo itu kabur dua tahun setelah divonis."]],
       context: "Bank-bank negara di era Orde Baru sering menyalurkan kredit atas 'katebelece' pejabat. Kredit raksasa ke Eddy Tansil yang dibobol menjadi salah satu skandal perbankan terbesar sebelum krisis.",
       date: "1994", sources: ["https://katadata.co.id/ekonopedia/profil/6a300088c8dfd/profil-eddy-tansil-buronan-negara-sejak-1996"],
       facts: [
@@ -1022,7 +1076,7 @@ window.TIMELINE = {
     {
       title: "VOC didirikan", region: "indonesia", field: "bisnis",
       context: "Belanda menyatukan perusahaan-perusahaan dagang yang saling bersaing menjadi satu kongsi agar kuat melawan Portugis dan Inggris di Asia. VOC menjadi perusahaan pertama yang menjual saham ke publik dan cikal bakal penjajahan Belanda di Nusantara.",
-      effects: [["Gelembung tulip pecah di Belanda", "Kekayaan dagang VOC membanjiri Amsterdam dan memicu spekulasi."]],
+      effects: [["Wisselbank Amsterdam didirikan", "Dagang VOC dan saham-sahamnya butuh sistem pembayaran yang andal; Wisselbank berdiri tujuh tahun kemudian."], ["Duit tembaga VOC beredar di Hindia", "VOC tak hanya berdagang, tapi juga mengurus mata uang di wilayah kekuasaannya."], ["Gelembung tulip pecah di Belanda", "Kekayaan dagang VOC membanjiri Amsterdam dan memicu spekulasi."]],
       date: "1602-03-20", sources: ["https://en.wikipedia.org/wiki/Dutch_East_India_Company"],
       facts: [
         "Kongsi dagang Belanda ini sering disebut perusahaan multinasional pertama dan yang pertama menjual saham ke publik.",
@@ -1032,6 +1086,7 @@ window.TIMELINE = {
     },
     {
       title: "VOC bangkrut dan dibubarkan", region: "indonesia", field: "bisnis",
+      effects: [["Javasche Bank didirikan", "Setelah VOC bubar, pemerintah kolonial harus mengurus sendiri uang dan kredit di Hindia."]],
       context: "Setelah hampir dua abad, VOC tenggelam dalam utang karena korupsi pegawainya, biaya perang, dan persaingan Inggris. Wilayahnya diambil alih negara Belanda, dan sejak itu Nusantara dijajah langsung sebagai Hindia Belanda.",
       date: "1799-12-31", sources: ["https://en.wikipedia.org/wiki/Dutch_East_India_Company"],
       facts: [
@@ -1093,7 +1148,7 @@ window.TIMELINE = {
     {
       title: "Paket Oktober 1988 (Pakto 88)", region: "indonesia", field: "bisnis",
       context: "Setelah harga minyak jatuh, pemerintah perlu menggerakkan tabungan masyarakat lewat bank. Pakto 88 membuat bank sangat mudah didirikan, memicu ledakan bank milik grup usaha yang banyak di antaranya runtuh pada 1997.",
-      effects: [["Gebrakan Sumarlin: uang ketat 1991", "Kredit tumbuh terlalu cepat setelah deregulasi dan ekonomi kepanasan."], ["Bank Summa dilikuidasi", "Bank Summa termasuk bank yang tumbuh agresif dengan kredit properti setelah izin dan aturan bank dilonggarkan."], ["Bhakti Investama didirikan", "Deregulasi pasar modal melahirkan banyak perusahaan efek, termasuk Bhakti milik Hary Tanoesoedibjo."], ["Tempo Scan Pacific melantai di bursa", "Pasar modal yang dibuka lebar mendorong perusahaan keluarga mencari dana di bursa."], ["IPO Gudang Garam", "Deregulasi pasar modal dan perbankan memicu gelombang IPO 1989–1990."], ["Lippo Bank lahir", "Izin bank baru dipermudah, Grup Lippo menggabungkan dan membesarkan banknya."], ["Bank Mayapada didirikan", "Cukup dengan modal Rp10 miliar, banyak pengusaha mendirikan bank sendiri."], ["16 bank dilikuidasi", "Bank baru menjamur tanpa pengawasan ketat, banyak yang tumbang saat krisis."]],
+      effects: [["Skandal valas Bank Duta", "Bank-bank yang tumbuh cepat setelah deregulasi bebas berspekulasi valuta asing."], ["Gebrakan Sumarlin: uang ketat 1991", "Kredit tumbuh terlalu cepat setelah deregulasi dan ekonomi kepanasan."], ["Bank Summa dilikuidasi", "Bank Summa termasuk bank yang tumbuh agresif dengan kredit properti setelah izin dan aturan bank dilonggarkan."], ["Bhakti Investama didirikan", "Deregulasi pasar modal melahirkan banyak perusahaan efek, termasuk Bhakti milik Hary Tanoesoedibjo."], ["Tempo Scan Pacific melantai di bursa", "Pasar modal yang dibuka lebar mendorong perusahaan keluarga mencari dana di bursa."], ["IPO Gudang Garam", "Deregulasi pasar modal dan perbankan memicu gelombang IPO 1989–1990."], ["Lippo Bank lahir", "Izin bank baru dipermudah, Grup Lippo menggabungkan dan membesarkan banknya."], ["Bank Mayapada didirikan", "Cukup dengan modal Rp10 miliar, banyak pengusaha mendirikan bank sendiri."], ["16 bank dilikuidasi", "Bank baru menjamur tanpa pengawasan ketat, banyak yang tumbang saat krisis."]],
       date: "1988-10-27", sources: ["https://infobanknews.com/pakto-88-perbankan-solusi-orde-baru-mendongkrak-perekonomian-ri/"],
       facts: [
         "Deregulasi yang membuat mendirikan bank jadi sangat mudah.",
@@ -1280,7 +1335,7 @@ window.TIMELINE = {
     },
     {
       title: "Gojek didirikan", region: "indonesia", field: "bisnis",
-      effects: [["Gojek dan Tokopedia merger menjadi GoTo", "Gojek menjadi separuh dari GoTo."]],
+      effects: [["QRIS diluncurkan", "Dompet digital seperti GoPay dan OVO menjamur, masing-masing dengan kode QR sendiri."], ["Gojek dan Tokopedia merger menjadi GoTo", "Gojek menjadi separuh dari GoTo."]],
       context: "Ojek pangkalan adalah transportasi andalan kota yang macet tapi sulit dipesan. Gojek mulai dari layanan telepon, lalu meledak setelah meluncurkan aplikasi tahun 2015.",
       date: "2010", sources: ["https://en.wikipedia.org/wiki/GoTo_(Indonesian_company)"],
       facts: ["Dimulai Nadiem Makarim sebagai call center ojek; aplikasinya baru meluncur 2015.", "Nadiem kemudian jadi Mendikbud (2019)."]
@@ -1411,7 +1466,8 @@ window.TIMELINE = {
     },
     {
       title: "Bakrie dan Rothschild membentuk Bumi plc", region: "indonesia", field: "bisnis",
-      who: ["Aburizal Bakrie"],
+      effects: [["Perseteruan Bakrie–Rothschild di Bumi plc", "Dua tahun setelah kongsi dibentuk, kedua pihak saling tuding."]],
+      who: ["Aburizal Bakrie", "Nathaniel Rothschild"],
       context: "Grup Bakrie mencari modal internasional untuk bisnis batu baranya, sementara Nathaniel Rothschild ingin kendaraan investasi tambang. Kongsi ini berakhir dengan pertikaian pahit dan rugi besar.",
       date: "2010-11", sources: ["https://www.gem.wiki/Vallar_plc", "https://finance.detik.com/bursa-dan-valas/d-1764860/bakrie-dan-rothschild-perang-dingin"],
       facts: [
@@ -1481,6 +1537,7 @@ window.TIMELINE = {
     },
     {
       title: "Gajah Tunggal didirikan", region: "indonesia", field: "bisnis",
+      effects: [["Sjamsul Nursalim jadi tersangka BLBI", "Gajah Tunggal menjadi inti kerajaan bisnis Sjamsul, yang juga memiliki BDNI, penerima BLBI terbesar."]],
       who: ["Sjamsul Nursalim"],
       context: "Tahun 1950-an pemerintah mendorong industri lokal untuk mengganti barang impor. Gajah Tunggal mulai dari ban sepeda dan becak, sebelum menjadi produsen ban terbesar di Asia Tenggara di bawah Sjamsul Nursalim.",
       date: "1951", sources: ["https://katadata.co.id/amp/berita/nasional/5e9a51884ab48/gurita-bisnis-sjamsul-nursalim-yang-jadi-tersangka-kpk"],
@@ -1600,6 +1657,7 @@ window.TIMELINE = {
         "Depresi menjalar ke seluruh dunia lewat jatuhnya harga komoditas dan perang tarif seperti Smoot-Hawley (1930)."
       ],
       effects: [
+        ["Inggris keluar dari standar emas", "Depresi Besar dan krisis bank di Eropa menguras cadangan emas Inggris."],
         ["Malaise melanda Hindia Belanda", "Harga gula, karet, dan kopi dunia anjlok, ekspor koloni ikut runtuh."],
         ["New Deal Roosevelt", "Depresi memaksa Amerika memakai belanja negara besar-besaran untuk memulihkan ekonomi."],
         ["Konferensi Bretton Woods", "Trauma perang dagang dan devaluasi 1930-an jadi alasan dunia membangun sistem moneter bersama."]
@@ -1607,6 +1665,7 @@ window.TIMELINE = {
     },
     {
       title: "Malaise melanda Hindia Belanda", region: "indonesia", field: "ekonomi",
+      effects: [["Belanda keluar dari standar emas", "Malaise yang berlarut akhirnya memaksa Belanda melepas emas."]],
       context: "Ekonomi Hindia Belanda bergantung pada ekspor komoditas ke Eropa dan Amerika. Saat permintaan dunia runtuh, perkebunan memecat pekerja, upah turun, dan pajak tetap ditagih, memperdalam kemiskinan rakyat dan menyuburkan pergerakan nasional.",
       date: "1930", approx: true, sources: ["https://en.wikipedia.org/wiki/Great_Depression"],
       note: "Zaman meleset",
@@ -1665,6 +1724,7 @@ window.TIMELINE = {
         "Banyak manajer Belanda pulang, produksi merosot, dan tentara mulai berperan besar dalam bisnis."
       ],
       effects: [
+        ["Shell menjual aset Indonesia ke Permina", "Gelombang nasionalisasi membuat perusahaan Belanda dan Inggris tak lagi aman beroperasi di Indonesia."],
         ["Sanering uang 1959", "Produksi turun dan defisit negara melebar, inflasi terus naik."],
         ["Oei Tiong Ham Concern disita negara", "Semangat nasionalisasi berlanjut ke konglomerat swasta terbesar warisan kolonial."]
       ]
@@ -1752,6 +1812,7 @@ window.TIMELINE = {
         "Sejak itu nilai uang bergantung pada kepercayaan terhadap negara penerbitnya, bukan pada emas."
       ],
       effects: [
+        ["Petrodolar: kesepakatan Amerika–Arab Saudi", "Tanpa jaminan emas, dolar ditopang hal lain: minyak dunia yang tetap dijual dalam dolar."],
         ["Embargo minyak 1973", "Dolar yang melemah ikut mendorong negara minyak menaikkan harga."]
       ]
     },
@@ -1765,6 +1826,7 @@ window.TIMELINE = {
         "Bagi Indonesia ini durian runtuh: pendapatan minyak membiayai sekolah Inpres, puskesmas, dan swasembada beras."
       ],
       effects: [
+        ["Petrodolar: kesepakatan Amerika–Arab Saudi", "Harga minyak berlipat empat dan negara Teluk kebanjiran dolar yang harus disimpan di suatu tempat."],
         ["Medco didirikan", "Bonanza minyak membuka peluang bagi kontraktor pengeboran milik orang Indonesia."],
         ["Indonesia swasembada beras", "Uang minyak membiayai irigasi, pupuk bersubsidi, dan program Bimas."],
         ["Krisis utang Pertamina", "Banjir uang minyak membuat Pertamina berutang dan berekspansi tanpa kendali."],
@@ -1814,6 +1876,7 @@ window.TIMELINE = {
         "Inflasi Amerika turun, tapi negara berkembang yang berutang dolar terjepit, dari Meksiko (1982) sampai Amerika Latin."
       ],
       effects: [
+        ["Krisis utang Amerika Latin", "Bunga utang dolar melonjak, dan negara-negara pengutang tak sanggup membayar."],
         ["Harga minyak anjlok 1986", "Bunga tinggi dan resesi menekan permintaan minyak sepanjang 1980-an."]
       ]
     },
@@ -1951,6 +2014,7 @@ window.TIMELINE = {
         "Paket bantuan IMF dan donor lain untuk Indonesia bernilai sekitar 43 miliar dolar AS."
       ],
       effects: [
+        ["Bank Mandiri didirikan", "Program IMF mensyaratkan bank-bank BUMN yang bangkrut dibenahi."],
         ["Obligasi rekap perbankan diterbitkan", "Program IMF mensyaratkan bank yang bangkrut direkapitalisasi atau ditutup."],
         ["Indonesia melunasi utang IMF", "Pinjaman IMF era krisis akhirnya dilunasi lebih cepat."],
         ["Bank Indonesia menjadi independen", "Kemandirian bank sentral menjadi salah satu syarat IMF."],
@@ -2163,6 +2227,7 @@ window.TIMELINE = {
         "Indonesia sempat melarang ekspor minyak goreng (April–Mei 2022) setelah harga CPO melonjak."
       ],
       effects: [
+        ["Aset bank sentral Rusia dibekukan", "Barat membalas invasi dengan sanksi keuangan terberat yang pernah dijatuhkan ke negara besar."],
         ["Larangan ekspor minyak goreng dan CPO", "Pasokan minyak bunga matahari Ukraina terputus dan harga minyak nabati dunia melonjak."],
         ["Harga BBM subsidi naik 2022", "Harga minyak yang melonjak membuat subsidi BBM membengkak."],
         ["The Fed menaikkan bunga tercepat dalam 40 tahun", "Harga energi dan pangan mendorong inflasi Amerika ke 9,1 persen."]
@@ -2211,6 +2276,7 @@ window.TIMELINE = {
     },
     {
       title: "Tarif 'Liberation Day' Trump", region: "amerika", field: "ekonomi",
+      effects: [["Harga emas menembus 4.000 dolar", "Perang tarif menambah ketidakpastian; investor dan bank sentral lari ke emas."]],
       context: "Trump menganggap defisit dagang Amerika sebagai kerugian dan ingin memindahkan pabrik kembali ke Amerika. Tarif dihitung dari besarnya defisit dengan tiap negara, sehingga Indonesia yang surplus dagang dengan Amerika ikut terkena tinggi.",
       date: "2025-04-02", sources: ["https://en.wikipedia.org/wiki/Liberation_Day_tariffs"],
       facts: [
@@ -2574,11 +2640,13 @@ window.TIMELINE = {
         "Dari sini lahir Kekaisaran Mongol, kekaisaran darat bersambung terbesar dalam sejarah."
       ],
       effects: [
+        ["Kubilai Khan menerbitkan uang kertas chao", "Kekaisaran yang dibangun Genghis diwarisi cucunya, Kubilai, yang menguasai seluruh Tiongkok."],
         ["Pasukan Mongol menyerbu Jawa", "Cucunya, Kubilai Khan, mewarisi ambisi menundukkan negeri-negeri di selatan, termasuk Jawa."]
       ]
     },
     {
       title: "Pasukan Mongol menyerbu Jawa", region: "indonesia", field: "perang",
+      who: ["Kubilai Khan"],
       date: "1293", sources: ["https://en.wikipedia.org/wiki/Mongol_invasion_of_Java"],
       context: "Kubilai Khan marah karena utusannya dilukai Raja Kertanegara dari Singasari. Ia mengirim armada besar ke Jawa, tapi ketika armada tiba, Kertanegara sudah tewas dibunuh Jayakatwang dari Kediri.",
       facts: [
@@ -2598,6 +2666,7 @@ window.TIMELINE = {
         "Monarki dihapus dan Raja Louis XVI dipancung (1793); kekacauan sesudahnya membuka jalan bagi Napoleon."
       ],
       effects: [
+        ["Napoleon mendirikan Banque de France", "Uang kertas assignat revolusi hancur oleh inflasi; Napoleon butuh bank sentral untuk memulihkan kepercayaan."],
         ["VOC bangkrut dan dibubarkan", "Tentara revolusi menduduki Belanda (1795); Republik Batavia yang pro-Prancis menasionalisasi VOC yang sudah bangkrut."],
         ["Daendels menjadi Gubernur Jenderal Hindia Belanda", "Belanda menjadi negara satelit Prancis, dan Hindia diperintah orang pilihan rezim Bonaparte."]
       ]
@@ -2634,6 +2703,7 @@ window.TIMELINE = {
         "Napoleon dibuang ke Pulau Saint Helena sampai wafat."
       ],
       effects: [
+        ["Inggris menerapkan standar emas", "Perang usai, Inggris bisa kembali menukar uang kertasnya dengan emas."],
         ["Hindia Belanda dikembalikan ke Belanda", "Dengan Napoleon kalah, Inggris menyerahkan Jawa kembali agar Belanda kuat sebagai penyangga terhadap Prancis."]
       ]
     },
@@ -2696,6 +2766,7 @@ window.TIMELINE = {
         "Pada 1880 Standard Oil menguasai sekitar 90 persen penyulingan minyak di Amerika."
       ],
       effects: [
+        ["Rothschild masuk ke minyak Baku (Bnito)", "Standard Oil menguasai pasar minyak tanah dunia; minyak Rusia menjadi penantang pertamanya."],
         ["Tragedi Ludlow", "Tambang Colorado Fuel & Iron tempat pembantaian terjadi dikendalikan keluarga Rockefeller, yang kaya dari Standard Oil."],
         ["Sumur minyak Telaga Said", "Minyak tanah Standard Oil membanjiri Asia; perusahaan Belanda berlomba mencari minyak sendiri di Hindia."],
         ["Standard Oil dipecah", "Monopoli yang terlalu besar akhirnya digugat pemerintah Amerika."]
@@ -2710,6 +2781,7 @@ window.TIMELINE = {
         "Konsesi Zijlker menjadi cikal bakal Royal Dutch (1890), yang bergabung dengan Shell pada 1907 untuk melawan Standard Oil."
       ],
       effects: [
+        ["Royal Dutch didirikan untuk minyak Sumatra", "Konsesi Zijlker di Langkat menjadi modal awal Royal Dutch."],
         ["Embargo minyak Amerika terhadap Jepang", "Ladang-ladang minyak Hindia yang dibuka sejak 1885 menjadi incaran Jepang saat pasokan minyaknya diputus."]
       ]
     },
@@ -2756,6 +2828,7 @@ window.TIMELINE = {
         "Belanda netral, tapi perdagangan Hindia terganggu blokade sehingga Hindia mulai membangun industri sendiri."
       ],
       effects: [
+        ["Fixing harga emas London dimulai", "Perang membekukan pasar emas; setelahnya London membangun ulang perdagangan emas dengan harga acuan harian."],
         ["Revolusi Bolshevik di Rusia", "Kekalahan, kelaparan, dan korban perang menjatuhkan Tsar dan membuka jalan bagi Lenin."],
         ["Perjanjian Versailles", "Pemenang perang menetapkan syarat damai yang berat bagi Jerman."]
       ]
@@ -2872,6 +2945,7 @@ window.TIMELINE = {
         "Jepang membebaskan Sukarno dan Hatta untuk menggalang dukungan, membentuk PETA, dan memaksa jutaan orang menjadi romusha."
       ],
       effects: [
+        ["Uang pendudukan Jepang beredar", "Jepang membiayai perang dan pendudukan dengan mencetak uang sendiri."],
         ["Proklamasi Kemerdekaan Indonesia", "Pendudukan Jepang menghancurkan kekuasaan Belanda dan melatih para pemuda secara militer."]
       ]
     },
@@ -2897,6 +2971,7 @@ window.TIMELINE = {
         "Sehari kemudian PPKI mengesahkan UUD 1945 dan memilih Sukarno sebagai presiden dan Hatta sebagai wakil presiden."
       ],
       effects: [
+        ["BNI didirikan sebagai bank sentral Republik", "Negara baru butuh bank sendiri untuk mengatur dan mengedarkan uangnya."],
         ["Agresi Militer Belanda I", "Belanda tidak mengakui Republik dan ingin merebut kembali perkebunan serta tambang yang menjadi sumber devisanya."],
         ["Oeang Republik Indonesia (ORI) diterbitkan", "Negara baru butuh uangnya sendiri untuk menggantikan uang Jepang dan NICA."],
         ["Konferensi Meja Bundar", "Belanda tidak mengakui proklamasi; perang dan diplomasi berlangsung empat tahun."]
@@ -2912,6 +2987,7 @@ window.TIMELINE = {
         "Indonesia setuju menanggung utang Hindia Belanda sekitar 4,3 miliar gulden; perusahaan-perusahaan Belanda tetap beroperasi."
       ],
       effects: [
+        ["Nasionalisasi De Javasche Bank", "KMB menetapkan DJB milik Belanda tetap menjadi bank sentral Indonesia."],
         ["Operasi Trikora", "Status Papua Barat yang ditunda setahun di KMB tak kunjung diselesaikan."],
         ["Gunting Sjafruddin", "Pemerintah baru menanggung utang besar dengan kas kosong, sehingga uang dipotong untuk menekan defisit."],
         ["Program Benteng", "Ekonomi masih dikuasai perusahaan Belanda, sehingga pemerintah membina pengusaha pribumi."],
@@ -3325,7 +3401,7 @@ window.TIMELINE = {
     },
     {
       title: "Bitcoin lahir", region: "dunia", field: "ekonomi",
-      effects: [["UU P2SK disahkan", "Aset kripto yang menjamur dipindahkan ke pengawasan OJK."]],
+      effects: [["ETF Bitcoin disetujui di Amerika", "Lima belas tahun setelah lahir, bitcoin masuk ke produk investasi Wall Street."], ["UU P2SK disahkan", "Aset kripto yang menjamur dipindahkan ke pengawasan OJK."]],
       date: "2009-01-03", sources: ["https://en.wikipedia.org/wiki/Bitcoin"],
       context: "Krisis 2008 menggerus kepercayaan pada bank dan bank sentral. Satoshi Nakamoto, yang identitasnya tak pernah diketahui, merancang uang digital tanpa perantara bank.",
       facts: [
@@ -3589,6 +3665,8 @@ window.TIMELINE = {
         "Selat Malaka menjadi jalur dagang dunia yang jauh lebih ramai."
       ],
       effects: [
+        ["Inggris membeli saham Terusan Suez dengan pinjaman Rothschild", "Terusan buatan Prancis ini menjadi jalur vital Inggris ke India, dan London ingin ikut mengendalikannya."],
+        ["Kapal tanker Murex melewati Suez", "Suez memangkas jarak ke Asia, asalkan kapal tanker lolos aturan keamanan terusan."],
         ["Undang-Undang Agraria 1870", "Ekspor hasil kebun ke Eropa menjadi jauh lebih cepat dan murah, sehingga pemodal swasta makin bernafsu masuk ke Hindia."],
         ["Perang Aceh", "Selat Malaka yang makin ramai membuat Belanda ingin menguasai Aceh di ujungnya; Traktat Sumatra 1871 dengan Inggris memberinya keleluasaan."]
       ]
@@ -3943,12 +4021,14 @@ window.TIMELINE = {
         "Audit investigatif BPK menghitung kerugian negara Rp16,8 triliun."
       ],
       effects: [
+        ["Kasus korupsi Asabri", "Penyidikan Jiwasraya membuka jaringan saham gorengan yang sama di Asabri."],
         ["Vonis skandal Jiwasraya", "Kejaksaan Agung menjerat direksi dan pengusaha pengendali saham gorengan."],
         ["UU P2SK disahkan", "Nasabah asuransi yang gagal bayar ternyata tak punya penjamin seperti nasabah bank."]
       ]
     },
     {
       title: "UU P2SK disahkan", region: "indonesia", field: "ekonomi",
+      effects: [["Bank emas Pegadaian dan BSI diresmikan", "UU ini membuka izin kegiatan usaha bulion."]],
       date: "2023-01-12", sources: ["https://en.wikipedia.org/wiki/Financial_Services_Authority_(Indonesia)"],
       context: "UU omnibus sektor keuangan yang mengubah belasan undang-undang sekaligus, menjawab rentetan kasus asuransi, koperasi simpan pinjam, dan investasi bodong.",
       facts: [
@@ -4041,10 +4121,809 @@ window.TIMELINE = {
       effects: [
         ["Evergrande gagal bayar", "Tak bisa lagi menambah utang, pengembang paling berutang di dunia itu kehabisan uang."]
       ]
+    },
+    {
+      title: "Koin pertama dicetak di Lydia", region: "asia", field: "ekonomi",
+      date: "-600", note: "sekitar 600 SM", sources: ["https://en.wikipedia.org/wiki/Coin", "https://en.wikipedia.org/wiki/Croesus"],
+      context: "Sebelum ada koin, orang berdagang dengan barter atau menimbang potongan logam di setiap transaksi. Kerajaan Lydia di Anatolia (Turki sekarang) mencetak keping logam dengan cap kerajaan, sehingga nilainya dijamin raja dan tidak perlu ditimbang lagi.",
+      facts: [
+        "Koin pertama dibuat dari electrum, campuran alami emas dan perak dari Sungai Paktolos.",
+        "Raja Kroisos (Croesus) kemudian mencetak koin emas dan perak murni secara terpisah; ungkapan 'sekaya Kroisos' lahir dari sini.",
+        "Persia menaklukkan Lydia tahun 546 SM dan meneruskan cara ini dengan koin emas darik."
+      ],
+      effects: [
+        ["Pertempuran Gaugamela", "Koin menyebar ke seluruh Persia; setelah menang di Gaugamela, Aleksander merebut timbunan emas dan perak Persia lalu mencetaknya menjadi koin yang beredar di seluruh kerajaannya."]
+      ]
+    },
+    {
+      title: "Uang kertas jiaozi di Tiongkok", region: "asia", field: "ekonomi",
+      date: "1024", sources: ["https://en.wikipedia.org/wiki/Jiaozi_(currency)"],
+      context: "Di Sichuan orang memakai koin besi yang murah dan berat, sehingga belanja besar butuh berkilo-kilo koin. Para pedagang mulai menitipkan koin dan menerima nota tertulis sebagai gantinya. Dinasti Song lalu mengambil alih penerbitannya dan menjadi pemerintah pertama di dunia yang mengeluarkan uang kertas.",
+      facts: [
+        "Kantor resmi penerbit jiaozi dibuka di Chengdu tahun 1024.",
+        "Awalnya tiap nota punya masa berlaku dan jumlahnya dibatasi.",
+        "Song kemudian mencetak berlebihan untuk membiayai perang melawan bangsa-bangsa di utara, dan nilainya merosot."
+      ],
+      effects: [
+        ["Kubilai Khan menerbitkan uang kertas chao", "Bangsa Mongol mewarisi kebiasaan uang kertas dari Tiongkok utara dan Song yang mereka taklukkan."]
+      ]
+    },
+    {
+      title: "Kubilai Khan menerbitkan uang kertas chao", region: "asia", field: "ekonomi",
+      date: "1260", sources: ["https://en.wikipedia.org/wiki/Jiaochao", "https://en.wikipedia.org/wiki/Kublai_Khan"],
+      who: ["Kubilai Khan"],
+      context: "Kubilai, cucu Genghis Khan, menjadikan uang kertas sebagai alat bayar utama di seluruh kekaisarannya. Marco Polo terheran-heran melihat kertas dari kulit pohon murbei bisa dipakai membeli apa saja, dan menyebutnya 'alkimia' sang kaisar.",
+      facts: [
+        "Uang kertas zhongtong chao mulai diterbitkan tahun 1260, tahun Kubilai naik takhta.",
+        "Pedagang asing diwajibkan menukar emas dan peraknya dengan uang kertas.",
+        "Membiayai perang dengan mencetak uang membuat inflasi tinggi di akhir Dinasti Yuan."
+      ],
+      effects: [
+        ["Pasukan Mongol menyerbu Jawa", "Ekspedisi ke Jepang, Vietnam, dan Jawa dibiayai kekaisaran yang makin mengandalkan pencetakan uang kertas."],
+        ["Dinasti Ming berdiri", "Inflasi uang kertas, banjir, dan wabah di akhir Dinasti Yuan memicu pemberontakan Sorban Merah yang melahirkan Ming."]
+      ]
+    },
+    {
+      title: "Marco Polo singgah di Sumatra", region: "indonesia", field: "ekonomi",
+      date: "1292", sources: ["https://en.wikipedia.org/wiki/Marco_Polo"],
+      context: "Dalam perjalanan pulang mengantar seorang putri Mongol ke Persia, armada Marco Polo tertahan sekitar lima bulan di Sumatra menunggu angin muson. Catatannya termasuk kesaksian Eropa tertua tentang Nusantara dan rempah-rempahnya.",
+      facts: [
+        "Ia menyebut Sumatra 'Jawa Kecil' yang terdiri atas delapan kerajaan, dan mencatat warga kota Perlak sudah memeluk Islam.",
+        "Bukunya menggambarkan Jawa sangat kaya lada, pala, dan cengkih, walau ia kemungkinan tak pernah ke Jawa.",
+        "Buku perjalanannya kelak dibaca para penjelajah seperti Columbus."
+      ],
+      effects: [
+        ["VOC didirikan", "Kisah kekayaan rempah Asia dari pelancong seperti Marco Polo memacu orang Eropa mencari jalan laut sendiri ke Hindia."]
+      ]
+    },
+    {
+      title: "Dinasti Ming berdiri", region: "asia", field: "politik",
+      date: "1368-01-23", sources: ["https://en.wikipedia.org/wiki/Ming_dynasty", "https://en.wikipedia.org/wiki/Single_whip_law"],
+      context: "Zhu Yuanzhang, anak petani miskin yang pernah menjadi biksu, mengusir Mongol dan mendirikan Ming. Ming mencoba uang kertas lagi, tapi mencetaknya tanpa batas sehingga nilainya runtuh, dan rakyat beralih ke perak.",
+      facts: [
+        "Uang kertas Ming tak bisa ditukar logam; pertengahan 1400-an nilainya sudah hampir nol.",
+        "Lewat reformasi 'Satu Cambuk' (1580-an), pajak dipungut dalam perak, sehingga Tiongkok menjadi penyedot perak terbesar di dunia.",
+        "Kaisar Yongle mengirim armada Cheng Ho ke Samudra Hindia."
+      ],
+      effects: [
+        ["Ekspedisi Cheng Ho", "Kaisar Yongle ingin memamerkan kekuatan Ming dan menarik upeti dari negeri-negeri seberang laut."],
+        ["Galleon Manila mulai berlayar", "Tiongkok yang meninggalkan uang kertas dan memungut pajak dalam perak menjadi pembeli perak terbesar; Spanyol bisa menukar perak Amerika dengan sutra dan porselen di Manila."]
+      ]
+    },
+    {
+      title: "Ekspedisi Cheng Ho", region: "asia", field: "politik",
+      date: "1405-07-11", end: "1433", sources: ["https://en.wikipedia.org/wiki/Zheng_He"],
+      context: "Laksamana Muslim Cheng Ho memimpin tujuh pelayaran armada raksasa ke Asia Tenggara, India, Arab, sampai Afrika Timur. Ia singgah di Jawa, Sumatra, dan Malaka, dan namanya masih dikenang di Semarang dan Palembang.",
+      facts: [
+        "Armada pertama disebut membawa sekitar 27 ribu awak dengan ratusan kapal.",
+        "Pasukannya menumpas bajak laut Chen Zuyi di Palembang (1407) dan melindungi Malaka sebagai pelabuhan dagang.",
+        "Setelah Yongle wafat pelayaran dihentikan, dan Ming berbalik menutup diri dari laut."
+      ]
+    },
+    {
+      title: "Bank Medici didirikan", region: "eropa", field: "ekonomi",
+      date: "1397", sources: ["https://en.wikipedia.org/wiki/Medici_Bank"],
+      context: "Giovanni di Bicci de' Medici mendirikan bank di Firenze dengan cabang di Roma, Venesia, Jenewa, Bruges, dan London. Medici menjadi bankir Paus dan mempopulerkan surat wesel serta pembukuan berpasangan, sehingga uang bisa berpindah antarkota tanpa membawa koin.",
+      facts: [
+        "Surat wesel juga menjadi cara menghindari larangan bunga Gereja: keuntungan dicatat sebagai selisih kurs.",
+        "Kekayaan Medici membiayai seniman Renaisans seperti Brunelleschi, Botticelli, dan Michelangelo.",
+        "Bank ini runtuh tahun 1494 setelah pinjaman kepada para penguasa Eropa tak terbayar."
+      ],
+      effects: [
+        ["Wisselbank Amsterdam didirikan", "Wesel, rekening, dan pembukuan ala bankir Italia menjadi dasar bank-bank Belanda dan Inggris."]
+      ]
+    },
+    {
+      title: "Perak Potosí ditemukan", region: "amerika", field: "ekonomi",
+      date: "1545-04", sources: ["https://en.wikipedia.org/wiki/Potosí", "https://en.wikipedia.org/wiki/Spanish_dollar"],
+      context: "Spanyol menemukan gunung perak Cerro Rico di Bolivia sekarang. Selama dua abad perak dari sini dicetak menjadi 'dolar Spanyol' (real de a ocho), yang beredar dari Eropa sampai Tiongkok dan Nusantara; inilah mata uang global pertama.",
+      facts: [
+        "Penambangan memakai kerja paksa mita warga pribumi; banyak buruh tewas.",
+        "Potosí sempat menjadi salah satu kota terbesar di dunia.",
+        "Banjir perak memicu inflasi panjang di Eropa dan membiayai perang-perang Spanyol, termasuk melawan pemberontakan Belanda."
+      ],
+      effects: [
+        ["Galleon Manila mulai berlayar", "Perak Amerika butuh jalan ke pasar terbesarnya, Tiongkok."],
+        ["VOC didirikan", "VOC membawa berpeti-peti real perak Spanyol ke Asia untuk membeli rempah; koin itu menjadi alat bayar dagang di Nusantara."],
+        ["Dolar Amerika lahir lewat Coinage Act", "Dolar Spanyol begitu umum di koloni Inggris di Amerika sehingga menjadi dasar dolar AS."]
+      ]
+    },
+    {
+      title: "Galleon Manila mulai berlayar", region: "asia", field: "ekonomi",
+      date: "1565-10-08", sources: ["https://en.wikipedia.org/wiki/Manila_galleon", "https://en.wikipedia.org/wiki/Andrés_de_Urdaneta"],
+      context: "Pelaut Andrés de Urdaneta menemukan rute pulang dari Filipina ke Meksiko lewat Pasifik utara. Sejak itu kapal galleon membawa perak Meksiko dan Peru ke Manila untuk ditukar dengan sutra, porselen, dan rempah dari pedagang Tionghoa.",
+      facts: [
+        "Jalur ini bertahan 250 tahun, sampai 1815.",
+        "Spanyol mendirikan Manila tahun 1571 sebagai pelabuhannya.",
+        "Sebagian besar perak itu berakhir di Tiongkok."
+      ],
+      effects: [
+        ["Perang Candu Pertama", "Berabad-abad Tiongkok hanya mau dibayar perak untuk teh dan sutranya; Inggris yang kehabisan perak lalu menjual opium supaya perak mengalir balik."]
+      ]
+    },
+    {
+      title: "Wisselbank Amsterdam didirikan", region: "eropa", field: "ekonomi",
+      date: "1609-01-31", sources: ["https://en.wikipedia.org/wiki/Bank_of_Amsterdam"],
+      context: "Amsterdam kebanjiran ratusan jenis koin asing, banyak yang dikikis atau palsu. Kota mendirikan bank penukaran: pedagang menyetor koin, menerima saldo 'gulden bank' yang nilainya pasti, lalu saling membayar dengan memindahkan saldo.",
+      facts: [
+        "Disebut cikal bakal bank sentral dan transfer antarrekening modern.",
+        "Berdiri tujuh tahun setelah VOC dan menjadi bank tempat VOC dan pedagangnya bertransaksi.",
+        "Rusak setelah diam-diam memberi pinjaman besar ke VOC dan kota Amsterdam; ditutup 1820."
+      ],
+      effects: [
+        ["Bank of England didirikan", "Saat Willem III dari Belanda menjadi raja Inggris, cara-cara keuangan Amsterdam ikut menyeberang ke London."]
+      ]
+    },
+    {
+      title: "Bank of England didirikan", region: "eropa", field: "ekonomi",
+      date: "1694-07-27", sources: ["https://en.wikipedia.org/wiki/Bank_of_England"],
+      context: "Raja William III butuh uang untuk berperang melawan Prancis. Sekelompok pedagang meminjamkan £1,2 juta kepada pemerintah dan sebagai imbalannya boleh mendirikan bank yang menerbitkan uang kertas. Sejak itu utang negara dikelola permanen dan bisa diperdagangkan.",
+      facts: [
+        "Penggagasnya William Paterson, pedagang asal Skotlandia.",
+        "Utang negara yang terpercaya membuat Inggris bisa meminjam lebih murah dari Prancis dalam perang-perang abad ke-18.",
+        "Baru dinasionalisasi tahun 1946."
+      ],
+      effects: [
+        ["Gelembung South Sea pecah", "Model 'utang negara ditukar hak istimewa perusahaan' dipakai lagi oleh South Sea Company, dengan akhir yang kacau."],
+        ["Inggris menerapkan standar emas", "Uang kertas Bank of England yang bisa ditukar emas menjadi tulang punggung standar emas Inggris."]
+      ]
+    },
+    {
+      title: "Gelembung Mississippi John Law pecah", region: "eropa", field: "ekonomi",
+      date: "1720-05", sources: ["https://en.wikipedia.org/wiki/Mississippi_Company"],
+      context: "Ekonom Skotlandia John Law meyakinkan Prancis yang bangkrut akibat perang Louis XIV untuk memakai uang kertas dan menukar utang negara dengan saham Perusahaan Mississippi. Harga saham melambung, Law mencetak uang untuk menopangnya, lalu semuanya runtuh.",
+      facts: [
+        "Saham naik dari sekitar 500 menjadi 10.000 livre dalam setahun; kata 'millionaire' konon populer di masa ini.",
+        "Banque Royale milik Law menerbitkan uang kertas berlebihan dan memicu inflasi.",
+        "Trauma ini membuat Prancis lama enggan memakai uang kertas dan bank sentral."
+      ],
+      effects: [
+        ["Revolusi Prancis", "Tanpa bank dan sistem utang yang dipercaya, Prancis terus kesulitan membiayai perang; krisis utang akhirnya memaksa raja memanggil Estates-General tahun 1789."]
+      ]
+    },
+    {
+      title: "Duit tembaga VOC beredar di Hindia", region: "indonesia", field: "ekonomi",
+      date: "1726", sources: ["https://en.wikipedia.org/wiki/Duit", "https://en.wikipedia.org/wiki/Dutch_East_India_Company_coinage"],
+      context: "VOC kekurangan uang receh untuk transaksi sehari-hari di Jawa. Mereka mendatangkan jutaan koin tembaga duit bercap VOC dari Belanda, yang di Hindia dihargai dua kali lipat dibanding di negeri asalnya. Kata 'duit' pun masuk ke bahasa Melayu sebagai sebutan untuk uang.",
+      facts: [
+        "Di Hindia 4 duit = 1 stuiver, sedangkan di Belanda 8 duit = 1 stuiver.",
+        "Koinnya dicetak di Belanda dan dikirim berpeti-peti ke Batavia.",
+        "Ungkapan 'nggak punya duit' masih dipakai sampai sekarang."
+      ],
+      effects: [
+        ["Javasche Bank didirikan", "Setelah VOC bubar, Hindia tetap kacau dengan berbagai koin; pemerintah kolonial mendirikan bank sirkulasi untuk menerbitkan gulden Hindia."]
+      ]
+    },
+    {
+      title: "Kemerdekaan Amerika Serikat", region: "amerika", field: "politik",
+      date: "1776-07-04", sources: ["https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence", "https://en.wikipedia.org/wiki/Hessian_(soldier)"],
+      context: "Tiga belas koloni Inggris menolak pajak dari London tanpa punya wakil di parlemen, lalu menyatakan merdeka. Perangnya dibiayai uang kertas 'Continental' yang nilainya runtuh, dan dengan bantuan Prancis.",
+      facts: [
+        "Kongres mencetak Continental begitu banyak sampai muncul ungkapan 'not worth a Continental'.",
+        "Inggris menyewa sekitar 30 ribu tentara dari negara-negara Jerman, terutama Hesse, untuk melawan koloni.",
+        "Bantuan perang membuat utang Prancis di bawah Louis XVI makin menggunung."
+      ],
+      effects: [
+        ["Revolusi Prancis", "Utang Prancis membengkak setelah membiayai perang kemerdekaan Amerika; krisis fiskal itu memicu revolusi."],
+        ["Dolar Amerika lahir lewat Coinage Act", "Negara baru butuh mata uang yang dipercaya setelah uang kertas perang runtuh."]
+      ]
+    },
+    {
+      title: "Dolar Amerika lahir lewat Coinage Act", region: "amerika", field: "ekonomi",
+      date: "1792-04-02", sources: ["https://en.wikipedia.org/wiki/Coinage_Act_of_1792"],
+      context: "Kongres menetapkan dolar sebagai mata uang Amerika Serikat, nilainya disamakan dengan dolar perak Spanyol yang sudah lama beredar, dan mendirikan percetakan uang negara di Philadelphia.",
+      facts: [
+        "Dolar berbasis perak sekaligus emas (bimetal) dengan rasio 15 banding 1.",
+        "Pemalsuan dan pengurangan kadar koin diancam hukuman mati.",
+        "Koin perak Spanyol tetap sah dipakai di Amerika sampai 1857."
+      ],
+      effects: [
+        ["Greenback dicetak untuk Perang Saudara Amerika", "Dolar logam tak cukup membiayai perang besar; pemerintah beralih ke uang kertas."]
+      ]
+    },
+    {
+      title: "Napoleon mendirikan Banque de France", region: "eropa", field: "ekonomi",
+      date: "1800-01-18", sources: ["https://en.wikipedia.org/wiki/Bank_of_France"],
+      who: ["Napoleon Bonaparte"],
+      context: "Setelah uang kertas revolusi (assignat) hancur oleh inflasi, Napoleon yang baru berkuasa mendirikan bank sentral untuk memulihkan kepercayaan dan membiayai negaranya.",
+      facts: [
+        "Franc germinal (1803) dipatok pada emas dan perak dan stabil lebih dari seabad.",
+        "Napoleon dan keluarganya ikut menjadi pemegang saham awal.",
+        "Banque de France masih menjadi bank sentral Prancis, kini bagian dari sistem euro."
+      ]
+    },
+    {
+      title: "Mayer Amschel Rothschild menjadi agen istana Hesse", region: "eropa", field: "bisnis",
+      date: "1769", sources: ["https://en.wikipedia.org/wiki/Mayer_Amschel_Rothschild", "https://en.wikipedia.org/wiki/Rothschild_family"],
+      who: ["Mayer Amschel Rothschild"],
+      context: "Mayer Amschel tumbuh di Judengasse, ghetto Yahudi Frankfurt yang sempit dan penuh larangan. Ia memulai dari jual-beli koin langka; salah satu pelanggannya Pangeran Wilhelm dari Hesse, yang lalu memberinya gelar agen istana.",
+      facts: [
+        "Yahudi di Frankfurt saat itu dibatasi tempat tinggal, pekerjaan, bahkan jumlah pernikahannya.",
+        "Wilhelm, salah satu pangeran terkaya Eropa, kaya antara lain dari menyewakan tentara Hesse ke Inggris; setelah ia lari dari Napoleon (1806), keluarga Rothschild ikut mengelola investasinya.",
+        "Mayer mengirim lima putranya ke Frankfurt, London, Paris, Wina, dan Napoli, membentuk jaringan bank lintas negara."
+      ],
+      effects: [
+        ["Nathan Rothschild membiayai pasukan Wellington", "Jaringan keluarga lintas negara yang dibangun Mayer memungkinkan Nathan memindahkan emas ke medan perang di daratan Eropa."]
+      ]
+    },
+    {
+      title: "Nathan Rothschild membiayai pasukan Wellington", region: "eropa", field: "ekonomi",
+      date: "1814-01", sources: ["https://www.rothschildarchive.org/business/n_m_rothschild_and_sons_london/nathan_mayer_rothschild_and_the_waterloo_commission", "https://en.wikipedia.org/wiki/Nathan_Mayer_Rothschild"],
+      who: ["Nathan Mayer Rothschild"],
+      context: "Pasukan Wellington di Prancis selatan butuh koin emas untuk membayar tentara dan pemasok, padahal mengirim uang lewat jalur biasa lambat dan mahal. Pemerintah Inggris menunjuk Nathan, yang bersama saudara-saudaranya di Paris, Frankfurt, dan Amsterdam bisa mengumpulkan dan mengirim koin lintas negara.",
+      facts: [
+        "Ditunjuk lewat John Charles Herries, kepala logistik keuangan tentara Inggris, pada Januari 1814.",
+        "Keluarga ini juga menyalurkan subsidi Inggris kepada sekutu seperti Prusia, Rusia, dan Austria.",
+        "Tugas inilah yang membesarkan nama N M Rothschild di London."
+      ],
+      effects: [
+        ["Pertempuran Waterloo", "Uang yang dialirkan Rothschild membiayai Wellington dan sekutu-sekutunya dalam perang melawan Napoleon."],
+        ["Mitos Rothschild dan Waterloo lahir", "Peran nyata keluarga ini dalam keuangan perang kemudian dipelintir menjadi cerita karangan."]
+      ]
+    },
+    {
+      title: "Inggris menerapkan standar emas", region: "eropa", field: "ekonomi",
+      date: "1821-05", sources: ["https://en.wikipedia.org/wiki/Gold_standard"],
+      context: "Selama perang melawan Napoleon, Bank of England berhenti menukar uang kertas dengan emas (1797). Setelah perang, pound kembali bisa ditukar emas dengan harga tetap. Karena London pusat dagang dan keuangan dunia, standar emas pelan-pelan diikuti negara lain.",
+      facts: [
+        "Coin Act 1816 menjadikan emas satu-satunya standar; penukaran uang kertas ke emas dipulihkan 1821.",
+        "Koin emas sovereign mulai dicetak tahun 1817.",
+        "Saat krisis bank 1825, Nathan Rothschild ikut memasok emas ke Bank of England."
+      ],
+      effects: [
+        ["Jerman beralih ke standar emas", "Jerman yang baru bersatu meniru Inggris agar masuk ke sistem keuangan terkuat dunia."],
+        ["Inggris keluar dari standar emas", "Lebih dari seabad pound dipatok emas, sampai Depresi Besar memaksa Inggris melepasnya."]
+      ]
+    },
+    {
+      title: "Mitos Rothschild dan Waterloo lahir", region: "eropa", field: "politik",
+      date: "1846", sources: ["https://en.wikipedia.org/wiki/Mathieu_Georges_Dairnvaell", "https://www.napoleon.org/enseignants/documents/le-coup-de-bourse-des-rothschild-a-waterloo-une-legende-tenace/", "https://www.rothschildarchive.org/business/n_m_rothschild_and_sons_london/nathan_mayer_rothschild_and_the_waterloo_commission"],
+      context: "Penulis pamflet Prancis Georges Dairnvaell, dengan nama samaran 'Satan', mengarang kisah bahwa Nathan Rothschild menyaksikan Waterloo, kabur ke London lebih dulu, pura-pura panik menjual obligasi, lalu memborongnya murah dan meraup jutaan. Kisah ini tidak benar, tapi terus diulang dalam teori konspirasi antisemit tentang 'bankir Yahudi yang menguasai dunia'.",
+      facts: [
+        "Nathan tidak berada di Waterloo; ia di London.",
+        "Menurut sejarawan Niall Ferguson dan Arsip Rothschild, kemenangan yang cepat justru merugikan keluarga itu, karena mereka sudah menimbun emas untuk perang yang diperkirakan masih panjang; untung dari obligasi kecil.",
+        "Mitos ini dipakai propaganda Nazi, termasuk film Die Rothschilds (1940)."
+      ],
+      effects: [
+        ["Hitler menjadi Kanselir Jerman", "Mitos 'bankir Yahudi' seperti ini menjadi bahan propaganda antisemit yang dipakai Nazi."]
+      ]
+    },
+    {
+      title: "Javasche Bank didirikan", region: "indonesia", field: "ekonomi",
+      date: "1828-01-24", sources: ["https://en.wikipedia.org/wiki/Bank_of_Java", "https://www.bi.go.id/en/tentang-bi/sejarah-bi/default.aspx"],
+      context: "Keuangan Hindia kacau setelah VOC bangkrut dan masa pendudukan Inggris. Pemerintah kolonial mendirikan De Javasche Bank di Batavia sebagai bank sirkulasi yang menerbitkan uang kertas gulden Hindia dan memberi kredit dagang.",
+      facts: [
+        "Disebut bank sirkulasi pertama di Asia.",
+        "Dua tahun kemudian Tanam Paksa dimulai, dan bank ini ikut membiayai perdagangan hasil kebunnya.",
+        "Gedungnya di Kota Tua Jakarta kini menjadi Museum Bank Indonesia."
+      ],
+      effects: [
+        ["Nasionalisasi De Javasche Bank", "Bank sirkulasi kolonial ini tetap memegang hak cetak uang setelah Indonesia merdeka, sampai dibeli negara."]
+      ]
+    },
+    {
+      title: "Jardine Matheson didirikan", region: "asia", field: "bisnis",
+      date: "1832-07-01", sources: ["https://en.wikipedia.org/wiki/Jardine_Matheson"],
+      context: "Dua pedagang Skotlandia, William Jardine dan James Matheson, mendirikan firma dagang di Kanton yang bisnis utamanya membawa opium dari India ke Tiongkok. Saat Qing memberantas opium, Jardine sendiri yang melobi London untuk mengirim kapal perang.",
+      facts: [
+        "Setelah Perang Candu, kantor pusatnya pindah ke Hong Kong dan menjadi salah satu firma dagang terbesar di Asia.",
+        "Matheson & Co., mitra London grup ini, kelak memimpin pembelian tambang Rio Tinto (1873).",
+        "Grup Jardine, yang masih dikendalikan keluarga Keswick, kini menguasai Astra lewat Jardine Cycle & Carriage."
+      ],
+      effects: [
+        ["Perang Candu Pertama", "William Jardine melobi Menteri Luar Negeri Palmerston dan memberi rencana penyerangan ke Tiongkok."],
+        ["Rio Tinto didirikan", "Matheson & Co. memimpin konsorsium yang membeli tambang Rio Tinto dari Spanyol."],
+        ["Cycle & Carriage menguasai Astra", "Cycle & Carriage dikendalikan grup Jardine, sehingga Astra jatuh ke tangan firma yang lahir dari dagang opium di Kanton."]
+      ]
+    },
+    {
+      title: "Greenback dicetak untuk Perang Saudara Amerika", region: "amerika", field: "ekonomi",
+      date: "1862-02-25", sources: ["https://en.wikipedia.org/wiki/United_States_Note"],
+      context: "Pemerintah Lincoln kehabisan uang untuk membiayai perang melawan negara-negara Selatan. Kongres mengesahkan uang kertas hijau yang tak bisa ditukar emas dan hanya dijamin pemerintah: 'greenback'.",
+      facts: [
+        "Inflasi di Utara sekitar 80 persen selama perang; uang Konfederasi di Selatan nyaris tak bernilai.",
+        "Perang juga melahirkan sistem bank nasional (1863) dan pajak penghasilan pertama Amerika.",
+        "Penukaran greenback ke emas baru dipulihkan tahun 1879."
+      ]
+    },
+    {
+      title: "Perang Prancis–Prusia", region: "eropa", field: "perang",
+      date: "1870-07-19", end: "1871-05-10", sources: ["https://en.wikipedia.org/wiki/Franco-Prussian_War"],
+      context: "Bismarck memancing Prancis di bawah Napoleon III untuk berperang demi menyatukan negara-negara Jerman. Prusia menang telak, Kekaisaran Jerman diproklamasikan di Versailles, dan Prancis dipaksa membayar ganti rugi 5 miliar franc.",
+      facts: [
+        "Napoleon III ditawan di Sedan.",
+        "Prancis melunasi ganti rugi dalam dua tahun lewat obligasi yang laris; bank-bank Rothschild ikut mengaturnya.",
+        "Hilangnya Alsace-Lorraine meninggalkan dendam yang berujung Perang Dunia I."
+      ],
+      effects: [
+        ["Jerman beralih ke standar emas", "Ganti rugi Prancis memberi Jerman cadangan untuk membangun mark emas."],
+        ["Perang Dunia I pecah", "Dendam Prancis atas Alsace-Lorraine dan Jerman yang tiba-tiba kuat menjadi salah satu akar perang 1914."]
+      ]
+    },
+    {
+      title: "Jerman beralih ke standar emas", region: "eropa", field: "ekonomi",
+      date: "1873-07-09", note: "Undang-undang koin 1871 dan 1873", sources: ["https://en.wikipedia.org/wiki/Gold_standard"],
+      context: "Kekaisaran Jerman yang baru mengganti mata uang perak dengan mark emas dan menjual perak dalam jumlah besar. Harga perak dunia jatuh, dan negara-negara lain berbondong-bondong meninggalkan perak.",
+      facts: [
+        "Amerika berhenti mencetak dolar perak lewat Coinage Act 1873.",
+        "Prancis dan sekutunya di Uni Moneter Latin membatasi pencetakan koin perak.",
+        "Negara yang tetap memakai perak, seperti Tiongkok dan India, mata uangnya melemah."
+      ],
+      effects: [
+        ["Belanda dan Hindia beralih ke standar emas", "Perak yang anjlok membuat Belanda, yang guldennya berbasis perak, ikut pindah ke emas."]
+      ]
+    },
+    {
+      title: "Rio Tinto didirikan", region: "eropa", field: "bisnis",
+      date: "1873-03-29", sources: ["https://en.wikipedia.org/wiki/Rio_Tinto_Group", "https://en.wikipedia.org/wiki/Hugh_Matheson_(industrialist)"],
+      context: "Pemerintah Spanyol yang terlilit utang menjual tambang tembaga kuno Río Tinto di Andalusia. Konsorsium pimpinan Matheson & Co. membelinya dan mendirikan Rio Tinto Company di London.",
+      facts: [
+        "Konsorsiumnya juga melibatkan Deutsche Bank dan Clark, Punchard.",
+        "Tambang ini sudah digali sejak zaman Romawi.",
+        "Rio Tinto tumbuh menjadi raksasa tambang dunia dan pernah memegang hak partisipasi 40 persen di tambang Grasberg, Papua."
+      ],
+      effects: [
+        ["Indonesia ambil alih 51% saham Freeport", "Inalum membeli hak partisipasi Rio Tinto di Grasberg sebagai bagian dari divestasi 51 persen."]
+      ]
+    },
+    {
+      title: "Belanda dan Hindia beralih ke standar emas", region: "indonesia", field: "ekonomi",
+      date: "1875", sources: ["https://en.wikipedia.org/wiki/Netherlands_Indies_guilder", "https://en.wikipedia.org/wiki/Gold_standard"],
+      context: "Gulden Belanda dipatok ke emas lewat undang-undang koin 1875, dan Hindia Belanda menyusul pada 1877. Sejak itu gulden Hindia ikut naik-turun bersama sistem emas dunia, termasuk saat Depresi Besar.",
+      facts: [
+        "Belanda sudah menghentikan pencetakan koin perak sejak 1873 karena harga perak jatuh.",
+        "Gulden Hindia tetap setara gulden Belanda.",
+        "Di masa Malaise, Belanda bertahan di emas jauh lebih lama dari Inggris."
+      ],
+      effects: [
+        ["Malaise melanda Hindia Belanda", "Terikat pada emas, gulden Hindia tetap mahal saat harga komoditas anjlok, sehingga gula dan karet Hindia makin tak laku."]
+      ]
+    },
+    {
+      title: "Inggris membeli saham Terusan Suez dengan pinjaman Rothschild", region: "eropa", field: "ekonomi",
+      date: "1875-11-25", sources: ["https://en.wikipedia.org/wiki/Lionel_de_Rothschild", "https://en.wikipedia.org/wiki/Suez_Canal"],
+      context: "Penguasa Mesir, Khedive Ismail, terlilit utang dan menjual 44 persen saham Terusan Suez. Perdana Menteri Benjamin Disraeli harus bergerak cepat saat parlemen reses; ia meminjam £4 juta dari Lionel de Rothschild, dan Inggris ikut mengendalikan jalur ke India.",
+      facts: [
+        "Konon Rothschild hanya bertanya 'Apa jaminannya?' dan dijawab 'Pemerintah Inggris'.",
+        "Bunga dan komisi pinjaman itu kemudian dipersoalkan di parlemen.",
+        "Utang Mesir yang terus menumpuk berujung pendudukan Inggris atas Mesir tahun 1882."
+      ]
+    },
+    {
+      title: "Rothschild masuk ke minyak Baku (Bnito)", region: "asia", field: "bisnis",
+      date: "1883", sources: ["https://en.wikipedia.org/wiki/Bnito", "https://en.wikipedia.org/wiki/Alphonse_James_de_Rothschild"],
+      context: "Cabang Paris keluarga Rothschild membiayai rel kereta Baku–Batumi agar minyak Kaspia bisa diekspor lewat Laut Hitam, lalu mendirikan perusahaan minyak Bnito. Minyak tanah Rusia menjadi penantang serius Standard Oil.",
+      facts: [
+        "Dipimpin Alphonse de Rothschild di Paris.",
+        "Bersama Nobel bersaudara, minyak Baku membuat Rusia sempat menyalip Amerika sebagai produsen minyak terbesar sekitar tahun 1900.",
+        "Shell membeli Bnito tahun 1912 dan membayarnya dengan saham, sehingga Rothschild menjadi pemegang saham besar Shell."
+      ],
+      effects: [
+        ["Kapal tanker Murex melewati Suez", "Bnito menunjuk Samuel & Co. sebagai agen tunggal di timur Suez (1891); minyak tanah Bnito-lah yang dibawa Murex."],
+        ["Royal Dutch dan Shell bergabung", "Bnito dijual ke grup Royal Dutch Shell dan memperbesar pasokan minyaknya."]
+      ]
+    },
+    {
+      title: "Royal Dutch didirikan untuk minyak Sumatra", region: "indonesia", field: "bisnis",
+      date: "1890-06-16", sources: ["https://en.wikipedia.org/wiki/Royal_Dutch_Petroleum", "https://www.shell.com/about-us/our-history/our-beginnings.html"],
+      context: "Konsesi minyak Aeilko Zijlker di Langkat diambil alih perusahaan baru di Den Haag yang mendapat gelar 'Koninklijke' (Kerajaan) dari Raja Willem III. Dipimpin J.B.A. Kessler lalu Henri Deterding, perusahaan ini membangun kilang di Pangkalan Brandan.",
+      facts: [
+        "Zijlker wafat hanya beberapa bulan setelah perusahaan berdiri.",
+        "Kilang Pangkalan Brandan mulai berproduksi tahun 1892.",
+        "Untuk melawan Standard Oil, Deterding mendorong penggabungan dengan Shell."
+      ],
+      effects: [
+        ["Royal Dutch dan Shell bergabung", "Royal Dutch punya minyak Sumatra tapi butuh kapal dan pasar; Shell punya kapal tapi kurang minyak."]
+      ]
+    },
+    {
+      title: "Kapal tanker Murex melewati Suez", region: "dunia", field: "bisnis",
+      date: "1892-08-24", sources: ["https://en.wikipedia.org/wiki/SS_Murex", "https://en.wikipedia.org/wiki/Marcus_Samuel,_1st_Viscount_Bearsted"],
+      context: "Marcus Samuel, pedagang London yang ayahnya berjualan kerang hias, memesan kapal tanker yang memenuhi standar keamanan Terusan Suez. Murex membawa minyak tanah Bnito dari Batumi ke Singapura dan Bangkok, memangkas ongkos dan memukul Standard Oil di Asia.",
+      facts: [
+        "Sebelumnya minyak tanah dikirim dalam kaleng; tanker curah jauh lebih murah.",
+        "Murex menjadi kapal tanker pertama yang melintasi Terusan Suez.",
+        "Usaha Samuel menjadi Shell Transport and Trading (1897); nama Shell diambil dari dagang kerang keluarganya."
+      ],
+      effects: [
+        ["Royal Dutch dan Shell bergabung", "Kapal-kapal tanker Shell dan minyak Sumatra Royal Dutch akhirnya disatukan."]
+      ]
+    },
+    {
+      title: "Royal Dutch dan Shell bergabung", region: "eropa", field: "bisnis",
+      date: "1907", sources: ["https://en.wikipedia.org/wiki/Shell_plc", "https://en.wikipedia.org/wiki/Bataafse_Petroleum_Maatschappij"],
+      context: "Shell kalah bersaing dan kekurangan pasokan minyak murah, sementara Royal Dutch punya minyak Sumatra. Henri Deterding menyatukan keduanya: Royal Dutch 60 persen, Shell 40 persen, untuk melawan Standard Oil di seluruh dunia.",
+      facts: [
+        "Bataafsche Petroleum Maatschappij (BPM) menjadi anak usahanya yang mengelola ladang dan kilang di Hindia.",
+        "Shell membeli Bnito dari Rothschild tahun 1912.",
+        "Kedua induknya baru benar-benar dilebur menjadi satu perusahaan tahun 2005."
+      ],
+      effects: [
+        ["Embargo minyak Amerika terhadap Jepang", "Ladang dan kilang BPM di Sumatra dan Kalimantan menjadi incaran Jepang saat minyaknya diputus Amerika."],
+        ["Shell menjual aset Indonesia ke Permina", "Aset BPM-Shell di Indonesia akhirnya dijual ke perusahaan minyak negara."]
+      ]
+    },
+    {
+      title: "Cikal bakal BRI berdiri di Purwokerto", region: "indonesia", field: "ekonomi",
+      date: "1895-12-16", sources: ["https://en.wikipedia.org/wiki/Bank_Rakyat_Indonesia", "https://www.cnnindonesia.com/ekonomi/20251215132927-625-1306907/130-tahun-bri-mengenang-warisan-visioner-raden-bei-aria-wirjaatmadja"],
+      context: "Patih Purwokerto, Raden Bei Aria Wirjaatmadja, melihat pegawai dan warga pribumi terjerat rentenir. Ia mendirikan bank simpan pinjam, awalnya memakai uang kas masjid, yang menjadi cikal bakal BRI.",
+      facts: [
+        "Nama awalnya De Poerwokertosche Hulp- en Spaarbank der Inlandsche Hoofden.",
+        "Pejabat Belanda De Wolff van Westerrode memperluasnya menjadi bank kredit untuk petani.",
+        "Tahun 1946 diubah menjadi Bank Rakyat Indonesia, bank pertama milik pemerintah RI."
+      ],
+      effects: [
+        ["Politik Etis", "Model kredit rakyat dari Purwokerto diperluas pemerintah kolonial menjadi jaringan bank desa dan lumbung di era Politik Etis."]
+      ]
+    },
+    {
+      title: "Panik 1907 dan J. P. Morgan", region: "amerika", field: "ekonomi",
+      date: "1907-10", sources: ["https://en.wikipedia.org/wiki/Panic_of_1907"],
+      who: ["J. P. Morgan"],
+      context: "Spekulasi gagal atas saham tembaga memicu rush ke bank dan trust di New York. Amerika belum punya bank sentral, sehingga bankir J. P. Morgan mengumpulkan para bankir di perpustakaannya dan tak membiarkan mereka pulang sebelum sepakat menalangi lembaga yang goyah.",
+      facts: [
+        "Bursa New York turun hampir 50 persen dari puncaknya setahun sebelumnya.",
+        "Morgan juga mengatur pembelian Tennessee Coal & Iron oleh US Steel untuk menyelamatkan sebuah pialang.",
+        "Krisis ini meyakinkan Kongres bahwa negara tak bisa bergantung pada satu bankir."
+      ],
+      effects: [
+        ["Bank sentral Amerika (The Fed) dibentuk", "Kongres membentuk Komisi Moneter Nasional; rapat rahasia di Pulau Jekyll (1910) merancang cikal bakal The Fed."]
+      ]
+    },
+    {
+      title: "Fixing harga emas London dimulai", region: "eropa", field: "ekonomi",
+      date: "1919-09-12", sources: ["https://en.wikipedia.org/wiki/Gold_fixing"],
+      context: "Lima bank pedagang emas bertemu di kantor N M Rothschild & Sons di London untuk menetapkan satu harga acuan emas. Selama puluhan tahun, harga emas dunia 'ditetapkan' di ruangan itu setiap hari.",
+      facts: [
+        "Fixing sore ditambahkan tahun 1968.",
+        "Rothschild memimpin rapat fixing sampai keluar dari perdagangan emas tahun 2004.",
+        "Diganti lelang elektronik LBMA Gold Price tahun 2015 setelah skandal manipulasi harga oleh bank lain."
+      ]
+    },
+    {
+      title: "Inggris keluar dari standar emas", region: "eropa", field: "ekonomi",
+      date: "1931-09-21", sources: ["https://en.wikipedia.org/wiki/Gold_standard"],
+      context: "Depresi Besar dan krisis bank di Austria dan Jerman memicu pelarian modal dari London. Setelah cadangan emasnya terkuras, Inggris berhenti menukar pound dengan emas. Pound melemah sekitar seperempat, dan ekspornya pulih lebih cepat daripada negara yang bertahan di emas.",
+      facts: [
+        "Dipicu runtuhnya bank Creditanstalt di Wina pada Mei 1931.",
+        "Puluhan negara mengikuti dalam beberapa bulan.",
+        "Amerika mendevaluasi dolar terhadap emas menjadi 35 dolar per ons tahun 1934."
+      ],
+      effects: [
+        ["Belanda keluar dari standar emas", "Belanda, Prancis, dan beberapa negara bertahan di 'blok emas', sehingga ekspor mereka, termasuk dari Hindia, makin mahal."],
+        ["Konferensi Bretton Woods", "Kekacauan kurs dan devaluasi tahun 1930-an mendorong dunia merancang sistem kurs tetap yang diatur bersama."]
+      ]
+    },
+    {
+      title: "Belanda keluar dari standar emas", region: "indonesia", field: "ekonomi",
+      date: "1936-09-27", sources: ["https://en.wikipedia.org/wiki/Gold_bloc"],
+      context: "Belanda di bawah Perdana Menteri Hendrikus Colijn bertahan di emas paling lama demi 'gulden yang sehat'. Akibatnya ekspor Belanda dan Hindia kalah bersaing dan pengangguran tinggi. Setelah Prancis mendevaluasi franc, Belanda akhirnya melepas emas pada malam 26–27 September 1936.",
+      facts: [
+        "Belanda tergabung dalam 'blok emas' sejak Juli 1933.",
+        "Gulden langsung melemah sekitar 20 persen, dan ekspor serta industri mulai pulih; gulden Hindia ikut melemah.",
+        "Banyak ekonom menilai keputusan yang terlambat ini memperpanjang Malaise di Belanda dan Hindia."
+      ]
+    },
+    {
+      title: "Uang pendudukan Jepang beredar", region: "indonesia", field: "ekonomi",
+      date: "1942-03-08", note: "Mulai diedarkan sejak awal pendudukan, Maret 1942", sources: ["https://en.wikipedia.org/wiki/Japanese_government–issued_currency_in_the_Dutch_East_Indies", "https://en.wikipedia.org/wiki/Japanese_invasion_money"],
+      context: "Setelah menduduki Hindia, Jepang menerbitkan uang kertas 'gulden', lalu 'roepiah' (1944), untuk membiayai perang dan membeli hasil bumi. Uang dicetak tanpa batas sementara beras dan barang disita untuk perang, sehingga harga melonjak dan banyak rakyat kelaparan.",
+      facts: [
+        "Uang pertamanya bertuliskan 'De Japansche Regeering'.",
+        "Penduduk diwajibkan menyerahkan sebagian hasil panen padi untuk tentara Jepang.",
+        "Uang ini masih beredar setelah proklamasi dan baru ditukar dengan ORI tahun 1946."
+      ],
+      effects: [
+        ["Oeang Republik Indonesia (ORI) diterbitkan", "Republik perlu mengganti uang Jepang yang nilainya terus merosot dengan uang sendiri."]
+      ]
+    },
+    {
+      title: "BNI didirikan sebagai bank sentral Republik", region: "indonesia", field: "ekonomi",
+      date: "1946-07-05", sources: ["https://en.wikipedia.org/wiki/Bank_Negara_Indonesia", "https://bni.co.id/en-us/company/about-bni/history"],
+      context: "Republik yang baru merdeka belum punya bank, sementara De Javasche Bank kembali ke tangan Belanda. Margono Djojohadikusumo, ayah Sumitro dan kakek Prabowo, mendirikan Bank Negara Indonesia yang dirancang menjadi bank sentral dan bertugas mengedarkan ORI.",
+      facts: [
+        "Didirikan di Yogyakarta dan diresmikan Wakil Presiden Mohammad Hatta.",
+        "Setelah KMB, Belanda mempertahankan DJB sebagai bank sentral, sehingga BNI menjadi bank pembangunan lalu bank umum.",
+        "Angka '46' pada merek BNI merujuk tahun kelahirannya."
+      ],
+      effects: [
+        ["Oeang Republik Indonesia (ORI) diterbitkan", "BNI ditugasi mengedarkan uang pertama Republik."],
+        ["Nasionalisasi De Javasche Bank", "Gagal menjadikan BNI bank sentral di KMB, Republik memilih membeli DJB."]
+      ]
+    },
+    {
+      title: "Nasionalisasi De Javasche Bank", region: "indonesia", field: "ekonomi",
+      date: "1951", note: "Panitia nasionalisasi dibentuk 2 Juli 1951", sources: ["https://www.bi.go.id/id/publikasi/ruang-media/cerita-bi/Pages/Indonesia-Beli-Saham-DJB.aspx", "https://en.wikipedia.org/wiki/Bank_of_Java"],
+      context: "Lewat KMB, De Javasche Bank yang sahamnya dimiliki orang Belanda tetap menjadi bank sentral Indonesia. Kabinet Sukiman membentuk panitia nasionalisasi dan membeli hampir seluruh sahamnya; Sjafruddin Prawiranegara menjadi presiden DJB pertama dari Indonesia.",
+      facts: [
+        "Dasar hukumnya UU No. 24 Tahun 1951.",
+        "Pemerintah membeli saham DJB dari para pemegangnya, termasuk lewat bursa Amsterdam.",
+        "Dua tahun kemudian DJB diubah menjadi Bank Indonesia."
+      ],
+      effects: [
+        ["Bank Indonesia berdiri", "Bank yang sudah dimiliki negara diberi undang-undang baru dan nama baru."]
+      ]
+    },
+    {
+      title: "Shell menjual aset Indonesia ke Permina", region: "indonesia", field: "bisnis",
+      date: "1965-12", note: "Kesepakatan diteken akhir Desember 1965", sources: ["https://en.wikipedia.org/wiki/Bataafse_Petroleum_Maatschappij", "https://en.wikipedia.org/wiki/Pertamina"],
+      context: "Minyak menjadi simbol kedaulatan. Ladang BPM-Shell di Pangkalan Brandan sudah diambil alih tahun 1957 dan menjadi Permina pimpinan Ibnu Sutowo. Di tengah gelombang nasionalisasi dan konfrontasi dengan Barat, Shell akhirnya menjual seluruh asetnya di Indonesia ke Permina.",
+      facts: [
+        "Aset yang dijual termasuk kilang Balikpapan dan Plaju.",
+        "Perusahaan Amerika seperti Caltex dan Stanvac tetap beroperasi.",
+        "Lewat kontrak bagi hasil yang dirintis Ibnu Sutowo (1966), perusahaan asing bisa kembali tanpa memiliki ladang minyaknya."
+      ],
+      effects: [
+        ["Pertamina dibentuk", "Aset Shell memperbesar Permina, yang tiga tahun kemudian digabung menjadi Pertamina."]
+      ]
+    },
+    {
+      title: "Pertamina dibentuk", region: "indonesia", field: "bisnis",
+      date: "1968-08-20", sources: ["https://en.wikipedia.org/wiki/Pertamina"],
+      who: ["Soeharto"],
+      context: "Pemerintah Orde Baru menggabungkan Permina dan Pertamin menjadi satu perusahaan minyak negara di bawah Ibnu Sutowo. Pertamina memegang seluruh hak migas, dan perusahaan asing bekerja lewat kontrak bagi hasil.",
+      facts: [
+        "Nama lengkap awalnya PN Pertambangan Minyak dan Gas Bumi Nasional; kedudukannya dikukuhkan UU No. 8 Tahun 1971.",
+        "Boom minyak 1973 menjadikan Pertamina sumber dana raksasa di luar anggaran negara.",
+        "Ibnu Sutowo juga membiayai bisnis di luar minyak, dari hotel sampai baja."
+      ],
+      effects: [
+        ["Krisis utang Pertamina", "Kekuasaan dan dana yang nyaris tanpa pengawasan membuat Ibnu Sutowo berekspansi dengan utang jangka pendek."],
+        ["Gas Arun ditemukan", "Mobil Oil menemukan Arun lewat kontrak bagi hasil dengan Pertamina."]
+      ]
+    },
+    {
+      title: "Petrodolar: kesepakatan Amerika–Arab Saudi", region: "asia", field: "ekonomi",
+      date: "1974-06-08", sources: ["https://en.wikipedia.org/wiki/Petrodollar_recycling"],
+      context: "Setelah embargo minyak melambungkan harga, negara-negara Teluk kebanjiran dolar. Amerika dan Arab Saudi membentuk komisi kerja sama ekonomi; minyak tetap dijual dalam dolar dan surplus Saudi ditanam di surat utang pemerintah AS. Dolar tetap menjadi mata uang utama dunia walau tak lagi dijamin emas.",
+      facts: [
+        "Dana minyak juga 'didaur ulang' lewat bank-bank Barat yang meminjamkannya ke negara berkembang.",
+        "Pembelian surat utang AS oleh Saudi dirahasiakan bertahun-tahun.",
+        "Tidak ada satu perjanjian tertulis yang mewajibkan minyak dijual dalam dolar; yang ada rangkaian kesepakatan dan kebiasaan pasar."
+      ],
+      effects: [
+        ["Krisis utang Amerika Latin", "Petrodolar yang disimpan di bank Barat dipinjamkan besar-besaran ke Meksiko, Brasil, dan Argentina."]
+      ]
+    },
+    {
+      title: "Krisis utang Amerika Latin", region: "amerika", field: "ekonomi",
+      date: "1982-08-12", sources: ["https://en.wikipedia.org/wiki/Latin_American_debt_crisis"],
+      context: "Meksiko mengumumkan tak sanggup membayar utang luar negerinya. Suku bunga Volcker yang melambung dan harga minyak yang turun membuat utang dolar murah dari tahun 1970-an menjadi beban; Brasil, Argentina, dan banyak negara lain menyusul.",
+      facts: [
+        "Tahun 1980-an disebut 'dekade yang hilang' bagi Amerika Latin.",
+        "IMF dan Bank Dunia meminjamkan uang dengan syarat penghematan dan liberalisasi.",
+        "Diselesaikan lewat program Brady bonds mulai 1989."
+      ],
+      effects: [
+        ["Krisis Tequila di Meksiko", "Setelah pulih, Meksiko kembali bergantung pada dana asing jangka pendek, dan krisis datang lagi tahun 1994."],
+        ["Soeharto menandatangani kesepakatan IMF", "Resep IMF untuk negara pengutang (penghematan, bunga tinggi, liberalisasi) terbentuk di krisis Amerika Latin dan diterapkan lagi di Asia."]
+      ]
+    },
+    {
+      title: "Skandal valas Bank Duta", region: "indonesia", field: "bisnis",
+      date: "1990-09-04", sources: ["https://www.scmp.com/article/66018/massive-loan-scandals-rock-indonesian-finance-sector"],
+      who: ["Soeharto", "Sudono Salim", "Prajogo Pangestu"],
+      context: "Bank Duta, milik tiga yayasan yang diketuai Soeharto, rugi sekitar 420 juta dolar dari spekulasi valuta asing. Bank Indonesia mengganti direksinya, dan Soeharto meminta Liem Sioe Liong dan Prajogo Pangestu menyuntikkan modal agar bank tak runtuh.",
+      facts: [
+        "Termasuk kerugian valas terbesar di perbankan Indonesia saat itu.",
+        "Penyelamatan lewat konglomerat, bukan lewat proses hukum, memperlihatkan dekatnya bisnis dan kekuasaan.",
+        "Terjadi dua tahun setelah Pakto 88 membebaskan bank untuk tumbuh dan bermain valas."
+      ]
+    },
+    {
+      title: "Bank Mandiri didirikan", region: "indonesia", field: "ekonomi",
+      date: "1998-10-02", sources: ["https://en.wikipedia.org/wiki/Bank_Mandiri", "https://katadata.co.id/amp/ekonopedia/sejarah-ekonomi/6161924f73857/bank-mandiri-lahir-dari-krisis-1998-dibidani-soeharto-habibie"],
+      context: "Empat bank BUMN, yaitu Bank Bumi Daya, Bank Dagang Negara, Bank Exim, dan Bapindo, bangkrut dimakan kredit macet, banyak di antaranya ke grup yang dekat dengan kekuasaan. Pemerintah menggabungkan keempatnya menjadi Bank Mandiri dan menambal modalnya dengan obligasi negara.",
+      facts: [
+        "Penggabungan rampung 31 Juli 1999.",
+        "Bapindo adalah bank yang dibobol Eddy Tansil.",
+        "Kini salah satu bank terbesar di Indonesia menurut aset."
+      ],
+      effects: [
+        ["Obligasi rekap perbankan diterbitkan", "Mandiri menjadi penerima obligasi rekap terbesar."]
+      ]
+    },
+    {
+      title: "Perseteruan Bakrie–Rothschild di Bumi plc", region: "indonesia", field: "bisnis",
+      date: "2013-02-21", sources: ["https://en.wikipedia.org/wiki/Asia_Resource_Minerals", "https://en.tempo.co/amp/494302/bakrie-rothschild-power-struggle-between-enemies"],
+      who: ["Nathaniel Rothschild", "Aburizal Bakrie"],
+      context: "Saham Bumi plc anjlok setelah penyelidikan menemukan dugaan penyimpangan keuangan di anak usahanya di Indonesia. Nathaniel Rothschild mencoba mengganti 12 dari 14 direktur lewat rapat pemegang saham, tapi kalah suara. Kedua pihak lalu berpisah.",
+      facts: [
+        "Desember 2013 keluarga Bakrie keluar dan mengambil kembali Bumi Resources; saham mereka di Bumi plc dijual ke Samin Tan.",
+        "Bumi plc berganti nama menjadi Asia Resource Minerals.",
+        "Tahun 2015 perusahaan itu dibeli konsorsium yang didanai Grup Sinar Mas."
+      ]
+    },
+    {
+      title: "QRIS diluncurkan", region: "indonesia", field: "ekonomi",
+      date: "2019-08-17", sources: ["https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/SP_216219.aspx", "https://en.wikipedia.org/wiki/QRIS"],
+      context: "Pembayaran digital terpecah-pecah: tiap dompet digital dan bank punya kode QR sendiri. Bank Indonesia menyatukannya dalam satu standar, sehingga satu kode di warung bisa dibayar dari aplikasi apa pun.",
+      facts: [
+        "Diluncurkan bertepatan dengan HUT RI ke-74.",
+        "Belakangan bisa dipakai lintas negara, antara lain dengan Thailand, Malaysia, dan Singapura.",
+        "Bersama Gerbang Pembayaran Nasional (GPN), QRIS mengurangi peran Visa dan Mastercard dalam transaksi domestik."
+      ],
+      effects: [
+        ["Tarif 'Liberation Day' Trump", "Laporan hambatan dagang AS (Maret 2025) menyebut QRIS dan GPN merugikan perusahaan pembayaran Amerika, dan isunya masuk perundingan tarif."]
+      ]
+    },
+    {
+      title: "Kasus korupsi Asabri", region: "indonesia", field: "bisnis",
+      date: "2021-02-01", sources: ["https://kabar24.bisnis.com/read/20210201/16/1350858/bentjok-heru-hidayat-dan-2-purnawirawan-tni-jadi-tersangka-korupsi-asabri", "https://tirto.id/kasus-korupsi-asabri-bpk-nilai-kerugian-negara-capai-rp2278-t-ggr3"],
+      context: "Dana asuransi dan pensiun prajurit TNI, Polri, dan pegawai Kementerian Pertahanan diinvestasikan di saham dan reksa dana yang dikendalikan pihak yang sama dengan kasus Jiwasraya. Kejaksaan Agung menetapkan delapan tersangka, termasuk dua mantan direktur utama serta pengusaha Benny Tjokrosaputro dan Heru Hidayat.",
+      facts: [
+        "BPK menghitung kerugian negara Rp22,78 triliun, lebih besar dari Jiwasraya.",
+        "Dua mantan dirut Asabri divonis 20 tahun penjara.",
+        "Heru Hidayat dituntut hukuman mati, tapi divonis 'pidana nihil' karena sudah dihukum seumur hidup di kasus Jiwasraya."
+      ],
+      effects: [
+        ["UU P2SK disahkan", "Kasus Jiwasraya dan Asabri mendorong pembenahan pengawasan asuransi dan dana pensiun."]
+      ]
+    },
+    {
+      title: "Aset bank sentral Rusia dibekukan", region: "eropa", field: "ekonomi",
+      date: "2022-02-28", sources: ["https://en.wikipedia.org/wiki/International_sanctions_during_the_Russo-Ukrainian_war", "https://en.wikipedia.org/wiki/Euroclear"],
+      context: "Setelah invasi ke Ukraina, Amerika, Uni Eropa, Inggris, dan Jepang membekukan sekitar 300 miliar dolar cadangan devisa bank sentral Rusia yang disimpan di luar negeri. Bagi banyak negara, ini peringatan bahwa cadangan dalam dolar dan euro bisa dibekukan kapan saja.",
+      facts: [
+        "Sebagian besar tersimpan di lembaga kliring Euroclear di Belgia.",
+        "Sejumlah bank Rusia juga diputus dari jaringan SWIFT.",
+        "Keuntungan dari aset beku itu kemudian dipakai untuk membantu Ukraina."
+      ],
+      effects: [
+        ["Harga emas menembus 4.000 dolar", "Bank-bank sentral, terutama Tiongkok, memborong emas yang tak bisa dibekukan negara lain."],
+        ["Indonesia bergabung dengan BRICS", "Gagasan berdagang di luar dolar mendapat dorongan setelah cadangan Rusia dibekukan."]
+      ]
+    },
+    {
+      title: "ETF Bitcoin disetujui di Amerika", region: "amerika", field: "ekonomi",
+      date: "2024-01-10", sources: ["https://www.sec.gov/news/statement/gensler-statement-spot-bitcoin-011023", "https://en.wikipedia.org/wiki/Bitcoin"],
+      context: "Setelah bertahun-tahun menolak, regulator pasar modal Amerika (SEC) menyetujui sebelas ETF bitcoin, termasuk milik BlackRock dan Fidelity. Bitcoin, yang lahir sebagai uang 'tanpa bank', kini bisa dibeli lewat rekening saham biasa.",
+      facts: [
+        "Persetujuan datang setelah Grayscale menang di pengadilan banding melawan SEC tahun 2023.",
+        "ETF bitcoin BlackRock menjadi salah satu ETF dengan dana masuk tercepat dalam sejarah.",
+        "Harga bitcoin menembus 100 ribu dolar pada Desember 2024."
+      ],
+      effects: [
+        ["UU GENIUS mengatur stablecoin", "Kripto makin masuk arus utama, dan Washington mulai membuat aturan khusus."]
+      ]
+    },
+    {
+      title: "Bank emas Pegadaian dan BSI diresmikan", region: "indonesia", field: "ekonomi",
+      date: "2025-02-26", sources: ["https://www.thejakartapost.com/business/2025/02/26/prabowo-inaugurates-indonesias-first-bullion-bank.html"],
+      who: ["Prabowo Subianto"],
+      context: "Indonesia menambang banyak emas, tapi sebagian besar disimpan dan diperdagangkan di luar negeri, terutama Singapura. Prabowo meresmikan layanan bank emas Pegadaian dan BSI: masyarakat dan perusahaan bisa menabung, menitipkan, dan meminjam dalam emas di dalam negeri.",
+      facts: [
+        "Diresmikan di The Gade Tower, Jakarta.",
+        "Pemerintah memproyeksikan tambahan PDB sekitar Rp245 triliun.",
+        "Dasar hukumnya UU P2SK 2023 yang membuka izin kegiatan usaha bulion."
+      ]
+    },
+    {
+      title: "UU GENIUS mengatur stablecoin", region: "amerika", field: "ekonomi",
+      date: "2025-07-18", sources: ["https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-signs-genius-act/", "https://en.wikipedia.org/wiki/GENIUS_Act"],
+      context: "Trump meneken undang-undang pertama Amerika tentang stablecoin, token kripto yang nilainya dipatok ke dolar. Penerbitnya wajib menyimpan cadangan penuh dalam dolar tunai atau surat utang pemerintah AS jangka pendek.",
+      facts: [
+        "Lolos di DPR Amerika dengan 308 suara banding 122.",
+        "Penerbit stablecoin menjadi pembeli besar surat utang AS, memperluas jangkauan dolar ke dunia digital.",
+        "Pemegang stablecoin didahulukan bila penerbitnya bangkrut."
+      ]
+    },
+    {
+      title: "Demo Agustus 2025", region: "indonesia", field: "politik",
+      date: "2025-08-25", end: "2025-09-01", sources: ["https://www.detik.com/jabar/berita/d-8088075/lini-masa-demo-agustus-2025-dari-joget-dpr-hingga-rumah-sahroni-dijarah", "https://kabar24.bisnis.com/read/20250910/15/1910010/menagih-janji-prabowo-dan-dpr-penuhi-178-tuntutan-rakyat-bakal-dikabulkan"],
+      context: "Kemarahan atas tunjangan perumahan anggota DPR sekitar Rp50 juta per bulan, di tengah PHK dan kenaikan pajak bumi di sejumlah daerah, meledak menjadi demonstrasi besar. Pengemudi ojek daring Affan Kurniawan tewas dilindas kendaraan taktis polisi pada 28 Agustus, dan kerusuhan menyebar ke banyak kota.",
+      facts: [
+        "Rumah beberapa anggota DPR, termasuk Ahmad Sahroni, serta rumah Menteri Keuangan Sri Mulyani dijarah.",
+        "Mahasiswa dan masyarakat sipil merumuskan '17+8 tuntutan rakyat'.",
+        "DPR mencabut tunjangan perumahan, dan Prabowo merombak kabinet."
+      ],
+      effects: [
+        ["Purbaya menggantikan Sri Mulyani", "Kemarahan publik membuat Prabowo merombak kabinet, termasuk mengganti menteri keuangan."]
+      ]
+    },
+    {
+      title: "Purbaya menggantikan Sri Mulyani", region: "indonesia", field: "politik",
+      date: "2025-09-08", sources: ["https://en.wikipedia.org/wiki/Purbaya_Yudhi_Sadewa", "https://en.wikipedia.org/wiki/Sri_Mulyani"],
+      who: ["Prabowo Subianto"],
+      context: "Sri Mulyani, menteri keuangan di era SBY, Jokowi, dan Prabowo, dicopot setelah demo Agustus. Penggantinya, ekonom Purbaya Yudhi Sadewa yang sebelumnya memimpin LPS, menjanjikan pertumbuhan lebih cepat lewat belanja dan likuiditas.",
+      facts: [
+        "Sri Mulyani pertama menjadi menteri keuangan tahun 2005 dan pernah menjadi direktur pelaksana Bank Dunia (2010–2016).",
+        "Komentar awal Purbaya bahwa '17+8 tuntutan' hanya suara sebagian kecil rakyat menuai kritik, dan ia meminta maaf.",
+        "IHSG dan rupiah sempat melemah saat pergantian diumumkan."
+      ],
+      effects: [
+        ["Penempatan dana Rp200 triliun di bank Himbara", "Kebijakan besar pertama Purbaya: memindahkan kas negara yang menganggur di BI ke bank-bank BUMN."]
+      ]
+    },
+    {
+      title: "Penempatan dana Rp200 triliun di bank Himbara", region: "indonesia", field: "ekonomi",
+      date: "2025-09-12", sources: ["https://finance.detik.com/moneter/d-8113222/purbaya-guyur-bank-rp-200-t-tak-ada-perang-bunga", "https://ekonomi.bisnis.com/read/20250917/9/1912288/penempatan-dana-negara-ke-himbara-kebijakan-baru-rasa-lama"],
+      context: "Purbaya menilai uang negara terlalu banyak mengendap di Bank Indonesia sementara kredit seret. Rp200 triliun dari Saldo Anggaran Lebih dipindahkan ke lima bank BUMN dengan harapan disalurkan sebagai kredit ke sektor riil.",
+      facts: [
+        "Mandiri, BRI, dan BNI masing-masing mendapat Rp55 triliun, BTN Rp25 triliun, dan BSI Rp10 triliun.",
+        "Bank dilarang memakai dana itu untuk membeli dolar.",
+        "Pengkritik menilai kebijakan ini mirip langkah lama dan hasilnya bergantung pada permintaan kredit."
+      ]
+    },
+    {
+      title: "Harga emas menembus 4.000 dolar", region: "dunia", field: "ekonomi",
+      date: "2025-10-08", sources: ["https://www.gold.org/goldhub/gold-focus/2025/10/gold-hits-us4000oz-trend-or-turning-point", "https://www.rte.ie/news/business/2025/1008/1537404-gold-breaks-4-000-milestone-for-first-time-in-record-run"],
+      context: "Harga emas berlipat dua dalam dua tahun, didorong pembelian bank sentral, dolar yang melemah, harapan suku bunga turun, dan ketidakpastian perang dagang.",
+      facts: [
+        "Bank sentral Tiongkok menambah emas 11 bulan berturut-turut sampai September 2025.",
+        "Bank sentral dan dana negara diperkirakan membeli 400–500 ton emas setahun.",
+        "Di Indonesia, harga emas Antam ikut mencetak rekor."
+      ]
     }
   ],
 
   places: {
+    "Kubilai Khan lahir": [47.9, 106.9, "Mongolia"],
+    "Kubilai Khan wafat": [39.9, 116.4, "Khanbaliq (Beijing)"],
+    "Mayer Amschel Rothschild lahir": [50.11, 8.68, "Frankfurt"],
+    "Mayer Amschel Rothschild wafat": [50.11, 8.68, "Frankfurt"],
+    "Nathan Mayer Rothschild lahir": [50.11, 8.68, "Frankfurt"],
+    "Nathan Mayer Rothschild wafat": [50.11, 8.68, "Frankfurt"],
+    "J. P. Morgan lahir": [41.76, -72.67, "Hartford"],
+    "J. P. Morgan wafat": [41.9, 12.5, "Roma"],
+    "Nathaniel Rothschild lahir": [51.51, -0.13, "London"],
+    "Koin pertama dicetak di Lydia": [38.49, 28.04, "Sardis, Turki"],
+    "Uang kertas jiaozi di Tiongkok": [30.66, 104.06, "Chengdu"],
+    "Kubilai Khan menerbitkan uang kertas chao": [39.9, 116.4, "Khanbaliq (Beijing)"],
+    "Marco Polo singgah di Sumatra": [5.24, 97.05, "Samudra Pasai, Aceh"],
+    "Dinasti Ming berdiri": [32.06, 118.8, "Nanjing"],
+    "Ekspedisi Cheng Ho": [-6.996, 110.398, "Sam Poo Kong, Semarang"],
+    "Bank Medici didirikan": [43.77, 11.25, "Firenze"],
+    "Perak Potosí ditemukan": [-19.59, -65.75, "Potosí, Bolivia"],
+    "Galleon Manila mulai berlayar": [14.59, 120.97, "Manila"],
+    "Wisselbank Amsterdam didirikan": [52.373, 4.893, "Amsterdam"],
+    "Bank of England didirikan": [51.514, -0.088, "London"],
+    "Gelembung Mississippi John Law pecah": [48.866, 2.333, "Paris"],
+    "Duit tembaga VOC beredar di Hindia": [-6.13, 106.81, "Batavia"],
+    "Kemerdekaan Amerika Serikat": [39.949, -75.15, "Philadelphia"],
+    "Dolar Amerika lahir lewat Coinage Act": [39.95, -75.16, "Philadelphia"],
+    "Napoleon mendirikan Banque de France": [48.866, 2.333, "Paris"],
+    "Mayer Amschel Rothschild menjadi agen istana Hesse": [50.11, 8.68, "Frankfurt"],
+    "Nathan Rothschild membiayai pasukan Wellington": [51.512, -0.091, "New Court, London"],
+    "Inggris menerapkan standar emas": [51.514, -0.088, "London"],
+    "Mitos Rothschild dan Waterloo lahir": [48.866, 2.333, "Paris"],
+    "Javasche Bank didirikan": [-6.137, 106.813, "Museum Bank Indonesia, Jakarta"],
+    "Jardine Matheson didirikan": [23.13, 113.26, "Kanton (Guangzhou)"],
+    "Greenback dicetak untuk Perang Saudara Amerika": [38.897, -77.036, "Washington"],
+    "Perang Prancis–Prusia": [49.7, 4.94, "Sedan"],
+    "Jerman beralih ke standar emas": [52.52, 13.4, "Berlin"],
+    "Rio Tinto didirikan": [37.7, -6.59, "Minas de Riotinto, Spanyol"],
+    "Belanda dan Hindia beralih ke standar emas": [52.08, 4.31, "Den Haag"],
+    "Inggris membeli saham Terusan Suez dengan pinjaman Rothschild": [31.26, 32.3, "Port Said"],
+    "Rothschild masuk ke minyak Baku (Bnito)": [40.41, 49.87, "Baku"],
+    "Royal Dutch didirikan untuk minyak Sumatra": [4.03, 98.28, "Pangkalan Brandan"],
+    "Kapal tanker Murex melewati Suez": [1.29, 103.85, "Singapura"],
+    "Royal Dutch dan Shell bergabung": [52.08, 4.31, "Den Haag"],
+    "Cikal bakal BRI berdiri di Purwokerto": [-7.42, 109.23, "Purwokerto"],
+    "Panik 1907 dan J. P. Morgan": [40.749, -73.981, "Morgan Library, New York"],
+    "Fixing harga emas London dimulai": [51.512, -0.091, "New Court, London"],
+    "Inggris keluar dari standar emas": [51.514, -0.088, "London"],
+    "Belanda keluar dari standar emas": [52.08, 4.31, "Den Haag"],
+    "Uang pendudukan Jepang beredar": [-6.175, 106.827, "Jakarta"],
+    "BNI didirikan sebagai bank sentral Republik": [-7.8, 110.36, "Yogyakarta"],
+    "Nasionalisasi De Javasche Bank": [-6.137, 106.813, "Gedung DJB, Jakarta"],
+    "Shell menjual aset Indonesia ke Permina": [-1.27, 116.83, "Balikpapan"],
+    "Pertamina dibentuk": [-6.175, 106.827, "Jakarta"],
+    "Petrodolar: kesepakatan Amerika–Arab Saudi": [24.71, 46.68, "Riyadh"],
+    "Krisis utang Amerika Latin": [19.43, -99.13, "Mexico City"],
+    "Skandal valas Bank Duta": [-6.175, 106.827, "Jakarta"],
+    "Bank Mandiri didirikan": [-6.175, 106.827, "Jakarta"],
+    "Perseteruan Bakrie–Rothschild di Bumi plc": [51.514, -0.088, "London"],
+    "QRIS diluncurkan": [-6.175, 106.827, "Jakarta"],
+    "Kasus korupsi Asabri": [-6.175, 106.827, "Jakarta"],
+    "Aset bank sentral Rusia dibekukan": [50.85, 4.35, "Brussel"],
+    "ETF Bitcoin disetujui di Amerika": [38.897, -77.036, "Washington"],
+    "Bank emas Pegadaian dan BSI diresmikan": [-6.175, 106.827, "Jakarta"],
+    "UU GENIUS mengatur stablecoin": [38.897, -77.036, "Washington"],
+    "Demo Agustus 2025": [-6.21, 106.8, "Gedung DPR, Jakarta"],
+    "Purbaya menggantikan Sri Mulyani": [-6.175, 106.827, "Jakarta"],
+    "Penempatan dana Rp200 triliun di bank Himbara": [-6.175, 106.827, "Jakarta"],
+    "Harga emas menembus 4.000 dolar": [51.514, -0.088, "London"],
     "Sukarno lahir": [-7.257, 112.752, "Surabaya"],
     "Sukarno wafat": [-6.2, 106.83, "Jakarta"],
     "Mohammad Hatta lahir": [-0.305, 100.369, "Bukittinggi"],
@@ -4368,20 +5247,26 @@ window.TIMELINE = {
   },
 
   collections: [
+    { title: "Sejarah uang", desc: "Dari koin pertama di Lydia, uang kertas Tiongkok, perak dunia, bank sentral, standar emas, sampai bitcoin, QRIS, dan emas 4.000 dolar.",
+      events: ["Koin pertama dicetak di Lydia", "Uang kertas jiaozi di Tiongkok", "Kubilai Khan menerbitkan uang kertas chao", "Dinasti Ming berdiri", "Bank Medici didirikan", "Perak Potosí ditemukan", "Galleon Manila mulai berlayar", "Wisselbank Amsterdam didirikan", "Gelembung tulip pecah di Belanda", "Bank of England didirikan", "Gelembung Mississippi John Law pecah", "Gelembung South Sea pecah", "Duit tembaga VOC beredar di Hindia", "Kemerdekaan Amerika Serikat", "Revolusi Prancis", "Dolar Amerika lahir lewat Coinage Act", "Napoleon mendirikan Banque de France", "Inggris menerapkan standar emas", "Javasche Bank didirikan", "Greenback dicetak untuk Perang Saudara Amerika", "Jerman beralih ke standar emas", "Belanda dan Hindia beralih ke standar emas", "Panik 1907 dan J. P. Morgan", "Bank sentral Amerika (The Fed) dibentuk", "Fixing harga emas London dimulai", "Hiperinflasi Jerman", "Inggris keluar dari standar emas", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "Konferensi Bretton Woods", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "Sanering uang 1959", "Redenominasi rupiah 1965", "Nixon menghentikan konversi dolar ke emas", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Volcker menaikkan suku bunga", "Krisis utang Amerika Latin", "Euro diluncurkan", "Bitcoin lahir", "QRIS diluncurkan", "Aset bank sentral Rusia dibekukan", "ETF Bitcoin disetujui di Amerika", "Bank emas Pegadaian dan BSI diresmikan", "UU GENIUS mengatur stablecoin", "Harga emas menembus 4.000 dolar"] },
+    { title: "Rothschild, minyak, dan Shell", desc: "Fakta, bukan mitos: dari ghetto Frankfurt, keuangan perang melawan Napoleon, saham Suez, minyak Baku dan Sumatra, sampai kongsi dengan Bakrie.",
+      events: ["Mayer Amschel Rothschild menjadi agen istana Hesse", "Kemerdekaan Amerika Serikat", "Nathan Rothschild membiayai pasukan Wellington", "Pertempuran Waterloo", "Inggris menerapkan standar emas", "Mitos Rothschild dan Waterloo lahir", "Terusan Suez dibuka", "Perang Prancis–Prusia", "Inggris membeli saham Terusan Suez dengan pinjaman Rothschild", "Standard Oil didirikan", "Rothschild masuk ke minyak Baku (Bnito)", "Sumur minyak Telaga Said", "Royal Dutch didirikan untuk minyak Sumatra", "Kapal tanker Murex melewati Suez", "Royal Dutch dan Shell bergabung", "Standard Oil dipecah", "Fixing harga emas London dimulai", "Embargo minyak Amerika terhadap Jepang", "Nasionalisasi perusahaan Belanda", "Shell menjual aset Indonesia ke Permina", "Pertamina dibentuk", "Krisis utang Pertamina", "Bakrie dan Rothschild membentuk Bumi plc", "Perseteruan Bakrie–Rothschild di Bumi plc"] },
+    { title: "Bank-bank Indonesia", desc: "Dari duit tembaga VOC dan Javasche Bank sampai BLBI, Mandiri, QRIS, bank emas, dan Rp200 triliun di bank BUMN.",
+      events: ["Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Belanda dan Hindia beralih ke standar emas", "Cikal bakal BRI berdiri di Purwokerto", "Uang pendudukan Jepang beredar", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "BCA berdiri", "Paket Oktober 1988 (Pakto 88)", "Skandal valas Bank Duta", "Bank Summa dilikuidasi", "Skandal Bapindo (Eddy Tansil)", "16 bank dilikuidasi", "Bank Indonesia mengucurkan BLBI", "Bank Mandiri didirikan", "Obligasi rekap perbankan diterbitkan", "Bank Indonesia menjadi independen", "LPS mulai menjamin simpanan", "Bank Century diselamatkan", "OJK dibentuk", "QRIS diluncurkan", "Bank emas Pegadaian dan BSI diresmikan", "Purbaya menggantikan Sri Mulyani", "Penempatan dana Rp200 triliun di bank Himbara"] },
     { title: "Perang dan dompet negara", desc: "Bagaimana perang mengosongkan kas, memicu inflasi, embargo, dan kebijakan baru: dari Perang Candu sampai Gaza.",
-      events: ["Perang Candu Pertama", "Pemberontakan Taiping", "Kian Gwan didirikan", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Perang Aceh", "Politik Etis", "Perang Dunia I pecah", "Perjanjian Versailles", "Hiperinflasi Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Agresi Militer Belanda I", "Agresi Militer Belanda II", "Marshall Plan", "Konferensi Meja Bundar", "Perang Korea", "Kudeta Park Chung-hee dan lahirnya chaebol", "Pemberontakan PRRI/Permesta", "Operasi Trikora", "Konfrontasi Indonesia–Malaysia", "Redenominasi rupiah 1965", "Perang Vietnam", "Nixon menghentikan konversi dolar ke emas", "IGGI dibentuk", "Perang Yom Kippur", "Embargo minyak 1973", "Revolusi Iran dan guncangan minyak kedua", "Perang Teluk", "India membuka ekonominya", "Perang Kongo Kedua", "Hiperinflasi Zimbabwe", "Invasi Amerika ke Irak", "Harga BBM naik 2005 dan BLT", "Rusia menginvasi Ukraina", "Larangan ekspor minyak goreng dan CPO", "Harga BBM subsidi naik 2022", "The Fed menaikkan bunga tercepat dalam 40 tahun", "Perang Israel–Hamas pecah", "Gelombang boikot produk terafiliasi Israel"] },
+      events: ["Kemerdekaan Amerika Serikat", "Nathan Rothschild membiayai pasukan Wellington", "Greenback dicetak untuk Perang Saudara Amerika", "Perang Prancis–Prusia", "Aset bank sentral Rusia dibekukan", "Perang Candu Pertama", "Pemberontakan Taiping", "Kian Gwan didirikan", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Perang Aceh", "Politik Etis", "Perang Dunia I pecah", "Perjanjian Versailles", "Hiperinflasi Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Agresi Militer Belanda I", "Agresi Militer Belanda II", "Marshall Plan", "Konferensi Meja Bundar", "Perang Korea", "Kudeta Park Chung-hee dan lahirnya chaebol", "Pemberontakan PRRI/Permesta", "Operasi Trikora", "Konfrontasi Indonesia–Malaysia", "Redenominasi rupiah 1965", "Perang Vietnam", "Nixon menghentikan konversi dolar ke emas", "IGGI dibentuk", "Perang Yom Kippur", "Embargo minyak 1973", "Revolusi Iran dan guncangan minyak kedua", "Perang Teluk", "India membuka ekonominya", "Perang Kongo Kedua", "Hiperinflasi Zimbabwe", "Invasi Amerika ke Irak", "Harga BBM naik 2005 dan BLT", "Rusia menginvasi Ukraina", "Larangan ekspor minyak goreng dan CPO", "Harga BBM subsidi naik 2022", "The Fed menaikkan bunga tercepat dalam 40 tahun", "Perang Israel–Hamas pecah", "Gelombang boikot produk terafiliasi Israel"] },
     { title: "Insentif dan kebijakan", desc: "Kebijakan yang mengubah perilaku pengusaha: monopoli, lisensi, deregulasi, larangan ekspor, potongan pajak, dan akibatnya bertahun-tahun kemudian.",
       events: ["Tanam Paksa (Cultuurstelsel) dimulai", "Undang-Undang Agraria 1870", "Koeli Ordonnantie dan poenale sanctie", "Program Benteng", "PP 10/1959 melarang pedagang asing di desa", "UU Penanaman Modal Asing 1967", "IGGI dibentuk", "Pelita I dimulai", "Devaluasi Kenop 15", "Paket Juni 1983 (Pakjun 83)", "Paket Oktober 1988 (Pakto 88)", "Gebrakan Sumarlin: uang ketat 1991", "Mobil nasional Timor", "WTO memutus sengketa mobil nasional", "Bank Indonesia mengucurkan BLBI", "Obligasi rekap perbankan diterbitkan", "LPS mulai menjamin simpanan", "Harga BBM naik 2005 dan BLT", "UU Minerba 2009", "Larangan ekspor mineral mentah 2014", "Tax amnesty Indonesia", "Mandatori biodiesel B30", "Larangan ekspor bijih nikel", "UU Cipta Kerja disahkan", "Larangan ekspor minyak goreng dan CPO", "Insentif PPN mobil listrik", "Pabrik sel baterai Hyundai–LG diresmikan", "UU P2SK disahkan", "PIK 2 Tropical Coastland jadi Proyek Strategis Nasional", "Danantara diluncurkan", "Program Makan Bergizi Gratis dimulai", "PPN 12 persen untuk barang mewah"] },
     { title: "Konflik daerah dan kekayaan alam", desc: "Aceh, Papua, Timor Timur, dan PRRI: ketika hasil bumi dan cara membaginya memicu perang dan perjanjian.",
       events: ["Perang Aceh", "Pemberontakan PRRI/Permesta", "Operasi Trikora", "Perjanjian New York", "Kontrak Karya Freeport", "Pepera di Papua", "Gas Arun ditemukan", "GAM dideklarasikan", "Operasi Seroja (invasi Timor Timur)", "Soeharto membubarkan IGGI", "Referendum Timor Timur", "Otonomi daerah berlaku", "Tsunami Aceh", "Perjanjian damai Helsinki", "UU Minerba 2009", "Indonesia ambil alih 51% saham Freeport", "Kasus korupsi tata niaga timah"] },
     { title: "Dari kongsi dagang ke merdeka", desc: "Rantai panjang dari Revolusi Prancis, Daendels, tanam paksa, dan Perang Dunia sampai proklamasi dan pengakuan kedaulatan.",
-      events: ["Perang Candu Pertama", "Pemberontakan Taiping", "Terusan Suez dibuka", "Perang Aceh", "Koeli Ordonnantie dan poenale sanctie", "Agresi Militer Belanda I", "Agresi Militer Belanda II", "VOC didirikan", "Revolusi Prancis", "VOC bangkrut dan dibubarkan", "Daendels menjadi Gubernur Jenderal Hindia Belanda", "Inggris merebut Jawa", "Pertempuran Waterloo", "Hindia Belanda dikembalikan ke Belanda", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Undang-Undang Agraria 1870", "Sumur minyak Telaga Said", "Politik Etis", "Budi Utomo didirikan", "Sumpah Pemuda", "Malaise melanda Hindia Belanda", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Proklamasi Kemerdekaan Indonesia", "Oeang Republik Indonesia (ORI) diterbitkan", "Konferensi Meja Bundar"] },
+      events: ["Marco Polo singgah di Sumatra", "Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Jardine Matheson didirikan", "Cikal bakal BRI berdiri di Purwokerto", "Royal Dutch didirikan untuk minyak Sumatra", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "BNI didirikan sebagai bank sentral Republik", "Perang Candu Pertama", "Pemberontakan Taiping", "Terusan Suez dibuka", "Perang Aceh", "Koeli Ordonnantie dan poenale sanctie", "Agresi Militer Belanda I", "Agresi Militer Belanda II", "VOC didirikan", "Revolusi Prancis", "VOC bangkrut dan dibubarkan", "Daendels menjadi Gubernur Jenderal Hindia Belanda", "Inggris merebut Jawa", "Pertempuran Waterloo", "Hindia Belanda dikembalikan ke Belanda", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Undang-Undang Agraria 1870", "Sumur minyak Telaga Said", "Politik Etis", "Budi Utomo didirikan", "Sumpah Pemuda", "Malaise melanda Hindia Belanda", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Proklamasi Kemerdekaan Indonesia", "Oeang Republik Indonesia (ORI) diterbitkan", "Konferensi Meja Bundar"] },
     { title: "Dua perang dunia dan minyak", desc: "Bagaimana Versailles, Depresi Besar, dan perebutan minyak menyeret dunia, dan Hindia Belanda, ke dalam perang.",
       people: ["John D. Rockefeller Sr.", "Adolf Hitler"],
-      events: ["Standard Oil didirikan", "Sumur minyak Telaga Said", "Standard Oil dipecah", "Perang Dunia I pecah", "Revolusi Bolshevik di Rusia", "Perjanjian Versailles", "Hiperinflasi Jerman", "Crash Wall Street dan awal Depresi Besar", "Hitler menjadi Kanselir Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Serangan Pearl Harbor", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Konferensi Bretton Woods", "Marshall Plan"] },
+      events: ["Royal Dutch dan Shell bergabung", "Inggris keluar dari standar emas", "Standard Oil didirikan", "Sumur minyak Telaga Said", "Standard Oil dipecah", "Perang Dunia I pecah", "Revolusi Bolshevik di Rusia", "Perjanjian Versailles", "Hiperinflasi Jerman", "Crash Wall Street dan awal Depresi Besar", "Hitler menjadi Kanselir Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Serangan Pearl Harbor", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Konferensi Bretton Woods", "Marshall Plan"] },
     { title: "Reformasi dan sesudahnya", desc: "Dari peluru di Trisakti sampai pemilu langsung, KPK, otonomi daerah, dan tiga presiden pilihan rakyat.",
       people: ["Prabowo Subianto", "Hashim Djojohadikusumo"],
-      events: ["Tragedi Trisakti", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Pemilu 1999", "Bank Indonesia menjadi independen", "Otonomi daerah berlaku", "KPK dibentuk", "Bom Bali", "SBY dilantik, presiden pilihan langsung pertama", "Tsunami Aceh", "Partai Gerindra didirikan", "Jokowi dilantik menjadi presiden", "UU Cipta Kerja disahkan", "UU Ibu Kota Negara disahkan", "Prabowo dilantik menjadi presiden", "Program Makan Bergizi Gratis dimulai", "Danantara diluncurkan"] },
+      events: ["Demo Agustus 2025", "Purbaya menggantikan Sri Mulyani", "Tragedi Trisakti", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Pemilu 1999", "Bank Indonesia menjadi independen", "Otonomi daerah berlaku", "KPK dibentuk", "Bom Bali", "SBY dilantik, presiden pilihan langsung pertama", "Tsunami Aceh", "Partai Gerindra didirikan", "Jokowi dilantik menjadi presiden", "UU Cipta Kerja disahkan", "UU Ibu Kota Negara disahkan", "Prabowo dilantik menjadi presiden", "Program Makan Bergizi Gratis dimulai", "Danantara diluncurkan"] },
     { title: "Hilirisasi, Tiongkok, dan komoditas", desc: "Batu bara, nikel, sawit: bagaimana permintaan Tiongkok dan larangan ekspor mengubah peta kekayaan Indonesia.",
       people: ["Low Tuck Kwong", "Prajogo Pangestu", "Garibaldi Thohir"],
       events: ["UU Minerba 2009", "Mandatori biodiesel B30", "Insentif PPN mobil listrik", "Pabrik sel baterai Hyundai–LG diresmikan", "Tiongkok menerapkan 'tiga garis merah'", "Deng Xiaoping membuka ekonomi Tiongkok", "Tiongkok masuk WTO", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bayan Resources melantai di bursa", "Tiongkok menyalip Jepang", "Tiongkok meluncurkan Belt and Road", "Larangan ekspor mineral mentah 2014", "Smelter nikel Morowali diresmikan", "Larangan ekspor bijih nikel", "Larangan ekspor batu bara sebulan", "Larangan ekspor minyak goreng dan CPO", "Kereta Cepat Whoosh diresmikan", "Prajogo Pangestu jadi orang terkaya Indonesia", "Haji Isam membeli 30% saham Bayan"] },
@@ -4390,17 +5275,17 @@ window.TIMELINE = {
       events: ["VOC didirikan", "VOC bangkrut dan dibubarkan", "Krisis utang Pertamina", "Paket Oktober 1988 (Pakto 88)", "16 bank dilikuidasi", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Mobil nasional Timor", "Peristiwa Malari", "Runtuhnya Uni Soviet", "KTT G20 Bali", "Rusia menginvasi Ukraina", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bank Century diselamatkan", "Djarum membeli BCA", "Sjamsul Nursalim jadi tersangka BLBI", "Indonesia ambil alih 51% saham Freeport", "Sritex dinyatakan pailit", "Danantara diluncurkan", "Bursa Efek Jakarta diaktifkan kembali"] },
     { title: "Orde Baru", desc: "Dari malam 30 September sampai lengsernya Soeharto, dan orang-orang di sekitarnya.",
       people: ["Soeharto", "Prabowo Subianto", "Sudono Salim"],
-      events: ["IGGI dibentuk", "Operasi Seroja (invasi Timor Timur)", "Gebrakan Sumarlin: uang ketat 1991", "Soeharto membubarkan IGGI", "Gerakan 30 September (G30S/PKI)", "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden", "UU Penanaman Modal Asing 1967", "Soeharto dilantik sebagai Presiden penuh", "Pelita I dimulai", "Peristiwa Malari", "Indonesia swasembada beras", "Bob Hasan menjadi menteri", "Tragedi Trisakti", "Soeharto lengser"] },
+      events: ["Shell menjual aset Indonesia ke Permina", "Pertamina dibentuk", "Skandal valas Bank Duta", "IGGI dibentuk", "Operasi Seroja (invasi Timor Timur)", "Gebrakan Sumarlin: uang ketat 1991", "Soeharto membubarkan IGGI", "Gerakan 30 September (G30S/PKI)", "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden", "UU Penanaman Modal Asing 1967", "Soeharto dilantik sebagai Presiden penuh", "Pelita I dimulai", "Peristiwa Malari", "Indonesia swasembada beras", "Bob Hasan menjadi menteri", "Tragedi Trisakti", "Soeharto lengser"] },
     { title: "Taipan Indonesia", desc: "Dari VOC dan raja gula sampai unicorn: para pendiri dan pewaris kerajaan bisnis terbesar di Indonesia.",
       match: { field: "bisnis", region: "indonesia" } },
     { title: "Penakluk dunia", desc: "Empat orang yang membangun kekaisaran raksasa lewat perang.",
       people: ["Alexander Agung", "Julius Caesar", "Genghis Khan", "Napoleon Bonaparte"],
-      events: ["Pertempuran Gaugamela", "Caesar menyeberangi Sungai Rubicon", "Augustus menjadi kaisar pertama Romawi", "Temujin dinobatkan menjadi Genghis Khan", "Pasukan Mongol menyerbu Jawa", "Berdirinya Majapahit", "Revolusi Prancis", "Pertempuran Waterloo"] },
+      events: ["Kubilai Khan menerbitkan uang kertas chao", "Pertempuran Gaugamela", "Caesar menyeberangi Sungai Rubicon", "Augustus menjadi kaisar pertama Romawi", "Temujin dinobatkan menjadi Genghis Khan", "Pasukan Mongol menyerbu Jawa", "Berdirinya Majapahit", "Revolusi Prancis", "Pertempuran Waterloo"] },
     { title: "Asia abad ke-20", desc: "Pemimpin yang membentuk Asia modern, dari Beijing sampai Singapura.",
       people: ["Mao Zedong", "Lee Kuan Yew", "Soeharto"],
       events: ["Republik Rakyat Tiongkok berdiri", "Perang Korea", "Konferensi Asia-Afrika di Bandung", "Lompatan Jauh ke Depan", "Economic Development Board Singapura dibentuk", "Singapura merdeka", "Konfrontasi Indonesia–Malaysia", "Revolusi Kebudayaan", "Temasek didirikan", "Deng Xiaoping membuka ekonomi Tiongkok", "Pelita I dimulai", "Indonesia swasembada beras"] },
     { title: "Krisis, skandal, dan BLBI", desc: "Bank ambruk, utang raksasa, buronan, dan bencana: sisi gelap para konglomerat.",
-      events: ["Gebrakan Sumarlin: uang ketat 1991", "Bank Indonesia mengucurkan BLBI", "Obligasi rekap perbankan diterbitkan", "WTO memutus sengketa mobil nasional", "Jiwasraya gagal bayar polis", "UU P2SK disahkan", "Kasus korupsi tata niaga timah", "Bank Summa dilikuidasi", "Skandal Bapindo (Eddy Tansil)", "Eddy Tansil kabur dari LP Cipinang", "Kerusuhan Mei 1998 dan BCA diambil alih negara",
+      events: ["Skandal valas Bank Duta", "Bank Mandiri didirikan", "Kasus korupsi Asabri", "Perseteruan Bakrie–Rothschild di Bumi plc", "Gebrakan Sumarlin: uang ketat 1991", "Bank Indonesia mengucurkan BLBI", "Obligasi rekap perbankan diterbitkan", "WTO memutus sengketa mobil nasional", "Jiwasraya gagal bayar polis", "UU P2SK disahkan", "Kasus korupsi tata niaga timah", "Bank Summa dilikuidasi", "Skandal Bapindo (Eddy Tansil)", "Eddy Tansil kabur dari LP Cipinang", "Kerusuhan Mei 1998 dan BCA diambil alih negara",
         "Asia Pulp & Paper berhenti membayar utang", "Semburan lumpur Lapindo", "Sjamsul Nursalim jadi tersangka BLBI", "Bos Texmaco ditangkap saat hendak kabur", "Soeharto lengser",
         "Krisis utang Pertamina", "16 bank dilikuidasi", "Skandal cessie Bank Bali", "Bank Century diselamatkan", "Suap perizinan Meikarta", "Djoko Tjandra ditangkap",
         "Vonis skandal Jiwasraya", "Sritex dinyatakan pailit", "Heboh pagar laut Tangerang", "Mobil nasional Timor", "VOC bangkrut dan dibubarkan"] },
@@ -4767,7 +5652,28 @@ window.TIMELINE = {
       name: "Keluarga Genghis Khan",
       tree: { ref: "Genghis Khan",
         children: [ { name: "Tolui", info: "putra bungsu",
-          children: [ { name: "Kubilai Khan", info: "Pendiri Dinasti Yuan; mengirim pasukan ke Jawa 1292–1293" } ] } ] }
+          children: [ { ref: "Kubilai Khan", info: "Pendiri Dinasti Yuan; mengirim pasukan ke Jawa 1292–1293" } ] } ] }
+    },
+    {
+      name: "Keluarga Rothschild",
+      tree: { ref: "Mayer Amschel Rothschild", spouse: { name: "Gutle Schnapper" },
+        children: [
+          { name: "Amschel Mayer von Rothschild", years: "1773–1855", info: "Cabang Frankfurt" },
+          { name: "Salomon Mayer von Rothschild", years: "1774–1855", info: "Cabang Wina" },
+          { ref: "Nathan Mayer Rothschild",
+            children: [ { name: "Lionel de Rothschild", years: "1808–1879", info: "Meminjamkan £4 juta untuk saham Suez (1875); anggota parlemen Yahudi pertama di Inggris",
+              children: [ { name: "Nathan 'Natty' Rothschild", years: "1840–1915", info: "Baron Rothschild pertama",
+                children: [ { name: "Charles Rothschild", years: "1877–1923", info: "Bankir dan ahli serangga",
+                  children: [ { name: "Victor Rothschild", years: "1910–1990", info: "Baron ke-3; ilmuwan dan penasihat pemerintah Inggris",
+                    children: [ { name: "Jacob Rothschild", years: "1936–2024", info: "Baron ke-4; pendiri RIT Capital Partners",
+                      children: [ { ref: "Nathaniel Rothschild" } ] } ] } ] } ] } ] } ] },
+          { name: "Carl Mayer von Rothschild", years: "1788–1855", info: "Cabang Napoli" },
+          { name: "James de Rothschild", years: "1792–1868", info: "Cabang Paris",
+            children: [ { name: "Alphonse de Rothschild", years: "1827–1905", info: "Membiayai minyak Baku (Bnito) dan pinjaman ganti rugi perang Prancis 1871" } ] } ] },
+      biz: { group: "Rothschild & Co", companies: [
+        { pt: "Rothschild & Co", info: "bank penasihat keuangan, Paris dan London" },
+        { pt: "Bnito", info: "minyak Baku, dijual ke Shell 1912", past: true },
+        { pt: "Bumi plc", info: "kongsi Nathaniel dengan Bakrie 2010–2013", past: true } ] }
     }
   ]
 };
