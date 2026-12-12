@@ -1038,6 +1038,7 @@ window.TIMELINE = {
   events: [
     {
       title: "Achilles dan Perang Troya", region: "eropa", field: "perang",
+      sources: ["https://en.wikipedia.org/wiki/Trojan_War"],
       effects: [["Pertempuran Gaugamela", "Aleksander mengidolakan Achilles dan membawa Iliad ke medan perang; ia ingin menjadi Achilles yang baru."]],
       context: "Perang Troya berada di batas antara mitos dan sejarah. Arkeologi menunjukkan kota Troya memang pernah dihancurkan sekitar abad ke-12 SM, di masa runtuhnya peradaban Zaman Perunggu di Mediterania timur.",
       date: "-1250", end: "-1180", approx: true,
@@ -1050,6 +1051,7 @@ window.TIMELINE = {
     },
     {
       title: "Berdirinya Majapahit", region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Majapahit"],
       context: "Majapahit lahir dari kekacauan setelah Singhasari runtuh dan Mongol menyerbu Jawa. Kerajaan ini kemudian menguasai jalur dagang rempah Nusantara dan sering dijadikan rujukan wilayah 'Indonesia' sebelum kolonialisme.",
       date: "1293-11-10",
       note: "Tanggal tradisional penobatan Raden Wijaya.",
@@ -1061,6 +1063,7 @@ window.TIMELINE = {
     },
     {
       title: "Singapura merdeka", region: "asia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Proclamation_of_Singapore"],
       effects: [["Temasek didirikan", "Negara kecil yang baru merdeka membangun perusahaan-perusahaan negara, lalu menyatukannya di Temasek."]],
       who: ["Lee Kuan Yew"],
       context: "Singapura bergabung dengan Malaysia untuk keamanan dan pasar, tapi bentrok soal politik ras dengan Kuala Lumpur. Terpaksa berdiri sendiri tanpa sumber daya alam, Singapura memilih jadi pusat dagang dan keuangan, kelak tujuan utama modal konglomerat Indonesia.",
@@ -1072,6 +1075,7 @@ window.TIMELINE = {
     },
     {
       title: "Gerakan 30 September (G30S/PKI)", region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/30_September_Movement"],
       who: ["Soeharto", "Sukarno"],
       effects: [["Supersemar", "Kekacauan setelah G30S melemahkan Sukarno dan menaikkan posisi Soeharto."]],
       context: "Di tengah persaingan tajam antara Angkatan Darat dan PKI, ekonomi yang hancur dan inflasi ratusan persen, enam jenderal dibunuh malam itu. Peristiwa ini berujung pembunuhan massal anggota dan simpatisan PKI dan naiknya Soeharto.",
@@ -1084,6 +1088,7 @@ window.TIMELINE = {
     },
     {
       title: "Supersemar", region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Supersemar"],
       who: ["Soeharto", "Sukarno"],
       effects: [["IGGI dibentuk", "Pemerintahan baru yang antikomunis cepat mendapat kepercayaan dan pinjaman negara Barat."], ["Soeharto dilantik sebagai Pejabat Presiden", "Wewenang dari Supersemar dipakai Soeharto untuk menyingkirkan lawan-lawan politiknya."], ["UU Penanaman Modal Asing 1967", "Pemerintahan baru berbalik membuka diri bagi modal Barat."]],
       context: "Setelah G30S, Sukarno masih presiden tapi kekuasaannya melemah. Surat perintah ini menjadi dasar Soeharto membubarkan PKI dan mengambil alih kendali pemerintahan secara bertahap.",
@@ -1096,6 +1101,7 @@ window.TIMELINE = {
     },
     {
       title: "Soeharto dilantik sebagai Pejabat Presiden", region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Transition_to_the_New_Order"],
       who: ["Soeharto"],
       effects: [["Soeharto dilantik sebagai Presiden penuh", "Setahun menjabat, MPRS mengukuhkannya sebagai presiden."]],
       context: "MPRS mencabut mandat Sukarno setelah pidato pertanggungjawabannya ditolak. Soeharto memimpin dengan dukungan militer dan para ekonom yang merancang pemulihan ekonomi.",
@@ -1106,6 +1112,7 @@ window.TIMELINE = {
     },
     {
       title: "Soeharto dilantik sebagai Presiden penuh", region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Suharto", "https://en.wikipedia.org/wiki/Transition_to_the_New_Order"],
       who: ["Soeharto"],
       effects: [["Pelita I dimulai", "Soeharto mulai menjalankan pembangunan terencana."]],
       context: "Setelah setahun sebagai pejabat presiden, Soeharto resmi berkuasa penuh. Inilah awal Orde Baru yang berlangsung 30 tahun, era tumbuhnya konglomerat yang dekat dengan kekuasaan.",
@@ -1116,6 +1123,7 @@ window.TIMELINE = {
     },
     {
       title: "Soeharto lengser", region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Fall_of_Suharto"],
       who: ["Soeharto", "B. J. Habibie"],
       effects: [["Referendum Timor Timur", "Habibie, pengganti Soeharto, membuka opsi yang tak terbayangkan di era sebelumnya."], ["Bob Hasan divonis korupsi", "Setelah Soeharto jatuh, kroni-kroninya mulai diadili."], ["Pemilu 1999", "Penggantinya, Habibie, mempercepat pemilu dan membebaskan pendirian partai."], ["Bank Indonesia menjadi independen", "Pemerintahan Habibie mengesahkan UU BI yang baru."]],
       context: "Krisis moneter, kenaikan harga BBM, penembakan mahasiswa Trisakti, dan kerusuhan Mei membuat dukungan terhadap Soeharto runtuh. Mundurnya Soeharto mengakhiri Orde Baru dan membuka era Reformasi.",
@@ -1167,6 +1175,7 @@ window.TIMELINE = {
     },
     {
       title: "BCA berdiri", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Bank_Central_Asia"],
       effects: [["Mochtar Riady memimpin BCA", "Salim merekrut bankir Mochtar Riady untuk membesarkan BCA."]],
       who: ["Sudono Salim"],
       context: "Di akhir 1950-an banyak bank kecil didirikan pengusaha Tionghoa untuk melayani komunitas dagangnya. BCA berawal dari usaha rajutan di Semarang, lalu dibesarkan Liem Sioe Liong di Jakarta menjadi bank swasta terbesar.",
@@ -1464,6 +1473,7 @@ window.TIMELINE = {
     },
     {
       title: "Mobil nasional Timor", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Timor_Putra_Nasional"],
       who: ["Soeharto"],
       effects: [["WTO memutus sengketa mobil nasional", "Fasilitas bebas pajak untuk satu merek digugat negara-negara produsen mobil."], ["Soeharto menandatangani kesepakatan IMF", "Fasilitas istimewa Timor menjadi salah satu monopoli yang wajib dicabut dalam kesepakatan IMF."]],
       context: "Soeharto ingin Indonesia punya mobil nasional, tapi proyeknya diberikan kepada putranya, Tommy, dengan pembebasan pajak. Jepang dan Amerika menggugat ke WTO, dan IMF mencabut fasilitas itu saat krisis.",
@@ -1516,6 +1526,7 @@ window.TIMELINE = {
     },
     {
       title: "Indonesia ambil alih 51% saham Freeport", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Grasberg_mine"],
       who: ["Joko Widodo"],
       context: "Selama puluhan tahun pemerintah hanya memegang saham kecil di tambang Grasberg. Lewat holding BUMN tambang, Inalum, negara akhirnya menjadi pemegang saham mayoritas.",
       date: "2018-12-21", note: "Tanggal belum dicek.",
@@ -6633,10 +6644,252 @@ window.TIMELINE = {
         "Obligasi khusus Credit Suisse senilai sekitar 17 miliar dolar dihapus, membuat pemegangnya marah.",
         "Penyelamatan bank besar pertama sejak krisis 2008."
       ]
+    },
+    {
+      title: "Konstantinopel jatuh ke Utsmaniyah", region: "eropa", field: "perang",
+      date: "1453-05-29", sources: ["https://en.wikipedia.org/wiki/Fall_of_Constantinople"],
+      context: "Sultan Mehmed II merebut Konstantinopel, ibu kota Bizantium, setelah mengepungnya 53 hari. Kesultanan Utsmaniyah kini menguasai simpul jalur darat dan laut antara Asia dan Eropa, termasuk jalur rempah yang lewat Laut Tengah bagian timur.",
+      facts: [
+        "Pengepungan dimulai 6 April 1453; meriam raksasa dipakai untuk menggempur tembok kota yang sudah bertahan seribu tahun.",
+        "Kota itu menjadi ibu kota Utsmaniyah dan kini bernama Istanbul.",
+        "Anggapan bahwa Utsmaniyah 'menutup' jalur rempah sering dibesar-besarkan: dagang tetap jalan, dan Portugis sudah menjelajahi pantai Afrika sejak awal 1400-an. Yang mendorong Eropa berlayar adalah mahalnya rempah setelah melewati banyak perantara."
+      ],
+      effects: [["Vasco da Gama tiba di India lewat laut", "Rempah yang mahal karena berlapis-lapis perantara mendorong Portugis mencari jalur laut sendiri ke Asia."]]
+    },
+    {
+      title: "Kolumbus tiba di Amerika", region: "amerika", field: "bisnis",
+      date: "1492-10-12", sources: ["https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"],
+      context: "Christopher Columbus, pelaut asal Genoa yang dibiayai Raja dan Ratu Spanyol, berlayar ke barat untuk mencari jalan pintas ke Asia dan pulau-pulau rempah. Ia malah mendarat di Kepulauan Bahama, benua yang belum dikenal orang Eropa.",
+      facts: [
+        "Ia berangkat dengan tiga kapal: Santa María, Pinta, dan Niña.",
+        "Penduduk asli disebutnya 'Indian' karena ia yakin sudah sampai di Hindia (Asia).",
+        "Pelayarannya membuka penjajahan Amerika dan pertukaran besar tanaman, hewan, dan penyakit antara dua belahan dunia."
+      ],
+      effects: [["Perak Potosí ditemukan", "Spanyol menguasai Amerika, lalu menemukan gunung perak yang mengubah uang dunia."]]
+    },
+    {
+      title: "Vasco da Gama tiba di India lewat laut", region: "asia", field: "bisnis",
+      date: "1498-05-20", sources: ["https://en.wikipedia.org/wiki/Vasco_da_Gama"],
+      context: "Armada Portugis pimpinan Vasco da Gama memutari Tanjung Harapan di ujung selatan Afrika, lalu menyeberangi Samudra Hindia sampai Kalikut (Kozhikode), India. Untuk pertama kalinya Eropa punya jalur laut langsung ke sumber lada dan rempah, tanpa perantara pedagang Arab dan Venesia.",
+      facts: [
+        "Dari Malindi di Kenya, armadanya dibantu pemandu setempat untuk menyeberangi Samudra Hindia.",
+        "Konon muatan rempah yang dibawa pulang bernilai berpuluh kali lipat biaya ekspedisinya.",
+        "Jalur ini membuka jalan Portugis ke Malaka dan Maluku."
+      ],
+      effects: [["Portugis merebut Malaka", "Setelah sampai di India, Portugis mengincar pelabuhan yang menguasai jalan ke pulau rempah."]]
+    },
+    {
+      title: "Portugis merebut Malaka", region: "asia", field: "perang",
+      date: "1511-08-15", sources: ["https://en.wikipedia.org/wiki/Capture_of_Malacca_(1511)"],
+      context: "Afonso de Albuquerque menaklukkan Malaka, pelabuhan yang menguasai Selat Malaka, jalur wajib kapal dagang antara Tiongkok dan India. Dari sini Portugis bisa menjangkau Maluku, satu-satunya penghasil cengkih dan pala di dunia saat itu.",
+      facts: [
+        "Sultan Mahmud Syah menyingkir; keturunannya kemudian mendirikan Kesultanan Johor.",
+        "Banyak pedagang Muslim pindah ke pelabuhan lain seperti Aceh, Johor, dan Banten, sehingga pelabuhan-pelabuhan itu ikut tumbuh.",
+        "Tak lama kemudian kapal Portugis pertama sampai di Banda dan Maluku."
+      ],
+      effects: [["Ekspedisi Magellan tiba di Maluku", "Spanyol tak mau kalah dan mencari jalur ke pulau rempah lewat barat."]]
+    },
+    {
+      title: "Ekspedisi Magellan tiba di Maluku", region: "indonesia", field: "bisnis",
+      date: "1521-11-08", sources: ["https://en.wikipedia.org/wiki/Magellan_expedition"],
+      context: "Dua kapal tersisa dari ekspedisi Spanyol yang dipimpin Ferdinand Magellan berlabuh di Tidore, setelah berlayar ke barat melewati ujung Amerika Selatan dan Samudra Pasifik. Mereka memborong cengkih, lalu satu kapal pulang ke Spanyol dan menjadi yang pertama mengelilingi bumi.",
+      facts: [
+        "Magellan sendiri tewas di Filipina pada April 1521; Juan Sebastián Elcano yang memimpin pulang.",
+        "Dari sekitar 270 awak yang berangkat pada 1519, hanya belasan yang tiba kembali di Spanyol pada 1522.",
+        "Muatan cengkih kapal Victoria cukup untuk menutup biaya seluruh ekspedisi."
+      ]
+    },
+    {
+      title: "Cornelis de Houtman tiba di Banten", region: "indonesia", field: "bisnis",
+      date: "1596-06", sources: ["https://en.wikipedia.org/wiki/Cornelis_de_Houtman"],
+      context: "Empat kapal Belanda pimpinan Cornelis de Houtman sampai di Banten setelah 14 bulan berlayar. Ekspedisinya kacau: banyak awak mati, ia bertengkar dengan penguasa setempat, dan muatannya sedikit. Tapi pelayaran ini membuktikan kapal Belanda bisa mencapai Nusantara tanpa lewat Portugis.",
+      facts: [
+        "Mereka lewat Selat Sunda atas saran Jan Huyghen van Linschoten, menghindari Selat Malaka yang dijaga Portugis.",
+        "Sultan Banten awalnya menyambut mereka dengan perjanjian persahabatan.",
+        "Dari sekitar 249 awak yang berangkat, hanya sekitar 87 yang pulang."
+      ],
+      effects: [["VOC didirikan", "Setelah ekspedisi ini banyak kongsi Belanda berlomba ke Asia sampai saling merugikan, lalu disatukan menjadi VOC."]]
+    },
+    {
+      title: "East India Company Inggris didirikan", region: "eropa", field: "bisnis",
+      date: "1600-12-31", sources: ["https://en.wikipedia.org/wiki/East_India_Company"],
+      context: "Ratu Elizabeth I memberi hak monopoli dagang ke Hindia Timur kepada sekelompok pedagang London. Kongsi ini kelak punya tentara sendiri, menguasai India, dan pada pertengahan 1700-an menangani sekitar separuh perdagangan dunia.",
+      facts: [
+        "Nama resminya 'Governor and Company of Merchants of London Trading into the East-Indies'.",
+        "Pada puncaknya pasukannya sekitar 260.000 orang, dua kali lipat tentara Inggris sendiri.",
+        "Di Nusantara ia kalah bersaing dengan VOC, lalu memusatkan diri di India."
+      ],
+      effects: [["Pertempuran Plassey", "Dari kongsi dagang, EIC berubah menjadi penguasa wilayah setelah menang di Bengal."]]
+    },
+    {
+      title: "Batavia didirikan di atas Jayakarta", region: "indonesia", field: "politik",
+      date: "1619-05-30", sources: ["https://en.wikipedia.org/wiki/Batavia,_Dutch_East_Indies", "https://en.wikipedia.org/wiki/Jan_Pieterszoon_Coen"],
+      context: "Jan Pieterszoon Coen merebut Jayakarta dan membakar sebagian besar kotanya, lalu membangun kota dan benteng baru bernama Batavia. Batavia menjadi pusat jaringan dagang VOC di Asia, kemudian ibu kota Hindia Belanda, dan kini Jakarta.",
+      facts: [
+        "Sebelumnya benteng Belanda sempat dikepung pasukan Jayakarta dan Inggris saat Coen pergi mencari bala bantuan.",
+        "Semboyan Coen yang terkenal: 'Dispereert niet', jangan putus asa.",
+        "Kota lama Batavia kini kawasan Kota Tua Jakarta."
+      ],
+      effects: [["Pembantaian Banda dan monopoli pala", "Dari Batavia, Coen melancarkan serangan untuk menguasai pala seutuhnya."]]
+    },
+    {
+      title: "Pembantaian Banda dan monopoli pala", region: "indonesia", field: "perang",
+      date: "1621", sources: ["https://en.wikipedia.org/wiki/Dutch_conquest_of_the_Banda_Islands"],
+      context: "Pala dan bunga pala saat itu hanya tumbuh di Kepulauan Banda. Karena orang Banda tetap berdagang dengan pihak lain, VOC di bawah Coen menyerbu. Penduduknya dibunuh, diusir, atau mati kelaparan, lalu kebun pala dikerjakan budak untuk pemilik kebun Belanda.",
+      facts: [
+        "Penduduk Banda diperkirakan menyusut dari sekitar 15.000 orang menjadi hanya sekitar seribu.",
+        "Ketegangan bermula sejak 1609, saat utusan VOC Pieter Willemsz Verhoeff dibunuh dalam perundingan.",
+        "Puluhan tetua Banda yang ditangkap dieksekusi oleh algojo Jepang sewaan VOC."
+      ],
+      effects: [["Perjanjian Breda: Pulau Run ditukar Manhattan", "Monopoli pala begitu berharga sampai Belanda memilih Pulau Run daripada koloninya di Amerika."]]
+    },
+    {
+      title: "Perjanjian Breda: Pulau Run ditukar Manhattan", region: "eropa", field: "politik",
+      date: "1667-07-31", sources: ["https://en.wikipedia.org/wiki/Treaty_of_Breda_(1667)"],
+      context: "Perang Inggris–Belanda Kedua diakhiri di kota Breda. Masing-masing memegang wilayah yang direbutnya: Belanda menguasai Pulau Run di Banda, kebun pala terakhir di luar kendalinya, dan Suriname, sementara Inggris memegang New Amsterdam, yang kemudian bernama New York.",
+      facts: [
+        "Saat itu pulau pala kecil di Banda dinilai jauh lebih berharga daripada Manhattan.",
+        "Dengan Run, Belanda memonopoli seluruh pala dunia.",
+        "Sering diceritakan sebagai 'tukar guling' Run dengan Manhattan, walau di atas kertas isinya saling mengakui wilayah yang sudah direbut."
+      ]
+    },
+    {
+      title: "Geger Pacinan di Batavia", region: "indonesia", field: "politik",
+      date: "1740-10-09", end: "1740-10-22", sources: ["https://en.wikipedia.org/wiki/1740_Batavia_massacre"],
+      context: "VOC dan sekutunya membantai warga Tionghoa Batavia selama hampir dua minggu; sedikitnya 10.000 orang tewas. Ketegangan memuncak karena penindasan, rencana deportasi, dan anjloknya harga gula yang membuat banyak buruh pabrik gula Tionghoa menganggur.",
+      facts: [
+        "Gubernur Jenderal Adriaan Valckenier kemudian ditangkap dan diadili.",
+        "Warga Tionghoa yang lolos bergabung dengan pasukan Jawa melawan VOC dalam perang yang berlangsung sampai 1743.",
+        "Setelahnya warga Tionghoa diwajibkan tinggal di kawasan khusus di luar tembok kota, cikal bakal Glodok."
+      ]
+    },
+    {
+      title: "Pertempuran Plassey", region: "asia", field: "perang",
+      date: "1757-06-23", sources: ["https://en.wikipedia.org/wiki/Battle_of_Plassey"],
+      context: "Pasukan East India Company pimpinan Robert Clive mengalahkan Nawab Bengal, Siraj-ud-Daulah, berkat pengkhianatan panglimanya, Mir Jafar. Kongsi dagang Inggris mulai berubah menjadi penguasa wilayah, dan kekayaan Bengal mengalir ke perusahaan.",
+      facts: [
+        "Mir Jafar diangkat menjadi nawab sebagai imbalan pengkhianatannya.",
+        "Pada 1765 EIC mendapat hak memungut pajak tanah Bengal.",
+        "Dalam seratus tahun berikutnya EIC menguasai sebagian besar India dan Burma."
+      ],
+      effects: [["Krisis kredit 1772", "Saham EIC melonjak karena kekayaan Bengal, lalu jadi bahan spekulasi."], ["Perang Candu Pertama", "Candu dari Bengal yang dikuasai EIC dijual ke Tiongkok sampai Tiongkok melawan."]]
+    },
+    {
+      title: "James Watt mematenkan mesin uap baru", region: "eropa", field: "bisnis",
+      date: "1769-01-05", sources: ["https://en.wikipedia.org/wiki/Watt_steam_engine"],
+      context: "Watt menambahkan ruang pengembun terpisah pada mesin uap sehingga batu bara yang dibutuhkan jauh lebih sedikit. Bersama pengusaha Matthew Boulton ia memproduksinya mulai 1775, dan mesin uap menjadi penggerak pabrik, tambang, kapal, dan kereta api: Revolusi Industri.",
+      facts: [
+        "Mesin Newcomen sebelumnya memanaskan dan mendinginkan silinder yang sama berulang-ulang, sehingga boros bahan bakar.",
+        "Butuh enam tahun dari 14 tahun masa paten sebelum mesinnya siap dijual.",
+        "Satuan daya 'watt' dinamai menurut namanya."
+      ]
+    },
+    {
+      title: "Krisis kredit 1772", region: "eropa", field: "ekonomi",
+      date: "1772-06", sources: ["https://en.wikipedia.org/wiki/British_credit_crisis_of_1772%E2%80%931773"],
+      context: "Bankir Alexander Fordyce rugi besar karena bertaruh harga saham East India Company akan turun, lalu kabur. Dalam dua minggu delapan bank di London tumbang, dan kepanikan menjalar ke Skotlandia dan Amsterdam.",
+      facts: [
+        "Fordyce rugi sekitar 300.000 pound dari taruhan saham EIC.",
+        "Bank Ayr di Skotlandia, yang meminjamkan dengan sangat longgar, ikut runtuh; Adam Smith kemudian membahasnya dalam The Wealth of Nations.",
+        "EIC sendiri hampir bangkrut dan ditolong pemerintah lewat Tea Act 1773."
+      ],
+      effects: [["Kemerdekaan Amerika Serikat", "Tea Act untuk menolong EIC memicu Boston Tea Party dan perlawanan koloni Amerika."], ["Adam Smith menerbitkan The Wealth of Nations", "Smith memakai runtuhnya Bank Ayr sebagai contoh bahaya kredit longgar."]]
+    },
+    {
+      title: "Kongsi Lanfang berdiri di Kalimantan Barat", region: "indonesia", field: "bisnis",
+      date: "1777", sources: ["https://en.wikipedia.org/wiki/Lanfang_Republic"],
+      context: "Luo Fangbo, perantau Hakka, menyatukan para penambang emas Tionghoa di wilayah Kesultanan Sambas ke dalam sebuah kongsi. Kongsi ini mengatur tambang, pajak, pengadilan, dan pertahanannya sendiri seperti negara kecil, sampai dihapus Belanda pada 1884.",
+      facts: [
+        "'Kongsi' berarti perkumpulan usaha bersama yang dimiliki anggotanya.",
+        "Penambang Tionghoa awalnya didatangkan sultan-sultan Melayu setempat untuk menggali emas.",
+        "Kadang disebut 'republik' pertama di Asia, walau sejarawan memperdebatkan sebutan itu."
+      ]
+    },
+    {
+      title: "Panik 1825 di London", region: "eropa", field: "ekonomi",
+      date: "1825-12", sources: ["https://en.wikipedia.org/wiki/Panic_of_1825"],
+      context: "Gelembung investasi di tambang dan obligasi negara-negara baru Amerika Latin pecah. Dua belas bank di Inggris tutup, dan Bank of England nyaris kehabisan emas sampai Banque de France mengirim bantuan.",
+      facts: [
+        "Disebut krisis ekonomi modern pertama yang bukan akibat perang atau bencana.",
+        "Salah satu negara yang obligasinya laku dijual, Poyais, ternyata fiktif, karangan penipu Gregor MacGregor.",
+        "Untuk meredam panik, Bank of England akhirnya meminjamkan uang dengan segala cara: contoh awal bank sentral sebagai penolong terakhir."
+      ]
+    },
+    {
+      title: "Panik 1837 di Amerika", region: "amerika", field: "ekonomi",
+      date: "1837-05-10", sources: ["https://en.wikipedia.org/wiki/Panic_of_1837"],
+      context: "Bank-bank di New York kehabisan emas dan perak, lalu berhenti menukar uang kertasnya. Spekulasi tanah, jatuhnya harga kapas, dan tidak adanya bank sentral, setelah Presiden Andrew Jackson menolak memperpanjang Second Bank of the United States, menyeret Amerika ke depresi sampai pertengahan 1840-an.",
+      facts: [
+        "Harga, laba, dan upah turun; banyak bank daerah bangkrut.",
+        "Uang kertas bank swasta yang tak bisa lagi ditukar logam mulia kehilangan nilainya.",
+        "Amerika baru punya bank sentral lagi pada 1913, yaitu The Fed."
+      ]
+    },
+    {
+      title: "Max Havelaar terbit", region: "indonesia", field: "politik",
+      date: "1860", sources: ["https://en.wikipedia.org/wiki/Max_Havelaar"],
+      context: "Eduard Douwes Dekker, mantan pejabat Belanda di Lebak, Banten, menulis novel dengan nama pena Multatuli tentang pemerasan rakyat Jawa oleh bupati dan pejabat kolonial di masa Tanam Paksa. Novel ini mengguncang Belanda dan menguatkan kritik terhadap sistem kolonial.",
+      facts: [
+        "Kalimat pembukanya terkenal: 'Aku makelar kopi, dan tinggal di Lauriergracht No. 37.'",
+        "Kisah Saijah dan Adinda di dalamnya menggambarkan penderitaan petani yang kerbaunya dirampas.",
+        "Pramoedya Ananta Toer menyebutnya 'buku yang membunuh kolonialisme'."
+      ],
+      effects: [["Undang-Undang Agraria 1870", "Kritik terhadap Tanam Paksa membuka jalan bagi perkebunan swasta."], ["Politik Etis", "Rasa bersalah yang dipupuk novel ini ikut melahirkan 'politik balas budi'."]]
+    },
+    {
+      title: "Bank Overend Gurney runtuh", region: "eropa", field: "ekonomi",
+      date: "1866-05-10", sources: ["https://en.wikipedia.org/wiki/Overend,_Gurney_and_Company"],
+      context: "Overend, Gurney and Company, dijuluki 'bank para bankir' London, berhenti membayar setelah Bank of England menolak menolongnya. Keesokan harinya rush terjadi di London, Liverpool, Manchester, dan kota-kota lain.",
+      facts: [
+        "Utangnya sekitar 11 juta pound saat runtuh, angka raksasa untuk zamannya.",
+        "Hari kepanikan itu, Jumat 11 Mei 1866, dikenal di London sebagai 'Black Friday'.",
+        "Krisis ini mengilhami Walter Bagehot menulis Lombard Street (1873), buku tentang kapan bank sentral harus menolong bank yang panik."
+      ]
+    },
+    {
+      title: "Panik 1873", region: "eropa", field: "ekonomi",
+      date: "1873-05-09", sources: ["https://en.wikipedia.org/wiki/Panic_of_1873"],
+      context: "Bursa Wina ambruk pada Mei, lalu pada September bank Jay Cooke di Amerika bangkrut karena utang proyek rel kereta. Kepanikan menjalar ke Eropa dan Amerika dan membuka masa lesu panjang yang di Inggris disebut Long Depression.",
+      facts: [
+        "Di Amerika, masa ini disebut 'Great Depression' sampai krisis 1929 merebut nama itu.",
+        "Peralihan Jerman dan negara lain ke standar emas ikut menekan harga perak dan memperketat uang.",
+        "Bursa New York sampai tutup sepuluh hari pada September 1873."
+      ]
+    },
+    {
+      title: "Krisis Baring 1890", region: "eropa", field: "ekonomi",
+      date: "1890-11", sources: ["https://en.wikipedia.org/wiki/Baring_crisis"],
+      context: "Bank Barings di London hampir bangkrut karena terlalu banyak memegang obligasi Argentina yang tak bisa dibayar. Gubernur Bank of England, William Lidderdale, mengumpulkan bank-bank lain untuk menanggung utangnya, sehingga kepanikan besar bisa dicegah.",
+      facts: [
+        "Ekonomi Argentina menyusut sekitar 11 persen antara 1890 dan 1891.",
+        "Bank of England tidak menalangi sendirian: bank-bank London diajak patungan menjamin utang Barings.",
+        "Seabad kemudian, pada 1995, Barings runtuh sungguhan karena kerugian satu pedagangnya, Nick Leeson."
+      ]
     }
   ],
 
   places: {
+    "Konstantinopel jatuh ke Utsmaniyah": [41.008, 28.978, "Konstantinopel (Istanbul)"],
+    "Kolumbus tiba di Amerika": [24.05, -74.53, "San Salvador, Bahama"],
+    "Vasco da Gama tiba di India lewat laut": [11.258, 75.78, "Kalikut (Kozhikode), India"],
+    "Portugis merebut Malaka": [2.196, 102.249, "Malaka"],
+    "Ekspedisi Magellan tiba di Maluku": [0.68, 127.4, "Tidore, Maluku"],
+    "Cornelis de Houtman tiba di Banten": [-6.03, 106.16, "Banten"],
+    "East India Company Inggris didirikan": [51.513, -0.083, "London"],
+    "Batavia didirikan di atas Jayakarta": [-6.135, 106.813, "Batavia (Jakarta)"],
+    "Pembantaian Banda dan monopoli pala": [-4.53, 129.9, "Kepulauan Banda"],
+    "Perjanjian Breda: Pulau Run ditukar Manhattan": [51.589, 4.776, "Breda, Belanda"],
+    "Geger Pacinan di Batavia": [-6.138, 106.81, "Batavia (Jakarta)"],
+    "Pertempuran Plassey": [23.8, 88.25, "Palashi, Bengal"],
+    "James Watt mematenkan mesin uap baru": [55.864, -4.252, "Glasgow, Skotlandia"],
+    "Krisis kredit 1772": [51.513, -0.089, "London"],
+    "Kongsi Lanfang berdiri di Kalimantan Barat": [0.35, 109.05, "Mandor, Kalimantan Barat"],
+    "Panik 1825 di London": [51.514, -0.088, "London"],
+    "Panik 1837 di Amerika": [40.706, -74.009, "New York"],
+    "Max Havelaar terbit": [-6.36, 106.25, "Lebak, Banten"],
+    "Bank Overend Gurney runtuh": [51.512, -0.086, "London"],
+    "Panik 1873": [48.208, 16.373, "Wina, Austria"],
+    "Krisis Baring 1890": [51.513, -0.084, "London"],
     "Benjamin Graham lahir": [51.507, -0.128, "London"],
     "Benjamin Graham wafat": [43.53, 5.45, "Aix-en-Provence, Prancis"],
     "Warren Buffett lahir": [41.257, -95.995, "Omaha, Nebraska"],
