@@ -1061,6 +1061,121 @@
   document.addEventListener("scroll", closeGpop, { passive: true, capture: true });
   addEventListener("resize", closeGpop);
 
+  // ---- analisis: grafik kurs rupiah + esai
+  const anal = $("#analisis");
+  if (anal && EX.fx && EX.fx.length) {
+    const BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    const rp = v => "Rp" + v.toLocaleString("id-ID");
+    const FX = EX.fx.map(p => {
+      const [y, m] = p.d.split("-").map(Number);
+      const it = p.ev ? evByTitle.get(p.ev) : null;
+      return { ...p, y, m, x: y + (m - .5) / 12, when: `${BLN[m - 1]} ${y}`, it: it && (state.personal || !it.personal) ? it : null };
+    });
+    const first = FX[0], last = FX[FX.length - 1], peak = FX.reduce((a, b) => (b.v > a.v && b.y < 2000 ? b : a));
+    const lost = Math.round((1 - FX[1].v / last.v) * 100);
+    $("#fxstats").innerHTML = [
+      [`${FX[1].when}`, rp(FX[1].v)], [`Titik terlemah 1998`, rp(peak.v)], [last.when, rp(last.v)], ["Nilai rupiah yang hilang", `±${lost}%`]
+    ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+    $("#fxnote").textContent = "Angka dibulatkan: kurs resmi sampai Agustus 1997, lalu kurs pasar (akhir tahun, kecuali yang bertanggal bulan). Cukup untuk melihat pola, bukan untuk transaksi.";
+    $("#fxtable").innerHTML = `<thead><tr><th scope="col">Waktu</th><th scope="col">Rupiah per dolar</th><th scope="col">Kejadian</th></tr></thead><tbody>${FX.map(p => `<tr><td>${esc(p.when)}</td><td>${esc(rp(p.v))}</td><td>${p.it ? `<button type="button" class="glink" data-goto="${p.it.id}">${esc(p.label || p.it.title)}</button>` : esc(p.label || "")}</td></tr>`).join("")}</tbody>`;
+    const plot = $("#fxplot");
+    plot.setAttribute("aria-label", `Grafik garis kurs rupiah per dolar Amerika dari ${first.y} sampai ${last.y}: dari ${rp(first.v)} menjadi ${rp(last.v)}, dengan lonjakan ke ${rp(peak.v)} pada ${peak.when}. Gunakan panah kiri dan kanan untuk menelusuri titik, Enter untuk membuka kejadian.`);
+    let logScale = false, cur = -1, geo = null;
+    const NS = "http://www.w3.org/2000/svg";
+    const draw = () => {
+      const W = plot.clientWidth; if (!W) return;
+      const small = W < 600, H = small ? 260 : 340;
+      const m = { l: small ? 46 : 58, r: small ? 10 : 18, t: 14, b: 28 };
+      const x0 = 1969.5, x1 = 2027, vmin = 300, vmax = 20000;
+      const sx = x => m.l + (x - x0) / (x1 - x0) * (W - m.l - m.r);
+      const sy = logScale
+        ? v => m.t + (1 - (Math.log(v) - Math.log(vmin)) / (Math.log(vmax) - Math.log(vmin))) * (H - m.t - m.b)
+        : v => m.t + (1 - v / vmax) * (H - m.t - m.b);
+      const yt = logScale ? [500, 1000, 2000, 5000, 10000, 20000] : [0, 5000, 10000, 15000, 20000];
+      const xt = small ? [1970, 1980, 1990, 2000, 2010, 2020] : [1970, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025];
+      const fmtY = v => v >= 1000 ? (v / 1000).toLocaleString("id-ID") + " rb" : String(v);
+      const d = FX.map((p, i) => `${i ? "L" : "M"}${sx(p.x).toFixed(1)},${sy(p.v).toFixed(1)}`).join("");
+      const pts = FX.map(p => ({ X: sx(p.x), Y: sy(p.v) }));
+      geo = { pts, m, W, H };
+      plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
+        <g class="fxgrid">${yt.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(Math.max(v, logScale ? vmin : 0))}" y2="${sy(Math.max(v, logScale ? vmin : 0))}"/><text x="${m.l - 8}" y="${sy(Math.max(v, logScale ? vmin : 0)) + 4}" text-anchor="end">${fmtY(v)}</text>`).join("")}</g>
+        <g class="fxax">${xt.map(y => `<text x="${sx(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`).join("")}<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/></g>
+        <path class="fxline" d="${d}"/>
+        <g class="fxmarks">${FX.map((p, i) => p.it ? `<circle cx="${pts[i].X}" cy="${pts[i].Y}" r="4.5"/>` : "").join("")}</g>
+        <g class="fxcross" visibility="hidden"><line y1="${m.t}" y2="${H - m.b}"/><circle r="5.5"/></g>
+      </svg><div class="fxtip" hidden><p class="fxv"></p><p class="fxw"></p><p class="fxl"></p></div>`;
+      if (cur >= 0) show(cur);
+    };
+    const show = i => {
+      if (!geo) return;
+      cur = i; const p = FX[i], q = geo.pts[i];
+      const cross = plot.querySelector(".fxcross"), tip = plot.querySelector(".fxtip");
+      cross.setAttribute("visibility", "visible");
+      cross.querySelector("line").setAttribute("x1", q.X); cross.querySelector("line").setAttribute("x2", q.X);
+      cross.querySelector("circle").setAttribute("cx", q.X); cross.querySelector("circle").setAttribute("cy", q.Y);
+      tip.querySelector(".fxv").textContent = rp(p.v);
+      tip.querySelector(".fxw").textContent = p.when;
+      tip.querySelector(".fxl").textContent = p.it ? `${p.label || p.it.title}: ketuk untuk membuka` : (p.label || "");
+      tip.hidden = false;
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = q.X + 14; if (left + tw > geo.W - 4) left = q.X - 14 - tw;
+      tip.style.left = Math.max(4, left) + "px";
+      tip.style.top = Math.max(4, Math.min(q.Y - th / 2, geo.H - geo.m.b - th)) + "px";
+      $("#fxlive").textContent = `${p.when}: ${rp(p.v)}${p.label ? ", " + p.label : ""}`;
+    };
+    const hide = () => { cur = -1; const c = plot.querySelector(".fxcross"), t = plot.querySelector(".fxtip"); if (c) c.setAttribute("visibility", "hidden"); if (t) t.hidden = true; };
+    const nearest = ev => {
+      const r = plot.getBoundingClientRect(), X = ev.clientX - r.left, Y = ev.clientY - r.top;
+      let best = 0, bd = Infinity;
+      geo.pts.forEach((q, i) => { const dd = Math.abs(q.X - X) + (FX[i].it ? -6 : 0); if (dd < bd) { bd = dd; best = i; } });
+      return { i: best, near: Math.hypot(geo.pts[best].X - X, geo.pts[best].Y - Y) < 28 };
+    };
+    let prev = -1;
+    plot.addEventListener("pointerdown", ev => { prev = cur; });
+    plot.addEventListener("pointermove", ev => { if (geo) show(nearest(ev).i); });
+    plot.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") hide(); });
+    plot.addEventListener("click", ev => {
+      if (!geo) return;
+      const { i, near } = nearest(ev);
+      const p = FX[i];
+      if (p.it && (near || prev === i)) return jumpTo(p.it.id);
+      show(i);
+    });
+    plot.addEventListener("keydown", ev => {
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); show(Math.max(0, Math.min(FX.length - 1, (cur < 0 ? FX.length : cur) + (ev.key === "ArrowRight" ? 1 : -1)))); }
+      else if (ev.key === "Home" || ev.key === "End") { ev.preventDefault(); show(ev.key === "Home" ? 0 : FX.length - 1); }
+      else if (ev.key === "Enter" && cur >= 0 && FX[cur].it) jumpTo(FX[cur].it.id);
+      else if (ev.key === "Escape") hide();
+    });
+    plot.addEventListener("blur", hide);
+    anal.querySelector(".fxtoggle").addEventListener("click", ev => {
+      const b = ev.target.closest("[data-scale]"); if (!b) return;
+      logScale = b.dataset.scale === "log";
+      anal.querySelectorAll("[data-scale]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      draw();
+    });
+    new ResizeObserver(() => draw()).observe(plot);
+    draw();
+  }
+  if (anal && EX.analysis && EX.analysis.length) {
+    $("#essays").innerHTML = EX.analysis.map((a, n) => {
+      const used = new Set();
+      const see = (a.see || []).map(t => evByTitle.get(t)).filter(it => it && (state.personal || !it.personal));
+      return `<article class="essay">
+        <p class="enum">${String(n + 1).padStart(2, "0")}</p>
+        <h3>${esc(a.title)}</h3>
+        <p class="elede">${gloss(a.lede, used)}</p>
+        <details${n === 0 ? " open" : ""}><summary>Baca analisisnya</summary>
+          <div class="ebody">${a.body.map(b => `<p>${gloss(b, used)}</p>`).join("")}
+          ${see.length ? `<p class="psee">Kejadian yang dibahas:</p><ul class="pseel">${see.map(it => `<li><button type="button" data-goto="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>` : ""}</div>
+        </details>
+      </article>`;
+    }).join("");
+  }
+  if (anal) anal.addEventListener("click", ev => {
+    const g = ev.target.closest("[data-goto]"); if (g && !g.closest("#fxplot")) jumpTo(g.dataset.goto);
+  });
+
   // ---- photo credits
   $("#credits").innerHTML = Object.entries(IMG).map(([k, v]) =>
     `<li>${esc(k)}: ${esc(v.artist)}, ${esc(v.license)}, <a href="${esc(v.page)}">Wikimedia Commons</a></li>`).join("") || "<li>Belum ada foto.</li>";

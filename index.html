@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=34">
+<link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body>
 
@@ -33,6 +33,7 @@
     <a href="#kamus">Mulai dari sini</a>
     <a href="#hari-ini">Hari ini</a>
     <a href="#koleksi">Koleksi</a>
+    <a href="#analisis">Analisis</a>
     <a href="#rentang">Rentang hidup</a>
     <a href="#linimasa">Linimasa</a>
     <a href="#peta">Peta</a>
@@ -82,6 +83,31 @@
     <h2 class="sec" id="col-h">Koleksi</h2>
     <p class="intro">Kumpulan kejadian dengan satu tema. Putar sebagai cerita, satu kejadian per layar, atau tampilkan saja di linimasa.</p>
     <div class="colgrid" id="collections"></div>
+  </div>
+</section>
+
+<section class="band anal" id="analisis" aria-labelledby="anal-h">
+  <div class="wrap">
+    <h2 class="sec" id="anal-h">Analisis</h2>
+    <p class="intro">Benang merah di balik ratusan kejadian: kenapa uang kehilangan nilai, siapa yang menguasai mata uang dunia, dan kenapa rupiah terus melemah.</p>
+    <figure class="fx" id="fx">
+      <div class="fxhead">
+        <div>
+          <h3>Berapa rupiah untuk satu dolar Amerika</h3>
+          <p class="fxsub">1970 sampai pertengahan 2026. Titik hitam adalah kejadian; ketuk untuk membukanya di linimasa.</p>
+        </div>
+        <div class="fxtoggle" role="group" aria-label="Skala grafik">
+          <button type="button" class="tab" data-scale="lin" aria-pressed="true">Skala biasa</button>
+          <button type="button" class="tab" data-scale="log" aria-pressed="false">Skala persentase</button>
+        </div>
+      </div>
+      <dl class="fxstats" id="fxstats"></dl>
+      <div class="fxplot" id="fxplot" tabindex="0" role="group" aria-roledescription="grafik" aria-describedby="fxlive"></div>
+      <p class="sr" id="fxlive" aria-live="polite"></p>
+      <figcaption class="hint" id="fxnote"></figcaption>
+      <details class="fxtable"><summary>Lihat angkanya dalam tabel</summary><div class="fxtwrap"><table id="fxtable"></table></div></details>
+    </figure>
+    <div class="essays" id="essays"></div>
   </div>
 </section>
 
@@ -163,12 +189,12 @@
   </div>
 </footer>
 
-<script src="data.js?v=34"></script>
-<script src="explain.js?v=34"></script>
-<script src="images/manifest.js?v=34"></script>
-<script src="notion-data.js?v=34"></script>
+<script src="data.js?v=35"></script>
+<script src="explain.js?v=35"></script>
+<script src="images/manifest.js?v=35"></script>
+<script src="notion-data.js?v=35"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js?v=34"></script>
+<script src="app.js?v=35"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try {
