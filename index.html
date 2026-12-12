@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Random Timeline</title>
-<meta name="theme-color" content="#f4eee2">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -15,21 +15,24 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=36">
+<link rel="stylesheet" href="styles.css?v=37">
 </head>
 <body>
 
-<header class="band top">
-  <div class="wrap head">
-    <div>
-      <h1>Random Timeline</h1>
-      <p class="lede" id="lede">Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.</p>
+<header class="topbar">
+  <div class="tbrow">
+    <a class="logo" href="#top" aria-label="Ke atas"><i></i></a>
+    <a class="bname" href="#top">Random Timeline<sup>&reg;</sup></a>
+    <div class="tbact">
+      <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di linimasa"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="pill flame" id="tbstory" type="button">Mode cerita</button>
     </div>
-    <dl class="stats" id="stats"></dl>
   </div>
-  <nav class="wrap nav" aria-label="Bagian">
+</header>
+<nav class="nav" id="nav" aria-label="Bagian">
+  <div class="navin">
     <a href="#kamus">Mulai dari sini</a>
     <a href="#hari-ini">Hari ini</a>
     <a href="#koleksi">Koleksi</a>
@@ -37,11 +40,32 @@
     <a href="#rentang">Rentang hidup</a>
     <a href="#linimasa">Linimasa</a>
     <a href="#peta">Peta</a>
-    <a href="#silsilah">Silsilah keluarga</a>
+    <a href="#silsilah">Silsilah</a>
     <a href="#guru">Guru &amp; murid</a>
     <a href="#kuis">Kuis</a>
-  </nav>
-</header>
+  </div>
+</nav>
+
+<section class="band hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hcard">
+      <div class="hl">
+        <p class="eyebrow">Catatan sejarah pribadi</p>
+        <h1 id="hero-h">Kejadian dulu.<br>Lalu polanya.</h1>
+        <p class="lede" id="lede">Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.</p>
+        <div class="hcta">
+          <a class="pill light" href="#kamus">Mulai dari sini <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="pill ghost" href="#linimasa">Buka linimasa</a>
+        </div>
+      </div>
+      <div class="hr">
+        <div class="feat" id="feat"></div>
+        <dl class="stats" id="stats"></dl>
+      </div>
+      <p class="hbig" aria-hidden="true">TIMELINE</p>
+    </div>
+  </div>
+</section>
 
 <section class="band daily" id="hari-ini">
   <div class="wrap dgrid">
@@ -201,12 +225,12 @@
   </div>
 </footer>
 
-<script src="data.js?v=36"></script>
-<script src="explain.js?v=36"></script>
-<script src="images/manifest.js?v=36"></script>
-<script src="notion-data.js?v=36"></script>
+<script src="data.js?v=37"></script>
+<script src="explain.js?v=37"></script>
+<script src="images/manifest.js?v=37"></script>
+<script src="notion-data.js?v=37"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js?v=36"></script>
+<script src="app.js?v=37"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try {
