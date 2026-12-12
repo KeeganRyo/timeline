@@ -1,0 +1,254 @@
+// Materi "Belajar": unit dan pelajaran pendek ala aplikasi belajar bahasa.
+// Jenis langkah:
+//   card  : penjelasan (title, text[], ex = contoh, see = judul kejadian di linimasa)
+//   pick  : pilihan ganda, jawaban benar SELALU ditulis pertama (urutan diacak saat tampil)
+//   tf    : benar atau salah (a: true/false)
+//   blank : isi titik-titik "___" (jawaban benar ditulis pertama)
+//   match : pasangkan kiri dengan kanan
+//   order : urutkan kejadian dari yang paling lama (judul harus ada di data.js)
+// "why" adalah penjelasan yang muncul setelah menjawab.
+window.LEARN = {
+  goal: 20,
+  units: [
+    {
+      id: "u1", title: "Apa itu uang?", icon: "coins",
+      desc: "Dari tukar beras dengan ikan sampai bayar pakai QRIS.",
+      lessons: [
+        {
+          id: "u1l1", title: "Dari barter ke koin", icon: "coins",
+          steps: [
+            { t: "card", title: "Repotnya barter", text: ["Bayangkan kamu punya beras dan butuh ikan. Kamu harus menemukan nelayan yang kebetulan juga butuh beras. Tukar barang langsung seperti ini disebut barter.", "Masalahnya, dua orang harus saling butuh barang satu sama lain pada saat yang sama. Itu jarang terjadi."], ex: "Petani yang butuh sandal harus mencari tukang sandal yang sedang mau beras." },
+            { t: "pick", q: "Apa masalah utama barter?", opts: ["Harus menemukan orang yang punya barang yang kamu mau dan juga mau barangmu", "Barang jadi terlalu murah", "Pemerintah melarangnya"], why: "Barter butuh 'kebetulan ganda': kamu mau barangnya, dia mau barangmu. Uang menghapus syarat itu." },
+            { t: "card", title: "Lahirnya koin", text: ["Sekitar 600 SM di Lydia (kini wilayah Turki), orang mulai mencetak keping logam berharga dengan cap raja.", "Cap itu seperti jaminan: isi logamnya sudah ditimbang, jadi orang tidak perlu menimbang lagi setiap kali berdagang."], see: "Koin pertama dicetak di Lydia" },
+            { t: "tf", q: "Koin pertama di dunia dibuat dari kertas.", a: false, why: "Koin pertama di Lydia dibuat dari electrum, campuran alami emas dan perak." },
+            { t: "blank", q: "Cap raja pada koin berfungsi sebagai ___ bahwa isinya sudah benar.", opts: ["jaminan", "hiasan", "pajak"], why: "Cap penguasa menjamin berat dan kadar logamnya, jadi semua orang langsung percaya." },
+            { t: "pick", q: "Kenapa uang bisa menggantikan barter?", opts: ["Semua orang mau menerimanya", "Bentuknya selalu dari emas", "Uang tidak bisa hilang"], why: "Kamu menerima uang karena yakin orang lain juga akan menerimanya. Itu inti dari uang." }
+          ]
+        },
+        {
+          id: "u1l2", title: "Uang kertas dan kepercayaan", icon: "banknote",
+          steps: [
+            { t: "card", title: "Dari surat titipan", text: ["Di Tiongkok, koin besi terlalu berat untuk dibawa jauh. Pedagang menitipkan koinnya dan membawa kertas tanda titipan.", "Tahun 1024 pemerintah menerbitkan kertas itu sendiri. Namanya jiaozi, salah satu uang kertas pertama di dunia."], see: "Uang kertas jiaozi di Tiongkok" },
+            { t: "card", title: "Kenapa kertas bisa berharga?", text: ["Bahan selembar Rp100.000 itu murah. Ia berharga karena kita yakin besok warung, tukang ojek, dan kantor pajak tetap mau menerimanya.", "Uang seperti ini disebut uang fiat: berharga karena kepercayaan dan aturan negara, bukan karena bahannya."], ex: "Kalau besok semua orang menolak rupiah, lembaran di dompetmu tinggal kertas biasa." },
+            { t: "pick", q: "Kenapa uang kertas Rp100.000 berharga?", opts: ["Semua orang percaya dan negara mewajibkannya", "Kertasnya sangat mahal", "Setiap lembar dijamin emas di bank"], why: "Sejak 1971 uang dunia tidak lagi dijamin emas. Nilainya bergantung pada kepercayaan." },
+            { t: "tf", q: "Kalau pemerintah mencetak uang kertas terlalu banyak, nilainya bisa jatuh.", a: true, why: "Itu yang terjadi pada jiaozi: Dinasti Song mencetak berlebihan untuk membiayai perang, dan nilainya merosot." },
+            { t: "match", q: "Pasangkan istilah dengan artinya", pairs: [["Barter", "Tukar barang dengan barang"], ["Koin", "Logam bercap penguasa"], ["Uang fiat", "Berharga karena kepercayaan"], ["Jiaozi", "Uang kertas awal Tiongkok"]] },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Koin pertama dicetak di Lydia", "Uang kertas jiaozi di Tiongkok", "Oeang Republik Indonesia (ORI) diterbitkan"] }
+          ]
+        },
+        {
+          id: "u1l3", title: "Uang jadi digital", icon: "zap",
+          steps: [
+            { t: "card", title: "Uang hanyalah angka", text: ["Sekarang sebagian besar uang hanyalah catatan di komputer bank.", "Saat kamu transfer, tidak ada uang kertas yang berpindah. Bank hanya mengurangi angka di rekeningmu dan menambah angka di rekening tujuan."] },
+            { t: "pick", q: "Kamu transfer Rp50.000 ke teman. Apa yang sebenarnya terjadi?", opts: ["Bank mengubah angka di dua rekening", "Uang kertas dikirim lewat kurir", "Bank mencetak uang baru"], why: "Transfer hanya memindahkan catatan. Karena itu uang digital bisa bergerak dalam hitungan detik." },
+            { t: "card", title: "QRIS dan bitcoin", text: ["Tahun 2019 Bank Indonesia meluncurkan QRIS: satu kode QR yang bisa dibayar dari aplikasi apa pun.", "Bitcoin (2009) lain lagi. Ia dicatat bersama oleh ribuan komputer tanpa bank, dan jumlahnya dibatasi 21 juta keping. Di Indonesia bitcoin boleh diperdagangkan sebagai aset, tapi bukan alat bayar."], see: "QRIS diluncurkan" },
+            { t: "pick", q: "Apa keistimewaan QRIS?", opts: ["Satu kode bisa dibayar dari aplikasi apa pun", "Hanya bisa dipakai di bank milik negara", "Bisa dipakai untuk mencetak uang"], why: "Dulu warung harus memajang banyak kode, satu per aplikasi. QRIS menyatukannya." },
+            { t: "tf", q: "Di Indonesia, bitcoin sah dipakai sebagai alat pembayaran di warung.", a: false, why: "Kripto boleh diperdagangkan sebagai aset di bawah pengawasan OJK, tapi alat pembayaran yang sah hanya rupiah." },
+            { t: "blank", q: "Jumlah bitcoin dibatasi ___ keping.", opts: ["21 juta", "1 miliar", "tak terbatas"], why: "Batas 21 juta keping membuat bitcoin tidak bisa dicetak sesukanya, beda dengan uang biasa." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Uang kertas jiaozi di Tiongkok", "Bitcoin lahir", "QRIS diluncurkan"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "u2", title: "Bank dan bunga", icon: "landmark",
+      desc: "Ke mana uang tabunganmu pergi, dan kenapa bank bisa panik.",
+      lessons: [
+        {
+          id: "u2l1", title: "Bank itu apa?", icon: "landmark",
+          steps: [
+            { t: "card", title: "Menitip sekaligus meminjamkan", text: ["Bank menerima titipan uang dari penabung, lalu meminjamkan sebagian besarnya kepada orang yang butuh, misalnya untuk membeli rumah atau membuka usaha.", "Jadi uang tabunganmu tidak diam di brankas. Ia sedang dipakai orang lain."] },
+            { t: "pick", q: "Uang tabunganmu di bank sebagian besar...", opts: ["Dipinjamkan lagi ke orang lain", "Disimpan utuh di brankas", "Dikirim ke Bank Indonesia"], why: "Bank hanya menyimpan sebagian kecil sebagai uang tunai. Sisanya dipinjamkan dan menghasilkan bunga." },
+            { t: "card", title: "Bunga adalah harga sewa uang", text: ["Peminjam membayar bunga ke bank. Bank membayar bunga yang lebih kecil ke penabung. Selisihnya menjadi keuntungan bank."], ex: "Pinjam Rp10 juta dengan bunga 10 persen setahun, setahun kemudian kamu mengembalikan Rp11 juta." },
+            { t: "pick", q: "Pinjam Rp10 juta dengan bunga 10 persen setahun. Setelah setahun kamu mengembalikan...", opts: ["Rp11 juta", "Rp10 juta", "Rp20 juta"], why: "10 persen dari Rp10 juta adalah Rp1 juta. Pokok Rp10 juta ditambah bunga Rp1 juta jadi Rp11 juta." },
+            { t: "tf", q: "Bank biasanya memberi bunga tabungan lebih tinggi daripada bunga pinjaman.", a: false, why: "Kebalikannya. Bunga pinjaman lebih tinggi, dan selisihnya adalah sumber untung bank." },
+            { t: "pick", q: "Bank Medici di Italia (1397) terkenal karena...", opts: ["Memindahkan uang antarkota cukup dengan surat", "Menciptakan koin pertama", "Membuka bursa saham pertama"], why: "Surat wesel Medici adalah nenek moyang transfer bank: uang berpindah tanpa membawa koin." }
+          ]
+        },
+        {
+          id: "u2l2", title: "Rush: saat semua panik", icon: "users",
+          steps: [
+            { t: "card", title: "Kenapa bank bisa kehabisan uang", text: ["Karena sebagian besar uang sudah dipinjamkan, bank tidak punya cukup uang tunai kalau semua nasabah menarik tabungan bersamaan.", "Penarikan massal karena panik ini disebut rush. Bank yang sehat pun bisa tumbang kalau semua orang panik pada saat yang sama."] },
+            { t: "pick", q: "Apa itu rush bank?", opts: ["Nasabah ramai-ramai menarik uang karena panik", "Bank membuka banyak cabang baru", "Bunga bank naik tiba-tiba"], why: "Rush terjadi karena takut. Ironisnya, rasa takut itu sendiri bisa membuat bank benar-benar ambruk." },
+            { t: "tf", q: "Bank yang sehat pun bisa kesulitan kalau semua nasabah menarik uang bersamaan.", a: true, why: "Uangnya sedang dipinjamkan dalam bentuk kredit rumah dan usaha, jadi tidak bisa ditarik seketika." },
+            { t: "card", title: "Pelajaran dari 1992 dan 1997", text: ["Bank Summa ditutup tahun 1992 karena terlalu banyak meminjamkan ke grupnya sendiri untuk properti, lalu kreditnya macet.", "November 1997 pemerintah menutup 16 bank tanpa jaminan simpanan. Nasabah bank lain ikut panik dan menarik uang, sehingga krisis justru membesar."], see: "16 bank dilikuidasi" },
+            { t: "pick", q: "Kenapa penutupan 16 bank pada 1997 membuat krisis makin parah?", opts: ["Tidak ada jaminan simpanan, jadi nasabah bank lain ikut panik", "Bunga bank langsung turun", "Bank-bank itu dijual ke luar negeri"], why: "Tanpa jaminan, orang berpikir 'bank saya mungkin berikutnya', lalu ramai-ramai menarik uang." },
+            { t: "pick", q: "Bank Summa ditutup tahun 1992 karena...", opts: ["Kredit ke grupnya sendiri untuk properti macet", "Nasabahnya pindah ke luar negeri", "Pemerintah melarang bank swasta"], why: "Meminjamkan ke grup sendiri itu berisiko: kalau grupnya goyah, banknya ikut jatuh." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Bank Summa dilikuidasi", "16 bank dilikuidasi", "LPS mulai menjamin simpanan"] }
+          ]
+        },
+        {
+          id: "u2l3", title: "Penjaga tabungan", icon: "shield-check",
+          steps: [
+            { t: "card", title: "LPS menjamin simpananmu", text: ["Sejak 2005 Lembaga Penjamin Simpanan (LPS) menjamin tabungan. Kalau bank bangkrut, simpanan sampai Rp2 miliar per nasabah per bank tetap diganti.", "Syaratnya, bunga tabunganmu tidak melebihi bunga penjaminan LPS. Karena orang tahu uangnya aman, mereka tidak perlu panik, dan rush bisa dicegah."], see: "LPS mulai menjamin simpanan" },
+            { t: "pick", q: "Berapa simpanan yang dijamin LPS per nasabah per bank?", opts: ["Rp2 miliar", "Rp100 juta", "Semuanya tanpa batas"], why: "Batasnya Rp2 miliar per nasabah per bank. Simpanan di atas itu tidak dijamin." },
+            { t: "tf", q: "Jaminan LPS membantu mencegah rush bank.", a: true, why: "Rush lahir dari rasa takut kehilangan tabungan. Jaminan menghilangkan alasan untuk takut." },
+            { t: "card", title: "OJK mengawasi", text: ["Otoritas Jasa Keuangan (OJK), dibentuk 2011, mengawasi bank, asuransi, sampai pinjaman online.", "Kebiasaan bagus: sebelum menaruh uang di mana pun, cek dulu apakah lembaganya terdaftar dan diawasi OJK."] },
+            { t: "pick", q: "Sebelum ikut investasi atau pinjol, apa yang sebaiknya dicek dulu?", opts: ["Apakah terdaftar dan diawasi OJK", "Berapa banyak pengikut media sosialnya", "Apakah kantornya mewah"], why: "Investasi bodong sering tampil meyakinkan. Daftar resmi OJK jauh lebih bisa dipercaya." },
+            { t: "blank", q: "Kalau bunga tabunganmu melebihi bunga penjaminan LPS, simpananmu bisa ___ .", opts: ["tidak dijamin", "dijamin dua kali", "bebas pajak"], why: "Bunga yang terlalu tinggi justru tanda risiko, dan LPS tidak menjaminnya." },
+            { t: "match", q: "Pasangkan istilah dengan artinya", pairs: [["Bank", "Menerima tabungan, memberi pinjaman"], ["Bunga", "Harga sewa uang"], ["Rush", "Penarikan massal karena panik"], ["LPS", "Penjamin simpanan nasabah"]] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "u3", title: "Inflasi", icon: "trending-up",
+      desc: "Kenapa harga bakso naik terus, dan siapa yang menjaganya.",
+      lessons: [
+        {
+          id: "u3l1", title: "Inflasi itu apa?", icon: "trending-up",
+          steps: [
+            { t: "card", title: "Harga naik, uang mengecil", text: ["Inflasi artinya harga-harga naik terus dari waktu ke waktu.", "Rp10.000 yang dulu cukup untuk dua porsi bakso, beberapa tahun kemudian mungkin hanya cukup untuk satu. Angka di uangnya tidak berubah. Yang turun adalah daya belinya."] },
+            { t: "pick", q: "Inflasi 10 persen setahun. Belanjaan Rp100.000 tahun ini, tahun depan kira-kira jadi...", opts: ["Rp110.000", "Rp90.000", "Rp100.000"], why: "Harga naik 10 persen: Rp100.000 ditambah Rp10.000." },
+            { t: "tf", q: "Saat inflasi, angka yang tercetak di uang kertas ikut berubah.", a: false, why: "Lembarannya tetap Rp10.000. Yang berubah adalah berapa banyak barang yang bisa dibeli dengannya." },
+            { t: "card", title: "Penyebab paling klasik", text: ["Kalau jumlah uang bertambah jauh lebih cepat daripada jumlah barang, setiap rupiah jadi 'lebih murah'.", "Bayangkan lelang: kalau semua peserta tiba-tiba punya uang dua kali lipat, harga barang yang dilelang ikut naik. Inflasi juga bisa datang dari harga energi yang melonjak."] },
+            { t: "pick", q: "Apa yang terjadi kalau uang dicetak jauh lebih cepat daripada barang yang diproduksi?", opts: ["Harga-harga naik", "Harga-harga turun", "Tidak ada pengaruh"], why: "Lebih banyak uang mengejar barang yang sama banyaknya, jadi harga terdorong naik." },
+            { t: "blank", q: "Inflasi menurunkan ___ uang.", opts: ["daya beli", "jumlah", "berat"], why: "Daya beli adalah seberapa banyak barang yang bisa kamu beli dengan uang yang sama." }
+          ]
+        },
+        {
+          id: "u3l2", title: "Hiperinflasi", icon: "flame",
+          steps: [
+            { t: "card", title: "Saat harga naik tiap hari", text: ["Hiperinflasi adalah inflasi yang lepas kendali, sampai puluhan persen sebulan atau lebih.", "Pemicunya hampir selalu sama: pemerintah mencetak uang untuk menutup belanjanya. Jerman 1923: satu dolar setara 4,2 triliun mark. Zimbabwe 2008: ada uang kertas 100 triliun dolar."], see: "Hiperinflasi Jerman" },
+            { t: "pick", q: "Apa pemicu hampir semua hiperinflasi?", opts: ["Pemerintah mencetak uang untuk menutup belanja", "Panen yang terlalu melimpah", "Rakyat terlalu rajin menabung"], why: "Mencetak uang memang cara cepat membayar tagihan, tapi harganya dibayar seluruh rakyat lewat harga yang meroket." },
+            { t: "card", title: "Indonesia pernah mengalaminya", text: ["Di era Demokrasi Terpimpin, pemerintah mencetak uang untuk proyek dan konfrontasi. Inflasi tahun 1966 diperkirakan sekitar 600 persen setahun.", "Redenominasi 1965 mengganti Rp1.000 lama menjadi Rp1 baru. Tapi karena anggarannya tidak diperbaiki, harga tetap melonjak."], see: "Redenominasi rupiah 1965" },
+            { t: "tf", q: "Mengganti uang lama dengan uang baru yang nolnya lebih sedikit otomatis menghentikan inflasi.", a: false, why: "Membuang nol hanya mengganti satuan. Selama pemerintah terus mencetak uang, harga tetap naik." },
+            { t: "match", q: "Pasangkan negara dengan ceritanya", pairs: [["Jerman 1923", "1 dolar = 4,2 triliun mark"], ["Zimbabwe 2008", "Uang kertas 100 triliun dolar"], ["Indonesia 1966", "Inflasi sekitar 600 persen"]] },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Hiperinflasi Jerman", "Redenominasi rupiah 1965", "Hiperinflasi Zimbabwe"] }
+          ]
+        },
+        {
+          id: "u3l3", title: "Senjata bank sentral", icon: "target",
+          steps: [
+            { t: "card", title: "Bank sentral", text: ["Bank Indonesia (berdiri 1953) adalah 'bank-nya bank'. Tugas utamanya menjaga nilai rupiah.", "Sejak 1999 BI independen: tidak boleh diperintah presiden dan tidak boleh membiayai defisit pemerintah. Tujuannya supaya BI tidak lagi dipakai untuk mencetak uang demi penguasa."], see: "Bank Indonesia menjadi independen" },
+            { t: "tf", q: "Sejak 1999, Bank Indonesia boleh membiayai defisit pemerintah.", a: false, why: "Justru dilarang, supaya kejadian 1960-an, saat uang dicetak untuk menutup belanja negara, tidak terulang." },
+            { t: "card", title: "Suku bunga acuan", text: ["Kalau inflasi tinggi, bank sentral menaikkan suku bunga. Pinjaman jadi mahal, orang menahan belanja dan lebih suka menabung, sehingga harga mereda.", "Kalau ekonomi lesu, bunga diturunkan supaya orang mau meminjam dan belanja."], ex: "Tahun 1979 sampai 1981 Paul Volcker di Amerika menaikkan bunga hampir 20 persen untuk mematikan inflasi." },
+            { t: "pick", q: "Inflasi sedang tinggi. Apa yang biasanya dilakukan bank sentral?", opts: ["Menaikkan suku bunga", "Menurunkan suku bunga", "Mencetak uang lebih banyak"], why: "Bunga tinggi mengerem belanja dan pinjaman, sehingga tekanan harga mereda." },
+            { t: "pick", q: "Kenapa bunga tinggi bisa meredam inflasi?", opts: ["Pinjaman jadi mahal sehingga orang menahan belanja", "Jumlah barang langsung bertambah", "Uang kertas jadi lebih kuat bahannya"], why: "Permintaan yang turun membuat penjual tidak bisa seenaknya menaikkan harga." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Bank Indonesia berdiri", "Volcker menaikkan suku bunga", "Bank Indonesia menjadi independen"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "u4", title: "Kurs dan rupiah", icon: "banknote",
+      desc: "Kenapa harga dolar naik-turun, dan apa yang terjadi tahun 1998.",
+      lessons: [
+        {
+          id: "u4l1", title: "Kurs itu harga", icon: "scale",
+          steps: [
+            { t: "card", title: "Harga sebuah mata uang", text: ["Kurs adalah harga satu mata uang dalam mata uang lain. 'Rp16.000 per dolar' artinya kamu perlu Rp16.000 untuk mendapat satu dolar Amerika.", "Kurs naik-turun seperti harga cabai di pasar: tergantung seberapa banyak orang yang ingin membeli dan menjual."] },
+            { t: "blank", q: "Kurs ditentukan oleh permintaan dan ___ .", opts: ["penawaran", "cuaca", "undang-undang"], why: "Kalau banyak yang butuh dolar (permintaan naik), harga dolar dalam rupiah ikut naik." },
+            { t: "card", title: "Melemah atau menguat", text: ["Kalau kurs berubah dari Rp15.000 menjadi Rp17.000 per dolar, rupiah melemah: butuh lebih banyak rupiah untuk satu dolar.", "Barang impor jadi lebih mahal. Sebaliknya, eksportir senang karena dolar hasil penjualannya bernilai lebih banyak rupiah."] },
+            { t: "pick", q: "Kurs berubah dari Rp15.000 ke Rp17.000 per dolar. Artinya rupiah...", opts: ["Melemah", "Menguat", "Tetap"], why: "Angka yang lebih besar berarti rupiah yang dibutuhkan lebih banyak. Rupiah melemah." },
+            { t: "pick", q: "Siapa yang biasanya diuntungkan saat rupiah melemah?", opts: ["Eksportir yang dibayar dalam dolar", "Orang yang mau liburan ke luar negeri", "Pabrik yang membeli bahan baku impor"], why: "Satu dolar hasil ekspor kini bisa ditukar dengan lebih banyak rupiah." },
+            { t: "tf", q: "Saat rupiah melemah, ponsel dan bahan baku impor cenderung lebih mahal.", a: true, why: "Harganya ditetapkan dalam dolar. Kalau dolar makin mahal, harga dalam rupiah ikut naik." }
+          ]
+        },
+        {
+          id: "u4l2", title: "Dipatok atau mengambang", icon: "git-commit-vertical",
+          steps: [
+            { t: "card", title: "Dulu dipatok ke emas", text: ["Tahun 1944 di Bretton Woods, negara-negara sepakat: mata uang dipatok ke dolar, dan dolar dipatok ke emas (35 dolar per ons).", "Tahun 1971 Presiden Nixon menghentikan penukaran dolar ke emas. Sejak itu kurs mata uang utama dunia mengambang."], see: "Nixon menghentikan konversi dolar ke emas" },
+            { t: "pick", q: "Dalam sistem Bretton Woods, dolar dipatok ke...", opts: ["Emas", "Perak", "Minyak"], why: "35 dolar setara satu ons emas, dan bank sentral negara lain boleh menukarnya." },
+            { t: "tf", q: "Sejak 1971, bank sentral negara lain masih bisa menukar dolar dengan emas.", a: false, why: "Nixon menutup 'jendela emas' itu. Sejak itu nilai uang bergantung pada kepercayaan." },
+            { t: "card", title: "Devaluasi", text: ["Saat kurs diatur pemerintah, rupiah bisa sengaja dilemahkan. Ini disebut devaluasi.", "Tahun 1983 rupiah didevaluasi sekitar 28 persen, dari Rp702 menjadi Rp970 per dolar, supaya ekspor nonmigas lebih laku saat harga minyak turun. Agustus 1997, Bank Indonesia melepas rupiah mengambang bebas."], see: "Devaluasi rupiah 1983" },
+            { t: "pick", q: "Apa arti devaluasi?", opts: ["Pemerintah sengaja melemahkan nilai mata uangnya", "Bank sentral menaikkan suku bunga", "Uang lama ditukar dengan uang baru"], why: "Devaluasi membuat ekspor lebih murah di mata pembeli asing, tapi impor jadi lebih mahal." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Konferensi Bretton Woods", "Nixon menghentikan konversi dolar ke emas", "Devaluasi rupiah 1983", "Rupiah dilepas mengambang"] }
+          ]
+        },
+        {
+          id: "u4l3", title: "Krisis 1998", icon: "trending-down",
+          steps: [
+            { t: "card", title: "Utang dolar, pendapatan rupiah", text: ["Sebelum 1997, banyak perusahaan meminjam dolar karena bunganya murah, padahal pendapatan mereka dalam rupiah.", "Juli 1997 krisis mulai di Thailand lalu menular. Rupiah jatuh dari sekitar Rp2.400 ke atas Rp16.000 per dolar pada Juni 1998."], see: "Rupiah dilepas mengambang" },
+            { t: "pick", q: "Utang 1 juta dolar. Kurs naik dari Rp2.400 ke Rp16.000. Utang itu dalam rupiah jadi...", opts: ["Rp16 miliar", "Rp2,4 miliar", "Rp1 miliar"], why: "Utang dolarnya tetap, tapi dalam rupiah membengkak hampir tujuh kali lipat." },
+            { t: "tf", q: "Krisis moneter Asia 1997 dimulai di Thailand.", a: true, why: "Thailand kehabisan cadangan devisa untuk menjaga baht, lalu kepanikan menjalar ke Indonesia, Korea, dan Malaysia." },
+            { t: "card", title: "Dampaknya", text: ["Banyak perusahaan bangkrut, bank kolaps, harga melonjak. Januari 1998 Soeharto meneken kesepakatan IMF, dan Mei 1998 ia lengser.", "Pelajarannya sederhana: hati-hati berutang dalam mata uang yang tidak kamu hasilkan."], see: "Soeharto menandatangani kesepakatan IMF" },
+            { t: "pick", q: "Kenapa krisis 1998 menghancurkan banyak perusahaan Indonesia?", opts: ["Mereka berutang dolar tapi pendapatannya rupiah", "Mereka sama sekali tidak punya utang", "Harga ekspor mereka terlalu tinggi"], why: "Pendapatannya tetap dalam rupiah, sementara cicilan utangnya dalam rupiah melonjak berlipat-lipat." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Soeharto menandatangani kesepakatan IMF", "Indonesia melunasi utang IMF"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "u5", title: "Saham dan investasi", icon: "chart-line",
+      desc: "Ikut memiliki perusahaan, dan cara berpikir investor legendaris.",
+      lessons: [
+        {
+          id: "u5l1", title: "Saham itu apa?", icon: "building-2",
+          steps: [
+            { t: "card", title: "Memiliki sepotong perusahaan", text: ["Saham adalah bukti kepemilikan sebagian kecil perusahaan. Punya satu lembar saham sebuah bank berarti kamu ikut memiliki bank itu, walau sangat sedikit.", "Untungnya bisa datang dari dua arah: dividen (bagian laba yang dibagikan) dan kenaikan harga saham."] },
+            { t: "pick", q: "Punya saham sebuah perusahaan artinya...", opts: ["Ikut memiliki sebagian kecil perusahaan itu", "Meminjamkan uang ke perusahaan itu", "Bekerja di perusahaan itu"], why: "Pemegang saham adalah pemilik. Kalau perusahaan untung, pemilik ikut menikmati." },
+            { t: "pick", q: "Dua cara mendapat untung dari saham adalah...", opts: ["Dividen dan kenaikan harga", "Bunga dan potongan pajak", "Gaji dan bonus"], why: "Dividen dibayar dari laba, sedangkan kenaikan harga terasa saat kamu menjual sahamnya." },
+            { t: "card", title: "Bursa", text: ["Saham diperjualbelikan di bursa. VOC (1602) disebut perusahaan pertama yang menjual saham ke publik.", "Bursa pertama di Indonesia dibuka di Batavia tahun 1912. Sekarang namanya Bursa Efek Indonesia (BEI)."], see: "Bursa efek pertama dibuka di Batavia" },
+            { t: "tf", q: "VOC disebut perusahaan pertama yang menjual saham ke publik.", a: true, why: "Pedagang Belanda bergabung dan mengumpulkan modal dari banyak orang lewat saham." },
+            { t: "match", q: "Pasangkan istilah dengan artinya", pairs: [["Saham", "Bukti kepemilikan perusahaan"], ["Dividen", "Bagian laba untuk pemegang saham"], ["Bursa", "Pasar jual-beli saham"], ["Emiten", "Perusahaan yang sahamnya dijual di bursa"]] },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["VOC didirikan", "Bursa efek pertama dibuka di Batavia", "Bursa Efek Jakarta diaktifkan kembali"] }
+          ]
+        },
+        {
+          id: "u5l2", title: "Gelembung dan crash", icon: "sparkles",
+          steps: [
+            { t: "card", title: "Gelembung", text: ["Saat harga naik hanya karena semua orang ikut-ikutan, terbentuklah gelembung.", "Di Belanda tahun 1637, satu umbi tulip langka sempat setara harga rumah, lalu ambruk dalam hitungan minggu. Saat gelembung pecah, yang paling akhir ikut membeli biasanya paling rugi."], see: "Gelembung tulip pecah di Belanda" },
+            { t: "pick", q: "Apa ciri sebuah gelembung?", opts: ["Harga naik karena ikut-ikutan, bukan karena nilai sebenarnya", "Harga naik karena laba perusahaan naik", "Harga stabil bertahun-tahun"], why: "Kenaikan yang sehat didorong laba dan nilai nyata. Gelembung didorong rasa takut ketinggalan." },
+            { t: "pick", q: "Temanmu bilang: 'Beli sekarang, semua orang lagi beli, pasti naik!' Ini tanda...", opts: ["Kemungkinan gelembung, perlu hati-hati", "Investasi yang pasti aman", "Saran resmi dari OJK"], why: "Kata 'pasti naik' dan 'semua orang lagi beli' adalah tanda klasik gelembung." },
+            { t: "card", title: "Crash", text: ["Harga saham bisa jatuh sangat cepat. Black Monday 1987: Dow Jones turun 22,6 persen dalam sehari.", "Tahun 2008 Lehman Brothers bangkrut dan bursa seluruh dunia panik. Perdagangan di Bursa Efek Indonesia sempat dihentikan tiga hari."], see: "Black Monday" },
+            { t: "tf", q: "Saat Black Monday 1987, bursa Amerika jatuh sekitar 22 persen dalam sehari.", a: true, why: "Sampai sekarang itu rekor penurunan harian terbesar Dow Jones." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Gelembung tulip pecah di Belanda", "Black Monday", "Lehman Brothers bangkrut"] }
+          ]
+        },
+        {
+          id: "u5l3", title: "Cara investor legendaris berpikir", icon: "trophy",
+          steps: [
+            { t: "card", title: "Investasi nilai", text: ["Benjamin Graham, lewat buku Security Analysis (1934), mengajarkan: hitung dulu nilai sebenarnya sebuah perusahaan, lalu beli hanya kalau harganya jauh di bawah nilai itu.", "Selisih antara nilai dan harga disebut margin keamanan, semacam bantalan kalau hitunganmu meleset."], see: "Graham dan Dodd menerbitkan Security Analysis" },
+            { t: "pick", q: "Apa itu margin keamanan?", opts: ["Membeli jauh di bawah nilai wajar sebagai bantalan", "Menyimpan uang di bawah kasur", "Membeli saham yang naiknya paling cepat"], why: "Kalau kamu membeli jauh lebih murah dari nilainya, salah hitung sedikit tidak langsung membuatmu rugi." },
+            { t: "card", title: "Bunga majemuk", text: ["Hasil investasi yang ditanam lagi ikut menghasilkan. Hasilnya menumpuk di atas hasil.", "Rp10 juta yang tumbuh 10 persen setahun menjadi sekitar Rp26 juta setelah 10 tahun, dan sekitar Rp67 juta setelah 20 tahun. Bahan bakarnya adalah waktu."] },
+            { t: "pick", q: "Rp10 juta tumbuh 10 persen setahun dan hasilnya selalu ditanam lagi. Setelah 20 tahun kira-kira jadi...", opts: ["Rp67 juta", "Rp30 juta", "Rp20 juta"], why: "Tanpa bunga majemuk hanya Rp30 juta. Dengan hasil yang ditanam lagi, jadi sekitar Rp67 juta." },
+            { t: "card", title: "Murah dan sabar", text: ["John Bogle (1976) meluncurkan reksa dana indeks: beli semua saham di pasar dengan biaya sangat murah.", "Warren Buffett bertaruh dana indeks akan mengalahkan hedge fund yang mahal selama 10 tahun, dan ia menang."], see: "Buffett memenangi taruhan melawan hedge fund" },
+            { t: "tf", q: "Buffett kalah dalam taruhan melawan hedge fund.", a: false, why: "Buffett menang telak. Biaya yang tinggi menggerus hasil hedge fund dari tahun ke tahun." },
+            { t: "blank", q: "\"Takutlah saat orang lain ___, dan serakahlah saat orang lain takut.\"", opts: ["serakah", "tidur", "menabung"], why: "Kutipan Buffett yang sering diulang Lo Kheng Hong: beli saat orang panik, hati-hati saat orang euforia." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Graham dan Dodd menerbitkan Security Analysis", "Bogle meluncurkan reksa dana indeks pertama", "Buffett memenangi taruhan melawan hedge fund"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "u6", title: "Dompet negara", icon: "wallet",
+      desc: "Dari mana negara dapat uang, ke mana uangnya pergi, dan kenapa minyak penting.",
+      lessons: [
+        {
+          id: "u6l1", title: "APBN dan subsidi", icon: "receipt",
+          steps: [
+            { t: "card", title: "APBN", text: ["APBN adalah rencana pemasukan dan belanja negara selama setahun. Pemasukan terbesarnya dari pajak.", "Belanjanya antara lain gaji pegawai, sekolah, jalan, subsidi, dan bunga utang. Kalau belanja lebih besar dari pemasukan, terjadi defisit yang ditutup dengan utang."] },
+            { t: "pick", q: "Sumber pemasukan terbesar APBN adalah...", opts: ["Pajak", "Pinjaman dari IMF", "Mencetak uang"], why: "Sebagian besar pemasukan negara berasal dari pajak yang dibayar warga dan perusahaan." },
+            { t: "pick", q: "Belanja negara lebih besar daripada pemasukannya disebut...", opts: ["Defisit", "Surplus", "Inflasi"], why: "Surplus kebalikannya: pemasukan lebih besar dari belanja." },
+            { t: "card", title: "Subsidi", text: ["Subsidi artinya negara menanggung sebagian harga, misalnya BBM. Murah untuk pembeli, tapi mahal untuk APBN.", "Tahun 2022 subsidi energi membengkak lebih dari Rp500 triliun, dan harga Pertalite dinaikkan dari Rp7.650 menjadi Rp10.000 per liter."], see: "Harga BBM subsidi naik 2022" },
+            { t: "tf", q: "Subsidi BBM membuat harga di SPBU lebih murah, tapi membebani anggaran negara.", a: true, why: "Selisih harganya dibayar negara dari APBN, yang sebagian besar berasal dari pajak." },
+            { t: "blank", q: "Pada September 2022, Pertalite naik dari Rp7.650 menjadi Rp___ per liter.", opts: ["10.000", "8.000", "15.000"], why: "Kenaikan itu ikut mendorong inflasi Indonesia ke sekitar 6 persen." }
+          ]
+        },
+        {
+          id: "u6l2", title: "Utang dan obligasi", icon: "hand-coins",
+          steps: [
+            { t: "card", title: "Obligasi adalah surat utang", text: ["Saat membeli obligasi negara, misalnya SBN ritel, kamu meminjamkan uang ke negara. Negara membayar bunga rutin lalu mengembalikan pokoknya.", "Bedanya dengan saham: pemegang obligasi adalah pemberi pinjaman, bukan pemilik."] },
+            { t: "pick", q: "Membeli obligasi negara artinya...", opts: ["Meminjamkan uang ke negara", "Memiliki sebagian negara", "Membayar pajak lebih awal"], why: "Kamu menjadi kreditur: negara berutang kepadamu dan membayar bunga." },
+            { t: "card", title: "Saat utang jadi masalah", text: ["Utang bermasalah kalau tidak bisa dibayar. Tahun 1975 Pertamina berutang sekitar 10,5 miliar dolar, kira-kira 30 persen PDB saat itu, dan negara yang menanggung.", "Tahun 1999 pemerintah menerbitkan obligasi rekap sekitar Rp430 triliun untuk menambal bank yang bolong. Bunganya dibayar dari pajak selama puluhan tahun."], see: "Krisis utang Pertamina" },
+            { t: "tf", q: "Bunga obligasi rekap 1999 dibayar dari anggaran negara selama puluhan tahun.", a: true, why: "Bebannya diperkirakan masih terasa sampai 2033, bahkan setelah bank-banknya dijual ke swasta." },
+            { t: "match", q: "Pasangkan istilah dengan artinya", pairs: [["Saham", "Kamu ikut memiliki"], ["Obligasi", "Kamu meminjamkan"], ["Defisit", "Belanja lebih besar dari pemasukan"], ["Subsidi", "Negara menanggung sebagian harga"]] },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Krisis utang Pertamina", "Obligasi rekap perbankan diterbitkan", "Krisis utang Yunani"] }
+          ]
+        },
+        {
+          id: "u6l3", title: "Hidup dari hasil bumi", icon: "fuel",
+          steps: [
+            { t: "card", title: "Bonanza minyak", text: ["Tahun 1973 negara-negara Arab menghentikan ekspor minyak ke Barat, dan harga minyak naik sekitar empat kali lipat.", "Indonesia, yang saat itu pengekspor minyak, mendadak kaya. Uangnya membiayai sekolah Inpres dan puskesmas."], see: "Embargo minyak 1973" },
+            { t: "pick", q: "Kenapa embargo minyak 1973 menguntungkan Indonesia?", opts: ["Indonesia pengekspor minyak, jadi harga tinggi menambah pemasukan", "Indonesia bisa membeli minyak dengan murah", "Indonesia ikut melakukan embargo"], why: "Penjual diuntungkan saat harga naik, dan Indonesia waktu itu penjual minyak." },
+            { t: "card", title: "Naik-turun bersama harga", text: ["Tahun 1986 harga minyak jatuh ke bawah 10 dolar per barel. Penerimaan negara, yang sekitar 70 persen dari migas, langsung terpukul.", "Sejak itu Indonesia mendorong ekspor nonmigas. Negara yang bergantung pada satu komoditas ikut naik-turun bersama harganya."], see: "Harga minyak anjlok 1986" },
+            { t: "tf", q: "Tahun 1986 harga minyak anjlok dan penerimaan negara Indonesia ikut terpukul.", a: true, why: "Saat itu sekitar 70 persen penerimaan negara berasal dari minyak dan gas." },
+            { t: "pick", q: "Apa risiko negara yang bergantung pada satu komoditas?", opts: ["Ekonominya ikut naik-turun mengikuti harga komoditas itu", "Tidak ada risiko sama sekali", "Inflasinya pasti nol"], why: "Saat harga tinggi negara makmur, tapi saat harga jatuh anggarannya ikut ambruk." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Sumur minyak Telaga Said", "Embargo minyak 1973", "Harga minyak anjlok 1986", "Harga BBM subsidi naik 2022"] }
+          ]
+        }
+      ]
+    }
+  ]
+};

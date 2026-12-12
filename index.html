@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="styles.css?v=38">
 </head>
 <body>
 
@@ -26,15 +26,16 @@
     <a class="logo" href="#top" aria-label="Ke atas"><i></i></a>
     <a class="bname" href="#top">Random Timeline<sup>&reg;</sup></a>
     <div class="tbact">
-      <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di linimasa"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <button class="pill flame" id="tbstory" type="button">Mode cerita</button>
+      <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di linimasa"><i data-ic="search"></i></button>
+      <button class="pill flame" id="tbstory" type="button"><i data-ic="play"></i>Mode cerita</button>
     </div>
   </div>
 </header>
 <nav class="nav" id="nav" aria-label="Bagian">
   <div class="navin">
-    <a href="#kamus">Mulai dari sini</a>
+    <a href="#belajar">Belajar</a>
     <a href="#hari-ini">Hari ini</a>
+    <a href="#kamus">Dasar &amp; kamus</a>
     <a href="#koleksi">Koleksi</a>
     <a href="#analisis">Analisis</a>
     <a href="#rentang">Rentang hidup</a>
@@ -54,7 +55,7 @@
         <h1 id="hero-h">Kejadian dulu.<br>Lalu polanya.</h1>
         <p class="lede" id="lede">Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.</p>
         <div class="hcta">
-          <a class="pill light" href="#kamus">Mulai dari sini <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="pill light" href="#belajar">Mulai belajar <span class="arr" aria-hidden="true"><i data-ic="arrow-up-right"></i></span></a>
           <a class="pill ghost" href="#linimasa">Buka linimasa</a>
         </div>
       </div>
@@ -67,17 +68,28 @@
   </div>
 </section>
 
+<section class="band learn" id="belajar" aria-labelledby="learn-h">
+  <div class="wrap">
+    <h2 class="sec" id="learn-h"><span class="sic"><i data-ic="graduation-cap"></i></span>Belajar</h2>
+    <p class="intro">Pelajaran tiga menit tentang uang, bank, inflasi, sampai saham. Dijelaskan dari nol, lalu langsung dicoba dengan soal. Kumpulkan XP, jaga hari beruntun, dan buka unit berikutnya satu per satu. Kemajuanmu tersimpan di perangkat ini.</p>
+    <div class="le-grid">
+      <div class="le-path" id="lpath"></div>
+      <aside class="le-side" id="lside" aria-label="Kemajuan belajar"></aside>
+    </div>
+  </div>
+</section>
+
 <section class="band daily" id="hari-ini">
   <div class="wrap dgrid">
     <div>
-      <h2 class="sec">Hari ini dalam sejarah</h2>
+      <h2 class="sec"><span class="sic"><i data-ic="calendar-days"></i></span>Hari ini dalam sejarah</h2>
       <p class="dday" id="dday"></p>
       <div id="today"></div>
     </div>
     <div>
       <div class="dhead">
-        <h2 class="sec">Tahukah kamu?</h2>
-        <button id="shuffle" class="btn" type="button">Acak lagi</button>
+        <h2 class="sec"><span class="sic"><i data-ic="lightbulb"></i></span>Tahukah kamu?</h2>
+        <button id="shuffle" class="btn" type="button"><i data-ic="shuffle"></i>Acak lagi</button>
       </div>
       <p class="dday" id="tcount"></p>
       <div class="trivia" id="trivia"></div>
@@ -88,13 +100,13 @@
 <section class="band kamus" id="kamus" aria-labelledby="kamus-h">
   <div class="wrap kgrid">
     <div>
-      <h2 class="sec" id="kamus-h">Mulai dari sini</h2>
+      <h2 class="sec" id="kamus-h"><span class="sic"><i data-ic="book-open"></i></span>Mulai dari sini</h2>
       <p class="intro">Belum pernah belajar ekonomi? Baca langkah-langkah singkat ini dulu. Setelah itu linimasa akan jauh lebih masuk akal. Kata bergaris titik di mana pun bisa diketuk untuk melihat artinya.</p>
       <div class="primer" id="primer"></div>
     </div>
     <div>
       <div class="dhead">
-        <h2 class="sec">Kamus istilah</h2>
+        <h2 class="sec"><span class="sic"><i data-ic="notebook-text"></i></span>Kamus istilah</h2>
         <span class="dday" id="gcount"></span>
       </div>
       <label class="gsearch"><span class="sr">Cari istilah</span><input id="gq" type="search" placeholder="Cari istilah, misalnya inflasi" autocomplete="off"></label>
@@ -105,7 +117,7 @@
 
 <section class="band cols" id="koleksi" aria-labelledby="col-h">
   <div class="wrap">
-    <h2 class="sec" id="col-h">Koleksi</h2>
+    <h2 class="sec" id="col-h"><span class="sic"><i data-ic="layers"></i></span>Koleksi</h2>
     <p class="intro">Kumpulan kejadian dengan satu tema. Putar sebagai cerita, satu kejadian per layar, atau tampilkan saja di linimasa.</p>
     <div class="colgrid" id="collections"></div>
   </div>
@@ -113,7 +125,7 @@
 
 <section class="band anal" id="analisis" aria-labelledby="anal-h">
   <div class="wrap">
-    <h2 class="sec" id="anal-h">Analisis</h2>
+    <h2 class="sec" id="anal-h"><span class="sic"><i data-ic="chart-line"></i></span>Analisis</h2>
     <p class="intro">Benang merah di balik ratusan kejadian: kenapa uang kehilangan nilai, siapa yang menguasai mata uang dunia, dan kenapa rupiah terus melemah.</p>
     <figure class="fx" id="fx">
       <div class="fxhead">
@@ -139,7 +151,7 @@
 <section class="band life" id="rentang" aria-labelledby="life-h">
   <div class="wrap">
     <div class="life-head">
-      <h2 id="life-h">Rentang hidup</h2>
+      <h2 class="sec" id="life-h"><span class="sic"><i data-ic="hourglass"></i></span>Rentang hidup</h2>
       <div class="tabs" id="eras" role="tablist" aria-label="Pilih era"></div>
     </div>
     <div class="readout" id="readout" aria-live="polite"></div>
@@ -150,7 +162,7 @@
 
 <main class="band" id="linimasa">
   <div class="wrap">
-    <h2 class="sec">Linimasa</h2>
+    <h2 class="sec"><span class="sic"><i data-ic="git-commit-vertical"></i></span>Linimasa</h2>
     <div class="controls" id="controls">
       <div class="crow">
         <label class="search">
@@ -160,8 +172,8 @@
         <div class="toggles">
           <label class="switch"><input id="personal" type="checkbox"><span>Catatan pribadi</span></label>
           <button id="order" class="btn" type="button">Terlama dulu</button>
-          <button id="storybtn" class="btn dark" type="button">Mode cerita</button>
-          <button id="reset" class="btn link" type="button" hidden>Hapus filter</button>
+          <button id="storybtn" class="btn dark" type="button"><i data-ic="play"></i>Mode cerita</button>
+          <button id="reset" class="btn link" type="button" hidden><i data-ic="x"></i>Hapus filter</button>
         </div>
       </div>
       <p class="colchip" id="colchip" hidden></p>
@@ -177,7 +189,7 @@
 
 <section class="band mapband" id="peta" aria-labelledby="map-h">
   <div class="wrap">
-    <h2 class="sec" id="map-h">Peta</h2>
+    <h2 class="sec" id="map-h"><span class="sic"><i data-ic="map"></i></span>Peta</h2>
     <p class="intro" id="mapnote"></p>
     <div class="map" id="map" role="region" aria-label="Peta lokasi kejadian"></div>
     <p class="hint">Klik penanda untuk melihat kejadian di tempat itu. Lokasi yang ditulis Claude masih draf.</p>
@@ -186,7 +198,7 @@
 
 <section class="band fams" id="silsilah" aria-labelledby="fam-h">
   <div class="wrap">
-    <h2 class="sec" id="fam-h">Silsilah keluarga</h2>
+    <h2 class="sec" id="fam-h"><span class="sic"><i data-ic="network"></i></span>Silsilah keluarga</h2>
     <p class="intro">Hubungan keluarga antartokoh di linimasa. Nama bergaris bawah bisa diklik untuk membuka kisahnya. Silsilah hanya memuat anggota yang relevan, bukan keluarga lengkap.</p>
     <div class="famgrid" id="families"></div>
   </div>
@@ -195,7 +207,7 @@
 <section class="band lineage" id="guru" aria-labelledby="guru-h">
   <div class="wrap">
     <div class="dhead">
-      <h2 class="sec" id="guru-h">Guru dan murid</h2>
+      <h2 class="sec" id="guru-h"><span class="sic"><i data-ic="users"></i></span>Guru dan murid</h2>
       <span class="dday" id="lcount"></span>
     </div>
     <p class="intro">Siapa belajar dari siapa. Ilmu, cara berpikir, dan jaringan diwariskan seperti silsilah keluarga: dari ruang kelas Benjamin Graham, rumah kos Tjokroaminoto, sampai meja Soros. Nama bergaris bawah membuka profilnya.</p>
@@ -206,7 +218,7 @@
 <section class="band quiz" id="kuis" aria-labelledby="quiz-h">
   <div class="wrap qwrap">
     <div>
-      <h2 class="sec" id="quiz-h">Kuis</h2>
+      <h2 class="sec" id="quiz-h"><span class="sic"><i data-ic="brain"></i></span>Kuis</h2>
       <p class="intro">Uji ingatan dari isi linimasa lu sendiri. Soal dibuat acak setiap kali, jadi nggak akan habis.</p>
       <dl class="qscore" id="qscore"></dl>
     </div>
@@ -215,22 +227,26 @@
 </section>
 
 <div class="sheet" id="profile" hidden></div>
+<div class="le-ov" id="lesson" role="dialog" aria-modal="true" aria-label="Pelajaran" hidden></div>
 <div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="Mode cerita" hidden></div>
 
 <footer class="band foot">
   <div class="wrap">
     <p>Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek; filter "Cek fakta" menampilkan mana yang sudah dan belum. Peta: &copy; OpenStreetMap, CARTO; Leaflet.</p>
     <p>Untuk menambah atau mengoreksi kejadian, ubah <code>data.js</code>. Foto dari Wikimedia Commons dan kiriman pemilik situs (folder <code>images/own</code>); tokoh tanpa foto ditampilkan dengan inisial.</p>
+    <p>Ikon: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (lisensi ISC). Font: Plus Jakarta Sans dan Inter.</p>
     <details class="credits"><summary>Kredit foto</summary><ul id="credits"></ul></details>
   </div>
 </footer>
 
-<script src="data.js?v=37"></script>
-<script src="explain.js?v=37"></script>
-<script src="images/manifest.js?v=37"></script>
-<script src="notion-data.js?v=37"></script>
+<script src="icons.js?v=38"></script>
+<script src="data.js?v=38"></script>
+<script src="learn.js?v=38"></script>
+<script src="explain.js?v=38"></script>
+<script src="images/manifest.js?v=38"></script>
+<script src="notion-data.js?v=38"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js?v=37"></script>
+<script src="app.js?v=38"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try {
