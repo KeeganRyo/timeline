@@ -137,6 +137,7 @@
     const order = [["inflation", "Inflasi", "flame"], ["bi", "Suku bunga BI", "landmark"], ["ihsg", "IHSG", "trending-up"], ["gold", "Emas", "coins"]];
     const tabs = ind.querySelector(".indtabs"), plot = $("#indplot"), live = $("#indlive");
     let ch = null, curKey = store("ind", "inflation");
+    if (!order.some(([k]) => k === curKey)) curKey = "inflation";
     function store(k, d) { try { const v = localStorage.getItem("tl." + k); return v == null ? d : JSON.parse(v); } catch { return d; } }
     tabs.innerHTML = order.map(([k, lab, ic]) => `<button type="button" class="tab" role="tab" data-ind="${k}" aria-selected="false">${IC(ic)}${lab}</button>`).join("");
     const stats = (k, s, P) => {
@@ -165,7 +166,7 @@
       if (ch) ch.stop();
       ch = chart(plot, live, s, { log: s.log });
       $("#indstats").innerHTML = stats(k, s, ch.P).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
-      $("#indnote").innerHTML = `${esc(s.note)} Sumber: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)}</a>.`;
+      $("#indnote").innerHTML = `${esc(s.note)} Sumber: <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.source)}</a>.`;
       plot.setAttribute("aria-label", `${s.title}, ${ch.P[0].when} sampai ${ch.P[ch.P.length - 1].when}. Gunakan panah kiri dan kanan untuk menelusuri, Enter untuk membuka kejadian.`);
       $("#indtable").innerHTML = `<thead><tr><th scope="col">Waktu</th><th scope="col">Nilai</th><th scope="col">Kejadian</th></tr></thead><tbody>${ch.P.map(p => `<tr><td>${esc(p.when)}</td><td>${esc(fmtV(s, p.v))}${p.est ? " (perkiraan)" : ""}</td><td>${p.it ? `<button type="button" class="glink" data-goto="${p.it.id}">${esc(p.label)}</button>` : esc(p.label || "")}</td></tr>`).join("")}</tbody>`;
     };
@@ -195,9 +196,11 @@
     const priceRatio = y => { let r = 1; for (let t = y + 1; t <= END; t++) r *= 1 + INF[t] / 100; return r; };
     const rp = v => v >= 1e12 ? `Rp${nf(v / 1e12, 1)} triliun` : v >= 1e9 ? `Rp${nf(v / 1e9, 1)} miliar` : v >= 1e6 ? `Rp${nf(v / 1e6, v >= 1e8 ? 0 : 1)} juta` : "Rp" + nf(Math.round(v));
     const amt = $("#camt"), yr = $("#cyr"), yv = $("#cyrv"), out = $("#cout");
+    $("#cform")?.addEventListener("submit", ev => ev.preventDefault());
     const st = (() => { try { return JSON.parse(localStorage.getItem("tl.calc")) || {}; } catch { return {}; } })();
-    amt.value = nf(st.a || 100000); yr.value = st.y || 1997;
-    const parseAmt = () => +String(amt.value).replace(/[^\d]/g, "") || 0;
+    const a0 = Math.floor(+st.a), y0 = Math.floor(+st.y);
+    amt.value = nf(a0 > 0 && a0 < 1e15 ? a0 : 100000); yr.value = y0 >= 1980 && y0 <= 2024 ? y0 : 1997;
+    const parseAmt = () => Math.min(1e15, +String(amt.value).replace(/[^\d]/g, "").slice(0, 16) || 0);
     const quick = $("#cquick");
     quick.innerHTML = [1980, 1990, 1997, 2005, 2015].map(y => `<button type="button" class="chip" data-cy="${y}">${y}</button>`).join("");
     const run = () => {

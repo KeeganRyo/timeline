@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Random Timeline</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7M2f5PCqFJxundeY2Vn4D0/VxbLa0C6i6tN4CUwb4rE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem("tl.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#000000":"#ffffff";})()</script>
 <meta name="description" content="Sejarah uang, bisnis, dan ekonomi dari 1250 SM sampai sekarang, dijelaskan dengan bahasa sehari-hari. Linimasa, pelajaran singkat, dan kalkulator dulu vs sekarang.">
@@ -34,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=41">
+<link rel="stylesheet" href="styles.css?v=42">
 </head>
 <body>
 
@@ -148,9 +150,9 @@
     <h2 class="sec" id="calc-h"><span class="sic"><i data-ic="calculator"></i></span>Dulu vs sekarang</h2>
     <p class="intro">Uang seratus ribu di tahun 1997 itu setara berapa sekarang? Dan kalau dulu ditukar dolar, dibelikan emas, atau ditaruh di saham, sekarang jadi berapa? Pilih jumlah dan tahunnya, hasilnya langsung muncul.</p>
     <div class="cgrid">
-      <form class="cform" onsubmit="return false" aria-label="Isian kalkulator">
+      <form class="cform" id="cform" aria-label="Isian kalkulator">
         <label class="cfield" for="camt"><span>Jumlah uang</span></label>
-        <div class="cin"><b>Rp</b><input id="camt" type="text" inputmode="numeric" autocomplete="off" aria-describedby="camt-h"></div>
+        <div class="cin"><b>Rp</b><input id="camt" type="text" inputmode="numeric" autocomplete="off" maxlength="22" aria-describedby="camt-h"></div>
         <div class="cpre" id="camt-h"><button type="button" class="chip" data-ca="10000">10 rb</button><button type="button" class="chip" data-ca="100000">100 rb</button><button type="button" class="chip" data-ca="1000000">1 juta</button><button type="button" class="chip" data-ca="10000000">10 juta</button></div>
         <div class="cfield cyr"><label for="cyr">Di tahun</label><output id="cyrv" for="cyr"></output></div>
         <input type="range" id="cyr" min="1980" max="2024" step="1">
@@ -318,26 +320,16 @@
   </div>
 </footer>
 
-<script src="icons.js?v=41"></script>
-<script src="data.js?v=41"></script>
-<script src="learn.js?v=41"></script>
-<script src="explain.js?v=41"></script>
-<script src="images/manifest.js?v=41"></script>
-<script src="notion-data.js?v=41"></script>
+<script src="icons.js?v=42"></script>
+<script src="data.js?v=42"></script>
+<script src="learn.js?v=42"></script>
+<script src="explain.js?v=42"></script>
+<script src="images/manifest.js?v=42"></script>
+<script src="notion-data.js?v=42"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="series.js?v=41"></script>
-<script src="app.js?v=41"></script>
-<script src="charts.js?v=41"></script>
-<script>
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
-    try {
-      // reload once when a new version takes over, so the screen never shows an old copy
-      let reloaded = false;
-      const hadController = !!navigator.serviceWorker.controller;
-      navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
-      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
-    } catch (e) {}
-  }
-</script>
+<script src="series.js?v=42"></script>
+<script src="app.js?v=42"></script>
+<script src="charts.js?v=42"></script>
+<script src="sw-register.js?v=42"></script>
 </body>
 </html>

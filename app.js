@@ -4,6 +4,8 @@
   const $ = s => document.querySelector(s);
   const IC = (n, c) => (window.ic ? window.ic(n, c) : "");
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // hanya tautan http(s) yang boleh jadi href; mencegah javascript: atau data: dari data luar (Notion)
+  const safeUrl = u => { try { const x = new URL(String(u)); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
   // penjelasan untuk orang awam (explain.js): primer, kamus istilah, cerita koleksi, "Gampangnya"
   const EX = Object.assign({ primer: [], glossary: [], stories: {}, simple: {} }, window.EXPLAIN || {});
   const GL = EX.glossary;
@@ -176,12 +178,16 @@
   };
   const state = {
     q: "", f: {},
-    personal: store.get("personal", false), asc: store.get("asc", true), era: store.get("era", "modern"),
+    personal: store.get("personal", false) === true, asc: store.get("asc", true) !== false, era: String(store.get("era", "modern")),
     year: null, active: null, col: null
   };
   const hooks = [];
   // ---- simpanan pribadi: bintang dan catatan, disimpan per kejadian (kunci = slug judul)
-  const saved = { stars: new Set(store.get("stars", [])), notes: store.get("notes", {}) };
+  // data simpanan bisa rusak atau datang dari file cadangan: periksa bentuknya sebelum dipakai
+  const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
+  const cleanStars = v => (Array.isArray(v) ? v.filter(k => typeof k === "string" && k.length < 200).slice(0, 5000) : []);
+  const cleanNotes = v => { const o = Object.create(null); if (isObj(v)) for (const [k, t] of Object.entries(v)) if (typeof t === "string" && t.trim() && k.length < 200) o[k] = t.slice(0, 2000); return o; };
+  const saved = { stars: new Set(cleanStars(store.get("stars", []))), notes: cleanNotes(store.get("notes", {})) };
   const saveStars = () => store.set("stars", [...saved.stars]);
   const saveNotes = () => store.set("notes", saved.notes);
   const visibleAll = () => items.filter(it => state.personal || !it.personal);
@@ -362,7 +368,7 @@
     if (ev.key === "ArrowLeft") { setYear(state.year - k); ev.preventDefault(); }
   });
   let jumpLock = 0;
-  const jumpTo = id => {
+  const jumpTo = (id, instant = false) => {
     const it = items.find(i => i.id === id);
     if (it && it.personal && !state.personal) return;
     if (it && !passes(it)) resetFilters();
@@ -370,8 +376,23 @@
     renderList();
     const el = document.getElementById(id);
     jumpLock = Date.now() + 1500;
-    if (el) { el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); setActive(id); }
+    if (!el) return;
+    const block = () => (el.offsetHeight > innerHeight * .55 ? "start" : "center");
+    el.scrollIntoView({ behavior: instant || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: block() });
+    setActive(id);
+    // foto di atasnya bisa selesai dimuat saat menggulir dan menggeser posisi; luruskan lagi kalau pengguna belum menggulir sendiri
+    const tok = ++jumpTok;
+    const settle = () => {
+      if (tok !== jumpTok) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < 70 || r.top > innerHeight * .7) el.scrollIntoView({ behavior: "auto", block: block() });
+    };
+    if ("onscrollend" in window) addEventListener("scrollend", () => setTimeout(settle, 150), { once: true });
+    else setTimeout(settle, 1500);
+    setTimeout(settle, 2600);
   };
+  let jumpTok = 0;
+  for (const t of ["wheel", "touchstart", "keydown"]) addEventListener(t, () => { if (Date.now() > jumpLock - 1300) jumpTok++; }, { passive: true });
   chart.addEventListener("click", ev => {
     const b = ev.target.closest("[data-jump]"); if (b) jumpTo(b.dataset.jump);
   });
@@ -471,7 +492,7 @@
     ? `<div class="who"><h5>${IC("users")}Tokoh terlibat</h5><div class="pchips">${it.who.filter(q => state.personal || !q.personal).map(q => chip(q)).join("")}</div></div>` : "";
   const wikiQ = it => `https://id.wikipedia.org/w/index.php?search=${encodeURIComponent(it.person ? it.person.name : it.title)}`;
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
-  const srcHtml = it => `<p class="src">${IC(it.checked ? "badge-check" : "circle-help")}${it.checked ? "Sudah dicek" : "Draf, belum dicek"}${it.sources.length ? ". Sumber: " + it.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join(", ") : ""}. <a href="${wikiQ(it)}" target="_blank" rel="noopener">Cek di Wikipedia</a></p>`;
+  const srcHtml = it => `<p class="src">${IC(it.checked ? "badge-check" : "circle-help")}${it.checked ? "Sudah dicek" : "Draf, belum dicek"}${it.sources.filter(safeUrl).length ? ". Sumber: " + it.sources.filter(safeUrl).map(u => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join(", ") : ""}. <a href="${esc(wikiQ(it))}" target="_blank" rel="noopener noreferrer">Cek di Wikipedia</a></p>`;
   const tagsHtml = it => `<div class="tags">
       <span class="tag cat-${esc(it.field)}"><i></i>${esc(LABEL[it.field] || it.field)}</span>
       <span class="tag">${esc(LABEL[it.region] || it.region)}</span>
@@ -884,12 +905,23 @@
   });
   $("#svimport")?.addEventListener("change", ev => {
     const f = ev.target.files[0]; if (!f) return;
+    if (f.size > 2e6) { toast("File terlalu besar untuk cadangan"); ev.target.value = ""; return; }
     const rd = new FileReader();
     rd.onload = () => {
       try {
         const j = JSON.parse(rd.result);
-        if (!j || j.app !== "random-timeline" || typeof j.data !== "object") throw 0;
-        const keys = Object.keys(j.data).filter(k => k.startsWith("tl.") && typeof j.data[k] === "string");
+        if (!isObj(j) || j.app !== "random-timeline" || !isObj(j.data)) throw 0;
+        // hanya kunci yang dikenal aplikasi, dan nilainya harus JSON dengan bentuk yang benar
+        const ok = {
+          "tl.stars": Array.isArray, "tl.notes": isObj, "tl.learn": isObj, "tl.calc": isObj,
+          "tl.best": v => typeof v === "number", "tl.personal": v => typeof v === "boolean", "tl.asc": v => typeof v === "boolean",
+          "tl.era": v => typeof v === "string" && v.length < 40, "tl.ind": v => typeof v === "string" && v.length < 40,
+          "tl.theme": v => v === "light" || v === "dark"
+        };
+        const keys = Object.keys(j.data).filter(k => {
+          if (!Object.prototype.hasOwnProperty.call(ok, k) || typeof j.data[k] !== "string" || j.data[k].length > 500000) return false;
+          try { return ok[k](JSON.parse(j.data[k])); } catch { return false; }
+        });
         if (!keys.length) throw 0;
         if (!confirm(`Pulihkan ${keys.length} data dari cadangan ${String(j.at || "").slice(0, 10)}? Progres di perangkat ini akan ditimpa.`)) return;
         keys.forEach(k => localStorage.setItem(k, j.data[k]));
@@ -987,15 +1019,15 @@
     if (location.hash.startsWith("#tokoh-")) history.pushState(null, "", location.pathname + location.search);
   };
   const fromHash = () => {
-    const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    let h = ""; try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch { return; }
     if (h.startsWith("kejadian-")) {
       const it = byKey.get(h.slice(9));
-      if (it) { if (it.personal && !state.personal) return; setTimeout(() => { jumpTo(it.id); const el = document.getElementById(it.id); if (el) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2200); } }, 60); }
+      if (it) { if (it.personal && !state.personal) return; setTimeout(() => { jumpTo(it.id, true); const el = document.getElementById(it.id); if (el) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2200); } }, 60); }
       return;
     }
     if (!h.startsWith("tokoh-")) { if (!sheet.hidden) { sheet.hidden = true; sheet.innerHTML = ""; if (reel.hidden) document.body.classList.remove("lock"); } return; }
     const p = people.find(x => "tokoh-" + slug(x.name) === h);
-    if (p) openProfile(p.id);
+    if (p && (!(p.personal || p.field === "pribadi") || state.personal)) openProfile(p.id);
   };
   window.addEventListener("hashchange", fromHash);
   window.addEventListener("popstate", fromHash);
@@ -1011,7 +1043,7 @@
   }, true);
 
   // ---- quiz
-  const quiz = { score: 0, streak: 0, best: store.get("best", 0), q: null, done: false };
+  const quiz = { score: 0, streak: 0, best: Math.max(0, Math.floor(+store.get("best", 0)) || 0), q: null, done: false };
   const pool = () => items.filter(it => state.personal || !it.personal);
   const rand = arr => arr[Math.floor(Math.random() * arr.length)];
   const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
@@ -1068,7 +1100,14 @@
   // ---- belajar: jalur pelajaran pendek dengan XP, streak, dan nyawa
   const LE = window.LEARN;
   if (LE && $("#belajar")) {
-    const L = Object.assign({ done: {}, xp: 0, days: {}, streak: { n: 0, last: "" }, miss: [] }, store.get("learn", {}));
+    const L0 = store.get("learn", {}), L1 = isObj(L0) ? L0 : {};
+    const L = {
+      done: isObj(L1.done) ? L1.done : {},
+      xp: Math.max(0, +L1.xp || 0),
+      days: isObj(L1.days) ? L1.days : {},
+      streak: isObj(L1.streak) ? { n: Math.max(0, +L1.streak.n || 0), last: String(L1.streak.last || "") } : { n: 0, last: "" },
+      miss: Array.isArray(L1.miss) ? L1.miss.filter(m => typeof m === "string") : []
+    };
     const saveL = () => store.set("learn", L);
     const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
@@ -1744,7 +1783,7 @@
 
   // ---- photo credits
   $("#credits").innerHTML = Object.entries(IMG).map(([k, v]) =>
-    `<li>${esc(k)}: ${esc(v.artist)}, ${esc(v.license)}, <a href="${esc(v.page)}">Wikimedia Commons</a></li>`).join("") || "<li>Belum ada foto.</li>";
+    `<li>${esc(k)}: ${esc(v.artist)}, ${esc(v.license)}, ${safeUrl(v.page) ? `<a href="${esc(safeUrl(v.page))}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>` : "Wikimedia Commons"}</li>`).join("") || "<li>Belum ada foto.</li>";
 
   window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast };
   renderSaved();
