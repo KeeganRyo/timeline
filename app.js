@@ -1176,12 +1176,11 @@
             return `<li class="le-nwrap${open ? " open" : ""}" style="--off:${off}">
               ${state === "cur" && !open ? `<span class="le-start" aria-hidden="true">Mulai</span>` : ""}
               <button type="button" class="le-node ${state}${n.kind === "review" ? " rev" : ""}" data-node="${n.id}" aria-expanded="${open}" aria-label="${esc(`${lab}: ${n.title}${state === "lock" ? ", terkunci" : state === "done" ? ", selesai" : ""}`)}">${IC(state === "lock" ? "lock" : state === "done" && n.kind !== "review" ? "check" : n.icon)}</button>
-              ${open ? `<div class="le-pop ${state}" role="group">
+            </li>${open ? `<li class="le-popli" style="--ax:${off * (matchMedia("(max-width: 900px)").matches ? 40 : 58)}px"><div class="le-pop ${state}" role="group">
                 <p class="le-plab">${esc(lab)}</p><b>${esc(n.title)}</b>
                 <p>${state === "lock" ? "Selesaikan dulu titik sebelumnya untuk membuka ini." : n.kind === "review" ? "Campuran soal dari semua pelajaran di unit ini." : `${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.`}</p>
                 ${state === "lock" ? "" : `<button type="button" class="pill ${state === "done" ? "light" : "flame"} sm" data-le="start" data-id="${n.id}">${state === "done" ? `${IC("rotate-ccw")}Ulangi +5 XP` : `${IC("play")}Mulai +${n.kind === "review" ? 20 : 10} XP`}</button>`}
-              </div>` : ""}
-            </li>`;
+              </div></li>` : ""}`;
           }).join("")}</ol>
         </section>`;
       }).join("");
