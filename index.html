@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=35">
+<link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body>
 
@@ -38,6 +38,7 @@
     <a href="#linimasa">Linimasa</a>
     <a href="#peta">Peta</a>
     <a href="#silsilah">Silsilah keluarga</a>
+    <a href="#guru">Guru &amp; murid</a>
     <a href="#kuis">Kuis</a>
   </nav>
 </header>
@@ -94,7 +95,7 @@
       <div class="fxhead">
         <div>
           <h3>Berapa rupiah untuk satu dolar Amerika</h3>
-          <p class="fxsub">1970 sampai pertengahan 2026. Titik hitam adalah kejadian; ketuk untuk membukanya di linimasa.</p>
+          <p class="fxsub">1970 sampai pertengahan 2026. Titik bulat adalah kejadian; ketuk untuk membukanya di linimasa.</p>
         </div>
         <div class="fxtoggle" role="group" aria-label="Skala grafik">
           <button type="button" class="tab" data-scale="lin" aria-pressed="true">Skala biasa</button>
@@ -167,6 +168,17 @@
   </div>
 </section>
 
+<section class="band lineage" id="guru" aria-labelledby="guru-h">
+  <div class="wrap">
+    <div class="dhead">
+      <h2 class="sec" id="guru-h">Guru dan murid</h2>
+      <span class="dday" id="lcount"></span>
+    </div>
+    <p class="intro">Siapa belajar dari siapa. Ilmu, cara berpikir, dan jaringan diwariskan seperti silsilah keluarga: dari ruang kelas Benjamin Graham, rumah kos Tjokroaminoto, sampai meja Soros. Nama bergaris bawah membuka profilnya.</p>
+    <div class="lgrid" id="lineages"></div>
+  </div>
+</section>
+
 <section class="band quiz" id="kuis" aria-labelledby="quiz-h">
   <div class="wrap qwrap">
     <div>
@@ -189,12 +201,12 @@
   </div>
 </footer>
 
-<script src="data.js?v=35"></script>
-<script src="explain.js?v=35"></script>
-<script src="images/manifest.js?v=35"></script>
-<script src="notion-data.js?v=35"></script>
+<script src="data.js?v=36"></script>
+<script src="explain.js?v=36"></script>
+<script src="images/manifest.js?v=36"></script>
+<script src="notion-data.js?v=36"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js?v=35"></script>
+<script src="app.js?v=36"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try {

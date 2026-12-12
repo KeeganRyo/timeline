@@ -2201,5 +2201,203 @@ window.IMAGES = {
   "artist": "Bank Indonesia",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Perry_Warjiyo_official_portrait_(cropped).jpg"
+ },
+ "Benjamin Graham": {
+  "src": "images/benjamin-graham.jpg",
+  "artist": "AnonymousUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Graham_(1894-1976)_portrait_on_23_March_1950.jpg"
+ },
+ "Warren Buffett": {
+  "src": "images/warren-buffett.jpg",
+  "artist": "USA International Trade Administration",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_(cropped).jpg"
+ },
+ "Charlie Munger": {
+  "src": "images/charlie-munger.jpg",
+  "artist": "Nick",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Charlie_Munger_(cropped).jpg"
+ },
+ "Mark Mobius": {
+  "src": "images/mark-mobius.jpg",
+  "artist": "www.marcinmizerski.com",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mark_Mobius_(rectangle_portrait_crop).jpg"
+ },
+ "John Bogle": {
+  "src": "images/john-bogle.jpg",
+  "artist": "BillCramer",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Photo_of_a_John_C._Bogle_By_Bill_Cramer.jpg"
+ },
+ "George Soros": {
+  "src": "images/george-soros.jpg",
+  "artist": "Aris Oikonomou / European Commission",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:George_Soros,_Founder_and_Chairman_of_the_Open_Society_Foundations,_visits_the_EC_(3x4_cropped).jpg"
+ },
+ "Jim Rogers": {
+  "src": "images/jim-rogers.jpg",
+  "artist": "FDV",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jim-rogers-madrid-160610.jpg"
+ },
+ "Ray Dalio": {
+  "src": "images/ray-dalio.jpg",
+  "artist": "Web Summit",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Forum_-_Day_2,_November_7_HM1_7481_(44858045925).jpg"
+ },
+ "Jim Simons": {
+  "src": "images/jim-simons.jpg",
+  "artist": "Gleuschk",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jim_Simons_at_MSRI.jpg"
+ },
+ "Jesse Livermore": {
+  "src": "images/jesse-livermore.jpg",
+  "artist": "Acme Photo",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Press_photo_of_Jesse_Livermore_in_1940_(cropped).jpg"
+ },
+ "John Maynard Keynes": {
+  "src": "images/john-maynard-keynes.jpg",
+  "artist": "Unknown, dedicated to Bettmann Archive",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Maynard_Keynes_(1929).jpg"
+ },
+ "Howard Marks": {
+  "src": "images/howard-marks.jpg",
+  "artist": "kellywritershouse",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Howard_Marks_2.17.12_(cropped).jpg"
+ },
+ "Scott Bessent": {
+  "src": "images/scott-bessent.jpg",
+  "artist": "U.S. Department of the Treasury",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent_(borderless)_(cropped).jpg"
+ },
+ "H.O.S. Tjokroaminoto": {
+  "src": "images/h-o-s-tjokroaminoto.jpg",
+  "artist": "Uncredited.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:HOS_Tjokroaminoto,_20_Mei_Pelopor_17_Agustus,_p43.jpg"
+ },
+ "Tjokroaminoto memimpin Sarekat Islam": {
+  "src": "images/tjokroaminoto-memimpin-sarekat-islam.jpg",
+  "artist": "Uncredited.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:HOS_Tjokroaminoto,_20_Mei_Pelopor_17_Agustus,_p43.jpg"
+ },
+ "Graham dan Dodd menerbitkan Security Analysis": {
+  "src": "images/graham-dan-dodd-menerbitkan-security-analysis.jpg",
+  "artist": "(i) Manny Warman or optionally, Emanuel \"Manny\" Warman (1915-1983),Columbia University's official photographer for 37 ye",
+  "license": "Attribution",
+  "page": "https://commons.wikimedia.org/wiki/File:David_LeFevre_Dodd.jpg"
+ },
+ "Buffett mendirikan Buffett Partnership": {
+  "src": "images/buffett-mendirikan-buffett-partnership.jpg",
+  "artist": "Quintin Soloviev",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Omaha,_Nebraska.jpg"
+ },
+ "Buffett mengambil alih Berkshire Hathaway": {
+  "src": "images/buffett-mengambil-alih-berkshire-hathaway.jpg",
+  "artist": "JonClee86",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:OmahaKiewitPlaza.jpg"
+ },
+ "Berkshire membeli See's Candies": {
+  "src": "images/berkshire-membeli-see-s-candies.jpg",
+  "artist": "Coolcaesar at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sees_Candies_headquarters.jpg"
+ },
+ "Templeton merekrut Mark Mobius untuk pasar berkembang": {
+  "src": "images/templeton-merekrut-mark-mobius-untuk-pasar-berkembang.jpg",
+  "artist": "Coolcaesar",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:One_Franklin_Parkway.jpg"
+ },
+ "Buffett membeli saham Coca-Cola": {
+  "src": "images/buffett-membeli-saham-coca-cola.jpg",
+  "artist": "DXR",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coca-Cola_Tower_and_Guggenheim_Building,_Atlanta,_Northeast_view_20160717_1.jpg"
+ },
+ "Mahathir menyalahkan Soros atas krisis": {
+  "src": "images/mahathir-menyalahkan-soros-atas-krisis.jpg",
+  "artist": "kremlin.ru",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mahathir_Mohamad_13112018_(cropped).jpg"
+ },
+ "Buffett menanam 5 miliar dolar di Goldman Sachs": {
+  "src": "images/buffett-menanam-5-miliar-dolar-di-goldman-sachs.jpg",
+  "artist": "Ajay Suresh",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Goldman_Sachs_(55312935052).jpg"
+ },
+ "Berkshire membeli saham BYD": {
+  "src": "images/berkshire-membeli-saham-byd.jpg",
+  "artist": "iMoD Official",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BYD_Company_Limited_headquarters_01.png"
+ },
+ "BYD masuk pasar Indonesia": {
+  "src": "images/byd-masuk-pasar-indonesia.jpg",
+  "artist": "iMoD Official",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BYD_Zhengzhou_All-Terrain_Circuit_entrance.png"
+ },
+ "Scott Bessent menjadi Menteri Keuangan Amerika": {
+  "src": "images/scott-bessent-menjadi-menteri-keuangan-amerika.jpg",
+  "artist": "Carol M. Highsmith",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:U.S._Treasury_Department_Building,_Washington,_D.C_LCCN2011635063.jpg"
+ },
+ "Buffett mengumumkan pensiun sebagai CEO": {
+  "src": "images/buffett-mengumumkan-pensiun-sebagai-ceo.jpg",
+  "artist": "Tankforwin",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Greg_Abel.jpg"
+ },
+ "Credit Suisse diambil alih UBS": {
+  "src": "images/credit-suisse-diambil-alih-ubs.jpg",
+  "artist": "Hadi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Credit_Suisse_und_Nationalbank_in_Bern_02.jpg"
+ },
+ "Jesse Livermore bertaruh turun saat Panik 1907": {
+  "src": "images/jesse-livermore-bertaruh-turun-saat-panik-1907.jpg",
+  "artist": "Soerfm",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1907_Panic_crop.png"
+ },
+ "Templeton membeli semua saham di bawah 1 dolar": {
+  "src": "images/templeton-membeli-semua-saham-di-bawah-1-dolar.jpg",
+  "artist": "Jeffrey Zeldman from Manhattan, USA",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_Facade_2015.jpg"
+ },
+ "Ray Dalio diumumkan sebagai penasihat Danantara": {
+  "src": "images/ray-dalio-diumumkan-sebagai-penasihat-danantara.jpg",
+  "artist": "Medelam",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wisma_Danantara_Indonesia_(2025)_01.jpg"
+ },
+ "Fisher menerbitkan Common Stocks and Uncommon Profits": {
+  "src": "images/fisher-menerbitkan-common-stocks-and-uncommon-profits.jpg",
+  "artist": "CacioPepeLePu",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Motorola_Solutions_IL01_tower.jpg"
+ },
+ "Buffett mundur sebagai ketua Berkshire": {
+  "src": "images/buffett-mundur-sebagai-ketua-berkshire.jpg",
+  "artist": "President Of Ukraine from Україна",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Howard_Buffett_unveiled_a_plaque_dedicated_to_himself,_as_an_American_philanthropist,_on_the_Walk_of_the_Brave_in_Kyiv,_Ukraine_on_18;December_2023_(cropped).jpg"
  }
 };

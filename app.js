@@ -229,7 +229,7 @@
     const rows = ps.map(p => {
       const a = pct(dec(p.b), e);
       const b = Math.min(100, pct(p.x ? dec(p.x) : dec(TODAY), e));
-      return `<div class="row" data-id="${p.id}">
+      return `<div class="row cat-${esc(p.field)}" data-id="${p.id}">
         <button class="nm" type="button" data-profile="${p.id}" title="Profil ${esc(p.name)}">${avatar(bornItem(p), 30)}<span>${esc(p.name)}</span></button>
         <div class="tr"><span class="bar${p.x ? "" : " alive"}" style="left:${a}%;width:${Math.max(.8, b - a)}%"></span><span class="yrs">${esc(`${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}`)}</span></div>
       </div>`;
@@ -556,6 +556,67 @@
       ${f.biz ? bizHtml(f.biz) : ""}
     </article>`).join("");
 
+  // ---- guru dan murid
+  const MENT = (D.mentors || []).map(([from, to, kind, how]) => ({ from, to, kind, how }));
+  const KIND_UP = { guru: "Guru", bos: "Atasan dan mentor", pengaruh: "Panutan, lewat buku atau teladan", mitra: "Mitra" };
+  const KIND_DOWN = { guru: "Murid", bos: "Anak didik", pengaruh: "Terinspirasi olehnya", mitra: "Mitra" };
+  const mface = name => {
+    const p = byName[name];
+    const it = p ? bornItem(p) : { photo: null, face: name, kind: "born" };
+    return { p, it };
+  };
+  const mentorRow = (name, label, how, kind) => {
+    const { p, it } = mface(name);
+    const years = p ? `${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}` : "";
+    const head = `${avatar(it, "chip")}<span class="mrn"><b>${esc(name)}</b><em><span class="lkind k-${esc(kind)}">${esc(label)}</span>${years ? ` ${esc(years)}` : ""}</em></span>`;
+    return `<li class="mrow">${p && (state.personal || !p.personal) ? `<button type="button" class="mwho" data-profile="${p.id}">${head}</button>` : `<span class="mwho off">${head}</span>`}${how ? `<p>${esc(how)}</p>` : ""}</li>`;
+  };
+  const mentorsOf = p => {
+    const up = MENT.filter(m => m.to === p.name && m.kind !== "mitra");
+    const mates = MENT.filter(m => m.kind === "mitra" && (m.to === p.name || m.from === p.name));
+    const down = MENT.filter(m => m.from === p.name && m.kind !== "mitra");
+    return { up, mates, down, n: up.length + mates.length + down.length };
+  };
+  const mentorSection = p => {
+    const { up, mates, down, n } = mentorsOf(p);
+    if (!n) return "";
+    const grp = (t, rows) => rows.length ? `<p class="plabel">${t}</p><ul class="mlist">${rows.join("")}</ul>` : "";
+    return `<section><h3>Guru dan murid</h3>
+      ${grp("Belajar dari", up.map(m => mentorRow(m.from, KIND_UP[m.kind], m.how, m.kind)))}
+      ${grp("Mitra", mates.map(m => mentorRow(m.from === p.name ? m.to : m.from, "Mitra", m.how, "mitra")))}
+      ${grp("Murid dan penerus", down.map(m => mentorRow(m.to, KIND_DOWN[m.kind], m.how, m.kind)))}
+    </section>`;
+  };
+  const lineEl = $("#lineages");
+  if (lineEl) {
+    const covered = new Set();
+    const node = (name, depth, seen, via) => {
+      const { p, it } = mface(name);
+      const years = p ? `${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}` : "";
+      const kids = MENT.filter(m => m.from === name && m.kind !== "mitra");
+      const mates = MENT.filter(m => m.kind === "mitra" && (m.from === name || m.to === name));
+      mates.forEach(m => covered.add(m));
+      const rep = seen.has(name); seen.add(name);
+      const nm = `${avatar(it, "lin")}<span class="lnm"><b>${esc(name)}</b>${years ? `<em>${esc(years)}</em>` : ""}</span>`;
+      const who = p && (state.personal || !p.personal) ? `<button type="button" class="lwho" data-profile="${p.id}">${nm}</button>` : `<span class="lwho off">${nm}</span>`;
+      const mateHtml = mates.length ? `<p class="lmate">Mitra: ${mates.map(m => { const o = m.from === name ? m.to : m.from, q = byName[o]; return q ? `<button type="button" class="glink" data-profile="${q.id}">${esc(o)}</button>` : esc(o); }).join(", ")}</p>` : "";
+      const kidsHtml = !rep && kids.length ? `<ul class="lkids">${kids.map(m => { covered.add(m); return node(m.to, depth + 1, seen, m); }).join("")}</ul>` : "";
+      return `<li class="lnode">${via ? `<span class="lkind k-${esc(via.kind)}">${esc(KIND_DOWN[via.kind])}</span>` : ""}${who}${via && via.how ? `<p class="lhow">${esc(via.how)}</p>` : ""}${rep ? `<p class="lhow">Lihat di atas.</p>` : mateHtml}${kidsHtml}</li>`;
+    };
+    const cards = (D.lineages || []).map(l => `<article class="lcard">
+        <h3>${esc(l.title)}</h3>${l.desc ? `<p class="ldesc">${esc(l.desc)}</p>` : ""}
+        <ul class="ltree">${node(l.root, 0, new Set(), null)}</ul>
+      </article>`).join("");
+    const rest = MENT.filter(m => !covered.has(m));
+    lineEl.innerHTML = cards + (rest.length ? `<article class="lcard lrest"><h3>Hubungan lain</h3><p class="ldesc">Guru, atasan, dan mitra yang membentuk tokoh-tokoh lain di linimasa.</p>
+      <ul class="mlist">${rest.map(m => {
+        const a = byName[m.from], b = byName[m.to];
+        const nm = (n, q) => q ? `<button type="button" class="glink strong" data-profile="${q.id}">${esc(n)}</button>` : `<b>${esc(n)}</b>`;
+        return `<li class="mpair"><p class="mpn">${nm(m.from, a)} <span class="marr" aria-label="${m.kind === "mitra" ? "bermitra dengan" : "membimbing"}">${m.kind === "mitra" ? "&amp;" : "→"}</span> ${nm(m.to, b)} <span class="lkind k-${esc(m.kind)}">${esc(m.kind === "mitra" ? "Mitra" : KIND_UP[m.kind])}</span></p><p>${esc(m.how)}</p></li>`;
+      }).join("")}</ul></article>` : "");
+    $("#lcount").textContent = `${MENT.length} hubungan`;
+  }
+
   // ---- today in history and computed trivia
   const DAY = 864e5;
   const todayMid = new Date(TODAY.y, TODAY.m - 1, TODAY.d);
@@ -702,6 +763,7 @@
         const q = f.m.ref ? byName[f.m.ref] : null;
         return q ? chip(q, f.rel) : `<span class="pchip off"><span class="av chip">${esc(initials(f.m.name))}</span><span><b>${esc(f.m.name)}</b><em>${esc(f.rel)}</em></span></span>`;
       }).join("")}</div></section>` : ""}
+      ${mentorSection(p)}
       ${bizOf(p).length ? `<section><h3>Bisnis keluarga</h3>${bizOf(p).map(f => bizHtml(f.biz)).join("")}</section>` : ""}
       ${inv.length ? `<section><h3>Terlibat langsung</h3><ul class="pevents">${inv.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmtWhen(e))}</span><b>${esc(e.title)}</b><em>${e.t >= dec(p.b) ? `usia ${age(p.b, e.date)} tahun` : p.x && e.t > dec(p.x) ? `${yearsBetween(p.x, e.date)} tahun setelah wafat` : ""}</em></button></li>`).join("")}</ul></section>` : ""}
       ${evs.length ? `<section><h3>Peristiwa lain di masa hidupnya</h3><ul class="pevents">${evs.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmt(e.date))}</span><b>${esc(e.title)}</b><em>usia ${age(p.b, e.date)} tahun</em></button></li>`).join("")}</ul></section>` : ""}
