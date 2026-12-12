@@ -1784,6 +1784,46 @@
   $("#credits").innerHTML = Object.entries(IMG).map(([k, v]) =>
     `<li>${esc(k)}: ${esc(v.artist)}, ${esc(v.license)}, ${safeUrl(v.page) ? `<a href="${esc(safeUrl(v.page))}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>` : "Wikimedia Commons"}</li>`).join("") || "<li>Belum ada foto.</li>";
 
+
+  // ---- kutipan: satu kutipan hari ini, lalu semua kutipan bisa disaring per tema
+  const QT = Array.isArray(window.QUOTES) ? window.QUOTES : [];
+  if (QT.length && $("#kutipan")) {
+    const qHero = $("#qhero"), qGrid = $("#qgrid"), qChips = $("#qchips");
+    const TAGS = window.QUOTE_TAGS || [["semua", "Semua"]];
+    const tagName = Object.fromEntries(TAGS);
+    const personOf = name => people.find(p => p.name === name && !(p.personal || p.field === "pribadi"));
+    const who = (q, size) => {
+      const p = personOf(q.by), face = p ? avatar(bornItem(p) || { face: p.name }, size) : avatar({ face: q.by }, size);
+      const inner = `${face}<span><b>${esc(q.by)}</b><small>${esc(q.role || "")}</small></span>`;
+      return p ? `<button type="button" class="qwho" data-profile="${p.id}" title="Profil ${esc(p.name)}">${inner}</button>` : `<span class="qwho">${inner}</span>`;
+    };
+    const plain = q => `“${q.text}” (${q.by})`;
+    const body = (q, big) => `<blockquote class="qtext"><p>${esc(q.text)}</p></blockquote>
+      ${q.orig ? `<p class="qorig" lang="en">${esc(q.orig)}</p>` : ""}
+      ${q.note ? `<p class="qnote">${IC("lightbulb")}${esc(q.note)}</p>` : ""}
+      <figcaption class="qfoot">${who(q, big ? 46 : 34)}<button type="button" class="ibtn qcopy" data-qcopy="${QT.indexOf(q)}" aria-label="Salin kutipan ${esc(q.by)}" title="Salin">${IC("copy")}</button></figcaption>
+      <p class="qsrc">${esc(q.src)}</p>`;
+    const dayIdx = () => { const d = new Date(), s0 = new Date(d.getFullYear(), 0, 0); return Math.floor((d - s0) / 864e5) % QT.length; };
+    let heroI = dayIdx(), heroDay = true;
+    const drawHero = () => {
+      const q = QT[heroI];
+      qHero.innerHTML = `<div class="qhtop"><p class="qhlab">${IC("quote")}${heroDay ? "Kutipan hari ini" : "Kutipan acak"}</p>
+        <button type="button" class="pill sm ghost qnext" data-qnext>${IC("shuffle")}Kutipan lain</button></div>${body(q, true)}`;
+    };
+    let tag = "semua";
+    const drawGrid = () => {
+      const list = QT.filter(q => tag === "semua" || q.tags.includes(tag));
+      qChips.innerHTML = TAGS.map(([k, lab]) => `<button type="button" class="chip" data-qtag="${k}" aria-pressed="${k === tag}">${esc(lab)}<span class="qn">${k === "semua" ? QT.length : QT.filter(q => q.tags.includes(k)).length}</span></button>`).join("");
+      qGrid.innerHTML = list.map(q => `<figure class="kqcard"><div class="qtags">${q.tags.map(t => `<span class="qtag">${esc(tagName[t] || t)}</span>`).join("")}</div>${body(q, false)}</figure>`).join("");
+    };
+    $("#qtcount").textContent = `${QT.length} kutipan · ${new Set(QT.map(q => q.by)).size} tokoh`;
+    $("#kutipan").addEventListener("click", ev => {
+      const t = ev.target.closest("[data-qtag]"); if (t) { tag = t.dataset.qtag; drawGrid(); return; }
+      if (ev.target.closest("[data-qnext]")) { let n; do n = Math.floor(Math.random() * QT.length); while (QT.length > 1 && n === heroI); heroI = n; heroDay = false; drawHero(); return; }
+      const c = ev.target.closest("[data-qcopy]"); if (c) { const q = QT[+c.dataset.qcopy]; if (q) copyText(plain(q), "Kutipan disalin"); }
+    });
+    drawHero(); drawGrid();
+  }
   window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast };
   renderSaved();
   syncOrder();
