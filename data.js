@@ -6865,10 +6865,69 @@ window.TIMELINE = {
         "Bank of England tidak menalangi sendirian: bank-bank London diajak patungan menjamin utang Barings.",
         "Seabad kemudian, pada 1995, Barings runtuh sungguhan karena kerugian satu pedagangnya, Nick Leeson."
       ]
+    },
+    {
+      title: "Xenophon menulis Oeconomicus", region: "eropa", field: "ekonomi",
+      date: "-370", approx: true, note: "Tahun penulisannya perkiraan.",
+      sources: ["https://en.wikipedia.org/wiki/Oeconomicus", "https://en.wikipedia.org/wiki/Economy#Etymology"],
+      context: "Xenophon, murid Sokrates, menulis dialog tentang cara mengurus rumah tangga dan pertanian: membagi kerja, menyimpan barang, dan mengatur harta supaya cukup. Judulnya berasal dari kata Yunani oikonomia, gabungan oikos (rumah tangga) dan nomos (aturan, pengelolaan). Dari kata inilah lahir kata 'ekonomi'.",
+      facts: [
+        "Arti asli oikonomia adalah 'mengurus rumah tangga', yang di Yunani kuno mencakup keluarga, budak, ladang, ternak, dan harta.",
+        "Sering disebut salah satu tulisan ekonomi tertua di dunia Barat.",
+        "Kata yang sama juga memberi arti 'hemat' yang masih kita pakai: ekonomis, kelas ekonomi, economical."
+      ],
+      effects: [["Aristoteles memisahkan mengurus rumah tangga dari mengejar uang", "Aristoteles melanjutkan pembahasan oikonomia dan menarik batas antara memenuhi kebutuhan dan menumpuk uang."]]
+    },
+    {
+      title: "Aristoteles memisahkan mengurus rumah tangga dari mengejar uang", region: "eropa", field: "ekonomi",
+      date: "-350", approx: true, note: "Tahun penulisannya perkiraan.",
+      sources: ["https://en.wikipedia.org/wiki/Chrematistics", "https://en.wikipedia.org/wiki/Politics_(Aristotle)"],
+      context: "Dalam buku Politika, Aristoteles membedakan oikonomia, mengelola harta untuk memenuhi kebutuhan hidup, dari chrematistike, mencari uang demi uang itu sendiri. Yang pertama ia anggap wajar karena ada batasnya; yang kedua ia curigai karena tak pernah merasa cukup.",
+      facts: [
+        "Ia juga mengecam meminjamkan uang dengan bunga, karena menurutnya uang tidak seharusnya 'beranak' uang.",
+        "Pandangan ini sangat memengaruhi pemikir Abad Pertengahan, termasuk larangan riba di gereja.",
+        "Perdebatan 'cukup' versus 'terus menumpuk' masih terasa sampai sekarang."
+      ]
+    },
+    {
+      title: "Montchrestien memperkenalkan istilah ekonomi politik", region: "eropa", field: "ekonomi",
+      date: "1615", sources: ["https://en.wikipedia.org/wiki/Antoine_de_Montchrestien", "https://en.wikipedia.org/wiki/Political_economy"],
+      context: "Antoine de Montchrestien, penulis Prancis, menerbitkan Traicté de l'œconomie politique dan memakai istilah 'ekonomi politik' untuk pertama kalinya. Yang diurus bukan lagi rumah tangga keluarga, tapi 'rumah tangga' sebuah negara: perdagangan, industri, dan kekayaan raja serta rakyatnya.",
+      facts: [
+        "Bukunya dipersembahkan kepada Raja Louis XIII dan ibunya, Marie de' Medici.",
+        "Ia mendorong negara melindungi industri dan pedagangnya sendiri, ciri pemikiran merkantilis.",
+        "Selama sekitar 250 tahun berikutnya, bidang ini disebut political economy, termasuk oleh Adam Smith."
+      ],
+      effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith menulis dalam tradisi ekonomi politik, tapi menolak gagasan merkantilis bahwa negara kaya karena menumpuk emas."]]
+    },
+    {
+      title: "Alfred Marshall menerbitkan Principles of Economics", region: "eropa", field: "ekonomi",
+      date: "1890", sources: ["https://en.wikipedia.org/wiki/Principles_of_Economics_(Marshall_book)", "https://en.wikipedia.org/wiki/Alfred_Marshall"],
+      context: "Profesor Cambridge Alfred Marshall menerbitkan buku teks yang menjadi pegangan ekonom selama puluhan tahun. Bukunya ikut mempopulerkan nama 'economics' menggantikan 'political economy', seiring ilmu ini mulai memakai matematika dan ingin tampil netral seperti physics.",
+      facts: [
+        "Marshall mempopulerkan grafik permintaan dan penawaran yang masih diajarkan di sekolah sampai sekarang.",
+        "Ia mengibaratkan harga seperti gunting: permintaan dan penawaran adalah dua bilahnya, dan tak ada yang bisa memotong sendirian.",
+        "Salah satu muridnya adalah John Maynard Keynes."
+      ],
+      effects: [["Lionel Robbins mendefinisikan ekonomi sebagai ilmu kelangkaan", "Setelah ekonomi jadi ilmu tersendiri, ekonom mulai berdebat apa sebenarnya yang dipelajari ilmu ini."]]
+    },
+    {
+      title: "Lionel Robbins mendefinisikan ekonomi sebagai ilmu kelangkaan", region: "eropa", field: "ekonomi",
+      date: "1932", sources: ["https://en.wikipedia.org/wiki/An_Essay_on_the_Nature_and_Significance_of_Economic_Science", "https://en.wikipedia.org/wiki/Scarcity"],
+      context: "Ekonom London School of Economics Lionel Robbins menulis bahwa ekonomi adalah ilmu yang mempelajari perilaku manusia dalam menghadapi tujuan yang banyak dengan sarana yang langka dan bisa dipakai untuk berbagai keperluan. Definisi ini menjadikan kelangkaan dan pilihan sebagai inti ilmu ekonomi.",
+      facts: [
+        "Inti definisinya: keinginan tidak terbatas, sumber daya terbatas, jadi orang harus memilih.",
+        "Setiap pilihan punya biaya peluang: hal terbaik yang dilepas karena memilih yang lain.",
+        "Sampai sekarang definisi ini yang paling sering muncul di halaman pertama buku pelajaran ekonomi."
+      ]
     }
   ],
 
   places: {
+    "Xenophon menulis Oeconomicus": [37.984, 23.728, "Athena"],
+    "Aristoteles memisahkan mengurus rumah tangga dari mengejar uang": [37.98, 23.733, "Athena"],
+    "Alfred Marshall menerbitkan Principles of Economics": [52.205, 0.119, "Cambridge, Inggris"],
+    "Lionel Robbins mendefinisikan ekonomi sebagai ilmu kelangkaan": [51.514, -0.117, "London School of Economics"],
     "Konstantinopel jatuh ke Utsmaniyah": [41.008, 28.978, "Konstantinopel (Istanbul)"],
     "Kolumbus tiba di Amerika": [24.05, -74.53, "San Salvador, Bahama"],
     "Vasco da Gama tiba di India lewat laut": [11.258, 75.78, "Kalikut (Kozhikode), India"],
