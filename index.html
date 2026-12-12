@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=45">
+<link rel="stylesheet" href="styles.css?v=46">
 </head>
 <body>
 
@@ -143,6 +143,23 @@
   </div>
 </section>
 
+<section class="band mazhab" id="mazhab" aria-labelledby="mz-h">
+  <div class="wrap">
+    <div class="dhead">
+      <h2 class="sec" id="mz-h"><span class="sic"><i data-ic="library"></i></span>Mazhab ekonomi</h2>
+      <p class="dsub" id="mzcount"></p>
+    </div>
+    <p class="intro">Ekonom sudah berdebat ratusan tahun: dari mana kekayaan, kenapa harga naik, dan apa yang harus dilakukan saat krisis. Ini peta alirannya, dari merkantilisme zaman VOC sampai MMT. Ketuk satu mazhab untuk melihat isinya.</p>
+    <div class="mzgrid">
+      <div class="mzrail" id="mzrail" role="group" aria-label="Pilih mazhab"></div>
+      <article class="mzcard" id="mzcard" aria-live="polite"></article>
+    </div>
+    <h3 class="mzh3">Satu pertanyaan, banyak jawaban</h3>
+    <div class="qchips" id="mzqs" role="group" aria-label="Pilih pertanyaan"></div>
+    <ol class="mzcmp" id="mzcmp"></ol>
+  </div>
+</section>
+
 <section class="band quotes" id="kutipan" aria-labelledby="qt-h">
   <div class="wrap">
     <div class="dhead">
@@ -222,6 +239,17 @@
       <details class="fxtable"><summary>Lihat angkanya dalam tabel</summary><div class="fxtwrap"><table id="indtable"></table></div></details>
     </figure>
     <div class="essays" id="essays"></div>
+  </div>
+</section>
+
+<section class="band calc lbo" id="buyout" aria-labelledby="lbo-h">
+  <div class="wrap">
+    <h2 class="sec" id="lbo-h"><span class="sic"><i data-ic="briefcase"></i></span>Simulasi buyout</h2>
+    <p class="intro">Begini cara private equity seperti KKR dan Blackstone mencari untung: membeli perusahaan dengan uang pinjaman, mencicil utangnya dari laba perusahaan itu sendiri, lalu menjualnya lagi. Geser angkanya dan lihat kenapa utang bisa melipatgandakan untung, dan juga rugi.</p>
+    <div class="cgrid">
+      <form class="cform" id="lform" aria-label="Isian simulasi buyout"></form>
+      <div class="cout" id="lout" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
@@ -346,17 +374,19 @@
   </div>
 </footer>
 
-<script src="icons.js?v=45"></script>
-<script src="data.js?v=45"></script>
-<script src="learn.js?v=45"></script>
-<script src="explain.js?v=45"></script>
-<script src="quotes.js?v=45"></script>
-<script src="images/manifest.js?v=45"></script>
-<script src="notion-data.js?v=45"></script>
+<script src="icons.js?v=46"></script>
+<script src="data.js?v=46"></script>
+<script src="learn.js?v=46"></script>
+<script src="explain.js?v=46"></script>
+<script src="quotes.js?v=46"></script>
+<script src="images/manifest.js?v=46"></script>
+<script src="notion-data.js?v=46"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="series.js?v=45"></script>
-<script src="app.js?v=45"></script>
-<script src="charts.js?v=45"></script>
-<script src="sw-register.js?v=45"></script>
+<script src="series.js?v=46"></script>
+<script src="app.js?v=46"></script>
+<script src="charts.js?v=46"></script>
+<script src="schools.js?v=46"></script>
+<script src="buyout.js?v=46"></script>
+<script src="sw-register.js?v=46"></script>
 </body>
 </html>
