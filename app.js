@@ -213,6 +213,22 @@
     const b = ev.target.closest("[data-feat]"); if (!b) return;
     featAt += +b.dataset.feat; renderFeat(true);
   });
+  // ---- tema terang / gelap
+  const darkMq = matchMedia("(prefers-color-scheme: dark)");
+  const setTheme = (t, anim) => {
+    const root = document.documentElement;
+    if (anim) { root.classList.add("tswitch"); clearTimeout(setTheme.tm); setTheme.tm = setTimeout(() => root.classList.remove("tswitch"), 400); }
+    root.dataset.theme = t;
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === "dark" ? "#0e0e0e" : "#ffffff";
+    const b = $("#tbtheme");
+    if (b) { const lbl = t === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"; b.setAttribute("aria-label", lbl); b.title = t === "dark" ? "Mode terang" : "Mode gelap"; }
+  };
+  setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  $("#tbtheme")?.addEventListener("click", () => {
+    const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    store.set("theme", t); setTheme(t, true);
+  });
+  darkMq.addEventListener?.("change", e => { if (!store.get("theme", null)) setTheme(e.matches ? "dark" : "light", true); });
   $("#tbstory")?.addEventListener("click", () => $("#storybtn").click());
   $("#tbsearch")?.addEventListener("click", () => {
     $("#controls").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
