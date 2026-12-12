@@ -1,6 +1,8 @@
 // Network first, so a new version shows as soon as it is online; the cache is only a fallback when offline.
-const CACHE = "timeline-v40";
-const SHELL = ["./", "index.html", "styles.css?v=41", "app.js?v=41", "icons.js?v=41", "learn.js?v=41", "data.js?v=41", "explain.js?v=41", "images/manifest.js?v=41", "notion-data.js?v=41", "series.js?v=41", "charts.js?v=41", "manifest.webmanifest", "icons/icon-192.png", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+const CACHE = "timeline-v41";
+const SHELL = ["./", "index.html", "styles.css?v=42", "app.js?v=42", "icons.js?v=42", "learn.js?v=42", "data.js?v=42", "explain.js?v=42", "images/manifest.js?v=42", "notion-data.js?v=42", "series.js?v=42", "charts.js?v=42", "sw-register.js?v=42", "manifest.webmanifest", "icons/icon-192.png", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+// hanya file milik situs ini dan font Google yang disimpan untuk offline
+const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -9,14 +11,17 @@ self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
-  if (e.request.url.includes("basemaps.cartocdn.com")) return; // map tiles: leave to the browser cache
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  const own = url.origin === self.location.origin, font = FONT_HOSTS.includes(url.hostname);
+  if (!own && !font) return; // ubin peta dan tautan luar: biarkan browser yang mengurus
   e.respondWith(
-    fetch(e.request, { cache: "no-cache" })
+    fetch(req, { cache: "no-cache" })
       .then(r => {
-        if (r.ok || r.type === "opaque") { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+        if ((r.ok && (r.type === "basic" || r.type === "cors")) || (font && r.type === "opaque")) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); }
         return r;
       })
-      .catch(() => caches.match(e.request))
+      .catch(() => caches.match(req).then(hit => hit || (req.mode === "navigate" ? caches.match("index.html") : Response.error())))
   );
 });
