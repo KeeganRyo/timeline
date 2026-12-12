@@ -499,3 +499,52 @@ body.lock{overflow:hidden}
 .cstory p{margin:8px 0 0;line-height:1.55}
 .sintro{grid-template-columns:minmax(0,1fr);max-width:760px}
 .sintro .lead{font:400 clamp(18px,2vw,22px)/1.55 var(--serif);margin:14px 0 0}
+
+/* analisis: grafik kurs + esai */
+.anal{border-top:1px solid var(--ink)}
+.fx{margin:0 0 36px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.4vw,24px)}
+.fxhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
+.fxhead h3{font-size:clamp(22px,2.4vw,28px)}
+.fxsub{margin:4px 0 0;color:var(--muted);font-size:14.5px;max-width:60ch}
+.fxtoggle{display:flex;gap:6px;flex-wrap:wrap}
+.fxtoggle .tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fxstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px 20px;margin:18px 0 10px}
+.fxstats div{border-top:1px solid var(--line);padding-top:6px}
+.fxstats dt{font-size:13px;color:var(--muted)}
+.fxstats dd{margin:0;font:500 clamp(22px,2.6vw,30px)/1.2 var(--serif);font-variant-numeric:tabular-nums}
+.fxplot{position:relative;touch-action:pan-y;cursor:crosshair;border-radius:6px}
+.fxplot svg{display:block;overflow:visible}
+.fxgrid line{stroke:var(--line);stroke-width:1}
+.fxgrid text,.fxax text{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.fxax line{stroke:var(--ink);stroke-width:1}
+.fxline{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fxmarks circle{fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.fxcross line{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+.fxcross circle{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.fxtip{position:absolute;pointer-events:none;background:var(--paper);border:1px solid var(--ink);border-radius:8px;padding:8px 10px;max-width:220px;box-shadow:0 6px 18px rgb(25 22 18 / .12)}
+.fxtip p{margin:0;font-size:13px;color:var(--muted);line-height:1.35}
+.fxtip .fxv{font:500 20px/1.2 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.fxtip .fxl:empty{display:none}
+.fxtip .fxl{margin-top:4px;color:var(--ink)}
+.fx .hint{margin-top:10px}
+.fxtable{margin-top:12px}
+.fxtable summary{cursor:pointer;font-size:14px;min-height:32px;display:flex;align-items:center}
+.fxtwrap{max-height:360px;overflow:auto;margin-top:8px}
+.fxtable table{border-collapse:collapse;width:100%;font-size:14px}
+.fxtable th,.fxtable td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.fxtable th{font-weight:500;color:var(--muted);position:sticky;top:0;background:var(--paper)}
+.fxtable td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}
+.essays{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.essays{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.essay{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.essay .enum{margin:0;color:var(--muted);font:400 15px var(--serif);font-variant-numeric:tabular-nums}
+.essay h3{font-size:clamp(22px,2.4vw,27px);margin:2px 0 8px}
+.elede{margin:0 0 10px;font-size:16px}
+.essay summary{cursor:pointer;font-size:14px;font-weight:500;min-height:36px;display:flex;align-items:center}
+.ebody p{margin:0 0 12px;font-size:15.5px}
+.ebody .psee{margin-top:16px}
+.essays{align-items:start}
+.essay summary{list-style:none;gap:8px;text-decoration:underline;text-underline-offset:3px}
+.essay summary::-webkit-details-marker{display:none}
+.essay summary::after{content:"+";font-size:18px;font-weight:400;color:var(--muted);text-decoration:none}
+.essay details[open] summary::after{content:"−"}

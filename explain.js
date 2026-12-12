@@ -624,3 +624,234 @@ Object.assign(window.EXPLAIN.simple, {
 "Ahli waris Michael Hartono menerima saham Dwimuria": "Dwimuria adalah 'perusahaan pemegang' yang memiliki saham pengendali BCA. Siapa memegang Dwimuria, dialah yang mengendalikan bank swasta terbesar Indonesia, jadi pembagian warisan ini menentukan masa depan BCA.",
 "Haji Isam membeli 30% saham Bayan": "Pengusaha asal Kalimantan Selatan yang dekat dengan pemerintah membeli sebagian besar saham salah satu tambang batu bara paling untung. Pemilik batu bara Indonesia ikut bergeser.",
 });
+
+// ---- putaran sejarah mata uang ----
+Object.assign(window.EXPLAIN.simple, {
+"Kerang cowrie dipakai sebagai uang": "Sebelum ada logam, orang memakai kerang kecil yang langka di pedalaman. Syarat uang sudah terlihat di sini: awet, susah dipalsukan, mudah dihitung, dan tidak bisa diperbanyak sesuka hati.",
+"Perak Laurion membiayai armada Athena": "Athena menemukan tambang perak dan memakainya untuk membangun kapal perang, bukan dibagi-bagi. Kapal itu mengalahkan Persia. Uang yang dipakai untuk membangun kekuatan bisa mengubah sejarah.",
+"Qin Shi Huang menyeragamkan koin": "Kaisar pertama Tiongkok menghapus semua uang daerah dan membuat satu koin untuk seluruh negeri. Uang tunggal adalah alat untuk menyatukan kekuasaan. Bentuk koin bolong tengahnya bertahan 2.000 tahun.",
+"Denarius Romawi pertama dicetak": "Koin perak andalan Romawi. Namanya hidup terus dalam kata 'dinar' dan 'dinero', jadi koin ini nenek moyang banyak mata uang modern.",
+"Koin perak Romawi tinggal sepuhan": "Kaisar butuh uang untuk tentara, jadi peraknya dikurangi diam-diam sampai koin hanya perunggu berlapis tipis perak. Orang sadar, kepercayaan hilang, harga melonjak. Inilah versi kuno dari 'mencetak uang'.",
+"Dekret harga Diocletianus": "Kaisar melarang harga naik dengan ancaman hukuman mati. Hasilnya barang menghilang dari pasar. Melarang harga naik tanpa membereskan uangnya tidak pernah berhasil.",
+"Solidus emas Konstantinus": "Setelah koin buruk menghancurkan kepercayaan, Konstantinus membuat koin emas yang kadarnya dijaga ketat. Koin ini dipercaya selama 700 tahun. Kepercayaan dibangun dengan konsistensi.",
+"Dinar emas Abdul Malik": "Kekhalifahan Islam berhenti memakai koin bergambar kaisar Bizantium dan membuat dinar dan dirham sendiri. Uang menjadi tanda kedaulatan, dan dirham menyebar sampai ke Viking dan Nusantara.",
+"Koin emas dan perak Mataram Kuno": "Koin pertama di Nusantara: keping emas dan perak kecil dari Jawa abad ke-9. Artinya sudah ada pasar, pajak, dan perdagangan yang cukup ramai untuk butuh uang logam.",
+"Sistem pound, shilling, pence Karel Agung": "Karel Agung membuat aturan: 1 pon = 20 shilling = 240 penny. Inggris memakai hitungan rumit ini sampai 1971, bukti betapa awetnya kebiasaan uang.",
+"Florin emas Firenze": "Koin emas kota Firenze dipercaya di seluruh Eropa karena kadarnya tak pernah diakali dan bankir Firenze ada di mana-mana. Kepercayaan plus jaringan dagang membuat sebuah mata uang menjadi standar.",
+"Mansa Musa naik haji": "Raja Mali membagikan emas begitu banyak di Kairo sampai harga emas di sana jatuh bertahun-tahun. Pelajarannya: kalau sesuatu yang dipakai sebagai uang tiba-tiba melimpah, nilainya turun.",
+"Kepeng Tiongkok jadi uang Jawa": "Majapahit memakai koin tembaga Tiongkok sebagai uang sehari-hari, mirip sekarang orang memakai dolar. Uang asing dipakai kalau jumlahnya cukup dan orang percaya.",
+"Dirham emas Samudra Pasai": "Kesultanan Islam pertama di Nusantara mencetak koin emas sendiri untuk perdagangan di Selat Malaka. Uang sendiri menandakan kerajaan yang berdaulat dan kaya dari dagang.",
+"Real Spanyol jadi uang dunia": "Koin perak Spanyol dari tambang Amerika dipakai di seluruh dunia, termasuk Nusantara dan Tiongkok. Inilah 'dolar' pertama: mata uang global sebelum ada dolar Amerika. Kata 'ringgit' berasal dari pinggirannya yang bergerigi.",
+"Joachimsthaler, cikal bakal nama dolar": "Kata 'dolar' berasal dari nama lembah tambang perak di Ceko: Joachimsthal, jadi thaler, lalu daalder, lalu dollar.",
+"Sher Shah Suri mencetak rupiya perak": "Penguasa India utara membuat koin perak bernama rupiya, dari kata Sanskerta untuk perak. Dari akar kata yang sama lahir rupee India dan rupiah kita.",
+"Henry VIII mengurangi kadar perak koin": "Raja Inggris mengakali koin untuk membiayai perang, sampai hidung potretnya yang aus memperlihatkan tembaga. Orang menimbun koin lama yang bagus dan membelanjakan yang buruk. Itulah 'hukum Gresham'.",
+"Stockholms Banco menerbitkan uang kertas pertama Eropa": "Uang tembaga Swedia berat sekali, jadi sebuah bank mengeluarkan kertas sebagai gantinya. Bank itu lalu mencetak terlalu banyak dan bangkrut. Negara mengambil alih dan lahirlah bank sentral tertua di dunia.",
+"Uang kertas Massachusetts": "Koloni yang tak punya koin membayar tentaranya dengan kertas yang bisa dipakai bayar pajak. Ini uang kertas pemerintah pertama di Barat, dan larangan Inggris atasnya ikut memicu kemarahan koloni.",
+"Newton menetapkan harga emas": "Isaac Newton, si penemu gravitasi, mengurus percetakan uang Inggris. Patokan harga emas yang ia tetapkan sedikit terlalu tinggi, sehingga perak lari ke luar negeri dan Inggris tanpa sengaja beralih ke standar emas.",
+"Continental dollar dicetak untuk perang kemerdekaan": "Amerika membiayai perang kemerdekaan dengan mencetak uang kertas sampai nilainya nyaris nol. Trauma ini membuat para pendiri Amerika curiga pada uang kertas selama puluhan tahun.",
+"Assignat, uang kertas Revolusi Prancis": "Pemerintah revolusi mencetak uang kertas yang dijamin tanah gereja, lalu mencetaknya terus untuk perang. Nilainya hilang 99 persen. Pola klasik: negara bangkrut, cetak uang, harga meledak.",
+"Franc germinal": "Napoleon mengakhiri kekacauan uang revolusi dengan franc dari perak yang kadarnya tetap. Nilainya stabil lebih dari 100 tahun, bukti bahwa aturan yang konsisten bisa memulihkan kepercayaan.",
+"Demam emas California": "Penemuan emas besar menarik ratusan ribu orang dan menambah pasokan emas dunia. Karena emas jadi cukup banyak, banyak negara berani mengikat uangnya ke emas.",
+"Bank of England memonopoli uang kertas": "Dulu banyak bank swasta di Inggris mencetak uang kertas sendiri dan sering kebablasan. Undang-undang ini memberi hak itu hanya kepada bank sentral. Begitulah lahir aturan 'hanya bank sentral yang boleh mencetak uang'.",
+"Uni Moneter Latin": "Empat negara Eropa sepakat koin mereka bisa saling dipakai, semacam euro versi abad ke-19. Gagal karena ada anggota yang curang mengurangi kadar koinnya, pelajaran penting bagi pembuat euro.",
+"Yen lahir": "Jepang era Meiji mengganti uang-uang daerah dengan satu mata uang nasional modern. Uang tunggal menjadi bagian dari membangun negara industri.",
+"Pidato Salib Emas": "Petani Amerika yang berutang ingin uang lebih banyak (pakai perak), bankir ingin uang tetap langka (hanya emas). Perdebatan siapa yang diuntungkan uang 'ketat' atau 'longgar' ini masih terjadi sampai sekarang.",
+"Roosevelt melarang warga menyimpan emas": "Saat Depresi, pemerintah Amerika menarik emas dari warga, lalu menaikkan harga emas sehingga dolar melemah. Tujuannya agar bisa menambah uang beredar dan menghidupkan ekonomi.",
+"Franc CFA lahir": "Prancis membuat uang khusus untuk koloni Afrikanya yang nilainya diikat ke franc Prancis. Belasan negara Afrika masih memakainya, dan banyak yang menganggapnya sisa penjajahan.",
+"Hiperinflasi Hungaria": "Hiperinflasi terparah dalam sejarah: harga naik dua kali lipat setiap 15 jam. Uang kertas bernilai 100 juta triliun pengő pun tak cukup membeli apa-apa.",
+"Uang NICA beredar di Jawa": "Belanda membawa uangnya sendiri, Republik melarangnya. Uang menjadi alat perang: memakai uang NICA sama dengan mengakui kekuasaan Belanda.",
+"ORIDA, uang daerah Republik": "Karena blokade Belanda, uang dari Yogyakarta tidak sampai ke daerah. Daerah boleh mencetak uang sendiri, tapi banyak yang mencetak kebanyakan sehingga harga naik.",
+"Mark Jerman lahir dan Blokade Berlin": "Jerman Barat mengganti uang yang sudah tak bernilai dengan Deutsche Mark, dan toko-toko langsung penuh barang. Soviet marah dan memblokade Berlin: sebuah mata uang ikut membelah Eropa dalam Perang Dingin.",
+"Yuan emas Kuomintang runtuh": "Pemerintah Nasionalis Tiongkok memaksa rakyat menukar emas dengan uang baru, lalu mencetak uang itu sampai tak bernilai. Kelas menengah kehilangan tabungan dan berbalik mendukung komunis.",
+"Renminbi diterbitkan": "Partai Komunis Tiongkok menerbitkan 'uang rakyat' yang kemudian menjadi mata uang nasional. Sampai sekarang pemerintah mengendalikan ketat keluar-masuknya renminbi.",
+"Rupiah khusus Riau dan Irian Barat": "Riau dulu memakai dolar Malaya dan Irian memakai gulden Belanda. Indonesia menggantinya dengan rupiah khusus, lalu menyatukannya. Rupiah Riau bernilai 14,7 kali rupiah biasa, tanda betapa parah inflasi di daratan.",
+"SDR diciptakan IMF": "Dunia butuh banyak dolar, tapi makin banyak dolar makin diragukan bisa ditukar emas. IMF membuat 'uang cadangan' sendiri bernama SDR, berupa keranjang beberapa mata uang. Indonesia mendapat SDR sekitar 6,3 miliar dolar saat pandemi.",
+"Inggris beralih ke mata uang desimal": "Inggris akhirnya meninggalkan hitungan 240 penny per pound dan memakai 100 penny per pound, seperti hampir semua negara lain.",
+"Devaluasi rupiah 1971": "Setelah guncangan dolar, Indonesia menurunkan nilai rupiah dari Rp378 ke Rp415 per dolar dan menahannya tujuh tahun. Kurs tetap yang terlalu lama inilah yang nanti dibayar mahal lewat Kenop 15.",
+"Era kurs mengambang dimulai": "Sejak 1973 harga mata uang dunia ditentukan pasar, bukan dipatok ke emas atau dolar. Kurs jadi bisa naik-turun setiap hari, dan perdagangan valuta asing menjadi pasar terbesar di dunia.",
+"Hong Kong mematok dolarnya ke dolar Amerika": "Hong Kong mengikat mata uangnya ke dolar Amerika dan menjamin setiap lembarnya dengan dolar sungguhan. Sistem ini sangat stabil, tapi Hong Kong tak bisa mengatur bunganya sendiri.",
+"Argentina mematok peso ke dolar": "Argentina mematikan hiperinflasi dengan mengikat 1 peso = 1 dolar. Berhasil sepuluh tahun, lalu jebol karena ekonominya tidak sekuat dolar.",
+"Soeharto melirik currency board": "Saat rupiah ambruk, Soeharto ingin mematok rupiah ke dolar seperti Hong Kong. IMF dan Amerika menentang keras karena cadangan dolar tidak cukup dan takut dimanfaatkan kroni. Rencana dibatalkan, kepercayaan makin hancur.",
+"Pecahan Rp100.000 pertama diterbitkan": "Setelah krisis, harga naik begitu cepat sehingga butuh uang pecahan lebih besar. Pecahan terbesar kita selalu naik mengikuti inflasi.",
+"Ekuador memakai dolar Amerika": "Mata uang sendiri hancur, jadi Ekuador memakai dolar Amerika saja. Inflasi turun, tapi negara kehilangan kemampuan mencetak uang sendiri saat krisis.",
+"Uang kertas dan koin euro beredar": "Mark, franc, lira, gulden, dan drakhma hilang dari dompet orang Eropa dalam beberapa minggu dan diganti euro. Pergantian uang tunai terbesar dalam sejarah.",
+"Bitcoin dipakai membeli pizza": "Pembelian pertama dengan bitcoin: 10.000 bitcoin untuk dua pizza. Kalau disimpan, kini nilainya bisa miliaran rupiah, bahkan triliunan. Contoh betapa liar naik-turunnya nilai bitcoin.",
+"UU Mata Uang 2011": "Di Indonesia, transaksi wajib memakai rupiah, bukan dolar. Tujuannya mengurangi rebutan dolar di dalam negeri, yang ikut melemahkan rupiah.",
+"Draghi berjanji menyelamatkan euro": "Bos bank sentral Eropa cukup berkata 'kami akan melakukan apa pun yang diperlukan', dan kepanikan pasar mereda. Kata-kata bank sentral yang dipercaya bisa sekuat tindakan.",
+"Tether (USDT) lahir": "Dolar digital di dunia kripto: satu token = satu dolar, dijamin cadangan. Pedagang kripto bisa menyimpan 'dolar' tanpa bank. Ironisnya, stablecoin justru membuat dolar makin menyebar.",
+"Swiss melepas batas kurs franc": "Swiss menahan francnya supaya tidak terlalu kuat, lalu tiba-tiba berhenti. Franc melonjak 30 persen dalam menit. Patokan kurs bisa dicabut kapan saja.",
+"Yuan masuk keranjang SDR IMF": "IMF mengakui yuan sebagai salah satu mata uang cadangan dunia. Tapi di dunia nyata dolar masih jauh lebih dominan, karena orang belum bebas memindahkan yuan keluar-masuk Tiongkok.",
+"India menarik 86 persen uang tunainya": "India tiba-tiba menyatakan uang 500 dan 1.000 rupee tidak berlaku untuk memburu uang hitam. Hampir semua uang kembali ke bank, jadi uang hitamnya tidak ketemu, tapi pembayaran digital jadi melonjak.",
+"Indonesia memulai transaksi mata uang lokal": "Pedagang Indonesia dan negara tetangga bisa bayar langsung pakai rupiah dan baht atau ringgit, tanpa lewat dolar. Lebih murah, dan sedikit mengurangi ketergantungan pada dolar.",
+"Krisis lira Turki": "Presiden Turki menekan bank sentral agar tidak menaikkan bunga meski inflasi tinggi. Lira jatuh, harga melonjak. Contoh mahalnya harga kalau bank sentral tidak independen.",
+"Venezuela mencoret lima nol": "Negara kaya minyak yang hidup dari satu komoditas. Saat harga minyak jatuh, pemerintah mencetak uang, dan harga naik jutaan persen. Mencoret nol tidak menolong kalau mesin cetaknya tetap jalan.",
+"Facebook mengumumkan Libra": "Facebook ingin membuat uang digital untuk miliaran penggunanya. Bank sentral dunia ketakutan perusahaan swasta mengambil alih hak mencetak uang, dan proyek itu dihentikan.",
+"Pound Lebanon runtuh": "Lebanon mematok mata uangnya dan menariknya dengan bunga tinggi untuk simpanan dolar, mirip skema Ponzi. Saat dolar baru berhenti datang, bank membekukan tabungan warga dan pound hancur.",
+"Tiongkok menguji yuan digital": "Bank sentral Tiongkok membuat uang digital resmi yang langsung diterbitkannya. Lebih praktis, tapi juga memudahkan negara memantau setiap transaksi.",
+"Bahama meluncurkan Sand Dollar": "Negara pertama yang punya uang digital bank sentral untuk semua warga. Tujuannya membantu warga pulau terpencil yang jauh dari bank.",
+"El Salvador menjadikan bitcoin alat bayar sah": "El Salvador mewajibkan toko menerima bitcoin. Kebanyakan warga tidak memakainya, dan demi pinjaman IMF aturan itu dicabut pada 2025.",
+"Terra-LUNA runtuh": "Stablecoin yang dijaga 'algoritma', bukan dolar sungguhan, kehilangan patokannya dan hancur dalam beberapa hari. Puluhan miliar dolar lenyap. Kalau janji bunga 20 persen terlalu indah, biasanya memang tidak nyata.",
+"Rusia meminta gas dibayar rubel": "Setelah tabungan dolarnya dibekukan, Rusia memaksa pembeli gas membayar dalam rubel dan memperketat aliran uang. Rubel malah menguat, tapi dengan ongkos kebebasan ekonomi.",
+"FTX bangkrut": "Bursa kripto besar ternyata memakai uang nasabah untuk berspekulasi. Begitu ketahuan, nasabah berebut menarik dana dan bursa ambruk. Rush bank versi kripto, tanpa penjamin simpanan.",
+"Proyek Garuda: rupiah digital": "Bank Indonesia menyiapkan rupiah versi digital yang diterbitkan langsung oleh bank sentral, seperti uang kertas tapi berbentuk digital. Tujuannya menjaga rupiah di era kripto dan stablecoin.",
+"Jepang mengakhiri suku bunga negatif": "Jepang bertahun-tahun memberi bunga di bawah nol untuk melawan harga yang turun terus. Saat bunga mulai dinaikkan, investor yang meminjam yen murah buru-buru menjual aset, dan pasar dunia terguncang.",
+"Zimbabwe meluncurkan ZiG": "Zimbabwe mencoba lagi punya mata uang sendiri, kali ini dijamin emas. Tapi setelah berkali-kali gagal, sulit membuat orang percaya; beberapa bulan kemudian ZiG sudah didevaluasi.",
+"Redenominasi rupiah masuk rencana pemerintah": "Rencana mencoret tiga nol: Rp1.000 menjadi Rp1, dan harga barang ikut dicoret, jadi daya beli tidak berubah. Ini bukan sanering. Tantangannya meyakinkan masyarakat dan menyiapkan peralihan.",
+"Rupiah tembus Rp18.000": "Rupiah mencapai titik terlemah dalam sejarah karena harga energi melonjak akibat perang di Timur Tengah, surplus dagang menipis, dan investor cemas soal belanja negara serta campur tangan DPR di Bank Indonesia. BI menaikkan bunga dan membatasi pembelian dolar.",
+"Perry Warjiyo mundur dari Bank Indonesia": "Gubernur bank sentral mundur beberapa minggu setelah DPR memperluas pengawasannya atas Bank Indonesia. Pasar khawatir bank sentral tidak lagi bebas menjaga rupiah dari tekanan politik.",
+"Harga minyak anjlok 2014": "Minyak serpih Amerika membanjiri pasar dan OPEC menolak mengurangi produksi, sehingga harga minyak jatuh lebih dari separuh. Negara pengimpor seperti Indonesia diuntungkan, negara yang hanya hidup dari minyak seperti Venezuela hancur.",
+});
+
+window.EXPLAIN.glossary.push(
+  { term: "Penurunan kadar koin", alias: ["mengurangi kadar", "dikurangi kadarnya", "kadar perak", "debasement"], plain: "Penguasa diam-diam mengurangi emas atau perak di dalam koin, supaya dari logam yang sama bisa dicetak lebih banyak koin. Versi kuno dari mencetak uang.", example: "Koin Romawi abad ke-3, Henry VIII." },
+  { term: "Hukum Gresham", alias: ["hukum Gresham"], plain: "'Uang buruk mengusir uang baik': kalau dua jenis uang beredar dengan nilai resmi sama, orang menyimpan yang bagus dan membelanjakan yang buruk.", example: "Koin perak lama ditimbun saat Henry VIII mengedarkan koin berkadar rendah." },
+  { term: "Uang kertas", alias: ["uang kertas"], plain: "Awalnya surat tanda titip logam atau janji bayar, kini uang yang nilainya bersandar pada kepercayaan kepada penerbitnya.", example: "Jiaozi di Tiongkok (1024), Stockholms Banco (1661)." },
+  { term: "Seigniorase", alias: ["seigniorase", "seigniorage"], plain: "Untung yang didapat penerbit uang dari selisih nilai uang dengan ongkos membuatnya. Godaan inilah yang membuat penguasa suka mencetak uang.", example: "Mencetak uang kertas Rp100.000 jauh lebih murah dari Rp100.000." },
+  { term: "Dua logam (bimetal)", alias: ["dua logam", "bimetal"], plain: "Sistem uang yang memakai emas dan perak sekaligus dengan rasio tetap. Goyah setiap kali harga salah satu logam berubah di pasar.", example: "Franc Prancis dan Uni Moneter Latin." },
+  { term: "Currency board", alias: ["currency board"], plain: "Cara mematok kurs yang paling ketat: setiap lembar uang dalam negeri dijamin mata uang asing di bank sentral, dan bank sentral tak boleh mencetak uang tanpa jaminan itu.", example: "Hong Kong sejak 1983, Argentina 1991–2001." },
+  { term: "Dolarisasi", alias: ["dolarisasi"], plain: "Sebuah negara memakai dolar Amerika sebagai uangnya sendiri, resmi atau tidak resmi.", example: "Ekuador (2000), El Salvador (2001), Timor-Leste." },
+  { term: "Dedolarisasi", alias: ["dedolarisasi", "ketergantungan pada dolar", "ketergantungan dolar"], plain: "Upaya mengurangi pemakaian dolar dalam perdagangan, tabungan negara, dan utang.", example: "Transaksi mata uang lokal, BRICS, borong emas oleh bank sentral." },
+  { term: "Mata uang cadangan", alias: ["mata uang cadangan"], plain: "Mata uang yang disimpan bank-bank sentral dunia sebagai tabungan dan dipakai untuk dagang internasional. Kini terutama dolar Amerika.", example: "Dolar sekitar 58 persen cadangan devisa dunia." },
+  { term: "SDR", alias: ["SDR"], plain: "Special Drawing Rights: aset cadangan buatan IMF, berupa keranjang dolar, euro, yuan, yen, dan pound.", example: "IMF membagikan SDR ke semua anggota saat pandemi 2021." },
+  { term: "Kontrol modal", alias: ["kontrol modal", "kontrol ketat atas keluar-masuknya uang"], plain: "Aturan yang membatasi uang keluar-masuk negara, misalnya larangan memindahkan dana ke luar negeri.", example: "Malaysia 1998, Tiongkok, Rusia 2022." },
+  { term: "Kurs ganda", alias: ["kurs ganda", "beberapa kurs"], plain: "Pemerintah menetapkan kurs berbeda untuk keperluan berbeda (ekspor, impor, barang mewah). Biasanya tanda kurs resmi sudah tidak mencerminkan nilai sebenarnya.", example: "Indonesia 1950-an sampai 1960-an." },
+  { term: "Pasar gelap valuta", alias: ["pasar gelap"], plain: "Tempat orang menukar uang di luar kurs resmi. Kalau selisihnya besar, kurs resmi sudah tak dipercaya.", example: "1965: dolar di pasar gelap ratusan kali kurs resmi." },
+  { term: "Kontrol harga", alias: ["batas harga", "kontrol harga", "membekukan harga"], plain: "Pemerintah melarang harga melewati angka tertentu. Kalau penyebab inflasinya uang yang terlalu banyak, hasilnya biasanya kelangkaan dan pasar gelap.", example: "Dekret Diocletianus (301), Hukum Maksimum Prancis (1793)." },
+  { term: "Carry trade", alias: ["carry trade"], plain: "Meminjam mata uang berbunga rendah (misalnya yen) untuk membeli aset berbunga tinggi di negara lain. Kalau bunga atau kurs berbalik, semua buru-buru keluar.", example: "Guncangan pasar Agustus 2024." },
+  { term: "Uang digital bank sentral", alias: ["uang digital bank sentral", "CBDC", "rupiah digital", "yuan digital"], plain: "Uang digital yang diterbitkan langsung oleh bank sentral, seperti uang kertas tapi berbentuk digital. Berbeda dari saldo e-wallet, yang merupakan utang perusahaan swasta.", example: "Sand Dollar Bahama, e-CNY Tiongkok, Proyek Garuda." },
+  { term: "Stablecoin algoritmik", alias: ["stablecoin algoritmik", "algoritmik"], plain: "Stablecoin yang mencoba menjaga nilai satu dolar lewat aturan tukar-menukar dengan token lain, tanpa cadangan dolar sungguhan. Rawan runtuh saat panik.", example: "UST Terra, runtuh Mei 2022." },
+  { term: "Demonetisasi", alias: ["demonetisasi"], plain: "Pemerintah menyatakan uang tertentu tidak lagi sah sebagai alat bayar, biasanya dengan masa penukaran.", example: "India menarik uang 500 dan 1.000 rupee pada 2016." },
+  { term: "Trilema", alias: ["trilema"], plain: "Sebuah negara tak bisa sekaligus punya tiga hal: kurs tetap, uang bebas keluar-masuk, dan bunga yang diatur sendiri. Harus memilih dua.", example: "Hong Kong memilih kurs tetap dan modal bebas, sehingga bunganya mengikuti Amerika." },
+  { term: "Independensi bank sentral", alias: ["independensi", "menjadi independen", "bank sentral independen"], plain: "Bank sentral boleh memutuskan bunga dan jumlah uang tanpa disuruh pemerintah atau parlemen, supaya tidak tergoda mencetak uang demi kepentingan politik jangka pendek.", example: "Bank Indonesia independen sejak UU 1999." }
+);
+
+Object.assign(window.EXPLAIN.stories, {
+"Sejarah rupiah": [
+  "Sebelum ada rupiah, Nusantara sudah memakai koin emas Mataram Kuno, kepeng Tiongkok, dirham Pasai, real Spanyol, duit VOC, dan gulden Belanda. Uang di sini hampir selalu buatan atau patokan orang luar.",
+  "Rupiah lahir di tengah perang. ORI adalah senjata melawan uang NICA, tapi Republik yang miskin membiayai perjuangannya dengan mencetak uang. Pola itu berlanjut sampai hiperinflasi 1960-an, ketika nol harus dicoret.",
+  "Sejak 1966 rupiah dijaga lebih hati-hati, tapi tetap didevaluasi tiap kali harga minyak jatuh, lalu ambruk total pada 1998. Perhatikan sambil memutar cerita ini: setiap kali rupiah jatuh dalam, selalu ada utang dolar, cadangan yang menipis, dan kepercayaan yang hilang. Pertanyaan terbarunya: apakah Bank Indonesia tetap bebas dari tekanan politik?"
+],
+"Mata uang penguasa dunia": [
+  "Setiap zaman punya satu mata uang yang dipakai semua orang: drakhma Athena, denarius Romawi, solidus Bizantium, dinar, florin, real Spanyol, gulden Belanda, pound Inggris, lalu dolar Amerika.",
+  "Polanya mirip. Mata uang itu milik kekuatan dagang dan militer terbesar di zamannya, punya pasar keuangan yang dalam, dan dijaga nilainya cukup lama sampai semua orang percaya. Ketika kekuatan itu memudar, atau mulai mengakali uangnya, penggantinya muncul.",
+  "Pertanyaan besarnya sekarang: apakah dolar akan digantikan yuan, euro, emas, atau tidak sama sekali? Perhatikan bahwa setiap penggantian dulu memakan waktu puluhan tahun."
+],
+"Hiperinflasi dan krisis mata uang": [
+  "Hiperinflasi hampir selalu punya resep yang sama: produksi runtuh karena perang atau salah urus, pemerintah tetap harus membayar belanjanya, lalu menutup kekurangan dengan mencetak uang. Begitu orang sadar, mereka buru-buru membelanjakan uangnya, dan harga makin meledak.",
+  "Krisis mata uang biasa punya resep lain: patokan kurs yang dipertahankan terlalu lama, utang dolar yang besar, dan uang panas yang tiba-tiba kabur.",
+  "Perhatikan juga cara krisis berakhir: mata uang baru, jangkar yang dipercaya (emas, dolar, atau bank sentral yang disiplin), dan anggaran yang dibereskan. Mencoret nol saja tidak pernah cukup."
+],
+"Uang digital dan kripto": [
+  "Sejak 2009 pertanyaan lama muncul lagi: haruskah uang dikuasai negara? Bitcoin menjawab tidak: uang yang jumlahnya dibatasi kode komputer. Stablecoin menjawab setengah: uang swasta yang meniru dolar.",
+  "Bank sentral membalas dengan uang digital sendiri, dan negara-negara mulai mengatur stablecoin. Di tengahnya ada keruntuhan: Terra, FTX, dan uji coba El Salvador yang dicabut.",
+  "Perhatikan bahwa banyak masalah di dunia kripto adalah masalah lama dengan baju baru: rush, skema Ponzi, dan janji imbal hasil yang terlalu bagus."
+]
+});
+
+window.EXPLAIN.analysis = [
+{ title: "Kenapa uang selalu kehilangan nilai",
+  lede: "Dari koin Romawi sampai rupiah, polanya sama: penerbit uang hampir selalu tergoda membuat uang lebih banyak daripada barang yang bisa dibeli.",
+  body: [
+    "Di zaman koin logam, cara curangnya adalah mengurangi kadar. Denarius Romawi awalnya hampir perak murni; sekitar tahun 268 koin perak Romawi isinya tinggal kurang dari 5 persen perak, sisanya perunggu berlapis tipis. Henry VIII melakukan hal yang sama di Inggris pada 1540-an. Kaisar dan raja butuh uang untuk perang dan istana, dan mengurangi logam dalam koin terasa lebih mudah daripada menaikkan pajak.",
+    "Uang kertas membuat godaan itu jauh lebih murah. Untuk mencetak satu lembar lagi tak perlu tambang perak, cukup mesin cetak. Continental dollar, assignat Prancis, uang Jerman 1923, dan rupiah 1960-an semuanya lahir dari pemerintah yang membiayai perang atau proyek dengan mencetak uang.",
+    "Jangkar seperti standar emas dan Bretton Woods sempat menahan godaan ini, tapi selalu dilepas ketika keadaan darurat datang: perang, depresi, atau beban yang terlalu berat bagi Amerika pada 1971. Sejak itu, penjaganya bukan logam lagi, melainkan lembaga: bank sentral yang independen dan target inflasi.",
+    "Pelajarannya: inflasi rendah bukan keadaan alami. Ia hasil dari aturan yang sengaja dijaga, dan aturan itu bisa dilonggarkan kapan saja ada kebutuhan politik."
+  ],
+  see: ["Koin perak Romawi tinggal sepuhan", "Henry VIII mengurangi kadar perak koin", "Continental dollar dicetak untuk perang kemerdekaan", "Assignat, uang kertas Revolusi Prancis", "Hiperinflasi Jerman", "Redenominasi rupiah 1965", "Nixon menghentikan konversi dolar ke emas", "Bank Indonesia menjadi independen"] },
+
+{ title: "Siklus mata uang penguasa dunia",
+  lede: "Satu mata uang menguasai dagang dunia selama satu atau dua abad, lalu digantikan. Penggantiannya lambat, dan hampir selalu menyusul pergeseran kekuatan dagang dan militer.",
+  body: [
+    "Real Spanyol, dicetak dari perak Potosí dan Meksiko, dipakai dari Manila sampai Boston selama hampir tiga abad. Gulden Belanda dan bank Amsterdam memimpin pada abad ke-17. Pound Inggris, didukung standar emas dan Angkatan Laut Inggris, menguasai abad ke-19. Dolar mengambil alih setelah dua perang dunia dan Bretton Woods.",
+    "Yang membuat sebuah mata uang dominan bukan hanya ekonomi besar. Ia butuh pasar obligasi yang dalam dan mudah dijual, hukum yang dipercaya, aliran modal yang bebas, dan cukup banyak uangnya beredar di luar negeri. Karena itu yuan, meski ekonominya besar, masih kecil perannya: modalnya dikontrol ketat.",
+    "Dolar kini kira-kira 58 persen cadangan devisa dunia dan terlibat di hampir 9 dari 10 transaksi valas. Pangsanya pelan-pelan turun sejak 2000. Pembekuan aset Rusia pada 2022 membuat banyak negara berpikir ulang, dan bank sentral memborong emas. Tapi belum ada pengganti yang siap menggantikannya secara penuh.",
+    "Kalau sejarah jadi patokan, pergantian seperti ini makan waktu puluhan tahun. Pound masih jadi mata uang cadangan utama lama setelah Amerika menjadi ekonomi terbesar."
+  ],
+  see: ["Real Spanyol jadi uang dunia", "Wisselbank Amsterdam didirikan", "Inggris menerapkan standar emas", "Konferensi Bretton Woods", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Yuan masuk keranjang SDR IMF", "Aset bank sentral Rusia dibekukan", "Harga emas menembus 4.000 dolar"] },
+
+{ title: "Trilema: tiga hal yang tak bisa dimiliki sekaligus",
+  lede: "Kurs tetap, uang bebas keluar-masuk, dan bunga yang diatur sendiri. Setiap negara harus memilih dua, dan banyak krisis terjadi karena mencoba memiliki ketiganya.",
+  body: [
+    "Bretton Woods memilih kurs tetap dan bunga sendiri, dengan membatasi aliran modal. Ketika modal makin bebas pada 1960-an, sistemnya retak, sampai Nixon menutup jendela emas.",
+    "Thailand dan Indonesia pada 1990-an mencoba mematok kurs, membuka modal, dan tetap mengatur bunga sendiri. Uang panas masuk, utang dolar menumpuk, lalu kabur sekaligus pada 1997. Patokan jebol dan rupiah ambruk.",
+    "Hong Kong memilih kurs tetap dan modal bebas, sehingga bunganya mengikuti Amerika. Malaysia pada 1998 memilih kebalikannya: mematok ringgit dan menutup aliran modal. Negara euro menyerahkan bunganya ke Frankfurt, dan Yunani merasakan akibatnya pada 2010. Tiongkok mengontrol modal supaya bisa mengatur kurs dan bunga sekaligus.",
+    "Indonesia sejak 1997 memilih kurs mengambang, modal bebas, dan bunga sendiri. Akibatnya rupiah boleh naik-turun, dan saat tekanan datang, seperti 2026, Bank Indonesia harus memilih antara menaikkan bunga, menjual cadangan, atau membatasi pembelian dolar."
+  ],
+  see: ["Konferensi Bretton Woods", "Nixon menghentikan konversi dolar ke emas", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Hong Kong mematok dolarnya ke dolar Amerika", "Malaysia menolak IMF dan mematok ringgit", "Krisis utang Yunani", "Rupiah tembus Rp18.000"] },
+
+{ title: "Resep hiperinflasi, dan cara mengakhirinya",
+  lede: "Jerman 1923, Hungaria 1946, Indonesia 1965, Zimbabwe 2008, Venezuela 2018: bahan-bahannya hampir sama.",
+  body: [
+    "Pertama, produksi runtuh: perang, pendudukan, nasionalisasi yang salah urus, atau pertanian yang hancur. Kedua, pemerintah tetap harus membayar gaji, tentara, dan utang, tapi pajaknya tak cukup. Ketiga, bank sentral disuruh mencetak uang untuk menutup kekurangan itu.",
+    "Lalu datang tahap psikologis. Begitu orang sadar uangnya cepat kehilangan nilai, mereka buru-buru membelanjakannya atau menukarnya ke dolar dan emas. Uang berpindah tangan makin cepat, harga naik makin cepat, dan pemerintah mencetak lebih banyak lagi untuk mengejar harga. Hungaria 1946 adalah rekor dunia: harga berlipat dua kira-kira setiap 15 jam.",
+    "Kontrol harga hampir tidak pernah berhasil. Dekret Diocletianus pada 301 dan larangan Venezuela berakhir sama: barang hilang dari toko dan pindah ke pasar gelap.",
+    "Yang berhasil adalah kombinasi: mata uang baru, jangkar yang dipercaya (Rentenmark yang dijamin tanah, forint baru, dolar, atau bank sentral yang disiplin), dan anggaran yang dibereskan supaya tidak perlu mencetak uang lagi. Indonesia setelah 1966 mengikuti resep ini: anggaran berimbang, bantuan luar negeri, dan rupiah yang dijaga. Zimbabwe dan Venezuela berkali-kali mencoret nol tanpa memperbaiki anggaran, dan inflasinya kembali."
+  ],
+  see: ["Dekret harga Diocletianus", "Hiperinflasi Jerman", "Hiperinflasi Hungaria", "Redenominasi rupiah 1965", "Soeharto dilantik sebagai Pejabat Presiden", "Hiperinflasi Zimbabwe", "Venezuela mencoret lima nol", "Zimbabwe meluncurkan ZiG"] },
+
+{ title: "Kenapa rupiah terus melemah",
+  lede: "Pada 1971 satu dolar setara Rp415. Pada pertengahan 2026, sekitar Rp18.000. Terhadap dolar, rupiah kehilangan kira-kira 97–98 persen nilainya dalam 55 tahun.",
+  body: [
+    "Sebagian besar pelemahan itu terjadi lewat lompatan, bukan pelan-pelan. Rupiah didevaluasi pada 1971, 1978, 1983, dan 1986, hampir selalu saat harga minyak jatuh dan pendapatan ekspor menyusut. Lalu krisis 1997–1998 memotong nilainya hingga sepertiga dalam beberapa bulan.",
+    "Penyebab dasarnya selisih inflasi. Selama puluhan tahun inflasi Indonesia lebih tinggi daripada Amerika. Kalau harga di sini naik 6 persen setahun dan di Amerika 2 persen, wajar rupiah melemah sekitar 4 persen setahun. Pelemahan bertahap seperti ini tidak otomatis berarti orang Indonesia makin miskin: gaji dan harga dalam rupiah ikut naik.",
+    "Yang membuat rupiah rentan terhadap guncangan adalah ketergantungan pada uang luar. Ekspor masih banyak bergantung pada komoditas (minyak dulu, kini batu bara dan sawit), utang luar negeri dalam dolar, dan banyak investor asing di obligasi rupiah. Ketika harga komoditas jatuh, bunga Amerika naik, atau investor takut, uang keluar dan rupiah turun.",
+    "Tekanan 2026 menambah satu faktor: keraguan pada kebijakan. Perang Iran mendorong harga minyak naik, surplus dagang menyusut, dan pasar mempertanyakan beban anggaran serta independensi Bank Indonesia setelah UU BI diubah. Pelajaran dari sejarah: rupiah biasanya stabil kembali saat ekspor pulih dan pasar percaya bank sentralnya, bukan saat cadangan dihabiskan untuk mempertahankan angka tertentu."
+  ],
+  see: ["Devaluasi rupiah 1971", "Devaluasi Kenop 15", "Devaluasi rupiah 1983", "Devaluasi rupiah 1986", "Harga minyak anjlok 1986", "Rupiah dilepas mengambang", "Taper tantrum", "Rupiah tembus Rp18.000", "Perry Warjiyo mundur dari Bank Indonesia"] },
+
+{ title: "Uang negara atau uang swasta?",
+  lede: "Pertanyaan yang dikira baru karena bitcoin sebenarnya sudah tua: siapa yang boleh menerbitkan uang?",
+  body: [
+    "Uang kertas di Eropa lahir dari bank swasta: Stockholms Banco, goldsmith London, bank-bank Amerika abad ke-19 yang masing-masing menerbitkan uang kertasnya sendiri. Hasilnya sering kacau: bank bangkrut, uangnya jadi kertas tak berharga. Karena itulah negara mengambil alih, misalnya lewat monopoli Bank of England pada 1844 dan The Fed pada 1913.",
+    "Bitcoin pada 2009 mencoba jalan lain: uang tanpa penerbit, yang jumlahnya dikunci kode komputer. Ia berhasil menjadi aset yang diperdagangkan bernilai triliunan dolar, tapi jarang dipakai belanja. Harganya terlalu naik-turun, dan percobaan El Salvador tak membuat warganya beralih.",
+    "Stablecoin seperti Tether lebih mirip bank swasta abad ke-19: perusahaan menerbitkan token yang dijanjikan bisa ditukar satu dolar. Kalau cadangannya benar ada, ia berguna. Kalau tidak, seperti Terra pada 2022, ia runtuh dalam hitungan hari. Undang-undang GENIUS 2025 di Amerika mencoba mengaturnya seperti bank.",
+    "Bank sentral membalas dengan uang digital sendiri: Sand Dollar Bahama, e-CNY Tiongkok, dan Proyek Garuda di Indonesia. Taruhannya adalah kendali: siapa yang memegang data transaksi, dan apakah bank biasa akan kehilangan simpanan masyarakat."
+  ],
+  see: ["Stockholms Banco menerbitkan uang kertas pertama Eropa", "Bank of England memonopoli uang kertas", "Bank sentral Amerika (The Fed) dibentuk", "Bitcoin lahir", "Tether (USDT) lahir", "Terra-LUNA runtuh", "UU GENIUS mengatur stablecoin", "Proyek Garuda: rupiah digital"] }
+];
+
+// Kurs rupiah per dolar AS: angka resmi (sampai 1997) dan kurs pasar dibulatkan; rata-rata akhir tahun kecuali bertanggal.
+window.EXPLAIN.fx = [
+  { d: "1970-12", v: 378 },
+  { d: "1971-08", v: 415, ev: "Devaluasi rupiah 1971", label: "Devaluasi 1971" },
+  { d: "1975-12", v: 415 },
+  { d: "1978-11", v: 625, ev: "Devaluasi Kenop 15", label: "Kenop 15" },
+  { d: "1980-12", v: 627 },
+  { d: "1982-12", v: 693 },
+  { d: "1983-03", v: 970, ev: "Devaluasi rupiah 1983", label: "Devaluasi 1983" },
+  { d: "1985-12", v: 1125 },
+  { d: "1986-09", v: 1644, ev: "Devaluasi rupiah 1986", label: "Devaluasi 1986" },
+  { d: "1988-12", v: 1731 },
+  { d: "1990-12", v: 1901 },
+  { d: "1992-12", v: 2062 },
+  { d: "1994-12", v: 2200 },
+  { d: "1996-12", v: 2383 },
+  { d: "1997-07", v: 2430, ev: "Krisis Asia dimulai di Thailand", label: "Krisis Asia" },
+  { d: "1997-08", v: 2700, ev: "Rupiah dilepas mengambang", label: "Rupiah mengambang" },
+  { d: "1997-12", v: 4650 },
+  { d: "1998-01", v: 10375, ev: "Soeharto menandatangani kesepakatan IMF", label: "Kesepakatan IMF" },
+  { d: "1998-06", v: 16800, label: "Titik terlemah rupiah" },
+  { d: "1998-12", v: 8025 },
+  { d: "1999-12", v: 7100 },
+  { d: "2000-12", v: 9595 },
+  { d: "2001-12", v: 10400 },
+  { d: "2003-12", v: 8465 },
+  { d: "2005-12", v: 9830 },
+  { d: "2007-12", v: 9419 },
+  { d: "2008-12", v: 10950, ev: "Lehman Brothers bangkrut", label: "Krisis 2008" },
+  { d: "2010-12", v: 8991 },
+  { d: "2012-12", v: 9670 },
+  { d: "2013-12", v: 12189, ev: "Taper tantrum", label: "Taper tantrum" },
+  { d: "2015-12", v: 13795 },
+  { d: "2018-10", v: 15200 },
+  { d: "2019-12", v: 13901 },
+  { d: "2020-04", v: 16550, ev: "WHO menyatakan pandemi COVID-19", label: "Pandemi" },
+  { d: "2020-12", v: 14105 },
+  { d: "2022-12", v: 15731 },
+  { d: "2023-12", v: 15420 },
+  { d: "2024-04", v: 16200 },
+  { d: "2024-12", v: 16162 },
+  { d: "2025-04", v: 16950, ev: "Tarif 'Liberation Day' Trump", label: "Tarif Trump" },
+  { d: "2026-04", v: 17000 },
+  { d: "2026-06", v: 18100, ev: "Rupiah tembus Rp18.000", label: "Rupiah tembus Rp18.000" }
+];

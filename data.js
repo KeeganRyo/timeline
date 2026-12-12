@@ -725,6 +725,39 @@ window.TIMELINE = {
         "Pernah menjadi salah satu pimpinan dana lindung nilai Atticus Capital.",
         "Mendirikan Vallar plc (2010), perusahaan cangkang yang menjadi Bumi plc."
       ]
+    },
+    {
+      name: "Sjafruddin Prawiranegara", region: "indonesia", field: "politik",
+      context: "Ekonom dan politikus Masyumi yang paling banyak mengurus uang Republik di masa awal: menteri keuangan, pencetus Gunting Sjafruddin, dan gubernur pertama Bank Indonesia. Ia juga memimpin pemerintahan darurat saat Yogyakarta diduduki Belanda.",
+      born: "1911-02-28", died: "1989-02-15", sources: ["https://en.wikipedia.org/wiki/Sjafruddin_Prawiranegara"],
+      facts: [
+        "Memimpin Pemerintahan Darurat Republik Indonesia (PDRI) di Sumatra Barat setelah Sukarno dan Hatta ditawan Belanda pada Desember 1948.",
+        "Sebagai menteri keuangan, ia memotong uang kertas menjadi dua pada Maret 1950 untuk mengurangi jumlah uang beredar.",
+        "Menjadi Gubernur Bank Indonesia pertama (1953–1958), lalu bergabung dengan PRRI dan menjadi perdana menterinya.",
+        "Ditetapkan sebagai Pahlawan Nasional pada 2011."
+      ]
+    },
+    {
+      name: "Isaac Newton", region: "eropa", field: "ekonomi",
+      context: "Ilmuwan yang merumuskan hukum gravitasi ini menghabiskan 30 tahun terakhir hidupnya mengurus uang Inggris di Royal Mint. Patokan harga emas yang ia tetapkan membawa Inggris ke standar emas.",
+      born: "1643-01-04", died: "1727-03-31", sources: ["https://en.wikipedia.org/wiki/Isaac_Newton"],
+      facts: [
+        "Menjadi pengawas Royal Mint pada 1696 dan kepalanya sejak 1699 sampai wafat.",
+        "Memimpin pencetakan ulang koin perak Inggris dan memburu pemalsu uang; pemalsu terkenal William Chaloner dihukum gantung pada 1699.",
+        "Menetapkan koin emas guinea setara 21 shilling pada 1717.",
+        "Konon ia rugi besar dalam gelembung saham South Sea tahun 1720."
+      ]
+    },
+    {
+      name: "John Law", region: "eropa", field: "ekonomi",
+      context: "Penjudi dan ahli keuangan Skotlandia yang meyakinkan Prancis memakai uang kertas dan menukar utang negara dengan saham Perusahaan Mississippi. Eksperimennya berakhir dengan gelembung terbesar abad ke-18.",
+      born: "1671-04-21", died: "1729-03-21", sources: ["https://en.wikipedia.org/wiki/John_Law_(economist)"],
+      facts: [
+        "Kabur dari penjara London setelah membunuh seorang pria dalam duel tahun 1694.",
+        "Mendirikan Banque Générale di Paris (1716), yang kemudian menjadi bank kerajaan penerbit uang kertas.",
+        "Sempat menjadi pengawas keuangan Prancis pada 1720 sebelum gelembungnya pecah.",
+        "Meninggal dalam keadaan miskin di Venesia."
+      ]
     }
   ],
 
@@ -1616,6 +1649,7 @@ window.TIMELINE = {
     },
     {
       title: "Gelembung South Sea pecah", region: "eropa", field: "ekonomi",
+      who: ["Isaac Newton"],
       effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith mengkritik monopoli dagang dan perusahaan saham gabungan, termasuk South Sea Company."]],
       context: "Inggris ingin mengurangi utang perangnya dengan menukarnya menjadi saham perusahaan dagang. Janji keuntungan dari perdagangan dengan Amerika Selatan memicu demam saham yang melibatkan bangsawan sampai rakyat biasa.",
       date: "1720-09", approx: true, sources: ["https://en.wikipedia.org/wiki/South_Sea_Company"],
@@ -1657,6 +1691,7 @@ window.TIMELINE = {
         "Depresi menjalar ke seluruh dunia lewat jatuhnya harga komoditas dan perang tarif seperti Smoot-Hawley (1930)."
       ],
       effects: [
+        ["Roosevelt melarang warga menyimpan emas", "Kepanikan bank selama Depresi membuat warga menimbun emas, sehingga Roosevelt menariknya ke tangan negara."],
         ["Inggris keluar dari standar emas", "Depresi Besar dan krisis bank di Eropa menguras cadangan emas Inggris."],
         ["Malaise melanda Hindia Belanda", "Harga gula, karet, dan kopi dunia anjlok, ekspor koloni ikut runtuh."],
         ["New Deal Roosevelt", "Depresi memaksa Amerika memakai belanja negara besar-besaran untuk memulihkan ekonomi."],
@@ -1696,6 +1731,8 @@ window.TIMELINE = {
         "IMF kemudian berperan besar di Indonesia, dari era Orde Baru sampai krisis 1997–1998."
       ],
       effects: [
+        ["Franc CFA lahir", "Prancis menciptakan franc CFA pada hari ia meratifikasi Bretton Woods."],
+        ["SDR diciptakan IMF", "IMF, lembaga yang lahir di Bretton Woods, menciptakan SDR untuk menambal kelemahan sistem dolar-emas."],
         ["Marshall Plan", "Tatanan Bretton Woods ditopang bantuan Amerika untuk membangun kembali Eropa."],
         ["Nixon menghentikan konversi dolar ke emas", "Patokan dolar–emas dari Bretton Woods akhirnya tidak bisa dipertahankan."],
         ["Soeharto menandatangani kesepakatan IMF", "IMF yang lahir di Bretton Woods menjadi penolong sekaligus pendikte Indonesia saat krisis."]
@@ -1754,6 +1791,7 @@ window.TIMELINE = {
         "Kekacauan ekonomi ini ikut meruntuhkan wibawa Sukarno setelah peristiwa G30S."
       ],
       effects: [
+        ["Redenominasi rupiah masuk rencana pemerintah", "Pengalaman 1965, saat pencoretan nol datang bersama hiperinflasi, membuat rencana redenominasi baru selalu dicurigai."],
         ["IGGI dibentuk", "Hiperinflasi dan utang yang tak terbayar membuat Indonesia butuh pinjaman baru dan penjadwalan utang dari Barat."],
         ["UU Penanaman Modal Asing 1967", "Hiperinflasi membuat pemerintah baru berbalik membuka diri pada modal asing dan bantuan Barat."]
       ]
@@ -1812,6 +1850,8 @@ window.TIMELINE = {
         "Sejak itu nilai uang bergantung pada kepercayaan terhadap negara penerbitnya, bukan pada emas."
       ],
       effects: [
+        ["Devaluasi rupiah 1971", "Guncangan dolar membuat Indonesia menyesuaikan kurs rupiah delapan hari kemudian."],
+        ["Era kurs mengambang dimulai", "Setelah dolar lepas dari emas, upaya mempertahankan kurs tetap hanya bertahan sebentar."],
         ["Petrodolar: kesepakatan Amerika–Arab Saudi", "Tanpa jaminan emas, dolar ditopang hal lain: minyak dunia yang tetap dijual dalam dolar."],
         ["Embargo minyak 1973", "Dolar yang melemah ikut mendorong negara minyak menaikkan harga."]
       ]
@@ -1931,6 +1971,7 @@ window.TIMELINE = {
         "Jepang masuk 'dekade yang hilang'; bank-bank Jepang menarik kredit dari Asia, salah satu bahan bakar krisis 1997."
       ],
       effects: [
+        ["Jepang mengakhiri suku bunga negatif", "Puluhan tahun deflasi setelah gelembung pecah membuat bunga Jepang ditahan di nol bahkan negatif."],
         ["Krisis Asia dimulai di Thailand", "Bank Jepang yang terluka mulai menarik pinjaman jangka pendek dari Asia Tenggara."]
       ]
     },
@@ -1999,6 +2040,8 @@ window.TIMELINE = {
         "Utang dolar swasta yang tidak dilindungi nilai, banyak milik konglomerat, membengkak berlipat-lipat."
       ],
       effects: [
+        ["Pecahan Rp100.000 pertama diterbitkan", "Rupiah yang ambruk memicu inflasi 77,6 persen pada 1998, sehingga pecahan terbesar perlu dinaikkan."],
+        ["Soeharto melirik currency board", "Setelah rupiah mengambang dan terjun bebas, Soeharto mencari cara mematoknya kembali."],
         ["16 bank dilikuidasi", "Pemerintah meminta IMF turun tangan; syarat pertama adalah menutup bank-bank bermasalah."],
         ["Soeharto menandatangani kesepakatan IMF", "Rupiah terus jatuh, kesepakatan pertama dengan IMF tidak memulihkan kepercayaan."]
       ]
@@ -2072,6 +2115,7 @@ window.TIMELINE = {
         "Negara anggota tidak bisa lagi mendevaluasi mata uang sendiri saat krisis, kelemahan yang terbuka di krisis Yunani."
       ],
       effects: [
+        ["Uang kertas dan koin euro beredar", "Euro yang lahir di atas kertas pada 1999 muncul sebagai uang tunai tiga tahun kemudian."],
         ["Krisis utang Yunani", "Bunga murah ala Jerman membuat Yunani berutang besar tanpa bisa mendevaluasi mata uang."]
       ]
     },
@@ -2137,7 +2181,7 @@ window.TIMELINE = {
     },
     {
       title: "Krisis utang Yunani", region: "eropa", field: "ekonomi",
-      effects: [["Referendum Brexit", "Krisis zona euro memperbesar keraguan warga Inggris terhadap Uni Eropa."]],
+      effects: [["Draghi berjanji menyelamatkan euro", "Krisis yang menular dari Yunani ke Spanyol dan Italia membuat pasar bertaruh euro akan pecah."], ["Referendum Brexit", "Krisis zona euro memperbesar keraguan warga Inggris terhadap Uni Eropa."]],
       context: "Masuk euro membuat Yunani bisa meminjam semurah Jerman meski ekonominya lemah. Setelah krisis 2008, terungkap angka defisitnya dimanipulasi, dan pasar menolak meminjami lagi.",
       date: "2010-05-02", sources: ["https://en.wikipedia.org/wiki/Greek_government-debt_crisis"],
       facts: [
@@ -2148,6 +2192,7 @@ window.TIMELINE = {
     },
     {
       title: "Taper tantrum", region: "amerika", field: "ekonomi",
+      effects: [["Krisis lira Turki", "Turki, seperti Indonesia, masuk kelompok 'Fragile Five' yang paling rentan saat dolar murah ditarik; kerentanannya meledak pada 2018."]],
       context: "Setelah 2008, The Fed membeli obligasi besar-besaran, dan dolar murah mengalir ke negara berkembang termasuk Indonesia. Sekadar isyarat akan berhenti sudah cukup membuat modal itu kabur.",
       date: "2013-05-22", sources: ["https://en.wikipedia.org/wiki/Taper_tantrum"],
       facts: [
@@ -2297,6 +2342,7 @@ window.TIMELINE = {
         "Rentenmark baru (1 Rentenmark = 1 triliun mark lama) menghentikan inflasi, tapi tabungan kelas menengah sudah lenyap, lahan subur bagi Hitler."
       ],
       effects: [
+        ["Mark Jerman lahir dan Blokade Berlin", "Trauma hiperinflasi 1923 membuat Jerman Barat dan Bundesbank sangat menjaga nilai mark."],
         ["Crash Wall Street dan awal Depresi Besar", "Jerman hidup dari pinjaman Amerika setelah 1924; begitu kredit itu berhenti pada 1929, ekonominya ambruk lagi."]
       ]
     },
@@ -2311,12 +2357,14 @@ window.TIMELINE = {
         "Selama revolusi beredar bersamaan dengan uang NICA milik Belanda dan uang daerah (ORIDA), sehingga kurs dan harga kacau."
       ],
       effects: [
+        ["ORIDA, uang daerah Republik", "ORI sulit menjangkau daerah yang terputus blokade, sehingga daerah diizinkan mencetak uang sendiri."],
         ["Gunting Sjafruddin", "Banyaknya jenis uang dan uang beredar membuat pemerintah perlu memotong dan menyatukannya."]
       ]
     },
     {
       title: "Gunting Sjafruddin", region: "indonesia", field: "ekonomi",
-      who: ["Mohammad Hatta"],
+      effects: [["Bank Indonesia berdiri", "Sjafruddin, yang menertibkan uang lewat pengguntingan, kemudian menjadi gubernur pertama Bank Indonesia."]],
+      who: ["Mohammad Hatta", "Sjafruddin Prawiranegara"],
       context: "Setelah pengakuan kedaulatan, berbagai jenis uang beredar dan pemerintah kekurangan dana. Memotong uang secara harfiah adalah cara cepat mengurangi uang beredar sekaligus meminjam dari rakyat.",
       date: "1950-03-10", sources: ["https://en.wikipedia.org/wiki/Sjafruddin_Prawiranegara"],
       facts: [
@@ -2342,6 +2390,7 @@ window.TIMELINE = {
     },
     {
       title: "Bank Indonesia berdiri", region: "indonesia", field: "ekonomi",
+      who: ["Sjafruddin Prawiranegara"],
       context: "Republik yang merdeka butuh bank sentral sendiri untuk mengatur uang dan kredit. De Javasche Bank, warisan kolonial, dinasionalisasi dan diubah menjadi Bank Indonesia.",
       date: "1953-07-01", sources: ["https://en.wikipedia.org/wiki/Bank_Indonesia"],
       facts: [
@@ -2443,6 +2492,7 @@ window.TIMELINE = {
     },
     {
       title: "Bank Indonesia menjadi independen", region: "indonesia", field: "ekonomi",
+      effects: [["Perry Warjiyo mundur dari Bank Indonesia", "Independensi yang dijamin undang-undang sejak 1999 dipertanyakan lagi setelah revisi UU Bank Indonesia 2026."]],
       who: ["B. J. Habibie"],
       context: "Selama Orde Baru, Bank Indonesia sering dipakai pemerintah untuk menyalurkan kredit murah ke proyek dan kroni. Krisis dan BLBI menunjukkan bahayanya bank sentral yang tunduk pada penguasa.",
       date: "1999-05-17", sources: ["https://en.wikipedia.org/wiki/Bank_Indonesia"],
@@ -2478,6 +2528,7 @@ window.TIMELINE = {
     },
     {
       title: "Hiperinflasi Zimbabwe", region: "dunia", field: "ekonomi",
+      effects: [["Zimbabwe meluncurkan ZiG", "Setelah hiperinflasi, Zimbabwe berkali-kali mencoba menghidupkan mata uang sendiri yang dipercaya."]],
       context: "Penyitaan lahan pertanian komersial meruntuhkan produksi pangan dan ekspor. Pemerintah Mugabe membiayai belanjanya dengan mencetak uang tanpa batas.",
       date: "2008-11", sources: ["https://en.wikipedia.org/wiki/Hyperinflation_in_Zimbabwe"],
       facts: [
@@ -2666,6 +2717,7 @@ window.TIMELINE = {
         "Monarki dihapus dan Raja Louis XVI dipancung (1793); kekacauan sesudahnya membuka jalan bagi Napoleon."
       ],
       effects: [
+        ["Assignat, uang kertas Revolusi Prancis", "Negara yang bangkrut menyita tanah Gereja dan menjadikannya jaminan uang kertas baru."],
         ["Napoleon mendirikan Banque de France", "Uang kertas assignat revolusi hancur oleh inflasi; Napoleon butuh bank sentral untuk memulihkan kepercayaan."],
         ["VOC bangkrut dan dibubarkan", "Tentara revolusi menduduki Belanda (1795); Republik Batavia yang pro-Prancis menasionalisasi VOC yang sudah bangkrut."],
         ["Daendels menjadi Gubernur Jenderal Hindia Belanda", "Belanda menjadi negara satelit Prancis, dan Hindia diperintah orang pilihan rezim Bonaparte."]
@@ -3105,6 +3157,7 @@ window.TIMELINE = {
         "Biaya militer dan putusnya perdagangan dengan Singapura memperparah defisit dan inflasi; konfrontasi diakhiri pemerintahan Soeharto pada 1966."
       ],
       effects: [
+        ["Rupiah khusus Riau dan Irian Barat", "Saat bermusuhan dengan Malaysia, Indonesia tak mau Riau terus memakai dolar Malaya."],
         ["Redenominasi rupiah 1965", "Biaya konfrontasi dibiayai dengan mencetak uang, sehingga inflasi meledak."]
       ]
     },
@@ -3401,7 +3454,7 @@ window.TIMELINE = {
     },
     {
       title: "Bitcoin lahir", region: "dunia", field: "ekonomi",
-      effects: [["ETF Bitcoin disetujui di Amerika", "Lima belas tahun setelah lahir, bitcoin masuk ke produk investasi Wall Street."], ["UU P2SK disahkan", "Aset kripto yang menjamur dipindahkan ke pengawasan OJK."]],
+      effects: [["Bitcoin dipakai membeli pizza", "Setahun setelah lahir, bitcoin pertama kali dipakai membeli barang nyata."], ["ETF Bitcoin disetujui di Amerika", "Lima belas tahun setelah lahir, bitcoin masuk ke produk investasi Wall Street."], ["UU P2SK disahkan", "Aset kripto yang menjamur dipindahkan ke pengawasan OJK."]],
       date: "2009-01-03", sources: ["https://en.wikipedia.org/wiki/Bitcoin"],
       context: "Krisis 2008 menggerus kepercayaan pada bank dan bank sentral. Satoshi Nakamoto, yang identitasnya tak pernah diketahui, merancang uang digital tanpa perantara bank.",
       facts: [
@@ -3578,6 +3631,7 @@ window.TIMELINE = {
     },
     {
       title: "Program Makan Bergizi Gratis dimulai", region: "indonesia", field: "ekonomi",
+      effects: [["Rupiah tembus Rp18.000", "Ekonom mengaitkan tekanan rupiah dengan beban belanja program besar seperti makan gratis, di samping guncangan harga energi."]],
       date: "2025-01-06", sources: ["https://en.wikipedia.org/wiki/Free_Nutritious_Meals"],
       who: ["Prabowo Subianto"],
       context: "Janji kampanye utama Prabowo untuk mengatasi tengkes (stunting) dan gizi buruk anak. Anggarannya ratusan triliun rupiah per tahun, sehingga menekan ruang fiskal.",
@@ -3714,7 +3768,7 @@ window.TIMELINE = {
     {
       title: "Agresi Militer Belanda II", region: "indonesia", field: "perang",
       date: "1948-12-19", end: "1949-01-05", sources: ["https://en.wikipedia.org/wiki/Operation_Kraai"],
-      who: ["Sukarno", "Mohammad Hatta", "Soeharto"],
+      who: ["Sukarno", "Mohammad Hatta", "Soeharto", "Sjafruddin Prawiranegara"],
       context: "Belanda menyerbu Yogyakarta dan menawan Sukarno, Hatta, dan para menteri. Tapi tentara Republik terus bergerilya, dan serangan ini membuat Belanda dikecam dunia, terutama Amerika.",
       facts: [
         "Sjafruddin Prawiranegara membentuk Pemerintahan Darurat Republik Indonesia (PDRI) di Sumatra Barat.",
@@ -3728,7 +3782,7 @@ window.TIMELINE = {
     {
       title: "Pemberontakan PRRI/Permesta", region: "indonesia", field: "perang",
       date: "1958-02-15", end: "1961", sources: ["https://en.wikipedia.org/wiki/Revolutionary_Government_of_the_Republic_of_Indonesia", "https://en.wikipedia.org/wiki/Permesta"],
-      who: ["Sumitro Djojohadikusumo"],
+      who: ["Sumitro Djojohadikusumo", "Sjafruddin Prawiranegara"],
       context: "Daerah penghasil ekspor seperti Sumatra dan Sulawesi merasa devisanya disedot Jakarta lewat kurs resmi yang dipatok terlalu tinggi, sementara pembangunan menumpuk di Jawa. Para panglima daerah mulai menyelundupkan karet dan kopra, lalu memproklamasikan pemerintahan tandingan.",
       facts: [
         "Sjafruddin Prawiranegara menjadi perdana menteri PRRI; ekonom Sumitro Djojohadikusumo ikut bergabung.",
@@ -4270,6 +4324,7 @@ window.TIMELINE = {
     },
     {
       title: "Gelembung Mississippi John Law pecah", region: "eropa", field: "ekonomi",
+      who: ["John Law"],
       date: "1720-05", sources: ["https://en.wikipedia.org/wiki/Mississippi_Company"],
       context: "Ekonom Skotlandia John Law meyakinkan Prancis yang bangkrut akibat perang Louis XIV untuk memakai uang kertas dan menukar utang negara dengan saham Perusahaan Mississippi. Harga saham melambung, Law mencetak uang untuk menopangnya, lalu semuanya runtuh.",
       facts: [
@@ -4278,6 +4333,7 @@ window.TIMELINE = {
         "Trauma ini membuat Prancis lama enggan memakai uang kertas dan bank sentral."
       ],
       effects: [
+        ["Assignat, uang kertas Revolusi Prancis", "Trauma uang kertas John Law membuat Prancis lama curiga pada uang kertas, sampai revolusi terpaksa mencetaknya lagi."],
         ["Revolusi Prancis", "Tanpa bank dan sistem utang yang dipercaya, Prancis terus kesulitan membiayai perang; krisis utang akhirnya memaksa raja memanggil Estates-General tahun 1789."]
       ]
     },
@@ -4418,6 +4474,7 @@ window.TIMELINE = {
     },
     {
       title: "Greenback dicetak untuk Perang Saudara Amerika", region: "amerika", field: "ekonomi",
+      effects: [["Pidato Salib Emas", "Perdebatan uang kertas dan logam sejak Perang Saudara memuncak dalam pertarungan emas melawan perak."]],
       date: "1862-02-25", sources: ["https://en.wikipedia.org/wiki/United_States_Note"],
       context: "Pemerintah Lincoln kehabisan uang untuk membiayai perang melawan negara-negara Selatan. Kongres mengesahkan uang kertas hijau yang tak bisa ditukar emas dan hanya dijamin pemerintah: 'greenback'.",
       facts: [
@@ -4614,6 +4671,7 @@ window.TIMELINE = {
         "Uang ini masih beredar setelah proklamasi dan baru ditukar dengan ORI tahun 1946."
       ],
       effects: [
+        ["Uang NICA beredar di Jawa", "Uang Jepang yang terus dicetak setelah perang kehilangan nilai, dan Belanda mencoba menggantinya dengan uang NICA."],
         ["Oeang Republik Indonesia (ORI) diterbitkan", "Republik perlu mengganti uang Jepang yang nilainya terus merosot dengan uang sendiri."]
       ]
     },
@@ -4770,6 +4828,7 @@ window.TIMELINE = {
         "Keuntungan dari aset beku itu kemudian dipakai untuk membantu Ukraina."
       ],
       effects: [
+        ["Rusia meminta gas dibayar rubel", "Tanpa akses ke cadangan dolarnya, Rusia memaksa pembeli energinya memakai rubel."],
         ["Harga emas menembus 4.000 dolar", "Bank-bank sentral, terutama Tiongkok, memborong emas yang tak bisa dibekukan negara lain."],
         ["Indonesia bergabung dengan BRICS", "Gagasan berdagang di luar dolar mendapat dorongan setelah cadangan Rusia dibekukan."]
       ]
@@ -4854,10 +4913,1021 @@ window.TIMELINE = {
         "Bank sentral dan dana negara diperkirakan membeli 400–500 ton emas setahun.",
         "Di Indonesia, harga emas Antam ikut mencetak rekor."
       ]
+    },
+    {
+      title: "Kerang cowrie dipakai sebagai uang", region: "asia", field: "ekonomi",
+      date: "-1200", note: "zaman Dinasti Shang, sekitar 1200 SM", sources: ["https://en.wikipedia.org/wiki/Shell_money", "https://en.wikipedia.org/wiki/Cowrie"],
+      context: "Jauh sebelum koin, kerang cowrie dari Samudra Hindia menjadi uang di Tiongkok, India, dan Afrika. Kerang ini cocok jadi uang: awet, sulit dipalsukan, mudah dihitung, dan langka di daerah pedalaman yang jauh dari laut.",
+      facts: [
+        "Dalam aksara Tionghoa, unsur 貝 (kerang) masih ada di huruf untuk 'membeli', 'barang', dan 'kekayaan'.",
+        "Sumber utamanya Kepulauan Maladewa, yang mengekspor kerang ke Benggala sampai Afrika Barat.",
+        "Tiongkok kemudian membuat kerang tiruan dari perunggu, salah satu uang logam paling awal; di Afrika Barat cowrie masih dipakai sampai abad ke-19."
+      ],
+      effects: [
+        ["Qin Shi Huang menyeragamkan koin", "Uang perunggu tiruan kerang, pisau, dan sekop berkembang menjadi koin cor, yang kemudian diseragamkan Qin."]
+      ]
+    },
+    {
+      title: "Perak Laurion membiayai armada Athena", region: "eropa", field: "ekonomi",
+      date: "-483", note: "483 SM", sources: ["https://en.wikipedia.org/wiki/Laurion", "https://en.wikipedia.org/wiki/Tetradrachm"],
+      context: "Penambang menemukan urat perak kaya di Laurion, dekat Athena. Daripada membagi peraknya ke warga, Themistokles membujuk Athena membangun sekitar 200 kapal perang. Tiga tahun kemudian armada itu mengalahkan Persia di Salamis.",
+      facts: [
+        "Perak Laurion dicetak menjadi tetradrakhma bergambar burung hantu Athena, koin paling dipercaya di Laut Tengah.",
+        "Tambangnya dikerjakan ribuan budak dalam kondisi berat.",
+        "Koin burung hantu banyak ditiru sampai ke Arab dan Mesir, tanda koin yang dipercaya menjadi alat bayar lintas negeri."
+      ],
+      effects: [
+        ["Pertempuran Gaugamela", "Standar koin perak Yunani dipakai Aleksander untuk mencetak harta rampasan Persia, sehingga drakhma menyebar sampai India."],
+        ["Dinar emas Abdul Malik", "Nama dirham berasal dari drakhma Yunani, warisan koin perak dari masa ini."]
+      ]
+    },
+    {
+      title: "Qin Shi Huang menyeragamkan koin", region: "asia", field: "politik",
+      date: "-221", note: "221 SM", sources: ["https://en.wikipedia.org/wiki/Ban_Liang", "https://en.wikipedia.org/wiki/Cash_(Chinese_coin)"],
+      context: "Setelah menyatukan Tiongkok, Qin Shi Huang menghapus uang tiap negara bagian, yang berbentuk pisau, sekop, atau kerang. Penggantinya satu koin perunggu bundar berlubang persegi bernama banliang. Satu kerajaan, satu uang.",
+      facts: [
+        "Lubangnya untuk merangkai koin dengan tali; seuntai biasanya seribu keping.",
+        "Bentuk koin bundar berlubang persegi bertahan sekitar 2.000 tahun, sampai akhir Dinasti Qing (1912).",
+        "Koin model ini menyebar ke Korea, Jepang, Vietnam, dan Jawa."
+      ],
+      effects: [
+        ["Kepeng Tiongkok jadi uang Jawa", "Koin bundar berlubang ala Tiongkok inilah yang ratusan tahun kemudian membanjiri Jawa sebagai kepeng atau picis."]
+      ]
+    },
+    {
+      title: "Denarius Romawi pertama dicetak", region: "eropa", field: "ekonomi",
+      date: "-211", note: "sekitar 211 SM", sources: ["https://en.wikipedia.org/wiki/Denarius"],
+      context: "Di tengah Perang Punisia Kedua melawan Hannibal, Roma merombak uangnya dan mencetak denarius perak. Koin ini menjadi tulang punggung ekonomi Romawi selama hampir 500 tahun.",
+      facts: [
+        "Kata dinar, dinero (Spanyol), dan denaro (Italia) berasal dari denarius.",
+        "Huruf 'd' untuk penny Inggris, dipakai sampai 1971, juga dari denarius.",
+        "Koin dalam kisah 'berikan kepada Kaisar apa yang menjadi hak Kaisar' adalah denarius."
+      ],
+      effects: [
+        ["Koin perak Romawi tinggal sepuhan", "Selama berabad-abad kaisar diam-diam mengurangi kadar perak denarius dan penerusnya untuk membayar tentara."],
+        ["Sistem pound, shilling, pence Karel Agung", "Denarius Romawi menjadi model penny perak Karel Agung, yang disingkat 'd'."]
+      ]
+    },
+    {
+      title: "Koin perak Romawi tinggal sepuhan", region: "eropa", field: "ekonomi",
+      date: "268", note: "sekitar 268 M", sources: ["https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century", "https://en.wikipedia.org/wiki/Antoninianus"],
+      context: "Di abad ke-3 Romawi dilanda perang saudara, wabah, dan serbuan dari luar. Para kaisar butuh uang untuk membayar tentara, jadi kadar perak koin dikurangi terus. Koin antoninianus yang awalnya sekitar separuh perak akhirnya hanya perunggu berlapis tipis perak.",
+      facts: [
+        "Dalam sekitar 50 tahun (235–284) Romawi berganti lebih dari 20 kaisar.",
+        "Harga melonjak, dan negara mulai memungut pajak dalam bentuk barang karena koinnya tak dipercaya.",
+        "Orang menyimpan koin lama yang peraknya masih banyak dan membelanjakan koin baru yang buruk, pola yang belakangan disebut hukum Gresham."
+      ],
+      effects: [
+        ["Dekret harga Diocletianus", "Koin yang tak dipercaya membuat harga lepas kendali; Diocletianus mencoba menahannya dengan batas harga."]
+      ]
+    },
+    {
+      title: "Dekret harga Diocletianus", region: "eropa", field: "politik",
+      date: "301", sources: ["https://en.wikipedia.org/wiki/Edict_on_Maximum_Prices"],
+      context: "Kaisar Diocletianus menetapkan harga tertinggi untuk lebih dari seribu barang dan upah, dengan ancaman hukuman mati. Hasilnya bukan harga turun: pedagang menyembunyikan barang, pasar gelap tumbuh, dan aturan itu segera diabaikan.",
+      facts: [
+        "Prasasti dekret ini ditemukan di puluhan kota di bagian timur kekaisaran.",
+        "Daftar itu kini menjadi sumber berharga untuk mengetahui harga dan upah zaman Romawi.",
+        "Pelajarannya berulang sampai sekarang: menahan harga tanpa membereskan uangnya hanya memindahkan masalah menjadi kelangkaan."
+      ],
+      effects: [
+        ["Solidus emas Konstantinus", "Setelah batas harga gagal, Konstantinus memilih membangun kembali kepercayaan dengan koin emas yang kadarnya dijaga."]
+      ]
+    },
+    {
+      title: "Solidus emas Konstantinus", region: "eropa", field: "ekonomi",
+      date: "309", note: "sekitar 309 M", sources: ["https://en.wikipedia.org/wiki/Solidus_(coin)"],
+      context: "Konstantinus Agung mencetak solidus, koin emas sekitar 4,5 gram, 72 keping per pon Romawi. Kekaisaran Bizantium menjaga kadarnya selama sekitar 700 tahun, sehingga solidus disebut 'dolar abad pertengahan'.",
+      facts: [
+        "Kata soldier (prajurit yang dibayar dengan solidi) dan soldo di Italia berasal dari solidus.",
+        "Solidus baru mulai dikurangi kadarnya pada abad ke-11.",
+        "Beratnya menjadi patokan dinar emas dunia Islam."
+      ],
+      effects: [
+        ["Dinar emas Abdul Malik", "Dinar Islam awal meniru berat dan kemurnian solidus Bizantium yang sudah dipercaya pedagang."]
+      ]
+    },
+    {
+      title: "Dinar emas Abdul Malik", region: "asia", field: "ekonomi",
+      date: "697", note: "77 H (696–697 M)", sources: ["https://en.wikipedia.org/wiki/Gold_dinar", "https://en.wikipedia.org/wiki/Abd_al-Malik_ibn_Marwan"],
+      context: "Khalifah Umayyah Abdul Malik mengganti koin tiruan Bizantium dan Persia dengan dinar emas dan dirham perak yang hanya bertuliskan huruf Arab. Uang menjadi tanda kedaulatan: kekhalifahan tidak lagi memakai gambar kaisar lain.",
+      facts: [
+        "Dinar emas beratnya sekitar 4,25 gram; dirham perak sekitar 3 gram.",
+        "Dirham Islam menyebar lewat jalur dagang sampai Skandinavia; ribuan keping ditemukan di timbunan harta bangsa Viking.",
+        "Pedagang Muslim membawa kebiasaan koin dinar dan dirham ke pelabuhan Nusantara."
+      ],
+      effects: [
+        ["Dirham emas Samudra Pasai", "Kesultanan Islam pertama di Nusantara mencetak dirham emasnya sendiri mengikuti tradisi uang dunia Islam."]
+      ]
+    },
+    {
+      title: "Koin emas dan perak Mataram Kuno", region: "indonesia", field: "ekonomi",
+      date: "850", note: "sekitar abad ke-9", sources: ["https://en.wikipedia.org/wiki/History_of_the_Indonesian_rupiah", "https://en.wikipedia.org/wiki/Sailendra_dynasty"],
+      context: "Koin pertama di Nusantara muncul di Jawa pada masa Wangsa Syailendra. Keping emas dan perak kecil bernama masa, tahil, dan kupang dicap huruf 'ma' atau gambar bunga cendana. Prasasti zaman itu mencatat pajak dan denda dalam satuan masa.",
+      facts: [
+        "Koin semacam ini dibuat sampai sekitar abad ke-12.",
+        "Di kepulauan timur, manik-manik mutisalah juga dipakai sebagai alat tukar dan kemudian disimpan sebagai pusaka.",
+        "Satuan tahil dan kati bertahan lama sebagai ukuran berat untuk emas dan perak."
+      ],
+      effects: [
+        ["Kepeng Tiongkok jadi uang Jawa", "Seiring ramainya dagang dengan Tiongkok, koin tembaga Tiongkok yang murah dan banyak menggantikan koin emas-perak lokal untuk belanja sehari-hari."]
+      ]
+    },
+    {
+      title: "Sistem pound, shilling, pence Karel Agung", region: "eropa", field: "ekonomi",
+      date: "793", note: "sekitar 793–794", sources: ["https://en.wikipedia.org/wiki/Carolingian_monetary_system"],
+      context: "Karel Agung menyeragamkan uang perak di kerajaannya yang luas. Satu pon perak dibagi menjadi 20 solidi dan 240 denarii (penny). Pembagian aneh ini bertahan lebih dari seribu tahun.",
+      facts: [
+        "Simbol £ berasal dari libra, s dari solidus, dan d dari denarius.",
+        "Inggris memakai sistem 240 penny per pound sampai 1971.",
+        "Karel Agung dinobatkan sebagai kaisar oleh Paus pada tahun 800."
+      ],
+      effects: [
+        ["Inggris beralih ke mata uang desimal", "Sistem Karel Agung baru benar-benar ditinggalkan Inggris pada Hari Desimal 1971."]
+      ]
+    },
+    {
+      title: "Florin emas Firenze", region: "eropa", field: "ekonomi",
+      date: "1252", sources: ["https://en.wikipedia.org/wiki/Florin"],
+      context: "Republik Firenze mencetak florin, koin emas sekitar 3,5 gram yang kadarnya dijaga ketat. Karena bankir dan pedagang Firenze ada di mana-mana, florin menjadi alat bayar standar di seluruh Eropa.",
+      facts: [
+        "Venesia menyusul dengan dukat emas (1284) yang bertahan sampai Napoleon menaklukkan Venesia pada 1797.",
+        "Nama florin menurun ke gulden Belanda (disingkat f atau ƒ) dan forint Hongaria.",
+        "Emasnya banyak berasal dari Afrika Barat lewat kafilah melintasi Sahara."
+      ],
+      effects: [
+        ["Bank Medici didirikan", "Medici membangun jaringan banknya di atas florin, mata uang yang dipercaya di semua cabangnya."],
+        ["Hiperinflasi Hungaria", "Ketika pengő Hongaria hancur, mata uang baru dinamai forint, meminjam nama florin Firenze."]
+      ]
+    },
+    {
+      title: "Mansa Musa naik haji", region: "global", field: "ekonomi",
+      date: "1324", sources: ["https://en.wikipedia.org/wiki/Mansa_Musa"],
+      context: "Mansa Musa, penguasa Kekaisaran Mali yang menguasai sebagian besar emas Afrika Barat, melewati Kairo dalam perjalanan haji dengan kafilah raksasa. Ia membagikan begitu banyak emas sampai harga emas di Kairo jatuh selama bertahun-tahun.",
+      facts: [
+        "Sejarawan al-Umari mencatat nilai emas di Kairo belum pulih belasan tahun kemudian.",
+        "Atlas Katalan (1375) menggambarkannya memegang bongkah emas, tanda Eropa tahu kekayaan Mali.",
+        "Kisahnya contoh awal guncangan pasokan: kalau 'uang' tiba-tiba melimpah, nilainya turun."
+      ],
+      effects: [
+        ["Perak Potosí ditemukan", "Kabar emas Afrika memancing Portugis dan Spanyol berlayar mencari sumber logam mulia sendiri, perburuan yang berujung pada perak Amerika."]
+      ]
+    },
+    {
+      title: "Kepeng Tiongkok jadi uang Jawa", region: "indonesia", field: "ekonomi",
+      date: "1300", note: "sekitar abad ke-13 sampai ke-15", sources: ["https://en.wikipedia.org/wiki/Chinese_cash_(currency_unit)", "https://en.wikipedia.org/wiki/Majapahit"],
+      context: "Pada masa Singasari dan Majapahit, koin tembaga Tiongkok yang disebut kepeng atau picis didatangkan dalam jumlah sangat besar dan menjadi uang sehari-hari di Jawa. Uang negara lain dipakai karena jumlahnya banyak dan dipercaya.",
+      facts: [
+        "Pemerintah Tiongkok beberapa kali melarang ekspor koin karena tembaganya habis keluar negeri.",
+        "Majapahit juga membuat koin gobog yang bergambar wayang, kini lebih dikenal sebagai jimat.",
+        "Di Bali, uang kepeng masih dipakai dalam upacara adat sampai sekarang."
+      ],
+      effects: [
+        ["Duit tembaga VOC beredar di Hindia", "Kebiasaan memakai koin tembaga kecil untuk belanja harian membuat VOC mendatangkan duit tembaga dari Belanda untuk menggantikan kepeng."]
+      ]
+    },
+    {
+      title: "Dirham emas Samudra Pasai", region: "indonesia", field: "ekonomi",
+      date: "1300", note: "masa Sultan Muhammad Malik az-Zahir (1297–1326)", sources: ["https://en.wikipedia.org/wiki/Samudera_Pasai_Sultanate"],
+      context: "Samudra Pasai di pesisir utara Aceh, kesultanan Islam pertama di Nusantara, mencetak koin emas kecil bernama dirham (deureuham). Koin bertuliskan nama sultan dalam huruf Arab ini dipakai pedagang di Selat Malaka yang sibuk.",
+      facts: [
+        "Pasai ramai karena lada dan letaknya di jalur pelayaran India–Tiongkok.",
+        "Ibnu Batutah singgah di Pasai pada 1345 dan mencatat sultannya.",
+        "Tradisi dirham emas diteruskan Kesultanan Aceh."
+      ],
+      effects: [
+        ["Duit tembaga VOC beredar di Hindia", "Koin emas lokal kemudian bersaing dengan real Spanyol dan duit VOC begitu Eropa menguasai jalur dagang."]
+      ]
+    },
+    {
+      title: "Real Spanyol jadi uang dunia", region: "amerika", field: "ekonomi",
+      date: "1535-05-11", sources: ["https://en.wikipedia.org/wiki/Spanish_dollar", "https://en.wikipedia.org/wiki/Mexican_Mint"],
+      context: "Spanyol membuka percetakan uang di Kota Meksiko. Dari perak Meksiko dan kemudian Potosí, Spanyol mencetak real de a ocho (peso, 'piece of eight'), koin perak sekitar 27 gram. Koin ini menjadi mata uang global pertama: dipakai di Amerika, Eropa, Afrika, dan Asia.",
+      facts: [
+        "Pedagang Tiongkok memberi cap kecil pada koin yang sudah diperiksa keasliannya, sehingga banyak peso Spanyol penuh bekas cap.",
+        "Di Nusantara koin ini disebut real atau ringgit; kata ringgit (bergerigi) merujuk pada pinggiran koinnya, dan menjadi nama mata uang Malaysia.",
+        "Dolar Amerika dibuat setara peso Spanyol, dan peso Spanyol sah dipakai di Amerika sampai 1857."
+      ],
+      effects: [
+        ["Galleon Manila mulai berlayar", "Peso perak dari Meksiko dibawa galleon ke Manila untuk membeli sutra dan porselen Tiongkok."],
+        ["Dolar Amerika lahir lewat Coinage Act", "Amerika yang baru merdeka sudah terbiasa memakai peso Spanyol, jadi dolar pertamanya dibuat setara peso."],
+        ["Malaysia menolak IMF dan mematok ringgit", "Nama ringgit adalah warisan real Spanyol yang bergerigi."]
+      ]
+    },
+    {
+      title: "Joachimsthaler, cikal bakal nama dolar", region: "eropa", field: "ekonomi",
+      date: "1520", note: "sekitar 1518–1520", sources: ["https://en.wikipedia.org/wiki/Joachimsthaler", "https://en.wikipedia.org/wiki/Thaler"],
+      context: "Tambang perak besar ditemukan di lembah Joachimsthal, Bohemia (kini Ceko). Keluarga bangsawan Schlick mencetak koin perak besar bernama Joachimsthaler, yang disingkat thaler. Koin thaler menjadi standar koin perak besar di Eropa.",
+      facts: [
+        "Thaler menjadi daalder dalam bahasa Belanda dan dollar dalam bahasa Inggris.",
+        "Thaler Maria Theresa (1741) masih dipakai di Etiopia dan Jazirah Arab sampai abad ke-20.",
+        "Berabad-abad kemudian, bijih uranium dari Joachimsthal (Jáchymov) dipakai Marie Curie dalam penelitiannya."
+      ],
+      effects: [
+        ["Real Spanyol jadi uang dunia", "Orang Inggris menyebut peso Spanyol yang sebesar thaler sebagai 'Spanish dollar'."],
+        ["Dolar Amerika lahir lewat Coinage Act", "Amerika memakai nama dolar, turunan kata thaler, untuk mata uang barunya."]
+      ]
+    },
+    {
+      title: "Sher Shah Suri mencetak rupiya perak", region: "asia", field: "politik",
+      date: "1540", note: "masa pemerintahan 1540–1545", sources: ["https://en.wikipedia.org/wiki/Rupee", "https://en.wikipedia.org/wiki/Sher_Shah_Suri"],
+      context: "Sher Shah Suri, penguasa Afghan yang sempat mengusir Kekaisaran Mughal dari India utara, menata ulang pemerintahan dan mencetak koin perak sekitar 11,5 gram bernama rupiya. Mughal yang kembali berkuasa meneruskan koin ini.",
+      facts: [
+        "Rupiya berasal dari kata Sanskerta rupya, 'perak yang ditempa'.",
+        "Rupee kini dipakai India, Pakistan, Sri Lanka, Nepal, dan Mauritius; rupiah Indonesia berasal dari akar kata yang sama.",
+        "Sher Shah juga membangun jalan besar Grand Trunk Road yang menghubungkan Bengal dengan wilayah barat laut."
+      ],
+      effects: [
+        ["Uang pendudukan Jepang beredar", "Jepang menamai uang pendudukannya roepiah, kata yang berakar dari rupiya, lalu diwarisi Republik."],
+        ["India menarik 86 persen uang tunainya", "Rupee yang berakar dari koin Sher Shah empat abad kemudian mengalami salah satu kebijakan uang tunai paling drastis di dunia."]
+      ]
+    },
+    {
+      title: "Henry VIII mengurangi kadar perak koin", region: "eropa", field: "politik",
+      date: "1544", sources: ["https://en.wikipedia.org/wiki/Great_Debasement", "https://en.wikipedia.org/wiki/Gresham's_law"],
+      context: "Untuk membiayai perang melawan Prancis dan Skotlandia, Raja Henry VIII mengurangi kadar perak koin Inggris dari sekitar 92 persen sampai hanya sekitar sepertiga. Lapisan perak di hidung potret raja cepat aus sehingga ia dijuluki 'Old Coppernose' (si hidung tembaga).",
+      facts: [
+        "Penurunan kadar ini, dikenal sebagai Great Debasement (1544–1551), memberi raja untung besar tapi membuat harga naik.",
+        "Elizabeth I menarik koin buruk dan mencetak ulang koin bagus pada 1560–1561, atas nasihat pedagang Thomas Gresham.",
+        "Dari sinilah dikenal 'hukum Gresham': uang buruk mengusir uang baik, karena orang menyimpan koin bagus dan membelanjakan koin buruk."
+      ],
+      effects: [
+        ["Newton menetapkan harga emas", "Masalah koin bagus yang lenyap dari peredaran terus menghantui Inggris sampai Newton mengurus percetakan uang."]
+      ]
+    },
+    {
+      title: "Stockholms Banco menerbitkan uang kertas pertama Eropa", region: "eropa", field: "ekonomi",
+      date: "1661", sources: ["https://en.wikipedia.org/wiki/Stockholms_Banco", "https://en.wikipedia.org/wiki/Sveriges_Riksbank"],
+      context: "Swedia memakai uang tembaga berbentuk pelat yang beratnya bisa belasan kilogram. Bank milik Johan Palmstruch menerbitkan nota kredit sebagai gantinya, uang kertas pertama di Eropa. Bank itu kemudian mencetak terlalu banyak, tak sanggup menukar notanya dengan logam, dan tutup pada 1664.",
+      facts: [
+        "Palmstruch dijatuhi hukuman mati, yang kemudian diringankan.",
+        "Negara mengambil alih dan mendirikan Riksbank (1668), bank sentral tertua yang masih beroperasi.",
+        "Riksbank kini mendanai hadiah Nobel ekonomi, yang diberikan sejak 1969."
+      ],
+      effects: [
+        ["Bank of England didirikan", "Swedia menunjukkan uang kertas bank bisa jalan asal jumlahnya dijaga; Inggris membangun bank serupa tiga dekade kemudian."],
+        ["Gelembung Mississippi John Law pecah", "Pelajaran Stockholm, uang kertas yang dicetak berlebihan pasti runtuh, terulang dalam skala jauh lebih besar di Prancis."]
+      ]
+    },
+    {
+      title: "Uang kertas Massachusetts", region: "amerika", field: "ekonomi",
+      date: "1690-12-10", sources: ["https://en.wikipedia.org/wiki/Early_American_currency"],
+      context: "Koloni Massachusetts harus membayar tentara yang pulang dari serangan gagal ke Quebec, tapi tidak punya koin. Ia menerbitkan surat utang yang bisa dipakai membayar pajak, uang kertas pemerintah pertama di dunia Barat.",
+      facts: [
+        "Koloni-koloni lain segera meniru, dan sebagian mencetak terlalu banyak.",
+        "Inggris lewat Currency Act 1751 dan 1764 membatasi uang kertas koloni, yang menambah daftar keluhan rakyat koloni.",
+        "Benjamin Franklin pernah mencetak uang kertas untuk Pennsylvania dan menulis pembelaan uang kertas."
+      ],
+      effects: [
+        ["Kemerdekaan Amerika Serikat", "Larangan Inggris atas uang kertas koloni ikut menumbuhkan rasa tidak puas yang berujung pada kemerdekaan."],
+        ["Continental dollar dicetak untuk perang kemerdekaan", "Kebiasaan membiayai keadaan darurat dengan mencetak uang kertas berlanjut saat perang kemerdekaan."]
+      ]
+    },
+    {
+      title: "Newton menetapkan harga emas", region: "eropa", field: "ekonomi",
+      date: "1717-12-22", sources: ["https://en.wikipedia.org/wiki/Isaac_Newton", "https://en.wikipedia.org/wiki/Gold_standard"],
+      who: ["Isaac Newton"],
+      context: "Isaac Newton, ilmuwan besar yang menjadi kepala percetakan uang kerajaan, menetapkan koin emas guinea setara 21 shilling. Harga itu membuat emas sedikit terlalu mahal dibanding perak, sehingga koin perak mengalir keluar dan Inggris tanpa sengaja beralih ke standar emas.",
+      facts: [
+        "Guinea dinamai menurut Guinea di Afrika Barat, asal sebagian emasnya.",
+        "Perak Inggris mengalir ke Asia, terutama Tiongkok dan India, yang menghargai perak lebih tinggi.",
+        "Standar emas ini baru disahkan resmi lewat undang-undang 1816."
+      ],
+      effects: [
+        ["Inggris menerapkan standar emas", "Patokan Newton menjadi dasar standar emas resmi Inggris seabad kemudian."]
+      ]
+    },
+    {
+      title: "Continental dollar dicetak untuk perang kemerdekaan", region: "amerika", field: "perang",
+      date: "1775-06-22", sources: ["https://en.wikipedia.org/wiki/Early_American_currency", "https://en.wikipedia.org/wiki/American_Revolutionary_War"],
+      context: "Kongres Kontinental tidak punya hak memungut pajak, jadi ia membiayai perang melawan Inggris dengan mencetak uang kertas Continental. Jumlahnya membengkak dan Inggris sengaja memalsukannya, sehingga nilainya runtuh.",
+      facts: [
+        "Sekitar 240 juta dolar Continental dicetak selama perang.",
+        "Sekitar 1780 nilainya tinggal sekitar seperempat puluh, sehingga lahir ungkapan 'not worth a Continental' (tak bernilai sepeser pun).",
+        "Konstitusi Amerika kemudian melarang negara bagian menerbitkan uang kertas sendiri."
+      ],
+      effects: [
+        ["Dolar Amerika lahir lewat Coinage Act", "Trauma uang Continental membuat dolar pertama Amerika dibuat dari perak dan emas, bukan kertas."]
+      ]
+    },
+    {
+      title: "Assignat, uang kertas Revolusi Prancis", region: "eropa", field: "ekonomi",
+      date: "1789-12-19", sources: ["https://en.wikipedia.org/wiki/Assignat"],
+      context: "Pemerintah revolusi bangkrut, lalu menyita tanah Gereja dan menerbitkan assignat, surat berharga yang dijamin tanah itu. Assignat segera menjadi uang kertas, dicetak terus untuk membiayai perang, dan nilainya jatuh sekitar 99 persen.",
+      facts: [
+        "Tahun 1793 pemerintah menetapkan batas harga (Hukum Maksimum) dengan ancaman hukuman mati, dan gagal seperti dekret Diocletianus.",
+        "Inggris ikut memalsukan assignat untuk melemahkan Prancis.",
+        "Assignat dihapus pada 1796, digantikan mandat tanah yang juga cepat gagal."
+      ],
+      effects: [
+        ["Napoleon mendirikan Banque de France", "Setelah kekacauan assignat, Napoleon membangun bank sentral untuk memulihkan kepercayaan pada uang."],
+        ["Franc germinal", "Kegagalan uang kertas revolusi membuat Napoleon kembali ke franc logam yang kadarnya tetap."]
+      ]
+    },
+    {
+      title: "Franc germinal", region: "eropa", field: "ekonomi",
+      date: "1803-03-28", sources: ["https://en.wikipedia.org/wiki/French_franc"],
+      who: ["Napoleon Bonaparte"],
+      context: "Napoleon menetapkan franc setara 5 gram perak berkadar 90 persen, dengan rasio emas-perak tetap. Nilai franc ini bertahan lebih dari seabad, sampai Perang Dunia I.",
+      facts: [
+        "Nama germinal berasal dari bulan dalam kalender revolusi saat undang-undangnya disahkan.",
+        "Belgia, Swiss, dan Italia kemudian memakai franc atau lira dengan standar yang sama.",
+        "Nama franc masih dipakai Swiss dan belasan negara Afrika (franc CFA)."
+      ],
+      effects: [
+        ["Uni Moneter Latin", "Standar franc germinal menjadi dasar koin bersama Prancis, Belgia, Italia, dan Swiss."],
+        ["Franc CFA lahir", "Franc Prancis dipakai sebagai patokan uang koloni-koloninya di Afrika."]
+      ]
+    },
+    {
+      title: "Demam emas California", region: "amerika", field: "ekonomi",
+      date: "1848-01-24", sources: ["https://en.wikipedia.org/wiki/California_gold_rush"],
+      context: "Emas ditemukan di Sutter's Mill, California. Sekitar 300 ribu orang dari seluruh dunia berdatangan. Bersama demam emas Australia (1851), pasokan emas dunia melonjak, cukup untuk membuat banyak negara berani mengikat uangnya ke emas.",
+      facts: [
+        "San Francisco tumbuh dari sekitar seribu penduduk menjadi puluhan ribu dalam dua tahun.",
+        "Pendatang Tiongkok menyebut California 'Gunung Emas'.",
+        "Banjir emas baru sempat menaikkan harga barang di Eropa."
+      ],
+      effects: [
+        ["Uni Moneter Latin", "Banjir emas California dan Australia mengacaukan rasio emas-perak, sehingga negara-negara Eropa perlu aturan koin bersama."],
+        ["Jerman beralih ke standar emas", "Pasokan emas yang melimpah membuat standar emas menjadi pilihan masuk akal bagi negara besar."]
+      ]
+    },
+    {
+      title: "Bank of England memonopoli uang kertas", region: "eropa", field: "ekonomi",
+      date: "1844-07-19", sources: ["https://en.wikipedia.org/wiki/Bank_Charter_Act_1844"],
+      context: "Setelah beberapa kali krisis karena bank-bank daerah mencetak uang kertas berlebihan, Inggris mengesahkan Bank Charter Act. Hanya Bank of England yang boleh menerbitkan uang kertas baru, dan sebagian besar harus dijamin emas.",
+      facts: [
+        "Hak bank swasta menerbitkan uang kertas di Inggris dan Wales dihapus bertahap; yang terakhir berhenti pada 1921.",
+        "Bank-bank di Skotlandia dan Irlandia Utara sampai sekarang masih boleh menerbitkan uang kertas sendiri.",
+        "Aturan jaminan emas beberapa kali harus ditangguhkan saat panik bank."
+      ],
+      effects: [
+        ["Bank sentral Amerika (The Fed) dibentuk", "Model bank sentral pemegang monopoli uang kertas ditiru negara-negara lain, termasuk Amerika."]
+      ]
+    },
+    {
+      title: "Uni Moneter Latin", region: "eropa", field: "ekonomi",
+      date: "1865-12-23", sources: ["https://en.wikipedia.org/wiki/Latin_Monetary_Union"],
+      context: "Prancis, Belgia, Italia, dan Swiss sepakat mencetak koin emas dan perak dengan berat dan kadar yang sama, sehingga bisa saling dipakai. Yunani bergabung pada 1868. Uni ini sering disebut cikal bakal euro.",
+      facts: [
+        "Negara Kepausan dan Yunani mencetak koin berkadar lebih rendah, sehingga merusak kepercayaan anggota lain.",
+        "Jatuhnya harga perak sejak 1870-an membuat sistem dua logam ini goyah.",
+        "Perang Dunia I menghentikan kerja samanya, dan uni ini resmi bubar pada 1927."
+      ],
+      effects: [
+        ["Euro diluncurkan", "Pelajaran Uni Moneter Latin: mata uang bersama tanpa disiplin bersama mudah rusak, sehingga euro dibangun dengan bank sentral tunggal."]
+      ]
+    },
+    {
+      title: "Yen lahir", region: "asia", field: "ekonomi",
+      date: "1871-06-27", sources: ["https://en.wikipedia.org/wiki/Japanese_yen"],
+      context: "Pemerintah Meiji mengganti uang-uang kertas milik tiap wilayah feodal dengan satu mata uang desimal bernama yen. Percetakan uang di Osaka dibangun dengan mesin Inggris.",
+      facts: [
+        "Yen, yuan, dan won berasal dari huruf yang sama yang berarti 'bundar', merujuk pada koin perak dolar Meksiko dan Spanyol.",
+        "Bank of Japan didirikan pada 1882.",
+        "Jepang masuk standar emas pada 1897, sebagian dibiayai ganti rugi perang dari Tiongkok."
+      ],
+      effects: [
+        ["Uang pendudukan Jepang beredar", "Jepang yang sudah menjadi kekuatan industri mencetak uang pendudukan untuk wilayah taklukannya, termasuk Hindia Belanda."]
+      ]
+    },
+    {
+      title: "Pidato Salib Emas", region: "amerika", field: "politik",
+      date: "1896-07-09", sources: ["https://en.wikipedia.org/wiki/Cross_of_Gold_speech"],
+      context: "Petani Amerika yang terjerat utang menderita karena harga terus turun di bawah standar emas. Mereka ingin perak juga dicetak jadi uang agar uang lebih banyak. Calon presiden William Jennings Bryan berseru: 'Kalian tidak boleh menyalibkan umat manusia di atas salib emas.'",
+      facts: [
+        "Bryan kalah dari William McKinley, dan Amerika resmi mengukuhkan standar emas pada 1900.",
+        "Penurunan harga (deflasi) 1870–1890-an membuat utang terasa makin berat bagi petani.",
+        "Temuan emas baru di Afrika Selatan dan Alaska kemudian menambah pasokan uang dan meredakan perdebatan."
+      ],
+      effects: [
+        ["Panik 1907 dan J. P. Morgan", "Sistem emas yang kaku tanpa bank sentral membuat Amerika rawan panik bank."]
+      ]
+    },
+    {
+      title: "Roosevelt melarang warga menyimpan emas", region: "amerika", field: "politik",
+      date: "1933-04-05", sources: ["https://en.wikipedia.org/wiki/Executive_Order_6102", "https://en.wikipedia.org/wiki/Gold_Reserve_Act"],
+      context: "Di tengah Depresi Besar, bank-bank ambruk dan orang menimbun emas. Presiden Franklin Roosevelt memerintahkan warga menyerahkan emas ke pemerintah dengan harga 20,67 dolar per ons. Setahun kemudian harga emas dinaikkan menjadi 35 dolar, artinya dolar didevaluasi sekitar 41 persen.",
+      facts: [
+        "Larangan memiliki emas batangan bagi warga Amerika berlaku sampai 1974.",
+        "Emas yang terkumpul disimpan di Fort Knox, yang dibangun pada 1936.",
+        "Harga 35 dolar per ons kemudian menjadi patokan sistem Bretton Woods."
+      ],
+      effects: [
+        ["Konferensi Bretton Woods", "Harga emas 35 dolar per ons yang ditetapkan Roosevelt menjadi jangkar seluruh sistem kurs dunia sesudah perang."]
+      ]
+    },
+    {
+      title: "Franc CFA lahir", region: "global", field: "ekonomi",
+      date: "1945-12-26", sources: ["https://en.wikipedia.org/wiki/CFA_franc"],
+      context: "Saat meratifikasi Bretton Woods, Prancis membuat franc khusus untuk koloni-koloninya di Afrika, franc CFA, yang dipatok ke franc Prancis. Setelah merdeka, belasan negara Afrika tetap memakainya.",
+      facts: [
+        "Selama puluhan tahun negara anggota wajib menyimpan separuh cadangan devisanya di Kementerian Keuangan Prancis.",
+        "Pada 12 Januari 1994 franc CFA didevaluasi 50 persen dalam semalam.",
+        "Sejak 1999 franc CFA dipatok ke euro; kritikus menyebutnya sisa penjajahan."
+      ],
+      effects: [
+        ["Euro diluncurkan", "Ketika Prancis beralih ke euro, franc CFA ikut dipatok ke euro."]
+      ]
+    },
+    {
+      title: "Hiperinflasi Hungaria", region: "eropa", field: "ekonomi",
+      date: "1946-07", note: "puncaknya Juli 1946", sources: ["https://en.wikipedia.org/wiki/Hungarian_pengő"],
+      context: "Perang Dunia II menghancurkan sebagian besar industri dan jembatan Hongaria, dan negara itu harus membayar ganti rugi perang. Pemerintah mencetak uang pengő tanpa henti. Pada puncaknya harga naik dua kali lipat sekitar setiap 15 jam, hiperinflasi terparah yang pernah tercatat.",
+      facts: [
+        "Uang kertas terbesarnya bernilai 100 juta triliun (10 pangkat 20) pengő.",
+        "Forint diperkenalkan pada 1 Agustus 1946; satu forint setara 400 ribu kuadriliun kuadriliun pengő lama.",
+        "Uang kertas lama dibuang ke jalan dan disapu seperti sampah."
+      ],
+      effects: [
+        ["Hiperinflasi Zimbabwe", "Rekor hiperinflasi Hongaria menjadi pembanding ketika Zimbabwe mengalami kehancuran serupa enam dekade kemudian."]
+      ]
+    },
+    {
+      title: "Uang NICA beredar di Jawa", region: "indonesia", field: "ekonomi",
+      date: "1946-03-06", sources: ["https://en.wikipedia.org/wiki/History_of_the_Indonesian_rupiah", "https://en.wikipedia.org/wiki/Netherlands_Indies_Civil_Administration"],
+      context: "Setelah Jepang kalah, Sekutu dan Belanda membawa uang NICA (gulden bertanggal 1943) ke wilayah yang mereka kuasai. Sukarno menyatakan uang NICA tidak sah sejak 2 Oktober 1945. Uang menjadi senjata: memakai uang NICA berarti mengakui kekuasaan Belanda.",
+      facts: [
+        "Uang NICA mulai diedarkan di Papua sejak 1944, lalu di Maluku dan Kalimantan.",
+        "Di Jawa, uang NICA resmi diedarkan 6 Maret 1946, dengan uang Jepang ditukar 33 banding 1.",
+        "Rakyat di Jawa tetap lebih percaya uang Jepang; Juni 1946 nilai uang NICA di pasar gelap anjlok."
+      ],
+      effects: [
+        ["Oeang Republik Indonesia (ORI) diterbitkan", "Masuknya uang NICA ke Jawa dianggap serangan, sehingga Republik mempercepat pencetakan uangnya sendiri."]
+      ]
+    },
+    {
+      title: "ORIDA, uang daerah Republik", region: "indonesia", field: "politik",
+      date: "1947-08-26", sources: ["https://en.wikipedia.org/wiki/History_of_the_Indonesian_rupiah"],
+      context: "Blokade Belanda memutus hubungan antardaerah, sehingga ORI dari Yogyakarta sulit sampai ke Sumatra dan daerah lain. Pemerintah mengizinkan daerah mencetak uang sendiri, disebut ORIDA (Oeang Republik Indonesia Daerah), untuk menggantikan uang Jepang dan menolak uang NICA.",
+      facts: [
+        "Lebih dari 30 kota dan kabupaten di Sumatra dan sekitar selusin di Jawa mencetak uang sendiri, dimulai dari Banten pada Desember 1947.",
+        "Di Bukittinggi, pencetakan uang daerah dikendalikan kalangan militer.",
+        "Pencetakan yang longgar membuat jumlah uang membengkak dan harga melonjak."
+      ],
+      effects: [
+        ["Gunting Sjafruddin", "Uang yang terlalu banyak dan bermacam-macam, termasuk ORIDA, harus ditertibkan setelah pengakuan kedaulatan."]
+      ]
+    },
+    {
+      title: "Mark Jerman lahir dan Blokade Berlin", region: "eropa", field: "ekonomi",
+      date: "1948-06-20", sources: ["https://en.wikipedia.org/wiki/Deutsche_Mark", "https://en.wikipedia.org/wiki/Berlin_Blockade"],
+      context: "Di Jerman Barat, uang Reichsmark sudah tak bernilai dan rokok menjadi alat tukar. Sekutu Barat menerbitkan Deutsche Mark, dan Ludwig Erhard sekaligus mencabut kontrol harga. Toko-toko yang kosong mendadak penuh barang. Uni Soviet membalas dengan memblokade Berlin Barat.",
+      facts: [
+        "Blokade dimulai 24 Juni 1948; Sekutu memasok Berlin lewat jembatan udara selama hampir setahun.",
+        "Bundesbank (1957) terkenal sangat anti-inflasi, warisan trauma 1923.",
+        "Saat euro lahir, satu euro ditetapkan setara 1,95583 mark."
+      ],
+      effects: [
+        ["Euro diluncurkan", "Disiplin mark Jerman menjadi model euro; Jerman mau melepas mark asal bank sentral Eropa sekuat Bundesbank."]
+      ]
+    },
+    {
+      title: "Yuan emas Kuomintang runtuh", region: "asia", field: "ekonomi",
+      date: "1948-08-19", sources: ["https://en.wikipedia.org/wiki/Gold_yuan"],
+      context: "Pemerintah Nasionalis (Kuomintang) mengganti uang lama dengan yuan emas, satu banding tiga juta, dan memaksa warga menyerahkan emas, perak, dan dolar. Uang baru itu dicetak jauh melebihi batasnya dan kehilangan hampir seluruh nilainya dalam kurang dari setahun.",
+      facts: [
+        "Chiang Ching-kuo, putra Chiang Kai-shek, mencoba membekukan harga di Shanghai dengan tangan besi, dan gagal.",
+        "Kelas menengah kota yang menukar emasnya kehilangan tabungan, sehingga dukungan pada Kuomintang runtuh.",
+        "Kuomintang sempat memindahkan cadangan emas negara ke Taiwan."
+      ],
+      effects: [
+        ["Renminbi diterbitkan", "Runtuhnya yuan emas membuat uang Partai Komunis yang lebih stabil diterima di wilayah yang direbutnya."],
+        ["Republik Rakyat Tiongkok berdiri", "Hiperinflasi menghancurkan kepercayaan rakyat kota pada Kuomintang dan mempercepat kemenangan komunis."]
+      ]
+    },
+    {
+      title: "Renminbi diterbitkan", region: "asia", field: "ekonomi",
+      date: "1948-12-01", sources: ["https://en.wikipedia.org/wiki/Renminbi"],
+      who: ["Mao Zedong"],
+      context: "Bank Rakyat Tiongkok didirikan dan menerbitkan renminbi ('uang rakyat') di wilayah yang dikuasai komunis. Setelah menang, renminbi menjadi mata uang nasional, dengan kontrol ketat atas keluar-masuknya uang.",
+      facts: [
+        "Satuannya yuan; pada 1955 satu yuan baru setara 10.000 yuan lama.",
+        "Sampai sekarang renminbi tidak bebas ditukar untuk investasi lintas negara.",
+        "Wajah Mao Zedong menghiasi semua uang kertas seri renminbi sekarang."
+      ],
+      effects: [
+        ["Yuan masuk keranjang SDR IMF", "Tujuh dekade kemudian renminbi diakui IMF sebagai salah satu mata uang cadangan dunia."]
+      ]
+    },
+    {
+      title: "Rupiah khusus Riau dan Irian Barat", region: "indonesia", field: "ekonomi",
+      date: "1963-10-15", sources: ["https://en.wikipedia.org/wiki/Riau_rupiah", "https://en.wikipedia.org/wiki/West_Irian_rupiah"],
+      context: "Kepulauan Riau secara ekonomi lebih dekat ke Singapura dan memakai dolar Malaya. Di tengah Konfrontasi, Indonesia menggantinya dengan rupiah Riau. Irian Barat yang baru diserahkan Belanda juga diberi rupiah sendiri menggantikan gulden Belanda.",
+      facts: [
+        "Rupiah Irian Barat beredar sejak Mei 1963 sampai 1971.",
+        "Rupiah Riau dihapus pada 1 Juli 1964 dan ditukar 1 banding 14,7 rupiah biasa.",
+        "Nilai rupiah Riau jauh lebih tinggi karena rupiah di daratan sudah digerus inflasi."
+      ],
+      effects: [
+        ["Redenominasi rupiah 1965", "Selisih nilai 14,7 kali menunjukkan parahnya inflasi rupiah di daratan; setahun kemudian tiga nol rupiah dicoret."]
+      ]
+    },
+    {
+      title: "SDR diciptakan IMF", region: "global", field: "ekonomi",
+      date: "1969-07-28", sources: ["https://en.wikipedia.org/wiki/Special_drawing_rights"],
+      context: "Dunia butuh makin banyak dolar untuk berdagang, tapi makin banyak dolar beredar, makin kecil kemungkinan Amerika sanggup menukarnya dengan emas (dilema Triffin). IMF menciptakan SDR, aset cadangan berupa keranjang mata uang, sebagai tambahan.",
+      facts: [
+        "Keranjang SDR kini berisi dolar Amerika, euro, yuan, yen, dan pound.",
+        "Saat pandemi 2021 IMF membagikan SDR senilai sekitar 650 miliar dolar; Indonesia kebagian sekitar 6,3 miliar dolar.",
+        "Hanya pemerintah dan lembaga internasional yang bisa memegang SDR."
+      ],
+      effects: [
+        ["Nixon menghentikan konversi dolar ke emas", "SDR tidak cukup menahan beban dolar; dua tahun kemudian Amerika berhenti menukar dolar dengan emas."],
+        ["Yuan masuk keranjang SDR IMF", "Keranjang SDR menjadi tanda pengakuan resmi sebuah mata uang cadangan."]
+      ]
+    },
+    {
+      title: "Inggris beralih ke mata uang desimal", region: "eropa", field: "ekonomi",
+      date: "1971-02-15", sources: ["https://en.wikipedia.org/wiki/Decimal_Day"],
+      context: "Pada Hari Desimal, Inggris meninggalkan sistem 240 penny per pound warisan Karel Agung. Sejak itu satu pound sama dengan 100 penny baru.",
+      facts: [
+        "Sebelumnya satu shilling berisi 12 penny dan satu pound 20 shilling.",
+        "Masyarakat diberi masa transisi; koin lama tertentu tetap sah beberapa tahun.",
+        "Irlandia juga beralih ke desimal pada hari yang sama."
+      ]
+    },
+    {
+      title: "Devaluasi rupiah 1971", region: "indonesia", field: "ekonomi",
+      date: "1971-08-23", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
+      context: "Delapan hari setelah Nixon memutus dolar dari emas, Indonesia menurunkan nilai rupiah dari Rp378 menjadi Rp415 per dolar. Kurs itu dipertahankan tujuh tahun.",
+      facts: [
+        "Inflasi sudah turun ke satu digit pada 1970 setelah program stabilisasi para ekonom Orde Baru.",
+        "Boom minyak setelah 1973 membanjiri Indonesia dengan dolar, sehingga rupiah lama-lama terlalu mahal untuk ekspor nonmigas.",
+        "Kurs tetap ini baru diubah lewat Kenop 15 pada 1978."
+      ],
+      effects: [
+        ["Devaluasi Kenop 15", "Kurs Rp415 yang dipertahankan terlalu lama membuat ekspor nonmigas kalah bersaing, sehingga rupiah didevaluasi besar-besaran."]
+      ]
+    },
+    {
+      title: "Era kurs mengambang dimulai", region: "global", field: "ekonomi",
+      date: "1973-03", note: "Maret 1973", sources: ["https://en.wikipedia.org/wiki/Smithsonian_Agreement", "https://en.wikipedia.org/wiki/Floating_exchange_rate"],
+      context: "Setelah Nixon menutup jendela emas, negara-negara kaya mencoba kurs tetap baru lewat Perjanjian Smithsonian (Desember 1971). Upaya itu gagal. Pada Maret 1973 mata uang utama dunia dibiarkan mengambang, ditentukan pasar.",
+      facts: [
+        "Kesepakatan Jamaika (1976) meresmikan bahwa tiap negara bebas memilih sistem kursnya.",
+        "Perdagangan valuta asing meledak menjadi pasar terbesar di dunia.",
+        "Sejak itu, dolar tidak lagi dijamin apa pun kecuali kepercayaan pada Amerika."
+      ],
+      effects: [
+        ["Embargo minyak 1973", "Dolar yang melemah setelah dilepas menggerus pendapatan negara minyak yang dibayar dalam dolar, salah satu latar lonjakan harga minyak."],
+        ["Plaza Accord", "Di era kurs mengambang, dolar bisa terlalu kuat, sehingga negara-negara besar sepakat melemahkannya bersama-sama."]
+      ]
+    },
+    {
+      title: "Hong Kong mematok dolarnya ke dolar Amerika", region: "asia", field: "ekonomi",
+      date: "1983-10-17", sources: ["https://en.wikipedia.org/wiki/Hong_Kong_dollar"],
+      context: "Perundingan Inggris dan Tiongkok soal masa depan Hong Kong membuat warga panik dan dolar Hong Kong anjlok. Pemerintah memasang currency board: dolar Hong Kong dipatok 7,80 per dolar Amerika dan setiap lembar uang dijamin cadangan dolar.",
+      facts: [
+        "Pada 'Sabtu Hitam' 24 September 1983 dolar Hong Kong sempat jatuh sampai sekitar 9,6 per dolar Amerika.",
+        "Patokan itu bertahan melewati krisis 1997–1998, saat otoritas moneter Hong Kong sampai memborong saham untuk melawan spekulan.",
+        "Sejak 2005 kurs dibiarkan bergerak dalam pita 7,75–7,85."
+      ],
+      effects: [
+        ["Argentina mematok peso ke dolar", "Keberhasilan Hong Kong menginspirasi negara lain mencoba currency board untuk mematikan inflasi."],
+        ["Soeharto melirik currency board", "Hong Kong menjadi contoh yang diajukan penasihat Soeharto untuk menyelamatkan rupiah."]
+      ]
+    },
+    {
+      title: "Argentina mematok peso ke dolar", region: "amerika", field: "ekonomi",
+      date: "1991-04-01", sources: ["https://en.wikipedia.org/wiki/Convertibility_plan"],
+      context: "Setelah hiperinflasi 1989–1990, Menteri Ekonomi Domingo Cavallo mengikat peso satu banding satu dengan dolar, dijamin cadangan devisa. Inflasi turun dari ribuan persen ke satu digit dalam beberapa tahun.",
+      facts: [
+        "Inflasi Argentina tahun 1989 lebih dari 3.000 persen.",
+        "Bank sentral tak boleh lagi mencetak peso tanpa dolar sebagai jaminannya.",
+        "Kelemahannya: Argentina tak bisa melemahkan peso saat Brasil mendevaluasi mata uangnya pada 1999."
+      ],
+      effects: [
+        ["Argentina gagal bayar utang", "Patokan yang kaku membuat ekspor mahal dan utang dolar menumpuk, sampai sistemnya jebol pada akhir 2001."]
+      ]
+    },
+    {
+      title: "Soeharto melirik currency board", region: "indonesia", field: "politik",
+      date: "1998-02-10", note: "Februari 1998", sources: ["https://en.wikipedia.org/wiki/Steve_Hanke", "https://en.wikipedia.org/wiki/Currency_board"],
+      who: ["Soeharto"],
+      context: "Saat rupiah sudah di atas Rp10.000 per dolar, Soeharto mengundang ekonom Amerika Steve Hanke dan mempertimbangkan currency board yang mematok rupiah di kisaran Rp5.000-an. IMF, Amerika, dan negara donor menentang keras dan mengancam menahan bantuan.",
+      facts: [
+        "Para pengkritik khawatir patokan itu dipakai orang dekat penguasa untuk menukar rupiah ke dolar dengan harga murah sebelum jebol.",
+        "Cadangan devisa Indonesia dinilai tidak cukup untuk menjamin seluruh rupiah.",
+        "Rencana itu ditinggalkan pada Maret 1998."
+      ],
+      effects: [
+        ["Soeharto lengser", "Perselisihan dengan IMF soal currency board memperdalam krisis kepercayaan beberapa bulan sebelum Soeharto mundur."]
+      ]
+    },
+    {
+      title: "Pecahan Rp100.000 pertama diterbitkan", region: "indonesia", field: "ekonomi",
+      date: "1999", sources: ["https://en.wikipedia.org/wiki/Banknotes_of_the_Indonesian_rupiah"],
+      context: "Inflasi 1998 mencapai 77,6 persen, sehingga harga barang naik berlipat dan pecahan terbesar Rp50.000 tak lagi cukup. Bank Indonesia menerbitkan uang Rp100.000 bergambar Sukarno dan Hatta, pertama kali dari bahan plastik (polimer) untuk peredaran umum.",
+      facts: [
+        "Sebelumnya, Rp50.000 bergambar Soeharto tersenyum (1993) diterbitkan untuk memperingati 25 tahun pembangunan.",
+        "Bahan polimer lebih awet dan lebih sulit dipalsukan.",
+        "Seri Rp100.000 berikutnya (2004) kembali memakai kertas."
+      ]
+    },
+    {
+      title: "Ekuador memakai dolar Amerika", region: "amerika", field: "ekonomi",
+      date: "2000-01-09", sources: ["https://en.wikipedia.org/wiki/Dollarization", "https://en.wikipedia.org/wiki/Ecuadorian_sucre"],
+      context: "Krisis bank 1998–1999 membuat mata uang sucre kehilangan sebagian besar nilainya. Presiden Jamil Mahuad mengumumkan Ekuador akan memakai dolar Amerika, 25.000 sucre per dolar. Ia digulingkan dua minggu kemudian, tapi penggantinya meneruskan dolarisasi.",
+      facts: [
+        "Inflasi turun drastis setelah dolar dipakai.",
+        "El Salvador memakai dolar sejak 2001; Panama sudah sejak 1904.",
+        "Harganya: negara tak bisa lagi mencetak uang atau menurunkan bunga sendiri saat krisis."
+      ],
+      effects: [
+        ["El Salvador menjadikan bitcoin alat bayar sah", "Negara yang tak punya mata uang sendiri, seperti El Salvador, paling tergoda mencoba uang alternatif."]
+      ]
+    },
+    {
+      title: "Uang kertas dan koin euro beredar", region: "eropa", field: "ekonomi",
+      date: "2002-01-01", sources: ["https://en.wikipedia.org/wiki/Euro_banknotes"],
+      context: "Tiga tahun setelah euro lahir sebagai mata uang di atas kertas, uang kertas dan koinnya mulai beredar di 12 negara. Mark, franc, lira, gulden, dan drakhma hilang dari dompet dalam beberapa minggu, pergantian uang tunai terbesar dalam sejarah.",
+      facts: [
+        "Drakhma Yunani, nama uang yang dipakai sejak zaman kuno, ikut berakhir.",
+        "Jumlah negara pemakai euro bertambah; Bulgaria bergabung pada 2026.",
+        "Uang kertas euro sengaja bergambar jembatan dan gerbang khayalan agar tidak memihak negara mana pun."
+      ],
+      effects: [
+        ["Krisis utang Yunani", "Dengan euro, Yunani bisa meminjam semurah Jerman tapi tidak bisa lagi melemahkan mata uangnya sendiri saat krisis."]
+      ]
+    },
+    {
+      title: "Bitcoin dipakai membeli pizza", region: "amerika", field: "ekonomi",
+      date: "2010-05-22", sources: ["https://en.wikipedia.org/wiki/History_of_bitcoin"],
+      context: "Programmer Laszlo Hanyecz membayar 10.000 bitcoin untuk dua pizza, pembelian barang nyata pertama yang tercatat dengan bitcoin. Saat itu nilainya sekitar 41 dolar.",
+      facts: [
+        "Tanggal 22 Mei kini dirayakan komunitas kripto sebagai Bitcoin Pizza Day.",
+        "Dengan harga bitcoin 100 ribu dolar, dua pizza itu setara satu miliar dolar.",
+        "Kisah ini sering dipakai untuk menjelaskan betapa liarnya naik-turun nilai bitcoin."
+      ],
+      effects: [
+        ["Tether (USDT) lahir", "Harga bitcoin yang naik-turun liar membuat pedagang kripto butuh 'dolar digital' yang nilainya stabil."]
+      ]
+    },
+    {
+      title: "UU Mata Uang 2011", region: "indonesia", field: "politik",
+      date: "2011-06-28", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
+      context: "Banyak transaksi di dalam negeri, seperti sewa kantor, tarif pelabuhan, dan hotel, memakai dolar. UU Mata Uang mewajibkan rupiah untuk transaksi di wilayah Indonesia, dengan sejumlah pengecualian seperti perdagangan internasional. Bank Indonesia mempertegasnya pada 2015.",
+      facts: [
+        "Menolak rupiah yang sah bisa dipidana penjara dan denda.",
+        "Peraturan BI 2015 mewajibkan harga barang dan jasa dicantumkan dalam rupiah mulai 1 Juli 2015.",
+        "Tujuannya mengurangi permintaan dolar di dalam negeri yang ikut menekan rupiah."
+      ],
+      effects: [
+        ["Indonesia memulai transaksi mata uang lokal", "Setelah membatasi dolar di dalam negeri, Bank Indonesia mengurangi ketergantungan dolar dalam perdagangan dengan negara tetangga."]
+      ]
+    },
+    {
+      title: "Draghi berjanji menyelamatkan euro", region: "eropa", field: "ekonomi",
+      date: "2012-07-26", sources: ["https://en.wikipedia.org/wiki/Mario_Draghi", "https://en.wikipedia.org/wiki/European_debt_crisis"],
+      context: "Di puncak krisis utang zona euro, pasar bertaruh euro akan pecah dan bunga utang Spanyol serta Italia melonjak. Presiden Bank Sentral Eropa Mario Draghi berkata di London: 'ECB siap melakukan apa pun yang diperlukan untuk menyelamatkan euro. Percayalah, itu akan cukup.'",
+      facts: [
+        "Bunga obligasi negara-negara bermasalah turun tajam hanya karena kalimat itu, bahkan sebelum ECB membeli apa pun.",
+        "Program pembelian obligasi (OMT) diumumkan September 2012 tapi tak pernah benar-benar dipakai.",
+        "Contoh betapa kuatnya kepercayaan pada bank sentral dalam menjaga mata uang."
+      ],
+      effects: [
+        ["Swiss melepas batas kurs franc", "Euro yang terus dilemahkan kebijakan ECB membuat Swiss makin mahal mempertahankan batas kurs francnya."]
+      ]
+    },
+    {
+      title: "Tether (USDT) lahir", region: "global", field: "ekonomi",
+      date: "2014", note: "2014", sources: ["https://en.wikipedia.org/wiki/Tether_(cryptocurrency)"],
+      context: "Tether meluncurkan token kripto yang diklaim dijamin satu banding satu oleh dolar, stablecoin besar pertama. Pedagang kripto bisa 'memarkir' uang dalam dolar digital tanpa lewat bank.",
+      facts: [
+        "Tether lama dipersoalkan soal isi cadangannya, dan membayar denda di New York pada 2021.",
+        "USDT menjadi stablecoin terbesar, bernilai lebih dari 100 miliar dolar.",
+        "Untuk menjamin tokennya, Tether menjadi salah satu pemegang surat utang pemerintah Amerika yang besar."
+      ],
+      effects: [
+        ["Facebook mengumumkan Libra", "Keberhasilan stablecoin mendorong raksasa teknologi ingin membuat uang digitalnya sendiri."],
+        ["UU GENIUS mengatur stablecoin", "Stablecoin yang tumbuh tanpa aturan akhirnya diatur Amerika, dengan kewajiban cadangan dolar penuh."]
+      ]
+    },
+    {
+      title: "Swiss melepas batas kurs franc", region: "eropa", field: "ekonomi",
+      date: "2015-01-15", sources: ["https://en.wikipedia.org/wiki/Swiss_franc"],
+      context: "Franc Swiss dianggap tempat berlindung saat krisis, sehingga terlalu kuat dan menyusahkan eksportir Swiss. Sejak 2011 bank sentral Swiss menahan franc di 1,20 per euro. Pada 15 Januari 2015 batas itu dicabut mendadak, dan franc melonjak sekitar 30 persen dalam hitungan menit.",
+      facts: [
+        "Beberapa pialang valuta asing langsung bangkrut.",
+        "Bank sentral Swiss sudah membeli euro dalam jumlah raksasa untuk mempertahankan batas itu.",
+        "Pelajarannya: patokan kurs bisa dicabut kapan saja, dan janji bank sentral ada batasnya."
+      ]
+    },
+    {
+      title: "Yuan masuk keranjang SDR IMF", region: "asia", field: "ekonomi",
+      date: "2016-10-01", sources: ["https://en.wikipedia.org/wiki/Renminbi", "https://en.wikipedia.org/wiki/Special_drawing_rights"],
+      context: "Setelah Tiongkok mendevaluasi yuan secara mendadak pada Agustus 2015 dan membuat pasar dunia panik, IMF tetap memasukkan yuan ke keranjang SDR pada Oktober 2016, bersama dolar, euro, yen, dan pound.",
+      facts: [
+        "Bobot yuan di keranjang SDR sekitar 11 persen.",
+        "Meski begitu, porsi yuan dalam cadangan devisa dunia masih hanya beberapa persen; dolar sekitar 58 persen.",
+        "Tiongkok membangun sistem pembayaran lintas negara sendiri (CIPS) sejak 2015."
+      ],
+      effects: [
+        ["Tiongkok menguji yuan digital", "Tiongkok terus memperluas peran yuan, kini lewat uang digital bank sentral."],
+        ["Indonesia memulai transaksi mata uang lokal", "Yuan yang makin diakui memudahkan Indonesia berdagang dengan Tiongkok tanpa dolar."]
+      ]
+    },
+    {
+      title: "India menarik 86 persen uang tunainya", region: "asia", field: "politik",
+      date: "2016-11-08", sources: ["https://en.wikipedia.org/wiki/2016_Indian_banknote_demonetisation"],
+      context: "Perdana Menteri Narendra Modi mengumumkan bahwa uang kertas 500 dan 1.000 rupee tidak berlaku mulai tengah malam. Tujuannya memberantas uang hitam dan uang palsu. Antrean panjang di bank terjadi berminggu-minggu.",
+      facts: [
+        "Kedua pecahan itu mencakup sekitar 86 persen uang tunai yang beredar.",
+        "Menurut bank sentral India, sekitar 99 persen uang yang ditarik kembali masuk ke bank, sehingga klaim membasmi uang hitam dipertanyakan.",
+        "Pembayaran digital India (UPI) melonjak setelahnya."
+      ]
+    },
+    {
+      title: "Indonesia memulai transaksi mata uang lokal", region: "indonesia", field: "ekonomi",
+      date: "2018-01-02", sources: ["https://www.bi.go.id/id/fungsi-utama/moneter/local-currency-transaction/default.aspx"],
+      context: "Bank Indonesia bersama bank sentral Thailand dan Malaysia memungkinkan perdagangan dibayar langsung dalam rupiah, baht, atau ringgit tanpa lewat dolar. Kerja sama ini kemudian diperluas ke Jepang, Tiongkok, dan Korea Selatan.",
+      facts: [
+        "Awalnya disebut Local Currency Settlement (LCS), kini Local Currency Transaction (LCT).",
+        "Pedagang tak perlu menukar rupiah ke dolar lalu ke mata uang mitra, sehingga ongkos dan risiko kurs berkurang.",
+        "Ini bagian dari upaya banyak negara mengurangi ketergantungan pada dolar."
+      ],
+      effects: [
+        ["Indonesia bergabung dengan BRICS", "Upaya mengurangi ketergantungan dolar sejalan dengan agenda BRICS."]
+      ]
+    },
+    {
+      title: "Krisis lira Turki", region: "asia", field: "ekonomi",
+      date: "2018-08-10", sources: ["https://en.wikipedia.org/wiki/Turkish_currency_and_debt_crisis,_2018"],
+      context: "Presiden Erdoğan menekan bank sentral agar tidak menaikkan bunga, dengan keyakinan bunga tinggi justru menyebabkan inflasi. Perusahaan Turki punya banyak utang dolar. Saat Amerika menggandakan tarif baja Turki, lira jatuh tajam.",
+      facts: [
+        "Lira kehilangan sekitar 40 persen nilainya terhadap dolar pada 2018.",
+        "Inflasi Turki mencapai sekitar 85 persen pada akhir 2022.",
+        "Turki baru menaikkan bunga besar-besaran setelah pemilu 2023."
+      ]
+    },
+    {
+      title: "Venezuela mencoret lima nol", region: "amerika", field: "ekonomi",
+      date: "2018-08-20", sources: ["https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela"],
+      context: "Harga minyak jatuh sejak 2014, padahal minyak hampir satu-satunya sumber devisa Venezuela. Ditambah kontrol harga dan pencetakan uang, terjadilah hiperinflasi. Pemerintah mencoret lima nol dari bolivar, dan pada 2021 mencoret enam nol lagi.",
+      facts: [
+        "Inflasi 2018 diperkirakan puluhan ribu persen.",
+        "Mata uang kripto 'petro' buatan pemerintah gagal dan dihentikan.",
+        "Jutaan warga Venezuela pindah ke luar negeri."
+      ]
+    },
+    {
+      title: "Facebook mengumumkan Libra", region: "global", field: "ekonomi",
+      date: "2019-06-18", sources: ["https://en.wikipedia.org/wiki/Diem_(digital_currency)"],
+      context: "Facebook mengumumkan rencana stablecoin global bernama Libra untuk miliaran penggunanya. Bank sentral dan regulator di seluruh dunia khawatir perusahaan swasta mengambil alih peran mencetak uang. Mitra-mitranya mundur, dan proyek itu dijual pada 2022.",
+      facts: [
+        "Libra sempat diganti nama menjadi Diem pada 2020.",
+        "Rencana awalnya, Libra dijamin keranjang mata uang dan surat utang pemerintah.",
+        "Libra memicu bank-bank sentral mempercepat riset uang digital sendiri."
+      ],
+      effects: [
+        ["Tiongkok menguji yuan digital", "Ancaman uang digital swasta seperti Libra membuat bank sentral, termasuk Tiongkok, mempercepat uang digital resmi."],
+        ["UU GENIUS mengatur stablecoin", "Libra menyadarkan pembuat aturan bahwa stablecoin perlu diatur sebelum menjadi terlalu besar."]
+      ]
+    },
+    {
+      title: "Pound Lebanon runtuh", region: "asia", field: "ekonomi",
+      date: "2019-10-17", sources: ["https://en.wikipedia.org/wiki/Lebanese_liquidity_crisis"],
+      context: "Selama lebih dari dua dekade pound Lebanon dipatok sekitar 1.500 per dolar. Bank sentral menjaganya dengan menarik simpanan dolar berbunga tinggi, skema yang dikritik mirip Ponzi. Saat dolar baru berhenti masuk, bank membekukan penarikan dolar dan pound runtuh lebih dari 90 persen.",
+      facts: [
+        "Penabung tak bisa mengambil dolarnya sendiri dari bank.",
+        "Lebanon gagal bayar utang pada Maret 2020.",
+        "Ledakan pelabuhan Beirut pada Agustus 2020 memperparah krisis."
+      ]
+    },
+    {
+      title: "Tiongkok menguji yuan digital", region: "asia", field: "ekonomi",
+      date: "2020-04", note: "April 2020", sources: ["https://en.wikipedia.org/wiki/Digital_renminbi"],
+      context: "Bank sentral Tiongkok mulai menguji e-CNY, yuan digital yang diterbitkan langsung oleh bank sentral, di Shenzhen, Suzhou, Xiong'an, dan Chengdu. Pemerintah ingin menyaingi dominasi Alipay dan WeChat Pay serta mengantisipasi uang digital swasta.",
+      facts: [
+        "Warga diundi untuk mendapat 'angpau' yuan digital agar mau mencoba.",
+        "Pengkritik khawatir uang digital bank sentral memudahkan negara memantau setiap transaksi.",
+        "Puluhan bank sentral lain, termasuk Bank Indonesia, kemudian meneliti uang digital serupa."
+      ],
+      effects: [
+        ["Proyek Garuda: rupiah digital", "Langkah Tiongkok mendorong Bank Indonesia menyiapkan rupiah digital sendiri."]
+      ]
+    },
+    {
+      title: "Bahama meluncurkan Sand Dollar", region: "amerika", field: "ekonomi",
+      date: "2020-10-20", sources: ["https://en.wikipedia.org/wiki/Central_bank_digital_currency"],
+      context: "Bahama menjadi negara pertama yang meluncurkan uang digital bank sentral (CBDC) untuk seluruh warganya, bernama Sand Dollar. Negara kepulauan ini ingin warga di pulau-pulau terpencil bisa bertransaksi tanpa kantor bank.",
+      facts: [
+        "Satu Sand Dollar setara satu dolar Bahama, yang dipatok ke dolar Amerika.",
+        "Pemakaiannya tumbuh lambat; sebagian besar warga tetap memakai tunai dan kartu.",
+        "Nigeria menyusul dengan eNaira pada 2021."
+      ],
+      effects: [
+        ["Proyek Garuda: rupiah digital", "Bahama membuktikan uang digital bank sentral bisa dijalankan, walau peminatnya belum banyak."]
+      ]
+    },
+    {
+      title: "El Salvador menjadikan bitcoin alat bayar sah", region: "amerika", field: "politik",
+      date: "2021-09-07", sources: ["https://en.wikipedia.org/wiki/Bitcoin_in_El_Salvador"],
+      context: "Presiden Nayib Bukele menjadikan El Salvador negara pertama yang mewajibkan bitcoin diterima sebagai alat bayar, di samping dolar. Pemerintah membagikan dompet digital Chivo berisi bonus 30 dolar.",
+      facts: [
+        "Survei menunjukkan sebagian besar warga tidak memahami bitcoin dan menolak kebijakan itu.",
+        "Pemakaian bitcoin untuk belanja sehari-hari tetap kecil.",
+        "Demi pinjaman IMF, El Salvador mencabut status alat bayar wajib bitcoin pada awal 2025."
+      ]
+    },
+    {
+      title: "Terra-LUNA runtuh", region: "global", field: "ekonomi",
+      date: "2022-05-09", sources: ["https://en.wikipedia.org/wiki/Terra_(blockchain)", "https://en.wikipedia.org/wiki/Do_Kwon"],
+      context: "UST adalah stablecoin 'algoritmik': nilainya dijaga satu dolar bukan dengan cadangan dolar, tapi lewat pertukaran dengan token LUNA. Saat UST lepas dari satu dolar, penjualan panik menghancurkan keduanya dalam beberapa hari.",
+      facts: [
+        "Platform Anchor menjanjikan imbal hasil sekitar 20 persen untuk simpanan UST, terlalu bagus untuk masuk akal.",
+        "Puluhan miliar dolar nilai pasar lenyap dalam sekitar seminggu.",
+        "Pendirinya, Do Kwon, ditangkap di Montenegro pada 2023 dan mengaku bersalah di pengadilan Amerika pada 2025."
+      ],
+      effects: [
+        ["FTX bangkrut", "Runtuhnya Terra memicu kerugian beruntun di perusahaan kripto, yang ikut membuka lubang di FTX."],
+        ["UU GENIUS mengatur stablecoin", "Kehancuran UST membuat aturan stablecoin mewajibkan cadangan nyata, bukan algoritma."]
+      ]
+    },
+    {
+      title: "Rusia meminta gas dibayar rubel", region: "eropa", field: "politik",
+      date: "2022-03-31", sources: ["https://en.wikipedia.org/wiki/Russian_ruble"],
+      context: "Setelah cadangan devisanya dibekukan Barat, rubel anjlok. Rusia menaikkan bunga menjadi 20 persen, mewajibkan eksportir menjual sebagian besar dolarnya, dan menuntut pembeli gas dari negara 'tidak bersahabat' membayar dalam rubel. Dalam beberapa bulan rubel justru menguat tajam.",
+      facts: [
+        "Rubel sempat jatuh ke lebih dari 120 per dolar pada Maret 2022.",
+        "Pada pertengahan 2022 rubel mencapai nilai terkuatnya dalam beberapa tahun, karena kontrol modal dan pendapatan energi yang melonjak.",
+        "Contoh bahwa kontrol modal bisa menahan mata uang, dengan ongkos bagi kebebasan ekonomi."
+      ]
+    },
+    {
+      title: "FTX bangkrut", region: "global", field: "ekonomi",
+      date: "2022-11-11", sources: ["https://en.wikipedia.org/wiki/Bankruptcy_of_FTX", "https://en.wikipedia.org/wiki/Sam_Bankman-Fried"],
+      context: "FTX, salah satu bursa kripto terbesar, ternyata memakai uang nasabah untuk perusahaan dagang saudaranya, Alameda Research. Setelah sebuah laporan membongkar keuangan Alameda, nasabah berebut menarik dana dan FTX ambruk dalam beberapa hari.",
+      facts: [
+        "Lubang keuangannya sekitar 8 miliar dolar.",
+        "Pendirinya, Sam Bankman-Fried, divonis 25 tahun penjara pada 2024.",
+        "Polanya sama dengan rush bank biasa, hanya tanpa penjaminan simpanan dan tanpa pengawasan."
+      ],
+      effects: [
+        ["ETF Bitcoin disetujui di Amerika", "Setelah bursa kripto tanpa pengawasan runtuh, investor beralih ke produk bitcoin yang diawasi di bursa resmi."]
+      ]
+    },
+    {
+      title: "Proyek Garuda: rupiah digital", region: "indonesia", field: "ekonomi",
+      date: "2022-11-30", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
+      context: "Bank Indonesia menerbitkan buku putih Proyek Garuda tentang rupiah digital, uang digital yang diterbitkan langsung oleh bank sentral. Rencananya dimulai untuk transaksi antarbank, baru kemudian untuk masyarakat umum.",
+      facts: [
+        "Rupiah digital berbeda dari saldo e-wallet: ia kewajiban langsung Bank Indonesia, seperti uang kertas.",
+        "Salah satu alasannya menjaga kedaulatan rupiah dari kripto dan stablecoin asing.",
+        "Rupiah digital direncanakan bisa terhubung dengan QRIS dan sistem pembayaran lain."
+      ]
+    },
+    {
+      title: "Jepang mengakhiri suku bunga negatif", region: "asia", field: "ekonomi",
+      date: "2024-03-19", sources: ["https://en.wikipedia.org/wiki/Bank_of_Japan", "https://en.wikipedia.org/wiki/Japanese_yen"],
+      context: "Setelah puluhan tahun melawan deflasi sejak gelembungnya pecah, Bank of Japan menaikkan bunga di atas nol untuk pertama kalinya sejak 2007. Selama bertahun-tahun investor meminjam yen murah untuk membeli aset di negara lain (carry trade).",
+      facts: [
+        "Yen sempat melemah ke sekitar 161 per dolar pada Juli 2024, terlemah sejak 1986.",
+        "Kenaikan bunga berikutnya akhir Juli memicu penjualan besar; indeks Nikkei anjlok 12,4 persen pada 5 Agustus 2024.",
+        "Guncangan itu ikut menggoyang pasar saham dan mata uang Asia, termasuk rupiah."
+      ]
+    },
+    {
+      title: "Zimbabwe meluncurkan ZiG", region: "global", field: "ekonomi",
+      date: "2024-04-05", sources: ["https://en.wikipedia.org/wiki/Zimbabwe_Gold"],
+      context: "Setelah hiperinflasi 2008, Zimbabwe memakai dolar Amerika dan mata uang asing lain. Dolar Zimbabwe yang dihidupkan lagi pada 2019 kembali runtuh, sampai sekitar 30.000 per dolar Amerika. Pemerintah meluncurkan ZiG (Zimbabwe Gold) yang diklaim dijamin emas dan devisa.",
+      facts: [
+        "Saat itu sekitar empat perlima transaksi di Zimbabwe memakai dolar Amerika.",
+        "ZiG didevaluasi sekitar 43 persen pada September 2024.",
+        "Mata uang baru sulit dipercaya kalau mata uang sebelumnya berkali-kali gagal."
+      ]
+    },
+    {
+      title: "Redenominasi rupiah masuk rencana pemerintah", region: "indonesia", field: "politik",
+      date: "2025-11-10", note: "November 2025", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah", "https://en.tempo.co/read/2064420/why-the-rupiah-redenomination-proposal-is-being-pushed-by-bank-indonesia"],
+      context: "RUU redenominasi, yang akan mencoret tiga nol dari rupiah tanpa mengurangi daya beli, masuk Program Legislasi Nasional 2025–2029. Rencana strategis Kementerian Keuangan menargetkan undang-undangnya rampung pada 2027.",
+      facts: [
+        "Rencana ini pertama diajukan pemerintah pada 2013 tapi ditunda karena ekonomi sedang tidak stabil.",
+        "Bank Indonesia menyebut redenominasi menyederhanakan transaksi dan memperkuat kredibilitas rupiah.",
+        "Ekonom mengingatkan risiko kebingungan dan penipuan saat uang lama dan baru beredar bersamaan."
+      ]
+    },
+    {
+      title: "Rupiah tembus Rp18.000", region: "indonesia", field: "ekonomi",
+      date: "2026-06-04", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah", "https://www.aljazeera.com/economy/2026/6/4/indonesias-rupiah-falls-to-record-low-against-us-dollar", "https://www.malaymail.com/amp/news/money/2026/06/04/indonesian-rupiah-falls-to-record-low-above-18000-per-us-dollar-as-investors-fret-over-economy-and-central-bank-oversight/222489"],
+      context: "Setelah melewati Rp17.000 pada April, rupiah menembus Rp18.000 per dolar, rekor terlemah sepanjang sejarah. Pemicunya lonjakan harga energi akibat perang di Timur Tengah yang melibatkan Iran, surplus dagang yang menyusut, kekhawatiran soal belanja negara, dan pada hari yang sama DPR mengesahkan revisi undang-undang yang memperluas pengawasan DPR atas Bank Indonesia.",
+      facts: [
+        "Surplus dagang April 2026 tinggal sekitar 89 juta dolar, dari 3,3 miliar dolar sebulan sebelumnya.",
+        "Bank Indonesia menaikkan bunga beberapa kali (Mei, rapat mendadak 9 Juni, dan 18 Juni) sampai 5,75 persen, serta membatasi pembelian dolar tunai tanpa keperluan jelas 25 ribu dolar per bulan.",
+        "Cadangan devisa turun sekitar 12 miliar dolar dari awal 2026 sampai awal Juni."
+      ],
+      effects: [
+        ["Perry Warjiyo mundur dari Bank Indonesia", "Tekanan rupiah dan revisi UU Bank Indonesia menjadi latar mundurnya gubernur bank sentral beberapa minggu kemudian."]
+      ]
+    },
+    {
+      title: "Perry Warjiyo mundur dari Bank Indonesia", region: "indonesia", field: "politik",
+      date: "2026-07-27", sources: ["https://en.antaranews.com/news/424103/bank-indonesia-governor-perry-warjiyo-resigns", "https://setkab.go.id/940t"],
+      context: "Gubernur Bank Indonesia sejak 2018, Perry Warjiyo, mengundurkan diri dengan alasan pribadi. Pengunduran diri ini terjadi tujuh minggu setelah DPR mengesahkan revisi undang-undang yang memungkinkan DPR memberi rekomendasi mengikat kepada Bank Indonesia dan memuat ketentuan baru soal pemberhentian anggota dewan gubernur.",
+      facts: [
+        "Deputi Gubernur Senior Destry Damayanti menjadi pelaksana tugas gubernur.",
+        "Pasar mengkhawatirkan independensi bank sentral, dan rupiah kembali menyentuh Rp18.000.",
+        "Gubernur baru diusulkan presiden dan harus disetujui DPR."
+      ]
+    },
+    {
+      title: "Harga minyak anjlok 2014", region: "global", field: "ekonomi",
+      date: "2014-11-27", sources: ["https://en.wikipedia.org/wiki/2010s_oil_glut"],
+      context: "Produksi minyak serpih (shale) Amerika melonjak, sementara permintaan Tiongkok melambat. Pada 27 November 2014 OPEC yang dipimpin Arab Saudi memutuskan tidak memangkas produksi demi mempertahankan pangsa pasar. Harga minyak jatuh dari sekitar 115 dolar per barel pada pertengahan 2014 menjadi di bawah 30 dolar pada awal 2016.",
+      facts: [
+        "Rubel Rusia anjlok sekitar separuh nilainya pada akhir 2014, diperparah sanksi Barat setelah pencaplokan Krimea.",
+        "Pemerintahan Jokowi memanfaatkan harga murah untuk mencabut subsidi bensin Premium mulai 1 Januari 2015.",
+        "Negara yang hampir sepenuhnya bergantung pada minyak, seperti Venezuela dan Nigeria, paling terpukul."
+      ],
+      effects: [
+        ["Venezuela mencoret lima nol", "Minyak hampir satu-satunya sumber dolar Venezuela; saat harganya ambruk, pemerintah menutup kekurangan dengan mencetak uang."],
+        ["Pound Lebanon runtuh", "Arus dolar dari warga Lebanon di negara-negara Teluk menyusut setelah harga minyak jatuh, sehingga patokan pound makin sulit dijaga."]
+      ]
     }
   ],
 
   places: {
+    "Harga minyak anjlok 2014": [24.71, 46.68, "Riyadh"],
+    "Sjafruddin Prawiranegara lahir": [-6.06, 105.88, "Anyer, Serang"],
+    "Sjafruddin Prawiranegara wafat": [-6.175, 106.827, "Jakarta"],
+    "Isaac Newton lahir": [52.81, -0.63, "Woolsthorpe, Inggris"],
+    "Isaac Newton wafat": [51.5, -0.19, "Kensington, London"],
+    "John Law lahir": [55.95, -3.19, "Edinburgh"],
+    "John Law wafat": [45.44, 12.33, "Venesia"],
+    "Kerang cowrie dipakai sebagai uang": [36.1, 114.39, "Anyang, Tiongkok"],
+    "Perak Laurion membiayai armada Athena": [37.71, 24.05, "Lavrio, Yunani"],
+    "Qin Shi Huang menyeragamkan koin": [34.33, 108.71, "Xianyang, Tiongkok"],
+    "Denarius Romawi pertama dicetak": [41.89, 12.49, "Roma"],
+    "Koin perak Romawi tinggal sepuhan": [41.89, 12.49, "Roma"],
+    "Dekret harga Diocletianus": [40.77, 29.92, "Nikomedia (İzmit), Turki"],
+    "Solidus emas Konstantinus": [41.01, 28.98, "Konstantinopel (Istanbul)"],
+    "Dinar emas Abdul Malik": [33.51, 36.29, "Damaskus"],
+    "Koin emas dan perak Mataram Kuno": [-7.61, 110.2, "Jawa Tengah"],
+    "Sistem pound, shilling, pence Karel Agung": [50.78, 6.08, "Aachen, Jerman"],
+    "Florin emas Firenze": [43.77, 11.25, "Firenze, Italia"],
+    "Mansa Musa naik haji": [30.04, 31.24, "Kairo"],
+    "Kepeng Tiongkok jadi uang Jawa": [-7.56, 112.38, "Trowulan, Jawa Timur"],
+    "Dirham emas Samudra Pasai": [5.17, 97.13, "Samudra Pasai, Aceh"],
+    "Real Spanyol jadi uang dunia": [19.43, -99.13, "Kota Meksiko"],
+    "Joachimsthaler, cikal bakal nama dolar": [50.37, 12.91, "Jáchymov, Ceko"],
+    "Sher Shah Suri mencetak rupiya perak": [28.61, 77.21, "Delhi"],
+    "Henry VIII mengurangi kadar perak koin": [51.51, -0.13, "London"],
+    "Stockholms Banco menerbitkan uang kertas pertama Eropa": [59.33, 18.07, "Stockholm"],
+    "Uang kertas Massachusetts": [42.36, -71.06, "Boston"],
+    "Newton menetapkan harga emas": [51.508, -0.076, "Tower of London"],
+    "Continental dollar dicetak untuk perang kemerdekaan": [39.95, -75.15, "Philadelphia"],
+    "Assignat, uang kertas Revolusi Prancis": [48.86, 2.35, "Paris"],
+    "Franc germinal": [48.86, 2.35, "Paris"],
+    "Demam emas California": [38.8, -120.89, "Coloma, California"],
+    "Bank of England memonopoli uang kertas": [51.514, -0.088, "London"],
+    "Uni Moneter Latin": [48.86, 2.35, "Paris"],
+    "Yen lahir": [34.69, 135.52, "Osaka"],
+    "Pidato Salib Emas": [41.88, -87.63, "Chicago"],
+    "Roosevelt melarang warga menyimpan emas": [38.9, -77.04, "Washington"],
+    "Franc CFA lahir": [14.69, -17.44, "Dakar, Senegal"],
+    "Hiperinflasi Hungaria": [47.5, 19.04, "Budapest"],
+    "Uang NICA beredar di Jawa": [-6.175, 106.827, "Jakarta"],
+    "ORIDA, uang daerah Republik": [-0.305, 100.369, "Bukittinggi"],
+    "Mark Jerman lahir dan Blokade Berlin": [50.11, 8.68, "Frankfurt"],
+    "Yuan emas Kuomintang runtuh": [31.23, 121.47, "Shanghai"],
+    "Renminbi diterbitkan": [38.04, 114.51, "Shijiazhuang"],
+    "Rupiah khusus Riau dan Irian Barat": [0.92, 104.45, "Tanjungpinang"],
+    "SDR diciptakan IMF": [38.9, -77.04, "Washington"],
+    "Inggris beralih ke mata uang desimal": [51.51, -0.13, "London"],
+    "Devaluasi rupiah 1971": [-6.175, 106.827, "Jakarta"],
+    "Era kurs mengambang dimulai": [38.9, -77.04, "Washington"],
+    "Hong Kong mematok dolarnya ke dolar Amerika": [22.28, 114.16, "Hong Kong"],
+    "Argentina mematok peso ke dolar": [-34.6, -58.38, "Buenos Aires"],
+    "Soeharto melirik currency board": [-6.175, 106.827, "Jakarta"],
+    "Pecahan Rp100.000 pertama diterbitkan": [-6.175, 106.827, "Jakarta"],
+    "Ekuador memakai dolar Amerika": [-0.18, -78.47, "Quito, Ekuador"],
+    "Uang kertas dan koin euro beredar": [50.11, 8.68, "Frankfurt"],
+    "Bitcoin dipakai membeli pizza": [30.33, -81.66, "Jacksonville, Florida"],
+    "UU Mata Uang 2011": [-6.175, 106.827, "Jakarta"],
+    "Draghi berjanji menyelamatkan euro": [51.51, -0.13, "London"],
+    "Tether (USDT) lahir": [22.28, 114.16, "Hong Kong"],
+    "Swiss melepas batas kurs franc": [47.37, 8.54, "Zürich"],
+    "Yuan masuk keranjang SDR IMF": [39.9, 116.4, "Beijing"],
+    "India menarik 86 persen uang tunainya": [28.61, 77.21, "New Delhi"],
+    "Indonesia memulai transaksi mata uang lokal": [-6.175, 106.827, "Jakarta"],
+    "Krisis lira Turki": [41.01, 28.98, "Istanbul"],
+    "Venezuela mencoret lima nol": [10.49, -66.88, "Caracas"],
+    "Facebook mengumumkan Libra": [46.2, 6.15, "Jenewa"],
+    "Pound Lebanon runtuh": [33.89, 35.5, "Beirut"],
+    "Tiongkok menguji yuan digital": [22.54, 114.06, "Shenzhen"],
+    "Bahama meluncurkan Sand Dollar": [25.05, -77.35, "Nassau, Bahama"],
+    "El Salvador menjadikan bitcoin alat bayar sah": [13.69, -89.22, "San Salvador"],
+    "Terra-LUNA runtuh": [37.57, 126.98, "Seoul"],
+    "Rusia meminta gas dibayar rubel": [55.76, 37.62, "Moskwa"],
+    "FTX bangkrut": [25.06, -77.35, "Nassau, Bahama"],
+    "Proyek Garuda: rupiah digital": [-6.175, 106.827, "Jakarta"],
+    "Jepang mengakhiri suku bunga negatif": [35.68, 139.77, "Tokyo"],
+    "Zimbabwe meluncurkan ZiG": [-17.83, 31.05, "Harare"],
+    "Redenominasi rupiah masuk rencana pemerintah": [-6.175, 106.827, "Jakarta"],
+    "Rupiah tembus Rp18.000": [-6.175, 106.827, "Jakarta"],
+    "Perry Warjiyo mundur dari Bank Indonesia": [-6.18, 106.82, "Bank Indonesia, Jakarta"],
     "Kubilai Khan lahir": [47.9, 106.9, "Mongolia"],
     "Kubilai Khan wafat": [39.9, 116.4, "Khanbaliq (Beijing)"],
     "Mayer Amschel Rothschild lahir": [50.11, 8.68, "Frankfurt"],
@@ -5247,8 +6317,16 @@ window.TIMELINE = {
   },
 
   collections: [
+    { title: "Sejarah rupiah", desc: "Dari koin emas Mataram Kuno, kepeng Tiongkok, dan duit VOC sampai ORI, Gunting Sjafruddin, krisis 1998, rupiah digital, dan Rp18.000.",
+      events: ["Koin emas dan perak Mataram Kuno", "Kepeng Tiongkok jadi uang Jawa", "Dirham emas Samudra Pasai", "Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Belanda dan Hindia beralih ke standar emas", "Malaise melanda Hindia Belanda", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "Uang NICA beredar di Jawa", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "ORIDA, uang daerah Republik", "Gunting Sjafruddin", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "Sanering uang 1959", "Rupiah khusus Riau dan Irian Barat", "Redenominasi rupiah 1965", "Devaluasi rupiah 1971", "Devaluasi Kenop 15", "Devaluasi rupiah 1983", "Devaluasi rupiah 1986", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Soeharto melirik currency board", "Bank Indonesia menjadi independen", "Pecahan Rp100.000 pertama diterbitkan", "UU Mata Uang 2011", "Taper tantrum", "Indonesia memulai transaksi mata uang lokal", "QRIS diluncurkan", "Proyek Garuda: rupiah digital", "Bank emas Pegadaian dan BSI diresmikan", "Redenominasi rupiah masuk rencana pemerintah", "Rupiah tembus Rp18.000", "Perry Warjiyo mundur dari Bank Indonesia"] },
+    { title: "Mata uang penguasa dunia", desc: "Drakhma, denarius, dinar, florin, real Spanyol, pound, dan dolar: kenapa satu mata uang bisa menguasai dunia, lalu digantikan.",
+      events: ["Perak Laurion membiayai armada Athena", "Denarius Romawi pertama dicetak", "Solidus emas Konstantinus", "Dinar emas Abdul Malik", "Florin emas Firenze", "Real Spanyol jadi uang dunia", "Joachimsthaler, cikal bakal nama dolar", "Perak Potosí ditemukan", "Galleon Manila mulai berlayar", "Wisselbank Amsterdam didirikan", "Bank of England didirikan", "Newton menetapkan harga emas", "Inggris menerapkan standar emas", "Dolar Amerika lahir lewat Coinage Act", "Franc germinal", "Uni Moneter Latin", "Yen lahir", "Inggris keluar dari standar emas", "Roosevelt melarang warga menyimpan emas", "Konferensi Bretton Woods", "Mark Jerman lahir dan Blokade Berlin", "Renminbi diterbitkan", "SDR diciptakan IMF", "Nixon menghentikan konversi dolar ke emas", "Era kurs mengambang dimulai", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Plaza Accord", "Euro diluncurkan", "Uang kertas dan koin euro beredar", "Yuan masuk keranjang SDR IMF", "Aset bank sentral Rusia dibekukan", "Rusia meminta gas dibayar rubel", "Indonesia bergabung dengan BRICS", "Harga emas menembus 4.000 dolar"] },
+    { title: "Hiperinflasi dan krisis mata uang", desc: "Dari koin Romawi yang tinggal sepuhan sampai lira, bolivar, dan rupiah: resep yang sama, korban yang sama.",
+      events: ["Harga minyak anjlok 2014", "Koin perak Romawi tinggal sepuhan", "Dekret harga Diocletianus", "Dinasti Ming berdiri", "Henry VIII mengurangi kadar perak koin", "Continental dollar dicetak untuk perang kemerdekaan", "Assignat, uang kertas Revolusi Prancis", "Hiperinflasi Jerman", "Hiperinflasi Hungaria", "Yuan emas Kuomintang runtuh", "Sanering uang 1959", "Redenominasi rupiah 1965", "Black Wednesday dan George Soros", "Krisis Tequila di Meksiko", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Rusia gagal bayar utang", "Argentina mematok peso ke dolar", "Argentina gagal bayar utang", "Hiperinflasi Zimbabwe", "Ekuador memakai dolar Amerika", "Swiss melepas batas kurs franc", "Krisis lira Turki", "Venezuela mencoret lima nol", "Pound Lebanon runtuh", "Zimbabwe meluncurkan ZiG", "Jepang mengakhiri suku bunga negatif", "Javier Milei menang pemilu Argentina", "Rupiah tembus Rp18.000"] },
+    { title: "Uang digital dan kripto", desc: "Bitcoin, stablecoin, Libra, yuan digital, dan rupiah digital: siapa yang berhak mencetak uang di era internet.",
+      events: ["Bitcoin lahir", "Bitcoin dipakai membeli pizza", "Tether (USDT) lahir", "India menarik 86 persen uang tunainya", "Facebook mengumumkan Libra", "QRIS diluncurkan", "Tiongkok menguji yuan digital", "Bahama meluncurkan Sand Dollar", "El Salvador menjadikan bitcoin alat bayar sah", "Terra-LUNA runtuh", "FTX bangkrut", "Proyek Garuda: rupiah digital", "ETF Bitcoin disetujui di Amerika", "UU GENIUS mengatur stablecoin"] },
     { title: "Sejarah uang", desc: "Dari koin pertama di Lydia, uang kertas Tiongkok, perak dunia, bank sentral, standar emas, sampai bitcoin, QRIS, dan emas 4.000 dolar.",
-      events: ["Koin pertama dicetak di Lydia", "Uang kertas jiaozi di Tiongkok", "Kubilai Khan menerbitkan uang kertas chao", "Dinasti Ming berdiri", "Bank Medici didirikan", "Perak Potosí ditemukan", "Galleon Manila mulai berlayar", "Wisselbank Amsterdam didirikan", "Gelembung tulip pecah di Belanda", "Bank of England didirikan", "Gelembung Mississippi John Law pecah", "Gelembung South Sea pecah", "Duit tembaga VOC beredar di Hindia", "Kemerdekaan Amerika Serikat", "Revolusi Prancis", "Dolar Amerika lahir lewat Coinage Act", "Napoleon mendirikan Banque de France", "Inggris menerapkan standar emas", "Javasche Bank didirikan", "Greenback dicetak untuk Perang Saudara Amerika", "Jerman beralih ke standar emas", "Belanda dan Hindia beralih ke standar emas", "Panik 1907 dan J. P. Morgan", "Bank sentral Amerika (The Fed) dibentuk", "Fixing harga emas London dimulai", "Hiperinflasi Jerman", "Inggris keluar dari standar emas", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "Konferensi Bretton Woods", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "Sanering uang 1959", "Redenominasi rupiah 1965", "Nixon menghentikan konversi dolar ke emas", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Volcker menaikkan suku bunga", "Krisis utang Amerika Latin", "Euro diluncurkan", "Bitcoin lahir", "QRIS diluncurkan", "Aset bank sentral Rusia dibekukan", "ETF Bitcoin disetujui di Amerika", "Bank emas Pegadaian dan BSI diresmikan", "UU GENIUS mengatur stablecoin", "Harga emas menembus 4.000 dolar"] },
+      events: ["Kerang cowrie dipakai sebagai uang", "Denarius Romawi pertama dicetak", "Dinar emas Abdul Malik", "Koin emas dan perak Mataram Kuno", "Kepeng Tiongkok jadi uang Jawa", "Real Spanyol jadi uang dunia", "Stockholms Banco menerbitkan uang kertas pertama Eropa", "Newton menetapkan harga emas", "Assignat, uang kertas Revolusi Prancis", "Roosevelt melarang warga menyimpan emas", "Mark Jerman lahir dan Blokade Berlin", "Uang kertas dan koin euro beredar", "Tether (USDT) lahir", "Rupiah tembus Rp18.000", "Koin pertama dicetak di Lydia", "Uang kertas jiaozi di Tiongkok", "Kubilai Khan menerbitkan uang kertas chao", "Dinasti Ming berdiri", "Bank Medici didirikan", "Perak Potosí ditemukan", "Galleon Manila mulai berlayar", "Wisselbank Amsterdam didirikan", "Gelembung tulip pecah di Belanda", "Bank of England didirikan", "Gelembung Mississippi John Law pecah", "Gelembung South Sea pecah", "Duit tembaga VOC beredar di Hindia", "Kemerdekaan Amerika Serikat", "Revolusi Prancis", "Dolar Amerika lahir lewat Coinage Act", "Napoleon mendirikan Banque de France", "Inggris menerapkan standar emas", "Javasche Bank didirikan", "Greenback dicetak untuk Perang Saudara Amerika", "Jerman beralih ke standar emas", "Belanda dan Hindia beralih ke standar emas", "Panik 1907 dan J. P. Morgan", "Bank sentral Amerika (The Fed) dibentuk", "Fixing harga emas London dimulai", "Hiperinflasi Jerman", "Inggris keluar dari standar emas", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "Konferensi Bretton Woods", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "Sanering uang 1959", "Redenominasi rupiah 1965", "Nixon menghentikan konversi dolar ke emas", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Volcker menaikkan suku bunga", "Krisis utang Amerika Latin", "Euro diluncurkan", "Bitcoin lahir", "QRIS diluncurkan", "Aset bank sentral Rusia dibekukan", "ETF Bitcoin disetujui di Amerika", "Bank emas Pegadaian dan BSI diresmikan", "UU GENIUS mengatur stablecoin", "Harga emas menembus 4.000 dolar"] },
     { title: "Rothschild, minyak, dan Shell", desc: "Fakta, bukan mitos: dari ghetto Frankfurt, keuangan perang melawan Napoleon, saham Suez, minyak Baku dan Sumatra, sampai kongsi dengan Bakrie.",
       events: ["Mayer Amschel Rothschild menjadi agen istana Hesse", "Kemerdekaan Amerika Serikat", "Nathan Rothschild membiayai pasukan Wellington", "Pertempuran Waterloo", "Inggris menerapkan standar emas", "Mitos Rothschild dan Waterloo lahir", "Terusan Suez dibuka", "Perang Prancis–Prusia", "Inggris membeli saham Terusan Suez dengan pinjaman Rothschild", "Standard Oil didirikan", "Rothschild masuk ke minyak Baku (Bnito)", "Sumur minyak Telaga Said", "Royal Dutch didirikan untuk minyak Sumatra", "Kapal tanker Murex melewati Suez", "Royal Dutch dan Shell bergabung", "Standard Oil dipecah", "Fixing harga emas London dimulai", "Embargo minyak Amerika terhadap Jepang", "Nasionalisasi perusahaan Belanda", "Shell menjual aset Indonesia ke Permina", "Pertamina dibentuk", "Krisis utang Pertamina", "Bakrie dan Rothschild membentuk Bumi plc", "Perseteruan Bakrie–Rothschild di Bumi plc"] },
     { title: "Bank-bank Indonesia", desc: "Dari duit tembaga VOC dan Javasche Bank sampai BLBI, Mandiri, QRIS, bank emas, dan Rp200 triliun di bank BUMN.",
