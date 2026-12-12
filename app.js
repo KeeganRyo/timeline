@@ -2,6 +2,7 @@
   const D = window.TIMELINE;
   const IMG = window.IMAGES || {};
   const $ = s => document.querySelector(s);
+  const IC = (n, c) => (window.ic ? window.ic(n, c) : "");
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // penjelasan untuk orang awam (explain.js): primer, kamus istilah, cerita koleksi, "Gampangnya"
   const EX = Object.assign({ primer: [], glossary: [], stories: {}, simple: {} }, window.EXPLAIN || {});
@@ -204,7 +205,7 @@
         <span class="fpic"><img src="${esc(ph.src)}" alt="" loading="lazy"></span>
         <span class="ftext"><span class="flab">Tokoh acak</span><b>${esc(p.name)}</b><span class="fyrs">${esc(span)}</span></span>
       </button>
-      <div class="fnav"><i></i><button type="button" class="fbtn" data-feat="-1" aria-label="Tokoh sebelumnya">←</button><button type="button" class="fbtn on" data-feat="1" aria-label="Tokoh berikutnya">→</button></div>`;
+      <div class="fnav"><i></i><button type="button" class="fbtn" data-feat="-1" aria-label="Tokoh sebelumnya">${IC("arrow-left")}</button><button type="button" class="fbtn on" data-feat="1" aria-label="Tokoh berikutnya">${IC("arrow-right")}</button></div>`;
     if (swap) el.querySelector(".fcard").classList.add("swap");
   };
   renderFeat();
@@ -320,8 +321,8 @@
       (it.end ? y >= it.date.y && y <= it.end.y : it.date.y === y));
     $("#readout").innerHTML = `
       <span class="yr">${esc(yr(y))}</span>
-      <div class="faces">${alive.length ? alive.join("") : `<p>Tidak ada tokoh tercatat yang hidup di tahun ini.</p>`}</div>
-      <p>${near.length ? `Peristiwa tahun ini: <b>${near.map(it => esc(it.title)).join(", ")}</b>` : alive.length ? "Angka di samping nama adalah perkiraan usia di tahun itu." : ""}</p>`;
+      <div class="faces">${alive.length ? alive.slice(0, 10).join("") + (alive.length > 10 ? `<span class="more">+${alive.length - 10} tokoh lain</span>` : "") : `<p>Tidak ada tokoh tercatat yang hidup di tahun ini.</p>`}</div>
+      <p>${near.length ? `Peristiwa tahun ini: <b>${near.slice(0, 4).map(it => esc(it.title)).join(", ")}</b>${near.length > 4 ? `, dan ${near.length - 4} lainnya` : ""}` : alive.length ? "Angka di samping nama adalah perkiraan usia di tahun itu." : ""}</p>`;
   };
 
   const fromPointer = ev => {
@@ -405,7 +406,7 @@
   });
   $("#q").addEventListener("input", ev => { state.q = ev.target.value.trim().toLowerCase(); syncChips(); renderList(); });
   const orderBtn = $("#order");
-  const syncOrder = () => { orderBtn.textContent = state.asc ? "Terlama dulu" : "Terbaru dulu"; };
+  const syncOrder = () => { orderBtn.innerHTML = IC("arrow-up-down") + (state.asc ? "Terlama dulu" : "Terbaru dulu"); };
   orderBtn.addEventListener("click", () => { state.asc = !state.asc; store.set("asc", state.asc); syncOrder(); renderList(); });
 
   // ---- timeline
@@ -417,8 +418,8 @@
     return p.b.m ? `Kini berusia ${age(p.b, TODAY)} tahun.` : `Kini sekitar ${yearsBetween(p.b, TODAY)} tahun.`;
   };
   const kindLabel = it => (it.kind === "born" ? "Kelahiran" : it.kind === "died" ? "Wafat" : "Peristiwa");
-  const simpleHtml = (it, u) => it.simple ? `<div class="simple"><h5>Gampangnya</h5><p>${gloss(it.simple, u)}</p></div>` : "";
-  const ctxHtml = (it, u) => it.context ? `<div class="ctx"><h5>Konteks</h5><p>${gloss(it.context, u)}</p></div>` : "";
+  const simpleHtml = (it, u) => it.simple ? `<div class="simple"><h5>${IC("lightbulb")}Gampangnya</h5><p>${gloss(it.simple, u)}</p></div>` : "";
+  const ctxHtml = (it, u) => it.context ? `<div class="ctx"><h5>${IC("info")}Konteks</h5><p>${gloss(it.context, u)}</p></div>` : "";
   const moreLabel = it => (it.context ? "Konteks & " : "") + (it.facts.length > 1 ? `${it.facts.length - 1} fakta lainnya` : "selengkapnya");
   const factsHtml = (it, u) => it.facts.length
     ? `<ul class="facts">${it.facts.map(f => `<li>${u ? gloss(f, u) : esc(f)}</li>`).join("")}</ul>`
@@ -445,12 +446,12 @@
     return (it.chain = [...set]);
   };
   const linksHtml = it => it.in.length || it.out.length
-    ? `<div class="links"><h5>Saling memengaruhi</h5><ul>${it.in.map(l => linkLi(l, "Dipicu")).join("")}${it.out.map(l => linkLi(l, "Memicu")).join("")}</ul><button class="btn chainbtn" type="button" data-chain="${it.id}">Putar rantai sebab-akibat · ${chainOf(it).length} kejadian</button></div>` : "";
+    ? `<div class="links"><h5>${IC("route")}Saling memengaruhi</h5><ul>${it.in.map(l => linkLi(l, "Dipicu")).join("")}${it.out.map(l => linkLi(l, "Memicu")).join("")}</ul><button class="btn chainbtn" type="button" data-chain="${it.id}">${IC("play")}Putar rantai sebab-akibat · ${chainOf(it).length} kejadian</button></div>` : "";
   const whoHtml = it => it.who && it.who.length
-    ? `<div class="who"><h5>Tokoh terlibat</h5><div class="pchips">${it.who.filter(q => state.personal || !q.personal).map(q => chip(q)).join("")}</div></div>` : "";
+    ? `<div class="who"><h5>${IC("users")}Tokoh terlibat</h5><div class="pchips">${it.who.filter(q => state.personal || !q.personal).map(q => chip(q)).join("")}</div></div>` : "";
   const wikiQ = it => `https://id.wikipedia.org/w/index.php?search=${encodeURIComponent(it.person ? it.person.name : it.title)}`;
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
-  const srcHtml = it => `<p class="src">${it.checked ? "Sudah dicek" : "Draf, belum dicek"}${it.sources.length ? ". Sumber: " + it.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join(", ") : ""}. <a href="${wikiQ(it)}" target="_blank" rel="noopener">Cek di Wikipedia</a></p>`;
+  const srcHtml = it => `<p class="src">${IC(it.checked ? "badge-check" : "circle-help")}${it.checked ? "Sudah dicek" : "Draf, belum dicek"}${it.sources.length ? ". Sumber: " + it.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join(", ") : ""}. <a href="${wikiQ(it)}" target="_blank" rel="noopener">Cek di Wikipedia</a></p>`;
   const tagsHtml = it => `<div class="tags">
       <span class="tag cat-${esc(it.field)}"><i></i>${esc(LABEL[it.field] || it.field)}</span>
       <span class="tag">${esc(LABEL[it.region] || it.region)}</span>
@@ -492,7 +493,7 @@
       ${factsHtml(it, used)}
       ${whoHtml(it)}
       ${linksHtml(it)}
-      ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
+      ${it.place ? `<p class="where">${IC("map-pin")}${esc(it.place[2])}</p>` : ""}
       ${tagsHtml(it)}
       ${srcHtml(it)}
       ${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}
@@ -598,6 +599,10 @@
       <div class="tree"><ul>${famTree(f.tree)}</ul></div>
       ${f.biz ? bizHtml(f.biz) : ""}
     </article>`).join("");
+  // pohon lebar: mulai dari tengah supaya akar keluarga langsung terlihat
+  const centerTrees = () => document.querySelectorAll("#families .tree").forEach(t => { if (t.scrollWidth > t.clientWidth) t.scrollLeft = (t.scrollWidth - t.clientWidth) / 2; });
+  requestAnimationFrame(centerTrees);
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { centerTrees(); o.disconnect(); } }).observe($("#families"));
 
   // ---- guru dan murid
   const MENT = (D.mentors || []).map(([from, to, kind, how]) => ({ from, to, kind, how }));
@@ -782,7 +787,7 @@
     const evs = items.filter(it => it.kind === "event" && !inv.includes(it) && !it.end && (state.personal || !it.personal) && it.t >= dec(p.b) && it.t <= dec(end));
     const ph = born.photo;
     sheet.innerHTML = `<div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="pf-name">
-      <button class="pclose" type="button" aria-label="Tutup profil">Tutup</button>
+      <button class="pclose" type="button" aria-label="Tutup profil">${IC("x")}Tutup</button>
       <header class="phead">
         <div class="ppic">${ph ? `<img src="${esc(ph.src)}" alt="${esc(p.name)}">` : `<span>${esc(initials(p.name))}</span>`}</div>
         <div class="pinfo">
@@ -792,7 +797,7 @@
           <p class="page">${esc(ageTxt)}</p>
           <div class="tags"><span class="tag cat-${esc(p.field)}"><i></i>${esc(LABEL[p.field] || p.field)}</span><span class="tag">${esc(LABEL[p.region] || p.region)}</span></div>
           ${ph && ph.artist ? `<p class="pcred">Foto: ${esc(ph.artist)}, ${esc(ph.license)}</p>` : ""}
-          <div class="pact"><button class="btn" type="button" data-goto="${born.id}">Lihat di linimasa</button><button class="btn" type="button" id="pcopy">Salin link</button></div>
+          <div class="pact"><button class="btn" type="button" data-goto="${born.id}">${IC("list")}Lihat di linimasa</button><button class="btn" type="button" id="pcopy">${IC("link")}<span>Salin link</span></button></div>
         </div>
       </header>
       ${p.context ? `<section><h3>Konteks</h3><p class="pctx">${esc(p.context)}</p></section>` : ""}
@@ -820,7 +825,7 @@
     sheet.querySelector(".pclose").focus();
     $("#pcopy").addEventListener("click", ev => {
       const url = location.href.split("#")[0] + h;
-      const done = t => { ev.target.textContent = t; setTimeout(() => (ev.target.textContent = "Salin link"), 1800); };
+      const lab = $("#pcopy span"); const done = t => { lab.textContent = t; setTimeout(() => (lab.textContent = "Salin link"), 1800); };
       try { navigator.clipboard.writeText(url).then(() => done("Tersalin"), () => done(url)); } catch { done(url); }
     });
   };
@@ -890,7 +895,7 @@
       ${q.face ? avatar(q.face, "quiz") : ""}
       <p class="qtext">${esc(q.text)}</p>
       <div class="qopts ${q.opts.length === 2 ? "two" : ""}">${q.opts.map((o, i) => `<button class="qopt${quiz.done ? (o.ok ? " right" : o.pick ? " wrong" : "") : ""}" type="button" data-i="${i}" ${quiz.done ? "disabled" : ""}>${o.it ? avatar(o.it, "qface") : ""}<span>${esc(o.label)}</span></button>`).join("")}</div>
-      <div class="qfoot">${quiz.done ? `<p class="qexp"><b>${q.opts.some(o => o.pick && o.ok) ? "Benar." : "Kurang tepat."}</b> ${esc(q.explain)}</p><button class="btn qnext" type="button" id="qnext">Soal berikutnya</button>` : ""}</div>`;
+      <div class="qfoot">${quiz.done ? `<p class="qexp"><b>${q.opts.some(o => o.pick && o.ok) ? "Benar." : "Kurang tepat."}</b> ${esc(q.explain)}</p><button class="btn qnext" type="button" id="qnext">Soal berikutnya${IC("arrow-right")}</button>` : ""}</div>`;
   };
   const nextQ = () => { quiz.q = makeQ(); quiz.done = false; renderQuiz(); };
   $("#qcard").addEventListener("click", ev => {
@@ -904,6 +909,303 @@
   });
   nextQ();
 
+  // ---- belajar: jalur pelajaran pendek dengan XP, streak, dan nyawa
+  const LE = window.LEARN;
+  if (LE && $("#belajar")) {
+    const L = Object.assign({ done: {}, xp: 0, days: {}, streak: { n: 0, last: "" }, miss: [] }, store.get("learn", {}));
+    const saveL = () => store.set("learn", L);
+    const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
+    const streakNow = () => (L.streak.last === dayKey() || L.streak.last === yesterday() ? L.streak.n : 0);
+    const GOAL = LE.goal || 20;
+    const leT = new Map(items.filter(it => it.kind === "event").map(it => [it.title, it]));
+    const evT = t => leT.get(t);
+    // semua titik di jalur, berurutan: pelajaran lalu ulangan unit
+    const nodes = [];
+    LE.units.forEach((u, ui) => {
+      u.lessons.forEach((l, li) => nodes.push({ kind: "lesson", id: l.id, u, ui, l, li, icon: l.icon, title: l.title }));
+      nodes.push({ kind: "review", id: u.id + "-r", u, ui, icon: "trophy", title: `Ulangan unit ${ui + 1}` });
+    });
+    const curIdx = () => { const i = nodes.findIndex(n => !L.done[n.id]); return i < 0 ? nodes.length : i; };
+    const stepKey = (l, i) => `${l.id}:${i}`;
+    const findStep = k => {
+      if (k.startsWith("when:")) return { t: "when", event: k.slice(5), key: k };
+      const [lid, i] = k.split(":"); const l = nodes.find(n => n.id === lid)?.l;
+      return l && l.steps[+i] ? { ...l.steps[+i], key: k } : null;
+    };
+    const qsOf = ls => ls.flatMap(l => l.steps.map((s, i) => ({ ...s, key: stepKey(l, i) })).filter(s => s.t !== "card"));
+    const whenOf = u => [...new Set(u.lessons.flatMap(l => l.steps.flatMap(s => [s.see, ...(s.items || [])])).filter(Boolean))]
+      .map(evT).filter(it => it && !it.approx && !it.end).map(it => ({ t: "when", event: it.title, key: "when:" + it.title }));
+    let sel = null; // titik yang sedang dibuka gelembungnya
+
+    const renderSide = () => {
+      const today = L.days[dayKey()] || 0, pct = Math.min(100, Math.round(today / GOAL * 100));
+      const doneN = nodes.filter(n => L.done[n.id]).length, all = nodes.length;
+      const cur = nodes[Math.min(curIdx(), all - 1)];
+      const missN = L.miss.filter(findStep).length;
+      $("#lside").innerHTML = `
+        <div class="le-stats">
+          <div class="le-stat${streakNow() ? " hot" : ""}">${IC("flame")}<b>${streakNow()}</b><span>hari beruntun</span></div>
+          <div class="le-stat">${IC("zap")}<b>${L.xp}</b><span>total XP</span></div>
+          <div class="le-stat">${IC("award")}<b>${doneN}/${all}</b><span>selesai</span></div>
+        </div>
+        <div class="le-box">
+          <div class="le-boxh">${IC("target")}<b>Target harian</b><span>${today}/${GOAL} XP</span></div>
+          <div class="le-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="${Math.min(today, GOAL)}" aria-label="Target harian"><i style="width:${pct}%"></i></div>
+          <p>${today >= GOAL ? "Target hari ini tercapai. Mantap!" : `Kurang ${GOAL - today} XP lagi. Satu pelajaran memberi 10 sampai 15 XP.`}</p>
+        </div>
+        <div class="le-box">
+          <div class="le-boxh">${IC("rotate-ccw")}<b>Latihan</b></div>
+          <p>${missN ? `Ada ${missN} soal yang pernah salah. Ulangi sampai benar supaya nempel.` : "Belum ada soal yang salah. Latihan acak mengambil soal dari pelajaran yang sudah selesai."}</p>
+          <button type="button" class="pill dark sm" data-le="practice" ${doneN ? "" : "disabled"}>${IC("dumbbell")}${missN ? "Ulangi yang salah" : "Latihan acak"}</button>
+        </div>
+        ${cur ? `<p class="le-next">Berikutnya: <b>${esc(cur.title)}</b></p>` : ""}`;
+    };
+
+    const renderPath = () => {
+      const ci = curIdx();
+      let k = 0;
+      $("#lpath").innerHTML = LE.units.map((u, ui) => {
+        const uNodes = nodes.filter(n => n.ui === ui);
+        const uDone = uNodes.filter(n => L.done[n.id]).length;
+        return `<section class="le-unit" aria-labelledby="leu-${ui}">
+          <header class="le-uhead">
+            <div><p class="le-uno">Unit ${ui + 1} · ${uDone}/${uNodes.length}</p><h3 id="leu-${ui}">${esc(u.title)}</h3><p class="le-udesc">${esc(u.desc)}</p></div>
+            <span class="le-uic">${IC(u.icon)}</span>
+          </header>
+          <ol class="le-nodes">${uNodes.map(n => {
+            const gi = nodes.indexOf(n), state = L.done[n.id] ? "done" : gi === ci ? "cur" : gi < ci ? "done" : "lock";
+            const off = [0, -1, -1.6, -1, 0, 1, 1.6, 1][k++ % 8];
+            const lab = n.kind === "review" ? "Ulangan unit" : `Pelajaran ${n.li + 1}`;
+            const open = sel === n.id;
+            return `<li class="le-nwrap${open ? " open" : ""}" style="--off:${off}">
+              ${state === "cur" && !open ? `<span class="le-start" aria-hidden="true">Mulai</span>` : ""}
+              <button type="button" class="le-node ${state}${n.kind === "review" ? " rev" : ""}" data-node="${n.id}" aria-expanded="${open}" aria-label="${esc(`${lab}: ${n.title}${state === "lock" ? ", terkunci" : state === "done" ? ", selesai" : ""}`)}">${IC(state === "lock" ? "lock" : state === "done" && n.kind !== "review" ? "check" : n.icon)}</button>
+              ${open ? `<div class="le-pop ${state}" role="group">
+                <p class="le-plab">${esc(lab)}</p><b>${esc(n.title)}</b>
+                <p>${state === "lock" ? "Selesaikan dulu titik sebelumnya untuk membuka ini." : n.kind === "review" ? "Campuran soal dari semua pelajaran di unit ini." : `${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.`}</p>
+                ${state === "lock" ? "" : `<button type="button" class="pill ${state === "done" ? "light" : "flame"} sm" data-le="start" data-id="${n.id}">${state === "done" ? `${IC("rotate-ccw")}Ulangi +5 XP` : `${IC("play")}Mulai +${n.kind === "review" ? 20 : 10} XP`}</button>`}
+              </div>` : ""}
+            </li>`;
+          }).join("")}</ol>
+        </section>`;
+      }).join("");
+    };
+    const renderLearn = () => { renderPath(); renderSide(); };
+    renderLearn();
+
+    // ---- pemutar pelajaran
+    const ov = $("#lesson");
+    let S = null;
+    const makeWhen = s => {
+      const it = evT(s.event); if (!it) return null;
+      const v = it.date.y;
+      return { ...s, q: `Tahun berapa: ${it.title}?`, opts: near(v, 4, Math.max(5, Math.min(40, Math.abs(v) / 30)), x => x !== 0 && x <= TODAY.y).map(x => ({ label: yr(x), ok: x === v })), why: `${it.title}: ${fmtWhen(it)}.`, it };
+    };
+    const prep = s => {
+      if (s.t === "when") return makeWhen(s);
+      if (s.t === "pick" || s.t === "blank") return { ...s, opts: shuffle(s.opts.map((o, i) => ({ label: o, ok: i === 0 }))) };
+      if (s.t === "tf") return { ...s, opts: [{ label: "Benar", ok: s.a === true, ic: "check" }, { label: "Salah", ok: s.a === false, ic: "x" }] };
+      if (s.t === "match") return { ...s, left: shuffle(s.pairs.map((p, i) => ({ i, label: p[0] }))), right: shuffle(s.pairs.map((p, i) => ({ i, label: p[1] }))), got: new Set(), mis: 0 };
+      if (s.t === "order") { const its = s.items.map(evT).filter(Boolean); return { ...s, its, pool: shuffle([...its]), seq: [] }; }
+      return { ...s };
+    };
+    const start = (kind, id) => {
+      let steps = [], title = "", xp = 10, node = null;
+      if (kind === "lesson") { node = nodes.find(n => n.id === id); title = node.title; steps = node.l.steps.map((s, i) => ({ ...s, key: stepKey(node.l, i) })); xp = L.done[id] ? 5 : 10; }
+      if (kind === "review") { node = nodes.find(n => n.id === id); title = node.title; steps = shuffle([...shuffle(qsOf(node.u.lessons)).slice(0, 8), ...shuffle(whenOf(node.u)).slice(0, 2)]); xp = L.done[id] ? 5 : 20; }
+      if (kind === "practice") {
+        title = "Latihan";
+        const miss = L.miss.map(findStep).filter(Boolean).slice(0, 8);
+        const doneLs = nodes.filter(n => n.kind === "lesson" && L.done[n.id]).map(n => n.l);
+        const fill = shuffle(qsOf(doneLs).filter(s => !miss.some(m => m.key === s.key)));
+        steps = shuffle([...miss, ...fill.slice(0, Math.max(0, 8 - miss.length))]);
+        xp = 10;
+      }
+      steps = steps.map(prep).filter(Boolean);
+      if (!steps.length) return;
+      S = { kind, id, node, title, xp, queue: steps, base: steps.length, i: 0, prog: 0, hearts: 5, mistakes: 0, asked: 0, requeued: new Set(), t0: Date.now(), phase: "ask", pick: null, seen: new Set() };
+      ov.hidden = false; document.body.classList.add("lock");
+      drawStep();
+      ov.querySelector(".le-x")?.focus();
+    };
+    const close = () => { ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; renderLearn(); };
+    const heartsHtml = () => `<span class="le-hearts" aria-label="${S.hearts} nyawa">${IC("heart", "fill")}<b>${S.hearts}</b></span>`;
+    const shell = (body, foot) => {
+      ov.innerHTML = `<div class="le-top"><button type="button" class="ibtn le-x" data-le="close" aria-label="Keluar dari pelajaran">${IC("x")}</button>
+        <div class="le-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(S.prog / S.base * 100)}" aria-label="Kemajuan pelajaran"><i style="width:${Math.min(100, S.prog / S.base * 100)}%"></i></div>${heartsHtml()}</div>
+        <div class="le-stage"><div class="le-in">${body}</div></div>${foot}`;
+    };
+    const footHtml = (label, enabled, fb = "") => `<div class="le-foot ${S.phase === "ok" ? "ok" : S.phase === "bad" ? "bad" : ""}"><div class="le-fin">${fb}<button type="button" class="pill ${S.phase === "bad" ? "red" : S.phase === "ok" ? "green" : "dark"} le-go" data-le="go" ${enabled ? "" : "disabled"}>${label}</button></div></div>`;
+    const optBtn = (o, i, extra = "") => {
+      const st = S.phase === "ask" ? (S.pick === i ? " sel" : "") : o.ok ? " right" : S.pick === i ? " wrong" : " dim";
+      return `<button type="button" class="le-opt${st}${extra}" data-opt="${i}" ${S.phase === "ask" ? "" : "disabled"}><kbd>${i + 1}</kbd>${o.ic ? IC(o.ic) : ""}<span>${esc(o.label)}</span></button>`;
+    };
+    const drawStep = () => {
+      const s = S.queue[S.i];
+      const unitIc = S.node ? S.node.u.icon : "brain";
+      let body = "", ready = false;
+      if (s.t === "card") {
+        const it = s.see ? evT(s.see) : null;
+        body = `<p class="le-kind">${IC("lightbulb")}Konsep baru</p><h2 class="le-h">${esc(s.title)}</h2>
+          <div class="le-card">${s.text.map(p => `<p>${gloss(p)}</p>`).join("")}
+          ${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${gloss(s.ex)}</p></div>` : ""}</div>
+          ${it ? `<figure class="le-fig">${avatar(it, "lefig")}<figcaption><span>${esc(fmtWhen(it))}</span><b>${esc(it.title)}</b></figcaption></figure>` : ""}`;
+        ready = true;
+      } else if (s.t === "pick" || s.t === "when") {
+        body = `<p class="le-kind">${IC(s.t === "when" ? "calendar" : "circle-help")}${s.t === "when" ? "Kapan terjadi?" : "Pilih jawaban yang tepat"}</p><h2 class="le-h">${esc(s.q)}</h2>
+          ${s.it ? `<div class="le-face">${avatar(s.it, "leface")}</div>` : ""}
+          <div class="le-opts">${s.opts.map((o, i) => optBtn(o, i)).join("")}</div>`;
+        ready = S.pick != null;
+      } else if (s.t === "tf") {
+        body = `<p class="le-kind">${IC("scale")}Benar atau salah?</p><blockquote class="le-quote">${esc(s.q)}</blockquote>
+          <div class="le-opts two">${s.opts.map((o, i) => optBtn(o, i, " big")).join("")}</div>`;
+        ready = S.pick != null;
+      } else if (s.t === "blank") {
+        const [a, b] = s.q.split("___");
+        const fill = S.pick != null ? `<span class="le-slot on${S.phase === "ask" ? "" : s.opts[S.pick].ok ? " right" : " wrong"}">${esc(s.opts[S.pick].label)}</span>` : `<span class="le-slot">&nbsp;</span>`;
+        body = `<p class="le-kind">${IC("puzzle")}Lengkapi kalimatnya</p><h2 class="le-h le-sent">${esc(a)}${fill}${esc(b || "")}</h2>
+          <div class="le-chips">${s.opts.map((o, i) => `<button type="button" class="le-chip${S.pick === i ? " used" : ""}${S.phase !== "ask" && o.ok ? " right" : ""}" data-opt="${i}" ${S.phase === "ask" ? "" : "disabled"}><kbd>${i + 1}</kbd>${esc(o.label)}</button>`).join("")}</div>`;
+        ready = S.pick != null;
+      } else if (s.t === "match") {
+        const col = (arr, side) => arr.map(x => `<button type="button" class="le-m${s.got.has(x.i) ? " got" : ""}${s.sel && s.sel.side === side && s.sel.i === x.i ? " sel" : ""}${s.flash && s.flash[side] === x.i ? " bad" : ""}" data-m="${side}:${x.i}" ${s.got.has(x.i) ? "disabled" : ""}>${esc(x.label)}</button>`).join("");
+        body = `<p class="le-kind">${IC("link")}${esc(s.q || "Pasangkan")}</p><h2 class="le-h">Ketuk satu di kiri, lalu pasangannya di kanan</h2>
+          <div class="le-match"><div>${col(s.left, "L")}</div><div>${col(s.right, "R")}</div></div>`;
+        ready = s.got.size === s.pairs.length;
+      } else if (s.t === "order") {
+        const tile = (it, where) => `<button type="button" class="le-ev" data-ord="${where}:${it.id}" ${S.phase === "ask" ? "" : "disabled"}>${avatar(it, "leev")}<span>${esc(it.title)}</span>${S.phase !== "ask" ? `<em>${esc(fmtWhen(it))}</em>` : ""}</button>`;
+        body = `<p class="le-kind">${IC("list-ordered")}Urutkan</p><h2 class="le-h">${esc(s.q || "Urutkan dari yang paling lama")}</h2>
+          <ol class="le-seq${S.phase === "ok" ? " right" : S.phase === "bad" ? " wrong" : ""}">${s.seq.map((it, n) => `<li><span class="le-n">${n + 1}</span>${tile(it, "S")}</li>`).join("")}${s.seq.length < s.its.length ? `<li class="le-hole"><span class="le-n">${s.seq.length + 1}</span><span>Ketuk kejadian di bawah</span></li>` : ""}</ol>
+          <div class="le-pool">${s.pool.map(it => tile(it, "P")).join("")}</div>`;
+        ready = s.seq.length === s.its.length;
+      }
+      let fb = "", label = "Periksa";
+      if (s.t === "card") label = "Lanjut";
+      if (S.phase === "ok") { label = "Lanjut"; fb = `<div class="le-fb">${IC("circle-check")}<div><b>${rand(["Bagus!", "Tepat!", "Mantap!", "Benar!"])}</b>${s.why ? `<p>${esc(s.why)}</p>` : ""}</div></div>`; }
+      if (S.phase === "bad") {
+        label = "Mengerti";
+        const right = s.opts ? s.opts.find(o => o.ok)?.label : s.t === "order" ? [...s.its].sort((a, b) => a.t - b.t).map(it => it.title).join(" → ") : "";
+        fb = `<div class="le-fb">${IC("circle-x")}<div><b>Kurang tepat</b>${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.why ? `<p>${esc(s.why)}</p>` : ""}</div></div>`;
+      }
+      if (s.t === "match" && S.phase === "ask") label = "Lanjut";
+      shell(body, footHtml(label, S.phase !== "ask" || ready || s.t === "card", fb));
+      if (s.t === "match" && S.phase === "ask" && !ready) ov.querySelector(".le-go").disabled = true;
+    };
+    const judge = () => {
+      const s = S.queue[S.i];
+      if (s.t === "match") return s.mis === 0;
+      if (s.t === "order") return s.seq.every((it, n) => n === 0 || s.seq[n - 1].t <= it.t);
+      return !!s.opts[S.pick]?.ok;
+    };
+    const answer = () => {
+      const s = S.queue[S.i];
+      const ok = judge();
+      S.asked++;
+      S.phase = ok ? "ok" : "bad";
+      if (ok) { S.prog++; L.miss = L.miss.filter(k => k !== s.key); }
+      else {
+        S.mistakes++; S.hearts--;
+        if (!L.miss.includes(s.key)) L.miss.push(s.key);
+        if (!S.requeued.has(s.key) && S.hearts > 0) { S.requeued.add(s.key); S.queue.push(prep(findStep(s.key) || s)); }
+        else S.prog++;
+        if (navigator.vibrate) try { navigator.vibrate(60); } catch {}
+      }
+      saveL();
+      drawStep();
+      ov.querySelector(".le-go")?.focus();
+    };
+    const next = () => {
+      const s = S.queue[S.i];
+      if (s.t === "card") S.prog++;
+      if (S.hearts <= 0) return finish(false);
+      S.i++; S.phase = "ask"; S.pick = null;
+      if (S.i >= S.queue.length) return finish(true);
+      drawStep();
+      ov.querySelector(".le-opt,.le-chip,.le-m:not([disabled]),.le-ev,.le-go:not([disabled])")?.focus();
+    };
+    const finish = ok => {
+      const secs = Math.round((Date.now() - S.t0) / 1000);
+      if (!ok) {
+        shell(`<div class="le-end bad"><span class="le-big">${IC("heart-crack")}</span><h2>Nyawamu habis</h2><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
+          `<div class="le-foot"><div class="le-fin"><button type="button" class="pill outline" data-le="close">Keluar</button><button type="button" class="pill dark le-go" data-le="retry">${IC("rotate-ccw")}Coba lagi</button></div></div>`);
+        ov.querySelector(".le-go").focus();
+        return;
+      }
+      const perfect = S.mistakes === 0;
+      const gain = S.xp + (perfect && S.asked ? 5 : 0);
+      L.xp += gain; L.days[dayKey()] = (L.days[dayKey()] || 0) + gain;
+      if (L.streak.last !== dayKey()) { L.streak.n = L.streak.last === yesterday() ? L.streak.n + 1 : 1; L.streak.last = dayKey(); }
+      if (S.kind !== "practice") L.done[S.id] = { at: dayKey(), best: Math.max(L.done[S.id]?.best || 0, S.asked ? Math.round((S.asked - S.mistakes) / S.asked * 100) : 100) };
+      saveL();
+      const acc = S.asked ? Math.max(0, Math.round((S.asked - S.mistakes) / S.asked * 100)) : 100;
+      const evs = S.node && S.node.l ? [...new Set(S.node.l.steps.flatMap(s => [s.see, ...(s.items || [])]).filter(Boolean))].map(evT).filter(Boolean) : [];
+      const today = L.days[dayKey()];
+      shell(`<div class="le-end"><span class="le-big">${IC(perfect ? "party-popper" : "trophy")}</span>
+          <h2>${perfect ? "Sempurna!" : S.kind === "practice" ? "Latihan selesai!" : "Pelajaran selesai!"}</h2>
+          <p>${today >= GOAL && today - gain < GOAL ? "Target harian tercapai. " : ""}${streakNow() > 1 ? `${streakNow()} hari beruntun. ` : ""}${perfect ? "Tanpa satu kesalahan pun." : "Soal yang salah masuk ke daftar latihan."}</p>
+          <div class="le-res"><div class="xp">${IC("zap")}<b>+${gain}</b><span>XP</span></div><div>${IC("target")}<b>${acc}%</b><span>akurasi</span></div><div>${IC("clock")}<b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</b><span>waktu</span></div></div>
+          ${evs.length ? `<div class="le-evs"><p>${IC("book-open")}Baca lebih lanjut di linimasa</p><ul class="pseel">${evs.map(it => `<li><button type="button" data-le="goto" data-id="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul></div>` : ""}
+        </div>`,
+        `<div class="le-foot"><div class="le-fin"><span></span><button type="button" class="pill flame le-go" data-le="close">Lanjut</button></div></div>`);
+      ov.querySelector(".le-top .le-bar i").style.width = "100%";
+      ov.querySelector(".le-go").focus();
+    };
+    ov.addEventListener("click", ev => {
+      const a = ev.target.closest("[data-le]");
+      if (a) {
+        const k = a.dataset.le;
+        if (k === "close") return close();
+        if (k === "retry") { const { kind, id } = S; close(); return start(kind, id); }
+        if (k === "goto") { const id = a.dataset.id; close(); return jumpTo(id); }
+        if (k === "go") { if (!S) return; const s = S.queue[S.i]; if (S.phase !== "ask" || s.t === "card") return next(); if (s.t === "match") return answer(); return answer(); }
+      }
+      if (!S || S.phase !== "ask") return;
+      const s = S.queue[S.i];
+      const o = ev.target.closest("[data-opt]");
+      if (o) { S.pick = +o.dataset.opt; drawStep(); ov.querySelector(`[data-opt="${S.pick}"]`)?.focus(); return; }
+      const m = ev.target.closest("[data-m]");
+      if (m && s.t === "match") {
+        const [side, i] = m.dataset.m.split(":"); const n = +i;
+        s.flash = null;
+        if (!s.sel || s.sel.side === side) s.sel = { side, i: n };
+        else {
+          if (s.sel.i === n) { s.got.add(n); }
+          else { s.mis++; s.flash = { [s.sel.side]: s.sel.i, [side]: n }; if (s.mis === 1) { S.hearts--; S.mistakes++; if (!L.miss.includes(s.key)) L.miss.push(s.key); saveL(); } }
+          s.sel = null;
+        }
+        drawStep();
+        if (s.got.size === s.pairs.length) { S.asked++; S.prog++; S.phase = s.mis ? "bad" : "ok"; if (!s.mis) L.miss = L.miss.filter(k => k !== s.key); saveL(); if (S.hearts <= 0) S.phase = "bad"; drawStep(); ov.querySelector(".le-go")?.focus(); }
+        else if (S.hearts <= 0) finish(false);
+        else ov.querySelector(`[data-m="${side}:${n}"]:not([disabled])`)?.focus();
+        return;
+      }
+      const e = ev.target.closest("[data-ord]");
+      if (e && s.t === "order") {
+        const [where, id] = e.dataset.ord.split(":");
+        if (where === "P") { const it = s.pool.find(x => x.id === id); s.pool = s.pool.filter(x => x !== it); s.seq.push(it); }
+        else { const it = s.seq.find(x => x.id === id); s.seq = s.seq.filter(x => x !== it); s.pool.push(it); }
+        drawStep();
+      }
+    });
+    document.addEventListener("keydown", ev => {
+      if (!S || ov.hidden) return;
+      if (ev.key === "Escape") { close(); return; }
+      if (ev.target.closest && ev.target.closest(".gpop")) return;
+      const s = S.queue[S.i];
+      if (S.phase === "ask" && /^[1-9]$/.test(ev.key) && s && s.opts && +ev.key <= s.opts.length) { S.pick = +ev.key - 1; drawStep(); ev.preventDefault(); return; }
+      if (ev.key === "Enter" && !(ev.target.closest && ev.target.closest("button:not(.le-go)"))) { const g = ov.querySelector(".le-go"); if (g && !g.disabled) { g.click(); ev.preventDefault(); } }
+    });
+    $("#belajar").addEventListener("click", ev => {
+      const a = ev.target.closest("[data-le]");
+      if (a && a.dataset.le === "start") { const n = nodes.find(x => x.id === a.dataset.id); sel = null; return start(n.kind, n.id); }
+      if (a && a.dataset.le === "practice") return start("practice");
+      const b = ev.target.closest("[data-node]");
+      if (b) { sel = sel === b.dataset.node ? null : b.dataset.node; renderPath(); $(`[data-node="${b.dataset.node}"]`)?.focus(); return; }
+      if (sel && !ev.target.closest(".le-pop")) { sel = null; renderPath(); }
+    });
+    window.__learn = { start, L, nodes, get S() { return S; } };
+  }
+
   // ---- story mode: one entry per screen, like slides
   const reel = $("#reel");
   const story = { list: [], i: 0, timer: null, title: "" };
@@ -911,7 +1213,7 @@
   // di cerita, tampilkan dulu "kenapa terjadi": pemicu yang juga ada di cerita ini
   const whyHtml = it => {
     const ls = it.in.filter(l => story.list.includes(l.it));
-    return ls.length ? `<div class="swhy"><h5>Kenapa terjadi</h5><ul>${ls.map(l => `<li><b>${esc(l.it.title)}</b> (${esc(yr(l.it.date.y))}): ${esc(l.why || "")}</li>`).join("")}</ul></div>` : "";
+    return ls.length ? `<div class="swhy"><h5>${IC("route")}Kenapa terjadi</h5><ul>${ls.map(l => `<li><b>${esc(l.it.title)}</b> (${esc(yr(l.it.date.y))}): ${esc(l.why || "")}</li>`).join("")}</ul></div>` : "";
   };
   const slideHtml = it => {
     if (it.intro) return `<div class="slide sintro">
@@ -930,12 +1232,12 @@
         <p class="swhen">${esc(fmtWhen(it))}</p>
         <h2>${esc(it.title)}</h2>
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
-        ${it.place ? `<p class="where">${esc(it.place[2])}</p>` : ""}
+        ${it.place ? `<p class="where">${IC("map-pin")}${esc(it.place[2])}</p>` : ""}
         ${simpleHtml(it, used)}
         ${whyHtml(it)}
         ${ctxHtml(it, used)}
         ${factsHtml(it, used)}
-        <div class="sact"><button class="btn" type="button" data-goto="${it.id}">Lihat di linimasa</button>${it.person ? `<button class="btn" type="button" data-profile="${it.person.id}">Profil</button>` : ""}</div>
+        <div class="sact"><button class="btn" type="button" data-goto="${it.id}">${IC("list")}Lihat di linimasa</button>${it.person ? `<button class="btn" type="button" data-profile="${it.person.id}">${IC("user")}Profil</button>` : ""}</div>
       </div>
     </div>`;
   };
@@ -947,7 +1249,7 @@
     reel.querySelector(".rprev").disabled = story.i === 0;
     reel.querySelector(".rnext").disabled = story.i === story.list.length - 1;
   };
-  const stopPlay = () => { clearInterval(story.timer); story.timer = null; reel.querySelector(".rplay").textContent = "Putar otomatis"; };
+  const stopPlay = () => { clearInterval(story.timer); story.timer = null; reel.querySelector(".rplay").innerHTML = IC("play") + "Putar otomatis"; };
   const step = d => {
     const n = story.i + d;
     if (n < 0 || n >= story.list.length) { if (d > 0) stopPlay(); return; }
@@ -959,10 +1261,10 @@
     const paras = EX.stories[title];
     if (paras) list = [{ intro: true, title, paras, n: list.length, span: `${yr(list[0].date.y)} sampai ${yr(list[list.length - 1].date.y)}`, in: [] }, ...list];
     story.list = list; story.i = 0; story.title = title;
-    reel.innerHTML = `<div class="rtop"><p class="rtitle">${esc(title)}</p><p class="rcount"></p><button class="btn rplay" type="button">Putar otomatis</button><button class="btn rclose" type="button">Tutup</button></div>
+    reel.innerHTML = `<div class="rtop"><p class="rtitle">${esc(title)}</p><p class="rcount"></p><button class="btn rplay" type="button">${IC("play")}Putar otomatis</button><button class="btn rclose" type="button">${IC("x")}Tutup</button></div>
       <div class="rbar"><i></i></div>
       <div class="rstage" aria-live="polite"></div>
-      <div class="rnav"><button class="btn rprev" type="button">Sebelumnya</button><button class="btn rnext" type="button">Berikutnya</button></div>`;
+      <div class="rnav"><button class="btn rprev" type="button">${IC("chevron-left")}Sebelumnya</button><button class="btn rnext" type="button">Berikutnya${IC("chevron-right")}</button></div>`;
     reel.hidden = false; document.body.classList.add("lock");
     showSlide();
     reel.querySelector(".rnext").focus();
@@ -976,7 +1278,7 @@
       if (story.timer) return stopPlay();
       if (story.i === story.list.length - 1) { story.i = 0; showSlide(); }
       story.timer = setInterval(() => step(1), STORY_MS);
-      ev.target.textContent = "Jeda";
+      reel.querySelector(".rplay").innerHTML = IC("pause") + "Jeda";
       return;
     }
     const g = ev.target.closest("[data-goto]");
@@ -1026,7 +1328,7 @@
           <p class="cdesc">${esc(c.desc || "")}</p>
           ${EX.stories[c.title] ? `<details class="cstory"><summary>Baca pengantarnya</summary>${EX.stories[c.title].map(p => `<p>${gloss(p)}</p>`).join("")}</details>` : ""}
           <p class="cmeta">${list.length} kejadian, ${esc(yr(list[0].date.y))} sampai ${esc(yr(list[list.length - 1].date.y))}</p>
-          <div class="cact"><button class="btn dark" type="button" data-story="${c.i}">Putar cerita</button><button class="btn" type="button" data-col="${c.i}">Lihat di linimasa</button></div>
+          <div class="cact"><button class="btn dark" type="button" data-story="${c.i}">${IC("play")}Putar cerita</button><button class="btn" type="button" data-col="${c.i}">${IC("list")}Lihat di linimasa</button></div>
         </div>
       </article>`;
     }).join("");
@@ -1138,7 +1440,7 @@
     if (gFrom === btn) return closeGpop();
     closeGpop();
     gpop.innerHTML = `<p class="gterm">${esc(g.term)}</p><p>${esc(g.plain)}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}
-      <div class="gact">${g.alias.length ? `<button type="button" class="btn" data-gsearch="${i}">Cari kejadian lain</button>` : ""}<button type="button" class="btn" data-gkamus="${i}">Buka kamus</button><button type="button" class="btn gx" aria-label="Tutup">Tutup</button></div>`;
+      <div class="gact">${g.alias.length ? `<button type="button" class="btn" data-gsearch="${i}">${IC("search")}Cari kejadian lain</button>` : ""}<button type="button" class="btn" data-gkamus="${i}">${IC("book-marked")}Buka kamus</button><button type="button" class="btn gx" aria-label="Tutup">Tutup</button></div>`;
     gpop.hidden = false; gFrom = btn; btn.setAttribute("aria-expanded", "true");
     const r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
     gpop.style.width = w + "px";
@@ -1156,6 +1458,7 @@
     if (!s && !k) return;
     if (!reel.hidden) closeStory();
     if (!sheet.hidden) closeProfile();
+    const lov = $("#lesson"); if (lov && !lov.hidden) lov.querySelector('[data-le="close"]')?.click();
     if (s) return searchTerm(+s.dataset.gsearch);
     $("#gq").value = ""; renderGlossAll();
     const el = document.getElementById("istilah-" + k.dataset.gkamus);
