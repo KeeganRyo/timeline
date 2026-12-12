@@ -65,7 +65,8 @@
           if (!i) return `M${pts[0].X.toFixed(1)},${pts[0].Y.toFixed(1)}`;
           return s.kind === "step" ? `H${pts[i].X.toFixed(1)}V${pts[i].Y.toFixed(1)}` : `L${pts[i].X.toFixed(1)},${pts[i].Y.toFixed(1)}`;
         }).join("");
-        body = `<path class="fxline" d="${d}"/>`;
+        const gid = "ga" + Math.random().toString(36).slice(2, 8);
+        body = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".26"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="fxarea" fill="url(#${gid})" d="${d}V${base}H${pts[0].X.toFixed(1)}Z"/><path class="fxline" d="${d}"/>`;
       }
       const marks = P.map((p, i) => p.it ? `<circle cx="${pts[i].X}" cy="${s.kind === "bar" ? pts[i].Y - 9 : pts[i].Y}" r="4.5"/>` : "").join("");
       geo = { pts: pts.map((q, i) => s.kind === "bar" ? { X: q.X, Y: q.Y } : q), m, W, H };

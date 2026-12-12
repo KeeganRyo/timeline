@@ -1,6 +1,13 @@
 // Penjelasan untuk orang awam: primer dasar, kamus istilah, cerita koleksi, dan "Gampangnya" per kejadian.
 window.EXPLAIN = {
 primer: [
+  { title: "Ekonomi itu soal memilih",
+    body: [
+      "Keinginan manusia tidak ada habisnya, tapi sumber dayanya terbatas: tanah, air, tenaga, waktu, dan uang. Karena tidak semua bisa didapat, kita harus memilih. Ilmu ekonomi pada dasarnya ilmu tentang cara memilih itu. Kalau semua serba berlimpah seperti udara, ilmu ekonomi tidak perlu ada.",
+      "Setiap pilihan punya harga tersembunyi, yaitu biaya peluang: hal terbaik yang kamu lepas. Rp100 ribu bisa untuk nonton atau beli buku, tidak bisa dua-duanya. Dari kelangkaan pula muncul harga: barang langka mahal, barang berlimpah murah. Pala dulu semahal emas karena hanya tumbuh di Banda.",
+      "Namanya berasal dari bahasa Yunani oikonomia: oikos (rumah tangga) dan nomos (aturan, pengelolaan). Arti aslinya 'mengurus rumah tangga', yaitu membagi harta yang terbatas supaya cukup. Kemudian istilahnya meluas ke rumah tangga negara (ekonomi politik), lalu menjadi ilmu tersendiri bernama economics."
+    ],
+    see: ["Xenophon menulis Oeconomicus", "Montchrestien memperkenalkan istilah ekonomi politik", "Pembantaian Banda dan monopoli pala", "Adam Smith menerbitkan The Wealth of Nations", "Alfred Marshall menerbitkan Principles of Economics", "Lionel Robbins mendefinisikan ekonomi sebagai ilmu kelangkaan"] },
   { title: "Uang itu janji yang dipercaya bersama",
     body: [
       "Sebelum ada uang, orang barter: beras ditukar ikan. Repotnya, kamu harus menemukan orang yang punya ikan dan kebetulan butuh beras. Uang memecahkan masalah ini. Semua orang mau menerimanya karena yakin orang lain juga mau.",
@@ -952,4 +959,21 @@ Object.assign(window.EXPLAIN.simple, {
   "Bank Overend Gurney runtuh": "Bank yang jadi tempat bank lain meminjam tiba-tiba bangkrut, dan London panik. Dari sini lahir aturan: saat panik, bank sentral harus meminjamkan dengan leluasa.",
   "Panik 1873": "Bursa Wina ambruk, lalu bank besar di Amerika bangkrut karena utang rel kereta. Dunia masuk masa lesu panjang.",
   "Krisis Baring 1890": "Bank tertua London terlalu banyak memegang obligasi Argentina yang macet. Bank sentral mengajak bank-bank lain menanggung bersama supaya tidak panik."
+});
+
+// Dasar ilmu ekonomi: kelangkaan, pilihan, asal kata
+window.EXPLAIN.glossary.push(
+  { term: "Kelangkaan", alias: ["kelangkaan", "kelangkaannya"], plain: "Keadaan saat sesuatu yang diinginkan jumlahnya lebih sedikit daripada yang mau memilikinya. Karena langka, orang harus memilih, dan barangnya punya harga.", example: "Udara gratis karena berlimpah; air bersih di kota besar harus dibeli." },
+  { term: "Biaya peluang", alias: ["biaya peluang", "opportunity cost"], plain: "Hal terbaik yang kamu lepaskan ketika memilih sesuatu. Biayanya bukan hanya uang yang keluar, tapi juga kesempatan yang hilang.", example: "Kuliah empat tahun biayanya bukan cuma uang kuliah, tapi juga gaji yang bisa didapat kalau langsung bekerja." },
+  { term: "Ekonomi", alias: ["ilmu ekonomi"], plain: "Ilmu tentang cara manusia memakai sumber daya yang terbatas untuk memenuhi keinginan yang tak terbatas. Dari bahasa Yunani oikonomia: oikos (rumah tangga) dan nomos (aturan), artinya 'mengurus rumah tangga'.", example: "Arti lamanya masih terdengar di kata 'ekonomis' (hemat) dan 'kelas ekonomi'." },
+  { term: "Ekonomi politik", alias: ["ekonomi politik", "political economy"], plain: "Nama lama ilmu ekonomi, dipakai sejak 1615 sampai akhir 1800-an. Maksudnya mengurus 'rumah tangga' sebuah negara: perdagangan, pajak, dan kekayaan rakyat.", example: "Adam Smith dan Karl Marx menyebut bidangnya political economy." },
+  { term: "Permintaan dan penawaran", alias: ["permintaan dan penawaran", "hukum permintaan"], plain: "Dua kekuatan yang menentukan harga. Kalau yang mau membeli (permintaan) lebih banyak dari barang yang tersedia (penawaran), harga naik. Kalau barangnya berlimpah, harga turun.", example: "Harga cabai melonjak saat panen gagal, lalu anjlok saat panen raya." }
+);
+
+Object.assign(window.EXPLAIN.simple, {
+  "Xenophon menulis Oeconomicus": "Buku Yunani kuno tentang cara mengurus rumah tangga dan ladang. Dari judulnya, oikonomia, lahir kata 'ekonomi': aslinya berarti mengatur rumah tangga.",
+  "Aristoteles memisahkan mengurus rumah tangga dari mengejar uang": "Aristoteles bilang mengatur harta untuk hidup itu wajar karena ada batasnya, tapi mengejar uang demi uang tak pernah merasa cukup.",
+  "Montchrestien memperkenalkan istilah ekonomi politik": "Untuk pertama kalinya 'mengurus rumah tangga' dipakai untuk negara. Ilmunya disebut ekonomi politik selama ratusan tahun.",
+  "Alfred Marshall menerbitkan Principles of Economics": "Buku pelajaran yang membuat namanya berubah dari ekonomi politik menjadi economics, dan mempopulerkan grafik permintaan dan penawaran.",
+  "Lionel Robbins mendefinisikan ekonomi sebagai ilmu kelangkaan": "Keinginan banyak, sumber daya sedikit, jadi kita harus memilih. Definisi inilah yang sekarang ada di halaman pertama buku ekonomi."
 });

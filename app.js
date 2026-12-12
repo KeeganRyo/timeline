@@ -223,7 +223,7 @@
     const root = document.documentElement;
     if (anim) { root.classList.add("tswitch"); clearTimeout(setTheme.tm); setTheme.tm = setTimeout(() => root.classList.remove("tswitch"), 400); }
     root.dataset.theme = t;
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === "dark" ? "#0e0e0e" : "#ffffff";
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === "dark" ? "#000000" : "#ffffff";
     const b = $("#tbtheme");
     if (b) { const lbl = t === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"; b.setAttribute("aria-label", lbl); b.title = t === "dark" ? "Mode terang" : "Mode gelap"; }
   };
@@ -1664,6 +1664,8 @@
       plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
         <g class="fxgrid">${yt.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(Math.max(v, logScale ? vmin : 0))}" y2="${sy(Math.max(v, logScale ? vmin : 0))}"/><text x="${m.l - 8}" y="${sy(Math.max(v, logScale ? vmin : 0)) + 4}" text-anchor="end">${fmtY(v)}</text>`).join("")}</g>
         <g class="fxax">${xt.map(y => `<text x="${sx(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`).join("")}<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/></g>
+        <defs><linearGradient id="gafx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".26"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+        <path class="fxarea" fill="url(#gafx)" d="${d}V${H - m.b}H${pts[0].X.toFixed(1)}Z"/>
         <path class="fxline" d="${d}"/>
         <g class="fxmarks">${FX.map((p, i) => p.it ? `<circle cx="${pts[i].X}" cy="${pts[i].Y}" r="4.5"/>` : "").join("")}</g>
         <g class="fxcross" visibility="hidden"><line y1="${m.t}" y2="${H - m.b}"/><circle r="5.5"/></g>

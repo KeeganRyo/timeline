@@ -11,6 +11,45 @@ window.LEARN = {
   goal: 20,
   units: [
     {
+      id: "u0", title: "Kenapa ada ekonomi?", icon: "scale",
+      desc: "Keinginan tak terbatas, sumber daya terbatas. Dari situ lahir pilihan, harga, dan nama 'ekonomi'.",
+      lessons: [
+        {
+          id: "u0l1", title: "Serba terbatas", icon: "hourglass",
+          steps: [
+            { t: "card", title: "Keinginan vs sumber daya", text: ["Keinginan manusia tidak ada habisnya: punya motor ingin mobil, punya rumah ingin yang lebih besar.", "Sementara sumber daya terbatas: tanah, air, tenaga, waktu, dan uang. Keadaan ini disebut kelangkaan."], ex: "Uang jajanmu Rp100 ribu, tapi yang ingin kamu beli totalnya Rp500 ribu." },
+            { t: "pick", q: "Kelangkaan artinya...", opts: ["Yang diinginkan lebih banyak daripada yang tersedia", "Barang yang sudah tidak diproduksi", "Harga yang selalu turun"], why: "Hampir semua hal langka dalam arti ini, bahkan waktu. Sehari cuma 24 jam." },
+            { t: "card", title: "Jadi harus memilih", text: ["Karena tidak semua bisa didapat, kita harus memilih. Ilmu ekonomi pada dasarnya ilmu tentang memilih.", "Kalau semua serba berlimpah seperti udara, tidak perlu ada ilmu ekonomi. Udara gratis justru karena tidak langka."] },
+            { t: "tf", q: "Udara yang kita hirup tidak punya harga karena jumlahnya berlimpah.", a: true, why: "Barang yang berlimpah untuk semua orang tidak perlu diperebutkan, jadi tidak ada yang mau membayarnya." },
+            { t: "pick", q: "Mana yang BUKAN sumber daya yang terbatas?", opts: ["Keinginan manusia", "Waktu", "Lahan pertanian"], why: "Keinginan justru tak terbatas. Itulah pasangan masalahnya: keinginan tak terbatas, sumber daya terbatas." },
+            { t: "blank", q: "Ilmu ekonomi lahir dari masalah ___: keinginan banyak, sumber daya sedikit.", opts: ["kelangkaan", "kemiskinan", "perang"], why: "Orang kaya pun menghadapi kelangkaan, misalnya waktu. Jadi kelangkaan berbeda dengan miskin." }
+          ]
+        },
+        {
+          id: "u0l2", title: "Biaya peluang dan harga", icon: "scale",
+          steps: [
+            { t: "card", title: "Harga tersembunyi setiap pilihan", text: ["Setiap memilih sesuatu, kamu melepas pilihan lain. Pilihan terbaik yang kamu lepas disebut biaya peluang.", "Sabtu ini kamu bisa kerja sampingan dapat Rp150 ribu, atau nongkrong. Kalau nongkrong, biayanya bukan cuma uang jajan, tapi juga Rp150 ribu yang tidak jadi kamu dapat."] },
+            { t: "pick", q: "Kamu memilih kuliah 4 tahun daripada langsung bekerja. Apa biaya peluangnya?", opts: ["Gaji 4 tahun yang tidak kamu dapat", "Hanya uang kuliahnya", "Tidak ada biayanya"], why: "Biaya peluang menghitung kesempatan yang hilang, bukan hanya uang yang keluar." },
+            { t: "card", title: "Langka berarti mahal", text: ["Harga adalah sinyal kelangkaan. Kalau yang mau membeli banyak tapi barangnya sedikit, harga naik. Kalau barangnya berlimpah, harga turun.", "Pala dulu hanya tumbuh di Kepulauan Banda, sehingga di Eropa harganya luar biasa mahal. Demi menguasainya, VOC membantai orang Banda."], see: "Pembantaian Banda dan monopoli pala" },
+            { t: "tf", q: "Monopoli adalah cara membuat barang tetap langka supaya bisa dijual mahal.", a: true, why: "Kalau hanya satu penjual, ia bisa mengatur jumlah barang dan harganya." },
+            { t: "card", title: "Pulau Run atau Manhattan?", text: ["Tahun 1667 Belanda memilih mempertahankan Pulau Run, pulau pala kecil di Banda, dan membiarkan Inggris memegang Manhattan.", "Saat itu pilihan itu masuk akal: pala jauh lebih langka dan berharga. Nilai sesuatu bergantung pada kelangkaannya saat itu, dan bisa berubah."], see: "Perjanjian Breda: Pulau Run ditukar Manhattan" },
+            { t: "pick", q: "Mencetak uang lebih banyak tanpa menambah barang biasanya membuat...", opts: ["Harga naik", "Barang jadi berlimpah", "Semua orang lebih kaya"], why: "Barangnya tetap terbatas. Uang yang lebih banyak berebut barang yang sama, jadi harganya yang naik." }
+          ]
+        },
+        {
+          id: "u0l3", title: "Asal kata ekonomi", icon: "book-open",
+          steps: [
+            { t: "card", title: "Oikos + nomos", text: ["Kata ekonomi berasal dari bahasa Yunani oikonomia: oikos artinya rumah tangga, nomos artinya aturan atau pengelolaan.", "Arti aslinya 'mengurus rumah tangga': membagi harta, makanan, dan tenaga yang terbatas supaya cukup. Sekitar 2.400 tahun lalu, Xenophon menulis buku berjudul Oeconomicus tentang hal itu."], see: "Xenophon menulis Oeconomicus" },
+            { t: "pick", q: "Apa arti asli kata Yunani oikonomia?", opts: ["Mengurus rumah tangga", "Mencari untung", "Ilmu tentang uang"], why: "Oikos (rumah tangga) + nomos (aturan). Masalahnya sama dengan ekonomi modern: mengatur yang terbatas." },
+            { t: "card", title: "Dari rumah ke negara", text: ["Tahun 1615 Antoine de Montchrestien memakai istilah 'ekonomi politik': mengurus rumah tangga sebuah negara. Adam Smith pun menyebut bidangnya political economy.", "Tahun 1890 buku Alfred Marshall ikut mempopulerkan nama economics. Tahun 1932 Lionel Robbins mendefinisikannya sebagai ilmu tentang memilih di tengah kelangkaan."], see: "Montchrestien memperkenalkan istilah ekonomi politik" },
+            { t: "tf", q: "Kata 'ekonomis' yang berarti hemat berasal dari akar kata yang sama dengan ilmu ekonomi.", a: true, why: "Mengurus rumah tangga dengan cermat berarti hemat. Arti itu masih hidup di 'ekonomis' dan 'kelas ekonomi'." },
+            { t: "match", q: "Pasangkan tokoh dengan sumbangannya", pairs: [["Xenophon", "Menulis Oeconomicus"], ["Montchrestien", "Memakai istilah ekonomi politik"], ["Adam Smith", "The Wealth of Nations"], ["Lionel Robbins", "Ekonomi sebagai ilmu kelangkaan"]] },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Xenophon menulis Oeconomicus", "Montchrestien memperkenalkan istilah ekonomi politik", "Adam Smith menerbitkan The Wealth of Nations", "Alfred Marshall menerbitkan Principles of Economics", "Lionel Robbins mendefinisikan ekonomi sebagai ilmu kelangkaan"] }
+          ]
+        }
+      ]
+    },
+    {
       id: "u1", title: "Apa itu uang?", icon: "coins",
       desc: "Dari tukar beras dengan ikan sampai bayar pakai QRIS.",
       lessons: [
