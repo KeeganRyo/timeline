@@ -101,53 +101,62 @@ window.SCHOOLS = [
     src: "https://en.wikipedia.org/wiki/Modern_monetary_theory" }
 ];
 
-(() => {
-  const S = window.SCHOOLS, QS = window.SCHOOL_QS, TL = window.TL;
-  const root = document.getElementById("mazhab");
-  if (!S || !TL || !root) return;
-  const { esc, IC, gloss, evByTitle, jumpTo, state } = TL;
+// Tampilan pembanding yang dipakai ulang: garis waktu per butir, kartu detail, dan "satu pertanyaan, banyak jawaban".
+// cfg: { items, qs, key (localStorage), y0, ticks, whoIc, whoLab, legLab, meters: [[k, label, lo, hi]], count(items) }
+window.mountCompare = (root, cfg) => {
+  const TL = window.TL;
+  if (!root || !TL || !cfg.items) return;
+  const { esc, IC, gloss, evByTitle, state } = TL;
+  const S = cfg.items, QS = cfg.qs;
   const $ = s => root.querySelector(s);
-  const NOW = new Date().getFullYear(), Y0 = 1550, Y1 = NOW;
+  const NOW = new Date().getFullYear(), Y0 = cfg.y0, Y1 = NOW, ticks = cfg.ticks;
   const pct = y => ((Math.min(Math.max(y, Y0), Y1) - Y0) / (Y1 - Y0) * 100).toFixed(2) + "%";
   const evOK = t => { const it = evByTitle.get(t); return it && (state.personal || !it.personal) ? it : null; };
+  const narrow = () => matchMedia("(max-width: 900px)").matches;
   let cur = S[0].id, q = QS[0][0];
-  try { const s = localStorage.getItem("tl.school"); if (S.some(x => x.id === s)) cur = s; } catch {}
+  try { const s = localStorage.getItem(cfg.key); if (S.some(x => x.id === s)) cur = s; } catch {}
 
-  // garis waktu: satu baris per mazhab, batang dari mulai sampai pengaruh besarnya berakhir
-  const ticks = [1600, 1700, 1800, 1900, 2000];
-  $("#mzrail").innerHTML = `<div class="mzaxis" aria-hidden="true"><span></span><span class="mzticks">${ticks.map(y => `<span style="left:${pct(y)}">${y}</span>`).join("")}</span></div>` +
-    S.map(s => `<button type="button" class="mzrow" data-school="${s.id}" aria-pressed="false">
+  // garis waktu: satu baris per butir, batang dari mulai sampai pengaruh besarnya berakhir
+  $(".mzrail").innerHTML = `<div class="mzaxis" aria-hidden="true"><span></span><span class="mzticks">${ticks.map(y => `<span style="left:${pct(y)}">${y}</span>`).join("")}</span></div>` +
+    S.map(s => `<button type="button" class="mzrow" data-cv="${s.id}" aria-pressed="false">
       <span class="mzname">${IC(s.ic)}<b>${esc(s.name)}</b></span>
       <span class="mztrack">${ticks.map(y => `<s style="left:${pct(y)}"></s>`).join("")}<i class="${s.to ? "" : "live"}" style="left:${pct(s.from)};width:calc(${pct(s.to || Y1)} - ${pct(s.from)})"></i></span>
       <span class="sr">${esc(s.era)}</span>
     </button>`).join("");
 
+  const meter = (lab, v, lo, hi) => `<div class="mzm"><dt>${esc(lab)}</dt><dd><span class="mzdots" role="img" aria-label="${esc(lab)}: ${v} dari 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}</span><small>${esc(v <= 2 ? lo : v >= 4 ? hi : "Sedang")}</small></dd></div>`;
   const draw = () => {
     const s = S.find(x => x.id === cur);
-    root.querySelectorAll("[data-school]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.school === cur)));
+    root.querySelectorAll("[data-cv]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cv === cur)));
     const used = new Set();
     const evs = s.events.map(evOK).filter(Boolean);
-    $("#mzcard").innerHTML = `
+    $(".mzcard").innerHTML = `
       <div class="mzhead"><span class="mzic">${IC(s.ic)}</span><div><h3>${esc(s.name)}</h3><p class="mzera">${esc(s.era)}</p></div></div>
-      <p class="mzwho">${IC("users")}${s.who.map(esc).join(", ")}</p>
+      <p class="mzwho">${IC(cfg.whoIc || "users")}<span>${cfg.whoLab ? `<b>${esc(cfg.whoLab)}:</b> ` : ""}${s.who.map(esc).join(", ")}</span></p>
       <p class="mzidea">${gloss(s.idea, used)}</p>
+      ${cfg.meters && s.m ? `<dl class="mzmeters">${cfg.meters.map(([k, lab, lo, hi]) => meter(lab, s.m[k], lo, hi)).join("")}</dl>` : ""}
       <dl class="mzqa">${QS.map(([k, lab]) => `<div><dt>${esc(lab)}</dt><dd>${gloss(s.a[k], used)}</dd></div>`).join("")}</dl>
-      <p class="mzleg">${IC("history")}<span><b>Warisannya:</b> ${gloss(s.legacy, used)}</span></p>
+      <p class="mzleg">${IC(cfg.legIc || "history")}<span><b>${esc(cfg.legLab || "Warisannya")}:</b> ${gloss(s.legacy, used)}</span></p>
       ${evs.length ? `<div class="mzev"><h4>Kejadian terkait</h4><div class="mzchips">${evs.map(it => `<button type="button" class="chip" data-mzgo="${esc(it.id)}">${IC("arrow-up-right")}${esc(it.title)}</button>`).join("")}</div></div>` : ""}
       <a class="mzsrc" href="${esc(s.src)}" target="_blank" rel="noopener">${IC("link")}Sumber: Wikipedia</a>`;
   };
   const drawCmp = () => {
-    $("#mzqs").innerHTML = QS.map(([k, lab]) => `<button type="button" class="chip" data-mzq="${k}" aria-pressed="${k === q}">${esc(lab)}</button>`).join("");
-    $("#mzcmp").innerHTML = S.map(s => `<li><button type="button" class="mzans" data-school="${s.id}" data-mzjump aria-pressed="${s.id === cur}"><span class="mzn">${IC(s.ic)}${esc(s.name)}</span><span class="mzt">${esc(s.a[q])}</span></button></li>`).join("");
+    $(".mzqs").innerHTML = QS.map(([k, lab]) => `<button type="button" class="chip" data-mzq="${k}" aria-pressed="${k === q}">${esc(lab)}</button>`).join("");
+    $(".mzcmp").innerHTML = S.map(s => `<li><button type="button" class="mzans" data-cv="${s.id}" data-mzjump aria-pressed="${s.id === cur}"><span class="mzn">${IC(s.ic)}${esc(s.name)}</span><span class="mzt">${esc(s.a[q])}</span></button></li>`).join("");
   };
   root.addEventListener("click", ev => {
-    const g = ev.target.closest("[data-mzgo]"); if (g) { jumpTo(g.dataset.mzgo); return; }
+    const g = ev.target.closest("[data-mzgo]"); if (g) { TL.jumpTo(g.dataset.mzgo); return; }
     const k = ev.target.closest("[data-mzq]"); if (k) { q = k.dataset.mzq; drawCmp(); return; }
-    const b = ev.target.closest("[data-school]"); if (!b) return;
-    cur = b.dataset.school; try { localStorage.setItem("tl.school", cur); } catch {}
+    const b = ev.target.closest("[data-cv]"); if (!b) return;
+    cur = b.dataset.cv; try { localStorage.setItem(cfg.key, cur); } catch {}
     draw();
-    if (b.hasAttribute("data-mzjump") || matchMedia("(max-width: 900px)").matches) $("#mzcard").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (b.hasAttribute("data-mzjump") || narrow()) $(".mzcard").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
-  $("#mzcount").textContent = `${S.length} mazhab · ${S.reduce((n, s) => n + s.who.length, 0)} pemikir`;
+  $(".mzcount").textContent = cfg.count(S);
   draw(); drawCmp();
-})();
+};
+
+window.mountCompare(document.getElementById("mazhab"), {
+  items: window.SCHOOLS, qs: window.SCHOOL_QS, key: "tl.school", y0: 1550, ticks: [1600, 1700, 1800, 1900, 2000],
+  count: S => `${S.length} mazhab · ${S.reduce((n, s) => n + s.who.length, 0)} pemikir`
+});

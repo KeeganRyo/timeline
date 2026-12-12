@@ -523,6 +523,85 @@ window.LEARN = {
           ]
         }
       ]
+    },
+    {
+      id: "u13", title: "Saham, obligasi, dan pasar uang", icon: "trending-up",
+      desc: "Tiga pasar yang bisa dimasuki siapa saja: apa bedanya, bagaimana untungnya, dan dari mana asalnya.",
+      lessons: [
+        {
+          id: "u13l1", title: "Pasar saham", icon: "trending-up",
+          steps: [
+            { t: "card", title: "Memiliki sepotong perusahaan", text: ["Saham adalah bukti kepemilikan sebagian kecil perusahaan. Kalau perusahaannya untung dan tumbuh, harga sahamnya naik dan kamu bisa dapat dividen.", "Kalau perusahaannya merugi, harga sahamnya bisa jatuh dalam. Pemegang saham paling akhir dibayar kalau perusahaan bangkrut."] },
+            { t: "card", title: "Dari VOC ke Wall Street", text: ["VOC adalah perusahaan pertama yang menjual saham ke publik, dan sahamnya diperdagangkan di Amsterdam sejak 1602.", "Tahun 1792, 24 pialang menandatangani Kesepakatan Buttonwood di Wall Street, cikal bakal Bursa New York."], see: "Kesepakatan Buttonwood, cikal bakal Bursa New York" },
+            { t: "pick", q: "Membeli saham artinya kamu...", opts: ["Memiliki sebagian kecil perusahaan", "Meminjamkan uang ke perusahaan", "Menitipkan uang di bank"], why: "Yang meminjamkan uang adalah pembeli obligasi. Pemegang saham adalah pemilik." },
+            { t: "card", title: "Indeks: satu angka untuk seluruh pasar", text: ["Tahun 1896 Charles Dow merata-ratakan harga 12 saham besar. Lahirlah indeks saham pertama yang terkenal.", "Di Indonesia, indeks yang paling sering disebut adalah IHSG."], see: "Indeks Dow Jones pertama diterbitkan" },
+            { t: "tf", q: "Saham di Bursa Efek Indonesia bisa dijual di hari bursa mana pun.", a: true, why: "Itulah kelebihan pasar saham: mudah dicairkan. Uangnya masuk dua hari bursa setelah transaksi." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["VOC didirikan", "Kesepakatan Buttonwood, cikal bakal Bursa New York", "Indeks Dow Jones pertama diterbitkan", "Bursa efek pertama dibuka di Batavia"] }
+          ]
+        },
+        {
+          id: "u13l2", title: "Obligasi", icon: "receipt",
+          steps: [
+            { t: "card", title: "Meminjamkan, bukan memiliki", text: ["Membeli obligasi artinya meminjamkan uang ke negara atau perusahaan. Kamu menerima bunga rutin yang disebut kupon.", "Saat jatuh tempo, uang pokokmu dikembalikan. Risikonya: penerbit gagal bayar."], ex: "Obligasi Rp1 juta dengan kupon 6 persen membayar Rp60 ribu setahun." },
+            { t: "card", title: "Seumur hampir 900 tahun", text: ["Tahun 1172 Venesia mewajibkan warga kaya meminjamkan uang ke negara dengan bunga. Ini salah satu leluhur obligasi negara.", "Tahun 1751 Inggris menerbitkan consol: obligasi yang bunganya dibayar selamanya tanpa tanggal pelunasan."], see: "Venesia menerbitkan prestiti, cikal bakal obligasi negara" },
+            { t: "blank", q: "Bunga rutin yang dibayarkan obligasi disebut ___.", opts: ["kupon", "dividen", "carry"], why: "Dividen adalah bagian laba untuk pemegang saham, bukan bunga obligasi." },
+            { t: "card", title: "Harga dan imbal hasil bergerak berlawanan", text: ["Kalau suku bunga naik, obligasi lama yang kuponnya lebih rendah jadi kurang menarik, sehingga harganya turun.", "Saat harga turun, imbal hasil bagi pembeli baru justru naik. Jadi harga obligasi dan imbal hasilnya selalu bergerak berlawanan arah."] },
+            { t: "tf", q: "Kalau harga obligasi turun, imbal hasilnya untuk pembeli baru ikut turun.", a: false, why: "Berlawanan: harga turun membuat imbal hasil naik, karena kupon yang sama didapat dengan harga lebih murah." },
+            { t: "card", title: "Junk bond", text: ["Obligasi dari perusahaan berisiko punya peringkat kredit rendah dan bunganya tinggi. Julukannya junk bond.", "Tahun 1980-an Michael Milken di bank Drexel memakainya untuk membiayai banyak leveraged buyout, sampai Drexel bangkrut tahun 1990."], see: "Drexel Burnham Lambert bangkrut, akhir era junk bond" },
+            { t: "pick", q: "Kenapa junk bond membayar bunga lebih tinggi?", opts: ["Karena risiko gagal bayarnya lebih tinggi", "Karena dijamin negara", "Karena jatuh temponya lebih pendek"], why: "Bunga tinggi adalah imbalan atas risiko. Makin rendah peringkat kredit, makin tinggi bunga yang diminta pembeli." }
+          ]
+        },
+        {
+          id: "u13l3", title: "Pasar uang", icon: "wallet",
+          steps: [
+            { t: "card", title: "Pinjaman jangka pendek", text: ["Pasar uang adalah tempat pinjam-meminjam kurang dari setahun: deposito, Treasury bill atau SPN, dan commercial paper.", "Risikonya rendah dan mudah dicairkan, tapi hasilnya juga kecil."] },
+            { t: "match", q: "Pasangkan alat pasar uang dengan penerbitnya", pairs: [["Deposito", "Bank"], ["Treasury bill atau SPN", "Negara"], ["Commercial paper", "Perusahaan besar"]] },
+            { t: "card", title: "Pasar uang untuk orang biasa", text: ["Tahun 1971 Bruce Bent dan Henry Brown membuat reksa dana pasar uang pertama. Orang biasa akhirnya bisa ikut menikmati bunga pasar uang.", "Nilai unitnya dijaga tetap 1 dolar, sehingga terasa seaman tabungan."], see: "Reserve Fund, reksa dana pasar uang pertama" },
+            { t: "card", title: "Aman, tapi bukan nol risiko", text: ["September 2008, sehari setelah Lehman bangkrut, Reserve Primary Fund turun ke 97 sen karena memegang surat utang Lehman.", "Investor panik menarik uang dari dana pasar uang lain, dan pemerintah Amerika terpaksa menjaminnya."], see: "Reserve Primary Fund jatuh di bawah 1 dolar" },
+            { t: "tf", q: "Reksa dana pasar uang tidak mungkin rugi sama sekali.", a: false, why: "Risikonya rendah, tapi kalau surat utang di dalamnya gagal bayar, nilainya bisa turun, seperti tahun 2008." },
+            { t: "pick", q: "Untuk dana darurat, mana yang paling cocok?", opts: ["Deposito atau reksa dana pasar uang", "Saham satu perusahaan", "Investasi di startup"], why: "Dana darurat harus aman dan cepat dicairkan, justru saat keadaan buruk." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "u14", title: "Hedge fund, ventura, dan trust", icon: "compass",
+      desc: "Investasi yang biasanya hanya untuk orang kaya: hedge fund, modal ventura, angel investor, dan trust fund.",
+      lessons: [
+        {
+          id: "u14l1", title: "Hedge fund", icon: "shield-check",
+          steps: [
+            { t: "card", title: "Dana yang dilindungi", text: ["Tahun 1949 Alfred Winslow Jones membeli saham yang ia anggap bagus sambil menjual kosong saham yang ia anggap jelek. Kalau pasar jatuh, kerugian di satu sisi tertutup untung di sisi lain.", "Ia menyebutnya hedged fund. Ia juga memungut 2 persen biaya kelola dan 20 persen dari keuntungan."], see: "Alfred Winslow Jones membuat hedge fund pertama" },
+            { t: "pick", q: "Strategi membeli saham yang diperkirakan naik sekaligus menjual kosong yang diperkirakan turun disebut...", opts: ["Long-short", "Buy and hold", "Dollar cost averaging"], why: "Long artinya membeli, short artinya menjual kosong." },
+            { t: "card", title: "Siapa yang boleh ikut", text: ["Hedge fund hanya menerima investor terakreditasi: orang kaya dan lembaga yang dianggap paham risiko.", "Karena itu aturannya lebih longgar dari reksa dana: boleh memakai utang besar, derivatif, dan bertaruh di pasar mana pun."] },
+            { t: "card", title: "Para jenius yang terlalu yakin", text: ["LTCM dijalankan para bintang Wall Street dan dua peraih Nobel. Mereka memakai utang raksasa untuk taruhan yang dianggap pasti.", "Tahun 1998 krisis Asia dan Rusia membuat taruhannya berbalik. LTCM rugi 4,6 miliar dolar, dan 14 bank terpaksa urunan menyelamatkannya."], see: "LTCM runtuh dan diselamatkan 14 bank" },
+            { t: "tf", q: "Hedge fund bisa dibeli siapa saja lewat aplikasi seperti reksa dana.", a: false, why: "Hedge fund hanya untuk investor terakreditasi. Investor biasa memakai reksa dana yang diawasi OJK." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Alfred Winslow Jones membuat hedge fund pertama", "Soros dan Rogers mendirikan Quantum Fund", "Black Wednesday: Soros mengalahkan Bank of England", "LTCM runtuh dan diselamatkan 14 bank", "Archegos runtuh"] }
+          ]
+        },
+        {
+          id: "u14l2", title: "Modal ventura dan angel", icon: "rocket",
+          steps: [
+            { t: "card", title: "Angel: uang pribadi, paling awal", text: ["Angel investor adalah orang kaya yang menanam uang pribadinya di usaha yang baru mulai. Istilahnya dari teater Broadway, untuk pemodal pertunjukan yang nyaris tutup.", "Tahun 1998 Andy Bechtolsheim memberi 100 ribu dolar untuk Google yang masih dijalankan dua mahasiswa Stanford."], see: "Bechtolsheim memberi cek 100 ribu dolar untuk Google" },
+            { t: "card", title: "Modal ventura: uang orang lain, banyak taruhan", text: ["Firma modal ventura mengelola uang dana pensiun dan orang kaya, lalu menyebarnya ke banyak startup.", "Tahun 1957 ARD menanam 70 ribu dolar di Digital Equipment Corporation. Nilainya melonjak berlipat-lipat dan menjadi kisah sukses modal ventura pertama."], see: "ARD, firma modal ventura pertama, berdiri" },
+            { t: "match", q: "Pasangkan pemodal dengan cirinya", pairs: [["Angel investor", "Uang pribadi, masuk paling awal"], ["Modal ventura", "Mengelola uang orang lain untuk banyak startup"], ["Private equity", "Membeli perusahaan yang sudah mapan"]] },
+            { t: "card", title: "Tahap-tahap pendanaan", text: ["Startup biasanya mulai dari modal sendiri, lalu seed dari angel investor, lalu seri A, B, C dari modal ventura.", "Ujungnya IPO di bursa atau dibeli perusahaan lain. Di situlah para investor awal menikmati hasilnya."], ex: "Gojek dan Tokopedia melewati banyak putaran pendanaan sebelum bergabung dan IPO sebagai GoTo." },
+            { t: "tf", q: "Sebagian besar startup yang didanai modal ventura akhirnya sukses besar.", a: false, why: "Kebanyakan gagal. Modal ventura bertahan karena satu atau dua yang sukses besar bisa menutup semua kerugian." },
+            { t: "blank", q: "Peter Thiel menanam 500 ribu dolar untuk sekitar 10 persen saham ___ tahun 2004.", opts: ["Facebook", "Google", "Gojek"], why: "Ia menjadi investor luar pertama Facebook, contoh klasik angel investor." }
+          ]
+        },
+        {
+          id: "u14l3", title: "Trust fund", icon: "lock",
+          steps: [
+            { t: "card", title: "Wadah, bukan jenis investasi", text: ["Trust adalah cara hukum menitipkan harta. Pemiliknya (settlor) menyerahkan harta ke pengelola (trustee) untuk dikelola demi orang lain (beneficiary).", "Isinya bisa saham, obligasi, properti, atau uang tunai."], ex: "Kakek menitipkan saham ke bank, dan cucunya menerima uang bulanan sampai umur 25 tahun." },
+            { t: "match", q: "Pasangkan pihak dalam trust dengan perannya", pairs: [["Settlor", "Pemilik yang menitipkan harta"], ["Trustee", "Pengelola yang memegang harta"], ["Beneficiary", "Yang menikmati hasilnya"]] },
+            { t: "card", title: "Lahir dari menghindari pungutan", text: ["Bangsawan Inggris abad pertengahan menitipkan tanah ke orang lain supaya lolos dari pungutan raja.", "Tahun 1536 Henry VIII membatasinya lewat Statute of Uses. Para pengacara mencari celah, dan dari situ trust modern berkembang."], see: "Statute of Uses: Henry VIII menertibkan cikal bakal trust" },
+            { t: "card", title: "Trust yang jadi monopoli", text: ["Tahun 1882 Rockefeller menyerahkan saham puluhan perusahaan minyak ke satu kelompok trustee: Standard Oil Trust.", "Sejak itu kata trust di Amerika identik dengan monopoli, dan undang-undang untuk melawannya disebut antitrust."], see: "Standard Oil Trust dibentuk" },
+            { t: "pick", q: "Kenapa keluarga kaya memakai trust fund?", opts: ["Supaya harta dikelola dan diwariskan sesuai aturan pendirinya", "Supaya hartanya bisa dicairkan kapan saja", "Supaya hasilnya dijamin pemerintah"], why: "Trust justru membatasi kapan dan bagaimana harta diambil, supaya tidak habis dipakai sembarangan oleh ahli waris." },
+            { t: "tf", q: "Hukum Indonesia mengenal trust persis seperti di Inggris dan Amerika.", a: false, why: "Trust lahir dari hukum Inggris. Di Indonesia keluarga kaya biasanya memakai perusahaan induk, wasiat, atau trust di negara lain." }
+          ]
+        }
+      ]
     }
   ]
 };

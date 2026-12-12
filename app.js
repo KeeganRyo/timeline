@@ -248,7 +248,7 @@
   // ---- kerangka app: 5 tab utama, tiap tab punya sub-tab; hanya satu panel yang tampil
   const TABS = [
     { id: "beranda", label: "Beranda", ic: "house", stack: true, panes: [["top"], ["pintasan"], ["kutipan-hari-ini"], ["hari-ini"]] },
-    { id: "belajar", label: "Belajar", ic: "graduation-cap", panes: [["belajar", "Pelajaran"], ["kamus", "Kamus"], ["mazhab", "Mazhab"], ["kuis", "Kuis"]] },
+    { id: "belajar", label: "Belajar", ic: "graduation-cap", panes: [["belajar", "Pelajaran"], ["kamus", "Kamus"], ["investasi", "Investasi"], ["mazhab", "Mazhab"], ["kuis", "Kuis"]] },
     { id: "jelajah", label: "Linimasa", ic: "git-commit-vertical", panes: [["linimasa", "Linimasa"], ["koleksi", "Koleksi"], ["peta", "Peta"]] },
     { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Dulu vs sekarang"], ["analisis", "Grafik"], ["buyout", "Simulasi LBO"]] },
     { id: "tokoh", label: "Tokoh", ic: "users", panes: [["kutipan", "Kutipan"], ["guru", "Guru & murid"], ["silsilah", "Silsilah"], ["rentang", "Sezaman"]] },
