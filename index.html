@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=47">
+<link rel="stylesheet" href="styles.css?v=48">
 </head>
 <body>
 
@@ -149,7 +149,11 @@
       <h2 class="sec" id="inv-h"><span class="sic"><i data-ic="compass"></i></span>Peta investasi</h2>
       <p class="dsub mzcount"></p>
     </div>
-    <p class="intro">Saham, obligasi, pasar uang, reksa dana, hedge fund, private equity, modal ventura, angel investor, dan trust fund. Apa bedanya, siapa yang boleh ikut, seberapa berisiko, dan kapan masing-masing lahir. Ketuk satu jenis untuk melihat isinya.</p>
+    <p class="intro">Dari emas dan obligasi sampai saham, reksa dana, properti, sukuk, dana pensiun, derivatif, P2P lending, kripto, hedge fund, private equity, dan modal ventura. Apa bedanya, siapa yang boleh ikut, seberapa berisiko, dan kapan masing-masing lahir. Ketuk satu jenis untuk melihat isinya, atau cek dulu profil risikomu.</p>
+    <details class="rq" id="rq">
+      <summary><span class="sic"><i data-ic="target"></i></span><span><b>Profil risiko gua cocok investasi apa?</b><em>7 pertanyaan, kurang dari semenit</em></span><i data-ic="chevron-down"></i></summary>
+      <div class="rqbody"></div>
+    </details>
     <div class="mzgrid">
       <div class="mzrail" role="group" aria-label="Pilih jenis investasi"></div>
       <article class="mzcard" aria-live="polite"></article>
@@ -266,6 +270,27 @@
     <div class="cgrid">
       <form class="cform" id="lform" aria-label="Isian simulasi buyout"></form>
       <div class="cout" id="lout" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band calc nabung" id="nabung" aria-labelledby="nb-h">
+  <div class="wrap">
+    <h2 class="sec" id="nb-h"><span class="sic"><i data-ic="piggy-bank"></i></span>Nabung rutin</h2>
+    <p class="intro">Kalau sejak dulu kamu menyisihkan uang yang sama tiap bulan, sekarang jadi berapa? Bandingkan menyimpannya sebagai uang tunai, di deposito, dalam emas, atau di saham yang ikut naik-turunnya IHSG, dengan data asli sejak 1999.</p>
+    <div class="cgrid">
+      <form class="cform" id="nform" aria-label="Isian simulasi nabung rutin"></form>
+      <div class="cout" id="nout" aria-live="polite"></div>
+    </div>
+    <div class="nchart">
+      <h3 class="mzh3">Perjalanan nilainya tiap tahun</h3>
+      <div class="nlegend" id="nlegend"></div>
+      <div class="nplotw"><div class="nplot" id="nplot"></div><div class="ntip" id="ntip" hidden></div></div>
+      <details class="ntablew"><summary>Lihat sebagai tabel</summary><div class="ntscroll"><table class="ntable" id="ntable"></table></div></details>
+      <div class="nlesson">
+        <p><b>Bunga berbunga.</b> Bunga dari setoran pertama ikut berbunga di bulan berikutnya. Makin lama uangnya dibiarkan, makin besar bagian hasil yang datang dari bunga, bukan dari setoranmu sendiri. Karena itu mulai lebih awal sering lebih penting daripada menyetor lebih besar.</p>
+        <p><b>Biaya kecil, efek besar.</b> Biaya 1% per tahun kedengarannya sepele, tetapi ikut "berbunga" ke arah sebaliknya. Dalam 20 tahun, biaya 1% per tahun bisa memakan sekitar sepersepuluh hasil akhir. Bandingkan biaya pengelolaan reksa dana, biaya admin, dan selisih harga beli-jual emas sebelum memilih.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -391,20 +416,21 @@
   </div>
 </footer>
 
-<script src="icons.js?v=47"></script>
-<script src="data.js?v=47"></script>
-<script src="learn.js?v=47"></script>
-<script src="explain.js?v=47"></script>
-<script src="quotes.js?v=47"></script>
-<script src="images/manifest.js?v=47"></script>
-<script src="notion-data.js?v=47"></script>
+<script src="icons.js?v=48"></script>
+<script src="data.js?v=48"></script>
+<script src="learn.js?v=48"></script>
+<script src="explain.js?v=48"></script>
+<script src="quotes.js?v=48"></script>
+<script src="images/manifest.js?v=48"></script>
+<script src="notion-data.js?v=48"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="series.js?v=47"></script>
-<script src="app.js?v=47"></script>
-<script src="charts.js?v=47"></script>
-<script src="schools.js?v=47"></script>
-<script src="markets.js?v=47"></script>
-<script src="buyout.js?v=47"></script>
-<script src="sw-register.js?v=47"></script>
+<script src="series.js?v=48"></script>
+<script src="app.js?v=48"></script>
+<script src="charts.js?v=48"></script>
+<script src="schools.js?v=48"></script>
+<script src="markets.js?v=48"></script>
+<script src="buyout.js?v=48"></script>
+<script src="savings.js?v=48"></script>
+<script src="sw-register.js?v=48"></script>
 </body>
 </html>

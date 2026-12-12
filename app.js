@@ -250,7 +250,7 @@
     { id: "beranda", label: "Beranda", ic: "house", stack: true, panes: [["top"], ["pintasan"], ["kutipan-hari-ini"], ["hari-ini"]] },
     { id: "belajar", label: "Belajar", ic: "graduation-cap", panes: [["belajar", "Pelajaran"], ["kamus", "Kamus"], ["investasi", "Investasi"], ["mazhab", "Mazhab"], ["kuis", "Kuis"]] },
     { id: "jelajah", label: "Linimasa", ic: "git-commit-vertical", panes: [["linimasa", "Linimasa"], ["koleksi", "Koleksi"], ["peta", "Peta"]] },
-    { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Dulu vs sekarang"], ["analisis", "Grafik"], ["buyout", "Simulasi LBO"]] },
+    { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Dulu vs sekarang"], ["analisis", "Grafik"], ["nabung", "Nabung"], ["buyout", "Buyout"]] },
     { id: "tokoh", label: "Tokoh", ic: "users", panes: [["kutipan", "Kutipan"], ["guru", "Guru & murid"], ["silsilah", "Silsilah"], ["rentang", "Sezaman"]] },
     { id: "simpan", label: "Simpananku", ic: "bookmark", hide: true, panes: [["simpan"]] }
   ];
