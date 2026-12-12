@@ -241,26 +241,73 @@
   darkMq.addEventListener?.("change", e => { if (!store.get("theme", null)) setTheme(e.matches ? "dark" : "light", true); });
   $("#tbstory")?.addEventListener("click", () => $("#storybtn").click());
   $("#tbsearch")?.addEventListener("click", () => {
-    $("#controls").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    setTimeout(() => $("#q").focus({ preventScroll: true }), 350);
+    goPane("linimasa", { scroll: false });
+    $("#controls").scrollIntoView({ behavior: "auto", block: "start" });
+    $("#q").focus({ preventScroll: true });
   });
-  if ("IntersectionObserver" in window) {
-    const navLinks = [...document.querySelectorAll("#nav a")];
-    const secs = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-    const seen = new Map();
-    const io = new IntersectionObserver(ents => {
-      for (const e of ents) seen.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : null);
-      const vis = secs.filter(s => seen.get(s.id) != null);
-      const cur = vis.length ? vis[0].id : null;
-      for (const a of navLinks) {
-        const on = a.getAttribute("href") === "#" + cur;
-        a.classList.toggle("on", on);
-        if (on && a.dataset.on !== "1") { const box = a.parentElement; if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2 }); }
-        a.dataset.on = on ? "1" : "";
-      }
-    }, { rootMargin: "-120px 0px -55% 0px" });
-    secs.forEach(s => io.observe(s));
-  }
+  // ---- kerangka app: 5 tab utama, tiap tab punya sub-tab; hanya satu panel yang tampil
+  const TABS = [
+    { id: "beranda", label: "Beranda", ic: "house", stack: true, panes: [["top"], ["pintasan"], ["kutipan-hari-ini"], ["hari-ini"]] },
+    { id: "belajar", label: "Belajar", ic: "graduation-cap", panes: [["belajar", "Pelajaran"], ["kamus", "Kamus"], ["kuis", "Kuis"]] },
+    { id: "jelajah", label: "Linimasa", ic: "git-commit-vertical", panes: [["linimasa", "Linimasa"], ["koleksi", "Koleksi"], ["peta", "Peta"]] },
+    { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Dulu vs sekarang"], ["analisis", "Grafik"]] },
+    { id: "tokoh", label: "Tokoh", ic: "users", panes: [["kutipan", "Kutipan"], ["guru", "Guru & murid"], ["silsilah", "Silsilah"], ["rentang", "Sezaman"]] },
+    { id: "simpan", label: "Simpananku", ic: "bookmark", hide: true, panes: [["simpan"]] }
+  ];
+  const paneTab = new Map();
+  for (const t of TABS) for (const [p] of t.panes) paneTab.set(p, t);
+  const ALIAS = { "": "top", beranda: "top" };
+  const lastPane = Object.fromEntries(TABS.map(t => [t.id, t.panes[0][0]]));
+  const scrollMem = new Map();
+  const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tabbar = $("#tabbar"), subnav = $("#subnav"), topbar = $("#topbar");
+  let curTab = null, curPane = null;
+  const viewKey = () => (curTab ? (curTab.stack ? curTab.id : curPane) : "");
+  const paneHash = () => (!curTab || curTab.id === "beranda" ? "" : "#" + curPane);
+  const tabHref = t => (t.id === "beranda" ? "#beranda" : "#" + lastPane[t.id]);
+  tabbar.innerHTML = TABS.filter(t => !t.hide).map(t => `<a href="${tabHref(t)}" data-tab="${t.id}">${IC(t.ic)}<span>${t.label}</span></a>`).join("");
+  const showPane = (pid, opt = {}) => {
+    const t = paneTab.get(pid); if (!t) return false;
+    const before = viewKey();
+    if (before) scrollMem.set(before, scrollY);
+    curTab = t; curPane = t.stack ? t.panes[0][0] : pid; lastPane[t.id] = curPane;
+    const vis = new Set(t.stack ? t.panes.map(p => p[0]) : [pid]);
+    for (const [p] of paneTab) { const el = document.getElementById(p); if (el) el.hidden = !vis.has(p); }
+    document.body.dataset.tab = t.id;
+    for (const a of tabbar.querySelectorAll("a")) {
+      const on = a.dataset.tab === t.id;
+      a.href = tabHref(TABS.find(x => x.id === a.dataset.tab));
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    }
+    $("#tbsaved")?.toggleAttribute("aria-current", t.id === "simpan");
+    const subs = t.stack || t.panes.length < 2 ? [] : t.panes;
+    subnav.hidden = !subs.length;
+    subnav.innerHTML = subs.length ? `<div class="subin" role="group" aria-label="${esc(t.label)}">${subs.map(([p, lab]) => `<a href="#${p}"${p === curPane ? ' aria-current="page"' : ""}>${esc(lab)}</a>`).join("")}</div>` : "";
+    const cur = subnav.querySelector("[aria-current]");
+    if (cur) { const box = cur.parentElement; if (box.scrollWidth > box.clientWidth) box.scrollLeft = cur.offsetLeft - box.clientWidth / 2 + cur.offsetWidth / 2; }
+    if (opt.push) { const h = paneHash() || location.pathname + location.search; if (location.hash !== (paneHash() || "")) history.pushState(null, "", h); }
+    const after = viewKey();
+    if (opt.scroll !== false) {
+      if (t.stack && pid !== t.panes[0][0]) document.getElementById(pid)?.scrollIntoView({ block: "start" });
+      else if (after !== before) scrollTo(0, scrollMem.get(after) || 0);
+      else scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
+    }
+    dispatchEvent(new CustomEvent("tl:pane", { detail: curPane }));
+    return true;
+  };
+  const goPane = (pid, opt = {}) => { if (curPane === pid && !(curTab && curTab.stack)) return; showPane(pid, { push: true, ...opt }); };
+  // tautan #bagian di mana pun: pindah panel tanpa reload
+  document.addEventListener("click", ev => {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest('a[href^="#"]'); if (!a) return;
+    let id = a.getAttribute("href").slice(1); id = ALIAS[id] ?? id;
+    if (!paneTab.has(id)) return;
+    ev.preventDefault();
+    showPane(id, { push: true });
+  });
+  // tinggi bar atas dipakai elemen lengket di bawahnya
+  const setNavH = () => document.documentElement.style.setProperty("--navh", topbar.offsetHeight + "px");
+  new ResizeObserver(setNavH).observe(topbar); setNavH();
 
   // ---- lifespan chart
   const ERAS = [
@@ -371,6 +418,8 @@
   const jumpTo = (id, instant = false) => {
     const it = items.find(i => i.id === id);
     if (it && it.personal && !state.personal) return;
+    if (curPane !== "linimasa") instant = true; // pindah dari tab lain: langsung sampai, seperti pindah halaman
+    goPane("linimasa", { scroll: false });
     if (it && !passes(it)) resetFilters();
     if (state.q) { state.q = ""; $("#q").value = ""; syncChips(); }
     renderList();
@@ -420,6 +469,7 @@
     }
     filtersEl.querySelector('[data-v="pribadi"]').hidden = !state.personal;
     $("#reset").hidden = !active && !state.q && !state.col;
+    const fc = $("#fcount"); fc.hidden = !active; fc.textContent = active;
     const cc = $("#colchip");
     cc.hidden = !state.col;
     if (state.col) cc.innerHTML = `Koleksi: <b>${esc(state.col.title)}</b> <button type="button" class="x" aria-label="Lepas koleksi">×</button>`;
@@ -433,6 +483,10 @@
     else if (full) state.f[g.key] = new Set([v]);
     else { sel.has(v) ? sel.delete(v) : sel.add(v); if (!sel.size) state.f[g.key] = allOf(g); }
     syncChips(); renderList();
+  });
+  $("#ftoggle").addEventListener("click", () => {
+    const p = $("#fpanel"), open = p.hidden;
+    p.hidden = !open; $("#ftoggle").setAttribute("aria-expanded", open);
   });
   $("#colchip").addEventListener("click", ev => { if (ev.target.closest(".x")) { state.col = null; syncChips(); renderList(); } });
   $("#reset").addEventListener("click", () => { state.q = ""; $("#q").value = ""; resetFilters(); renderList(); });
@@ -1016,13 +1070,21 @@
     if (sheet.hidden) return;
     sheet.hidden = true; sheet.innerHTML = "";
     if (reel.hidden) document.body.classList.remove("lock");
-    if (location.hash.startsWith("#tokoh-")) history.pushState(null, "", location.pathname + location.search);
+    if (location.hash.startsWith("#tokoh-")) history.pushState(null, "", location.pathname + location.search + paneHash());
   };
   const fromHash = () => {
-    let h = ""; try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch { return; }
+    let h = ""; try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch { h = ""; }
+    const pid = ALIAS[h] ?? h;
+    if (paneTab.has(pid)) {
+      if (!sheet.hidden) { sheet.hidden = true; sheet.innerHTML = ""; if (reel.hidden) document.body.classList.remove("lock"); }
+      const t = paneTab.get(pid);
+      if (curTab !== t || (t.stack ? pid !== t.panes[0][0] : pid !== curPane)) showPane(pid);
+      return;
+    }
+    if (!curTab) showPane("top", { scroll: false });
     if (h.startsWith("kejadian-")) {
       const it = byKey.get(h.slice(9));
-      if (it) { if (it.personal && !state.personal) return; setTimeout(() => { jumpTo(it.id, true); const el = document.getElementById(it.id); if (el) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2200); } }, 60); }
+      if (it) { if (it.personal && !state.personal) return; showPane("linimasa", { scroll: false }); setTimeout(() => { jumpTo(it.id, true); const el = document.getElementById(it.id); if (el) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2200); } }, 60); }
       return;
     }
     if (!h.startsWith("tokoh-")) { if (!sheet.hidden) { sheet.hidden = true; sheet.innerHTML = ""; if (reel.hidden) document.body.classList.remove("lock"); } return; }
@@ -1535,7 +1597,8 @@
     for (const g of GROUPS) state.f[g.key] = allOf(g);
     state.q = ""; $("#q").value = "";
     state.col = c; syncChips(); renderList();
-    $("#linimasa").scrollIntoView({ behavior: "smooth" });
+    goPane("linimasa", { scroll: false });
+    $("#linimasa").scrollIntoView({ behavior: "auto" });
   });
 
   // ---- map (Leaflet, loaded only when the section comes near)
@@ -1583,6 +1646,7 @@
     drawMap(); zoomCls();
   };
   hooks.push(drawMap);
+  addEventListener("tl:pane", e => { if (e.detail === "peta" && map) requestAnimationFrame(() => map.invalidateSize()); });
   mapEl.addEventListener("click", ev => { const g = ev.target.closest("[data-goto]"); if (g) jumpTo(g.dataset.goto); });
   new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { initMap(); o.disconnect(); } }, { rootMargin: "400px" }).observe(mapEl);
 
@@ -1621,7 +1685,8 @@
   const searchTerm = i => {
     const g = GL[i]; if (!g || !g.alias.length) return;
     const q = $("#q"); q.value = g.alias[0]; q.dispatchEvent(new Event("input", { bubbles: true }));
-    $("#linimasa").scrollIntoView({ behavior: "smooth" });
+    goPane("linimasa", { scroll: false });
+    $("#linimasa").scrollIntoView({ behavior: "auto" });
   };
   // popover arti istilah: ketuk kata bergaris titik di mana saja
   const gpop = document.createElement("div");
@@ -1655,6 +1720,7 @@
     const lov = $("#lesson"); if (lov && !lov.hidden) lov.querySelector('[data-le="close"]')?.click();
     if (s) return searchTerm(+s.dataset.gsearch);
     $("#gq").value = ""; renderGlossAll();
+    goPane("kamus", { scroll: false });
     const el = document.getElementById("istilah-" + k.dataset.gkamus);
     if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); }
   }, true);
@@ -1817,11 +1883,12 @@
       qGrid.innerHTML = list.map(q => `<figure class="kqcard"><div class="qtags">${q.tags.map(t => `<span class="qtag">${esc(tagName[t] || t)}</span>`).join("")}</div>${body(q, false)}</figure>`).join("");
     };
     $("#qtcount").textContent = `${QT.length} kutipan · ${new Set(QT.map(q => q.by)).size} tokoh`;
-    $("#kutipan").addEventListener("click", ev => {
+    const onQ = ev => {
       const t = ev.target.closest("[data-qtag]"); if (t) { tag = t.dataset.qtag; drawGrid(); return; }
       if (ev.target.closest("[data-qnext]")) { let n; do n = Math.floor(Math.random() * QT.length); while (QT.length > 1 && n === heroI); heroI = n; heroDay = false; drawHero(); return; }
       const c = ev.target.closest("[data-qcopy]"); if (c) { const q = QT[+c.dataset.qcopy]; if (q) copyText(plain(q), "Kutipan disalin"); }
-    });
+    };
+    $("#kutipan").addEventListener("click", onQ); qHero.addEventListener("click", onQ);
     drawHero(); drawGrid();
   }
   window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast };

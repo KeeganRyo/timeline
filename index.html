@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Random Timeline</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7M2f5PCqFJxundeY2Vn4D0/VxbLa0C6i6tN4CUwb4rE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -36,39 +36,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=44">
+<link rel="stylesheet" href="styles.css?v=45">
 </head>
 <body>
 
-<header class="topbar">
+<div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="topbar" id="topbar">
   <div class="tbrow">
-    <a class="logo" href="#top" aria-label="Ke atas"><i></i></a>
-    <a class="bname" href="#top">Random Timeline<sup>&reg;</sup></a>
+    <a class="brand" href="#beranda" aria-label="Random Timeline, ke beranda"><span class="logo"><i></i></span><span class="bname">Random Timeline</span></a>
+    <nav class="tabbar" id="tabbar" aria-label="Menu utama"></nav>
     <div class="tbact">
+      <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di linimasa" title="Cari"><i data-ic="search"></i></button>
+      <a class="ibtn" id="tbsaved" href="#simpan" aria-label="Simpananku" title="Simpananku"><i data-ic="bookmark"></i></a>
       <button class="ibtn tbtheme" id="tbtheme" type="button" aria-label="Ganti ke mode gelap" title="Mode gelap"><i data-ic="moon" class="i-moon"></i><i data-ic="sun" class="i-sun"></i></button>
-      <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di linimasa"><i data-ic="search"></i></button>
       <button class="pill flame" id="tbstory" type="button"><i data-ic="play"></i>Mode cerita</button>
     </div>
   </div>
+  <div class="subnav" id="subnav" hidden></div>
 </header>
-<nav class="nav" id="nav" aria-label="Bagian">
-  <div class="navin">
-    <a href="#belajar">Belajar</a>
-    <a href="#hari-ini">Hari ini</a>
-    <a href="#kamus">Dasar &amp; kamus</a>
-    <a href="#kutipan">Kutipan</a>
-    <a href="#koleksi">Koleksi</a>
-    <a href="#hitung">Dulu vs sekarang</a>
-    <a href="#analisis">Analisis</a>
-    <a href="#rentang">Rentang hidup</a>
-    <a href="#linimasa">Linimasa</a>
-    <a href="#peta">Peta</a>
-    <a href="#silsilah">Silsilah</a>
-    <a href="#guru">Guru &amp; murid</a>
-    <a href="#kuis">Kuis</a>
-    <a href="#simpan">Simpananku</a>
-  </div>
-</nav>
 
 <section class="band hero" id="top" aria-labelledby="hero-h">
   <div class="wrap">
@@ -88,6 +73,26 @@
       </div>
       <p class="hbig" aria-hidden="true">TIMELINE</p>
     </div>
+  </div>
+</section>
+
+<section class="band shortcuts" id="pintasan" aria-labelledby="sc-h">
+  <div class="wrap">
+    <h2 class="sec sm" id="sc-h">Mau ngapain hari ini?</h2>
+    <div class="scgrid">
+      <a class="sc" href="#belajar"><span class="scic"><i data-ic="graduation-cap"></i></span><b>Lanjut belajar</b><small>Pelajaran 3 menit</small></a>
+      <a class="sc" href="#linimasa"><span class="scic"><i data-ic="git-commit-vertical"></i></span><b>Linimasa</b><small>Kejadian dari masa ke masa</small></a>
+      <a class="sc" href="#hitung"><span class="scic"><i data-ic="calculator"></i></span><b>Dulu vs sekarang</b><small>Hitung nilai uang</small></a>
+      <a class="sc" href="#kamus"><span class="scic"><i data-ic="book-open"></i></span><b>Kamus istilah</b><small>Arti kata ekonomi</small></a>
+      <a class="sc" href="#kutipan"><span class="scic"><i data-ic="quote"></i></span><b>Kutipan</b><small>Kata investor &amp; pengusaha</small></a>
+      <a class="sc" href="#peta"><span class="scic"><i data-ic="map"></i></span><b>Peta</b><small>Di mana semuanya terjadi</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="band qday" id="kutipan-hari-ini" aria-label="Kutipan hari ini">
+  <div class="wrap">
+    <figure class="qhero" id="qhero" aria-live="polite"></figure>
   </div>
 </section>
 
@@ -145,7 +150,6 @@
       <p class="dsub" id="qtcount"></p>
     </div>
     <p class="intro">Kata-kata investor, pengusaha, dan pemikir tentang kerja keras, uang, dan hidup. Setiap kutipan dicantumkan sumbernya, plus teks aslinya kalau diterjemahkan.</p>
-    <figure class="qhero" id="qhero" aria-live="polite"></figure>
     <div class="qchips" id="qchips" role="group" aria-label="Pilih tema kutipan"></div>
     <div class="qgrid" id="qgrid"></div>
   </div>
@@ -243,14 +247,17 @@
           <input id="q" type="search" placeholder="Cari tokoh, kejadian, atau fakta" autocomplete="off">
         </label>
         <div class="toggles">
-          <label class="switch"><input id="personal" type="checkbox"><span>Catatan pribadi</span></label>
+          <button id="ftoggle" class="btn" type="button" aria-expanded="false" aria-controls="fpanel"><i data-ic="sliders-horizontal"></i>Filter<span class="fcount" id="fcount" hidden></span></button>
           <button id="order" class="btn" type="button">Terlama dulu</button>
           <button id="storybtn" class="btn dark" type="button"><i data-ic="play"></i>Mode cerita</button>
           <button id="reset" class="btn link" type="button" hidden><i data-ic="x"></i>Hapus filter</button>
         </div>
       </div>
       <p class="colchip" id="colchip" hidden></p>
-      <div class="filters" id="filters"></div>
+      <div class="fpanel" id="fpanel" hidden>
+        <label class="switch"><input id="personal" type="checkbox"><span>Tampilkan catatan pribadi</span></label>
+        <div class="filters" id="filters"></div>
+      </div>
     </div>
     <p class="count" id="count"></p>
     <div class="story">
@@ -327,24 +334,29 @@
 
 <footer class="band foot">
   <div class="wrap">
-    <p>Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek; filter "Cek fakta" menampilkan mana yang sudah dan belum. Peta: &copy; OpenStreetMap, CARTO; Leaflet.</p>
-    <p>Untuk menambah atau mengoreksi kejadian, ubah <code>data.js</code>. Foto dari Wikimedia Commons dan kiriman pemilik situs (folder <code>images/own</code>); tokoh tanpa foto ditampilkan dengan inisial.</p>
-    <p>Ikon: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (lisensi ISC). Font: Plus Jakarta Sans dan Inter.</p>
-    <details class="credits"><summary>Kredit foto</summary><ul id="credits"></ul></details>
+    <details class="fabout">
+      <summary><span class="logo sm"><i></i></span><span><b>Random Timeline</b><small>Tentang, sumber, dan kredit</small></span><i data-ic="chevron-down" class="fchev"></i></summary>
+      <div class="fbody">
+        <p>Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek; filter "Cek fakta" menampilkan mana yang sudah dan belum. Peta: &copy; OpenStreetMap, CARTO; Leaflet.</p>
+        <p>Untuk menambah atau mengoreksi kejadian, ubah <code>data.js</code>. Foto dari Wikimedia Commons dan kiriman pemilik situs (folder <code>images/own</code>); tokoh tanpa foto ditampilkan dengan inisial.</p>
+        <p>Ikon: <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a> (lisensi ISC). Font: Plus Jakarta Sans dan Inter.</p>
+        <details class="credits"><summary>Kredit foto</summary><ul id="credits"></ul></details>
+      </div>
+    </details>
   </div>
 </footer>
 
-<script src="icons.js?v=44"></script>
-<script src="data.js?v=44"></script>
-<script src="learn.js?v=44"></script>
-<script src="explain.js?v=44"></script>
-<script src="quotes.js?v=44"></script>
-<script src="images/manifest.js?v=44"></script>
-<script src="notion-data.js?v=44"></script>
+<script src="icons.js?v=45"></script>
+<script src="data.js?v=45"></script>
+<script src="learn.js?v=45"></script>
+<script src="explain.js?v=45"></script>
+<script src="quotes.js?v=45"></script>
+<script src="images/manifest.js?v=45"></script>
+<script src="notion-data.js?v=45"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="series.js?v=44"></script>
-<script src="app.js?v=44"></script>
-<script src="charts.js?v=44"></script>
-<script src="sw-register.js?v=44"></script>
+<script src="series.js?v=45"></script>
+<script src="app.js?v=45"></script>
+<script src="charts.js?v=45"></script>
+<script src="sw-register.js?v=45"></script>
 </body>
 </html>
