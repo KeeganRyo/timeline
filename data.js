@@ -758,6 +758,280 @@ window.TIMELINE = {
         "Sempat menjadi pengawas keuangan Prancis pada 1720 sebelum gelembungnya pecah.",
         "Meninggal dalam keadaan miskin di Venesia."
       ]
+    },
+    {
+      name: "Benjamin Graham", region: "amerika", field: "bisnis",
+      context: "Lahir di London, besar di New York dalam keluarga yang jatuh miskin. Setelah nyaris bangkrut dalam Crash 1929, ia merumuskan cara berinvestasi yang hati-hati: hitung nilai sebenarnya sebuah perusahaan, lalu beli hanya jika harganya jauh di bawah itu.",
+      born: "1894-05-09", died: "1976-09-21", sources: ["https://en.wikipedia.org/wiki/Benjamin_Graham"],
+      facts: [
+        "Disebut 'bapak investasi nilai'; menulis Security Analysis (1934) dan The Intelligent Investor (1949).",
+        "Mengajar di Columbia Business School selama hampir 30 tahun; murid paling terkenalnya Warren Buffett.",
+        "Memperkenalkan 'Mr. Market', perumpamaan pasar sebagai rekan bisnis yang suasana hatinya naik-turun setiap hari.",
+        "Dananya, Graham-Newman, rugi sekitar 70 persen pada 1929–1932 sebelum bangkit lagi."
+      ],
+      death: [
+        "Wafat di Prancis pada usia 82 tahun; ia menghabiskan masa tua menerjemahkan sastra dan menulis memoar."
+      ]
+    },
+    {
+      name: "Warren Buffett", region: "amerika", field: "bisnis",
+      context: "Anak pialang saham dan anggota Kongres dari Omaha. Setelah membaca buku Benjamin Graham pada usia 19 tahun, ia mengejar Graham ke Columbia, lalu memakai ajarannya untuk mengubah pabrik tekstil Berkshire Hathaway menjadi salah satu perusahaan terbesar dunia.",
+      born: "1930-08-30", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett"],
+      facts: [
+        "Membeli saham pertamanya pada usia 11 tahun.",
+        "Berkshire Hathaway di bawahnya tumbuh rata-rata sekitar 20 persen per tahun selama hampir 60 tahun.",
+        "Masih tinggal di rumah Omaha yang dibelinya pada 1958 seharga 31.500 dolar.",
+        "Berjanji menyumbangkan lebih dari 99 persen kekayaannya; pensiun sebagai CEO akhir 2025 dan mundur dari kursi ketua pada September 2026."
+      ]
+    },
+    {
+      name: "Charlie Munger", region: "amerika", field: "bisnis",
+      context: "Pengacara asal Omaha yang menjadi tangan kanan Buffett selama 60 tahun. Dialah yang menggeser Buffett dari mencari saham 'murah' ke membeli bisnis hebat dengan harga wajar.",
+      born: "1924-01-01", died: "2023-11-28", sources: ["https://en.wikipedia.org/wiki/Charlie_Munger"],
+      facts: [
+        "Pernah bekerja di toko kelontong kakek Buffett saat remaja, jauh sebelum keduanya bertemu.",
+        "Wakil ketua Berkshire Hathaway sejak 1978.",
+        "Terkenal dengan 'model mental': meminjam cara berpikir dari banyak ilmu untuk mengambil keputusan.",
+        "Menjadi investor dan mentor Li Lu, yang lalu mengenalkannya pada BYD."
+      ],
+      death: [
+        "Wafat sekitar sebulan sebelum ulang tahun ke-100."
+      ]
+    },
+    {
+      name: "Philip Fisher", region: "amerika", field: "bisnis",
+      context: "Pengelola dana dari San Francisco yang mencari perusahaan bertumbuh dengan manajemen hebat, lalu menyimpannya puluhan tahun. Ia melengkapi Graham: bukan hanya murah, tapi juga bagus.",
+      born: "1907-09-08", died: "2004-03-11", sources: ["https://en.wikipedia.org/wiki/Philip_Arthur_Fisher"],
+      facts: [
+        "Menulis Common Stocks and Uncommon Profits (1958).",
+        "Membeli saham Motorola pada 1955 dan menyimpannya sampai wafat.",
+        "Buffett pernah menyebut dirinya '85 persen Graham, 15 persen Fisher'.",
+        "Putranya, Ken Fisher, mendirikan Fisher Investments."
+      ]
+    },
+    {
+      name: "Walter Schloss", region: "amerika", field: "bisnis",
+      context: "Mulai bekerja di Wall Street pada usia 18 tahun sebagai pesuruh, lalu ikut kelas malam Benjamin Graham. Ia menjalankan dana kecilnya sendiri selama hampir 50 tahun dengan cara Graham yang paling murni.",
+      born: "1916-08-28", died: "2012-02-19", sources: ["https://en.wikipedia.org/wiki/Walter_Schloss"],
+      facts: [
+        "Bekerja di Graham-Newman bersama Buffett pada 1950-an.",
+        "Dananya tumbuh sekitar 15 persen setahun setelah biaya selama hampir 50 tahun, jauh di atas pasar.",
+        "Buffett menulis tentangnya dalam esai terkenal 'The Superinvestors of Graham-and-Doddsville' (1984).",
+        "Kantornya hanya satu ruangan kecil, tanpa analis dan tanpa komputer canggih."
+      ]
+    },
+    {
+      name: "John Templeton", region: "amerika", field: "bisnis",
+      context: "Anak kota kecil di Tennessee yang menjadi pelopor investasi global. Prinsipnya: beli saat orang lain paling pesimis.",
+      born: "1912-11-29", died: "2008-07-08", sources: ["https://en.wikipedia.org/wiki/John_Templeton"],
+      facts: [
+        "Mendirikan Templeton Growth Fund pada 1954 dan menjadi salah satu orang Amerika pertama yang berinvestasi besar di Jepang.",
+        "Melepas kewarganegaraan Amerika dan tinggal di Bahama.",
+        "Diberi gelar bangsawan oleh Ratu Elizabeth II pada 1987 atas kegiatan filantropinya.",
+        "Merekrut Mark Mobius untuk membuka dana pasar berkembang."
+      ]
+    },
+    {
+      name: "Mark Mobius", region: "asia", field: "bisnis",
+      context: "Dijuluki 'bapak pasar berkembang'. Ia keliling dunia, termasuk berkali-kali ke Indonesia, mencari perusahaan di negara yang dianggap terlalu berisiko oleh investor Barat.",
+      born: "1936-08-17", died: "2026-04-15", sources: ["https://en.wikipedia.org/wiki/Mark_Mobius", "https://www.bloomberg.com/news/articles/2026-04-15/mark-mobius-tireless-explorer-of-emerging-markets-dies-at-89"],
+      facts: [
+        "Dipilih John Templeton pada 1987 untuk memimpin Templeton Emerging Markets Fund.",
+        "Dana yang dikelola timnya sempat mencapai puluhan miliar dolar di puluhan negara.",
+        "Mendirikan Mobius Capital Partners pada 2018 setelah keluar dari Franklin Templeton.",
+        "Terkenal dengan kepala plontosnya dan kebiasaan tinggal di hotel di berbagai negara."
+      ],
+      death: [
+        "Wafat di Singapura pada usia 89 tahun."
+      ]
+    },
+    {
+      name: "John Bogle", region: "amerika", field: "bisnis",
+      context: "Pendiri Vanguard yang menciptakan reksa dana indeks untuk orang biasa. Gagasannya sederhana: kebanyakan pengelola dana kalah dari pasar setelah biaya, jadi beli saja seluruh pasar dengan biaya serendah mungkin.",
+      born: "1929-05-08", died: "2019-01-16", sources: ["https://en.wikipedia.org/wiki/John_C._Bogle"],
+      facts: [
+        "Skripsinya di Princeton (1951) tentang reksa dana membuatnya direkrut Walter Morgan, pendiri Wellington Fund.",
+        "Mendirikan Vanguard pada 1975 dengan bentuk unik: perusahaannya dimiliki para nasabah reksa dananya.",
+        "Reksa dana indeks pertamanya diejek sebagai 'kebodohan Bogle'.",
+        "Buffett menyebutnya orang yang paling banyak berjasa bagi investor kecil Amerika."
+      ]
+    },
+    {
+      name: "Peter Lynch", region: "amerika", field: "bisnis",
+      context: "Kehilangan ayahnya pada usia 10 tahun, ia menjadi caddy golf di klub tempat para petinggi Fidelity bermain. Dari situ ia masuk Fidelity dan menjadi pengelola reksa dana paling sukses di masanya.",
+      born: "1944-01-19", sources: ["https://en.wikipedia.org/wiki/Peter_Lynch"],
+      facts: [
+        "Mengelola Fidelity Magellan 1977–1990 dengan imbal hasil rata-rata sekitar 29 persen per tahun.",
+        "Aset Magellan tumbuh dari sekitar 18 juta menjadi 14 miliar dolar.",
+        "Prinsipnya 'beli yang kamu kenal': ide saham bisa datang dari pusat belanja atau dapur sendiri.",
+        "Menulis One Up on Wall Street (1989)."
+      ]
+    },
+    {
+      name: "George Soros", region: "amerika", field: "bisnis",
+      context: "Anak keluarga Yahudi yang selamat dari pendudukan Nazi di Budapest dengan identitas palsu. Belajar filsafat di London di bawah Karl Popper, lalu menjadi spekulan mata uang paling terkenal di dunia.",
+      born: "1930-08-12", sources: ["https://en.wikipedia.org/wiki/George_Soros"],
+      facts: [
+        "Mendirikan Quantum Fund bersama Jim Rogers.",
+        "Dikenal sebagai 'orang yang mengalahkan Bank of England' pada Black Wednesday 1992.",
+        "Teorinya, 'refleksivitas': harga pasar tidak hanya mencerminkan keadaan, tapi juga mengubah keadaan itu.",
+        "Menyumbangkan lebih dari 30 miliar dolar ke Open Society Foundations."
+      ]
+    },
+    {
+      name: "Stanley Druckenmiller", region: "amerika", field: "bisnis",
+      context: "Putus sekolah doktoral ekonomi untuk bekerja di bank Pittsburgh. Ia mengelola Quantum Fund milik Soros dan dialah yang merancang taruhan melawan pound pada 1992.",
+      born: "1953-06-14", sources: ["https://en.wikipedia.org/wiki/Stanley_Druckenmiller"],
+      facts: [
+        "Mendirikan Duquesne Capital pada 1981; tak pernah mencatat tahun rugi selama sekitar 30 tahun.",
+        "Mengelola Quantum Fund 1988–2000.",
+        "Scott Bessent, kelak Menteri Keuangan Amerika, adalah anak didiknya.",
+        "Menutup dana untuk investor luar pada 2010 dan kini hanya mengelola uang keluarganya."
+      ]
+    },
+    {
+      name: "Jim Rogers", region: "amerika", field: "bisnis",
+      context: "Besar di Alabama, kuliah di Yale dan Oxford. Rekan Soros di awal Quantum Fund, lalu pensiun muda dan keliling dunia untuk mencari pasar baru, terutama komoditas.",
+      born: "1942-10-19", sources: ["https://en.wikipedia.org/wiki/Jim_Rogers"],
+      facts: [
+        "Quantum Fund naik sekitar 4.200 persen selama 10 tahun pertama.",
+        "Keliling dunia dengan sepeda motor (1990–1992) dan mobil (1999–2002), dua kali masuk Guinness World Records.",
+        "Pindah ke Singapura pada 2007 karena yakin abad ke-21 milik Asia.",
+        "Meluncurkan indeks komoditas Rogers International Commodity Index pada 1998."
+      ]
+    },
+    {
+      name: "Ray Dalio", region: "amerika", field: "bisnis",
+      context: "Anak pemain jazz dari Queens yang membeli saham pertamanya pada usia 12 tahun. Bridgewater, yang ia mulai dari apartemen dua kamar, menjadi hedge fund terbesar dunia.",
+      born: "1949-08-08", sources: ["https://en.wikipedia.org/wiki/Ray_Dalio"],
+      facts: [
+        "Mendirikan Bridgewater Associates pada 1975.",
+        "Menulis Principles (2017) tentang budaya 'transparansi radikal' di kantornya.",
+        "Strategi 'All Weather' miliknya dirancang agar tahan di semua keadaan ekonomi.",
+        "Diumumkan sebagai penasihat Danantara pada Maret 2025, lalu menjadi penasihat informal."
+      ]
+    },
+    {
+      name: "Jim Simons", region: "amerika", field: "bisnis",
+      context: "Ahli matematika dan mantan pemecah sandi untuk militer Amerika. Ia merekrut ilmuwan, bukan pialang, untuk mencari pola harga dengan komputer, dan mencatat rekor imbal hasil yang belum tertandingi.",
+      born: "1938-04-25", died: "2024-05-10", sources: ["https://en.wikipedia.org/wiki/Jim_Simons"],
+      facts: [
+        "Teori Chern–Simons yang ia kembangkan dipakai dalam fisika teoretis.",
+        "Medallion Fund milik Renaissance Technologies menghasilkan rata-rata sekitar 66 persen per tahun sebelum biaya (1988–2018).",
+        "Medallion ditutup untuk investor luar; hanya karyawan yang boleh menaruh uang.",
+        "Yayasannya mendanai riset matematika dan autisme."
+      ],
+      death: [
+        "Wafat di New York pada usia 86 tahun."
+      ]
+    },
+    {
+      name: "Julian Robertson", region: "amerika", field: "bisnis",
+      context: "Pialang asal North Carolina yang mendirikan Tiger Management dan melahirkan generasi pengelola dana yang dijuluki 'Tiger cubs'.",
+      born: "1932-06-25", died: "2022-08-23", sources: ["https://en.wikipedia.org/wiki/Julian_Robertson"],
+      facts: [
+        "Mendirikan Tiger pada 1980 dengan modal 8 juta dolar; puncaknya sekitar 22 miliar dolar.",
+        "Menutup Tiger pada 2000 karena menolak membeli saham teknologi yang ia anggap menggelembung.",
+        "Mendanai puluhan mantan anak buahnya; beberapa jadi pengelola dana terbesar dunia.",
+        "Salah satu anak didiknya, Bill Hwang, kelak memicu runtuhnya Archegos."
+      ],
+      death: [
+        "Wafat di New York pada usia 90 tahun."
+      ]
+    },
+    {
+      name: "Jesse Livermore", region: "amerika", field: "bisnis",
+      context: "Kabur dari pertanian ayahnya pada usia 14 tahun dan belajar membaca harga di papan kantor pialang Boston. Spekulan legendaris yang kaya dan bangkrut berkali-kali.",
+      born: "1877-07-26", died: "1940-11-28", sources: ["https://en.wikipedia.org/wiki/Jesse_Livermore"],
+      facts: [
+        "Dijuluki 'Boy Plunger' karena berani bertaruh besar sejak muda.",
+        "Untung sekitar 3 juta dolar saat Panik 1907 dan sekitar 100 juta dolar saat Crash 1929.",
+        "Bangkrut beberapa kali karena utang dan taruhan yang salah.",
+        "Kisahnya dalam Reminiscences of a Stock Operator (1923) masih dibaca para trader."
+      ],
+      death: [
+        "Bunuh diri di hotel Sherry-Netherland, New York, pada 1940."
+      ]
+    },
+    {
+      name: "John Maynard Keynes", region: "eropa", field: "ekonomi",
+      context: "Ekonom paling berpengaruh abad ke-20 dan juga investor yang mengelola dana King's College, Cambridge. Ia mengubah cara negara menghadapi resesi: saat swasta berhenti belanja, pemerintah harus turun tangan.",
+      born: "1883-06-05", died: "1946-04-21", sources: ["https://en.wikipedia.org/wiki/John_Maynard_Keynes"],
+      facts: [
+        "Mundur dari delegasi Inggris di Versailles karena menganggap tuntutan ganti rugi kepada Jerman terlalu berat.",
+        "Menulis The General Theory of Employment, Interest and Money (1936).",
+        "Memimpin delegasi Inggris di Konferensi Bretton Woods (1944).",
+        "Sebagai investor, ia beralih dari menebak arah pasar ke membeli sedikit perusahaan bagus dan menyimpannya lama, cara yang mirip Buffett."
+      ],
+      death: [
+        "Wafat karena serangan jantung, dua tahun setelah Bretton Woods."
+      ]
+    },
+    {
+      name: "Howard Marks", region: "amerika", field: "bisnis",
+      context: "Pendiri Oaktree Capital yang terkenal lewat memo-memo panjang kepada nasabahnya tentang risiko dan siklus pasar.",
+      born: "1946-04-23", sources: ["https://en.wikipedia.org/wiki/Howard_Marks_(investor)"],
+      facts: [
+        "Mendirikan Oaktree Capital Management pada 1995, spesialis utang perusahaan bermasalah.",
+        "Buffett bilang memo Marks adalah surat pertama yang ia buka.",
+        "Memo 'bubble.com' (Januari 2000) memperingatkan gelembung saham internet.",
+        "Menulis The Most Important Thing (2011)."
+      ]
+    },
+    {
+      name: "Michael Burry", region: "amerika", field: "bisnis",
+      context: "Dokter yang belajar investasi lewat blog dan buku Graham. Ia termasuk yang pertama melihat gelembung kredit perumahan Amerika dan bertaruh melawannya.",
+      born: "1971-06-19", sources: ["https://en.wikipedia.org/wiki/Michael_Burry"],
+      facts: [
+        "Kehilangan satu mata karena kanker saat balita.",
+        "Mendirikan Scion Capital pada 2000 dengan dana awal sebagian dari Joel Greenblatt.",
+        "Kisahnya diangkat dalam buku dan film The Big Short.",
+        "Menutup dana untuk investor luar pada 2025."
+      ]
+    },
+    {
+      name: "Li Lu", region: "asia", field: "bisnis",
+      context: "Salah satu pemimpin mahasiswa Tiananmen 1989 yang lari ke Amerika. Setelah mendengar ceramah Buffett di Columbia, ia menjadi investor nilai dan anak didik Charlie Munger.",
+      born: "1966-04-06", sources: ["https://en.wikipedia.org/wiki/Li_Lu"],
+      facts: [
+        "Selamat dari gempa Tangshan 1976 yang menewaskan ratusan ribu orang.",
+        "Meraih tiga gelar sekaligus di Columbia: sarjana ekonomi, hukum, dan MBA.",
+        "Mendirikan Himalaya Capital pada 1997; Munger menitipkan sebagian uang keluarganya di sana.",
+        "Mengenalkan BYD kepada Munger dan Buffett."
+      ]
+    },
+    {
+      name: "Scott Bessent", region: "amerika", field: "politik",
+      context: "Pengelola dana didikan Soros dan Druckenmiller yang ikut dalam taruhan melawan pound 1992 dan yen 2013. Pada 2025 ia menjadi Menteri Keuangan Amerika di bawah Donald Trump.",
+      born: "1962-08-21", sources: ["https://en.wikipedia.org/wiki/Scott_Bessent", "https://home.treasury.gov/about/general-information/officials/scott-bessent"],
+      facts: [
+        "Bekerja untuk Soros pada 1991–2000 dan kembali sebagai kepala investasi Soros Fund Management 2011–2015.",
+        "Mendirikan Key Square Group pada 2015.",
+        "Dilantik sebagai Menteri Keuangan ke-79 pada 28 Januari 2025.",
+        "Menjadi juru runding utama Amerika dalam perang tarif 2025."
+      ]
+    },
+    {
+      name: "Lo Kheng Hong", region: "indonesia", field: "bisnis",
+      context: "Dijuluki 'Warren Buffett Indonesia'. Ia bekerja sebagai pegawai bank sambil berinvestasi saham, lalu menjadi investor penuh dengan cara yang ia pelajari dari Buffett: beli perusahaan bagus saat harganya sedang dibuang orang.",
+      born: "1959-02-20", sources: ["https://www.cnnindonesia.com/ekonomi/20210503095355-92-637804/lo-kheng-hong-", "https://www.fortuneidn.com/market/profil-lo-kheng-hong-00-fykp7-sy26rg"],
+      facts: [
+        "Sempat bekerja sebagai pegawai tata usaha di bank, lalu keluar pada 1996 untuk fokus berinvestasi.",
+        "Membeli saham United Tractors di harga sekitar Rp250 saat krisis 1998, ketika perusahaannya rugi besar.",
+        "Memegang saham dalam jumlah besar di beberapa emiten, sehingga namanya muncul di daftar pemegang saham publik.",
+        "Sumber berbeda soal tempat lahirnya: Jakarta atau Pontianak."
+      ]
+    },
+    {
+      name: "H.O.S. Tjokroaminoto", region: "indonesia", field: "politik",
+      context: "Pemimpin Sarekat Islam, organisasi massa pertama yang besar di Hindia Belanda. Rumahnya di Surabaya menjadi 'sekolah' bagi pemuda yang kelak memimpin tiga aliran besar: nasionalis, komunis, dan Islam.",
+      born: "1882-08-16", died: "1934-12-17", sources: ["https://en.wikipedia.org/wiki/Oemar_Said_Tjokroaminoto"],
+      facts: [
+        "Dijuluki 'raja Jawa tanpa mahkota' oleh orang Belanda.",
+        "Rumah kosnya di Gang Peneleh, Surabaya, ditinggali Sukarno, Semaoen, Musso, dan Kartosoewirjo.",
+        "Sukarno menikahi putrinya, Siti Oetari, pada 1921.",
+        "Ditetapkan sebagai Pahlawan Nasional pada 1961."
+      ]
     }
   ],
 
@@ -1388,7 +1662,8 @@ window.TIMELINE = {
     },
     {
       title: "Danantara diluncurkan", region: "indonesia", field: "bisnis",
-      who: ["Prabowo Subianto"],
+      effects: [["Ray Dalio diumumkan sebagai penasihat Danantara", "Dana raksasa baru ini mencari nama besar dunia untuk meyakinkan investor."]],
+      who: ["Prabowo Subianto", "Ray Dalio"],
       context: "Presiden Prabowo ingin BUMN dikelola satu holding investasi agar dividennya bisa dipakai untuk proyek besar. Danantara meniru pola Temasek di Singapura dan mengelola aset ratusan miliar dolar.",
       date: "2025-02-24", sources: ["https://setkab.go.id/presiden-prabowo-luncurkan-danantara-wujud-komitmen-pengelolaan-investasi-berkelanjutan/"],
       facts: ["Presiden Prabowo meluncurkan Badan Pengelola Investasi Daya Anagata Nusantara di Istana, didampingi Jokowi dan SBY.", "Sovereign wealth fund yang menyatukan aset BUMN strategis; diatur PP Nomor 10 Tahun 2025."]
@@ -1682,6 +1957,7 @@ window.TIMELINE = {
     },
     {
       title: "Crash Wall Street dan awal Depresi Besar", region: "amerika", field: "ekonomi",
+      who: ["Jesse Livermore", "Benjamin Graham"],
       context: "Tahun 1920-an Amerika makmur, dan banyak orang membeli saham dengan uang pinjaman. Saat harga berbalik turun, penjualan paksa memicu kejatuhan beruntun, lalu kebijakan yang keliru mengubah crash menjadi depresi global.",
       date: "1929-10-29", sources: ["https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929", "https://en.wikipedia.org/wiki/Great_Depression"],
       note: "Black Tuesday",
@@ -1691,6 +1967,8 @@ window.TIMELINE = {
         "Depresi menjalar ke seluruh dunia lewat jatuhnya harga komoditas dan perang tarif seperti Smoot-Hawley (1930)."
       ],
       effects: [
+        ["Graham dan Dodd menerbitkan Security Analysis", "Nyaris bangkrut dalam crash, Graham merumuskan cara berinvestasi yang menomorsatukan keamanan."],
+        ["Keynes menerbitkan The General Theory", "Depresi yang tak kunjung pulih membuat Keynes menulis ulang teori ekonomi."],
         ["Roosevelt melarang warga menyimpan emas", "Kepanikan bank selama Depresi membuat warga menimbun emas, sehingga Roosevelt menariknya ke tangan negara."],
         ["Inggris keluar dari standar emas", "Depresi Besar dan krisis bank di Eropa menguras cadangan emas Inggris."],
         ["Malaise melanda Hindia Belanda", "Harga gula, karet, dan kopi dunia anjlok, ekspor koloni ikut runtuh."],
@@ -1723,6 +2001,7 @@ window.TIMELINE = {
     },
     {
       title: "Konferensi Bretton Woods", region: "dunia", field: "ekonomi",
+      who: ["John Maynard Keynes"],
       context: "Perang Dunia II hampir usai, dan para pemenang ingin mencegah terulangnya perang dagang dan devaluasi tahun 1930-an. Amerika, yang memegang sebagian besar emas dunia, menjadi pusat sistem baru itu.",
       date: "1944-07-01", end: "1944-07-22", sources: ["https://en.wikipedia.org/wiki/Bretton_Woods_system"],
       facts: [
@@ -1952,7 +2231,7 @@ window.TIMELINE = {
     },
     {
       title: "Black Monday", region: "amerika", field: "ekonomi",
-      effects: [["Gelembung ekonomi Jepang pecah", "Khawatir mengulang kejatuhan pasar, Bank of Japan menunda menaikkan bunga; gelembung saham dan tanah makin besar sebelum pecah."]],
+      effects: [["Buffett membeli saham Coca-Cola", "Harga saham yang jatuh setelah crash memberi Buffett kesempatan membeli merek terbaik dunia."], ["Gelembung ekonomi Jepang pecah", "Khawatir mengulang kejatuhan pasar, Bank of Japan menunda menaikkan bunga; gelembung saham dan tanah makin besar sebelum pecah."]],
       context: "Pasar saham naik tajam sejak 1982 di tengah kekhawatiran defisit dan bunga. Program perdagangan otomatis yang menjual saat harga turun mempercepat kejatuhan.",
       date: "1987-10-19", sources: ["https://en.wikipedia.org/wiki/Black_Monday_(1987)"],
       facts: [
@@ -1971,6 +2250,7 @@ window.TIMELINE = {
         "Jepang masuk 'dekade yang hilang'; bank-bank Jepang menarik kredit dari Asia, salah satu bahan bakar krisis 1997."
       ],
       effects: [
+        ["Berkshire membeli saham lima perusahaan dagang Jepang", "Tiga dekade setelah gelembung pecah, saham Jepang murah dan diabaikan, saat Buffett datang membeli."],
         ["Jepang mengakhiri suku bunga negatif", "Puluhan tahun deflasi setelah gelembung pecah membuat bunga Jepang ditahan di nol bahkan negatif."],
         ["Krisis Asia dimulai di Thailand", "Bank Jepang yang terluka mulai menarik pinjaman jangka pendek dari Asia Tenggara."]
       ]
@@ -2014,6 +2294,7 @@ window.TIMELINE = {
     },
     {
       title: "Krisis Asia dimulai di Thailand", region: "asia", field: "ekonomi",
+      who: ["George Soros"],
       context: "Ekonomi Asia Tenggara tumbuh pesat dengan utang dolar jangka pendek, sementara kurs dipatok dan pengawasan bank lemah. Ketika investor ragu, uang mengalir keluar serentak dan patokan kurs runtuh satu per satu.",
       date: "1997-07-02", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis"],
       facts: [
@@ -2022,6 +2303,7 @@ window.TIMELINE = {
         "Thailand, Indonesia, dan Korea Selatan akhirnya meminta bantuan IMF."
       ],
       effects: [
+        ["Mahathir menyalahkan Soros atas krisis", "Saat mata uang Asia berjatuhan, para pemimpin mencari kambing hitam."],
         ["Asia Pulp & Paper berhenti membayar utang", "Utang dolar APP membengkak saat rupiah ambruk."],
         ["Korea Selatan meminta bantuan IMF", "Investor menarik dana dari seluruh Asia, Korea kehabisan devisa."],
         ["Malaysia menolak IMF dan mematok ringgit", "Ringgit ikut anjlok, Mahathir memilih jalan sendiri."],
@@ -2040,6 +2322,7 @@ window.TIMELINE = {
         "Utang dolar swasta yang tidak dilindungi nilai, banyak milik konglomerat, membengkak berlipat-lipat."
       ],
       effects: [
+        ["Lo Kheng Hong memborong saham saat krisis 1998", "Rupiah yang ambruk menjatuhkan harga saham, saat investor nilai berburu barang murah."],
         ["Pecahan Rp100.000 pertama diterbitkan", "Rupiah yang ambruk memicu inflasi 77,6 persen pada 1998, sehingga pecahan terbesar perlu dinaikkan."],
         ["Soeharto melirik currency board", "Setelah rupiah mengambang dan terjun bebas, Soeharto mencari cara mematoknya kembali."],
         ["16 bank dilikuidasi", "Pemerintah meminta IMF turun tangan; syarat pertama adalah menutup bank-bank bermasalah."],
@@ -2121,7 +2404,7 @@ window.TIMELINE = {
     },
     {
       title: "Gelembung dot-com pecah", region: "amerika", field: "ekonomi",
-      effects: [["Lehman Brothers bangkrut", "The Fed memangkas bunga setelah dot-com pecah, ikut memicu gelembung perumahan."]],
+      effects: [["Tiger Management ditutup", "Robertson menolak ikut membeli saham internet, investornya kabur, dan ia menutup Tiger saat gelembung mulai pecah."], ["Lehman Brothers bangkrut", "The Fed memangkas bunga setelah dot-com pecah, ikut memicu gelembung perumahan."]],
       context: "Internet baru menyebar dan investor membayar mahal saham perusahaan yang bahkan belum untung. Bunga yang naik dan laba yang tak kunjung datang memecahkan gelembung itu.",
       date: "2000-03-10", sources: ["https://en.wikipedia.org/wiki/Dot-com_bubble"],
       note: "Nasdaq di puncak",
@@ -2159,6 +2442,8 @@ window.TIMELINE = {
         "Di Indonesia, saham-saham Grup Bakrie anjlok dan perdagangan Bursa Efek Indonesia dihentikan tiga hari pada Oktober 2008."
       ],
       effects: [
+        ["Buffett menanam 5 miliar dolar di Goldman Sachs", "Saat tak ada yang berani memberi pinjaman, Buffett datang membawa uang dengan syarat menguntungkan."],
+        ["Berkshire membeli saham BYD", "Di tengah krisis, Berkshire membeli saham pertumbuhan di Tiongkok yang sedang murah."],
         ["Bitcoin lahir", "Krisis dan dana talangan bank menjadi latar lahirnya uang digital tanpa bank."],
         ["Bank-bank Islandia runtuh", "Pasar kredit beku, bank Islandia yang hidup dari pinjaman jangka pendek tidak bisa membayar."],
         ["Bank Century diselamatkan", "Kepanikan krisis global jadi alasan pemerintah menyelamatkan bank kecil agar tidak menular."],
@@ -2302,6 +2587,7 @@ window.TIMELINE = {
     },
     {
       title: "Silicon Valley Bank runtuh", region: "amerika", field: "ekonomi",
+      effects: [["Credit Suisse diambil alih UBS", "Kepanikan bank Amerika menular ke bank Eropa yang sudah lemah."]],
       context: "SVB menampung dana startup yang melimpah saat bunga nol dan menanamkannya di obligasi jangka panjang. Saat bunga naik, nilai obligasi itu turun, nasabah panik, dan penarikan lewat aplikasi berlangsung sangat cepat.",
       date: "2023-03-10", sources: ["https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank"],
       facts: [
@@ -2321,6 +2607,7 @@ window.TIMELINE = {
     },
     {
       title: "Tarif 'Liberation Day' Trump", region: "amerika", field: "ekonomi",
+      who: ["Scott Bessent"],
       effects: [["Harga emas menembus 4.000 dolar", "Perang tarif menambah ketidakpastian; investor dan bank sentral lari ke emas."]],
       context: "Trump menganggap defisit dagang Amerika sebagai kerugian dan ingin memindahkan pabrik kembali ke Amerika. Tarif dihitung dari besarnya defisit dengan tiap negara, sehingga Indonesia yang surplus dagang dengan Amerika ikut terkena tinggi.",
       date: "2025-04-02", sources: ["https://en.wikipedia.org/wiki/Liberation_Day_tariffs"],
@@ -2911,6 +3198,7 @@ window.TIMELINE = {
     },
     {
       title: "Perjanjian Versailles", region: "eropa", field: "politik",
+      who: ["John Maynard Keynes"],
       date: "1919-06-28", sources: ["https://en.wikipedia.org/wiki/Treaty_of_Versailles"],
       context: "Pemenang perang ingin Jerman membayar seluruh kerugian. Ekonom John Maynard Keynes memperingatkan bahwa beban itu akan menghancurkan ekonomi Jerman dan memicu dendam.",
       facts: [
@@ -2918,6 +3206,7 @@ window.TIMELINE = {
         "Rasa dipermalukan atas perjanjian ini dimanfaatkan Hitler dalam propaganda Nazi."
       ],
       effects: [
+        ["Keynes menulis The Economic Consequences of the Peace", "Keynes mundur dari delegasi Inggris karena ganti rugi untuk Jerman dianggap mustahil dibayar."],
         ["Hiperinflasi Jerman", "Beban pampasan mendorong pemerintah Weimar mencetak uang."],
         ["Hitler menjadi Kanselir Jerman", "Dendam atas Versailles menjadi bahan bakar utama propaganda Nazi."]
       ]
@@ -2957,6 +3246,7 @@ window.TIMELINE = {
         "Belanda diduduki Jerman pada Mei 1940, sehingga Hindia Belanda terputus dari negeri induknya."
       ],
       effects: [
+        ["Templeton membeli semua saham di bawah 1 dolar", "Ketakutan perang menjatuhkan harga saham ke titik terendah, saat Templeton justru membeli."],
         ["Agresi Militer Belanda I", "Belanda yang hancur setelah diduduki Jerman sangat butuh devisa dari ekspor Hindia."],
         ["Jepang menduduki Hindia Belanda", "Dengan Belanda diduduki Jerman, Hindia nyaris sendirian menghadapi Jepang."],
         ["Konferensi Bretton Woods", "Sekutu merancang tatanan ekonomi pascaperang agar kekacauan 1930-an tak terulang."],
@@ -3273,6 +3563,7 @@ window.TIMELINE = {
         "Jerman bersatu kembali pada 3 Oktober 1990."
       ],
       effects: [
+        ["Black Wednesday: Soros mengalahkan Bank of England", "Biaya reunifikasi membuat Jerman menaikkan bunga, sehingga pound yang dipatok ke mark tertekan."],
         ["Runtuhnya Uni Soviet", "Lepasnya Eropa Timur mempercepat bubarnya Uni Soviet dua tahun kemudian."]
       ]
     },
@@ -4616,7 +4907,7 @@ window.TIMELINE = {
     {
       title: "Panik 1907 dan J. P. Morgan", region: "amerika", field: "ekonomi",
       date: "1907-10", sources: ["https://en.wikipedia.org/wiki/Panic_of_1907"],
-      who: ["J. P. Morgan"],
+      who: ["J. P. Morgan", "Jesse Livermore"],
       context: "Spekulasi gagal atas saham tembaga memicu rush ke bank dan trust di New York. Amerika belum punya bank sentral, sehingga bankir J. P. Morgan mengumpulkan para bankir di perpustakaannya dan tak membiarkan mereka pulang sebelum sepakat menalangi lembaga yang goyah.",
       facts: [
         "Bursa New York turun hampir 50 persen dari puncaknya setahun sebelumnya.",
@@ -4624,6 +4915,7 @@ window.TIMELINE = {
         "Krisis ini meyakinkan Kongres bahwa negara tak bisa bergantung pada satu bankir."
       ],
       effects: [
+        ["Jesse Livermore bertaruh turun saat Panik 1907", "Saat bank berguguran, spekulan muda melihat peluang bertaruh pada jatuhnya harga."],
         ["Bank sentral Amerika (The Fed) dibentuk", "Kongres membentuk Komisi Moneter Nasional; rapat rahasia di Pulau Jekyll (1910) merancang cikal bakal The Fed."]
       ]
     },
@@ -5845,10 +6137,579 @@ window.TIMELINE = {
         ["Venezuela mencoret lima nol", "Minyak hampir satu-satunya sumber dolar Venezuela; saat harganya ambruk, pemerintah menutup kekurangan dengan mencetak uang."],
         ["Pound Lebanon runtuh", "Arus dolar dari warga Lebanon di negara-negara Teluk menyusut setelah harga minyak jatuh, sehingga patokan pound makin sulit dijaga."]
       ]
+    },
+    {
+      title: "Tjokroaminoto memimpin Sarekat Islam", region: "indonesia", field: "politik",
+      date: "1912", sources: ["https://en.wikipedia.org/wiki/Sarekat_Islam", "https://en.wikipedia.org/wiki/Oemar_Said_Tjokroaminoto"],
+      who: ["H.O.S. Tjokroaminoto"],
+      context: "Sarekat Dagang Islam lahir untuk melindungi pedagang batik pribumi dari saingan pedagang Tionghoa dan tekanan Belanda. Setelah Tjokroaminoto masuk dan memimpinnya, organisasi ini berubah menjadi gerakan massa politik pertama di Hindia, dengan ratusan ribu anggota.",
+      facts: [
+        "Anggotanya diperkirakan mencapai sekitar dua juta orang pada akhir 1910-an.",
+        "Pidato Tjokroaminoto dalam bahasa Melayu dan Jawa menarik rakyat kecil di kota dan desa.",
+        "Sarekat Islam kemudian pecah menjadi 'SI Putih' dan 'SI Merah' yang condong ke komunisme."
+      ],
+      effects: [
+        ["Sukarno indekos di rumah Tjokroaminoto", "Rumah pemimpin gerakan terbesar di Hindia menjadi tempat pemuda politik belajar langsung."]
+      ]
+    },
+    {
+      title: "Sukarno indekos di rumah Tjokroaminoto", region: "indonesia", field: "politik",
+      date: "1916", note: "sekitar 1916–1921", sources: ["https://en.wikipedia.org/wiki/Oemar_Said_Tjokroaminoto", "https://en.wikipedia.org/wiki/Sukarno"],
+      who: ["H.O.S. Tjokroaminoto", "Sukarno"],
+      context: "Saat bersekolah di HBS Surabaya, Sukarno yang berusia 15 tahun dititipkan di rumah Tjokroaminoto di Gang Peneleh. Di rumah yang sama tinggal pemuda lain yang kelak memilih jalan berbeda: Semaoen dan Musso ke komunisme, Kartosoewirjo ke negara Islam.",
+      facts: [
+        "Sukarno belajar berpidato dengan meniru Tjokroaminoto, konon sambil berlatih di depan cermin.",
+        "Ia menyebut Tjokroaminoto sebagai guru politik pertamanya.",
+        "Musso memimpin pemberontakan Madiun (1948) dan Kartosoewirjo memproklamasikan Negara Islam Indonesia (1949); keduanya ditumpas pemerintah yang dipimpin Sukarno."
+      ],
+      effects: [
+        ["Proklamasi Kemerdekaan Indonesia", "Dari rumah Peneleh, Sukarno membawa bekal berorganisasi dan berpidato yang membuatnya jadi pemimpin pergerakan."]
+      ]
+    },
+    {
+      title: "Jesse Livermore bertaruh turun saat Panik 1907", region: "amerika", field: "ekonomi",
+      date: "1907-10-24", sources: ["https://en.wikipedia.org/wiki/Jesse_Livermore", "https://en.wikipedia.org/wiki/Panic_of_1907"],
+      who: ["Jesse Livermore"],
+      context: "Saat bank-bank New York berguguran dan bunga pinjaman melonjak, spekulan berusia 30 tahun ini menjual kosong saham dalam jumlah besar. Menurut kisahnya sendiri, J. P. Morgan mengirim utusan memintanya berhenti agar pasar tidak runtuh total.",
+      facts: [
+        "Livermore mengaku untung sekitar 3 juta dolar dari kepanikan itu.",
+        "Ia lalu membeli kembali saham-saham di harga dasar, membantu menghentikan kejatuhan.",
+        "Kisahnya diceritakan dalam Reminiscences of a Stock Operator (1923)."
+      ]
+    },
+    {
+      title: "Keynes menulis The Economic Consequences of the Peace", region: "eropa", field: "ekonomi",
+      date: "1919-12", sources: ["https://en.wikipedia.org/wiki/The_Economic_Consequences_of_the_Peace"],
+      who: ["John Maynard Keynes"],
+      context: "Keynes mundur dari delegasi Inggris di Versailles karena menganggap ganti rugi yang dibebankan kepada Jerman mustahil dibayar. Buku yang ia tulis dalam dua bulan memperingatkan bahwa perdamaian yang menghukum akan memiskinkan Eropa dan memicu bencana baru.",
+      facts: [
+        "Buku ini laris dan membuat Keynes terkenal di seluruh dunia.",
+        "Ia menyebut perjanjian itu 'perdamaian Kartago', seperti Romawi menghancurkan Kartago.",
+        "Ramalannya dianggap terbukti oleh hiperinflasi Jerman dan naiknya Hitler."
+      ],
+      effects: [
+        ["Hiperinflasi Jerman", "Seperti diperingatkan Keynes, beban ganti rugi mendorong Jerman mencetak uang sampai nilainya hancur."]
+      ]
+    },
+    {
+      title: "Graham dan Dodd menerbitkan Security Analysis", region: "amerika", field: "ekonomi",
+      date: "1934", sources: ["https://en.wikipedia.org/wiki/Security_Analysis_(book)"],
+      who: ["Benjamin Graham"],
+      context: "Setelah Crash 1929 menghapus sebagian besar dana yang ia kelola, Benjamin Graham bersama koleganya di Columbia, David Dodd, menulis buku tentang cara menilai saham dan obligasi dari angka-angka perusahaan, bukan dari kabar dan suasana pasar.",
+      facts: [
+        "Buku ini dianggap kitab dasar 'investasi nilai'.",
+        "Konsep pentingnya: 'margin keamanan', yaitu membeli jauh di bawah nilai wajar agar tetap aman kalau hitungan meleset.",
+        "Masih dicetak ulang sampai sekarang; edisi keenam terbit 2008."
+      ],
+      effects: [
+        ["The Intelligent Investor terbit", "Graham menulis versi yang lebih ringan untuk investor biasa."]
+      ]
+    },
+    {
+      title: "Keynes menerbitkan The General Theory", region: "eropa", field: "ekonomi",
+      date: "1936-02-04", sources: ["https://en.wikipedia.org/wiki/The_General_Theory_of_Employment,_Interest_and_Money"],
+      who: ["John Maynard Keynes"],
+      context: "Di tengah Depresi Besar, ekonom lama berkata pasar akan pulih sendiri. Keynes menjawab: saat semua orang berhenti belanja, pengangguran bisa bertahan lama, dan pemerintah harus menambal dengan belanja sendiri meski harus berutang.",
+      facts: [
+        "Melahirkan cabang ilmu makroekonomi modern.",
+        "Kalimat terkenalnya: 'Dalam jangka panjang, kita semua mati' berasal dari buku lain (1923), tapi menggambarkan sikapnya.",
+        "Gagasannya dipakai banyak negara setelah Perang Dunia II dan lagi saat krisis 2008 dan pandemi."
+      ],
+      effects: [
+        ["Konferensi Bretton Woods", "Keynes membawa gagasannya untuk merancang tata keuangan dunia setelah perang."]
+      ]
+    },
+    {
+      title: "Templeton membeli semua saham di bawah 1 dolar", region: "amerika", field: "ekonomi",
+      date: "1939-09", sources: ["https://en.wikipedia.org/wiki/John_Templeton"],
+      who: ["John Templeton"],
+      context: "Saat Perang Dunia II pecah dan pasar ketakutan, John Templeton yang berusia 26 tahun meminjam 10.000 dolar dan membeli 100 lembar setiap saham di bursa New York yang harganya di bawah 1 dolar, sekitar 104 perusahaan, termasuk yang hampir bangkrut.",
+      facts: [
+        "Hanya beberapa perusahaan yang benar-benar bangkrut.",
+        "Dalam sekitar empat tahun nilainya naik berlipat, sekitar empat kali lipat.",
+        "Inilah contoh klasik prinsipnya: beli saat orang lain paling pesimis."
+      ]
+    },
+    {
+      title: "The Intelligent Investor terbit", region: "amerika", field: "ekonomi",
+      date: "1949", sources: ["https://en.wikipedia.org/wiki/The_Intelligent_Investor"],
+      who: ["Benjamin Graham"],
+      context: "Graham menulis panduan investasi untuk orang biasa. Ia memperkenalkan Mr. Market, rekan bisnis khayalan yang setiap hari menawarkan harga berbeda tergantung suasana hatinya: kadang terlalu senang, kadang terlalu takut.",
+      facts: [
+        "Warren Buffett membacanya pada usia 19 tahun dan menyebutnya buku investasi terbaik yang pernah ditulis.",
+        "Graham membedakan investor 'defensif' yang mencari aman dan investor 'giat' yang mau repot menganalisis.",
+        "Sudah terjual jutaan eksemplar dan diterjemahkan ke banyak bahasa, termasuk bahasa Indonesia."
+      ],
+      effects: [
+        ["Buffett belajar dari Graham di Columbia", "Setelah membaca buku ini, Buffett mendaftar ke Columbia hanya untuk diajar Graham."]
+      ]
+    },
+    {
+      title: "Buffett belajar dari Graham di Columbia", region: "amerika", field: "ekonomi",
+      date: "1950-09", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett", "https://en.wikipedia.org/wiki/Benjamin_Graham"],
+      who: ["Warren Buffett", "Benjamin Graham"],
+      context: "Ditolak Harvard, Buffett muda mendaftar ke Columbia setelah tahu Graham dan Dodd mengajar di sana. Ia satu-satunya mahasiswa yang mendapat nilai A+ di kelas Graham, lalu menawarkan diri bekerja gratis di firma Graham. Graham menolak, sebelum akhirnya menerimanya pada 1954.",
+      facts: [
+        "Buffett lulus dengan gelar master ekonomi pada 1951.",
+        "Bekerja di Graham-Newman pada 1954–1956, bersama Walter Schloss.",
+        "Ia menamai putranya Howard Graham Buffett untuk menghormati gurunya."
+      ],
+      effects: [
+        ["Buffett mendirikan Buffett Partnership", "Saat Graham pensiun dan menutup firmanya, Buffett pulang ke Omaha dan membuka dana sendiri dengan cara Graham."]
+      ]
+    },
+    {
+      title: "Buffett mendirikan Buffett Partnership", region: "amerika", field: "ekonomi",
+      date: "1956-05-01", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett"],
+      who: ["Warren Buffett"],
+      context: "Dengan modal 105.100 dolar dari keluarga dan kenalan, ditambah 100 dolar uangnya sendiri, Buffett yang berusia 25 tahun membuka kemitraan investasi di Omaha.",
+      facts: [
+        "Selama 13 tahun, kemitraan ini tumbuh rata-rata hampir 30 persen setahun, tanpa satu tahun pun rugi.",
+        "Ia mengambil bagian dari keuntungan di atas 6 persen, bukan biaya tetap.",
+        "Ditutup pada 1969 karena Buffett merasa pasar sudah terlalu mahal."
+      ],
+      effects: [
+        ["Buffett mengambil alih Berkshire Hathaway", "Salah satu saham murah yang dibeli kemitraan ini adalah pabrik tekstil Berkshire Hathaway."]
+      ]
+    },
+    {
+      title: "Fisher menerbitkan Common Stocks and Uncommon Profits", region: "amerika", field: "ekonomi",
+      date: "1958", sources: ["https://en.wikipedia.org/wiki/Common_Stocks_and_Uncommon_Profits"],
+      who: ["Philip Fisher"],
+      context: "Philip Fisher menulis cara menemukan perusahaan yang akan tumbuh lama: produk unggul, riset kuat, manajemen jujur. Ia menyarankan 'scuttlebutt', bertanya ke pelanggan, pemasok, dan pesaing, lalu menyimpan sahamnya bertahun-tahun.",
+      facts: [
+        "Buku ini memuat 15 pertanyaan untuk menilai perusahaan.",
+        "Fisher menganggap waktu terbaik menjual saham bagus adalah 'hampir tidak pernah'.",
+        "Menjadi buku investasi pertama yang masuk daftar terlaris New York Times."
+      ],
+      effects: [
+        ["Buffett membeli saham Coca-Cola", "Buffett menggabungkan disiplin harga Graham dengan cara Fisher memilih bisnis unggul untuk disimpan lama."]
+      ]
+    },
+    {
+      title: "Buffett bertemu Charlie Munger", region: "amerika", field: "ekonomi",
+      date: "1959", note: "musim panas 1959", sources: ["https://en.wikipedia.org/wiki/Charlie_Munger"],
+      who: ["Warren Buffett", "Charlie Munger"],
+      context: "Dua anak Omaha yang sama-sama sedang menapak karier dipertemukan teman dalam makan malam. Mereka langsung cocok dan menjadi mitra selama lebih dari 60 tahun.",
+      facts: [
+        "Munger saat itu pengacara di Los Angeles yang pulang ke Omaha untuk mengurus warisan ayahnya.",
+        "Buffett membujuk Munger bahwa berinvestasi lebih menguntungkan daripada menjadi pengacara.",
+        "Keduanya tak pernah menandatangani kontrak kemitraan."
+      ],
+      effects: [
+        ["Berkshire membeli See's Candies", "Munger meyakinkan Buffett bahwa bisnis hebat dengan harga wajar lebih baik daripada bisnis biasa dengan harga murah."]
+      ]
+    },
+    {
+      title: "Buffett mengambil alih Berkshire Hathaway", region: "amerika", field: "ekonomi",
+      date: "1965-05-10", sources: ["https://en.wikipedia.org/wiki/Berkshire_Hathaway"],
+      who: ["Warren Buffett"],
+      context: "Buffett mulai membeli saham pabrik tekstil Berkshire Hathaway karena harganya murah. Setelah merasa dicurangi pemiliknya dalam tawaran pembelian kembali saham, ia membeli cukup banyak saham untuk mengambil alih dan memecat sang pemilik.",
+      facts: [
+        "Buffett kemudian menyebut pembelian Berkshire 'kesalahan 200 miliar dolar' karena bisnis tekstilnya terus merugi.",
+        "Ia memakai kas Berkshire untuk membeli perusahaan asuransi, mulai dari National Indemnity (1967).",
+        "Uang premi asuransi yang belum dibayarkan ('float') menjadi modal investasi Berkshire."
+      ],
+      effects: [
+        ["Berkshire membeli See's Candies", "Berkshire jadi kendaraan Buffett untuk membeli perusahaan utuh, bukan hanya saham."]
+      ]
+    },
+    {
+      title: "Berkshire membeli See's Candies", region: "amerika", field: "ekonomi",
+      date: "1972-01-03", sources: ["https://en.wikipedia.org/wiki/See%27s_Candies"],
+      who: ["Warren Buffett", "Charlie Munger"],
+      context: "Berkshire membeli produsen cokelat California ini seharga 25 juta dolar, tiga kali nilai bukunya, harga yang 'mahal' menurut Graham. Munger yakin merek yang dicintai pelanggan bisa menaikkan harga tiap tahun tanpa kehilangan pembeli.",
+      facts: [
+        "See's menghasilkan laba sebelum pajak lebih dari 2 miliar dolar untuk Berkshire dalam beberapa dekade.",
+        "Buffett menyebutnya contoh bisnis ideal: butuh sedikit modal, tapi labanya terus mengalir.",
+        "Pelajaran dari See's membuat Berkshire berani membeli Coca-Cola."
+      ],
+      effects: [
+        ["Buffett membeli saham Coca-Cola", "Pengalaman See's mengajarkan nilai merek kuat yang bisa menaikkan harga."]
+      ]
+    },
+    {
+      title: "Soros dan Rogers mendirikan Quantum Fund", region: "amerika", field: "ekonomi",
+      date: "1973", note: "berawal sebagai Double Eagle Fund (1969)", sources: ["https://en.wikipedia.org/wiki/Quantum_Group_of_Funds", "https://en.wikipedia.org/wiki/Soros_Fund_Management"],
+      who: ["George Soros", "Jim Rogers"],
+      context: "George Soros dan Jim Rogers membangun dana yang bertaruh pada apa saja: saham, mata uang, obligasi, dan komoditas di seluruh dunia. Runtuhnya Bretton Woods membuat kurs bebas bergerak, dan itulah lahan baru mereka.",
+      facts: [
+        "Didaftarkan di Curaçao agar bebas dari banyak aturan Amerika.",
+        "Dalam satu dekade nilainya naik sekitar 4.200 persen.",
+        "Rogers keluar pada 1980 setelah berselisih soal ukuran dana."
+      ],
+      effects: [
+        ["Druckenmiller bergabung dengan Soros", "Ketika Soros sibuk dengan filantropi, ia mencari pengelola baru untuk Quantum."]
+      ]
+    },
+    {
+      title: "Ray Dalio mendirikan Bridgewater", region: "amerika", field: "ekonomi",
+      date: "1975", sources: ["https://en.wikipedia.org/wiki/Bridgewater_Associates"],
+      who: ["Ray Dalio"],
+      context: "Setelah dipecat dari pekerjaan di Wall Street, Dalio yang berusia 26 tahun membuka usaha nasihat investasi dari apartemen dua kamar di New York. Bridgewater kemudian menjadi hedge fund terbesar dunia, mengelola dana pensiun dan dana negara.",
+      facts: [
+        "Pada 1982 Dalio salah meramal depresi dan hampir bangkrut; ia sampai harus meminjam 4.000 dolar dari ayahnya.",
+        "Strategi 'Pure Alpha' dan 'All Weather' menjadi andalan Bridgewater.",
+        "Dalio mundur dari kendali Bridgewater pada 2022."
+      ],
+      effects: [
+        ["Ray Dalio diumumkan sebagai penasihat Danantara", "Pengalaman Bridgewater mengelola dana negara membuat Dalio dilirik pemerintah Indonesia."]
+      ]
+    },
+    {
+      title: "Bogle meluncurkan reksa dana indeks pertama", region: "amerika", field: "ekonomi",
+      date: "1976-08-31", sources: ["https://en.wikipedia.org/wiki/Vanguard_500_Index_Fund", "https://en.wikipedia.org/wiki/John_C._Bogle"],
+      who: ["John Bogle"],
+      context: "Vanguard menawarkan reksa dana yang membeli seluruh saham dalam indeks S&P 500, tanpa memilih-milih, dengan biaya sangat rendah. Para pesaing mengejeknya sebagai 'kebodohan Bogle' dan 'tidak Amerika'.",
+      facts: [
+        "Penawaran pertamanya hanya mengumpulkan sekitar 11 juta dolar dari target 150 juta.",
+        "Kini reksa dana indeks dan ETF mengelola puluhan triliun dolar dan menguasai lebih dari separuh dana saham di Amerika.",
+        "Biaya rendah membuat jutaan penabung biasa menyimpan lebih banyak hasil investasinya."
+      ],
+      effects: [
+        ["Buffett memenangi taruhan melawan hedge fund", "Buffett bertaruh bahwa reksa dana indeks murah ala Bogle akan mengalahkan hedge fund mahal."]
+      ]
+    },
+    {
+      title: "Julian Robertson mendirikan Tiger Management", region: "amerika", field: "ekonomi",
+      date: "1980-05", sources: ["https://en.wikipedia.org/wiki/Tiger_Management"],
+      who: ["Julian Robertson"],
+      context: "Dengan modal 8 juta dolar, Julian Robertson membuka hedge fund yang membeli saham perusahaan bagus dan menjual kosong saham perusahaan buruk. Tiger tumbuh menjadi salah satu dana terbesar dunia di akhir 1990-an.",
+      facts: [
+        "Imbal hasilnya rata-rata sekitar 30 persen per tahun sampai 1998.",
+        "Robertson merekrut anak muda pintar dan menguji mereka dengan pertanyaan tajam.",
+        "Lebih dari 30 mantan anak buahnya mendirikan dana sendiri dan dijuluki 'Tiger cubs'."
+      ],
+      effects: [
+        ["Tiger Management ditutup", "Strategi menilai saham dari labanya membuat Robertson menolak saham internet yang tak berlaba."],
+        ["Archegos runtuh", "Bill Hwang, salah satu 'Tiger cub', membangun Archegos dengan uang keluarga dan utang besar."]
+      ]
+    },
+    {
+      title: "Templeton merekrut Mark Mobius untuk pasar berkembang", region: "asia", field: "ekonomi",
+      date: "1987-02", sources: ["https://en.wikipedia.org/wiki/Mark_Mobius"],
+      who: ["John Templeton", "Mark Mobius"],
+      context: "John Templeton menunjuk Mark Mobius untuk mengelola salah satu dana pertama yang khusus membeli saham di negara berkembang. Saat itu banyak bursa di Asia, termasuk Jakarta, baru mulai dibuka untuk investor asing.",
+      facts: [
+        "Dana awalnya sekitar 100 juta dolar, ditanam di beberapa negara saja.",
+        "Mobius keliling pabrik dan kantor di Asia, Amerika Latin, dan Eropa Timur untuk menilai perusahaan langsung.",
+        "Indonesia membuka bursanya untuk pembelian saham oleh asing lewat deregulasi pasar modal 1987–1989."
+      ],
+      effects: [
+        ["Krisis Asia dimulai di Thailand", "Dana pasar berkembang seperti milik Mobius ikut membawa uang deras ke Asia Tenggara pada awal 1990-an, dan uang itu kabur saat krisis."]
+      ]
+    },
+    {
+      title: "Buffett membeli saham Coca-Cola", region: "amerika", field: "ekonomi",
+      date: "1988", note: "diumumkan Maret 1989", sources: ["https://en.wikipedia.org/wiki/Berkshire_Hathaway"],
+      who: ["Warren Buffett"],
+      context: "Setelah Black Monday menurunkan harga saham, Berkshire diam-diam membeli sekitar 6 persen saham Coca-Cola senilai sekitar 1 miliar dolar. Buffett menilai merek ini akan terus dijual di seluruh dunia selama puluhan tahun.",
+      facts: [
+        "Berkshire tidak menjual satu lembar pun sejak itu.",
+        "Dividen tahunan dari Coca-Cola kini lebih dari separuh nilai pembelian awalnya.",
+        "Buffett terkenal minum beberapa kaleng Coca-Cola setiap hari."
+      ]
+    },
+    {
+      title: "Druckenmiller bergabung dengan Soros", region: "amerika", field: "ekonomi",
+      date: "1988", sources: ["https://en.wikipedia.org/wiki/Stanley_Druckenmiller"],
+      who: ["Stanley Druckenmiller", "George Soros"],
+      context: "Soros merekrut Stanley Druckenmiller untuk mengelola Quantum Fund. Soros mengajarinya satu hal penting: kalau sangat yakin, jangan setengah hati, pasang taruhan besar.",
+      facts: [
+        "Druckenmiller mengelola Quantum sampai 2000.",
+        "Di bawahnya bekerja analis muda Scott Bessent.",
+        "Ia tetap menjalankan dana sendiri, Duquesne Capital, pada saat yang sama."
+      ],
+      effects: [
+        ["Black Wednesday: Soros mengalahkan Bank of England", "Duet Soros dan Druckenmiller memasang taruhan terbesar mereka melawan pound."]
+      ]
+    },
+    {
+      title: "Black Wednesday: Soros mengalahkan Bank of England", region: "eropa", field: "ekonomi",
+      date: "1992-09-16", sources: ["https://en.wikipedia.org/wiki/Black_Wednesday", "https://www.npr.org/2024/12/04/1216966368/george-soros-british-pound-bessent-johnson-druckenmiller"],
+      who: ["George Soros", "Stanley Druckenmiller", "Scott Bessent"],
+      context: "Inggris mematok pound ke mark Jerman dalam sistem kurs Eropa (ERM). Setelah reunifikasi, Jerman menaikkan bunga, sementara ekonomi Inggris lesu. Quantum Fund menjual pound sekitar 10 miliar dolar. Bank of England menaikkan bunga dua kali dalam sehari dan membakar cadangan, tapi menyerah malam itu.",
+      facts: [
+        "Soros diperkirakan untung sekitar 1 miliar dolar dalam sehari.",
+        "Inggris keluar dari ERM; ongkos bagi negara diperkirakan sekitar 3 miliar pound.",
+        "Ironisnya, pound yang lebih murah membantu ekonomi Inggris pulih setelahnya."
+      ],
+      effects: [
+        ["Euro diluncurkan", "Trauma Black Wednesday membuat Inggris tidak ikut euro, sementara negara lain melihat perlunya mata uang tunggal yang tak bisa diserang."],
+        ["Mahathir menyalahkan Soros atas krisis", "Sejak 1992 Soros dikenal sebagai 'penyerang mata uang', sehingga mudah dijadikan kambing hitam."],
+        ["Scott Bessent menjadi Menteri Keuangan Amerika", "Bessent, yang ikut dalam taruhan ini, kelak mengurus keuangan negara terbesar dunia."]
+      ]
+    },
+    {
+      title: "Mahathir menyalahkan Soros atas krisis", region: "asia", field: "politik",
+      date: "1997-09-20", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis", "https://en.wikipedia.org/wiki/Mahathir_Mohamad"],
+      who: ["George Soros"],
+      context: "Saat ringgit dan mata uang Asia lain anjlok, Perdana Menteri Malaysia Mahathir Mohamad menuduh spekulan, terutama Soros, sengaja menghancurkan ekonomi Asia. Di pertemuan IMF–Bank Dunia di Hong Kong ia menyebut perdagangan mata uang 'tidak bermoral'; Soros membalas dengan menyebut Mahathir 'ancaman bagi negaranya sendiri'.",
+      facts: [
+        "Para ekonom umumnya menilai penyebab utama krisis adalah utang dolar jangka pendek dan patokan kurs yang rapuh, bukan satu spekulan.",
+        "Soros mengakui dananya bertaruh melawan baht Thailand pada awal 1997.",
+        "Perseteruan ini membuat Mahathir memilih jalannya sendiri setahun kemudian."
+      ],
+      effects: [
+        ["Malaysia menolak IMF dan mematok ringgit", "Yakin spekulan adalah musuh, Mahathir menutup aliran modal dan mematok ringgit."]
+      ]
+    },
+    {
+      title: "Lo Kheng Hong memborong saham saat krisis 1998", region: "indonesia", field: "ekonomi",
+      date: "1998", note: "tahun 1998", sources: ["https://www.cnnindonesia.com/ekonomi/20210503095355-92-637804/lo-kheng-hong-", "https://www.cnbcindonesia.com/market/20250316134524-17-619000/lo-kheng-hong-buka-bukaan-kebiasaan-warga-ri-yang-bikin-miskin"],
+      who: ["Lo Kheng Hong"],
+      context: "Ketika rupiah ambruk dan banyak emiten rugi besar karena utang dolar, harga saham berjatuhan dan orang buru-buru menjual. Lo Kheng Hong melakukan kebalikannya: membeli saham perusahaan yang ia nilai tetap punya bisnis kuat, salah satunya United Tractors di harga sekitar Rp250 per lembar.",
+      facts: [
+        "Saat itu United Tractors mencatat rugi bersih sekitar Rp1 triliun.",
+        "Investasi di saham itu dilaporkan memberinya keuntungan ribuan persen.",
+        "Ia sering mengutip Buffett: takutlah saat orang lain serakah, dan serakahlah saat orang lain takut."
+      ]
+    },
+    {
+      title: "Howard Marks menulis memo bubble.com", region: "amerika", field: "ekonomi",
+      date: "2000-01-02", sources: ["https://en.wikipedia.org/wiki/Howard_Marks_(investor)", "https://www.oaktreecapital.com/insights/memo/bubble-com"],
+      who: ["Howard Marks"],
+      context: "Di puncak demam saham internet, Howard Marks mengirim memo kepada nasabah Oaktree yang menyamakan keadaan itu dengan gelembung-gelembung dalam sejarah: semua orang yakin 'kali ini berbeda'.",
+      facts: [
+        "Memonya dikirim tepat di awal tahun 2000.",
+        "Ia menunjuk tanda-tanda gelembung: harga tanpa laba, pemula yang kaya mendadak, dan rasa takut ketinggalan.",
+        "Memo ini membuat Marks terkenal di luar kalangan nasabahnya."
+      ],
+      effects: [
+        ["Gelembung dot-com pecah", "Dua bulan kemudian, peringatan Marks terbukti."]
+      ]
+    },
+    {
+      title: "Tiger Management ditutup", region: "amerika", field: "ekonomi",
+      date: "2000-03-30", sources: ["https://en.wikipedia.org/wiki/Tiger_Management"],
+      who: ["Julian Robertson"],
+      context: "Robertson menolak membeli saham internet yang tak berlaba, dan Tiger tertinggal jauh dari pasar. Investor menarik uangnya, aset turun dari 22 miliar ke sekitar 6 miliar dolar, dan Robertson mengembalikan sisa dana ke investor.",
+      facts: [
+        "Dalam suratnya ia menulis bahwa pasar saat itu 'tidak masuk akal'.",
+        "Penutupan diumumkan hanya beberapa minggu setelah puncak Nasdaq.",
+        "Robertson terbukti benar, tapi terlambat untuk menyelamatkan dananya: pelajaran bahwa pasar bisa tidak masuk akal lebih lama dari ketahanan kita."
+      ]
+    },
+    {
+      title: "Michael Burry bertaruh melawan kredit perumahan", region: "amerika", field: "ekonomi",
+      date: "2005", sources: ["https://en.wikipedia.org/wiki/Michael_Burry", "https://en.wikipedia.org/wiki/The_Big_Short_(book)"],
+      who: ["Michael Burry"],
+      context: "Dengan membaca ribuan halaman dokumen kredit, Burry menyimpulkan bahwa pinjaman rumah untuk orang berisiko tinggi akan macet massal. Ia meminta bank membuatkan kontrak 'asuransi' (credit default swap) yang membayar jika kredit itu gagal.",
+      facts: [
+        "Selama hampir dua tahun taruhannya merugi dan investornya marah.",
+        "Pada 2007–2008 taruhannya menghasilkan untung sekitar 700 juta dolar untuk investor Scion.",
+        "Burry kemudian beralih bertaruh pada air bersih dan lahan pertanian."
+      ],
+      effects: [
+        ["Lehman Brothers bangkrut", "Kredit perumahan yang Burry ramalkan macet meruntuhkan bank-bank besar, termasuk Lehman."]
+      ]
+    },
+    {
+      title: "Buffett menanam 5 miliar dolar di Goldman Sachs", region: "amerika", field: "ekonomi",
+      date: "2008-09-23", sources: ["https://en.wikipedia.org/wiki/Goldman_Sachs"],
+      who: ["Warren Buffett"],
+      context: "Delapan hari setelah Lehman bangkrut, saat tak ada yang berani memberi pinjaman, Berkshire menanam 5 miliar dolar di Goldman Sachs dengan syarat sangat menguntungkan: saham istimewa berbunga 10 persen dan hak membeli saham biasa.",
+      facts: [
+        "Kepercayaan Buffett ikut menenangkan pasar yang panik.",
+        "Bulan berikutnya ia menulis artikel 'Buy American. I Am.' di New York Times.",
+        "Berkshire meraup untung sekitar 3 miliar dolar dari investasi ini."
+      ]
+    },
+    {
+      title: "Berkshire membeli saham BYD", region: "asia", field: "ekonomi",
+      date: "2008-09-27", sources: ["https://en.wikipedia.org/wiki/BYD_Company", "https://en.wikipedia.org/wiki/Li_Lu"],
+      who: ["Charlie Munger", "Li Lu", "Warren Buffett"],
+      context: "Li Lu mengenalkan Munger pada BYD, pembuat baterai ponsel asal Shenzhen yang mulai membuat mobil. Munger menyebut pendirinya, Wang Chuanfu, gabungan Thomas Edison dan Jack Welch. Berkshire membeli sekitar 10 persen saham BYD seharga sekitar 230 juta dolar.",
+      facts: [
+        "Investasi ini naik puluhan kali lipat saat BYD menjadi raksasa mobil listrik.",
+        "Berkshire mulai menjual sahamnya pada 2022 dan melepas sisanya pada 2024–2025.",
+        "BYD menyalip Tesla sebagai penjual mobil listrik baterai terbesar dunia."
+      ],
+      effects: [
+        ["BYD masuk pasar Indonesia", "BYD yang tumbuh berkat modal dan nama besar Berkshire kini menyerbu pasar mobil listrik Asia Tenggara."]
+      ]
+    },
+    {
+      title: "Buffett memenangi taruhan melawan hedge fund", region: "amerika", field: "ekonomi",
+      date: "2017-12-31", note: "taruhan berjalan 2008–2017", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett"],
+      who: ["Warren Buffett", "John Bogle"],
+      context: "Pada 2008 Buffett bertaruh 1 juta dolar bahwa reksa dana indeks S&P 500 berbiaya murah akan mengalahkan kumpulan hedge fund pilihan pengelola Protégé Partners selama 10 tahun. Indeks naik sekitar 126 persen; rata-rata hedge fund pilihan itu hanya sekitar 36 persen.",
+      facts: [
+        "Hadiahnya diberikan ke yayasan amal Girls Inc. di Omaha.",
+        "Protégé mengakui kalah sebelum masa taruhan berakhir.",
+        "Buffett meminta agar sebagian besar warisan untuk istrinya ditanam di reksa dana indeks."
+      ]
+    },
+    {
+      title: "Berkshire membeli saham lima perusahaan dagang Jepang", region: "asia", field: "ekonomi",
+      date: "2020-08-30", sources: ["https://en.wikipedia.org/wiki/Berkshire_Hathaway"],
+      who: ["Warren Buffett"],
+      context: "Tepat di ulang tahun ke-90, Buffett mengumumkan Berkshire membeli sekitar 5 persen saham Itochu, Marubeni, Mitsubishi, Mitsui, dan Sumitomo. Tiga puluh tahun setelah gelembung Jepang pecah, saham-saham itu murah dan membayar dividen bagus.",
+      facts: [
+        "Berkshire membiayainya dengan menerbitkan obligasi dalam yen berbunga sangat rendah.",
+        "Kepemilikannya kemudian dinaikkan mendekati 10 persen.",
+        "Langkah ini ikut memicu minat investor asing pada saham Jepang, yang mencetak rekor tertinggi baru pada 2024."
+      ]
+    },
+    {
+      title: "Archegos runtuh", region: "amerika", field: "ekonomi",
+      date: "2021-03-26", sources: ["https://en.wikipedia.org/wiki/Archegos_Capital_Management"],
+      context: "Bill Hwang, mantan anak didik Julian Robertson, memakai utang dari banyak bank untuk memegang saham dalam jumlah raksasa lewat kontrak derivatif yang tersembunyi. Saat harga salah satu sahamnya turun, bank menagih jaminan, Archegos tak sanggup membayar, dan bank menjual paksa saham-saham itu.",
+      facts: [
+        "Kekayaan keluarga Hwang sekitar 20 miliar dolar lenyap dalam dua hari.",
+        "Bank-bank pemberi pinjaman rugi lebih dari 10 miliar dolar; Credit Suisse paling parah.",
+        "Hwang divonis 18 tahun penjara pada 2024 atas penipuan."
+      ],
+      effects: [
+        ["Credit Suisse diambil alih UBS", "Kerugian Archegos ikut menggerus kepercayaan pada Credit Suisse."]
+      ]
+    },
+    {
+      title: "BYD masuk pasar Indonesia", region: "indonesia", field: "ekonomi",
+      date: "2024-01-18", sources: ["https://en.wikipedia.org/wiki/BYD_Auto"],
+      context: "Produsen mobil listrik Tiongkok ini resmi berjualan di Indonesia dan mengumumkan pabrik di Subang, Jawa Barat, senilai sekitar 1,3 miliar dolar. Kehadirannya menekan harga mobil listrik dan menantang dominasi merek Jepang.",
+      facts: [
+        "Pabrik Subang direncanakan berkapasitas sekitar 150.000 mobil per tahun.",
+        "Insentif pajak pemerintah untuk mobil listrik rakitan lokal ikut menarik BYD.",
+        "Dalam setahun, BYD menjadi salah satu merek mobil listrik terlaris di Indonesia."
+      ]
+    },
+    {
+      title: "Scott Bessent menjadi Menteri Keuangan Amerika", region: "amerika", field: "politik",
+      date: "2025-01-28", sources: ["https://home.treasury.gov/about/general-information/officials/scott-bessent", "https://en.wikipedia.org/wiki/Scott_Bessent"],
+      who: ["Scott Bessent"],
+      context: "Mantan kepala investasi Soros dilantik sebagai Menteri Keuangan Amerika di pemerintahan kedua Donald Trump. Seorang spekulan mata uang kini memegang kebijakan dolar dan utang negara.",
+      facts: [
+        "Senat menyetujuinya dengan suara 68 berbanding 29.",
+        "Ia memimpin perundingan tarif dengan Tiongkok, Jepang, dan negara lain.",
+        "Bessent termasuk sedikit orang yang pernah bekerja untuk Soros lalu menjabat di pemerintahan Partai Republik."
+      ],
+      effects: [
+        ["Tarif 'Liberation Day' Trump", "Bessent menjadi juru bicara dan juru runding utama kebijakan tarif."]
+      ]
+    },
+    {
+      title: "Ray Dalio diumumkan sebagai penasihat Danantara", region: "indonesia", field: "ekonomi",
+      date: "2025-03-24", sources: ["https://fortune.com/2025/03/24/ray-dalio-indonesia-sovereign-wealth-fund-danantara/", "https://www.bloomberg.com/news/articles/2025-06-04/indonesian-wealth-fund-says-ray-dalio-to-be-informal-adviser"],
+      who: ["Ray Dalio"],
+      context: "Danantara, pengelola aset BUMN raksasa yang baru dibentuk, mengumumkan dewan penasihat berisi Ray Dalio, ekonom Jeffrey Sachs, dan mantan perdana menteri Thailand Thaksin Shinawatra. Nama-nama besar itu dipakai untuk menenangkan investor yang khawatir soal tata kelola.",
+      facts: [
+        "Pada akhir Mei 2025 Dalio dilaporkan memilih tidak duduk di dewan penasihat resmi.",
+        "Beberapa hari kemudian Danantara menyatakan Dalio tetap menjadi penasihat informal bagi pimpinannya dan Presiden Prabowo.",
+        "Dalio dikenal lama memberi nasihat kepada pemerintah dan dana negara, termasuk di Tiongkok."
+      ]
+    },
+    {
+      title: "Buffett mengumumkan pensiun sebagai CEO", region: "amerika", field: "ekonomi",
+      date: "2025-05-03", sources: ["https://www.pbs.org/newshour/amp/nation/warren-buffett-will-remain-berkshire-hathaway-chairman-after-greg-abel-takes-over-as-ceo-in-2026", "https://en.wikipedia.org/wiki/Greg_Abel"],
+      who: ["Warren Buffett"],
+      context: "Di akhir rapat tahunan Berkshire di Omaha, Buffett yang berusia 94 tahun mengejutkan 40.000 pemegang saham: ia akan menyerahkan jabatan CEO kepada Greg Abel pada akhir tahun. Abel resmi memimpin sejak 1 Januari 2026.",
+      facts: [
+        "Abel, asal Kanada, bergabung dengan Berkshire pada 2000 lewat perusahaan listrik MidAmerican.",
+        "Berkshire saat itu memegang kas lebih dari 300 miliar dolar, rekor tertinggi.",
+        "Buffett berjanji tidak menjual saham Berkshire miliknya."
+      ],
+      effects: [
+        ["Buffett mundur sebagai ketua Berkshire", "Setelah melihat Abel bekerja, Buffett menyelesaikan peralihan kekuasaannya."]
+      ]
+    },
+    {
+      title: "Buffett mundur sebagai ketua Berkshire", region: "amerika", field: "ekonomi",
+      date: "2026-09-18", sources: ["https://www.aljazeera.com/economy/2026/9/18/warren-buffett-steps-down-as-berkshire-hathaway-chairman", "https://www.npr.org/2026/09/18/nx-s1-5973852/warren-buffett-steps-down"],
+      who: ["Warren Buffett"],
+      context: "Pada usia 96 tahun, Buffett melepas kursi ketua Berkshire Hathaway yang ia pegang sejak 1970 dan menjadi ketua kehormatan. Putranya, Howard Buffett, menjadi ketua dewan, sementara Greg Abel tetap menjalankan perusahaan.",
+      facts: [
+        "Buffett menulis bahwa Abel telah melampaui harapannya yang sudah 'setinggi langit'.",
+        "Howard tidak memegang peran manajemen; tugasnya menjaga budaya Berkshire.",
+        "Buffett tetap duduk di dewan direksi."
+      ]
+    },
+    {
+      title: "Credit Suisse diambil alih UBS", region: "eropa", field: "ekonomi",
+      date: "2023-03-19", sources: ["https://en.wikipedia.org/wiki/Acquisition_of_Credit_Suisse_by_UBS"],
+      context: "Bank berusia 167 tahun ini sudah goyah karena rentetan skandal dan kerugian, termasuk sekitar 5,5 miliar dolar dari Archegos. Setelah Silicon Valley Bank runtuh dan nasabah panik menarik dana, pemerintah Swiss memaksa UBS membelinya dalam satu akhir pekan.",
+      facts: [
+        "UBS membayar sekitar 3 miliar franc, jauh di bawah nilai bank itu setahun sebelumnya.",
+        "Obligasi khusus Credit Suisse senilai sekitar 17 miliar dolar dihapus, membuat pemegangnya marah.",
+        "Penyelamatan bank besar pertama sejak krisis 2008."
+      ]
     }
   ],
 
   places: {
+    "Benjamin Graham lahir": [51.507, -0.128, "London"],
+    "Benjamin Graham wafat": [43.53, 5.45, "Aix-en-Provence, Prancis"],
+    "Warren Buffett lahir": [41.257, -95.995, "Omaha, Nebraska"],
+    "Charlie Munger lahir": [41.257, -95.995, "Omaha, Nebraska"],
+    "Charlie Munger wafat": [34.42, -119.7, "Santa Barbara, California"],
+    "Philip Fisher lahir": [37.77, -122.42, "San Francisco"],
+    "Philip Fisher wafat": [37.56, -122.32, "San Mateo, California"],
+    "Walter Schloss lahir": [40.71, -74.01, "New York"],
+    "Walter Schloss wafat": [40.77, -73.97, "Manhattan, New York"],
+    "John Templeton lahir": [35.19, -86.11, "Winchester, Tennessee"],
+    "John Templeton wafat": [25.05, -77.35, "Nassau, Bahama"],
+    "Mark Mobius lahir": [40.71, -73.62, "Hempstead, New York"],
+    "Mark Mobius wafat": [1.29, 103.85, "Singapura"],
+    "John Bogle lahir": [40.82, -74.21, "Montclair, New Jersey"],
+    "John Bogle wafat": [40.02, -75.32, "Bryn Mawr, Pennsylvania"],
+    "Peter Lynch lahir": [42.34, -71.21, "Newton, Massachusetts"],
+    "George Soros lahir": [47.5, 19.04, "Budapest"],
+    "Stanley Druckenmiller lahir": [40.44, -79.99, "Pittsburgh"],
+    "Jim Rogers lahir": [39.29, -76.61, "Baltimore"],
+    "Ray Dalio lahir": [40.75, -73.88, "Jackson Heights, Queens"],
+    "Jim Simons lahir": [42.34, -71.21, "Newton, Massachusetts"],
+    "Jim Simons wafat": [40.77, -73.97, "Manhattan, New York"],
+    "Julian Robertson lahir": [35.67, -80.47, "Salisbury, North Carolina"],
+    "Julian Robertson wafat": [40.77, -73.97, "Manhattan, New York"],
+    "Jesse Livermore lahir": [42.3, -71.71, "Shrewsbury, Massachusetts"],
+    "Jesse Livermore wafat": [40.77, -73.97, "Manhattan, New York"],
+    "John Maynard Keynes lahir": [52.205, 0.119, "Cambridge"],
+    "John Maynard Keynes wafat": [50.85, 0.1, "Tilton, Sussex"],
+    "Howard Marks lahir": [40.73, -73.79, "Queens, New York"],
+    "Michael Burry lahir": [37.34, -121.89, "San Jose, California"],
+    "Li Lu lahir": [39.63, 118.18, "Tangshan, Tiongkok"],
+    "Scott Bessent lahir": [33.84, -79.05, "Conway, South Carolina"],
+    "Lo Kheng Hong lahir": [-6.175, 106.827, "Jakarta"],
+    "H.O.S. Tjokroaminoto lahir": [-7.87, 111.46, "Ponorogo"],
+    "H.O.S. Tjokroaminoto wafat": [-7.8, 110.36, "Yogyakarta"],
+    "Tjokroaminoto memimpin Sarekat Islam": [-7.25, 112.74, "Surabaya"],
+    "Sukarno indekos di rumah Tjokroaminoto": [-7.248, 112.738, "Gang Peneleh, Surabaya"],
+    "Jesse Livermore bertaruh turun saat Panik 1907": [40.706, -74.009, "Wall Street, New York"],
+    "Keynes menulis The Economic Consequences of the Peace": [51.507, -0.128, "London"],
+    "Graham dan Dodd menerbitkan Security Analysis": [40.808, -73.962, "Universitas Columbia, New York"],
+    "Keynes menerbitkan The General Theory": [52.205, 0.119, "Cambridge"],
+    "Templeton membeli semua saham di bawah 1 dolar": [40.706, -74.009, "Wall Street, New York"],
+    "The Intelligent Investor terbit": [40.706, -74.009, "Wall Street, New York"],
+    "Buffett belajar dari Graham di Columbia": [40.808, -73.962, "Universitas Columbia, New York"],
+    "Buffett mendirikan Buffett Partnership": [41.257, -95.995, "Omaha, Nebraska"],
+    "Fisher menerbitkan Common Stocks and Uncommon Profits": [37.77, -122.42, "San Francisco"],
+    "Buffett bertemu Charlie Munger": [41.257, -95.995, "Omaha, Nebraska"],
+    "Buffett mengambil alih Berkshire Hathaway": [41.7, -70.93, "New Bedford, Massachusetts"],
+    "Berkshire membeli See's Candies": [34.05, -118.24, "Los Angeles"],
+    "Soros dan Rogers mendirikan Quantum Fund": [40.706, -74.009, "Wall Street, New York"],
+    "Ray Dalio mendirikan Bridgewater": [41.14, -73.36, "Westport, Connecticut"],
+    "Bogle meluncurkan reksa dana indeks pertama": [40.04, -75.52, "Valley Forge, Pennsylvania"],
+    "Julian Robertson mendirikan Tiger Management": [40.706, -74.009, "Wall Street, New York"],
+    "Templeton merekrut Mark Mobius untuk pasar berkembang": [1.29, 103.85, "Singapura"],
+    "Buffett membeli saham Coca-Cola": [33.77, -84.4, "Atlanta"],
+    "Druckenmiller bergabung dengan Soros": [40.706, -74.009, "Wall Street, New York"],
+    "Black Wednesday: Soros mengalahkan Bank of England": [51.514, -0.088, "Bank of England, London"],
+    "Mahathir menyalahkan Soros atas krisis": [22.28, 114.17, "Hong Kong"],
+    "Lo Kheng Hong memborong saham saat krisis 1998": [-6.175, 106.827, "Jakarta"],
+    "Howard Marks menulis memo bubble.com": [34.05, -118.24, "Los Angeles"],
+    "Tiger Management ditutup": [40.706, -74.009, "Wall Street, New York"],
+    "Michael Burry bertaruh melawan kredit perumahan": [37.34, -121.89, "San Jose, California"],
+    "Buffett menanam 5 miliar dolar di Goldman Sachs": [40.706, -74.009, "Wall Street, New York"],
+    "Berkshire membeli saham BYD": [22.54, 114.06, "Shenzhen"],
+    "Buffett memenangi taruhan melawan hedge fund": [41.257, -95.995, "Omaha, Nebraska"],
+    "Berkshire membeli saham lima perusahaan dagang Jepang": [35.68, 139.76, "Tokyo"],
+    "Archegos runtuh": [40.706, -74.009, "Wall Street, New York"],
+    "BYD masuk pasar Indonesia": [-6.57, 107.76, "Subang, Jawa Barat"],
+    "Scott Bessent menjadi Menteri Keuangan Amerika": [38.897, -77.034, "Washington, D.C."],
+    "Ray Dalio diumumkan sebagai penasihat Danantara": [-6.225, 106.8, "Jakarta"],
+    "Buffett mengumumkan pensiun sebagai CEO": [41.257, -95.995, "Omaha, Nebraska"],
+    "Buffett mundur sebagai ketua Berkshire": [41.257, -95.995, "Omaha, Nebraska"],
+    "Credit Suisse diambil alih UBS": [47.37, 8.54, "Zürich"],
     "Harga minyak anjlok 2014": [24.71, 46.68, "Riyadh"],
     "Sjafruddin Prawiranegara lahir": [-6.06, 105.88, "Anyer, Serang"],
     "Sjafruddin Prawiranegara wafat": [-6.175, 106.827, "Jakarta"],
@@ -6316,13 +7177,72 @@ window.TIMELINE = {
     "Soeharto lengser": [-6.17, 106.824, "Istana Merdeka, Jakarta"]
   },
 
+  // guru dan murid: [guru, murid, jenis, cerita]. jenis: guru, bos (belajar sambil bekerja), mitra, pengaruh (lewat buku/teladan).
+  // Nama yang ada di people otomatis tersambung ke profilnya.
+  mentors: [
+    ["Benjamin Graham", "Warren Buffett", "guru", "Dosen Buffett di Columbia (1950–51), lalu atasannya di Graham-Newman (1954–56)."],
+    ["David Dodd", "Warren Buffett", "guru", "Rekan Graham di Columbia dan penulis bersama Security Analysis; ikut mengajar Buffett."],
+    ["Benjamin Graham", "Walter Schloss", "guru", "Murid kelas malam Graham, lalu bekerja di Graham-Newman hampir sepuluh tahun."],
+    ["Benjamin Graham", "Irving Kahn", "guru", "Asisten mengajar Graham di Columbia; kelak mendirikan Kahn Brothers dan berinvestasi sampai usia 109 tahun."],
+    ["Benjamin Graham", "Michael Burry", "pengaruh", "Burry belajar investasi nilai secara otodidak dari buku-buku Graham, yang ia sebut dasar caranya memilih saham."],
+    ["Philip Fisher", "Warren Buffett", "pengaruh", "Buffett menemui Fisher dan menyebut dirinya '85 persen Graham, 15 persen Fisher'."],
+    ["Philip Fisher", "Ken Fisher", "guru", "Ayah sekaligus guru; Ken bekerja di bawahnya sebelum mendirikan Fisher Investments."],
+    ["Charlie Munger", "Warren Buffett", "mitra", "Mitra sejak 1959 dan wakil ketua Berkshire; mendorong Buffett membeli bisnis hebat dengan harga wajar."],
+    ["Charlie Munger", "Li Lu", "guru", "Munger menjadi investor, mentor, dan sahabat Li Lu sejak 2004."],
+    ["Warren Buffett", "Todd Combs", "bos", "Direkrut pada 2010 untuk mengelola sebagian portofolio saham Berkshire."],
+    ["Warren Buffett", "Ted Weschler", "bos", "Membayar lebih dari 5 juta dolar dalam lelang amal untuk makan siang dengan Buffett, lalu direkrut ke Berkshire (2011)."],
+    ["Warren Buffett", "Greg Abel", "bos", "Dipilih sebagai penerus; CEO Berkshire sejak 1 Januari 2026."],
+    ["Warren Buffett", "Lo Kheng Hong", "pengaruh", "Lo Kheng Hong belajar dari surat dan buku Buffett, sampai dijuluki 'Warren Buffett Indonesia'."],
+    ["Warren Buffett", "Li Lu", "pengaruh", "Ceramah Buffett di Columbia pada 1993 membuat Li Lu memilih jalan investasi nilai."],
+    ["John Bogle", "Warren Buffett", "pengaruh", "Buffett menyarankan orang biasa membeli reksa dana indeks ala Bogle, dan memujinya di surat tahunan 2017."],
+    ["Walter Morgan", "John Bogle", "bos", "Pendiri Wellington Fund merekrut Bogle setelah membaca skripsinya, lalu menyiapkannya sebagai penerus."],
+    ["D. George Sullivan", "Peter Lynch", "bos", "Presiden Fidelity yang golfnya dibawakan Lynch saat jadi caddy; ia membuka jalan Lynch magang di Fidelity (1966)."],
+    ["John Templeton", "Mark Mobius", "bos", "Templeton memilih Mobius pada 1987 untuk memimpin dana pasar berkembang."],
+    ["Karl Popper", "George Soros", "guru", "Soros belajar filsafat di bawah Popper di London School of Economics; dari Popper ia meminjam gagasan 'masyarakat terbuka'."],
+    ["George Soros", "Jim Rogers", "mitra", "Bersama mendirikan Quantum Fund pada 1970-an."],
+    ["George Soros", "Stanley Druckenmiller", "bos", "Druckenmiller mengelola Quantum Fund 1988–2000; Soros mengajarinya berani bertaruh besar saat yakin."],
+    ["Stanley Druckenmiller", "Scott Bessent", "bos", "Bessent bekerja di bawah Druckenmiller dan Soros sejak 1991, ikut dalam taruhan pound 1992, lalu menjadi kepala investasi Soros (2011–2015)."],
+    ["Julian Robertson", "Bill Hwang", "bos", "'Tiger cub' yang dimodali Robertson; dananya, Archegos, runtuh pada 2021."],
+    ["Julian Robertson", "Chase Coleman", "bos", "Mantan analis Tiger yang mendirikan Tiger Global, investor besar perusahaan teknologi."],
+    ["Julian Robertson", "Lee Ainslie", "bos", "Mantan analis Tiger yang mendirikan Maverick Capital (1993)."],
+    ["Alfred Marshall", "John Maynard Keynes", "guru", "Marshall membujuk Keynes muda belajar ekonomi di Cambridge."],
+    ["H.O.S. Tjokroaminoto", "Sukarno", "guru", "Sukarno indekos di rumahnya di Surabaya (1916–1921), belajar politik dan berpidato, lalu menikahi putrinya."],
+    ["H.O.S. Tjokroaminoto", "Semaoen", "guru", "Penghuni rumah Peneleh yang kemudian memimpin Partai Komunis Indonesia pertama (1920)."],
+    ["H.O.S. Tjokroaminoto", "Musso", "guru", "Penghuni rumah Peneleh; kelak memimpin pemberontakan PKI di Madiun (1948)."],
+    ["H.O.S. Tjokroaminoto", "Kartosoewirjo", "guru", "Murid dan sekretaris pribadi Tjokroaminoto; kelak memproklamasikan Negara Islam Indonesia (1949)."],
+    ["Sukarno", "Mohammad Hatta", "mitra", "Dwitunggal proklamator; berpisah jalan saat Hatta mundur sebagai wakil presiden (1956)."],
+    ["Sumitro Djojohadikusumo", "Widjojo Nitisastro", "guru", "Sebagai dekan Fakultas Ekonomi UI, Sumitro membimbing Widjojo dan mengirimnya belajar ke Berkeley."],
+    ["Widjojo Nitisastro", "Ali Wardhana", "guru", "Anggota 'Mafia Berkeley' didikan Widjojo; Menteri Keuangan 1968–1983."],
+    ["Widjojo Nitisastro", "Emil Salim", "guru", "Anggota tim ekonom Widjojo yang merancang pemulihan ekonomi Orde Baru."],
+    ["Soeharto", "B. J. Habibie", "bos", "Soeharto mengenal Habibie muda di Makassar dan memanggilnya pulang dari Jerman pada 1974 untuk memimpin industri teknologi."],
+    ["Sudono Salim", "Mochtar Riady", "mitra", "Salim mengajak Mochtar memimpin BCA (1975–1990); Mochtar membesarkan bank itu, lalu membangun Lippo."],
+    ["Burhan Uray", "Prajogo Pangestu", "bos", "Prajogo memulai karier kayu di grup Djajanti milik Burhan Uray sebelum membangun Barito Pacific."],
+    ["Gatot Subroto", "Bob Hasan", "guru", "Jenderal yang mengangkat Bob Hasan sebagai anak asuh dan mengenalkannya pada Soeharto."],
+    ["Aristoteles", "Alexander Agung", "guru", "Mengajar Alexander sejak usia 13 tahun di Mieza, Makedonia."],
+    ["Isaac Barrow", "Isaac Newton", "guru", "Guru matematika Newton di Cambridge yang menyerahkan jabatan profesornya kepada Newton (1669)."],
+    ["Li Dazhao", "Mao Zedong", "bos", "Kepala perpustakaan Universitas Peking tempat Mao bekerja (1918); mengenalkannya pada Marxisme."],
+    ["Junius Spencer Morgan", "J. P. Morgan", "guru", "Ayah dan guru bisnis yang membuka jalan J. P. Morgan di dunia perbankan London dan New York."]
+  ],
+  lineages: [
+    {"title": "Aliran Benjamin Graham", "root": "Benjamin Graham", "desc": "Investasi nilai: hitung nilai sebenarnya, beli jauh di bawahnya. Dari kelas di Columbia lahir investor terkaya abad ke-20."},
+    {"title": "Aliran Soros", "root": "Karl Popper", "desc": "Dari filsafat ke pasar uang: pasar tidak selalu benar, dan saat salahnya besar, taruhannya bisa besar juga."},
+    {"title": "Tiger cubs", "root": "Julian Robertson", "desc": "Anak didik Tiger Management yang membuka dana sendiri, dari raksasa teknologi sampai keruntuhan Archegos."},
+    {"title": "Pasar berkembang", "root": "John Templeton", "desc": "Beli saat orang lain pesimis, di negara yang dianggap terlalu berisiko."},
+    {"title": "Reksa dana indeks", "root": "Walter Morgan", "desc": "Dari dana tertua Amerika ke gagasan beli seluruh pasar dengan biaya serendah mungkin."},
+    {"title": "Rumah Peneleh", "root": "H.O.S. Tjokroaminoto", "desc": "Satu rumah kos di Surabaya melahirkan pemimpin tiga aliran besar: nasionalis, komunis, dan Islam."},
+    {"title": "Teknokrat ekonomi", "root": "Sumitro Djojohadikusumo", "desc": "Fakultas Ekonomi UI yang menyiapkan para perancang ekonomi Orde Baru."}
+  ],
+
   collections: [
+    { title: "Investor legendaris", desc: "Graham, Buffett, Munger, Soros, Templeton, Bogle, Dalio, sampai Lo Kheng Hong: siapa belajar dari siapa, dan bagaimana taruhan mereka bersinggungan dengan krisis.",
+      people: ["Jesse Livermore", "John Maynard Keynes", "Benjamin Graham", "Philip Fisher", "John Templeton", "Walter Schloss", "Charlie Munger", "Warren Buffett", "John Bogle", "George Soros", "Jim Rogers", "Julian Robertson", "Mark Mobius", "Jim Simons", "Peter Lynch", "Ray Dalio", "Howard Marks", "Stanley Druckenmiller", "Scott Bessent", "Lo Kheng Hong", "Li Lu", "Michael Burry"],
+      events: ["Jesse Livermore bertaruh turun saat Panik 1907", "Graham dan Dodd menerbitkan Security Analysis", "Keynes menerbitkan The General Theory", "Templeton membeli semua saham di bawah 1 dolar", "The Intelligent Investor terbit", "Buffett belajar dari Graham di Columbia", "Buffett mendirikan Buffett Partnership", "Fisher menerbitkan Common Stocks and Uncommon Profits", "Buffett bertemu Charlie Munger", "Buffett mengambil alih Berkshire Hathaway", "Berkshire membeli See's Candies", "Soros dan Rogers mendirikan Quantum Fund", "Ray Dalio mendirikan Bridgewater", "Bogle meluncurkan reksa dana indeks pertama", "Julian Robertson mendirikan Tiger Management", "Templeton merekrut Mark Mobius untuk pasar berkembang", "Black Monday", "Buffett membeli saham Coca-Cola", "Druckenmiller bergabung dengan Soros", "Black Wednesday: Soros mengalahkan Bank of England", "Mahathir menyalahkan Soros atas krisis", "Lo Kheng Hong memborong saham saat krisis 1998", "Howard Marks menulis memo bubble.com", "Gelembung dot-com pecah", "Tiger Management ditutup", "Michael Burry bertaruh melawan kredit perumahan", "Lehman Brothers bangkrut", "Buffett menanam 5 miliar dolar di Goldman Sachs", "Berkshire membeli saham BYD", "Buffett memenangi taruhan melawan hedge fund", "Berkshire membeli saham lima perusahaan dagang Jepang", "Archegos runtuh", "BYD masuk pasar Indonesia", "Scott Bessent menjadi Menteri Keuangan Amerika", "Ray Dalio diumumkan sebagai penasihat Danantara", "Buffett mengumumkan pensiun sebagai CEO", "Buffett mundur sebagai ketua Berkshire"] },
     { title: "Sejarah rupiah", desc: "Dari koin emas Mataram Kuno, kepeng Tiongkok, dan duit VOC sampai ORI, Gunting Sjafruddin, krisis 1998, rupiah digital, dan Rp18.000.",
       events: ["Koin emas dan perak Mataram Kuno", "Kepeng Tiongkok jadi uang Jawa", "Dirham emas Samudra Pasai", "Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Belanda dan Hindia beralih ke standar emas", "Malaise melanda Hindia Belanda", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "Uang NICA beredar di Jawa", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "ORIDA, uang daerah Republik", "Gunting Sjafruddin", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "Sanering uang 1959", "Rupiah khusus Riau dan Irian Barat", "Redenominasi rupiah 1965", "Devaluasi rupiah 1971", "Devaluasi Kenop 15", "Devaluasi rupiah 1983", "Devaluasi rupiah 1986", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Soeharto melirik currency board", "Bank Indonesia menjadi independen", "Pecahan Rp100.000 pertama diterbitkan", "UU Mata Uang 2011", "Taper tantrum", "Indonesia memulai transaksi mata uang lokal", "QRIS diluncurkan", "Proyek Garuda: rupiah digital", "Bank emas Pegadaian dan BSI diresmikan", "Redenominasi rupiah masuk rencana pemerintah", "Rupiah tembus Rp18.000", "Perry Warjiyo mundur dari Bank Indonesia"] },
     { title: "Mata uang penguasa dunia", desc: "Drakhma, denarius, dinar, florin, real Spanyol, pound, dan dolar: kenapa satu mata uang bisa menguasai dunia, lalu digantikan.",
       events: ["Perak Laurion membiayai armada Athena", "Denarius Romawi pertama dicetak", "Solidus emas Konstantinus", "Dinar emas Abdul Malik", "Florin emas Firenze", "Real Spanyol jadi uang dunia", "Joachimsthaler, cikal bakal nama dolar", "Perak Potosí ditemukan", "Galleon Manila mulai berlayar", "Wisselbank Amsterdam didirikan", "Bank of England didirikan", "Newton menetapkan harga emas", "Inggris menerapkan standar emas", "Dolar Amerika lahir lewat Coinage Act", "Franc germinal", "Uni Moneter Latin", "Yen lahir", "Inggris keluar dari standar emas", "Roosevelt melarang warga menyimpan emas", "Konferensi Bretton Woods", "Mark Jerman lahir dan Blokade Berlin", "Renminbi diterbitkan", "SDR diciptakan IMF", "Nixon menghentikan konversi dolar ke emas", "Era kurs mengambang dimulai", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Plaza Accord", "Euro diluncurkan", "Uang kertas dan koin euro beredar", "Yuan masuk keranjang SDR IMF", "Aset bank sentral Rusia dibekukan", "Rusia meminta gas dibayar rubel", "Indonesia bergabung dengan BRICS", "Harga emas menembus 4.000 dolar"] },
     { title: "Hiperinflasi dan krisis mata uang", desc: "Dari koin Romawi yang tinggal sepuhan sampai lira, bolivar, dan rupiah: resep yang sama, korban yang sama.",
-      events: ["Harga minyak anjlok 2014", "Koin perak Romawi tinggal sepuhan", "Dekret harga Diocletianus", "Dinasti Ming berdiri", "Henry VIII mengurangi kadar perak koin", "Continental dollar dicetak untuk perang kemerdekaan", "Assignat, uang kertas Revolusi Prancis", "Hiperinflasi Jerman", "Hiperinflasi Hungaria", "Yuan emas Kuomintang runtuh", "Sanering uang 1959", "Redenominasi rupiah 1965", "Black Wednesday dan George Soros", "Krisis Tequila di Meksiko", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Rusia gagal bayar utang", "Argentina mematok peso ke dolar", "Argentina gagal bayar utang", "Hiperinflasi Zimbabwe", "Ekuador memakai dolar Amerika", "Swiss melepas batas kurs franc", "Krisis lira Turki", "Venezuela mencoret lima nol", "Pound Lebanon runtuh", "Zimbabwe meluncurkan ZiG", "Jepang mengakhiri suku bunga negatif", "Javier Milei menang pemilu Argentina", "Rupiah tembus Rp18.000"] },
+      events: ["Black Wednesday: Soros mengalahkan Bank of England", "Mahathir menyalahkan Soros atas krisis", "Harga minyak anjlok 2014", "Koin perak Romawi tinggal sepuhan", "Dekret harga Diocletianus", "Dinasti Ming berdiri", "Henry VIII mengurangi kadar perak koin", "Continental dollar dicetak untuk perang kemerdekaan", "Assignat, uang kertas Revolusi Prancis", "Hiperinflasi Jerman", "Hiperinflasi Hungaria", "Yuan emas Kuomintang runtuh", "Sanering uang 1959", "Redenominasi rupiah 1965", "Black Wednesday dan George Soros", "Krisis Tequila di Meksiko", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Rusia gagal bayar utang", "Argentina mematok peso ke dolar", "Argentina gagal bayar utang", "Hiperinflasi Zimbabwe", "Ekuador memakai dolar Amerika", "Swiss melepas batas kurs franc", "Krisis lira Turki", "Venezuela mencoret lima nol", "Pound Lebanon runtuh", "Zimbabwe meluncurkan ZiG", "Jepang mengakhiri suku bunga negatif", "Javier Milei menang pemilu Argentina", "Rupiah tembus Rp18.000"] },
     { title: "Uang digital dan kripto", desc: "Bitcoin, stablecoin, Libra, yuan digital, dan rupiah digital: siapa yang berhak mencetak uang di era internet.",
       events: ["Bitcoin lahir", "Bitcoin dipakai membeli pizza", "Tether (USDT) lahir", "India menarik 86 persen uang tunainya", "Facebook mengumumkan Libra", "QRIS diluncurkan", "Tiongkok menguji yuan digital", "Bahama meluncurkan Sand Dollar", "El Salvador menjadikan bitcoin alat bayar sah", "Terra-LUNA runtuh", "FTX bangkrut", "Proyek Garuda: rupiah digital", "ETF Bitcoin disetujui di Amerika", "UU GENIUS mengatur stablecoin"] },
     { title: "Sejarah uang", desc: "Dari koin pertama di Lydia, uang kertas Tiongkok, perak dunia, bank sentral, standar emas, sampai bitcoin, QRIS, dan emas 4.000 dolar.",

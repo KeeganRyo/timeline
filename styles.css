@@ -548,3 +548,89 @@ body.lock{overflow:hidden}
 .essay summary::-webkit-details-marker{display:none}
 .essay summary::after{content:"+";font-size:18px;font-weight:400;color:var(--muted);text-decoration:none}
 .essay details[open] summary::after{content:"−"}
+
+/* guru dan murid */
+.lineage{border-top:1px solid var(--ink)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px;align-items:start}
+.lcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.lcard h3{font-size:24px}
+.ldesc{margin:4px 0 12px;color:var(--muted);font-size:14.5px}
+.ltree,.lkids{list-style:none;margin:0;padding:0}
+.lkids{margin-left:21px;padding-left:16px;border-left:1.5px solid var(--line)}
+.lnode{padding:8px 0}
+.lwho{display:flex;align-items:center;gap:10px;padding:2px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.lwho.off{cursor:default}
+.lwho:not(.off) b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.lwho:not(.off):hover b{text-decoration-color:currentColor}
+.av.lin{width:44px;height:44px;font-size:16px}
+.av.lin img{filter:none}
+.lnm{display:flex;flex-direction:column}
+.lnm b{font:500 17px/1.2 var(--serif)}
+.lnm em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.lhow{margin:4px 0 0 54px;font-size:14px;line-height:1.45}
+.lmate{margin:4px 0 0 54px;font-size:13.5px;color:var(--muted)}
+.lkind{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.02em;padding:0 9px;line-height:21px;border-radius:999px;margin:0 0 2px;color:var(--kc);background:color-mix(in srgb,var(--kc) 13%,transparent)}
+.mlist{list-style:none;margin:0 0 10px;padding:0}
+.mrow{padding:10px 0;border-top:1px solid var(--line)}
+.mwho{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.mwho.off{cursor:default}
+.mwho:not(.off):hover b{text-decoration:underline;text-underline-offset:3px}
+.mrn b{display:block;font:500 16px/1.2 var(--serif)}
+.mrn em{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}
+.mrow p{margin:6px 0 0 50px;font-size:14.5px}
+.mpair{padding:12px 0;border-top:1px solid var(--line)}
+.mpair p{margin:0;font-size:14px}
+.mpair .mpn{font-size:15.5px;margin-bottom:4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.marr{color:var(--muted)}
+.glink.strong{color:var(--ink);font-size:inherit;font-weight:500}
+.lrest{grid-column:1/-1}
+.lrest .mlist{columns:2 360px;column-gap:32px}
+.lrest .mpair{break-inside:avoid}
+
+/* ---- warna: aksen tenang di atas krem ---- */
+:root{
+  --teal:#2d6a5a; --brick:#9a3b2e; --ochre:#86672a; --indigo:#34466f; --plum:#6b4f7a;
+  --accent:var(--teal);
+}
+.k-guru{--kc:var(--teal)}.k-bos{--kc:var(--indigo)}.k-pengaruh{--kc:var(--ochre)}.k-mitra{--kc:var(--brick)}
+::selection{background:color-mix(in srgb,var(--ochre) 28%,transparent)}
+:focus-visible{outline-color:var(--accent)}
+.band{--tone:var(--teal)}
+.daily{--tone:var(--ochre)}
+.kamus{--tone:var(--teal);background:color-mix(in srgb,var(--teal) 6%,var(--bg))}
+.cols{--tone:var(--brick)}
+.anal{--tone:var(--indigo);background:color-mix(in srgb,var(--indigo) 5%,var(--bg))}
+.life{--tone:var(--plum)}
+.mapband{--tone:var(--teal)}
+.fams{--tone:var(--brick);background:color-mix(in srgb,var(--brick) 4%,var(--bg))}
+.lineage{--tone:var(--ochre);background:color-mix(in srgb,var(--ochre) 7%,var(--bg))}
+.quiz{--tone:var(--indigo)}
+.sec::before{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--tone,var(--accent));margin-bottom:14px}
+h1::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.06em;border-radius:50%;background:var(--brick);vertical-align:.08em}
+.nav a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.btn.dark:hover{background:var(--tone,var(--accent));border-color:var(--tone,var(--accent))}
+.term{text-decoration-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+.term:hover,.term[aria-expanded=true]{color:var(--accent);text-decoration-color:var(--accent)}
+.gpop{border-color:var(--accent);border-top-width:3px}
+.gpop .gterm{color:var(--accent)}
+.item .dot{box-shadow:inset 0 0 0 1.5px var(--c,var(--ink))}
+.item.act .dot{background:var(--c,var(--ink))}
+.row .bar{background:var(--c,var(--ink))}
+.row .bar.alive{background:linear-gradient(90deg,var(--c,var(--ink)) 75%,color-mix(in srgb,var(--c,var(--ink)) 15%,transparent))}
+.colgrid .col{border-top:3px solid var(--k,var(--line))}
+.colgrid .col:nth-child(4n+1){--k:var(--teal)}.colgrid .col:nth-child(4n+2){--k:var(--brick)}.colgrid .col:nth-child(4n+3){--k:var(--ochre)}.colgrid .col:nth-child(4n+4){--k:var(--indigo)}
+.cstory summary:hover{color:var(--k,var(--ink))}
+.essay .enum{color:var(--indigo);font-weight:500}
+.essay{border-top:3px solid color-mix(in srgb,var(--indigo) 55%,var(--paper))}
+.fxline{stroke:var(--indigo)}
+.fxmarks circle{fill:var(--indigo)}
+.fxtoggle .tab[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo)}
+.lcard{border-top:3px solid var(--ochre)}
+.fam{border-top:3px solid color-mix(in srgb,var(--brick) 70%,var(--paper))}
+.pstep[open]{border-color:var(--teal)}
+.pnum{background:var(--teal);color:var(--paper)}
+.tcard:hover,.drow:hover .av{border-color:var(--ochre)}
+.rbar i{background:var(--accent)}
+.stats dd{color:var(--ink)}
+.stats div:nth-child(1) dd{color:var(--teal)}.stats div:nth-child(2) dd{color:var(--brick)}.stats div:nth-child(3) dd{color:var(--indigo)}
+.mrn .lkind{margin:2px 6px 0 0}

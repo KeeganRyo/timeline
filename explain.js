@@ -855,3 +855,76 @@ window.EXPLAIN.fx = [
   { d: "2026-04", v: 17000 },
   { d: "2026-06", v: 18100, ev: "Rupiah tembus Rp18.000", label: "Rupiah tembus Rp18.000" }
 ];
+
+// ---- putaran investor legendaris dan guru-murid ----
+Object.assign(window.EXPLAIN.simple, {
+"Tjokroaminoto memimpin Sarekat Islam": "Untuk pertama kalinya rakyat biasa di Hindia bergabung dalam satu organisasi besar. Tjokroaminoto jadi pemimpin yang didengar ratusan ribu orang, dan rumahnya jadi tempat belajar calon pemimpin.",
+"Sukarno indekos di rumah Tjokroaminoto": "Bayangkan satu rumah kos yang penghuninya kelak jadi presiden, ketua partai komunis, dan pemimpin negara Islam. Mereka belajar dari guru yang sama, lalu memilih jalan yang saling bertabrakan.",
+"Jesse Livermore bertaruh turun saat Panik 1907": "Kebanyakan orang hanya bisa untung kalau harga naik. Livermore bertaruh harga akan turun, dan saat panik datang ia kaya mendadak. Dari sini terlihat bahwa krisis selalu punya pemenang.",
+"Keynes menulis The Economic Consequences of the Peace": "Keynes memperingatkan: kalau Jerman diperas habis setelah perang, Eropa akan ikut sakit. Ia benar. Beberapa tahun kemudian uang Jerman hancur dan Hitler naik.",
+"Graham dan Dodd menerbitkan Security Analysis": "Setelah tertipu euforia 1929, Graham menulis aturan main: jangan beli saham karena ramai, tapi karena kamu sudah menghitung nilainya, dan beli hanya kalau harganya jauh lebih murah dari nilai itu.",
+"Keynes menerbitkan The General Theory": "Kalau semua orang berhenti belanja karena takut, toko tutup, orang di-PHK, lalu makin sedikit yang belanja. Keynes bilang pemerintah harus memutus lingkaran itu dengan belanja sendiri.",
+"Templeton membeli semua saham di bawah 1 dolar": "Saat perang pecah dan semua orang menjual, Templeton memborong. Hampir semua perusahaan itu selamat, dan uangnya berlipat. Murah karena takut sering berarti murah sungguhan.",
+"The Intelligent Investor terbit": "Buku ini mengajarkan bahwa harga saham harian itu seperti tawaran dari tetangga yang moody. Kamu tidak wajib ikut; manfaatkan saja saat ia menawarkan harga konyol.",
+"Buffett belajar dari Graham di Columbia": "Murid yang paling bersemangat bertemu guru yang tepat. Buffett menyerap semua ilmu Graham, lalu mengembangkannya menjadi kekayaan ratusan miliar dolar.",
+"Buffett mendirikan Buffett Partnership": "Buffett mulai mengelola uang teman dan keluarga dengan cara Graham. Hasilnya jauh mengalahkan pasar selama 13 tahun, cukup untuk membeli sebuah pabrik tekstil tua.",
+"Fisher menerbitkan Common Stocks and Uncommon Profits": "Graham mengajarkan beli yang murah; Fisher mengajarkan beli yang hebat dan simpan lama. Gabungan keduanya jadi resep Buffett.",
+"Buffett bertemu Charlie Munger": "Pertemuan makan malam biasa yang melahirkan duet investasi paling terkenal sepanjang masa. Munger membuat Buffett mau membayar lebih untuk bisnis yang benar-benar bagus.",
+"Buffett mengambil alih Berkshire Hathaway": "Buffett membeli pabrik tekstil yang sedang sekarat karena kesal pada pemiliknya. Bisnis tekstilnya gagal, tapi perusahaannya jadi 'wadah' untuk membeli banyak perusahaan lain.",
+"Berkshire membeli See's Candies": "Buffett untuk pertama kalinya membayar mahal untuk bisnis bagus. Toko cokelat ini bisa menaikkan harga tiap tahun tanpa kehilangan pembeli, dan menghasilkan uang puluhan kali lipat.",
+"Soros dan Rogers mendirikan Quantum Fund": "Dua orang ini bertaruh di seluruh dunia: saham, kurs, emas, minyak. Begitu kurs mata uang bebas bergerak setelah 1971, mereka punya ladang baru.",
+"Ray Dalio mendirikan Bridgewater": "Usaha kecil dari apartemen yang tumbuh jadi pengelola uang terbesar dunia bagi dana pensiun dan negara. Dalio terkenal karena mempelajari siklus utang dalam sejarah.",
+"Bogle meluncurkan reksa dana indeks pertama": "Daripada membayar orang mahal untuk memilih saham, beli saja semuanya dengan biaya sangat murah. Ide yang dulu diejek ini sekarang jadi cara menabung jutaan orang.",
+"Julian Robertson mendirikan Tiger Management": "Robertson membeli saham perusahaan yang ia nilai bagus dan bertaruh melawan yang buruk. Ia juga mendidik banyak anak muda yang kemudian membuka dana sendiri.",
+"Templeton merekrut Mark Mobius untuk pasar berkembang": "Templeton menyuruh Mobius mencari peluang di negara yang dianggap terlalu berisiko, termasuk Indonesia. Uang investor asing mulai mengalir ke bursa-bursa Asia.",
+"Buffett membeli saham Coca-Cola": "Setelah pasar anjlok, Buffett membeli merek minuman paling dikenal di dunia dan tak pernah menjualnya. Dividennya terus mengalir sampai sekarang.",
+"Druckenmiller bergabung dengan Soros": "Soros menemukan pengelola dana muda yang berani. Duet ini kemudian melakukan taruhan mata uang paling terkenal dalam sejarah.",
+"Black Wednesday: Soros mengalahkan Bank of England": "Inggris berjanji menjaga pound di kurs tertentu, tapi kekuatannya tak cukup. Soros bertaruh janji itu akan pecah, menjual pound besar-besaran, dan menang dalam satu hari.",
+"Mahathir menyalahkan Soros atas krisis": "Saat ringgit anjlok, Mahathir menuding Soros. Kebanyakan ekonom bilang masalah utamanya ada di dalam: utang dolar dan kurs yang dipatok. Tapi tudingan ini membuat Malaysia memilih jalan sendiri.",
+"Lo Kheng Hong memborong saham saat krisis 1998": "Saat orang Indonesia panik menjual saham, Lo Kheng Hong membeli perusahaan bagus yang harganya sedang hancur. Beberapa tahun kemudian nilainya naik puluhan kali lipat.",
+"Howard Marks menulis memo bubble.com": "Marks memperingatkan nasabahnya bahwa saham internet sudah terlalu mahal, seperti gelembung-gelembung zaman dulu. Dua bulan kemudian gelembungnya pecah.",
+"Tiger Management ditutup": "Robertson menolak ikut demam saham internet, dananya tertinggal, dan investornya pergi. Ia benar soal gelembung, tapi pasar bertahan gila lebih lama dari kesabaran nasabahnya.",
+"Michael Burry bertaruh melawan kredit perumahan": "Burry membaca detail kredit rumah yang tak dibaca orang lain dan sadar banyak yang akan macet. Ia membeli 'asuransi' atas kredit itu dan kaya saat krisis 2008 meledak.",
+"Buffett menanam 5 miliar dolar di Goldman Sachs": "Saat semua orang takut, Buffett datang membawa uang tunai dan meminta syarat bagus. Ia membantu menenangkan pasar dan untung besar.",
+"Berkshire membeli saham BYD": "Atas saran murid Munger, Berkshire membeli saham pembuat baterai Tiongkok yang kemudian jadi raksasa mobil listrik dunia.",
+"Buffett memenangi taruhan melawan hedge fund": "Buffett bertaruh dana indeks murah akan mengalahkan pengelola dana mahal selama 10 tahun. Ia menang telak, membuktikan bahwa biaya tinggi menggerus hasil.",
+"Berkshire membeli saham lima perusahaan dagang Jepang": "Buffett membeli saham Jepang saat banyak orang sudah lupa pasar itu. Ia meminjam dalam yen berbunga hampir nol untuk membelinya.",
+"Archegos runtuh": "Seorang pengelola dana memakai utang raksasa untuk bertaruh pada beberapa saham saja. Saat harga turun sedikit, bank menagih, dan semuanya runtuh dalam dua hari.",
+"BYD masuk pasar Indonesia": "Mobil listrik Tiongkok yang murah masuk Indonesia dan membangun pabrik di Subang. Persaingan dengan merek Jepang yang lama berkuasa jadi makin ketat.",
+"Scott Bessent menjadi Menteri Keuangan Amerika": "Orang yang dulu bertaruh melawan mata uang negara lain sekarang mengurus keuangan Amerika sendiri, termasuk perang tarif.",
+"Ray Dalio diumumkan sebagai penasihat Danantara": "Danantara memasang nama investor terkenal dunia untuk meyakinkan pasar. Status Dalio kemudian berubah jadi penasihat informal.",
+"Buffett mengumumkan pensiun sebagai CEO": "Setelah 60 tahun memimpin, Buffett menyerahkan kemudi Berkshire kepada Greg Abel. Pertanyaan besarnya: bisakah 'budaya Buffett' bertahan tanpa Buffett?",
+"Buffett mundur sebagai ketua Berkshire": "Buffett melepas jabatan terakhirnya dan menyerahkan kursi ketua kepada putranya. Era investor paling terkenal dunia resmi berakhir.",
+"Credit Suisse diambil alih UBS": "Bank tua Swiss yang sudah berkali-kali tersandung skandal akhirnya tumbang saat kepanikan bank menyebar. Pemerintah memaksa saingannya membeli dalam semalam.",
+});
+
+window.EXPLAIN.glossary.push(
+  { term: "Investasi nilai", alias: ["investasi nilai", "investor nilai", "value investing"], plain: "Cara berinvestasi dengan menghitung nilai sebenarnya sebuah perusahaan, lalu membeli hanya saat harganya jauh di bawah nilai itu.", example: "Benjamin Graham, Warren Buffett, Lo Kheng Hong." },
+  { term: "Margin keamanan", alias: ["margin keamanan", "margin of safety"], plain: "Selisih antara nilai sebuah saham dan harga belinya. Semakin besar selisihnya, semakin aman kalau hitunganmu ternyata meleset.", example: "Nilai Rp1.000, dibeli Rp600: margin keamanannya 40 persen." },
+  { term: "Jual kosong", alias: ["jual kosong", "menjual kosong", "short selling", "bertaruh turun", "bertaruh melawan"], plain: "Meminjam saham atau mata uang lalu menjualnya, dengan harapan bisa membelinya kembali lebih murah nanti. Untung kalau harga turun.", example: "Soros menjual pound pada 1992." },
+  { term: "Hedge fund", alias: ["hedge fund"], plain: "Dana investasi untuk orang kaya dan lembaga yang boleh memakai cara lebih bebas: jual kosong, utang, derivatif, di pasar mana saja. Biayanya biasanya mahal.", example: "Quantum Fund, Tiger, Bridgewater." },
+  { term: "Reksa dana indeks", alias: ["reksa dana indeks", "dana indeks", "index fund"], plain: "Reksa dana yang membeli semua saham dalam sebuah indeks, misalnya S&P 500 atau IHSG, tanpa memilih-milih. Biayanya murah karena tak perlu banyak analis.", example: "Reksa dana indeks pertama Vanguard (1976)." },
+  { term: "Bunga majemuk", alias: ["bunga majemuk", "compounding"], plain: "Hasil investasi yang ditanam lagi ikut menghasilkan. Seperti bola salju: makin lama makin cepat membesar.", example: "20 persen setahun selama 60 tahun membuat 1 dolar jadi puluhan ribu dolar." },
+  { term: "Leverage", alias: ["leverage", "uang pinjaman"], plain: "Berinvestasi memakai utang. Kalau harga naik, untungnya berlipat; kalau turun, ruginya juga berlipat, dan bisa melebihi modal sendiri.", example: "Archegos (2021), Jesse Livermore." },
+  { term: "Kontrarian", alias: ["kontrarian"], plain: "Investor yang sengaja melawan arus: membeli saat orang lain panik dan menjual saat orang lain serakah.", example: "John Templeton tahun 1939, Lo Kheng Hong tahun 1998." }
+);
+
+Object.assign(window.EXPLAIN.stories, {
+"Investor legendaris": [
+  "Hampir semua investor besar abad ke-20 bisa dirunut ke beberapa guru. Benjamin Graham mengajar Buffett, Schloss, dan Kahn di Columbia. Soros belajar dari filsuf Karl Popper, lalu mendidik Druckenmiller dan Bessent. Templeton memilih Mobius. Robertson melahirkan 'Tiger cubs'.",
+  "Mereka berbeda gaya: Graham dan Buffett membeli bisnis di bawah nilainya, Soros dan Druckenmiller bertaruh pada kurs dan kebijakan, Bogle membeli seluruh pasar, Simons menyerahkan keputusan ke komputer. Tapi ada benang merahnya: mereka paling sukses saat orang lain panik, dan paling berhati-hati saat orang lain euforia.",
+  "Perhatikan bagaimana taruhan mereka bersinggungan dengan sejarah: crash 1929, Black Wednesday, krisis Asia, dot-com, krisis 2008, sampai Danantara dan perang tarif 2025. Krisis yang menghancurkan banyak orang selalu jadi kesempatan bagi yang sudah bersiap."
+]
+});
+
+window.EXPLAIN.analysis.push(
+{ title: "Apa yang sama dari para investor legendaris",
+  lede: "Gaya mereka berbeda jauh, dari Buffett yang sabar sampai Soros yang agresif. Tapi kalau dirunut, ada beberapa kebiasaan yang selalu muncul.",
+  body: [
+    "Pertama, mereka belajar dari guru, dan gurunya belajar dari krisis. Graham merumuskan 'margin keamanan' setelah nyaris bangkrut pada 1929. Buffett menyerap itu di kelas Graham, lalu Munger mengubahnya. Lo Kheng Hong di Jakarta belajar dari surat-surat Buffett. Ilmu investasi menyebar seperti silsilah keluarga.",
+    "Kedua, mereka membeli saat orang lain takut. Templeton membeli saat Perang Dunia II pecah, Buffett saat Lehman bangkrut, Lo Kheng Hong saat rupiah ambruk 1998. Ini terdengar mudah, tapi sangat sulit dilakukan: saat harga jatuh, berita buruk ada di mana-mana dan semua orang di sekitar menjual.",
+    "Ketiga, mereka tahu batasnya. Buffett hanya membeli bisnis yang ia pahami. Robertson menolak saham internet meski harus menutup dananya. Burry menunggu dua tahun sambil rugi. Sebaliknya, cerita kehancuran hampir selalu melibatkan utang yang terlalu besar: Livermore yang bangkrut berkali-kali, Archegos yang runtuh dalam dua hari.",
+    "Keempat, biaya dan waktu lebih penting dari kepintaran. Bogle menunjukkan bahwa kebanyakan pengelola dana kalah dari pasar setelah biaya, dan Buffett memenangi taruhan untuk membuktikannya. Bagi kebanyakan orang, pelajaran praktisnya justru yang paling membosankan: beli yang murah dan beragam, simpan lama, jangan berutang untuk berinvestasi."
+  ],
+  see: ["Graham dan Dodd menerbitkan Security Analysis", "Templeton membeli semua saham di bawah 1 dolar", "Buffett bertemu Charlie Munger", "Black Wednesday: Soros mengalahkan Bank of England", "Lo Kheng Hong memborong saham saat krisis 1998", "Tiger Management ditutup", "Archegos runtuh", "Buffett memenangi taruhan melawan hedge fund"] }
+);
