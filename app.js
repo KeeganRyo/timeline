@@ -192,6 +192,49 @@
     $("#lede").textContent = `${all.length} kejadian yang tercatat, dari ${yr(lo)} sampai ${yr(hi)}, lengkap dengan fakta menarik di setiap kejadian.`;
   };
 
+  // ---- hero: tokoh acak, tombol bar atas, penanda bagian aktif
+  const featPool = people.filter(p => !p.personal && (p.field === "bisnis" || p.field === "ekonomi") && photoOf(p.name, p.photo));
+  let featAt = Math.floor(Math.random() * Math.max(1, featPool.length));
+  const renderFeat = (swap) => {
+    const el = $("#feat"); if (!el || !featPool.length) return;
+    const p = featPool[(featAt + featPool.length) % featPool.length];
+    const ph = photoOf(p.name, p.photo);
+    const span = p.x ? `${yr(p.b.y)}–${yr(p.x.y)}` : `Lahir ${yr(p.b.y)}`;
+    el.innerHTML = `<button type="button" class="fcard" data-profile="${p.id}">
+        <span class="fpic"><img src="${esc(ph.src)}" alt="" loading="lazy"></span>
+        <span class="ftext"><span class="flab">Tokoh acak</span><b>${esc(p.name)}</b><span class="fyrs">${esc(span)}</span></span>
+      </button>
+      <div class="fnav"><i></i><button type="button" class="fbtn" data-feat="-1" aria-label="Tokoh sebelumnya">←</button><button type="button" class="fbtn on" data-feat="1" aria-label="Tokoh berikutnya">→</button></div>`;
+    if (swap) el.querySelector(".fcard").classList.add("swap");
+  };
+  renderFeat();
+  $("#feat")?.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-feat]"); if (!b) return;
+    featAt += +b.dataset.feat; renderFeat(true);
+  });
+  $("#tbstory")?.addEventListener("click", () => $("#storybtn").click());
+  $("#tbsearch")?.addEventListener("click", () => {
+    $("#controls").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    setTimeout(() => $("#q").focus({ preventScroll: true }), 350);
+  });
+  if ("IntersectionObserver" in window) {
+    const navLinks = [...document.querySelectorAll("#nav a")];
+    const secs = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const seen = new Map();
+    const io = new IntersectionObserver(ents => {
+      for (const e of ents) seen.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : null);
+      const vis = secs.filter(s => seen.get(s.id) != null);
+      const cur = vis.length ? vis[0].id : null;
+      for (const a of navLinks) {
+        const on = a.getAttribute("href") === "#" + cur;
+        a.classList.toggle("on", on);
+        if (on && a.dataset.on !== "1") { const box = a.parentElement; if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2 }); }
+        a.dataset.on = on ? "1" : "";
+      }
+    }, { rootMargin: "-120px 0px -55% 0px" });
+    secs.forEach(s => io.observe(s));
+  }
+
   // ---- lifespan chart
   const ERAS = [
     { id: "kuno", label: "Dunia kuno", from: -380, to: -20, has: p => p.b.y < 0, start: -330 },
