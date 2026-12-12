@@ -78,12 +78,151 @@ window.MARKETS = [
     a: { beli: "Saham paling awal sebuah startup, biasanya dengan harga sangat murah.", siapa: "Orang kaya, sering mantan pendiri startup yang sukses.", cair: "Bisa lebih dari 10 tahun, itu pun kalau startupnya bertahan.", untung: "Kalau startupnya jadi raksasa, investasi kecil bisa bernilai ribuan kali lipat. Kalau gagal, uangnya hilang." },
     legacy: "Banyak pendiri startup yang sudah sukses kini ikut jadi angel bagi startup Indonesia generasi berikutnya.",
     events: ["Istilah angel investor dipakai untuk pemodal startup", "Bechtolsheim memberi cek 100 ribu dolar untuk Google", "Peter Thiel menjadi investor luar pertama Facebook"],
-    src: "https://en.wikipedia.org/wiki/Angel_investor" }
+    src: "https://en.wikipedia.org/wiki/Angel_investor" },
+  { id: "emas", name: "Emas", ic: "coins", era: "Dipakai sebagai uang sejak ribuan tahun lalu", from: -600,
+    who: ["emas batangan", "tabungan emas", "ETF emas"],
+    idea: "Logam yang dipercaya menyimpan nilai selama ribuan tahun. Emas tidak menghasilkan bunga atau dividen; untungnya hanya dari kenaikan harga, yang biasanya melonjak saat krisis dan inflasi tinggi.",
+    m: { risk: 3, liq: 4, open: 5 },
+    a: { beli: "Logam fisik, atau catatan kepemilikan emas di lembaga penyimpan.", siapa: "Siapa saja, mulai dari pecahan setengah gram atau tabungan emas.", cair: "Bisa dijual kapan saja, tapi ada selisih harga beli dan jual.", untung: "Kenaikan harga, terutama saat krisis, inflasi, dan rupiah melemah." },
+    legacy: "Emas batangan, tabungan emas di Pegadaian, dan sejak 2025 layanan bank emas. Emas sering jadi pilihan menjaga nilai saat rupiah melemah.",
+    events: ["Koin pertama dicetak di Lydia", "Fixing harga emas London dimulai", "Roosevelt melarang warga menyimpan emas", "Nixon menghentikan konversi dolar ke emas", "Bank emas Pegadaian dan BSI diresmikan", "Harga emas menembus 4.000 dolar"],
+    src: "https://en.wikipedia.org/wiki/Gold_as_an_investment" },
+  { id: "asuransi", name: "Asuransi dan unit link", ic: "umbrella", era: "Sejak abad ke-17 (Lloyd's, London)", from: 1688,
+    who: ["asuransi jiwa", "asuransi kesehatan", "unit link"],
+    idea: "Asuransi adalah perlindungan: kamu membayar premi supaya kalau musibah datang, ada ganti rugi besar. Unit link menggabungkan asuransi dan investasi dalam satu produk, dengan biaya yang biasanya tinggi di tahun-tahun awal.",
+    m: { risk: 3, liq: 2, open: 5 },
+    a: { beli: "Janji perlindungan dari perusahaan asuransi; pada unit link, ditambah unit investasi.", siapa: "Siapa saja yang membayar premi.", cair: "Asuransi murni tidak untuk dicairkan. Unit link bisa ditarik, tapi menariknya di awal sering kena biaya besar.", untung: "Asuransi murni bukan untuk untung, melainkan mencegah rugi besar. Unit link: hasil investasi dikurangi biaya asuransi dan pengelolaan." },
+    legacy: "Banyak keluhan nasabah unit link membuat OJK memperketat aturannya. Kasus Jiwasraya dan Asabri menunjukkan dana asuransi bisa salah kelola. Banyak perencana keuangan menyarankan asuransi dan investasi dipisah.",
+    events: ["Lloyd's: asuransi kapal lahir di kedai kopi", "Jiwasraya gagal bayar polis", "Kasus korupsi Asabri"],
+    src: "https://en.wikipedia.org/wiki/Unit-linked_insurance_plan" },
+  { id: "derivatif", name: "Derivatif", ic: "sliders-horizontal", era: "Sejak sekitar 1710 (beras Dojima, Osaka)", from: 1710,
+    who: ["kontrak berjangka (futures)", "opsi", "kontrak forex dengan margin"],
+    idea: "Kontrak yang nilainya bergantung pada harga barang lain: beras, minyak, saham, atau mata uang. Bisa dipakai untuk melindungi diri dari perubahan harga, atau untuk bertaruh dengan modal kecil tapi taruhan besar.",
+    m: { risk: 5, liq: 4, open: 3 },
+    a: { beli: "Kontrak: hak atau kewajiban membeli atau menjual sesuatu di harga tertentu pada waktu tertentu.", siapa: "Perusahaan yang ingin melindungi harga, pedagang profesional, dan investor yang paham risikonya.", cair: "Bisa ditutup kapan saja selama pasar buka, tapi kontrak punya tanggal kedaluwarsa.", untung: "Selisih harga. Karena memakai margin, untung dan rugi bisa berlipat jauh melebihi modal." },
+    legacy: "Kontrak berjangka komoditas diawasi Bappebti. Banyak penipuan trading forex dan robot trading memakai istilah derivatif untuk menjanjikan untung cepat.",
+    events: ["Pasar beras Dojima memperdagangkan beras masa depan", "Chicago Board of Trade didirikan", "CBOE membuka perdagangan opsi saham", "Barings, bank tertua Inggris, runtuh karena satu pedagang", "Archegos runtuh"],
+    src: "https://en.wikipedia.org/wiki/Derivative_(finance)" },
+  { id: "pensiun", name: "Dana pensiun", ic: "hourglass", era: "Pensiun negara sejak 1889 (Jerman)", from: 1889,
+    who: ["BPJS Ketenagakerjaan", "Taspen", "DPLK", "401(k)"],
+    idea: "Tabungan wajib atau sukarela untuk masa tua. Iuran dipotong dari gaji selama bekerja, dikelola dan diinvestasikan, lalu dibayarkan setelah pensiun.",
+    m: { risk: 2, liq: 1, open: 5 },
+    a: { beli: "Hak atas tabungan dan hasil investasinya, atau janji uang bulanan di masa tua.", siapa: "Pekerja lewat kantornya, atau perorangan lewat dana pensiun sukarela.", cair: "Umumnya saat pensiun, berhenti bekerja, atau keadaan tertentu sesuai aturan.", untung: "Hasil investasi iuran selama puluhan tahun, ditambah iuran dari pemberi kerja." },
+    legacy: "BPJS Ketenagakerjaan mengelola Jaminan Hari Tua dan Jaminan Pensiun untuk pekerja; Taspen untuk pegawai negeri, Asabri untuk TNI dan Polri.",
+    events: ["Bismarck memperkenalkan pensiun negara", "401(k) lahir, pensiun yang ditabung sendiri", "BPJS Ketenagakerjaan beroperasi penuh", "Kasus korupsi Asabri"],
+    src: "https://en.wikipedia.org/wiki/Pension" },
+  { id: "properti", name: "Properti dan REIT", ic: "house", era: "REIT sejak 1960", from: 1960,
+    who: ["rumah dan tanah", "apartemen sewa", "REIT dan DIRE"],
+    idea: "Membeli rumah, tanah, atau gedung untuk disewakan atau dijual lebih mahal. REIT memecah kepemilikan banyak gedung menjadi saham, sehingga orang biasa bisa ikut dengan modal kecil.",
+    m: { risk: 3, liq: 2, open: 3 },
+    a: { beli: "Tanah atau bangunan; pada REIT, saham perusahaan pemilik banyak properti.", siapa: "Properti fisik butuh modal besar atau KPR. REIT bisa dibeli siapa saja di bursa.", cair: "Properti fisik bisa berbulan-bulan untuk terjual. REIT bisa dijual di bursa kapan saja.", untung: "Uang sewa dan kenaikan harga. Pada REIT, sewa dibagikan rutin sebagai dividen." },
+    legacy: "Kebanyakan orang berinvestasi properti dengan membeli rumah atau tanah lewat KPR. DIRE, versi REIT di Indonesia, ada di bursa tapi kurang populer karena beban pajaknya.",
+    events: ["Amerika melahirkan REIT, saham properti untuk semua", "Gelembung ekonomi Jepang pecah", "Lehman Brothers bangkrut", "Evergrande gagal bayar"],
+    src: "https://en.wikipedia.org/wiki/Real_estate_investment_trust" },
+  { id: "syariah", name: "Investasi syariah", ic: "badge-check", era: "Bank syariah modern sejak 1963", from: 1963,
+    who: ["sukuk", "saham syariah", "reksa dana syariah", "bank syariah"],
+    idea: "Investasi yang mengikuti prinsip Islam: tanpa bunga (riba), berbagi untung dan rugi, terikat pada aset atau usaha nyata, dan hanya untuk usaha yang halal. Sukuk adalah versi syariah dari obligasi.",
+    m: { risk: 3, liq: 4, open: 5 },
+    a: { beli: "Tergantung jenisnya: bagian aset atau proyek (sukuk), saham perusahaan yang lolos saringan syariah, atau unit reksa dana syariah.", siapa: "Siapa saja, Muslim maupun bukan.", cair: "Sama seperti versi biasanya: saham dan reksa dana kapan saja; sukuk saat jatuh tempo atau dijual di pasar.", untung: "Bagi hasil, sewa (ijarah), margin jual beli, atau kenaikan harga, bukan bunga." },
+    legacy: "Ada sukuk negara ritel (SR dan ST), saham yang masuk Daftar Efek Syariah, reksa dana syariah, dan bank syariah seperti Bank Muamalat dan BSI.",
+    events: ["Mit Ghamr, bank syariah modern pertama", "Bank Muamalat, bank syariah pertama Indonesia, berdiri", "Bank Syariah Indonesia lahir dari merger", "Dinar emas Abdul Malik"],
+    src: "https://en.wikipedia.org/wiki/Islamic_banking_and_finance" },
+  { id: "p2p", name: "P2P lending dan urun dana", ic: "handshake", era: "Sejak 2005 (Zopa, Inggris)", from: 2005,
+    who: ["P2P lending berizin OJK", "urun dana saham (securities crowdfunding)", "Kickstarter"],
+    idea: "Lewat aplikasi, orang biasa meminjamkan uang langsung ke orang atau usaha lain (P2P lending), atau ikut patungan modal usaha kecil (urun dana). Bunganya tinggi karena risikonya juga tinggi, dan tidak dijamin LPS.",
+    m: { risk: 4, liq: 1, open: 5 },
+    a: { beli: "Piutang ke peminjam (P2P), atau saham dan surat utang usaha kecil (urun dana).", siapa: "Siapa saja, dengan modal kecil.", cair: "Saat pinjaman lunas atau usahanya membagi hasil. Biasanya tidak bisa ditarik di tengah jalan.", untung: "Bunga dari peminjam atau bagi hasil usaha, dikurangi kerugian dari yang gagal bayar." },
+    legacy: "Diatur OJK sejak 2016. Cek dulu apakah platformnya berizin: pinjol ilegal marak, dan beberapa platform berizin pun pernah gagal mengembalikan dana pemberi pinjaman.",
+    events: ["Zopa, pinjaman P2P pertama", "Kickstarter diluncurkan", "JOBS Act membuka urun dana saham", "OJK mulai mengatur pinjaman P2P"],
+    src: "https://en.wikipedia.org/wiki/Peer-to-peer_lending" },
+  { id: "kripto", name: "Kripto", ic: "zap", era: "Sejak 2009 (Bitcoin)", from: 2009,
+    who: ["Bitcoin", "Ethereum", "stablecoin"],
+    idea: "Aset digital yang dicatat di jaringan komputer tanpa bank sentral. Tidak menghasilkan bunga atau laba usaha; harganya ditentukan seberapa banyak orang mau membeli, sehingga naik-turunnya sangat tajam.",
+    m: { risk: 5, liq: 4, open: 5 },
+    a: { beli: "Token digital yang tercatat atas namamu di jaringan blockchain atau di bursa kripto.", siapa: "Siapa saja lewat bursa kripto berizin.", cair: "Bisa dijual 24 jam, kecuali bursanya bermasalah seperti FTX.", untung: "Kenaikan harga. Sebagian token menawarkan imbal hasil, yang sering kali justru sumber risiko besar." },
+    legacy: "Boleh diperdagangkan sebagai aset, bukan alat pembayaran. Pengawasannya pindah dari Bappebti ke OJK mulai 2025.",
+    events: ["Bitcoin lahir", "Bitcoin dipakai membeli pizza", "El Salvador menjadikan bitcoin alat bayar sah", "Terra-LUNA runtuh", "FTX bangkrut", "ETF Bitcoin disetujui di Amerika"],
+    src: "https://en.wikipedia.org/wiki/Cryptocurrency" }
 ];
 
 window.mountCompare && window.mountCompare(document.getElementById("investasi"), {
-  items: window.MARKETS, qs: window.MARKET_QS, key: "tl.market", y0: 1150, ticks: [1200, 1400, 1600, 1800, 2000],
+  items: window.MARKETS.slice().sort((a, b) => a.from - b.from), qs: window.MARKET_QS, key: "tl.market", y0: 1150, ticks: [1200, 1400, 1600, 1800, 2000],
   whoIc: "building-2", whoLab: "Contoh", legIc: "map-pin", legLab: "Di Indonesia",
   meters: [["risk", "Risiko", "Rendah", "Tinggi"], ["liq", "Mudah dicairkan", "Terkunci lama", "Kapan saja"], ["open", "Terbuka untuk umum", "Khusus orang kaya", "Siapa saja"]],
   count: S => `${S.length} jenis investasi`
 });
+
+// ---- kuis profil risiko: 7 pertanyaan, skor 0–19, hasilnya menunjuk ke jenis di Peta investasi
+(() => {
+  const box = document.getElementById("rq"), TL = window.TL;
+  if (!box || !TL || !window.MARKETS) return;
+  const body = box.querySelector(".rqbody"), { esc, IC } = TL;
+  const M = Object.fromEntries(window.MARKETS.map(m => [m.id, m]));
+  const QS = [
+    { k: "umur", q: "Berapa umurmu?", o: [["Di bawah 25", 3], ["25 sampai 40", 2], ["41 sampai 55", 1], ["Di atas 55", 0]] },
+    { k: "kapan", q: "Kapan uang ini mau dipakai?", o: [["Kurang dari 1 tahun lagi", 0], ["1 sampai 3 tahun lagi", 1], ["3 sampai 5 tahun lagi", 2], ["Lebih dari 5 tahun lagi", 3]] },
+    { k: "darurat", q: "Sudah punya dana darurat 3 sampai 6 bulan biaya hidup?", o: [["Belum", 0], ["Sebagian", 1], ["Sudah", 2]] },
+    { k: "turun", q: "Investasimu turun 20% dalam sebulan. Kamu…", o: [["Jual semua, takut turun lagi", 0], ["Jual sebagian", 1], ["Diamkan saja", 2], ["Beli lagi, mumpung murah", 3]] },
+    { k: "pengalaman", q: "Pernah berinvestasi sebelumnya?", o: [["Belum pernah, baru tabungan", 0], ["Deposito atau emas", 1], ["Reksa dana", 2], ["Saham atau kripto", 3]] },
+    { k: "tujuan", q: "Yang paling kamu cari…", o: [["Nilainya tidak berkurang", 0], ["Tumbuh pelan tapi aman", 1], ["Tumbuh setinggi mungkin, siap naik-turun", 3]] },
+    { k: "gaji", q: "Penghasilanmu tiap bulan…", o: [["Tidak tentu", 0], ["Cukup tetap", 1], ["Tetap, dan ada sisa untuk ditabung", 2]] }
+  ];
+  const PROF = {
+    kons: { name: "Konservatif", ic: "shield-check", desc: "Yang penting uangnya aman dan bisa dipakai saat dibutuhkan. Hasilnya kecil, tetapi tidurmu nyenyak.",
+      mix: [["pasaruang", 60, "Reksa dana pasar uang atau deposito"], ["obligasi", 30, "Obligasi negara ritel (SBN)"], ["emas", 10, "Emas"]],
+      avoid: ["kripto", "derivatif", "p2p"] },
+    mod: { name: "Moderat", ic: "scale", desc: "Kamu mau uangnya tumbuh lebih cepat dari inflasi dan siap melihatnya turun sesekali, asal tidak terlalu dalam.",
+      mix: [["obligasi", 40, "Obligasi atau reksa dana pendapatan tetap"], ["saham", 30, "Saham lewat reksa dana indeks"], ["pasaruang", 20, "Pasar uang"], ["emas", 10, "Emas"]],
+      avoid: ["derivatif", "kripto"] },
+    agr: { name: "Agresif", ic: "rocket", desc: "Waktumu panjang dan kamu tahan melihat nilai turun dalam. Saham jadi mesin utamanya.",
+      mix: [["saham", 65, "Saham atau reksa dana indeks"], ["obligasi", 20, "Obligasi"], ["pasaruang", 15, "Pasar uang sebagai cadangan"]],
+      avoid: ["derivatif"] }
+  };
+  let ans = {};
+  try { ans = JSON.parse(localStorage.getItem("tl.risk")) || {}; } catch {}
+  const save = () => { try { localStorage.setItem("tl.risk", JSON.stringify(ans)); } catch {} };
+  const done = () => QS.every(q => ans[q.k] != null);
+  const result = () => {
+    const sc = QS.reduce((s, q) => s + q.o[ans[q.k]][1], 0);
+    const short = QS[1].o[ans.kapan][1] === 0;
+    const key = short || sc <= 7 ? "kons" : sc <= 13 ? "mod" : "agr";
+    return { sc, key, P: PROF[key], short, noFund: ans.darurat === 0 };
+  };
+  const link = id => M[id] ? `<button type="button" class="rqlink" data-cv="${id}" data-mzjump>${IC(M[id].ic)}${esc(M[id].name)}</button>` : "";
+  const draw = () => {
+    if (!done()) {
+      const n = QS.filter(q => ans[q.k] != null).length;
+      body.innerHTML = `<div class="rqprog" aria-hidden="true"><i style="width:${n / QS.length * 100}%"></i></div>
+        <ol class="rqlist">${QS.map((q, i) => `<li><fieldset><legend><span>${i + 1}</span>${esc(q.q)}</legend><div class="rqopts">${q.o.map(([t], j) => `<button type="button" class="chip" data-rq="${q.k}" data-v="${j}" aria-pressed="${ans[q.k] === j}">${esc(t)}</button>`).join("")}</div></fieldset></li>`).join("")}</ol>
+        <p class="rqhint">${n} dari ${QS.length} terjawab.</p>`;
+      return;
+    }
+    const R = result();
+    body.innerHTML = `<div class="rqres">
+      <div class="rqtop"><span class="sic">${IC(R.P.ic)}</span><div><p class="rqk">Profil risikomu</p><h4>${esc(R.P.name)}</h4><p class="rqsc">Skor ${R.sc} dari 19</p></div></div>
+      <p>${esc(R.P.desc)}</p>
+      ${R.short ? `<p class="rqwarn">${IC("triangle-alert")}<span>Uangnya mau dipakai kurang dari setahun lagi, jadi apa pun jawabanmu yang lain, simpan di tempat yang tidak bisa turun nilainya.</span></p>` : ""}
+      ${R.noFund ? `<p class="rqwarn">${IC("umbrella")}<span><b>Dana darurat dulu.</b> Sebelum berinvestasi, kumpulkan biaya hidup 3 sampai 6 bulan di tabungan atau pasar uang. Pelajarannya ada di <a href="#belajar">Belajar › Keuangan pribadi › Dana darurat</a>.</span></p>` : ""}
+      <h5>Contoh pembagian</h5>
+      <ul class="rqmix">${R.P.mix.map(([id, p, lab]) => `<li><span class="rqlab">${esc(lab)}</span><span class="rqbar"><i style="width:${p}%"></i></span><b>${p}%</b>${link(id)}</li>`).join("")}</ul>
+      <h5>Sebaiknya hindari dulu</h5>
+      <p class="rqav">${R.P.avoid.map(link).join("")}</p>
+      ${R.key === "agr" ? `<p class="rqnote">Kripto boleh, asal hanya uang yang benar-benar siap hilang semuanya, dan porsinya kecil.</p>` : ""}
+      <h5>Pelajari dulu</h5>
+      <p class="rqlearn"><a class="pill sm" href="#belajar">${IC("graduation-cap")}Saham, obligasi, dan pasar uang</a><a class="pill sm" href="#nabung">${IC("piggy-bank")}Simulasi nabung rutin</a></p>
+      <p class="rqdis">${IC("info")}<span>Ini latihan, bukan saran keuangan pribadi. Pembagiannya contoh umum untuk belajar. Sebelum membeli produk apa pun, cek izinnya di OJK.</span></p>
+      <button type="button" class="pill sm" data-rqreset>${IC("rotate-ccw")}Ulangi kuis</button>
+    </div>`;
+  };
+  body.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-rq]");
+    if (b) {
+      ans[b.dataset.rq] = +b.dataset.v; save(); draw();
+      if (done()) box.querySelector(".rqres")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      else { const nx = QS.find(q => ans[q.k] == null); nx && body.querySelector(`[data-rq="${nx.k}"]`)?.focus({ preventScroll: true }); }
+      return;
+    }
+    if (ev.target.closest("[data-rqreset]")) { ans = {}; save(); draw(); body.querySelector("[data-rq]")?.focus(); }
+  });
+  draw();
+})();

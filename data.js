@@ -7263,10 +7263,192 @@ window.TIMELINE = {
         "Pelajarannya: pasar uang memang risikonya rendah, tapi bukan nol.",
         "Reserve Primary Fund akhirnya dilikuidasi."
       ]
+    },
+    {
+      title: "Lloyd's: asuransi kapal lahir di kedai kopi", region: "eropa", field: "bisnis",
+      date: "1688", sources: ["https://en.wikipedia.org/wiki/Lloyd%27s_of_London"],
+      context: "Edward Lloyd membuka kedai kopi di London yang ramai didatangi pelaut, pedagang, dan pemilik kapal. Di sana orang kaya mulai menanggung risiko kapal karam dengan imbalan premi. Kedai kopi ini menjadi cikal bakal Lloyd's of London, pasar asuransi paling terkenal di dunia.",
+      facts: [
+        "Catatan pertama tentang kedai kopi Lloyd muncul di koran London Gazette tahun 1688.",
+        "Prinsip asuransi: banyak orang membayar sedikit (premi) supaya yang tertimpa musibah mendapat ganti rugi besar.",
+        "Lloyd's sampai sekarang bukan perusahaan asuransi, melainkan pasar tempat para penanggung risiko bertemu."
+      ]
+    },
+    {
+      title: "Pasar beras Dojima memperdagangkan beras masa depan", region: "asia", field: "ekonomi",
+      date: "1710", sources: ["https://en.wikipedia.org/wiki/D%C5%8Djima_Rice_Exchange", "https://en.wikipedia.org/wiki/Futures_contract"],
+      context: "Di Osaka, para samurai digaji dengan beras, dan pedagang menukarnya dengan uang di pasar Dojima. Sejak sekitar 1710, orang mulai memperdagangkan kupon beras untuk panen yang belum tiba. Inilah salah satu pasar berjangka (futures) pertama di dunia.",
+      facts: [
+        "Kontrak berjangka adalah janji membeli atau menjual barang di masa depan dengan harga yang disepakati sekarang.",
+        "Petani dan pedagang memakainya untuk mengunci harga; spekulan memakainya untuk bertaruh.",
+        "Keshogunan kemudian mengakui dan mengatur pasar ini secara resmi."
+      ]
+    },
+    {
+      title: "Chicago Board of Trade didirikan", region: "amerika", field: "ekonomi",
+      date: "1848-04-03", sources: ["https://en.wikipedia.org/wiki/Chicago_Board_of_Trade"],
+      context: "Chicago jadi simpul gandum dari ladang-ladang di barat Amerika. Para pedagang mendirikan Chicago Board of Trade untuk merapikan jual beli hasil panen. Di sinilah kontrak berjangka distandarkan dan diperdagangkan besar-besaran.",
+      facts: [
+        "CBOT adalah salah satu bursa berjangka dan opsi tertua di dunia.",
+        "Kontrak berjangka melindungi petani dari jatuhnya harga saat panen raya.",
+        "Sekarang CBOT menjadi bagian dari CME Group."
+      ]
+    },
+    {
+      title: "Bismarck memperkenalkan pensiun negara", region: "eropa", field: "politik",
+      date: "1889", sources: ["https://en.wikipedia.org/wiki/Pension"],
+      context: "Kanselir Jerman Otto von Bismarck ingin meredam gerakan buruh dan sosialis. Salah satu caranya: undang-undang asuransi hari tua dan cacat. Pekerja dan majikan membayar iuran, dan pekerja menerima uang setelah tua atau tidak bisa bekerja.",
+      facts: [
+        "Jerman menjadi salah satu negara pertama dengan sistem pensiun negara untuk pekerja.",
+        "Sampai sekarang sistem pensiun yang manfaatnya mengikuti besar iuran sering disebut model Bismarck.",
+        "Di Indonesia, peran ini dijalankan BPJS Ketenagakerjaan, Taspen untuk pegawai negeri, dan Asabri untuk TNI dan Polri."
+      ],
+      effects: [["BPJS Ketenagakerjaan beroperasi penuh", "Seabad lebih kemudian, Indonesia menjalankan jaminan hari tua nasional untuk pekerja."]]
+    },
+    {
+      title: "Amerika melahirkan REIT, saham properti untuk semua", region: "amerika", field: "ekonomi",
+      date: "1960", sources: ["https://en.wikipedia.org/wiki/Real_estate_investment_trust"],
+      context: "Gedung perkantoran dan mal biasanya hanya bisa dimiliki orang yang sangat kaya. Kongres Amerika membuat aturan Real Estate Investment Trust (REIT): perusahaan yang memiliki banyak properti boleh menjual sahamnya ke publik dan bebas pajak perusahaan asalkan sebagian besar labanya dibagikan.",
+      facts: [
+        "Dengan REIT, orang biasa bisa ikut memiliki gedung, gudang, atau hotel dengan modal kecil.",
+        "Penghasilannya berasal dari uang sewa yang dibagikan rutin sebagai dividen.",
+        "Indonesia punya versi serupa bernama DIRE, tapi kurang populer karena beban pajaknya."
+      ]
+    },
+    {
+      title: "Mit Ghamr, bank syariah modern pertama", region: "asia", field: "ekonomi",
+      date: "1963", sources: ["https://en.wikipedia.org/wiki/Islamic_banking_and_finance"],
+      context: "Di kota kecil Mit Ghamr di delta Sungai Nil, Mesir, ekonom Ahmad Elnaggar membuka bank tabungan yang tidak memakai bunga. Bank ini berbagi untung dengan penabungnya, untuk menarik warga desa yang tidak percaya pada bank negara.",
+      facts: [
+        "Ini bank syariah modern pertama yang tercatat.",
+        "Pemerintah Mesir menutupnya tahun 1968.",
+        "Prinsip keuangan syariah: tidak memakai bunga (riba), berbagi untung dan rugi, dan hanya membiayai usaha yang halal."
+      ],
+      effects: [["Bank Muamalat, bank syariah pertama Indonesia, berdiri", "Gagasan perbankan tanpa bunga menyebar ke negara-negara Muslim, termasuk Indonesia."]]
+    },
+    {
+      title: "CBOE membuka perdagangan opsi saham", region: "amerika", field: "ekonomi",
+      date: "1973-04-26", sources: ["https://en.wikipedia.org/wiki/Cboe_Global_Markets", "https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model"],
+      context: "Chicago Board Options Exchange menjadi bursa pertama yang memperdagangkan opsi saham yang seragam. Di tahun yang sama, Fischer Black dan Myron Scholes menerbitkan rumus untuk menghitung harga wajar sebuah opsi.",
+      facts: [
+        "Opsi adalah hak, bukan kewajiban, untuk membeli atau menjual saham di harga tertentu sebelum tanggal tertentu.",
+        "Merton dan Scholes meraih Nobel Ekonomi 1997 untuk rumus harga opsi ini. Setahun kemudian, hedge fund tempat mereka bergabung, LTCM, runtuh.",
+        "Hari pertama perdagangannya dipilih untuk merayakan ulang tahun ke-125 Chicago Board of Trade."
+      ],
+      effects: [["LTCM runtuh dan diselamatkan 14 bank", "Model harga opsi yang canggih tetap tidak bisa menyelamatkan dana yang memakai utang terlalu besar."]]
+    },
+    {
+      title: "401(k) lahir, pensiun yang ditabung sendiri", region: "amerika", field: "ekonomi",
+      date: "1978", sources: ["https://en.wikipedia.org/wiki/401(k)"],
+      context: "Sebuah pasal kecil dalam undang-undang pajak Amerika tahun 1978 memungkinkan pekerja menyisihkan gaji ke rekening pensiun tanpa dipajaki dulu. Lama-lama 401(k) menggantikan pensiun pasti dari perusahaan: besar pensiun kini tergantung berapa yang ditabung dan hasil investasinya.",
+      facts: [
+        "Namanya diambil dari nomor pasal di undang-undang pajak Amerika: section 401, subsection (k).",
+        "Pensiun dengan manfaat pasti (dijamin perusahaan) berbeda dengan iuran pasti (hasilnya tergantung investasi).",
+        "Tabungan 401(k) membuat jutaan pekerja Amerika ikut memiliki saham lewat reksa dana."
+      ]
+    },
+    {
+      title: "Bank Muamalat, bank syariah pertama Indonesia, berdiri", region: "indonesia", field: "bisnis",
+      date: "1991-11-01", sources: ["https://en.wikipedia.org/wiki/Bank_Muamalat_Indonesia"],
+      context: "Atas prakarsa Majelis Ulama Indonesia dan dukungan pemerintah, Bank Muamalat didirikan sebagai bank syariah pertama di Indonesia. Bank ini mulai beroperasi 1 Mei 1992.",
+      facts: [
+        "Bank syariah tidak memberi bunga, melainkan bagi hasil, jual beli dengan margin, atau sewa.",
+        "Undang-undang perbankan tahun 1998 membuka jalan bagi bank biasa untuk membuka layanan syariah.",
+        "Sekarang ada juga produk investasi syariah: sukuk negara, saham syariah, dan reksa dana syariah."
+      ],
+      effects: [["Bank Syariah Indonesia lahir dari merger", "Tiga puluh tahun kemudian, bank-bank syariah milik negara digabung menjadi satu bank besar."]]
+    },
+    {
+      title: "Barings, bank tertua Inggris, runtuh karena satu pedagang", region: "asia", field: "ekonomi",
+      date: "1995-02-26", sources: ["https://en.wikipedia.org/wiki/Barings_Bank", "https://en.wikipedia.org/wiki/Nick_Leeson"],
+      context: "Nick Leeson, pedagang muda Barings di Singapura, bertaruh besar-besaran lewat kontrak berjangka indeks saham Jepang dan menyembunyikan kerugiannya. Gempa Kobe membuat pasar Jepang anjlok, dan kerugiannya mencapai 827 juta pound. Barings, bank yang berumur lebih dari dua abad, dinyatakan bangkrut.",
+      facts: [
+        "Bank Belanda ING membeli Barings seharga 1 pound dan mengambil alih semua utangnya.",
+        "Derivatif bisa melipatgandakan kerugian dengan sangat cepat, apalagi tanpa pengawasan.",
+        "Barings pernah diselamatkan sekali, saat krisis tahun 1890."
+      ]
+    },
+    {
+      title: "Zopa, pinjaman P2P pertama", region: "eropa", field: "bisnis",
+      date: "2005-02", sources: ["https://en.wikipedia.org/wiki/Peer-to-peer_lending"],
+      context: "Zopa di Inggris mempertemukan orang yang punya uang dengan orang yang butuh pinjaman lewat internet, tanpa bank di tengahnya. Model ini disebut peer-to-peer (P2P) lending: pemberi pinjaman mendapat bunga, peminjam mendapat dana lebih cepat.",
+      facts: [
+        "Zopa adalah perusahaan pinjaman P2P pertama di Inggris.",
+        "Risikonya ditanggung pemberi pinjaman: kalau peminjam gagal bayar, uangnya bisa hilang dan tidak dijamin LPS.",
+        "Model ini kemudian menyebar ke banyak negara, termasuk Indonesia."
+      ],
+      effects: [["OJK mulai mengatur pinjaman P2P", "Sebelas tahun kemudian, P2P lending tumbuh pesat di Indonesia dan mulai diatur."]]
+    },
+    {
+      title: "Kickstarter diluncurkan", region: "amerika", field: "bisnis",
+      date: "2009-04-28", sources: ["https://en.wikipedia.org/wiki/Kickstarter"],
+      context: "Kickstarter memungkinkan siapa saja mengumpulkan dana dari banyak orang untuk sebuah proyek: game, film, alat baru. Pendukung mendapat hadiah atau produknya nanti, bukan saham. Inilah urun dana (crowdfunding) berbasis hadiah.",
+      facts: [
+        "Didirikan oleh Perry Chen, Yancey Strickler, dan Charles Adler.",
+        "Urun dana berbasis hadiah berbeda dengan urun dana saham, yang memberi pendukung sebagian kepemilikan usaha.",
+        "Proyek yang sudah didanai tetap bisa gagal, dan uang pendukung belum tentu kembali."
+      ]
+    },
+    {
+      title: "JOBS Act membuka urun dana saham", region: "amerika", field: "politik",
+      date: "2012-04-05", sources: ["https://en.wikipedia.org/wiki/Jumpstart_Our_Business_Startups_Act", "https://en.wikipedia.org/wiki/Equity_crowdfunding"],
+      context: "Presiden Obama menandatangani undang-undang yang, antara lain, mengizinkan perusahaan kecil menjual saham ke banyak orang biasa lewat internet. Sebelumnya, menawarkan saham ke publik wajib lewat proses yang mahal seperti IPO.",
+      facts: [
+        "Bagian yang paling disorot disebut CROWDFUND Act.",
+        "Investor kecil kini bisa ikut memiliki usaha rintisan, tapi dengan batas jumlah supaya kerugiannya tidak terlalu besar.",
+        "Indonesia mengatur hal serupa lewat OJK dengan nama securities crowdfunding."
+      ]
+    },
+    {
+      title: "BPJS Ketenagakerjaan beroperasi penuh", region: "indonesia", field: "ekonomi",
+      date: "2015-07-01", sources: ["https://en.wikipedia.org/wiki/BPJS_Ketenagakerjaan"],
+      context: "PT Jamsostek, yang mengurus jaminan sosial pekerja sejak 1977, berubah menjadi BPJS Ketenagakerjaan pada 1 Januari 2014, lalu beroperasi penuh mulai 1 Juli 2015. Pekerja dan pemberi kerja membayar iuran untuk jaminan hari tua, pensiun, kecelakaan kerja, dan kematian.",
+      facts: [
+        "Jaminan Hari Tua (JHT) adalah tabungan yang dicairkan saat pensiun, berhenti bekerja, atau keadaan tertentu.",
+        "Jaminan Pensiun memberi uang bulanan setelah pekerja mencapai usia pensiun.",
+        "Cikal bakalnya Jamsostek, yang dibentuk lewat peraturan pemerintah tahun 1977."
+      ]
+    },
+    {
+      title: "OJK mulai mengatur pinjaman P2P", region: "indonesia", field: "ekonomi",
+      date: "2016", sources: ["https://en.wikipedia.org/wiki/Peer-to-peer_lending"],
+      context: "Pinjaman online tumbuh sangat cepat di Indonesia. Otoritas Jasa Keuangan mulai mengatur layanan pinjam-meminjam uang berbasis teknologi, sehingga platform wajib terdaftar dan berizin. Di luar itu, pinjol ilegal tetap marak dengan bunga mencekik dan penagihan kasar.",
+      facts: [
+        "Sebelum meminjam atau mendanai, cek apakah platformnya berizin OJK.",
+        "Bagi pemberi dana, bunga tinggi P2P datang dengan risiko gagal bayar yang tidak dijamin LPS.",
+        "Bagi peminjam, bunga dan denda yang menumpuk bisa membuat utang membengkak cepat."
+      ]
+    },
+    {
+      title: "Bank Syariah Indonesia lahir dari merger", region: "indonesia", field: "bisnis",
+      date: "2021-02-01", sources: ["https://en.wikipedia.org/wiki/Bank_Syariah_Indonesia"],
+      context: "Tiga bank syariah milik BUMN, yaitu BRI Syariah, BNI Syariah, dan Mandiri Syariah, digabung menjadi Bank Syariah Indonesia (BSI). Tujuannya membuat satu bank syariah yang cukup besar untuk bersaing.",
+      facts: [
+        "Izin merger dari OJK keluar 27 Januari 2021, dengan BRI Syariah sebagai perusahaan yang dipertahankan.",
+        "Per Juni 2024, BSI disebut sebagai bank syariah dengan nasabah terbanyak di dunia.",
+        "Tahun 2025 BSI dan Pegadaian diresmikan sebagai bank emas."
+      ],
+      effects: [["Bank emas Pegadaian dan BSI diresmikan", "Bank syariah hasil merger ini kemudian ikut menjalankan layanan bank emas."]]
     }
   ],
 
   places: {
+    "Lloyd's: asuransi kapal lahir di kedai kopi": [51.51, -0.08, "Tower Street, London"],
+    "Pasar beras Dojima memperdagangkan beras masa depan": [34.697, 135.494, "Dojima, Osaka"],
+    "Chicago Board of Trade didirikan": [41.878, -87.632, "Chicago"],
+    "Bismarck memperkenalkan pensiun negara": [52.52, 13.405, "Berlin"],
+    "Amerika melahirkan REIT, saham properti untuk semua": [38.89, -77.009, "Washington, D.C."],
+    "Mit Ghamr, bank syariah modern pertama": [30.717, 31.25, "Mit Ghamr, Mesir"],
+    "CBOE membuka perdagangan opsi saham": [41.877, -87.632, "Chicago"],
+    "401(k) lahir, pensiun yang ditabung sendiri": [38.89, -77.009, "Washington, D.C."],
+    "Bank Muamalat, bank syariah pertama Indonesia, berdiri": [-6.208, 106.82, "Jakarta"],
+    "Barings, bank tertua Inggris, runtuh karena satu pedagang": [1.283, 103.851, "Singapura"],
+    "Zopa, pinjaman P2P pertama": [51.507, -0.128, "London"],
+    "Kickstarter diluncurkan": [40.713, -73.99, "New York"],
+    "JOBS Act membuka urun dana saham": [38.897, -77.037, "Gedung Putih, Washington"],
+    "BPJS Ketenagakerjaan beroperasi penuh": [-6.226, 106.81, "Jakarta"],
+    "OJK mulai mengatur pinjaman P2P": [-6.181, 106.833, "Jakarta"],
+    "Bank Syariah Indonesia lahir dari merger": [-6.2, 106.823, "Jakarta"],
     "Venesia menerbitkan prestiti, cikal bakal obligasi negara": [45.438, 12.336, "Venesia"],
     "Statute of Uses: Henry VIII menertibkan cikal bakal trust": [51.499, -0.125, "Westminster, London"],
     "Inggris menerbitkan consol, obligasi tanpa jatuh tempo": [51.514, -0.088, "Bank of England, London"],
@@ -7996,7 +8178,7 @@ window.TIMELINE = {
       events: ["McLean Industries melakukan leveraged buyout pertama", "KKR didirikan", "Blackstone didirikan", "KKR mengambil alih RJR Nabisco", "Gelembung dot-com pecah", "Blackstone melantai di bursa", "Lehman Brothers bangkrut", "IMF: kredit privat tembus 2 triliun dolar", "Danantara diluncurkan"] },
     { title: "Jenis-jenis investasi", desc: "Saham, obligasi, pasar uang, reksa dana, hedge fund, modal ventura, angel investor, private equity, dan trust fund: kapan masing-masing lahir dan kejadian yang membentuknya.",
       people: ["J. P. Morgan", "George Soros", "John Bogle"],
-      events: ["Venesia menerbitkan prestiti, cikal bakal obligasi negara", "Statute of Uses: Henry VIII menertibkan cikal bakal trust", "VOC didirikan", "Bank of England didirikan", "Inggris menerbitkan consol, obligasi tanpa jatuh tempo", "Van Ketwich membuat dana investasi pertama", "Kesepakatan Buttonwood, cikal bakal Bursa New York", "Goldman Sachs didirikan", "Standard Oil Trust dibentuk", "Indeks Dow Jones pertama diterbitkan", "Bursa efek pertama dibuka di Batavia", "Amerika mulai melelang Treasury bills", "ARD, firma modal ventura pertama, berdiri", "Alfred Winslow Jones membuat hedge fund pertama", "McLean Industries melakukan leveraged buyout pertama", "Reserve Fund, reksa dana pasar uang pertama", "Bogle meluncurkan reksa dana indeks pertama", "Istilah angel investor dipakai untuk pemodal startup", "KKR mengambil alih RJR Nabisco", "Drexel Burnham Lambert bangkrut, akhir era junk bond", "Black Wednesday: Soros mengalahkan Bank of England", "Bechtolsheim memberi cek 100 ribu dolar untuk Google", "LTCM runtuh dan diselamatkan 14 bank", "Peter Thiel menjadi investor luar pertama Facebook", "Reserve Primary Fund jatuh di bawah 1 dolar", "Archegos runtuh", "IMF: kredit privat tembus 2 triliun dolar"] }
+      events: ["Venesia menerbitkan prestiti, cikal bakal obligasi negara", "Statute of Uses: Henry VIII menertibkan cikal bakal trust", "VOC didirikan", "Bank of England didirikan", "Inggris menerbitkan consol, obligasi tanpa jatuh tempo", "Van Ketwich membuat dana investasi pertama", "Kesepakatan Buttonwood, cikal bakal Bursa New York", "Goldman Sachs didirikan", "Standard Oil Trust dibentuk", "Indeks Dow Jones pertama diterbitkan", "Bursa efek pertama dibuka di Batavia", "Amerika mulai melelang Treasury bills", "ARD, firma modal ventura pertama, berdiri", "Alfred Winslow Jones membuat hedge fund pertama", "McLean Industries melakukan leveraged buyout pertama", "Reserve Fund, reksa dana pasar uang pertama", "Bogle meluncurkan reksa dana indeks pertama", "Istilah angel investor dipakai untuk pemodal startup", "KKR mengambil alih RJR Nabisco", "Drexel Burnham Lambert bangkrut, akhir era junk bond", "Black Wednesday: Soros mengalahkan Bank of England", "Bechtolsheim memberi cek 100 ribu dolar untuk Google", "LTCM runtuh dan diselamatkan 14 bank", "Peter Thiel menjadi investor luar pertama Facebook", "Reserve Primary Fund jatuh di bawah 1 dolar", "Archegos runtuh", "IMF: kredit privat tembus 2 triliun dolar", "Lloyd's: asuransi kapal lahir di kedai kopi", "Pasar beras Dojima memperdagangkan beras masa depan", "Bismarck memperkenalkan pensiun negara", "Amerika melahirkan REIT, saham properti untuk semua", "Mit Ghamr, bank syariah modern pertama", "CBOE membuka perdagangan opsi saham", "Bank Muamalat, bank syariah pertama Indonesia, berdiri", "Zopa, pinjaman P2P pertama", "OJK mulai mengatur pinjaman P2P"] }
   ],
 
   families: [
