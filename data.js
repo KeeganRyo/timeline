@@ -7077,10 +7077,214 @@ window.TIMELINE = {
         "Tahun 2024 dana utang privat membiayai 77 persen pinjaman leveraged buyout di dunia.",
         "Pinjamannya tidak diperdagangkan di bursa, sehingga sulit diketahui berapa nilai sebenarnya saat krisis."
       ]
+    },
+    {
+      title: "Venesia menerbitkan prestiti, cikal bakal obligasi negara", region: "eropa", field: "ekonomi",
+      date: "1172", sources: ["https://en.wikipedia.org/wiki/Government_bond"],
+      context: "Republik Venesia butuh uang untuk perang dan pertahanan. Daripada menaikkan pajak, negara mewajibkan warga kaya meminjamkan uang dan membayar mereka bunga. Pinjaman paksa yang disebut prestiti ini termasuk aset pertama yang mirip obligasi negara.",
+      facts: [
+        "Prinsipnya sama dengan obligasi sekarang: negara meminjam, pemberi pinjaman menerima bunga rutin.",
+        "Bedanya, prestiti diwajibkan. Obligasi modern dibeli secara sukarela.",
+        "Negara-kota Italia seperti Venesia, Genoa, dan Florence juga melahirkan perbankan modern."
+      ],
+      effects: [["Inggris menerbitkan consol, obligasi tanpa jatuh tempo", "Ratusan tahun kemudian, utang negara berubah jadi surat berharga yang diperjualbelikan bebas."]]
+    },
+    {
+      title: "Statute of Uses: Henry VIII menertibkan cikal bakal trust", region: "eropa", field: "politik",
+      date: "1536", sources: ["https://en.wikipedia.org/wiki/Statute_of_Uses", "https://en.wikipedia.org/wiki/Trust_law"],
+      context: "Di Inggris, bangsawan biasa menitipkan tanahnya ke orang lain untuk dikelola bagi keluarganya (disebut use). Akibatnya tanah itu lolos dari pajak dan pungutan raja. Henry VIII yang sedang butuh uang memaksa parlemen membatasi cara ini. Pengacara lalu mencari celah baru, dan dari situlah trust modern berkembang.",
+      facts: [
+        "Dalam trust ada tiga pihak: settlor (pemilik harta yang menitipkan), trustee (pengelola yang memegang harta secara hukum), dan beneficiary (yang menikmati hasilnya).",
+        "Undang-undangnya diajukan 1535 dan disahkan 1536.",
+        "Trust fund keluarga kaya sekarang memakai prinsip yang sama: harta dipegang pengelola, hasilnya dibagikan ke ahli waris sesuai aturan pendirinya."
+      ]
+    },
+    {
+      title: "Inggris menerbitkan consol, obligasi tanpa jatuh tempo", region: "eropa", field: "ekonomi",
+      date: "1751", sources: ["https://en.wikipedia.org/wiki/Consol_(bond)", "https://en.wikipedia.org/wiki/Bank_of_England"],
+      context: "Pemerintah Inggris menyatukan banyak utang lamanya menjadi satu jenis surat utang lewat Bank of England: consol, singkatan dari consolidated annuities. Uniknya, consol tidak punya tanggal jatuh tempo. Pemegangnya menerima bunga selamanya, kecuali pemerintah memutuskan melunasinya.",
+      facts: [
+        "Obligasi tanpa jatuh tempo disebut obligasi abadi (perpetual bond).",
+        "Consol bisa diperjualbelikan, jadi pemegangnya tidak harus menunggu dilunasi untuk mendapat uangnya kembali.",
+        "Semua consol yang tersisa akhirnya sudah dilunasi pemerintah Inggris."
+      ]
+    },
+    {
+      title: "Van Ketwich membuat dana investasi pertama", region: "eropa", field: "ekonomi",
+      date: "1774", approx: true, sources: ["https://en.wikipedia.org/wiki/Mutual_fund"],
+      context: "Setelah krisis kredit 1772 sampai 1773 membuat banyak orang rugi, pengusaha Amsterdam Abraham van Ketwich membuat dana bernama Eendragt Maakt Magt, artinya persatuan menciptakan kekuatan. Uang banyak investor kecil dikumpulkan lalu disebar ke banyak investasi supaya risikonya terbagi.",
+      facts: [
+        "Inilah cikal bakal reksa dana: patungan supaya investor kecil bisa ikut berinvestasi dengan risiko yang tersebar.",
+        "Reksa dana terbuka pertama yang unitnya bisa dijual kembali kapan saja lahir di Amerika tahun 1924: Massachusetts Investors Trust.",
+        "Di Indonesia, reksa dana sekarang bisa dibeli mulai puluhan ribu rupiah lewat aplikasi."
+      ],
+      effects: [["Bogle meluncurkan reksa dana indeks pertama", "Dua abad kemudian, ide patungan ini dibuat semurah mungkin: beli semua saham di indeks."]]
+    },
+    {
+      title: "Kesepakatan Buttonwood, cikal bakal Bursa New York", region: "amerika", field: "ekonomi",
+      date: "1792-05-17", sources: ["https://en.wikipedia.org/wiki/Buttonwood_Agreement"],
+      context: "Dua puluh empat pialang terkemuka New York menandatangani kesepakatan di 68 Wall Street: mereka hanya berdagang di antara mereka sendiri, tanpa juru lelang, dengan komisi minimum yang sama. Kelompok inilah yang kemudian menjadi Bursa Saham New York (NYSE).",
+      facts: [
+        "Dinamai Buttonwood karena para pialang biasa berkumpul di bawah pohon buttonwood (sejenis platanus) di Wall Street.",
+        "Komisi minimum warisan kesepakatan ini baru dihapus pengawas pasar modal Amerika tahun 1975.",
+        "Bursa saham tertua yang modern tetap Amsterdam, yang lahir untuk memperdagangkan saham VOC sejak 1602."
+      ]
+    },
+    {
+      title: "Goldman Sachs didirikan", region: "amerika", field: "bisnis",
+      date: "1869", sources: ["https://en.wikipedia.org/wiki/Goldman_Sachs", "https://en.wikipedia.org/wiki/Commercial_paper"],
+      context: "Marcus Goldman membuka kantor satu ruangan di basement di New York. Firmanya merintis pemakaian commercial paper: surat utang jangka pendek yang membantu pengusaha mendapat uang cepat. Commercial paper adalah salah satu isi utama pasar uang.",
+      facts: [
+        "Goldman Sachs dikenal sebagai perintis pemakaian commercial paper untuk para pengusaha.",
+        "Pasar uang adalah tempat pinjam-meminjam jangka pendek, biasanya kurang dari setahun.",
+        "Goldman Sachs kemudian menjadi salah satu bank investasi terbesar di dunia."
+      ]
+    },
+    {
+      title: "Standard Oil Trust dibentuk", region: "amerika", field: "bisnis",
+      date: "1882-01-02", sources: ["https://en.wikipedia.org/wiki/Standard_Oil"],
+      who: ["John D. Rockefeller Sr."],
+      context: "Rockefeller dan rekan-rekannya menyerahkan saham puluhan perusahaan minyak di berbagai negara bagian kepada satu kelompok trustee. Lewat trust ini, semuanya dikendalikan dari satu meja. Bentuk ini ditiru perusahaan raksasa lain, sampai kata trust di Amerika berarti monopoli.",
+      facts: [
+        "Dari sinilah istilah antitrust: undang-undang untuk melawan monopoli.",
+        "Trust bisnis seperti ini berbeda dengan trust fund keluarga, tapi prinsip hukumnya sama: harta dipegang trustee untuk kepentingan orang lain.",
+        "Kerajaan bisnis Standard Oil bertahan sampai 1911, ketika Mahkamah Agung Amerika memecahnya."
+      ],
+      effects: [["Standard Oil dipecah", "Kekuasaan trust ini akhirnya dibongkar lewat undang-undang antitrust."]]
+    },
+    {
+      title: "Indeks Dow Jones pertama diterbitkan", region: "amerika", field: "ekonomi",
+      date: "1896-05-26", sources: ["https://en.wikipedia.org/wiki/Dow_Jones_Industrial_Average"],
+      context: "Wartawan Charles Dow ingin satu angka yang menggambarkan naik-turunnya pasar saham. Ia merata-ratakan harga 12 saham perusahaan industri besar. Lahirlah indeks saham: satu angka untuk membaca suasana seluruh bursa.",
+      facts: [
+        "Nilai awalnya sekitar 40.",
+        "Di Indonesia, indeks yang paling sering disebut adalah IHSG (Indeks Harga Saham Gabungan).",
+        "Indeks juga memungkinkan reksa dana indeks: membeli semua saham di dalamnya tanpa memilih-milih."
+      ]
+    },
+    {
+      title: "Amerika mulai melelang Treasury bills", region: "amerika", field: "ekonomi",
+      date: "1929", sources: ["https://en.wikipedia.org/wiki/United_States_Treasury_security"],
+      context: "Pemerintah Amerika meniru Inggris: surat utang jangka pendek negara (Treasury bills) dijual lewat lelang kepada penawar harga tertinggi. T-bill menjadi alat pasar uang paling aman di dunia, tempat bank, perusahaan, dan dana pasar uang menyimpan uang untuk beberapa minggu atau bulan.",
+      facts: [
+        "T-bill tidak membayar bunga. Ia dijual di bawah nilai nominal, dan selisihnya adalah keuntungan pembeli.",
+        "Jangka waktunya pendek, paling lama sekitar satu tahun.",
+        "Indonesia punya versi serupa: Surat Perbendaharaan Negara (SPN)."
+      ]
+    },
+    {
+      title: "ARD, firma modal ventura pertama, berdiri", region: "amerika", field: "bisnis",
+      date: "1946", sources: ["https://en.wikipedia.org/wiki/American_Research_and_Development_Corporation", "https://en.wikipedia.org/wiki/Venture_capital"],
+      context: "Profesor Harvard Georges Doriot memimpin American Research and Development Corporation di Boston, firma yang sengaja menanam uang di perusahaan baru yang berisiko tinggi. Inilah lahirnya modal ventura (venture capital) modern.",
+      facts: [
+        "Tahun 1957 ARD menanam 70 ribu dolar di Digital Equipment Corporation (DEC). Nilainya kemudian melonjak berlipat-lipat dan menjadi kisah sukses modal ventura pertama.",
+        "Murid-murid Doriot ikut mendanai Fairchild Semiconductor dan Intel, cikal bakal Silicon Valley.",
+        "Modal ventura bertaruh pada banyak startup sekaligus: sebagian besar gagal, tapi satu yang sukses besar bisa menutup semuanya."
+      ]
+    },
+    {
+      title: "Alfred Winslow Jones membuat hedge fund pertama", region: "amerika", field: "ekonomi",
+      date: "1949", sources: ["https://en.wikipedia.org/wiki/Alfred_Winslow_Jones", "https://en.wikipedia.org/wiki/Hedge_fund"],
+      context: "Wartawan dan sosiolog Alfred Winslow Jones membuat dana yang membeli saham yang ia anggap bagus sekaligus menjual kosong saham yang ia anggap jelek. Kalau pasar jatuh, kerugian di satu sisi ditutup untung di sisi lain. Ia menyebutnya hedged fund, dana yang dilindungi.",
+      facts: [
+        "Strategi beli dan jual kosong sekaligus ini disebut long-short.",
+        "Jones memungut biaya kelola 2 persen dan 20 persen dari keuntungan. Skema 2 dan 20 ini kemudian ditiru hampir semua hedge fund.",
+        "Hedge fund hanya boleh menerima investor kaya dan lembaga, sehingga aturannya lebih longgar daripada reksa dana."
+      ],
+      effects: [["Soros dan Rogers mendirikan Quantum Fund", "Generasi berikutnya membawa hedge fund ke taruhan besar di mata uang dan negara."]]
+    },
+    {
+      title: "Reserve Fund, reksa dana pasar uang pertama", region: "amerika", field: "ekonomi",
+      date: "1971", sources: ["https://en.wikipedia.org/wiki/Money_market_fund"],
+      context: "Saat itu aturan Amerika (Regulation Q) membatasi bunga rekening bank, sementara bunga surat utang jangka pendek bisa lebih tinggi. Bruce Bent dan Henry Brown membuat Reserve Fund: uang banyak orang dikumpulkan lalu ditaruh di pasar uang, sehingga orang biasa ikut menikmati bunganya.",
+      facts: [
+        "Reksa dana pasar uang menaruh uang di T-bill, deposito, dan commercial paper yang jatuh temponya pendek.",
+        "Nilainya dijaga tetap 1 dolar per unit, sehingga terasa seaman tabungan, padahal tidak dijamin.",
+        "Di Indonesia, reksa dana pasar uang sering jadi pilihan pertama investor pemula."
+      ],
+      effects: [["Reserve Primary Fund jatuh di bawah 1 dolar", "Tiga puluh tujuh tahun kemudian, dana penerusnya menjadi korban krisis 2008."]]
+    },
+    {
+      title: "Istilah angel investor dipakai untuk pemodal startup", region: "amerika", field: "bisnis",
+      date: "1978", sources: ["https://en.wikipedia.org/wiki/Angel_investor"],
+      context: "Profesor William Wetzel dari University of New Hampshire meneliti dari mana pengusaha mendapat modal awal. Ia memakai kata angel, istilah dari dunia teater Broadway untuk orang kaya yang mendanai pertunjukan yang nyaris tutup, untuk orang kaya yang menanam uang pribadinya di usaha rintisan.",
+      facts: [
+        "Angel investor memakai uangnya sendiri, beda dengan modal ventura yang mengelola uang orang lain.",
+        "Biasanya angel masuk paling awal, saat usahanya baru berupa ide dan tim kecil.",
+        "Imbalannya saham dengan harga murah. Risikonya: kebanyakan startup gagal dan uangnya hilang."
+      ]
+    },
+    {
+      title: "Drexel Burnham Lambert bangkrut, akhir era junk bond", region: "amerika", field: "bisnis",
+      date: "1990-02", sources: ["https://en.wikipedia.org/wiki/Drexel_Burnham_Lambert", "https://en.wikipedia.org/wiki/High-yield_debt"],
+      context: "Sepanjang 1980-an, Michael Milken di bank Drexel menjual obligasi berbunga tinggi dari perusahaan berisiko, dijuluki junk bond, untuk membiayai banyak leveraged buyout. Setelah terbongkar praktik ilegal di pasar junk bond, Drexel terpaksa bangkrut pada Februari 1990.",
+      facts: [
+        "Milken pernah dibayar 295 juta dolar setahun, gaji karyawan tertinggi di zaman modern saat itu.",
+        "Junk bond adalah obligasi dengan peringkat kredit rendah: bunganya tinggi karena risiko gagal bayarnya juga tinggi.",
+        "Sekarang namanya lebih halus: obligasi imbal hasil tinggi (high yield)."
+      ]
+    },
+    {
+      title: "Bechtolsheim memberi cek 100 ribu dolar untuk Google", region: "amerika", field: "bisnis",
+      date: "1998-09", sources: ["https://en.wikipedia.org/wiki/Andy_Bechtolsheim", "https://en.wikipedia.org/wiki/History_of_Google"],
+      context: "Larry Page dan Sergey Brin masih mahasiswa Stanford dengan mesin pencari buatan sendiri. Andy Bechtolsheim, salah satu pendiri Sun Microsystems, menjadi salah satu investor pertama Google dengan 100 ribu dolar. David Cheriton menanam jumlah yang sama.",
+      facts: [
+        "Contoh klasik angel investor: orang yang sudah sukses menanam uang pribadinya di startup yang baru seumur jagung.",
+        "Investasi kecil di tahap paling awal bisa bernilai miliaran dolar kalau startupnya berhasil.",
+        "Setelah angel, Google mendapat dana dari firma modal ventura Sequoia dan Kleiner Perkins tahun 1999."
+      ]
+    },
+    {
+      title: "LTCM runtuh dan diselamatkan 14 bank", region: "amerika", field: "ekonomi",
+      date: "1998-09-23", sources: ["https://en.wikipedia.org/wiki/Long-Term_Capital_Management"],
+      context: "Long-Term Capital Management adalah hedge fund berisi para jenius, termasuk peraih Nobel Myron Scholes dan Robert Merton. Mereka memakai utang sangat besar untuk taruhan kecil yang dianggap pasti. Krisis Asia 1997 dan krisis Rusia 1998 membuat taruhannya berbalik, dan LTCM rugi 4,6 miliar dolar dalam kurang dari empat bulan.",
+      facts: [
+        "Bank sentral New York mengumpulkan 14 bank untuk menyuntikkan 3,6 miliar dolar, karena takut kejatuhan LTCM menyeret seluruh sistem keuangan.",
+        "Pelajarannya: model matematika secanggih apa pun bisa salah, dan utang besar membuat kesalahan kecil jadi bencana.",
+        "Kisah ini sering disebut contoh hedge fund yang terlalu besar untuk dibiarkan jatuh."
+      ]
+    },
+    {
+      title: "Peter Thiel menjadi investor luar pertama Facebook", region: "amerika", field: "bisnis",
+      date: "2004-08", sources: ["https://en.wikipedia.org/wiki/Peter_Thiel"],
+      context: "Facebook baru berumur beberapa bulan dan masih dijalankan mahasiswa. Peter Thiel, salah satu pendiri PayPal, menanam 500 ribu dolar untuk 10,2 persen saham. Ia menjadi investor luar pertama Facebook.",
+      facts: [
+        "Valuasi tersirat Facebook saat itu sekitar 5 juta dolar.",
+        "Thiel kemudian mendirikan firma modal ventura Founders Fund.",
+        "Polanya umum di Silicon Valley: pendiri startup yang sukses menjadi angel investor bagi generasi berikutnya."
+      ]
+    },
+    {
+      title: "Reserve Primary Fund jatuh di bawah 1 dolar", region: "amerika", field: "ekonomi",
+      date: "2008-09-16", sources: ["https://en.wikipedia.org/wiki/Reserve_Primary_Fund", "https://en.wikipedia.org/wiki/Money_market_fund"],
+      context: "Sehari setelah Lehman Brothers bangkrut, dana pasar uang besar milik Reserve, perusahaan yang membuat dana pasar uang pertama, harus mencoret commercial paper Lehman yang dipegangnya. Nilai unitnya turun ke 97 sen, di bawah 1 dolar. Peristiwa ini disebut breaking the buck, dan investor panik menarik uang dari dana pasar uang lain.",
+      facts: [
+        "Untuk menghentikan kepanikan, Departemen Keuangan Amerika menjamin dana pasar uang dengan dana sampai 50 miliar dolar.",
+        "Pelajarannya: pasar uang memang risikonya rendah, tapi bukan nol.",
+        "Reserve Primary Fund akhirnya dilikuidasi."
+      ]
     }
   ],
 
   places: {
+    "Venesia menerbitkan prestiti, cikal bakal obligasi negara": [45.438, 12.336, "Venesia"],
+    "Statute of Uses: Henry VIII menertibkan cikal bakal trust": [51.499, -0.125, "Westminster, London"],
+    "Inggris menerbitkan consol, obligasi tanpa jatuh tempo": [51.514, -0.088, "Bank of England, London"],
+    "Van Ketwich membuat dana investasi pertama": [52.373, 4.893, "Amsterdam"],
+    "Kesepakatan Buttonwood, cikal bakal Bursa New York": [40.706, -74.009, "68 Wall Street, New York"],
+    "Goldman Sachs didirikan": [40.708, -74.012, "New York"],
+    "Standard Oil Trust dibentuk": [41.499, -81.694, "Cleveland"],
+    "Indeks Dow Jones pertama diterbitkan": [40.706, -74.011, "New York"],
+    "Amerika mulai melelang Treasury bills": [38.898, -77.034, "Washington, D.C."],
+    "ARD, firma modal ventura pertama, berdiri": [42.36, -71.058, "Boston"],
+    "Alfred Winslow Jones membuat hedge fund pertama": [40.754, -73.984, "New York"],
+    "Reserve Fund, reksa dana pasar uang pertama": [40.752, -73.977, "New York"],
+    "Istilah angel investor dipakai untuk pemodal startup": [43.136, -70.934, "University of New Hampshire"],
+    "Drexel Burnham Lambert bangkrut, akhir era junk bond": [40.707, -74.011, "New York"],
+    "Bechtolsheim memberi cek 100 ribu dolar untuk Google": [37.428, -122.17, "Stanford, Palo Alto"],
+    "LTCM runtuh dan diselamatkan 14 bank": [41.026, -73.628, "Greenwich, Connecticut"],
+    "Peter Thiel menjadi investor luar pertama Facebook": [37.444, -122.16, "Palo Alto"],
+    "Reserve Primary Fund jatuh di bawah 1 dolar": [40.752, -73.977, "New York"],
     "Buku Thomas Mun, pegangan kaum merkantilis, terbit": [51.507, -0.128, "London"],
     "Quesnay menggambar Tableau économique": [48.805, 2.12, "Versailles"],
     "Ricardo menjelaskan keunggulan komparatif": [51.513, -0.089, "London"],
@@ -7789,7 +7993,10 @@ window.TIMELINE = {
       events: ["Buku Thomas Mun, pegangan kaum merkantilis, terbit", "Quesnay menggambar Tableau économique", "Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif", "Marx menerbitkan Das Kapital", "Revolusi marginal: Menger dan Jevons", "Alfred Marshall menerbitkan Principles of Economics", "Crash Wall Street dan awal Depresi Besar", "Keynes menerbitkan The General Theory", "Hayek menerbitkan The Road to Serfdom", "Friedman dan Schwartz menerbitkan A Monetary History", "Embargo minyak 1973", "Kahneman dan Tversky menerbitkan teori prospek", "Volcker menaikkan suku bunga", "Reagan memangkas pajak besar-besaran", "Lehman Brothers bangkrut"] },
     { title: "Private equity dan pasar privat", desc: "Membeli perusahaan dengan utang, memperbaikinya, lalu menjualnya lagi: dari J. P. Morgan dan LBO pertama McLean sampai KKR, Blackstone, dan pasar kredit privat 2 triliun dolar.",
       people: ["J. P. Morgan"],
-      events: ["McLean Industries melakukan leveraged buyout pertama", "KKR didirikan", "Blackstone didirikan", "KKR mengambil alih RJR Nabisco", "Gelembung dot-com pecah", "Blackstone melantai di bursa", "Lehman Brothers bangkrut", "IMF: kredit privat tembus 2 triliun dolar", "Danantara diluncurkan"] }
+      events: ["McLean Industries melakukan leveraged buyout pertama", "KKR didirikan", "Blackstone didirikan", "KKR mengambil alih RJR Nabisco", "Gelembung dot-com pecah", "Blackstone melantai di bursa", "Lehman Brothers bangkrut", "IMF: kredit privat tembus 2 triliun dolar", "Danantara diluncurkan"] },
+    { title: "Jenis-jenis investasi", desc: "Saham, obligasi, pasar uang, reksa dana, hedge fund, modal ventura, angel investor, private equity, dan trust fund: kapan masing-masing lahir dan kejadian yang membentuknya.",
+      people: ["J. P. Morgan", "George Soros", "John Bogle"],
+      events: ["Venesia menerbitkan prestiti, cikal bakal obligasi negara", "Statute of Uses: Henry VIII menertibkan cikal bakal trust", "VOC didirikan", "Bank of England didirikan", "Inggris menerbitkan consol, obligasi tanpa jatuh tempo", "Van Ketwich membuat dana investasi pertama", "Kesepakatan Buttonwood, cikal bakal Bursa New York", "Goldman Sachs didirikan", "Standard Oil Trust dibentuk", "Indeks Dow Jones pertama diterbitkan", "Bursa efek pertama dibuka di Batavia", "Amerika mulai melelang Treasury bills", "ARD, firma modal ventura pertama, berdiri", "Alfred Winslow Jones membuat hedge fund pertama", "McLean Industries melakukan leveraged buyout pertama", "Reserve Fund, reksa dana pasar uang pertama", "Bogle meluncurkan reksa dana indeks pertama", "Istilah angel investor dipakai untuk pemodal startup", "KKR mengambil alih RJR Nabisco", "Drexel Burnham Lambert bangkrut, akhir era junk bond", "Black Wednesday: Soros mengalahkan Bank of England", "Bechtolsheim memberi cek 100 ribu dolar untuk Google", "LTCM runtuh dan diselamatkan 14 bank", "Peter Thiel menjadi investor luar pertama Facebook", "Reserve Primary Fund jatuh di bawah 1 dolar", "Archegos runtuh", "IMF: kredit privat tembus 2 triliun dolar"] }
   ],
 
   families: [
