@@ -445,6 +445,84 @@ window.LEARN = {
           ]
         }
       ]
+    },
+    {
+      id: "u11", title: "Mazhab ekonomi", icon: "library",
+      desc: "Ratusan tahun perdebatan: dari mana kekayaan, kenapa harga naik, dan apa yang harus dilakukan saat krisis.",
+      lessons: [
+        {
+          id: "u11l1", title: "Emas, tanah, atau kerja?", icon: "ship",
+          steps: [
+            { t: "card", title: "Merkantilisme", text: ["Di zaman VOC, raja dan pedagang Eropa percaya negara kaya kalau emas dan peraknya menumpuk.", "Caranya: ekspor sebanyak-banyaknya, impor sesedikit mungkin, dan kuasai koloni sebagai sumber bahan mentah murah."], see: "Buku Thomas Mun, pegangan kaum merkantilis, terbit" },
+            { t: "pick", q: "Menurut kaum merkantilis, negara kaya kalau...", opts: ["Emas dan peraknya menumpuk lewat surplus dagang", "Rakyatnya bebas berdagang dengan siapa saja", "Pajaknya rendah"], why: "Karena itu mereka menyukai tarif, monopoli dagang, dan koloni." },
+            { t: "card", title: "Fisiokrat: kekayaan dari tanah", text: ["Di Prancis, dokter raja François Quesnay menggambar ekonomi sebagai aliran yang berputar dari petani ke pemilik tanah ke pengrajin.", "Menurut kaum fisiokrat, hanya pertanian yang benar-benar menghasilkan lebih dari yang dipakai."], see: "Quesnay menggambar Tableau économique" },
+            { t: "card", title: "Adam Smith: kekayaan dari kerja", text: ["Smith membantah keduanya. Kekayaan bangsa adalah barang dan jasa yang diproduksi rakyatnya.", "Pembagian kerja dan perdagangan bebas membuat semua orang lebih makmur, seolah dituntun tangan tak terlihat."], see: "Adam Smith menerbitkan The Wealth of Nations" },
+            { t: "match", q: "Pasangkan mazhab dengan sumber kekayaannya", pairs: [["Merkantilisme", "Emas dari surplus dagang"], ["Fisiokrat", "Tanah dan pertanian"], ["Klasik", "Kerja dan pembagian kerja"]] },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Buku Thomas Mun, pegangan kaum merkantilis, terbit", "Quesnay menggambar Tableau économique", "Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif"] }
+          ]
+        },
+        {
+          id: "u11l2", title: "Marx, marginal, dan Keynes", icon: "factory",
+          steps: [
+            { t: "card", title: "Marx dan nilai lebih", text: ["Karl Marx menulis bahwa untung pemilik pabrik berasal dari kerja buruh yang tidak dibayar penuh. Ia menyebutnya nilai lebih.", "Menurutnya kapitalisme akan terus dilanda krisis. Gagasannya jadi dasar negara-negara komunis abad ke-20."], see: "Marx menerbitkan Das Kapital" },
+            { t: "card", title: "Paradoks air dan berlian", text: ["Air sangat penting tapi murah, berlian tidak penting tapi mahal. Kenapa?", "Tahun 1871 Menger dan Jevons menjawab: harga ditentukan guna satu unit tambahan (marginal). Air berlimpah, jadi segelas lagi nyaris tak berharga."], ex: "Gelas air pertama saat haus sangat berharga; gelas kelima nyaris tidak.", see: "Revolusi marginal: Menger dan Jevons" },
+            { t: "blank", q: "Menurut kaum marginalis, harga ditentukan oleh guna satu unit ___.", opts: ["tambahan", "pertama", "rata-rata"], why: "Itulah arti marginal: tambahan satu unit lagi." },
+            { t: "card", title: "Keynes: pemerintah harus turun tangan", text: ["Depresi Besar tak kunjung pulih. Keynes bilang saat semua orang berhenti belanja, ekonomi bisa terjebak lesu lama.", "Jalan keluarnya: pemerintah belanja sendiri untuk menambal permintaan yang hilang, meski harus berutang."], see: "Keynes menerbitkan The General Theory" },
+            { t: "tf", q: "Menurut Keynes, saat resesi pemerintah sebaiknya ikut menghemat belanja seperti rumah tangga.", a: false, why: "Keynes justru menyarankan pemerintah belanja lebih banyak saat swasta berhenti belanja." },
+            { t: "pick", q: "Siapa yang memperingatkan bahwa perencanaan ekonomi oleh negara bisa mengikis kebebasan?", opts: ["Friedrich Hayek", "John Maynard Keynes", "Karl Marx"], why: "Hayek menulis The Road to Serfdom tahun 1944. Ia rival intelektual terbesar Keynes." }
+          ]
+        },
+        {
+          id: "u11l3", title: "Inflasi, pajak, dan perasaan", icon: "brain",
+          steps: [
+            { t: "card", title: "Monetarisme", text: ["Tahun 1970-an harga naik terus padahal ekonomi lesu: stagflasi. Resep Keynesian kebingungan.", "Milton Friedman menjawab: inflasi selalu soal terlalu banyak uang. Volcker kemudian mengerem uang dan inflasi Amerika turun, meski harus lewat resesi."], see: "Friedman dan Schwartz menerbitkan A Monetary History" },
+            { t: "blank", q: "Friedman: inflasi selalu dan di mana pun adalah fenomena ___.", opts: ["moneter", "politik", "musiman"], why: "Artinya, inflasi berasal dari jumlah uang yang tumbuh lebih cepat dari barang." },
+            { t: "card", title: "Sisi penawaran", text: ["Pendukungnya bilang turunkan pajak supaya orang lebih semangat bekerja dan berinvestasi.", "Tahun 1981 Reagan memotong pajak penghasilan tertinggi dari 70 menjadi 50 persen. Ekonominya tumbuh, tapi defisitnya ikut membengkak."], see: "Reagan memangkas pajak besar-besaran" },
+            { t: "card", title: "Ekonomi perilaku", text: ["Kahneman dan Tversky membuktikan manusia tidak serasional anggapan ekonom.", "Kehilangan Rp100 ribu terasa lebih sakit daripada senangnya mendapat Rp100 ribu. Ini disebut loss aversion."], see: "Kahneman dan Tversky menerbitkan teori prospek" },
+            { t: "match", q: "Pasangkan mazhab dengan resepnya saat ekonomi bermasalah", pairs: [["Keynesian", "Pemerintah belanja lebih banyak"], ["Monetarisme", "Jaga jumlah uang tetap stabil"], ["Sisi penawaran", "Turunkan pajak"], ["Mazhab Austria", "Biarkan investasi keliru bangkrut"]] },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Marx menerbitkan Das Kapital", "Keynes menerbitkan The General Theory", "Friedman dan Schwartz menerbitkan A Monetary History", "Reagan memangkas pajak besar-besaran"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "u12", title: "Pasar privat", icon: "briefcase",
+      desc: "Private equity, leveraged buyout, dan kredit privat: uang besar yang bekerja di luar bursa.",
+      lessons: [
+        {
+          id: "u12l1", title: "Apa itu private equity?", icon: "handshake",
+          steps: [
+            { t: "card", title: "Di luar bursa", text: ["Saham Unilever atau BCA bisa dibeli siapa saja di bursa. Tapi kebanyakan perusahaan di dunia tidak tercatat di bursa.", "Private equity adalah dana yang membeli saham perusahaan seperti ini, memperbaikinya beberapa tahun, lalu menjualnya lagi dengan harapan untung."] },
+            { t: "pick", q: "Dana private equity biasanya untung dengan cara...", opts: ["Membeli perusahaan, memperbaikinya, lalu menjualnya lagi", "Menyimpan uang di deposito", "Membeli saham sedikit-sedikit tiap bulan"], why: "Untungnya baru benar-benar didapat saat perusahaan dijual lagi (exit)." },
+            { t: "card", title: "GP dan LP", text: ["Firma seperti KKR dan Blackstone adalah pengelolanya, disebut GP (general partner).", "Uangnya datang dari LP (limited partner): dana pensiun, asuransi, dana kekayaan negara, dan orang kaya. Uang itu terkunci bertahun-tahun."] },
+            { t: "card", title: "Skema 2 dan 20", text: ["Pengelola biasanya mengambil biaya sekitar 2 persen per tahun dari dana yang dikelola, untung atau rugi.", "Ditambah carried interest, biasanya 20 persen dari keuntungan. Istilah ini berasal dari kapten kapal abad ke-16 yang mendapat 20 persen untung dari barang yang ia angkut."] },
+            { t: "blank", q: "Carried interest untuk pengelola dana biasanya ___ persen dari keuntungan.", opts: ["20", "2", "50"], why: "Ditambah biaya pengelolaan sekitar 2 persen per tahun: skema 2 dan 20." },
+            { t: "match", q: "Pasangkan istilah dengan artinya", pairs: [["GP", "Firma pengelola dana"], ["LP", "Pemilik uang di dalam dana"], ["Carried interest", "Bagian untung untuk pengelola"], ["Exit", "Saat perusahaan dijual lagi"]] }
+          ]
+        },
+        {
+          id: "u12l2", title: "Membeli pakai utang", icon: "landmark",
+          steps: [
+            { t: "card", title: "Leveraged buyout", text: ["Dalam leveraged buyout (LBO), sebagian besar harga beli dibayar dengan pinjaman.", "Utangnya dibebankan ke perusahaan yang dibeli, dan cicilannya dibayar dari laba perusahaan itu sendiri."], see: "McLean Industries melakukan leveraged buyout pertama" },
+            { t: "card", title: "Kenapa utang melipatgandakan hasil", text: ["Perusahaan dibeli Rp800 miliar: Rp320 miliar modal sendiri, Rp480 miliar utang. Beberapa tahun kemudian dijual Rp1.000 miliar dan utangnya tinggal Rp400 miliar.", "Modal sendiri Rp320 miliar jadi Rp600 miliar, hampir dua kali lipat, padahal nilai perusahaannya hanya naik 25 persen."], ex: "Coba sendiri di menu Data, Simulasi LBO." },
+            { t: "tf", q: "Utang hanya memperbesar untung, tidak pernah memperbesar rugi.", a: false, why: "Kalau nilai perusahaan jatuh di bawah utangnya, seluruh modal sendiri habis. Pemberi pinjaman dibayar lebih dulu." },
+            { t: "card", title: "Barbarians at the Gate", text: ["Tahun 1988 KKR memenangkan perang tawaran untuk RJR Nabisco, perusahaan rokok dan biskuit raksasa, senilai 25 miliar dolar.", "Itu LBO terbesar di zamannya, dan kisahnya jadi buku serta film tentang keserakahan Wall Street."], see: "KKR mengambil alih RJR Nabisco" },
+            { t: "pick", q: "Dalam LBO, utang untuk membeli perusahaan biasanya dibayar dari...", opts: ["Laba perusahaan yang dibeli", "Pajak negara", "Tabungan karyawan"], why: "Itu sebabnya perusahaan hasil LBO sering memangkas biaya: labanya harus cukup untuk membayar bunga." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["McLean Industries melakukan leveraged buyout pertama", "KKR didirikan", "Blackstone didirikan", "KKR mengambil alih RJR Nabisco", "Blackstone melantai di bursa"] }
+          ]
+        },
+        {
+          id: "u12l3", title: "Kredit privat", icon: "coins",
+          steps: [
+            { t: "card", title: "Saat bank mundur", text: ["Setelah krisis 2008, aturan bank diperketat dan bank mengurangi pinjaman berisiko ke perusahaan.", "Celahnya diisi dana investasi yang meminjamkan langsung ke perusahaan. Ini disebut kredit privat."], see: "Lehman Brothers bangkrut" },
+            { t: "pick", q: "Kredit privat adalah pinjaman ke perusahaan yang diberikan oleh...", opts: ["Dana investasi, bukan bank", "Bank sentral", "Pemerintah daerah"], why: "Bunganya lebih tinggi daripada pinjaman bank, tapi pengawasannya lebih longgar." },
+            { t: "card", title: "Dua triliun dolar", text: ["IMF memperkirakan pasar kredit privat dunia sudah sedikit di atas 2 triliun dolar pada 2024, dan meminta pengawasan lebih ketat.", "Masalahnya, pinjaman ini tidak diperdagangkan di bursa, jadi sulit diketahui nilai sebenarnya saat krisis datang."], see: "IMF: kredit privat tembus 2 triliun dolar" },
+            { t: "tf", q: "Investasi di pasar privat bisa dicairkan kapan saja seperti saham di bursa.", a: false, why: "Uang di pasar privat biasanya terkunci bertahun-tahun. Imbalannya, investor berharap hasil yang lebih tinggi." },
+            { t: "card", title: "Siapa pemilik uangnya", text: ["Dana pensiun, perusahaan asuransi, dan dana kekayaan negara adalah investor besar di pasar privat.", "Jadi tabungan pensiun pekerja di banyak negara ikut tertanam di perusahaan yang dibeli private equity."] },
+            { t: "match", q: "Pasangkan dengan tahunnya", pairs: [["LBO pertama McLean", "1955"], ["KKR didirikan", "1976"], ["Blackstone didirikan", "1985"], ["RJR Nabisco dibeli KKR", "1988"]] }
+          ]
+        }
+      ]
     }
   ]
 };

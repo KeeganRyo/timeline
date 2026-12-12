@@ -6920,10 +6920,180 @@ window.TIMELINE = {
         "Setiap pilihan punya biaya peluang: hal terbaik yang dilepas karena memilih yang lain.",
         "Sampai sekarang definisi ini yang paling sering muncul di halaman pertama buku pelajaran ekonomi."
       ]
+    },
+    {
+      title: "Buku Thomas Mun, pegangan kaum merkantilis, terbit", region: "eropa", field: "ekonomi",
+      date: "1664", sources: ["https://en.wikipedia.org/wiki/Thomas_Mun", "https://en.wikipedia.org/wiki/Mercantilism"],
+      context: "Di zaman VOC dan East India Company, raja dan pedagang Eropa percaya negara kaya kalau emas dan peraknya menumpuk. Thomas Mun, direktur East India Company Inggris, menulis aturannya: jual ke luar negeri lebih banyak daripada yang dibeli, supaya emas mengalir masuk.",
+      facts: [
+        "Ditulis sekitar 1620 sampai 1630, tapi baru diterbitkan anaknya pada 1664, setelah Mun wafat (1641).",
+        "Judulnya: England's Treasure by Forraign Trade. Adam Smith menganggap buku ini contoh paling khas cara berpikir merkantilis.",
+        "Merkantilisme mendorong tarif impor, monopoli dagang, dan koloni sebagai sumber bahan mentah murah."
+      ],
+      effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith menulis bukunya sebagian untuk membantah merkantilisme: kekayaan bangsa adalah barang yang diproduksi, bukan emas yang ditimbun."]]
+    },
+    {
+      title: "Quesnay menggambar Tableau économique", region: "eropa", field: "ekonomi",
+      date: "1759", sources: ["https://en.wikipedia.org/wiki/Tableau_%C3%A9conomique", "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Quesnay", "https://en.wikipedia.org/wiki/Physiocracy"],
+      context: "François Quesnay, dokter raja di Istana Versailles, menggambar satu tabel yang menunjukkan bagaimana hasil panen mengalir di antara petani, pemilik tanah, dan pengrajin. Kelompoknya, kaum fisiokrat, percaya kekayaan sejati lahir dari tanah, bukan dari emas yang ditimbun.",
+      facts: [
+        "Ini salah satu model pertama yang menggambarkan ekonomi sebagai aliran yang berputar, mirip darah di tubuh. Wajar, Quesnay memang dokter.",
+        "Kaum fisiokrat menentang aturan dagang yang berbelit dan ingin pajak cukup dipungut dari tanah.",
+        "Adam Smith bertemu Quesnay di Paris saat berkunjung ke Prancis tahun 1764 sampai 1766, dan memujinya di The Wealth of Nations."
+      ],
+      effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith menyerap gagasan fisiokrat bahwa ekonomi berjalan sendiri tanpa perlu banyak diatur."]]
+    },
+    {
+      title: "Ricardo menjelaskan keunggulan komparatif", region: "eropa", field: "ekonomi",
+      date: "1817-04-19", sources: ["https://en.wikipedia.org/wiki/On_the_Principles_of_Political_Economy_and_Taxation", "https://en.wikipedia.org/wiki/Comparative_advantage"],
+      context: "David Ricardo, pialang saham London yang jadi ekonom, menunjukkan sesuatu yang tidak terduga: dua negara tetap sama-sama untung berdagang walaupun salah satunya lebih jago membuat semua barang. Kuncinya, masing-masing fokus pada barang yang paling efisien ia buat dibanding barang lain.",
+      facts: [
+        "Bukunya, On the Principles of Political Economy and Taxation, pertama terbit 19 April 1817.",
+        "Contohnya terkenal: Inggris membuat kain, Portugal membuat anggur, lalu keduanya saling tukar.",
+        "Keunggulan komparatif masih jadi dasar argumen perdagangan bebas sampai sekarang."
+      ]
+    },
+    {
+      title: "Marx menerbitkan Das Kapital", region: "eropa", field: "ekonomi",
+      date: "1867-09", sources: ["https://en.wikipedia.org/wiki/Das_Kapital", "https://en.wikipedia.org/wiki/Marxian_economics"],
+      context: "Di masa pabrik-pabrik Inggris mempekerjakan buruh berjam-jam dengan upah kecil, Karl Marx menulis bahwa untung pemilik modal berasal dari kerja buruh yang tidak dibayar penuh. Menurutnya kapitalisme akan terus dilanda krisis dan akhirnya digantikan sistem lain.",
+      facts: [
+        "Naskah jilid pertama diserahkan ke penerbit Otto Meissner di Hamburg pada April 1867 dan terbit bulan September.",
+        "Hanya jilid pertama terbit semasa Marx hidup. Jilid kedua (1885) dan ketiga (1894) disusun Friedrich Engels dari catatannya.",
+        "Gagasannya menjadi dasar ideologi negara-negara komunis abad ke-20."
+      ]
+    },
+    {
+      title: "Revolusi marginal: Menger dan Jevons", region: "eropa", field: "ekonomi",
+      date: "1871", sources: ["https://en.wikipedia.org/wiki/Marginalism", "https://en.wikipedia.org/wiki/Austrian_school_of_economics"],
+      context: "Kenapa air yang kita butuhkan untuk hidup murah, sementara berlian yang tidak penting mahal? Tahun 1871 Carl Menger di Wina dan William Stanley Jevons di Inggris, tanpa saling kenal, memberi jawaban yang sama: harga ditentukan oleh guna satu unit tambahan (marginal), bukan guna totalnya.",
+      facts: [
+        "Air berlimpah, jadi segelas air tambahan nyaris tak berguna. Berlian langka, jadi satu butir tambahan sangat dihargai.",
+        "Léon Walras di Swiss sampai ke gagasan serupa beberapa tahun kemudian.",
+        "Buku Menger tahun 1871 dianggap awal Mazhab Austria. Sejak saat ini ilmu ekonomi makin banyak memakai matematika."
+      ],
+      effects: [["Alfred Marshall menerbitkan Principles of Economics", "Marshall menggabungkan pikiran marginal dengan biaya produksi menjadi grafik permintaan dan penawaran."]]
+    },
+    {
+      title: "Hayek menerbitkan The Road to Serfdom", region: "eropa", field: "ekonomi",
+      date: "1944-03", sources: ["https://en.wikipedia.org/wiki/The_Road_to_Serfdom", "https://en.wikipedia.org/wiki/Austrian_school_of_economics"],
+      context: "Di tengah Perang Dunia II, banyak negara mengatur ekonominya dari pusat. Friedrich Hayek, ekonom Mazhab Austria, memperingatkan: perencanaan ekonomi oleh negara, sebaik apa pun niatnya, pelan-pelan mengikis kebebasan warganya.",
+      facts: [
+        "Terbit di Inggris oleh Routledge pada Maret 1944 dan langsung laris, padahal kertas sedang dijatah karena perang.",
+        "Hayek berbagi Hadiah Nobel Ekonomi 1974 dengan Gunnar Myrdal, yang pandangannya justru berseberangan.",
+        "Hayek dan Keynes adalah rival intelektual terbesar abad ke-20: pasar bebas lawan campur tangan pemerintah."
+      ]
+    },
+    {
+      title: "Friedman dan Schwartz menerbitkan A Monetary History", region: "amerika", field: "ekonomi",
+      date: "1963", sources: ["https://en.wikipedia.org/wiki/A_Monetary_History_of_the_United_States", "https://en.wikipedia.org/wiki/Monetarism"],
+      context: "Milton Friedman dan Anna Schwartz meneliti data uang Amerika dari 1867 sampai 1960. Kesimpulan mereka: Depresi Besar jadi parah karena bank sentral membiarkan jumlah uang menyusut, dan inflasi selalu soal terlalu banyak uang yang dicetak.",
+      facts: [
+        "Kalimat paling terkenal aliran ini: inflasi selalu dan di mana pun adalah fenomena moneter.",
+        "Mereka mulai menulis akhir 1940-an, lalu terbit lewat Princeton University Press tahun 1963.",
+        "Aliran ini disebut monetarisme dan menantang Keynesian yang sedang berjaya."
+      ],
+      effects: [["Volcker menaikkan suku bunga", "Volcker memakai cara pandang monetaris: rem jumlah uang untuk mematikan inflasi, meski harus ada resesi."]]
+    },
+    {
+      title: "Kahneman dan Tversky menerbitkan teori prospek", region: "amerika", field: "ekonomi",
+      date: "1979", sources: ["https://en.wikipedia.org/wiki/Prospect_theory", "https://en.wikipedia.org/wiki/Behavioral_economics"],
+      context: "Ekonomi lama menganggap manusia selalu menghitung untung rugi dengan rasional. Dua psikolog, Daniel Kahneman dan Amos Tversky, menunjukkan lewat percobaan bahwa orang jauh lebih takut rugi daripada senang untung, dan keputusannya berubah tergantung cara pilihan disajikan.",
+      facts: [
+        "Rasa sakit kehilangan Rp100 ribu terasa lebih besar daripada senangnya mendapat Rp100 ribu. Ini disebut loss aversion.",
+        "Kahneman meraih Nobel Ekonomi 2002. Tversky sudah wafat sehingga tidak bisa ikut menerima.",
+        "Dari sini lahir ekonomi perilaku. Richard Thaler, penulis Nudge, meraih Nobel 2017."
+      ]
+    },
+    {
+      title: "Reagan memangkas pajak besar-besaran", region: "amerika", field: "ekonomi",
+      date: "1981-08-13", sources: ["https://en.wikipedia.org/wiki/Economic_Recovery_Tax_Act_of_1981", "https://en.wikipedia.org/wiki/Supply-side_economics"],
+      context: "Setelah satu dekade inflasi dan ekonomi lesu, Presiden Reagan mencoba resep ekonomi sisi penawaran: turunkan pajak supaya orang dan perusahaan lebih semangat bekerja dan berinvestasi. Pendukungnya berharap penerimaan pajak tidak turun karena ekonomi tumbuh lebih cepat.",
+      facts: [
+        "Tarif pajak penghasilan tertinggi turun dari 70 persen menjadi 50 persen, yang terendah dari 14 menjadi 11 persen.",
+        "Gagasannya bersandar pada kurva Laffer: tarif pajak yang terlalu tinggi bisa justru mengurangi penerimaan negara.",
+        "Ekonomi memang tumbuh, tapi defisit anggaran Amerika ikut membengkak. Sampai sekarang ekonom masih berdebat soal dampaknya."
+      ]
+    },
+    {
+      title: "McLean Industries melakukan leveraged buyout pertama", region: "amerika", field: "bisnis",
+      date: "1955-01", sources: ["https://en.wikipedia.org/wiki/Leveraged_buyout", "https://en.wikipedia.org/wiki/Malcom_McLean"],
+      context: "Malcom McLean, pengusaha truk yang kelak menciptakan kontainer pengiriman modern, membeli perusahaan kapal Pan-Atlantic Steamship lewat McLean Industries. Uangnya sebagian besar pinjaman, dengan aset perusahaan yang dibeli sebagai jaminan. Ini dianggap leveraged buyout (LBO) pertama.",
+      facts: [
+        "Mei 1955 McLean menyusul membeli Waterman Steamship dengan cara yang sama.",
+        "April 1956 kapal Ideal-X milik McLean berlayar dari Newark membawa kontainer. Dari sini perdagangan dunia jadi jauh lebih murah.",
+        "Pola ini nanti dipakai firma private equity: beli perusahaan dengan utang, perbaiki, lalu jual."
+      ],
+      effects: [["KKR didirikan", "Dua puluh tahun kemudian, LBO dijadikan bisnis tersendiri oleh firma khusus."]]
+    },
+    {
+      title: "KKR didirikan", region: "amerika", field: "bisnis",
+      date: "1976", sources: ["https://en.wikipedia.org/wiki/KKR_%26_Co."],
+      context: "Tiga bankir Bear Stearns, Jerome Kohlberg, Henry Kravis, dan George Roberts, keluar setelah kantornya menolak membentuk dana investasi sendiri. Mereka mendirikan firma khusus untuk membeli perusahaan dengan utang: model bisnis private equity modern.",
+      facts: [
+        "Sasaran awal mereka perusahaan keluarga yang didirikan setelah Perang Dunia II dan pendirinya bingung mencari penerus.",
+        "Per Maret 2026, KKR mengelola aset sekitar 758 miliar dolar.",
+        "Sekarang KKR juga memberi pinjaman (kredit privat), membeli infrastruktur, properti, dan perusahaan asuransi."
+      ],
+      effects: [["KKR mengambil alih RJR Nabisco", "Dua belas tahun kemudian KKR memenangkan pengambilalihan terbesar di zamannya."]]
+    },
+    {
+      title: "Blackstone didirikan", region: "amerika", field: "bisnis",
+      date: "1985", sources: ["https://en.wikipedia.org/wiki/Blackstone_Inc."],
+      context: "Peter Peterson dan Stephen Schwarzman, dua mantan bankir Lehman Brothers, mendirikan Blackstone sebagai firma penasihat merger dan akuisisi. Sejak awal mereka ingin masuk private equity, tapi sulit mengumpulkan dana pertama karena belum pernah memimpin satu pun LBO.",
+      facts: [
+        "Per September 2025 Blackstone mengelola aset 1,2 triliun dolar, firma investasi alternatif terbesar di dunia.",
+        "Bisnisnya kini meliputi private equity, properti, kredit, infrastruktur, dan hedge fund.",
+        "Dari 1987 sampai 2007 Blackstone menanam sekitar 20 miliar dolar di 109 transaksi private equity."
+      ],
+      effects: [["Blackstone melantai di bursa", "Dua puluh dua tahun kemudian, firma yang tadinya privat ini menjual sahamnya ke publik."]]
+    },
+    {
+      title: "KKR mengambil alih RJR Nabisco", region: "amerika", field: "bisnis",
+      date: "1988-11", sources: ["https://en.wikipedia.org/wiki/RJR_Nabisco", "https://en.wikipedia.org/wiki/Barbarians_at_the_Gate"],
+      context: "Pimpinan RJR Nabisco, perusahaan rokok dan biskuit raksasa, mengumumkan ingin membeli sendiri perusahaannya dengan harga 75 dolar per saham. KKR ikut menawar, dan perang tawaran selama Oktober sampai November 1988 berakhir dengan LBO senilai 25 miliar dolar, terbesar saat itu.",
+      facts: [
+        "Tawaran akhir KKR 109 dolar per saham diterima direksi, walau tawaran manajemen sempat lebih tinggi di atas kertas.",
+        "Kisahnya ditulis jadi buku Barbarians at the Gate (1989) dan film HBO (1993).",
+        "Transaksi ini menjadi simbol keserakahan era 1980-an: utang menumpuk demi keuntungan segelintir orang."
+      ]
+    },
+    {
+      title: "Blackstone melantai di bursa", region: "amerika", field: "bisnis",
+      date: "2007-06-21", sources: ["https://en.wikipedia.org/wiki/Blackstone_Inc."],
+      context: "Di puncak demam buyout, Blackstone menjual 12,3 persen sahamnya ke publik senilai 4,13 miliar dolar, IPO terbesar di Amerika sejak 2002. Di tahun yang sama Blackstone membeli jaringan Hilton seharga 26 miliar dolar, transaksi terbesarnya.",
+      facts: [
+        "Tahun 2006 dan 2007 adalah masa buyout raksasa karena utang sangat murah.",
+        "Setahun kemudian krisis keuangan 2008 datang dan pinjaman untuk LBO nyaris berhenti.",
+        "Hilton akhirnya kembali melantai di bursa tahun 2013 dan jadi salah satu transaksi paling untung dalam sejarah private equity."
+      ]
+    },
+    {
+      title: "IMF: kredit privat tembus 2 triliun dolar", region: "amerika", field: "ekonomi",
+      date: "2024-04", sources: ["https://en.wikipedia.org/wiki/Private_credit"],
+      context: "Setelah krisis 2008, aturan bank diperketat dan bank mengurangi pinjaman berisiko. Celahnya diisi dana kredit privat: pinjaman langsung dari dana investasi ke perusahaan, tanpa lewat bank. IMF memperkirakan pasarnya sudah sedikit di atas 2 triliun dolar dan meminta pengawasan lebih ketat.",
+      facts: [
+        "Perkiraan ukurannya berbeda-beda: IMF menyebut sedikit di atas 2 triliun dolar, JPMorgan menyebut lebih besar.",
+        "Tahun 2024 dana utang privat membiayai 77 persen pinjaman leveraged buyout di dunia.",
+        "Pinjamannya tidak diperdagangkan di bursa, sehingga sulit diketahui berapa nilai sebenarnya saat krisis."
+      ]
     }
   ],
 
   places: {
+    "Buku Thomas Mun, pegangan kaum merkantilis, terbit": [51.507, -0.128, "London"],
+    "Quesnay menggambar Tableau économique": [48.805, 2.12, "Versailles"],
+    "Ricardo menjelaskan keunggulan komparatif": [51.513, -0.089, "London"],
+    "Marx menerbitkan Das Kapital": [53.551, 9.994, "Hamburg"],
+    "Revolusi marginal: Menger dan Jevons": [48.208, 16.373, "Wina"],
+    "Hayek menerbitkan The Road to Serfdom": [51.514, -0.117, "London"],
+    "Friedman dan Schwartz menerbitkan A Monetary History": [40.349, -74.659, "Princeton"],
+    "McLean Industries melakukan leveraged buyout pertama": [30.695, -88.04, "Mobile, Alabama"],
+    "KKR didirikan": [40.758, -73.979, "New York"],
+    "Blackstone didirikan": [40.76, -73.973, "New York"],
+    "KKR mengambil alih RJR Nabisco": [40.755, -73.976, "New York"],
+    "Blackstone melantai di bursa": [40.707, -74.011, "Bursa Saham New York"],
+    "IMF: kredit privat tembus 2 triliun dolar": [38.899, -77.044, "Washington, D.C."],
     "Xenophon menulis Oeconomicus": [37.984, 23.728, "Athena"],
     "Aristoteles memisahkan mengurus rumah tangga dari mengejar uang": [37.98, 23.733, "Athena"],
     "Alfred Marshall menerbitkan Principles of Economics": [52.205, 0.119, "Cambridge, Inggris"],
@@ -7613,7 +7783,13 @@ window.TIMELINE = {
       events: ["HM Sampoerna didirikan", "Djarum didirikan", "Gudang Garam didirikan", "Pabrik Djarum terbakar", "Djarum membeli BCA", "Sampoerna dijual ke Philip Morris"] },
     { title: "Dinasti keluarga", desc: "Kekayaan dan kekuasaan yang diwariskan dari orang tua ke anak.",
       people: ["John D. Rockefeller Sr.", "John D. Rockefeller Jr.", "Michael Hartono", "Budi Hartono", "Sudono Salim", "Anthony Salim", "Putera Sampoerna", "Prabowo Subianto", "Hashim Djojohadikusumo",
-        "William Soeryadjaya", "Edwin Soeryadjaya", "Mochtar Riady", "James Riady", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo", "Achmad Bakrie", "Aburizal Bakrie"] }
+        "William Soeryadjaya", "Edwin Soeryadjaya", "Mochtar Riady", "James Riady", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo", "Achmad Bakrie", "Aburizal Bakrie"] },
+    { title: "Mazhab ekonomi", desc: "Dari merkantilisme zaman VOC, Adam Smith, Marx, dan Keynes sampai monetarisme, ekonomi perilaku, dan pemotongan pajak Reagan: gagasan yang saling bantah dan kejadian yang membuktikan atau mematahkannya.",
+      people: ["John Maynard Keynes"],
+      events: ["Buku Thomas Mun, pegangan kaum merkantilis, terbit", "Quesnay menggambar Tableau économique", "Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif", "Marx menerbitkan Das Kapital", "Revolusi marginal: Menger dan Jevons", "Alfred Marshall menerbitkan Principles of Economics", "Crash Wall Street dan awal Depresi Besar", "Keynes menerbitkan The General Theory", "Hayek menerbitkan The Road to Serfdom", "Friedman dan Schwartz menerbitkan A Monetary History", "Embargo minyak 1973", "Kahneman dan Tversky menerbitkan teori prospek", "Volcker menaikkan suku bunga", "Reagan memangkas pajak besar-besaran", "Lehman Brothers bangkrut"] },
+    { title: "Private equity dan pasar privat", desc: "Membeli perusahaan dengan utang, memperbaikinya, lalu menjualnya lagi: dari J. P. Morgan dan LBO pertama McLean sampai KKR, Blackstone, dan pasar kredit privat 2 triliun dolar.",
+      people: ["J. P. Morgan"],
+      events: ["McLean Industries melakukan leveraged buyout pertama", "KKR didirikan", "Blackstone didirikan", "KKR mengambil alih RJR Nabisco", "Gelembung dot-com pecah", "Blackstone melantai di bursa", "Lehman Brothers bangkrut", "IMF: kredit privat tembus 2 triliun dolar", "Danantara diluncurkan"] }
   ],
 
   families: [
