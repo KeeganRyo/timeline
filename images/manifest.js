@@ -1925,5 +1925,281 @@ window.IMAGES = {
   "artist": "Szaaman",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Gold_bullion_2.jpg"
+ },
+ "Sjafruddin Prawiranegara": {
+  "src": "images/sjafruddin-prawiranegara.jpg",
+  "artist": "Fotograaf Onbekend / DLC",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Syafruddin_Prawiranegara,_minister_van_Financi%C3%ABn_(Menteri_Keuangan)_in_het_kabin,_Bestanddeelnr_11876_(cropped).jpg"
+ },
+ "Isaac Newton": {
+  "src": "images/isaac-newton.jpg",
+  "artist": "Godfrey Kneller",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg"
+ },
+ "John Law": {
+  "src": "images/john-law.jpg",
+  "artist": "Rama",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Law-Casimir_Balthazar_mg_8450.jpg"
+ },
+ "Kerang cowrie dipakai sebagai uang": {
+  "src": "images/kerang-cowrie-dipakai-sebagai-uang.jpg",
+  "artist": "Niccolò Gualtieri",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cypraea-moneta-001.jpg"
+ },
+ "Qin Shi Huang menyeragamkan koin": {
+  "src": "images/qin-shi-huang-menyeragamkan-koin.jpg",
+  "artist": "Difference engine",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mold_for_making_banliang_coins.jpg"
+ },
+ "Denarius Romawi pertama dicetak": {
+  "src": "images/denarius-romawi-pertama-dicetak.jpg",
+  "artist": "Byzantium565",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Octavian_and_Antony_denarius.jpg"
+ },
+ "Koin perak Romawi tinggal sepuhan": {
+  "src": "images/koin-perak-romawi-tinggal-sepuhan.jpg",
+  "artist": "M123",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:7antoninianii.jpg"
+ },
+ "Dekret harga Diocletianus": {
+  "src": "images/dekret-harga-diocletianus.jpg",
+  "artist": "User:MatthiasKabel",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Edict_on_Maximum_Prices_Diocletian_piece_in_Berlin.jpg"
+ },
+ "Solidus emas Konstantinus": {
+  "src": "images/solidus-emas-konstantinus.jpg",
+  "artist": "Byzantium565",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Theodosius_II_solidus.jpg"
+ },
+ "Dinar emas Abdul Malik": {
+  "src": "images/dinar-emas-abdul-malik.jpg",
+  "artist": "Khalili Collections",
+  "license": "CC BY-SA 3.0 igo",
+  "page": "https://commons.wikimedia.org/wiki/File:Khalili_Collection_Islamic_Art_av-1071.jpg"
+ },
+ "Sistem pound, shilling, pence Karel Agung": {
+  "src": "images/sistem-pound-shilling-pence-karel-agung.jpg",
+  "artist": "Charlemagne. Autorité émettrice de monnaie\n\nindéterminé. Atelier monétaire. Émetteur",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Charlemagne_denier_Mayence_812_814.jpg"
+ },
+ "Florin emas Firenze": {
+  "src": "images/florin-emas-firenze.jpg",
+  "artist": "Tidak diketahui",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fiorino_1347.jpg"
+ },
+ "Mansa Musa naik haji": {
+  "src": "images/mansa-musa-naik-haji.jpg",
+  "artist": "attributed to Abraham Cresques",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg"
+ },
+ "Kepeng Tiongkok jadi uang Jawa": {
+  "src": "images/kepeng-tiongkok-jadi-uang-jawa.jpg",
+  "artist": "User 冷玉  on zh.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:China_coin1.JPG"
+ },
+ "Dirham emas Samudra Pasai": {
+  "src": "images/dirham-emas-samudra-pasai.jpg",
+  "artist": "Iqbalhafidh",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Makam_Sultan_Malik_As-Shalih_(Malikussaleh).jpg"
+ },
+ "Real Spanyol jadi uang dunia": {
+  "src": "images/real-spanyol-jadi-uang-dunia.jpg",
+  "artist": "Unknown authorUnknown author, ordered by Catholic Monarchs",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Reyes_Cat%C3%B3licos_8_reales_28829.jpg"
+ },
+ "Joachimsthaler, cikal bakal nama dolar": {
+  "src": "images/joachimsthaler-cikal-bakal-nama-dolar.jpg",
+  "artist": "Berlin-George",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bohemia,_Joachimsthaler_1525_Electrotype_Copy._VF._Obverse..jpg"
+ },
+ "Henry VIII mengurangi kadar perak koin": {
+  "src": "images/henry-viii-mengurangi-kadar-perak-koin.jpg",
+  "artist": "After Hans Holbein the Younger",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_d._J._048.jpg"
+ },
+ "Stockholms Banco menerbitkan uang kertas pertama Eropa": {
+  "src": "images/stockholms-banco-menerbitkan-uang-kertas-pertama-eropa.jpg",
+  "artist": "SVERIGES RIKSBANK",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Kreditivsedel_1661.png"
+ },
+ "Uang kertas Massachusetts": {
+  "src": "images/uang-kertas-massachusetts.jpg",
+  "artist": "National Museum Liverpool, Janny Baxter, 2010-01-28 18:19:45",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:LVPL-1CFD55_Silver_pine_tree_shilling_of_Massachusetts,_North_America_(FindID_285997).jpg"
+ },
+ "Newton menetapkan harga emas": {
+  "src": "images/newton-menetapkan-harga-emas.jpg",
+  "artist": "Daderot",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:5_Guineas,_James_II,_England,_1688_-_Bode-Museum_-_DSC02761.jpg"
+ },
+ "Franc germinal": {
+  "src": "images/franc-germinal.jpg",
+  "artist": "Enrico van Leeuwen",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:French_franc_last_series_banknotes.png"
+ },
+ "Demam emas California": {
+  "src": "images/demam-emas-california.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:1850_Woman_and_Men_in_California_Gold_Rush.jpg"
+ },
+ "Yen lahir": {
+  "src": "images/yen-lahir.jpg",
+  "artist": "Heavy Frisker",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:500_yen_bicolor_clad_coin_obverse.jpg"
+ },
+ "Pidato Salib Emas": {
+  "src": "images/pidato-salib-emas.jpg",
+  "artist": "William Robinson Leigh",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bryan_after_speech.jpg"
+ },
+ "Roosevelt melarang warga menyimpan emas": {
+  "src": "images/roosevelt-melarang-warga-menyimpan-emas.jpg",
+  "artist": "US Mint (coin), National Numismatic Collection (photograph by Jaclyn Nash)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:NNC-US-1907-G$20-Saint_Gaudens_(Arabic).jpg"
+ },
+ "Franc CFA lahir": {
+  "src": "images/franc-cfa-lahir.jpg",
+  "artist": "Jarry1250",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:CFA_Franc_map.svg"
+ },
+ "Hiperinflasi Hungaria": {
+  "src": "images/hiperinflasi-hungaria.jpg",
+  "artist": "Magyar Nemzeti Bank (Hungarian National Bank)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:HUP_100MB_1946_obverse.jpg"
+ },
+ "Uang NICA beredar di Jawa": {
+  "src": "images/uang-nica-beredar-di-jawa.jpg",
+  "artist": "Willem van de Poll",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aankomst_van_medewerkers_van_de_NICA_(Netherlands_Indies_Civil_Administration)_%E2%80%A6,_Bestanddeelnr_255-6947.jpg"
+ },
+ "Mark Jerman lahir dan Blokade Berlin": {
+  "src": "images/mark-jerman-lahir-dan-blokade-berlin.jpg",
+  "artist": "Deutsche Bundesbank, Frankfurt am Main, Germany",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:50_DM_1996.jpg"
+ },
+ "Yuan emas Kuomintang runtuh": {
+  "src": "images/yuan-emas-kuomintang-runtuh.jpg",
+  "artist": "The Central Bank of China.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:1_Yuan_(Gold),_Central_Bank_of_China_(Dated_1945,_issued_1948)_01.jpg"
+ },
+ "Rupiah khusus Riau dan Irian Barat": {
+  "src": "images/rupiah-khusus-riau-dan-irian-barat.jpg",
+  "artist": "Bank Indonesia, scanned via banknote.ws",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Indonesia_(Riau)_1960_5r_o.jpg"
+ },
+ "Inggris beralih ke mata uang desimal": {
+  "src": "images/inggris-beralih-ke-mata-uang-desimal.jpg",
+  "artist": "Mandtplatt",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Decimal_Day_Coins.jpg"
+ },
+ "Argentina mematok peso ke dolar": {
+  "src": "images/argentina-mematok-peso-ke-dolar.jpg",
+  "artist": "Victor Hugo Bugge",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Domingo_Cavallo_(cropped).jpg"
+ },
+ "Soeharto melirik currency board": {
+  "src": "images/soeharto-melirik-currency-board.jpg",
+  "artist": "Macroguy7979",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Prof._Hanke_at_desk_Cropped.jpg"
+ },
+ "Ekuador memakai dolar Amerika": {
+  "src": "images/ekuador-memakai-dolar-amerika.jpg",
+  "artist": "Pedroparker04",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jamil_Mahuad_01_corte.png"
+ },
+ "Uang kertas dan koin euro beredar": {
+  "src": "images/uang-kertas-dan-koin-euro-beredar.jpg",
+  "artist": "Bericht",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Euro_banknotes,_Europa_series.png"
+ },
+ "Draghi berjanji menyelamatkan euro": {
+  "src": "images/draghi-berjanji-menyelamatkan-euro.jpg",
+  "artist": "Fattili",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mario_Draghi_in_2021_crop.jpg"
+ },
+ "India menarik 86 persen uang tunainya": {
+  "src": "images/india-menarik-86-persen-uang-tunainya.jpg",
+  "artist": "Biswarup Ganguly",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Queue_at_Bank_to_Exchange_INR_500_and_1000_Notes_-_Salt_Lake_City_-_Kolkata_2016-11-10_02103.jpg"
+ },
+ "Pound Lebanon runtuh": {
+  "src": "images/pound-lebanon-runtuh.jpg",
+  "artist": "Shahen Araboghlian",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beirut_Protests_2019.jpg"
+ },
+ "Tiongkok menguji yuan digital": {
+  "src": "images/tiongkok-menguji-yuan-digital.jpg",
+  "artist": "Swapnil1101",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:E_Yuan_logo.svg"
+ },
+ "El Salvador menjadikan bitcoin alat bayar sah": {
+  "src": "images/el-salvador-menjadikan-bitcoin-alat-bayar-sah.jpg",
+  "artist": "AndreX",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Presidente_Nayib_Bukele_(cropped).jpg"
+ },
+ "Terra-LUNA runtuh": {
+  "src": "images/terra-luna-runtuh.jpg",
+  "artist": "FAQX",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Do_Kwon.png"
+ },
+ "FTX bangkrut": {
+  "src": "images/ftx-bangkrut.jpg",
+  "artist": "Cointelegraph",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sam_Bankman-Fried_(cropped).png"
+ },
+ "Jepang mengakhiri suku bunga negatif": {
+  "src": "images/jepang-mengakhiri-suku-bunga-negatif.jpg",
+  "artist": "内閣広報室｜Cabinet Public Affairs Office",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BOJ_governor_Kazuo_Ueda_(cropped).jpg"
+ },
+ "Perry Warjiyo mundur dari Bank Indonesia": {
+  "src": "images/perry-warjiyo-mundur-dari-bank-indonesia.jpg",
+  "artist": "Bank Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Perry_Warjiyo_official_portrait_(cropped).jpg"
  }
 };
