@@ -928,3 +928,28 @@ window.EXPLAIN.analysis.push(
   ],
   see: ["Graham dan Dodd menerbitkan Security Analysis", "Templeton membeli semua saham di bawah 1 dolar", "Buffett bertemu Charlie Munger", "Black Wednesday: Soros mengalahkan Bank of England", "Lo Kheng Hong memborong saham saat krisis 1998", "Tiger Management ditutup", "Archegos runtuh", "Buffett memenangi taruhan melawan hedge fund"] }
 );
+
+// Gampangnya: kejadian sebelum 1800 dan krisis abad ke-19
+Object.assign(window.EXPLAIN.simple, {
+  "Konstantinopel jatuh ke Utsmaniyah": "Kota penghubung Eropa dan Asia direbut Utsmaniyah. Rempah tetap mengalir, tapi lewat banyak perantara yang membuatnya mahal, dan Eropa makin ingin mencari jalannya sendiri.",
+  "Kolumbus tiba di Amerika": "Mencari jalan pintas ke Asia, malah menemukan benua yang belum dikenal Eropa. Dari sinilah emas dan perak Amerika nanti membanjiri dunia.",
+  "Vasco da Gama tiba di India lewat laut": "Portugis menemukan jalan laut ke India tanpa lewat pedagang perantara. Rempah bisa dibeli langsung dari sumbernya.",
+  "Portugis merebut Malaka": "Siapa memegang Selat Malaka, ia memegang jalur dagang Asia. Portugis merebutnya, dan para pedagang pindah ke Aceh, Johor, dan Banten.",
+  "Ekspedisi Magellan tiba di Maluku": "Spanyol sampai ke pulau cengkih dengan berlayar ke barat. Sebagian besar awaknya mati, tapi muatan cengkihnya cukup untuk membayar seluruh perjalanan.",
+  "Cornelis de Houtman tiba di Banten": "Pelayaran Belanda pertama ke Nusantara: kacau dan rugi, tapi membuktikan Belanda bisa sampai sendiri. Setelah itu kapal-kapal Belanda berdatangan.",
+  "East India Company Inggris didirikan": "Inggris membuat kongsi dagang bermodal monopoli. Lama-lama kongsi ini punya tentara sendiri dan menguasai India.",
+  "Batavia didirikan di atas Jayakarta": "Coen membakar Jayakarta lalu membangun Batavia sebagai markas VOC di Asia. Kota itu sekarang Jakarta.",
+  "Pembantaian Banda dan monopoli pala": "Supaya hanya VOC yang bisa menjual pala, penduduk Banda dibunuh dan diusir. Monopoli dibayar dengan nyawa ribuan orang.",
+  "Perjanjian Breda: Pulau Run ditukar Manhattan": "Belanda memilih pulau pala kecil, Inggris dapat Manhattan. Saat itu pala dianggap jauh lebih berharga daripada calon kota New York.",
+  "Geger Pacinan di Batavia": "Harga gula jatuh, buruh Tionghoa menganggur dan ditekan, lalu VOC membantai ribuan warga Tionghoa Batavia. Perlawanan menjalar ke Jawa.",
+  "Pertempuran Plassey": "Berkat pengkhianatan, kongsi dagang Inggris menang perang di Bengal. Dari pedagang, EIC berubah jadi penguasa yang memungut pajak.",
+  "James Watt mematenkan mesin uap baru": "Mesin uap jadi jauh lebih hemat batu bara. Pabrik, tambang, kapal, dan kereta api kemudian berjalan dengan uap.",
+  "Krisis kredit 1772": "Seorang bankir kalah taruhan saham EIC lalu kabur, dan bank-bank London berjatuhan. EIC yang ikut goyah ditolong lewat Undang-Undang Teh, yang memicu perlawanan di Amerika.",
+  "Kongsi Lanfang berdiri di Kalimantan Barat": "Penambang emas Tionghoa di Kalimantan Barat bersatu dalam kongsi yang mengatur dirinya sendiri seperti negara kecil, selama lebih dari seratus tahun.",
+  "Panik 1825 di London": "Orang Inggris berebut membeli saham tambang dan obligasi negara-negara baru Amerika Latin, termasuk negara khayalan. Gelembungnya pecah dan belasan bank tutup.",
+  "Panik 1837 di Amerika": "Bank-bank Amerika kehabisan emas dan perak, uang kertasnya tak bisa ditukar lagi, dan ekonomi lesu bertahun-tahun.",
+  "Max Havelaar terbit": "Mantan pejabat Belanda menulis novel tentang pemerasan petani Jawa. Orang Belanda membacanya dan malu, dan kritik terhadap tanam paksa makin keras.",
+  "Bank Overend Gurney runtuh": "Bank yang jadi tempat bank lain meminjam tiba-tiba bangkrut, dan London panik. Dari sini lahir aturan: saat panik, bank sentral harus meminjamkan dengan leluasa.",
+  "Panik 1873": "Bursa Wina ambruk, lalu bank besar di Amerika bangkrut karena utang rel kereta. Dunia masuk masa lesu panjang.",
+  "Krisis Baring 1890": "Bank tertua London terlalu banyak memegang obligasi Argentina yang macet. Bank sentral mengajak bank-bank lain menanggung bersama supaya tidak panik."
+});

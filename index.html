@@ -6,7 +6,23 @@
 <title>Random Timeline</title>
 <meta name="theme-color" content="#ffffff">
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem("tl.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#0e0e0e":"#ffffff";})()</script>
-<meta name="description" content="Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.">
+<meta name="description" content="Sejarah uang, bisnis, dan ekonomi dari 1250 SM sampai sekarang, dijelaskan dengan bahasa sehari-hari. Linimasa, pelajaran singkat, dan kalkulator dulu vs sekarang.">
+<link rel="canonical" href="https://keeganryo.github.io/timeline/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Random Timeline">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Random Timeline: kejadian dulu, lalu polanya">
+<meta property="og:description" content="Sejarah uang, bisnis, dan ekonomi dari 1250 SM sampai sekarang, dijelaskan dengan bahasa sehari-hari.">
+<meta property="og:url" content="https://keeganryo.github.io/timeline/">
+<meta property="og:image" content="https://keeganryo.github.io/timeline/images/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Random Timeline: Kejadian dulu. Lalu polanya.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Random Timeline: kejadian dulu, lalu polanya">
+<meta name="twitter:description" content="Sejarah uang, bisnis, dan ekonomi dari 1250 SM sampai sekarang, dijelaskan dengan bahasa sehari-hari.">
+<meta name="twitter:image" content="https://keeganryo.github.io/timeline/images/og.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -18,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=39">
+<link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
 
@@ -39,6 +55,7 @@
     <a href="#hari-ini">Hari ini</a>
     <a href="#kamus">Dasar &amp; kamus</a>
     <a href="#koleksi">Koleksi</a>
+    <a href="#hitung">Dulu vs sekarang</a>
     <a href="#analisis">Analisis</a>
     <a href="#rentang">Rentang hidup</a>
     <a href="#linimasa">Linimasa</a>
@@ -46,6 +63,7 @@
     <a href="#silsilah">Silsilah</a>
     <a href="#guru">Guru &amp; murid</a>
     <a href="#kuis">Kuis</a>
+    <a href="#simpan">Simpananku</a>
   </div>
 </nav>
 
@@ -125,6 +143,25 @@
   </div>
 </section>
 
+<section class="band calc" id="hitung" aria-labelledby="calc-h">
+  <div class="wrap">
+    <h2 class="sec" id="calc-h"><span class="sic"><i data-ic="calculator"></i></span>Dulu vs sekarang</h2>
+    <p class="intro">Uang seratus ribu di tahun 1997 itu setara berapa sekarang? Dan kalau dulu ditukar dolar, dibelikan emas, atau ditaruh di saham, sekarang jadi berapa? Pilih jumlah dan tahunnya, hasilnya langsung muncul.</p>
+    <div class="cgrid">
+      <form class="cform" onsubmit="return false" aria-label="Isian kalkulator">
+        <label class="cfield" for="camt"><span>Jumlah uang</span></label>
+        <div class="cin"><b>Rp</b><input id="camt" type="text" inputmode="numeric" autocomplete="off" aria-describedby="camt-h"></div>
+        <div class="cpre" id="camt-h"><button type="button" class="chip" data-ca="10000">10 rb</button><button type="button" class="chip" data-ca="100000">100 rb</button><button type="button" class="chip" data-ca="1000000">1 juta</button><button type="button" class="chip" data-ca="10000000">10 juta</button></div>
+        <div class="cfield cyr"><label for="cyr">Di tahun</label><output id="cyrv" for="cyr"></output></div>
+        <input type="range" id="cyr" min="1980" max="2024" step="1">
+        <div class="cscale" aria-hidden="true"><span>1980</span><span>2024</span></div>
+        <div class="cquick" id="cquick" role="group" aria-label="Tahun cepat"></div>
+      </form>
+      <div class="cout" id="cout" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 <section class="band anal" id="analisis" aria-labelledby="anal-h">
   <div class="wrap">
     <h2 class="sec" id="anal-h"><span class="sic"><i data-ic="chart-line"></i></span>Analisis</h2>
@@ -145,6 +182,24 @@
       <p class="sr" id="fxlive" aria-live="polite"></p>
       <figcaption class="hint" id="fxnote"></figcaption>
       <details class="fxtable"><summary>Lihat angkanya dalam tabel</summary><div class="fxtwrap"><table id="fxtable"></table></div></details>
+    </figure>
+    <figure class="fx ind" id="ind">
+      <div class="indtabs" role="tablist" aria-label="Pilih indikator"></div>
+      <div class="fxhead">
+        <div>
+          <h3 id="indtitle"></h3>
+          <p class="fxsub" id="indsub"></p>
+        </div>
+        <div class="fxtoggle indscale" role="group" aria-label="Skala grafik" hidden>
+          <button type="button" class="tab" data-iscale="lin" aria-pressed="false">Skala biasa</button>
+          <button type="button" class="tab" data-iscale="log" aria-pressed="true">Skala persentase</button>
+        </div>
+      </div>
+      <dl class="fxstats" id="indstats"></dl>
+      <div class="fxplot" id="indplot" tabindex="0" role="group" aria-roledescription="grafik" aria-describedby="indlive"></div>
+      <p class="sr" id="indlive" aria-live="polite"></p>
+      <figcaption class="hint" id="indnote"></figcaption>
+      <details class="fxtable"><summary>Lihat angkanya dalam tabel</summary><div class="fxtwrap"><table id="indtable"></table></div></details>
     </figure>
     <div class="essays" id="essays"></div>
   </div>
@@ -228,6 +283,28 @@
   </div>
 </section>
 
+<section class="band saved" id="simpan" aria-labelledby="saved-h">
+  <div class="wrap">
+    <div class="dhead">
+      <h2 class="sec" id="saved-h"><span class="sic"><i data-ic="bookmark"></i></span>Simpananku</h2>
+      <p class="dsub" id="svcount"></p>
+    </div>
+    <p class="intro">Kejadian yang lu tandai dan catatan lu sendiri. Semuanya tersimpan di perangkat ini saja, termasuk progres Belajar dan Kuis.</p>
+    <div class="svgrid">
+      <div id="svlist"></div>
+      <aside class="svside" aria-labelledby="bk-h">
+        <h3 id="bk-h"><i data-ic="shield-check"></i>Cadangan</h3>
+        <p>Data di browser bisa hilang kalau riwayat dihapus atau ganti HP. Unduh cadangan sesekali, lalu pulihkan di perangkat mana pun.</p>
+        <div class="svbtns">
+          <button type="button" class="pill sm dark" id="svexport"><i data-ic="download"></i>Unduh cadangan</button>
+          <label class="pill sm outline svimp"><i data-ic="upload"></i>Pulihkan dari file<input type="file" id="svimport" accept="application/json,.json" class="sr"></label>
+        </div>
+        <p class="hint">Isinya: bintang, catatan, progres Belajar, skor Kuis, dan pengaturan. Tidak ada yang dikirim ke server.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <div class="sheet" id="profile" hidden></div>
 <div class="le-ov" id="lesson" role="dialog" aria-modal="true" aria-label="Pelajaran" hidden></div>
 <div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="Mode cerita" hidden></div>
@@ -241,14 +318,16 @@
   </div>
 </footer>
 
-<script src="icons.js?v=39"></script>
-<script src="data.js?v=39"></script>
-<script src="learn.js?v=39"></script>
-<script src="explain.js?v=39"></script>
-<script src="images/manifest.js?v=39"></script>
-<script src="notion-data.js?v=39"></script>
+<script src="icons.js?v=40"></script>
+<script src="data.js?v=40"></script>
+<script src="learn.js?v=40"></script>
+<script src="explain.js?v=40"></script>
+<script src="images/manifest.js?v=40"></script>
+<script src="notion-data.js?v=40"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js?v=39"></script>
+<script src="series.js?v=40"></script>
+<script src="app.js?v=40"></script>
+<script src="charts.js?v=40"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try {

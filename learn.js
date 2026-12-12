@@ -249,6 +249,163 @@ window.LEARN = {
           ]
         }
       ]
+    },
+    {
+      id: "u7", title: "Krisis", icon: "siren",
+      desc: "Tiga krisis besar yang dirasakan Indonesia: 1998, 2008, dan Covid. Pemicunya beda, polanya mirip.",
+      lessons: [
+        {
+          id: "u7l1", title: "Krisis 1998", icon: "flame",
+          steps: [
+            { t: "card", title: "Utang dolar, kurs dipatok", text: ["Sebelum 1997, banyak perusahaan Asia Tenggara meminjam dolar karena bunganya lebih murah daripada pinjaman rupiah. Kurs dijaga stabil, jadi utang itu terasa aman.", "Juli 1997 Thailand kehabisan cadangan devisa dan melepas baht. Investor ketakutan dan menarik uang dari seluruh kawasan, termasuk Indonesia."], see: "Krisis Asia dimulai di Thailand" },
+            { t: "pick", q: "Kenapa utang dolar jadi bom waktu saat rupiah jatuh?", opts: ["Cicilannya dalam rupiah membengkak berlipat-lipat", "Bunganya otomatis jadi nol", "Utangnya dihapus oleh bank"], why: "Utang 1 juta dolar setara Rp2,4 miliar saat kurs Rp2.400, tapi jadi Rp16 miliar saat kurs Rp16.000." },
+            { t: "card", title: "Dari kurs ke bank", text: ["Agustus 1997 rupiah dilepas mengambang dan terjun dari sekitar Rp2.400 ke atas Rp16.000 per dolar.", "November 1997, 16 bank ditutup. Saat itu belum ada penjaminan simpanan, jadi nasabah panik menarik uang dari bank lain. Bank Indonesia lalu mengucurkan BLBI sekitar Rp144,5 triliun agar bank tidak ambruk bersamaan."], see: "16 bank dilikuidasi" },
+            { t: "tf", q: "Penutupan 16 bank pada 1997 menenangkan nasabah.", a: false, why: "Sebaliknya. Tanpa penjaminan simpanan, orang takut banknya ditutup berikutnya dan berebut menarik uang." },
+            { t: "blank", q: "Dana talangan Bank Indonesia untuk bank-bank yang kehabisan uang saat krisis disebut ___.", opts: ["BLBI", "BLT", "LPS"], why: "Bantuan Likuiditas Bank Indonesia. Banyak yang dipakai pemilik bank untuk kepentingan grupnya sendiri." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "16 bank dilikuidasi", "Soeharto menandatangani kesepakatan IMF"] }
+          ]
+        },
+        {
+          id: "u7l2", title: "Krisis 2008", icon: "heart-crack",
+          steps: [
+            { t: "card", title: "Kredit rumah yang dibungkus", text: ["Bank-bank Amerika memberi kredit rumah ke orang yang sebenarnya sulit membayar (subprime). Kredit itu dikemas jadi surat berharga dan dijual ke seluruh dunia.", "Saat harga rumah turun, surat berharga itu tak jelas nilainya. September 2008 Lehman Brothers bangkrut, dan bank-bank berhenti saling meminjami."], see: "Lehman Brothers bangkrut" },
+            { t: "pick", q: "Apa pemicu utama krisis 2008?", opts: ["Kredit rumah berisiko tinggi di Amerika", "Harga minyak naik", "Perang dagang"], why: "Kreditnya dikemas jadi surat berharga sehingga kerugiannya menyebar ke bank-bank di banyak negara." },
+            { t: "card", title: "Indonesia ikut terguncang", text: ["Perdagangan di Bursa Efek Indonesia sempat dihentikan tiga hari pada Oktober 2008, dan saham-saham Grup Bakrie anjlok.", "Bedanya dengan 1998: sudah ada LPS yang menjamin simpanan, sehingga nasabah tidak berebut menarik uang. Bank Century tetap diselamatkan, dan biayanya membengkak jadi skandal politik."], see: "Bank Century diselamatkan" },
+            { t: "tf", q: "Saat krisis 2008, simpanan di bank Indonesia sudah dijamin LPS.", a: true, why: "LPS mulai menjamin simpanan pada 2005, pelajaran langsung dari krisis 1998." },
+            { t: "match", q: "Pasangkan krisis dengan pemicunya", pairs: [["1998", "Utang dolar dan kurs yang jebol"], ["2008", "Kredit rumah subprime di Amerika"], ["2020", "Pandemi dan pembatasan sosial"]] },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["LPS mulai menjamin simpanan", "Lehman Brothers bangkrut", "Bank Century diselamatkan"] }
+          ]
+        },
+        {
+          id: "u7l3", title: "Krisis Covid", icon: "triangle-alert",
+          steps: [
+            { t: "card", title: "Ekonomi direm mendadak", text: ["Maret 2020 WHO menyatakan pandemi. Toko, kantor, dan perjalanan berhenti hampir bersamaan di seluruh dunia.", "Ini krisis yang bukan berasal dari bank atau utang, tapi dari kegiatan ekonomi yang tiba-tiba berhenti."], see: "WHO menyatakan pandemi COVID-19" },
+            { t: "pick", q: "Apa yang membedakan krisis Covid dari krisis 1998 dan 2008?", opts: ["Pemicunya bukan sistem keuangan, tapi kegiatan yang berhenti", "Tidak ada yang kehilangan pekerjaan", "Hanya terjadi di Indonesia"], why: "Bank relatif sehat. Yang berhenti adalah belanja, kerja, dan perjalanan." },
+            { t: "card", title: "Resesi pertama sejak 1998", text: ["Ekonomi Indonesia minus 5,32 persen di kuartal II 2020 dan minus 3,49 persen di kuartal III. Dua kuartal berturut-turut minus disebut resesi.", "Pemerintah melebarkan defisit, Bank Indonesia memangkas bunga dan ikut membeli surat utang negara."], see: "Indonesia resmi resesi" },
+            { t: "blank", q: "Ekonomi yang menyusut dua kuartal berturut-turut disebut ___.", opts: ["resesi", "inflasi", "devaluasi"], why: "Itu definisi yang paling sering dipakai. Indonesia resmi resesi pada November 2020." },
+            { t: "tf", q: "Saat krisis, bank sentral biasanya memangkas suku bunga supaya pinjaman lebih murah.", a: true, why: "Bunga murah mendorong orang dan perusahaan tetap meminjam dan berbelanja." },
+            { t: "pick", q: "Pola apa yang muncul di ketiga krisis?", opts: ["Kepanikan menyebar lebih cepat daripada kerugian aslinya", "Harga selalu turun selamanya", "Krisis hanya memukul orang kaya"], why: "Begitu orang takut, semua menarik uang atau berhenti belanja bersamaan, dan itu memperparah keadaan." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "u8", title: "Utang dan gagal bayar", icon: "scale",
+      desc: "Kenapa negara dan perusahaan bisa gagal bayar, dan apa hubungannya dengan suku bunga.",
+      lessons: [
+        {
+          id: "u8l1", title: "Negara yang gagal bayar", icon: "landmark",
+          steps: [
+            { t: "card", title: "Negara juga bisa tak sanggup bayar", text: ["Negara meminjam dengan menerbitkan obligasi. Kalau pemasukannya anjlok atau bunganya melonjak, negara bisa berhenti membayar. Itu disebut gagal bayar atau default.", "Tahun 1982 Meksiko mengumumkan tak sanggup bayar, lalu Brasil, Argentina, dan banyak negara lain menyusul. Tahun 1980-an disebut dekade yang hilang bagi Amerika Latin."], see: "Krisis utang Amerika Latin" },
+            { t: "pick", q: "Gagal bayar artinya...", opts: ["Peminjam berhenti membayar utang sesuai janji", "Utang dibayar lebih cepat", "Bunga dipotong setengah"], why: "Pemberi pinjaman tidak menerima bunga atau pokok sesuai jadwal." },
+            { t: "card", title: "Utang dalam mata uang asing", text: ["Negara yang berutang dalam dolar tidak bisa mencetak dolar. Kalau mata uangnya jatuh, utangnya membengkak.", "Argentina mematok peso 1 banding 1 ke dolar. Tahun 2001 patokan itu jebol dan Argentina gagal bayar sekitar 93 miliar dolar, terbesar saat itu."], see: "Argentina gagal bayar utang" },
+            { t: "tf", q: "Yunani, negara maju di zona euro, juga pernah terjerat krisis utang.", a: true, why: "Tahun 2010 Yunani butuh talangan 110 miliar euro, dan tahun 2015 sempat menunggak pembayaran ke IMF." },
+            { t: "match", q: "Pasangkan negara dengan ceritanya", pairs: [["Meksiko", "Memicu krisis utang 1982"], ["Rusia", "Gagal bayar 1998 saat harga minyak jatuh"], ["Argentina", "Patokan peso ke dolar jebol"], ["Yunani", "Angka defisitnya ternyata dimanipulasi"]] },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Krisis utang Amerika Latin", "Rusia gagal bayar utang", "Argentina gagal bayar utang", "Krisis utang Yunani"] }
+          ]
+        },
+        {
+          id: "u8l2", title: "Perusahaan yang kebanyakan utang", icon: "building-2",
+          steps: [
+            { t: "card", title: "Utang membuat cepat besar", text: ["Utang bisa membuat perusahaan tumbuh jauh lebih cepat daripada kalau hanya memakai modal sendiri. Tapi cicilan tetap harus dibayar, untung atau rugi.", "Asia Pulp & Paper milik Sinar Mas membangun pabrik kertas raksasa dengan utang dolar. Setelah krisis 1998, APP gagal bayar sekitar 13,9 miliar dolar."], see: "Asia Pulp & Paper berhenti membayar utang" },
+            { t: "pick", q: "Kenapa utang dolar berbahaya bagi perusahaan yang pendapatannya rupiah?", opts: ["Kalau rupiah jatuh, cicilannya membengkak sementara pendapatannya tetap", "Karena bunga dolar selalu lebih tinggi", "Karena dolar dilarang di Indonesia"], why: "Pendapatan dalam rupiah, kewajiban dalam dolar. Kurs jatuh berarti beban naik tanpa pendapatan ikut naik." },
+            { t: "card", title: "Evergrande", text: ["Evergrande, pengembang properti terbesar Tiongkok, meminjam besar-besaran untuk terus membangun. Saat Beijing membatasi utang pengembang pada 2020, Evergrande yang paling berutang jatuh lebih dulu.", "Kewajibannya sekitar 300 miliar dolar. Krisis properti Tiongkok ikut menekan permintaan nikel dan batu bara dari Indonesia."], see: "Evergrande gagal bayar" },
+            { t: "tf", q: "Perusahaan yang untung di atas kertas tetap bisa bangkrut kalau tak punya uang tunai untuk membayar utang yang jatuh tempo.", a: true, why: "Kebangkrutan sering terjadi karena kehabisan uang tunai, bukan semata karena rugi." },
+            { t: "blank", q: "Saat Pertamina gagal membayar utangnya pada 1975, yang akhirnya menanggung adalah ___.", opts: ["negara", "bank asing", "karyawannya"], why: "Utangnya sekitar 10,5 miliar dolar, dan pemerintah mengambil alih pembayarannya." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Krisis utang Pertamina", "Asia Pulp & Paper berhenti membayar utang", "Evergrande gagal bayar"] }
+          ]
+        },
+        {
+          id: "u8l3", title: "Bunga naik, obligasi turun", icon: "percent",
+          steps: [
+            { t: "card", title: "Jungkat-jungkit", text: ["Misalnya kamu memegang obligasi berbunga 3 persen. Lalu bunga naik dan obligasi baru menawarkan 5 persen. Tidak ada yang mau membeli obligasimu dengan harga penuh, jadi harganya harus turun.", "Aturannya: saat suku bunga naik, harga obligasi lama turun. Saat bunga turun, harganya naik."] },
+            { t: "pick", q: "Suku bunga naik tajam. Apa yang terjadi pada harga obligasi lama?", opts: ["Turun", "Naik", "Tidak berubah"], why: "Obligasi lama kalah menarik dibanding obligasi baru yang bunganya lebih tinggi." },
+            { t: "card", title: "Silicon Valley Bank", text: ["Tahun 2022 The Fed menaikkan bunga paling cepat dalam 40 tahun. SVB banyak memegang obligasi jangka panjang yang dibeli saat bunga hampir nol, dan nilainya turun.", "Begitu kabar rugi itu tersebar, nasabah menarik 42 miliar dolar dalam sehari lewat aplikasi, dan bank itu runtuh."], see: "Silicon Valley Bank runtuh" },
+            { t: "tf", q: "Obligasi pemerintah Amerika aman dari gagal bayar, jadi harganya tidak mungkin turun.", a: false, why: "Gagal bayar dan turun harga adalah dua risiko berbeda. Obligasi yang aman pun turun harganya saat bunga naik." },
+            { t: "card", title: "Melunasi lebih cepat", text: ["Utang bukan hanya soal angka, tapi juga kendali. Pinjaman IMF datang dengan syarat yang mengatur kebijakan negara.", "Tahun 2006 Indonesia melunasi sisa utang IMF sekitar 3,2 miliar dolar, empat tahun lebih cepat dari jadwal."], see: "Indonesia melunasi utang IMF" },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Soeharto menandatangani kesepakatan IMF", "Indonesia melunasi utang IMF", "The Fed menaikkan bunga tercepat dalam 40 tahun", "Silicon Valley Bank runtuh"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "u9", title: "Komoditas", icon: "pickaxe",
+      desc: "Sawit, batu bara, dan nikel: kekayaan alam Indonesia dan rebutan untungnya.",
+      lessons: [
+        {
+          id: "u9l1", title: "Sawit", icon: "droplets",
+          steps: [
+            { t: "card", title: "Produsen terbesar dunia", text: ["Indonesia dan Malaysia menghasilkan sebagian besar minyak sawit dunia. Minyak sawit mentah (CPO) diolah jadi minyak goreng, sabun, margarin, sampai bahan bakar.", "Wilmar, didirikan Martua Sitorus dan Kuok Khoon Hong pada 1991, tumbuh jadi pedagang sawit terbesar di dunia."], see: "Wilmar didirikan" },
+            { t: "pick", q: "CPO adalah...", opts: ["Minyak sawit mentah", "Nama pupuk sawit", "Lembaga pengawas sawit"], why: "Crude palm oil, minyak sawit yang belum diolah." },
+            { t: "card", title: "Minyak goreng langka di negeri sawit", text: ["Tahun 2022 harga sawit dunia melonjak setelah perang Ukraina. Produsen lebih untung mengekspor, sehingga minyak goreng di dalam negeri langka dan mahal.", "Pemerintah melarang ekspor CPO dan minyak goreng hampir sebulan. Belakangan Mahkamah Agung menghukum beberapa grup sawit membayar ganti rugi triliunan rupiah karena korupsi izin ekspor."], see: "Larangan ekspor minyak goreng dan CPO" },
+            { t: "tf", q: "Karena Indonesia produsen sawit terbesar dunia, harga minyak goreng di dalam negeri tidak terpengaruh harga dunia.", a: false, why: "Produsen bisa memilih menjual ke luar negeri, jadi harga dalam negeri ikut tertarik ke harga dunia." },
+            { t: "card", title: "Sawit jadi solar", text: ["Sejak 2020 solar wajib dicampur 30 persen biodiesel dari sawit (B30), lalu naik ke B35 dan B40.", "Tujuannya menghemat impor solar dan menyerap sawit. Selisih harganya dibayar dari pungutan ekspor sawit."], see: "Mandatori biodiesel B30" },
+            { t: "blank", q: "Solar yang dicampur 30 persen biodiesel sawit disebut ___.", opts: ["B30", "CPO30", "Pertalite"], why: "Angka di belakang B menunjukkan persentase biodieselnya." }
+          ]
+        },
+        {
+          id: "u9l2", title: "Batu bara", icon: "factory",
+          steps: [
+            { t: "card", title: "Ditarik permintaan Asia", text: ["Pabrik dan pembangkit listrik Tiongkok dan India butuh batu bara dalam jumlah raksasa. Indonesia menjadi salah satu pengekspor terbesar dunia.", "Tahun 2003 Grup Bakrie membeli tambang Kaltim Prima Coal dari BP dan Rio Tinto, cikal bakal Bumi Resources."], see: "Bakrie membeli Kaltim Prima Coal" },
+            { t: "pick", q: "Siapa pembeli utama batu bara Indonesia?", opts: ["Negara-negara Asia seperti Tiongkok dan India", "Negara-negara Eropa Utara", "Amerika Selatan"], why: "Pertumbuhan pabrik dan pembangkit listrik di Asia yang membuat permintaan melonjak." },
+            { t: "card", title: "Uang dari bursa", text: ["Juli 2008, saat harga batu bara tinggi, Adaro Energy melantai di bursa dan menghimpun sekitar Rp12,3 triliun, IPO terbesar di Indonesia saat itu.", "Dua bulan kemudian Lehman bangkrut, dan harga komoditas ikut jatuh. Waktu masuk menentukan banyak hal."], see: "IPO Adaro Energy" },
+            { t: "card", title: "Ekspor dulu atau PLN dulu?", text: ["Akhir 2021 harga batu bara dunia melambung. Penambang lebih suka mengekspor daripada menjual ke PLN dengan harga patokan, dan stok pembangkit menipis.", "Pemerintah melarang ekspor sebulan pada Januari 2022 sampai pasokan dalam negeri dipenuhi. Jepang, Korea, dan Filipina memprotes."], see: "Larangan ekspor batu bara sebulan" },
+            { t: "tf", q: "Kewajiban pasokan dalam negeri (DMO) mengharuskan penambang menjual sebagian batu bara ke dalam negeri.", a: true, why: "Tujuannya agar pembangkit listrik dalam negeri tidak kekurangan saat harga dunia sedang tinggi." },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Larangan ekspor batu bara sebulan"] }
+          ]
+        },
+        {
+          id: "u9l3", title: "Nikel dan hilirisasi", icon: "ship",
+          steps: [
+            { t: "card", title: "Jangan jual mentah", text: ["Bijih mentah dijual murah, padahal setelah diolah nilainya berlipat. UU Minerba 2009 mewajibkan mineral diolah di dalam negeri.", "Kebijakan menaikkan nilai bahan mentah lewat pengolahan ini disebut hilirisasi."], see: "UU Minerba 2009" },
+            { t: "pick", q: "Hilirisasi artinya...", opts: ["Mengolah bahan mentah di dalam negeri sebelum dijual", "Menjual semua tambang ke asing", "Mengurangi produksi tambang"], why: "Dari bijih menjadi logam atau bahan baterai, sehingga nilai tambahnya tinggal di dalam negeri." },
+            { t: "card", title: "Larangan ekspor dan smelter", text: ["Indonesia punya cadangan nikel terbesar dunia. Ekspor bijih nikel dilarang sejak 2014, sempat dilonggarkan, lalu dilarang penuh mulai 2020.", "Investor, kebanyakan dari Tiongkok, membangun smelter seperti di Morowali. Ekspor nikel olahan melonjak dari sekitar 3 miliar dolar (2019) ke lebih dari 30 miliar dolar per tahun."], see: "Larangan ekspor bijih nikel" },
+            { t: "tf", q: "Uni Eropa menggugat larangan ekspor nikel Indonesia ke WTO.", a: true, why: "Panel WTO memenangkan Uni Eropa pada 2022, dan Indonesia mengajukan banding." },
+            { t: "card", title: "Sisi gelapnya", text: ["Tambang juga membawa kerusakan lingkungan dan korupsi. Dalam kasus tata niaga timah di Bangka Belitung, kerugian negara disebut Rp300 triliun, sebagian besar dari hitungan kerusakan lingkungan."], see: "Kasus korupsi tata niaga timah" },
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["UU Minerba 2009", "Larangan ekspor mineral mentah 2014", "Smelter nikel Morowali diresmikan", "Larangan ekspor bijih nikel"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "u10", title: "Keuangan pribadi", icon: "piggy-bank",
+      desc: "Pelajaran sejarah yang bisa langsung dipakai: dana darurat, kekuatan waktu, dan mengenali penipuan.",
+      lessons: [
+        {
+          id: "u10l1", title: "Dana darurat", icon: "umbrella",
+          steps: [
+            { t: "card", title: "Payung sebelum hujan", text: ["Dana darurat adalah uang yang disisihkan khusus untuk kejadian tak terduga: kena PHK, sakit, atau usaha sepi.", "Patokan umum: biaya hidup 3 sampai 6 bulan, atau lebih kalau penghasilanmu tidak tetap."] },
+            { t: "pick", q: "Patokan umum dana darurat adalah...", opts: ["Biaya hidup 3 sampai 6 bulan", "Gaji satu minggu", "Semua tabungan diinvestasikan di saham"], why: "Cukup untuk bertahan sambil mencari pemasukan baru, tanpa harus berutang." },
+            { t: "card", title: "Kenapa tidak di saham?", text: ["Krisis datang bersamaan: saat orang kehilangan pekerjaan, harga saham biasanya juga sedang jatuh. Tahun 2020 IHSG sempat anjlok tajam tepat saat banyak orang dirumahkan.", "Simpan dana darurat di tempat yang aman dan mudah dicairkan, seperti tabungan atau deposito bank yang dijamin LPS."], see: "WHO menyatakan pandemi COVID-19" },
+            { t: "tf", q: "Dana darurat sebaiknya disimpan di aset yang harganya naik-turun tajam supaya cepat bertambah.", a: false, why: "Dana darurat harus ada nilainya justru saat keadaan buruk. Yang dikejar aman dan mudah dicairkan, bukan hasil tinggi." },
+            { t: "card", title: "Jaminan LPS", text: ["Simpanan di bank dijamin LPS sampai Rp2 miliar per nasabah per bank, asalkan bunganya tidak melebihi bunga penjaminan LPS.", "Bunga yang jauh lebih tinggi dari bunga penjaminan bisa membuat simpananmu tidak dijamin."], see: "LPS mulai menjamin simpanan" },
+            { t: "blank", q: "LPS menjamin simpanan sampai Rp___ per nasabah per bank.", opts: ["2 miliar", "100 juta", "10 miliar"], why: "Selama bunga simpanannya tidak melebihi bunga penjaminan LPS." }
+          ]
+        },
+        {
+          id: "u10l2", title: "Waktu dan inflasi", icon: "hourglass",
+          steps: [
+            { t: "card", title: "Aturan 72", text: ["Cara cepat menghitung kapan uang jadi dua kali lipat: bagi 72 dengan persentase pertumbuhan per tahun.", "Tumbuh 8 persen setahun? 72 dibagi 8 = 9. Uangmu jadi dua kali lipat dalam sekitar 9 tahun."] },
+            { t: "pick", q: "Investasi tumbuh 6 persen setahun. Kira-kira berapa lama uangnya jadi dua kali lipat?", opts: ["12 tahun", "6 tahun", "36 tahun"], why: "72 dibagi 6 = 12 tahun." },
+            { t: "card", title: "Inflasi juga memakai aturan 72", text: ["Rumus yang sama berlaku terbalik. Kalau inflasi 6 persen setahun, harga barang jadi dua kali lipat dalam sekitar 12 tahun.", "Uang tunai yang didiamkan kehilangan daya belinya. Coba bagian Dulu vs sekarang untuk melihat berapa yang dibutuhkan hari ini agar setara dengan uang tahun lalu."] },
+            { t: "tf", q: "Kalau inflasi 4 persen dan bunga tabunganmu 2 persen, daya beli uangmu sebenarnya turun.", a: true, why: "Uangmu bertambah 2 persen, tapi harga naik 4 persen. Hasil riilnya minus sekitar 2 persen." },
+            { t: "card", title: "Biaya kecil, efek besar", text: ["Biaya 2 persen setahun terdengar kecil. Rp10 juta yang tumbuh 7 persen setahun jadi sekitar Rp76 juta setelah 30 tahun. Dipotong biaya 2 persen, jadi hanya tumbuh 5 persen, hasilnya sekitar Rp43 juta.", "Karena itu Bogle meluncurkan reksa dana indeks berbiaya murah, dan banyak investor biasa memakainya."], see: "Bogle meluncurkan reksa dana indeks pertama" },
+            { t: "blank", q: "Menurut aturan 72, inflasi 9 persen membuat harga jadi dua kali lipat dalam sekitar ___ tahun.", opts: ["8", "9", "72"], why: "72 dibagi 9 = 8 tahun." }
+          ]
+        },
+        {
+          id: "u10l3", title: "Mengenali penipuan investasi", icon: "shield-check",
+          steps: [
+            { t: "card", title: "Terlalu bagus untuk jadi kenyataan", text: ["Hampir semua penipuan investasi menjanjikan hasil tinggi, pasti, dan tanpa risiko. Di dunia nyata, hasil tinggi selalu datang dengan risiko tinggi.", "Terra-LUNA menjanjikan bunga sekitar 20 persen setahun untuk stablecoin UST. Mei 2022 semuanya runtuh dalam seminggu."], see: "Terra-LUNA runtuh" },
+            { t: "pick", q: "Tanda bahaya paling umum dari penipuan investasi adalah...", opts: ["Janji hasil tinggi yang pasti dan tanpa risiko", "Laporan keuangan yang diaudit", "Diawasi OJK"], why: "Kalau hasilnya tinggi dan dijamin pasti, tanyakan dari mana uang itu sebenarnya berasal." },
+            { t: "card", title: "Skema Ponzi", text: ["Dalam skema Ponzi, hasil untuk investor lama dibayar dari uang investor baru, bukan dari usaha sungguhan. Selama uang baru terus masuk, semuanya tampak lancar.", "Begitu uang baru melambat atau banyak orang menarik dana bersamaan, skemanya runtuh."] },
+            { t: "tf", q: "Skema Ponzi bisa bertahan lama selama uang dari investor baru terus mengalir.", a: true, why: "Itulah sebabnya skema seperti ini sering terlihat sukses di awal, lalu runtuh mendadak." },
+            { t: "card", title: "Nama besar bukan jaminan", text: ["Jiwasraya adalah asuransi milik negara, dan produk JS Saving Plan dijual lewat bank-bank besar. Tetap saja, Oktober 2018 Jiwasraya gagal membayar polis yang jatuh tempo.", "FTX punya sponsor terkenal dan dipuji banyak orang, tapi ternyata memakai uang nasabah untuk kepentingan perusahaan saudaranya."], see: "Jiwasraya gagal bayar polis" },
+            { t: "match", q: "Pasangkan kasus dengan pelajarannya", pairs: [["Terra-LUNA", "Bunga tinggi yang tak masuk akal"], ["FTX", "Uang nasabah dipakai diam-diam"], ["Jiwasraya", "Nama besar tetap bisa gagal bayar"], ["Gelembung Mississippi", "Harga naik karena uang dicetak terus"]] },
+            { t: "pick", q: "Sebelum berinvestasi di Indonesia, apa yang paling sederhana untuk dicek?", opts: ["Apakah produk dan perusahaannya terdaftar dan diawasi OJK", "Seberapa ramai iklannya di media sosial", "Apakah temanmu sudah untung"], why: "Terdaftar di OJK bukan jaminan untung, tapi tidak terdaftar adalah tanda bahaya besar." }
+          ]
+        }
+      ]
     }
   ]
 };

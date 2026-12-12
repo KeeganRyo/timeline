@@ -180,6 +180,10 @@
     year: null, active: null, col: null
   };
   const hooks = [];
+  // ---- simpanan pribadi: bintang dan catatan, disimpan per kejadian (kunci = slug judul)
+  const saved = { stars: new Set(store.get("stars", [])), notes: store.get("notes", {}) };
+  const saveStars = () => store.set("stars", [...saved.stars]);
+  const saveNotes = () => store.set("notes", saved.notes);
   const visibleAll = () => items.filter(it => state.personal || !it.personal);
 
   // ---- header
@@ -475,6 +479,16 @@
       ${it.checked ? "" : `<span class="tag draft">draf</span>`}
     </div>`;
 
+  const noteOf = it => saved.notes[it.key] || "";
+  const actsHtml = it => {
+    const on = saved.stars.has(it.key), n = noteOf(it);
+    return `<div class="iacts" data-key="${esc(it.key)}">
+      <button type="button" class="iact" data-star="${it.id}" aria-pressed="${on}">${IC("star", on ? "fill" : "")}<span>${on ? "Tersimpan" : "Simpan"}</span></button>
+      <button type="button" class="iact" data-note="${it.id}" aria-expanded="false">${IC("pencil-line")}<span>${n ? "Ubah catatan" : "Catatan"}</span></button>
+      <button type="button" class="iact" data-share="${it.id}">${IC("share-2")}<span>Bagikan</span></button>
+    </div>
+    <div class="mynote"${n ? "" : " hidden"}><p class="mnlab">${IC("notebook-text")}Catatanku</p><p class="mntext">${esc(n)}</p></div>`;
+  };
   const itemHtml = (it, u = new Set()) => `<li class="item ${it.kind} cat-${esc(it.field)}" id="${it.id}" tabindex="0">
       <div class="when">${esc(fmtWhen(it))}${it.note ? `<small>${esc(it.note)}</small>` : ""}</div>
       <span class="dot" aria-hidden="true"></span>
@@ -483,7 +497,7 @@
         <h4>${esc(it.title)}</h4>
         ${it.aka ? `<p class="sub">${esc(it.aka)}</p>` : ""}
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
-        ${simpleHtml(it, u)}<div class="more">${factsHtml(it, u)}${ctxHtml(it, u)}${it.facts.length > 1 || it.context ? `<button class="morebtn" type="button" aria-expanded="false" data-label="${esc(moreLabel(it))}">${esc(moreLabel(it))}</button>` : ""}${whoHtml(it)}${linksHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${tagsHtml(it)}</div>
+        ${simpleHtml(it, u)}<div class="more">${factsHtml(it, u)}${ctxHtml(it, u)}${it.facts.length > 1 || it.context ? `<button class="morebtn" type="button" aria-expanded="false" data-label="${esc(moreLabel(it))}">${esc(moreLabel(it))}</button>` : ""}${whoHtml(it)}${linksHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${actsHtml(it)}${tagsHtml(it)}</div>
       </div>
     </li>`;
 
@@ -504,6 +518,7 @@
       ${it.aka ? `<p class="aka">${esc(it.aka)}</p>` : ""}
       ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
       ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
+      ${actsHtml(it)}
       ${simpleHtml(it, used)}
       ${ctxHtml(it, used)}
       ${factsHtml(it, used)}
@@ -522,7 +537,7 @@
     for (const el of document.querySelectorAll(".item.act")) el.classList.remove("act");
     const el = document.getElementById(id);
     if (el) el.classList.add("act");
-    if (wide.matches) renderPanel(items.find(i => i.id === id));
+    if (wide.matches && !panel.querySelector(".noteed")) renderPanel(items.find(i => i.id === id));
   };
 
   // the entry crossing a line 40% down the screen becomes active while scrolling
@@ -764,6 +779,126 @@
 
   // ---- person profile (opens as a sheet, address #tokoh-name)
   const slug = v => String(v).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  {
+    const seenKey = new Set();
+    for (const it of items) {
+      let k = slug(it.title) || it.id;
+      if (seenKey.has(k)) k += "-" + slug(yr(it.date.y));
+      while (seenKey.has(k)) k += "-x";
+      seenKey.add(k); it.key = k;
+    }
+  }
+  const byKey = new Map(items.map(it => [it.key, it]));
+  const evUrl = it => location.href.split("#")[0] + "#kejadian-" + it.key;
+
+  // toast kecil di bawah layar
+  const toast = (() => {
+    const el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); el.hidden = true;
+    document.body.appendChild(el); let tm;
+    return t => { el.textContent = t; el.hidden = false; el.classList.remove("go"); void el.offsetWidth; el.classList.add("go"); clearTimeout(tm); tm = setTimeout(() => (el.hidden = true), 2400); };
+  })();
+  const copyText = (t, ok) => {
+    const fall = () => { const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); let r = false; try { r = document.execCommand("copy"); } catch {} ta.remove(); toast(r ? ok : t); };
+    try { navigator.clipboard.writeText(t).then(() => toast(ok), fall); } catch { fall(); }
+  };
+  const shareItem = it => {
+    const url = evUrl(it), title = it.title + " · Random Timeline";
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share({ title, text: it.simple || it.title, url }).catch(() => {});
+    else copyText(url, "Link kejadian disalin");
+  };
+  const syncActs = it => {
+    for (const box of document.querySelectorAll(`.iacts[data-key="${CSS.escape(it.key)}"]`)) {
+      const on = saved.stars.has(it.key), n = noteOf(it);
+      const sb = box.querySelector("[data-star]");
+      sb.setAttribute("aria-pressed", String(on)); sb.innerHTML = `${IC("star", on ? "fill" : "")}<span>${on ? "Tersimpan" : "Simpan"}</span>`;
+      box.querySelector("[data-note] span").textContent = n ? "Ubah catatan" : "Catatan";
+      const mn = box.nextElementSibling;
+      if (mn && mn.classList.contains("mynote")) { mn.hidden = !n; mn.querySelector(".mntext").textContent = n; }
+    }
+    renderSaved();
+  };
+  const toggleStar = it => {
+    if (saved.stars.has(it.key)) saved.stars.delete(it.key); else saved.stars.add(it.key);
+    saveStars(); syncActs(it);
+    toast(saved.stars.has(it.key) ? "Disimpan ke Simpananku" : "Dihapus dari Simpananku");
+  };
+  const editNote = (it, btn) => {
+    const box = btn.closest(".iacts"), mn = box.nextElementSibling;
+    const open = box.parentElement.querySelector(".noteed");
+    if (open) { open.remove(); btn.setAttribute("aria-expanded", "false"); if (open.dataset.key === it.key) return; }
+    const ed = document.createElement("div"); ed.className = "noteed"; ed.dataset.key = it.key;
+    ed.innerHTML = `<label class="sr" for="ned-${it.id}">Catatan untuk ${esc(it.title)}</label>
+      <textarea id="ned-${it.id}" rows="3" maxlength="2000" placeholder="Tulis apa yang kamu pelajari, pertanyaan, atau hubungannya dengan hidupmu.">${esc(noteOf(it))}</textarea>
+      <div class="nedact"><button type="button" class="pill sm dark" data-nsave>Simpan catatan</button><button type="button" class="pill sm outline" data-ncancel>Batal</button>${noteOf(it) ? `<button type="button" class="pill sm outline" data-ndel>${IC("trash-2")}Hapus</button>` : ""}</div>`;
+    (mn || box).after(ed);
+    btn.setAttribute("aria-expanded", "true");
+    const ta = ed.querySelector("textarea"); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    const close = () => { ed.remove(); btn.setAttribute("aria-expanded", "false"); btn.focus(); };
+    ed.addEventListener("click", ev => {
+      ev.stopPropagation();
+      if (ev.target.closest("[data-nsave]")) {
+        const v = ta.value.trim();
+        if (v) saved.notes[it.key] = v; else delete saved.notes[it.key];
+        saveNotes(); close(); syncActs(it); toast(v ? "Catatan disimpan" : "Catatan dihapus");
+      } else if (ev.target.closest("[data-ndel]")) { delete saved.notes[it.key]; saveNotes(); close(); syncActs(it); toast("Catatan dihapus"); }
+      else if (ev.target.closest("[data-ncancel]")) close();
+    });
+    ta.addEventListener("keydown", ev => {
+      if (ev.key === "Escape") { ev.stopPropagation(); close(); }
+      if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) ed.querySelector("[data-nsave]").click();
+    });
+  };
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-star],[data-note],[data-share]"); if (!b) return;
+    ev.stopPropagation();
+    const it = items.find(i => i.id === (b.dataset.star || b.dataset.note || b.dataset.share)); if (!it) return;
+    if (b.dataset.star) toggleStar(it); else if (b.dataset.note) editNote(it, b); else shareItem(it);
+  }, true);
+
+  // ---- bagian Simpananku + cadangan
+  const svList = $("#svlist");
+  function renderSaved() {
+    if (!svList) return;
+    const list = items.filter(it => (saved.stars.has(it.key) || saved.notes[it.key]) && (state.personal || !it.personal)).sort((a, b) => a.t - b.t);
+    const nS = items.filter(it => saved.stars.has(it.key)).length, nN = Object.keys(saved.notes).length;
+    $("#svcount").textContent = `${nS} disimpan · ${nN} catatan`;
+    svList.innerHTML = list.length ? `<ul class="svl">${list.map(it => `<li>
+        <button type="button" class="svgo" data-goto="${it.id}">${avatar(it, "chip")}<span><em>${esc(fmtWhen(it))}</em><b>${esc(it.title)}</b></span></button>
+        ${saved.notes[it.key] ? `<p class="svnote">${esc(saved.notes[it.key])}</p>` : ""}
+        <div class="svact">
+          <button type="button" class="iact" data-star="${it.id}" aria-pressed="${saved.stars.has(it.key)}">${IC("star", saved.stars.has(it.key) ? "fill" : "")}<span>${saved.stars.has(it.key) ? "Tersimpan" : "Simpan"}</span></button>
+          <button type="button" class="iact" data-share="${it.id}">${IC("share-2")}<span>Bagikan</span></button>
+        </div>
+      </li>`).join("")}</ul>`
+      : `<div class="svempty">${IC("star")}<p><b>Belum ada yang disimpan.</b> Buka kejadian di linimasa, lalu ketuk <b>Simpan</b> atau <b>Catatan</b>. Semuanya muncul di sini.</p><a class="pill sm dark" href="#linimasa">Buka linimasa</a></div>`;
+  }
+  svList && svList.addEventListener("click", ev => { const g = ev.target.closest("[data-goto]"); if (g) jumpTo(g.dataset.goto); });
+  $("#svexport")?.addEventListener("click", () => {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("tl.")) data[k] = localStorage.getItem(k); }
+    const blob = new Blob([JSON.stringify({ app: "random-timeline", v: 1, at: new Date().toISOString(), data }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = `timeline-cadangan-${TODAY.y}-${String(TODAY.m).padStart(2, "0")}-${String(TODAY.d).padStart(2, "0")}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast("Cadangan diunduh");
+  });
+  $("#svimport")?.addEventListener("change", ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const j = JSON.parse(rd.result);
+        if (!j || j.app !== "random-timeline" || typeof j.data !== "object") throw 0;
+        const keys = Object.keys(j.data).filter(k => k.startsWith("tl.") && typeof j.data[k] === "string");
+        if (!keys.length) throw 0;
+        if (!confirm(`Pulihkan ${keys.length} data dari cadangan ${String(j.at || "").slice(0, 10)}? Progres di perangkat ini akan ditimpa.`)) return;
+        keys.forEach(k => localStorage.setItem(k, j.data[k]));
+        toast("Cadangan dipulihkan, memuat ulang…"); setTimeout(() => location.reload(), 700);
+      } catch { toast("File ini bukan cadangan Random Timeline"); }
+      ev.target.value = "";
+    };
+    rd.readAsText(f);
+  });
   const sheet = $("#profile");
   const famLinks = p => {
     const out = [];
@@ -852,7 +987,12 @@
     if (location.hash.startsWith("#tokoh-")) history.pushState(null, "", location.pathname + location.search);
   };
   const fromHash = () => {
-    const h = location.hash.replace(/^#/, "");
+    const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (h.startsWith("kejadian-")) {
+      const it = byKey.get(h.slice(9));
+      if (it) { if (it.personal && !state.personal) return; setTimeout(() => { jumpTo(it.id); const el = document.getElementById(it.id); if (el) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2200); } }, 60); }
+      return;
+    }
     if (!h.startsWith("tokoh-")) { if (!sheet.hidden) { sheet.hidden = true; sheet.innerHTML = ""; if (reel.hidden) document.body.classList.remove("lock"); } return; }
     const p = people.find(x => "tokoh-" + slug(x.name) === h);
     if (p) openProfile(p.id);
@@ -1604,6 +1744,8 @@
   $("#credits").innerHTML = Object.entries(IMG).map(([k, v]) =>
     `<li>${esc(k)}: ${esc(v.artist)}, ${esc(v.license)}, <a href="${esc(v.page)}">Wikimedia Commons</a></li>`).join("") || "<li>Belum ada foto.</li>";
 
+  window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast };
+  renderSaved();
   syncOrder();
   renderDaily();
   renderCollections();
