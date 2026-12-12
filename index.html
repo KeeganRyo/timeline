@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Random Timeline</title>
 <meta name="theme-color" content="#ffffff">
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem("tl.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#0e0e0e":"#ffffff";})()</script>
 <meta name="description" content="Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -17,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="styles.css?v=39">
 </head>
 <body>
 
@@ -26,6 +27,7 @@
     <a class="logo" href="#top" aria-label="Ke atas"><i></i></a>
     <a class="bname" href="#top">Random Timeline<sup>&reg;</sup></a>
     <div class="tbact">
+      <button class="ibtn tbtheme" id="tbtheme" type="button" aria-label="Ganti ke mode gelap" title="Mode gelap"><i data-ic="moon" class="i-moon"></i><i data-ic="sun" class="i-sun"></i></button>
       <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di linimasa"><i data-ic="search"></i></button>
       <button class="pill flame" id="tbstory" type="button"><i data-ic="play"></i>Mode cerita</button>
     </div>
@@ -239,14 +241,14 @@
   </div>
 </footer>
 
-<script src="icons.js?v=38"></script>
-<script src="data.js?v=38"></script>
-<script src="learn.js?v=38"></script>
-<script src="explain.js?v=38"></script>
-<script src="images/manifest.js?v=38"></script>
-<script src="notion-data.js?v=38"></script>
+<script src="icons.js?v=39"></script>
+<script src="data.js?v=39"></script>
+<script src="learn.js?v=39"></script>
+<script src="explain.js?v=39"></script>
+<script src="images/manifest.js?v=39"></script>
+<script src="notion-data.js?v=39"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try {
