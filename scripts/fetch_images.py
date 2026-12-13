@@ -53,6 +53,12 @@ WIKI = {
   "Peter Sondakh": "Peter Sondakh", "Theodore Rachmat": "Theodore Permadi Rachmat", "Sjamsul Nursalim": "Sjamsul Nursalim",
   "Wings didirikan di Surabaya": "Wings (Indonesian company)", "Mayora didirikan": "Mayora Indah", "Gajah Tunggal didirikan": "Gajah Tunggal",
   "Emtek didirikan": "Emtek", "Rajawali didirikan": "Rajawali Corpora", "Bentoel dijual ke British American Tobacco": "Bentoel Group",
+  "Cosimo de' Medici": "Cosimo de' Medici", "Lorenzo de' Medici": "Lorenzo de' Medici", "Jakob Fugger": "Jakob Fugger",
+  "Cornelius Vanderbilt": "Cornelius Vanderbilt", "Éleuthère Irénée du Pont": "Éleuthère Irénée du Pont", "Alfred Krupp": "Alfred Krupp",
+  "André Oscar Wallenberg": "André Oscar Wallenberg", "Jamsetji Tata": "Jamsetji Tata", "Henry Ford": "Henry Ford", "Andrew Mellon": "Andrew Mellon",
+  "Konspirasi Pazzi": "Pazzi conspiracy", "Fuggerei, perumahan sosial tertua, didirikan": "Fuggerei", "Grand Central Depot dibuka": "Grand Central Depot",
+  "Hotel Taj Mahal dibuka di Bombay": "Taj Mahal Palace Hotel", "Ban berjalan pertama di pabrik Ford": "Highland Park Ford Plant", "Model T diluncurkan": "Ford Model T",
+  "Luther menulis 95 Dalil": "Ninety-five Theses", "Du Pont membangun pabrik mesiu di Brandywine": "Eleutherian Mills",
 }
 
 def get(url, tries=5):

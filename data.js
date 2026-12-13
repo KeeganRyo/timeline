@@ -1042,10 +1042,481 @@ window.TIMELINE = {
     {"name": "Daniel Kahneman", "region": "dunia", "field": "ekonomi", "born": "1934-03-05", "died": "2024-03-27", "context": "Psikolog Israel-Amerika yang menunjukkan bahwa manusia tidak serasional yang diasumsikan buku ekonomi. Ia psikolog, tapi menerima Nobel Ekonomi.", "sources": ["https://en.wikipedia.org/wiki/Daniel_Kahneman"], "facts": ["Melewati masa kecil di Paris saat diduduki Nazi.", "Bertugas di unit psikologi militer Israel, lalu menjadi dosen di Universitas Ibrani Yerusalem.", "Bersama Amos Tversky menerbitkan teori prospek tahun 1979.", "Menerima Nobel Ekonomi tahun 2002 dan menulis buku laris Thinking, Fast and Slow (2011)."], "death": ["Wafat di Swiss tahun 2024 di usia 90 tahun."]},
     {"name": "Amos Tversky", "region": "dunia", "field": "ekonomi", "born": "1937-03-16", "died": "1996-06-02", "context": "Psikolog kognitif Israel, rekan kerja Daniel Kahneman. Bersama-sama mereka memetakan jalan pintas pikiran yang membuat orang salah menilai risiko.", "sources": ["https://en.wikipedia.org/wiki/Amos_Tversky"], "facts": ["Pernah menjadi tentara terjun payung Israel dan menerima penghargaan keberanian.", "Kerja samanya dengan Kahneman dimulai akhir 1960-an di Yerusalem.", "Kemudian mengajar di Universitas Stanford."], "death": ["Wafat tahun 1996 karena kanker kulit, sehingga tidak ikut menerima Nobel tahun 2002, karena hadiah itu tidak diberikan kepada orang yang sudah wafat."]},
     {"name": "Harry Markowitz", "region": "amerika", "field": "ekonomi", "born": "1927-08-24", "died": "2023-06-22", "context": "Ekonom Amerika yang membuktikan secara matematis kenapa diversifikasi bekerja, dan melahirkan teori portofolio modern.", "sources": ["https://en.wikipedia.org/wiki/Harry_Markowitz"], "facts": ["Lahir di Chicago dan belajar di Universitas Chicago.", "Menerbitkan Portfolio Selection di Journal of Finance tahun 1952, lalu bekerja di RAND Corporation.", "Menerima Nobel Ekonomi tahun 1990 bersama Merton Miller dan William Sharpe."], "death": ["Wafat di San Diego tahun 2023 di usia 95 tahun."]},
-    {"name": "Simon Kuznets", "region": "amerika", "field": "ekonomi", "born": "1901-04-30", "died": "1985-07-08", "context": "Ekonom kelahiran Kekaisaran Rusia yang merancang cara menghitung pendapatan nasional, cikal bakal PDB yang kini dipakai semua negara.", "sources": ["https://en.wikipedia.org/wiki/Simon_Kuznets"], "facts": ["Lahir di Pinsk (kini Belarus) dan pindah ke Amerika tahun 1922.", "Bekerja di National Bureau of Economic Research dan tahun 1934 menyerahkan perhitungan pendapatan nasional Amerika kepada Kongres.", "Mengingatkan bahwa kesejahteraan bangsa sulit disimpulkan dari pendapatan nasional saja.", "Menerima Nobel Ekonomi tahun 1971."], "death": ["Wafat di Cambridge, Massachusetts, tahun 1985."]}
+    {"name": "Simon Kuznets", "region": "amerika", "field": "ekonomi", "born": "1901-04-30", "died": "1985-07-08", "context": "Ekonom kelahiran Kekaisaran Rusia yang merancang cara menghitung pendapatan nasional, cikal bakal PDB yang kini dipakai semua negara.", "sources": ["https://en.wikipedia.org/wiki/Simon_Kuznets"], "facts": ["Lahir di Pinsk (kini Belarus) dan pindah ke Amerika tahun 1922.", "Bekerja di National Bureau of Economic Research dan tahun 1934 menyerahkan perhitungan pendapatan nasional Amerika kepada Kongres.", "Mengingatkan bahwa kesejahteraan bangsa sulit disimpulkan dari pendapatan nasional saja.", "Menerima Nobel Ekonomi tahun 1971."], "death": ["Wafat di Cambridge, Massachusetts, tahun 1985."]},
+    {
+      name: "Cosimo de' Medici",
+      region: "eropa",
+      field: "bisnis",
+      context: "Bankir Firenze yang mewarisi Bank Medici dari ayahnya, Giovanni di Bicci. Ia memakai uang bank untuk membeli pengaruh politik, lalu menjadi penguasa de facto Republik Firenze tanpa pernah bergelar raja.",
+      born: "1389-09-27",
+      died: "1464-08-01",
+      facts: ["Lahir di Firenze, putra Giovanni di Bicci de' Medici, pendiri Bank Medici.", "Memperluas cabang bank ke London, Pisa, Avignon, Bruges, Milan, dan Lübeck. Keuntungan terbesar datang dari mengelola keuangan Paus di Roma.", "Menghabiskan lebih dari 600.000 florin emas untuk seni dan bangunan, termasuk patung David karya Donatello."],
+      death: ["Wafat di vila Medici di Careggi, dekat Firenze."],
+      sources: ["https://en.wikipedia.org/wiki/Cosimo_de%27_Medici"]
+    },
+    {
+      name: "Lorenzo de' Medici",
+      region: "eropa",
+      field: "politik",
+      context: "Cucu Cosimo yang dijuluki il Magnifico. Ia lebih piawai sebagai politikus dan pelindung seniman daripada bankir: di masanya Renaisans Firenze mencapai puncak, tapi cabang-cabang Bank Medici mulai rugi.",
+      born: "1449-01-01",
+      died: "1492-04-08",
+      facts: ["Penguasa de facto Firenze dan pelindung Botticelli serta Michelangelo muda.", "Selamat dari Konspirasi Pazzi tahun 1478; adiknya, Giuliano, terbunuh.", "Putranya, Giovanni, kelak menjadi Paus Leo X."],
+      death: ["Wafat di Careggi. Dua tahun kemudian keluarganya diusir dari Firenze dan Bank Medici tutup."],
+      sources: ["https://en.wikipedia.org/wiki/Lorenzo_de%27_Medici"]
+    },
+    {
+      name: "Jakob Fugger",
+      region: "eropa",
+      field: "bisnis",
+      context: "Pedagang dan bankir Augsburg yang dijuluki 'si Kaya'. Ia menguasai tambang perak dan tembaga Eropa Tengah dan meminjamkan uang kepada dinasti Habsburg, sehingga ikut menentukan siapa yang menjadi kaisar.",
+      born: "1459-03-06",
+      died: "1525-12-30",
+      facts: ["Belajar dagang di Venesia sejak usia 14 tahun.", "Perusahaannya nyaris memonopoli pasar tembaga Eropa lewat tambang di Neusohl (kini Banská Bystrica, Slovakia) dan Tirol.", "Mengumpulkan lebih dari 500.000 gulden supaya para elektor memilih Karel V sebagai Kaisar Romawi Suci (1519).", "Diperkirakan kekayaannya setara sekitar 2 persen PDB Eropa saat itu."],
+      death: ["Wafat di Augsburg dan mewariskan aset perusahaan 2.032.652 gulden kepada keponakannya, Anton Fugger."],
+      sources: ["https://en.wikipedia.org/wiki/Jakob_Fugger", "https://en.wikipedia.org/wiki/Fugger_family"]
+    },
+    {
+      name: "Cornelius Vanderbilt",
+      region: "amerika",
+      field: "bisnis",
+      context: "Dijuluki 'the Commodore'. Mulai dari perahu tambang di pelabuhan New York, ia membangun kerajaan kapal uap lalu rel kereta, dan menjadi orang terkaya Amerika sampai wafat tahun 1877.",
+      born: "1794-05-27",
+      died: "1877-01-04",
+      facts: ["Lahir di Staten Island, New York, dan berhenti sekolah di usia 11 tahun untuk bekerja di perahu ayahnya.", "Menguasai New York Central Railroad dan membangun Grand Central Depot (1871).", "Memberi dana awal 1 juta dolar untuk Vanderbilt University di Nashville."],
+      death: ["Wafat di New York. Hampir seluruh hartanya diwariskan kepada putranya, William Henry Vanderbilt."],
+      sources: ["https://en.wikipedia.org/wiki/Cornelius_Vanderbilt", "https://en.wikipedia.org/wiki/Vanderbilt_family"]
+    },
+    {
+      name: "Éleuthère Irénée du Pont",
+      region: "amerika",
+      field: "bisnis",
+      context: "Kimiawan Prancis yang belajar membuat mesiu dari Lavoisier, lalu pindah ke Amerika setelah Revolusi Prancis. Pabrik mesiunya di Sungai Brandywine menjadi cikal bakal DuPont.",
+      born: "1771-06-24",
+      died: "1834-10-31",
+      facts: ["Lahir di Paris, putra Pierre Samuel du Pont de Nemours.", "Mendirikan pabrik mesiu Eleutherian Mills di Delaware tahun 1802 dengan modal dan mesin dari Prancis."],
+      death: ["Wafat di Philadelphia. Keluarganya memimpin perusahaan selama lebih dari satu abad."],
+      sources: ["https://en.wikipedia.org/wiki/%C3%89leuth%C3%A8re_Ir%C3%A9n%C3%A9e_du_Pont", "https://en.wikipedia.org/wiki/DuPont_(1802%E2%80%932017)"]
+    },
+    {
+      name: "Alfred Krupp",
+      region: "eropa",
+      field: "bisnis",
+      context: "Pengusaha baja dari Essen yang dijuluki 'Raja Meriam'. Ia mengubah bengkel kecil warisan ayahnya menjadi pemasok senjata terbesar di zamannya untuk Prusia dan Kekaisaran Jerman.",
+      born: "1812-04-26",
+      died: "1887-07-14",
+      facts: ["Lahir di Essen, putra Friedrich Krupp yang mendirikan pabrik baja tuang tahun 1811.", "Memamerkan balok baja tuang terbesar saat itu di Great Exhibition London 1851.", "Pendapatan utama awalnya justru dari roda kereta tanpa sambungan untuk rel Amerika, baru kemudian meriam."],
+      death: ["Wafat tahun 1887; perusahaan diteruskan putranya, Friedrich Alfred 'Fritz' Krupp."],
+      sources: ["https://en.wikipedia.org/wiki/Alfred_Krupp", "https://en.wikipedia.org/wiki/Krupp_family"]
+    },
+    {
+      name: "André Oscar Wallenberg",
+      region: "eropa",
+      field: "bisnis",
+      context: "Perwira angkatan laut Swedia yang beralih menjadi bankir. Bank yang ia dirikan menjadi pusat jaringan perusahaan keluarga Wallenberg, yang selama lebih dari satu setengah abad memegang saham pengendali di industri terbesar Swedia.",
+      born: "1816-11-19",
+      died: "1886-01-12",
+      facts: ["Lahir di Linköping, Swedia.", "Mendirikan Stockholms Enskilda Bank tahun 1856, cikal bakal bank SEB."],
+      death: ["Wafat di Stockholm."],
+      sources: ["https://en.wikipedia.org/wiki/Andr%C3%A9_Oscar_Wallenberg", "https://en.wikipedia.org/wiki/Wallenberg_family"]
+    },
+    {
+      name: "Jamsetji Tata",
+      region: "asia",
+      field: "bisnis",
+      context: "Pengusaha Parsi dari India yang disebut salah satu bapak industri India. Ia memulai dari dagang dan pabrik tekstil, lalu merancang pabrik baja, pembangkit listrik, dan institut sains untuk India yang belum merdeka.",
+      born: "1839-03-03",
+      died: "1904-05-19",
+      facts: ["Lahir di Navsari, Gujarat, dari keluarga pendeta Parsi; ayahnya orang pertama di keluarganya yang berdagang.", "Membangun Hotel Taj Mahal di Bombay (1903), hotel pertama di India yang memakai listrik.", "Merintis rencana Tata Steel, Tata Power, dan Indian Institute of Science; kota Jamshedpur dinamai menurut namanya."],
+      death: ["Wafat di Bad Nauheim, Jerman, sebelum pabrik bajanya berdiri. Putranya, Dorabji, mewujudkannya tahun 1907."],
+      sources: ["https://en.wikipedia.org/wiki/Jamsetji_Tata", "https://en.wikipedia.org/wiki/Tata_family"]
+    },
+    {
+      name: "Henry Ford",
+      region: "amerika",
+      field: "bisnis",
+      context: "Pendiri Ford Motor Company. Dengan Model T, ban berjalan, dan upah lima dolar sehari, ia menjadikan mobil barang yang bisa dibeli buruhnya sendiri; cara produksinya kemudian disebut Fordisme.",
+      born: "1863-07-30",
+      died: "1947-04-07",
+      facts: ["Lahir di Springwells Township, Michigan, dari keluarga petani.", "Mendirikan Ford Motor Company tahun 1903 setelah beberapa usaha sebelumnya gagal.", "Model T diluncurkan 1908 seharga 825 dolar dan terus turun harga; tahun 1918 separuh mobil di Amerika adalah Model T.", "Menerbitkan koran The Dearborn Independent yang memuat propaganda antisemit pada 1920-an."],
+      death: ["Wafat di Dearborn, Michigan. Keluarganya masih memegang 40 persen hak suara Ford lewat saham kelas B."],
+      sources: ["https://en.wikipedia.org/wiki/Henry_Ford", "https://en.wikipedia.org/wiki/Ford_Motor_Company"]
+    },
+    {
+      name: "Andrew Mellon",
+      region: "amerika",
+      field: "bisnis",
+      context: "Bankir Pittsburgh yang mendanai Alcoa dan Gulf Oil, lalu menjadi Menteri Keuangan Amerika selama boom 1920-an sampai Crash 1929. Ia memangkas pajak dan utang negara, dan kemudian menyumbangkan koleksi seninya untuk National Gallery of Art.",
+      born: "1855-03-24",
+      died: "1937-08-26",
+      facts: ["Lahir di Pittsburgh, putra Thomas Mellon, pendiri bank T. Mellon & Sons.", "Menteri Keuangan Amerika 9 Maret 1921 sampai 12 Februari 1932, di bawah tiga presiden.", "Keluarganya menjadi pemilik utama Gulf Oil dan Alcoa."],
+      death: ["Wafat di Southampton, New York, empat tahun sebelum National Gallery of Art yang ia danai dibuka."],
+      sources: ["https://en.wikipedia.org/wiki/Andrew_Mellon", "https://en.wikipedia.org/wiki/Mellon_family"]
+    }
   ],
 
   events: [
+    {
+      title: "Cosimo de' Medici kembali dari pengasingan",
+      region: "eropa",
+      field: "politik",
+      date: "1434",
+      who: ["Cosimo de' Medici"],
+      sources: ["https://en.wikipedia.org/wiki/Cosimo_de%27_Medici"],
+      context: "Tahun 1433 lawan politiknya, keluarga Albizzi, memenjarakan Cosimo lalu mengasingkannya. Cosimo membawa banknya ke Padua dan Venesia dan tetap meminjamkan uang ke mana-mana. Setahun kemudian dewan kota berbalik, memanggilnya pulang, dan sejak itu Medici memimpin Firenze tanpa jabatan resmi.",
+      facts: ["Cosimo memilih pengasingan daripada perang jalanan, sehingga pulang dengan reputasi sebagai pihak yang damai.", "Kekuasaannya bertumpu pada utang: banyak keluarga penting Firenze berutang ke Bank Medici."]
+    },
+    {
+      title: "Konspirasi Pazzi",
+      region: "eropa",
+      field: "politik",
+      date: "1478-04-26",
+      who: ["Lorenzo de' Medici"],
+      sources: ["https://en.wikipedia.org/wiki/Pazzi_conspiracy"],
+      context: "Keluarga Pazzi, bankir saingan Medici yang didukung Paus Sixtus IV, mencoba membunuh Lorenzo dan adiknya, Giuliano, saat misa di Katedral Firenze. Giuliano tewas, Lorenzo terluka tapi selamat.",
+      facts: ["Lebih dari 80 orang yang terlibat dihukum mati, sebagian digantung dari jendela Palazzo della Signoria.", "Paus lalu mengucilkan Lorenzo dan berperang dengan Firenze; persaingan bank sudah berubah menjadi perang politik."]
+    },
+    {
+      title: "Medici diusir, Bank Medici runtuh",
+      region: "eropa",
+      field: "ekonomi",
+      date: "1494",
+      note: "November 1494",
+      who: ["Lorenzo de' Medici"],
+      sources: ["https://en.wikipedia.org/wiki/Medici_Bank", "https://en.wikipedia.org/wiki/House_of_Medici"],
+      context: "Cabang-cabang Bank Medici sudah lama rugi karena meminjamkan terlalu banyak kepada raja dan bangsawan, misalnya Edward IV dari Inggris saat Perang Mawar. Ketika Raja Prancis Charles VIII menyerbu Italia, Piero de' Medici menuruti semua tuntutannya, rakyat Firenze marah, dan keluarga Medici diusir. Bank yang berdiri sejak 1397 itu ikut tamat.",
+      facts: ["Cabang London ditutup tahun 1478 dengan kerugian 51.533 florin emas.", "Pelajaran klasik perbankan: pinjaman besar kepada penguasa yang tak bisa digugat di pengadilan adalah risiko yang sulit ditagih.", "Medici kembali berkuasa tahun 1512, kali ini lewat politik dan Gereja, bukan lewat bank."]
+    },
+    {
+      title: "Giovanni de' Medici menjadi Paus Leo X",
+      region: "eropa",
+      field: "politik",
+      date: "1513-03-09",
+      sources: ["https://en.wikipedia.org/wiki/Pope_Leo_X"],
+      context: "Putra Lorenzo il Magnifico terpilih menjadi Paus. Keluarga bankir kini memegang Gereja, lembaga terkaya di Eropa. Leo X terkenal boros: membiayai seni, perang, dan pembangunan Basilika Santo Petrus.",
+      facts: ["Medici melahirkan empat Paus: Leo X, Klemens VII, Pius IV, dan Leo XI.", "Untuk membiayai Santo Petrus, Leo X mengizinkan penjualan indulgensi besar-besaran di Jerman."]
+    },
+    {
+      title: "Fuggerei, perumahan sosial tertua, didirikan",
+      region: "eropa",
+      field: "ekonomi",
+      date: "1516",
+      who: ["Jakob Fugger"],
+      sources: ["https://en.wikipedia.org/wiki/Fuggerei"],
+      context: "Jakob Fugger membangun kompleks perumahan berdinding di Augsburg untuk warga miskin yang bekerja. Sampai hari ini kompleks itu masih dihuni dengan sewa satu gulden Rhein per tahun, setara 0,88 euro.",
+      facts: ["Tahun 1523 sudah berdiri 52 rumah.", "Akta yayasannya diteken tahun 1521 dan dananya masih membiayai Fuggerei sampai sekarang.", "Syarat tambahan penghuni: berdoa tiga kali sehari untuk keluarga Fugger."]
+    },
+    {
+      title: "Fugger membiayai pemilihan Karel V",
+      region: "eropa",
+      field: "ekonomi",
+      date: "1519-06-28",
+      who: ["Jakob Fugger"],
+      sources: ["https://en.wikipedia.org/wiki/Imperial_election_of_1519", "https://en.wikipedia.org/wiki/Jakob_Fugger"],
+      context: "Jabatan Kaisar Romawi Suci dipilih tujuh pangeran elektor, dan suara mereka bisa dibeli. Raja Spanyol Charles bersaing dengan Raja Prancis Francis I. Jakob Fugger mengumpulkan lebih dari 500.000 gulden untuk Charles, yang terpilih di Frankfurt sebagai Karel V.",
+      facts: ["Sebagian besar dana kampanye Karel V datang dari Fugger; sisanya dari bankir lain seperti Welser.", "Karel V kemudian menguasai Spanyol, Belanda, sebagian Italia, Austria, dan jajahan Amerika, tapi selalu berutang kepada bankirnya."]
+    },
+    {
+      title: "Luther menulis 95 Dalil",
+      region: "eropa",
+      field: "politik",
+      date: "1517-10-31",
+      who: ["Jakob Fugger"],
+      sources: ["https://en.wikipedia.org/wiki/Ninety-five_Theses", "https://en.wikipedia.org/wiki/Jakob_Fugger"],
+      context: "Martin Luther, profesor di Wittenberg, memprotes penjualan indulgensi: surat yang dijanjikan bisa mengurangi hukuman dosa. Uangnya mengalir ke pembangunan Basilika Santo Petrus di bawah Paus Leo X dan ke pelunasan utang Uskup Agung Albrecht kepada Fugger.",
+      facts: ["Albrecht meminjam dari Jakob Fugger untuk membayar Roma supaya boleh memegang jabatan uskup agung Mainz; separuh hasil indulgensi di wilayahnya dipakai melunasi pinjaman itu.", "Protes ini dianggap awal Reformasi Protestan, yang memecah Gereja Barat."]
+    },
+    {
+      title: "Spanyol gagal bayar, Fugger terpukul",
+      region: "eropa",
+      field: "ekonomi",
+      date: "1557",
+      who: ["Jakob Fugger"],
+      sources: ["https://en.wikipedia.org/wiki/Fugger_family", "https://en.wikipedia.org/wiki/Jakob_Fugger"],
+      context: "Raja Philip II dari Spanyol, putra Karel V, menghentikan pembayaran utang kerajaan. Ia mengulanginya tahun 1560 dan 1575. Fugger yang meminjamkan sebagian besar uangnya kepada Habsburg kehilangan sebagian besar kekayaannya.",
+      facts: ["Perusahaan dagang Fugger akhirnya dibubarkan tahun 1657, walau keluarganya tetap menjadi tuan tanah dan bangsawan.", "Pola yang sama dengan Medici: kreditor terbesar raja adalah korban terbesar ketika raja tak mau bayar."]
+    },
+    {
+      title: "Mitsui membuka toko kain Echigoya di Edo",
+      region: "asia",
+      field: "bisnis",
+      date: "1673",
+      sources: ["https://en.wikipedia.org/wiki/Mitsui", "https://en.wikipedia.org/wiki/Mitsui_Takatoshi"],
+      context: "Mitsui Takatoshi membuka toko kimono di Nihonbashi, Edo (kini Tokyo). Ia membalik kebiasaan zaman itu: kain dijual tunai dengan harga pas di toko, bukan dipesan lewat kunjungan ke rumah pelanggan kaya dengan bayar belakangan.",
+      facts: ["Toko ini menjadi department store Mitsukoshi, yang masih berdiri di Nihonbashi.", "Dari kain, Mitsui masuk ke penukaran uang dan menjadi bankir pemerintah Tokugawa."]
+    },
+    {
+      title: "Pakta Keluarga Medici",
+      region: "eropa",
+      field: "politik",
+      date: "1737-10-31",
+      sources: ["https://en.wikipedia.org/wiki/House_of_Medici"],
+      context: "Gian Gastone, Grand Duke terakhir dari Medici, wafat tanpa anak tahun 1737. Kakaknya, Anna Maria Luisa, menyerahkan Toskana kepada keluarga Lorraine dengan satu syarat: seluruh koleksi seni Medici tidak boleh keluar dari Firenze.",
+      facts: ["Koleksi itu kini menjadi inti Galeri Uffizi.", "Kekayaan bank sudah lama habis; yang tersisa dari Medici adalah seni dan kotanya."]
+    },
+    {
+      title: "Du Pont membangun pabrik mesiu di Brandywine",
+      region: "amerika",
+      field: "bisnis",
+      date: "1802",
+      who: ["Éleuthère Irénée du Pont"],
+      sources: ["https://en.wikipedia.org/wiki/Eleutherian_Mills", "https://en.wikipedia.org/wiki/DuPont_(1802%E2%80%932017)"],
+      context: "Éleuthère Irénée du Pont, imigran Prancis, membangun pabrik mesiu Eleutherian Mills di tepi Sungai Brandywine, Delaware. Amerika yang baru merdeka butuh mesiu bermutu, dan du Pont membawa ilmu dan mesin dari Prancis.",
+      facts: ["Pabrik ini memproduksi bahan peledak dari 1802 sampai 1921 dan kini menjadi museum Hagley.", "Perusahaan mesiu ini kelak beralih ke kimia: neoprena, nilon, Teflon, dan Kevlar."]
+    },
+    {
+      title: "Friedrich Krupp mendirikan pabrik baja tuang",
+      region: "eropa",
+      field: "bisnis",
+      date: "1811",
+      sources: ["https://en.wikipedia.org/wiki/Krupp_family"],
+      context: "Di masa Perang Napoleon, Friedrich Krupp mendirikan Gussstahlfabrik di Essen untuk membuat baja tuang seperti buatan Inggris yang saat itu diblokade. Usahanya nyaris bangkrut sampai putranya, Alfred, mengambil alih.",
+      facts: ["Keluarga Krupp sudah tercatat di Essen sejak 1587 sebagai pedagang.", "Dari pabrik ini lahir salah satu produsen senjata terbesar dunia."]
+    },
+    {
+      title: "Krupp memamerkan baja di Great Exhibition",
+      region: "eropa",
+      field: "bisnis",
+      date: "1851",
+      who: ["Alfred Krupp"],
+      sources: ["https://en.wikipedia.org/wiki/Alfred_Krupp"],
+      context: "Di pameran dunia pertama di Crystal Palace, London, Alfred Krupp memajang balok baja tuang seberat sekitar 2 ton, terbesar saat itu. Dunia mulai melirik baja Jerman.",
+      facts: ["Di tahun yang sama Krupp mematenkan roda kereta tanpa sambungan, sumber pendapatan utamanya dari rel Amerika."]
+    },
+    {
+      title: "Wallenberg mendirikan Stockholms Enskilda Bank",
+      region: "eropa",
+      field: "ekonomi",
+      date: "1856",
+      who: ["André Oscar Wallenberg"],
+      sources: ["https://en.wikipedia.org/wiki/Skandinaviska_Enskilda_Banken", "https://en.wikipedia.org/wiki/Wallenberg_family"],
+      context: "André Oscar Wallenberg meninggalkan karier angkatan laut dan mendirikan bank swasta di Stockholm. Bank ini membiayai industrialisasi Swedia dan menjadi pusat jaringan perusahaan keluarga Wallenberg.",
+      facts: ["Kini menjadi SEB setelah bergabung dengan Skandinaviska Banken tahun 1972.", "Pada 1970-an perusahaan-perusahaan Wallenberg mempekerjakan sekitar 40 persen tenaga kerja industri Swedia."]
+    },
+    {
+      title: "Thomas Mellon membuka bank di Pittsburgh",
+      region: "amerika",
+      field: "ekonomi",
+      date: "1869",
+      sources: ["https://en.wikipedia.org/wiki/Mellon_family"],
+      context: "Hakim Thomas Mellon membuka bank T. Mellon & Sons di Pittsburgh, kota baja dan batu bara. Putranya, Andrew, menjadikan bank ini pemodal perusahaan aluminium, minyak, dan baja.",
+      facts: ["Bank ini kelak menjadi Mellon Bank, kini bagian dari BNY Mellon.", "Keluarga Mellon menjadi pemilik utama Alcoa dan Gulf Oil."]
+    },
+    {
+      title: "Grand Central Depot dibuka",
+      region: "amerika",
+      field: "bisnis",
+      date: "1871",
+      who: ["Cornelius Vanderbilt"],
+      sources: ["https://en.wikipedia.org/wiki/Grand_Central_Terminal", "https://en.wikipedia.org/wiki/Cornelius_Vanderbilt"],
+      context: "Cornelius Vanderbilt menyatukan tiga jalur kereta ke satu stasiun besar di Manhattan. Ia telah menguasai New York Central Railroad dan kini mengendalikan pintu masuk kereta ke kota terbesar Amerika.",
+      facts: ["Stasiun ini kemudian dibangun ulang menjadi Grand Central Terminal yang berdiri sekarang.", "Vanderbilt dijuluki 'robber baron' karena memakai monopoli dan lobi politik."]
+    },
+    {
+      title: "Vanderbilt University didirikan",
+      region: "amerika",
+      field: "bisnis",
+      date: "1873",
+      who: ["Cornelius Vanderbilt"],
+      sources: ["https://en.wikipedia.org/wiki/Vanderbilt_University"],
+      context: "Cornelius Vanderbilt memberi dana awal 1 juta dolar untuk universitas di Nashville, Tennessee, dengan harapan ikut memulihkan luka Perang Saudara antara Utara dan Selatan.",
+      facts: ["Ini sumbangan terbesar Vanderbilt seumur hidupnya; sebagian besar hartanya diwariskan ke satu putra."]
+    },
+    {
+      title: "Mitsui Bank, bank swasta pertama Jepang",
+      region: "asia",
+      field: "ekonomi",
+      date: "1876-07-01",
+      sources: ["https://en.wikipedia.org/wiki/Mitsui"],
+      context: "Setelah Restorasi Meiji, keluarga Mitsui mendirikan bank swasta pertama di Jepang. Bank ini menjadi induk zaibatsu Mitsui, konglomerat yang merambah tambang, dagang, dan industri.",
+      facts: ["Kini bagian dari Sumitomo Mitsui Banking Corporation.", "Zaibatsu seperti Mitsui dibubarkan pendudukan Amerika setelah Perang Dunia II, lalu berkumpul lagi sebagai grup usaha yang lebih longgar."]
+    },
+    {
+      title: "Universitas Chicago didirikan dengan dana Rockefeller",
+      region: "amerika",
+      field: "bisnis",
+      date: "1890",
+      who: ["John D. Rockefeller Sr."],
+      sources: ["https://en.wikipedia.org/wiki/University_of_Chicago", "https://en.wikipedia.org/wiki/Rockefeller_family"],
+      context: "John D. Rockefeller menyumbang dana awal untuk universitas baru di Chicago. Kampus ini kelak melahirkan 'Mazhab Chicago' dalam ilmu ekonomi.",
+      facts: ["Rockefeller menyebutnya investasi terbaik yang pernah ia buat.", "Milton Friedman, George Stigler, dan banyak peraih Nobel ekonomi mengajar di sini."]
+    },
+    {
+      title: "US Steel didirikan",
+      region: "amerika",
+      field: "bisnis",
+      date: "1901",
+      note: "Februari 1901",
+      who: ["J. P. Morgan"],
+      sources: ["https://en.wikipedia.org/wiki/U.S._Steel", "https://en.wikipedia.org/wiki/J._P._Morgan"],
+      context: "J. P. Morgan membeli Carnegie Steel dari Andrew Carnegie dan menggabungkannya dengan pabrik baja lain. Hasilnya US Steel, perusahaan pertama di dunia bernilai lebih dari satu miliar dolar.",
+      facts: ["Morgan mengonsolidasi industri lewat merger, bukan membangun pabrik dari nol.", "Tahun 2025 US Steel diambil alih Nippon Steel dari Jepang."]
+    },
+    {
+      title: "Hotel Taj Mahal dibuka di Bombay",
+      region: "asia",
+      field: "bisnis",
+      date: "1903",
+      who: ["Jamsetji Tata"],
+      sources: ["https://en.wikipedia.org/wiki/Taj_Mahal_Palace_Hotel", "https://en.wikipedia.org/wiki/Jamsetji_Tata"],
+      context: "Jamsetji Tata membuka hotel mewah di samping pelabuhan Bombay. Hotel ini menjadi hotel pertama di India yang memakai listrik.",
+      facts: ["Kini dikelola Indian Hotels Company, bagian dari Grup Tata.", "Hotel ini menjadi salah satu sasaran serangan teror Mumbai 2008."]
+    },
+    {
+      title: "Ford Motor Company didirikan",
+      region: "amerika",
+      field: "bisnis",
+      date: "1903-06-16",
+      who: ["Henry Ford"],
+      sources: ["https://en.wikipedia.org/wiki/Ford_Motor_Company", "https://en.wikipedia.org/wiki/Henry_Ford"],
+      context: "Henry Ford mendirikan perusahaan mobil di Detroit dengan modal 28.000 dolar dari beberapa investor, setelah usaha mobil sebelumnya gagal.",
+      facts: ["Keluarga Ford masih mengendalikan 40 persen hak suara lewat saham kelas B, walau kepemilikan sahamnya jauh di bawah separuh."]
+    },
+    {
+      title: "Tata Iron and Steel Company berdiri",
+      region: "asia",
+      field: "bisnis",
+      date: "1907-08-26",
+      who: ["Jamsetji Tata"],
+      sources: ["https://en.wikipedia.org/wiki/Tata_Steel", "https://en.wikipedia.org/wiki/Tata_family"],
+      context: "Tiga tahun setelah Jamsetji Tata wafat, putranya, Dorabji, mewujudkan rencananya: pabrik baja pertama milik orang India di Jamshedpur. Modalnya dihimpun dari ribuan investor India.",
+      facts: ["Kini Tata Steel, salah satu produsen baja terbesar dunia.", "Sekitar 66 persen saham Tata Sons, induk grup ini, dimiliki yayasan amal keluarga Tata."]
+    },
+    {
+      title: "Model T diluncurkan",
+      region: "amerika",
+      field: "bisnis",
+      date: "1908-10-01",
+      who: ["Henry Ford"],
+      sources: ["https://en.wikipedia.org/wiki/Henry_Ford"],
+      context: "Ford meluncurkan Model T seharga 825 dolar. Harganya terus turun setiap tahun karena produksi makin efisien.",
+      facts: ["Tahun 1918 separuh mobil di Amerika adalah Model T.", "Mobil berubah dari barang mewah menjadi alat transportasi kelas menengah."]
+    },
+    {
+      title: "Rockefeller Foundation didirikan",
+      region: "amerika",
+      field: "bisnis",
+      date: "1913-05-14",
+      who: ["John D. Rockefeller Sr.", "John D. Rockefeller Jr."],
+      sources: ["https://en.wikipedia.org/wiki/Rockefeller_Foundation"],
+      context: "Rockefeller dan putranya mendirikan yayasan amal untuk kesehatan, sains, dan pendidikan. Filantropi besar ini ikut memperbaiki nama keluarga setelah Standard Oil dicap monopoli kejam.",
+      facts: ["Yayasan ini mendanai pemberantasan cacing tambang dan penelitian vaksin demam kuning.", "Tahun yang sama Amerika mulai memungut pajak penghasilan; yayasan menjadi cara orang kaya mengelola harta lintas generasi."]
+    },
+    {
+      title: "Ban berjalan pertama di pabrik Ford",
+      region: "amerika",
+      field: "bisnis",
+      date: "1913",
+      who: ["Henry Ford"],
+      sources: ["https://en.wikipedia.org/wiki/Highland_Park_Ford_Plant", "https://en.wikipedia.org/wiki/Henry_Ford"],
+      context: "Di pabrik Highland Park, Ford memasang lini perakitan bergerak: mobil yang dibawa ke pekerja, bukan pekerja yang berjalan ke mobil. Waktu merakit satu mobil turun drastis.",
+      facts: ["Highland Park menjadi pabrik pertama di dunia yang merakit mobil di ban berjalan.", "Cara kerja ini menyebar ke seluruh industri dan dikenal sebagai Fordisme."]
+    },
+    {
+      title: "Ford menggaji lima dolar sehari",
+      region: "amerika",
+      field: "ekonomi",
+      date: "1914-01-05",
+      who: ["Henry Ford"],
+      sources: ["https://en.wikipedia.org/wiki/Henry_Ford", "https://en.wikipedia.org/wiki/Fordism"],
+      context: "Pekerjaan di ban berjalan membosankan dan banyak buruh keluar. Ford menggandakan upah menjadi lima dolar sehari. Turnover anjlok, produktivitas naik, dan buruh Ford sanggup membeli mobil buatan mereka sendiri.",
+      facts: ["Ekonom menyebut ini contoh 'efficiency wage': gaji tinggi bisa lebih murah daripada terus melatih pekerja baru."]
+    },
+    {
+      title: "Investor AB didirikan",
+      region: "eropa",
+      field: "ekonomi",
+      date: "1916",
+      sources: ["https://en.wikipedia.org/wiki/Investor_AB", "https://en.wikipedia.org/wiki/Wallenberg_family"],
+      context: "Aturan baru Swedia membatasi bank memegang saham perusahaan, jadi keluarga Wallenberg memindahkan saham industrinya ke perusahaan investasi terpisah. Investor AB menjadi alat keluarga mengendalikan banyak perusahaan sekaligus.",
+      facts: ["Kini memegang saham besar di Ericsson, ABB, Atlas Copco, AstraZeneca, dan EQT.", "Investor AB adalah perusahaan publik paling bernilai di bursa Swedia."]
+    },
+    {
+      title: "Andrew Mellon menjadi Menteri Keuangan",
+      region: "amerika",
+      field: "ekonomi",
+      date: "1921-03-09",
+      who: ["Andrew Mellon"],
+      sources: ["https://en.wikipedia.org/wiki/Andrew_Mellon"],
+      context: "Salah satu orang terkaya Amerika diangkat menjadi Menteri Keuangan. Ia memangkas tarif pajak penghasilan dan utang perang, lalu memimpin keuangan negara selama boom 1920-an sampai Crash 1929.",
+      facts: ["Menjabat di bawah Presiden Harding, Coolidge, dan Hoover sampai 1932.", "Setelah Crash, Mellon dikenang menyarankan 'likuidasi' saja, walau kutipan itu berasal dari memoar Hoover."]
+    },
+    {
+      title: "DuPont menemukan nilon",
+      region: "amerika",
+      field: "bisnis",
+      date: "1935",
+      sources: ["https://en.wikipedia.org/wiki/Nylon", "https://en.wikipedia.org/wiki/DuPont_(1802%E2%80%932017)"],
+      context: "Tim kimiawan Wallace Carothers di laboratorium DuPont menciptakan nilon, serat sintetis pertama yang sukses secara komersial. Perusahaan mesiu keluarga du Pont menjadi raksasa kimia.",
+      facts: ["Stoking nilon dijual mulai 1940 dan laku keras.", "DuPont kemudian bergabung dengan Dow tahun 2017 lalu dipecah tiga."]
+    },
+    {
+      title: "Morgan Stanley lahir dari pemisahan bank",
+      region: "amerika",
+      field: "ekonomi",
+      date: "1935",
+      note: "September 1935",
+      sources: ["https://en.wikipedia.org/wiki/Morgan_Stanley", "https://en.wikipedia.org/wiki/Morgan_family"],
+      context: "Undang-undang Glass–Steagall (1933) mewajibkan bank memilih: menerima simpanan atau menjamin emisi saham dan obligasi. J.P. Morgan & Co. memilih tetap bank biasa, dan sebagian bankirnya, termasuk cucu J. P. Morgan, Henry S. Morgan, mendirikan Morgan Stanley untuk bisnis investment banking.",
+      facts: ["J.P. Morgan & Co. kemudian bergabung dengan Chase Manhattan, bank yang lama dikaitkan dengan keluarga Rockefeller, menjadi JPMorgan Chase (2000).", "Glass–Steagall dicabut tahun 1999, beberapa tahun sebelum krisis 2008."]
+    },
+    {
+      title: "National Gallery of Art dibuka",
+      region: "amerika",
+      field: "bisnis",
+      date: "1941-03-17",
+      who: ["Andrew Mellon"],
+      sources: ["https://en.wikipedia.org/wiki/National_Gallery_of_Art"],
+      context: "Museum seni nasional Amerika dibuka di Washington, dibangun dari koleksi dan dana Andrew Mellon. Masuknya gratis untuk umum.",
+      facts: ["Didirikan lewat resolusi Kongres tahun 1937, tahun Mellon wafat.", "Anak-anak Mellon, Paul dan Ailsa, ikut menyumbang koleksi."]
+    },
+    {
+      title: "Pengadilan Krupp di Nuremberg",
+      region: "eropa",
+      field: "perang",
+      date: "1948",
+      note: "vonis Juli 1948",
+      sources: ["https://en.wikipedia.org/wiki/Krupp_trial", "https://en.wikipedia.org/wiki/Krupp_family"],
+      context: "Alfried Krupp, generasi kelima, dan para direkturnya diadili militer Amerika karena memakai kerja paksa dan menjarah pabrik di wilayah jajahan Nazi. Mereka dihukum karena kejahatan terhadap kemanusiaan.",
+      facts: ["Alfried divonis 12 tahun penjara dan harta disita, tapi dibebaskan tahun 1951 dan perusahaannya dikembalikan.", "Dinasti industri bisa bertahan dari kekalahan perang, tapi namanya tercemar."]
+    },
+    {
+      title: "Thyssen dan Krupp bergabung",
+      region: "eropa",
+      field: "bisnis",
+      date: "1999",
+      sources: ["https://en.wikipedia.org/wiki/ThyssenKrupp"],
+      context: "Dua dinasti baja Ruhr bergabung menjadi ThyssenKrupp. Pemegang saham terbesarnya adalah yayasan yang didirikan Alfried Krupp, sehingga keluarga tak lagi memiliki perusahaan secara langsung.",
+      facts: ["Kantor pusat operasionalnya di Duisburg dan Essen."]
+    },
+    {
+      title: "Tata membeli Jaguar Land Rover",
+      region: "asia",
+      field: "bisnis",
+      date: "2008",
+      sources: ["https://en.wikipedia.org/wiki/Jaguar_Land_Rover", "https://en.wikipedia.org/wiki/Tata_family"],
+      context: "Tata Motors membeli Jaguar dan Land Rover dari Ford. Perusahaan dari bekas jajahan Inggris kini memiliki merek mobil mewah Inggris.",
+      facts: ["Pembelian dipimpin Ratan Tata, ketua Tata Sons 1991–2012.", "JLR kini salah satu pemberi kerja otomotif terbesar di Inggris."]
+    },
+    {
+      title: "Rockefeller Brothers Fund melepas saham energi fosil",
+      region: "amerika",
+      field: "bisnis",
+      date: "2014",
+      note: "September 2014",
+      sources: ["https://en.wikipedia.org/wiki/Rockefeller_Brothers_Fund", "https://en.wikipedia.org/wiki/Rockefeller_family"],
+      context: "Yayasan para cucu Rockefeller, yang hartanya berasal dari Standard Oil, mengumumkan akan menjual investasinya di batu bara dan minyak pasir. Belakangan yayasan ini juga mendanai laporan yang menuding ExxonMobil menutupi risiko perubahan iklim.",
+      facts: ["ExxonMobil adalah pecahan terbesar Standard Oil, perusahaan yang membuat keluarga ini kaya."]
+    },
+    {
+      title: "Air India kembali ke Tata",
+      region: "asia",
+      field: "bisnis",
+      date: "2022-01-27",
+      sources: ["https://en.wikipedia.org/wiki/Air_India"],
+      context: "Maskapai yang didirikan JRD Tata tahun 1932 sebagai Tata Airlines dan dinasionalisasi tahun 1953 dibeli kembali oleh Grup Tata dari pemerintah India setelah bertahun-tahun merugi.",
+      facts: ["Kini dimiliki Grup Tata (74,9%) dan Singapore Airlines (25,1%)."]
+    },
     {
       title: "Achilles dan Perang Troya", region: "eropa", field: "perang",
       sources: ["https://en.wikipedia.org/wiki/Trojan_War"],
@@ -7717,6 +8188,43 @@ window.TIMELINE = {
   ],
 
   places: {
+    "Konspirasi Pazzi": [43.7731, 11.256, "Katedral Santa Maria del Fiore, Firenze"],
+    "Fuggerei, perumahan sosial tertua, didirikan": [48.3691, 10.9056, "Fuggerei, Augsburg"],
+    "Fugger membiayai pemilihan Karel V": [50.1109, 8.6821, "Frankfurt am Main"],
+    "Mitsui membuka toko kain Echigoya di Edo": [35.6852, 139.7737, "Nihonbashi, Tokyo"],
+    "Du Pont membangun pabrik mesiu di Brandywine": [39.7745, -75.5767, "Eleutherian Mills, Wilmington, Delaware"],
+    "Friedrich Krupp mendirikan pabrik baja tuang": [51.4556, 7.0116, "Essen"],
+    "Krupp memamerkan baja di Great Exhibition": [51.5028, -0.1695, "Crystal Palace, Hyde Park, London"],
+    "Wallenberg mendirikan Stockholms Enskilda Bank": [59.3293, 18.0686, "Stockholm"],
+    "Thomas Mellon membuka bank di Pittsburgh": [40.4406, -79.9959, "Pittsburgh"],
+    "Grand Central Depot dibuka": [40.7527, -73.9772, "Grand Central, Manhattan"],
+    "Vanderbilt University didirikan": [36.1447, -86.8027, "Nashville, Tennessee"],
+    "Universitas Chicago didirikan dengan dana Rockefeller": [41.7886, -87.5987, "Hyde Park, Chicago"],
+    "Hotel Taj Mahal dibuka di Bombay": [18.9217, 72.833, "Colaba, Mumbai"],
+    "Ford Motor Company didirikan": [42.3314, -83.0458, "Detroit"],
+    "Tata Iron and Steel Company berdiri": [22.8046, 86.2029, "Jamshedpur"],
+    "Ban berjalan pertama di pabrik Ford": [42.4114, -83.0969, "Highland Park, Michigan"],
+    "National Gallery of Art dibuka": [38.8913, -77.0199, "National Mall, Washington"],
+    "Pengadilan Krupp di Nuremberg": [49.4544, 11.0485, "Istana Kehakiman, Nuremberg"],
+    "Cosimo de' Medici lahir": [43.7696, 11.2558, "Firenze"],
+    "Cosimo de' Medici wafat": [43.809, 11.249, "Villa Medici di Careggi, Firenze"],
+    "Lorenzo de' Medici lahir": [43.7696, 11.2558, "Firenze"],
+    "Lorenzo de' Medici wafat": [43.809, 11.249, "Villa Medici di Careggi, Firenze"],
+    "Jakob Fugger lahir": [48.3705, 10.8978, "Augsburg"],
+    "Jakob Fugger wafat": [48.3705, 10.8978, "Augsburg"],
+    "Cornelius Vanderbilt lahir": [40.5795, -74.1502, "Staten Island, New York"],
+    "Cornelius Vanderbilt wafat": [40.7128, -74.006, "New York"],
+    "Éleuthère Irénée du Pont lahir": [48.8566, 2.3522, "Paris"],
+    "Éleuthère Irénée du Pont wafat": [39.9526, -75.1652, "Philadelphia"],
+    "Alfred Krupp lahir": [51.4556, 7.0116, "Essen"],
+    "André Oscar Wallenberg lahir": [58.4108, 15.6214, "Linköping"],
+    "André Oscar Wallenberg wafat": [59.3293, 18.0686, "Stockholm"],
+    "Jamsetji Tata lahir": [20.9467, 72.952, "Navsari, Gujarat"],
+    "Jamsetji Tata wafat": [50.3647, 8.7385, "Bad Nauheim, Jerman"],
+    "Henry Ford lahir": [42.3223, -83.1763, "Springwells Township (kini Dearborn), Michigan"],
+    "Henry Ford wafat": [42.3148, -83.2366, "Fair Lane, Dearborn, Michigan"],
+    "Andrew Mellon lahir": [40.4406, -79.9959, "Pittsburgh"],
+    "Andrew Mellon wafat": [40.8843, -72.3895, "Southampton, New York"],
     "Boston Tea Party": [42.3536, -71.0524, "Pelabuhan Boston"],
     "Black Death melanda Eropa": [38.1938, 15.5540, "Pelabuhan Messina, Sisilia"],
     "Kaum Luddite merusak mesin tenun": [52.9548, -1.1581, "Nottingham"],
@@ -8269,6 +8777,7 @@ window.TIMELINE = {
   ],
 
   collections: [
+    {"title": "Business Dynasties", "desc": "Medici, Fugger, Mitsui, Rothschild, Rockefeller, Morgan, Tata, dan lainnya: bagaimana keluarga membangun kekayaan lintas generasi, kenapa sebagian runtuh, dan apa yang membuat sisanya bertahan.", "people": ["Cosimo de' Medici", "Lorenzo de' Medici", "Jakob Fugger", "Mayer Amschel Rothschild", "Nathan Mayer Rothschild", "Éleuthère Irénée du Pont", "Alfred Krupp", "André Oscar Wallenberg", "Cornelius Vanderbilt", "John D. Rockefeller Sr.", "John D. Rockefeller Jr.", "J. P. Morgan", "Andrew Mellon", "Jamsetji Tata", "Henry Ford"], "events": ["Bank Medici didirikan", "Cosimo de' Medici kembali dari pengasingan", "Konspirasi Pazzi", "Medici diusir, Bank Medici runtuh", "Giovanni de' Medici menjadi Paus Leo X", "Fuggerei, perumahan sosial tertua, didirikan", "Luther menulis 95 Dalil", "Fugger membiayai pemilihan Karel V", "Spanyol gagal bayar, Fugger terpukul", "Mitsui membuka toko kain Echigoya di Edo", "Pakta Keluarga Medici", "Mayer Amschel Rothschild menjadi agen istana Hesse", "Nathan Rothschild membiayai pasukan Wellington", "Du Pont membangun pabrik mesiu di Brandywine", "Friedrich Krupp mendirikan pabrik baja tuang", "Krupp memamerkan baja di Great Exhibition", "Wallenberg mendirikan Stockholms Enskilda Bank", "Thomas Mellon membuka bank di Pittsburgh", "Standard Oil didirikan", "Grand Central Depot dibuka", "Vanderbilt University didirikan", "Inggris membeli saham Terusan Suez dengan pinjaman Rothschild", "Mitsui Bank, bank swasta pertama Jepang", "Universitas Chicago didirikan dengan dana Rockefeller", "US Steel didirikan", "Hotel Taj Mahal dibuka di Bombay", "Ford Motor Company didirikan", "Panik 1907 dan J. P. Morgan", "Tata Iron and Steel Company berdiri", "Model T diluncurkan", "Standard Oil dipecah", "Rockefeller Foundation didirikan", "Ban berjalan pertama di pabrik Ford", "Ford menggaji lima dolar sehari", "Investor AB didirikan", "Andrew Mellon menjadi Menteri Keuangan", "DuPont menemukan nilon", "Morgan Stanley lahir dari pemisahan bank", "National Gallery of Art dibuka", "Pengadilan Krupp di Nuremberg", "Thyssen dan Krupp bergabung", "Tata membeli Jaguar Land Rover", "Rockefeller Brothers Fund melepas saham energi fosil", "Air India kembali ke Tata"]},
     {"title": "Great Economists", "desc": "Dari Adam Smith sampai Kahneman: orang-orang yang mengubah cara dunia memahami uang, pasar, dan negara, beserta para politisi yang menjalankan gagasan mereka.", "people": ["Adam Smith", "David Ricardo", "Karl Marx", "Friedrich Engels", "Otto von Bismarck", "Vladimir Lenin", "John Maynard Keynes", "Friedrich Hayek", "Simon Kuznets", "Milton Friedman", "Harry Markowitz", "Paul Volcker", "Margaret Thatcher", "Deng Xiaoping", "Daniel Kahneman", "Amos Tversky", "Sumitro Djojohadikusumo", "Widjojo Nitisastro"], "events": ["Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif", "Manifesto Komunis terbit", "Marx menerbitkan Das Kapital", "Bismarck memperkenalkan pensiun negara", "Revolusi Bolshevik di Rusia", "Lenin memperkenalkan NEP", "Kuznets menghitung pendapatan nasional Amerika", "Keynes menerbitkan The General Theory", "Hayek menerbitkan The Road to Serfdom", "Markowitz menerbitkan Portfolio Selection", "Friedman dan Schwartz menerbitkan A Monetary History", "Deng Xiaoping membuka ekonomi Tiongkok", "Kahneman dan Tversky menerbitkan teori prospek", "Volcker menaikkan suku bunga", "Privatisasi British Telecom"]},
     { title: "Economic Systems", desc: "Feodalisme, merkantilisme, kapitalisme, sosialisme, komunisme, model Nordik, sampai kapitalisme negara Tiongkok dan Pasal 33: bagaimana tiap masyarakat memutuskan siapa memiliki apa.",
       events: ["Tanam Paksa (Cultuurstelsel) dimulai", "Adam Smith menerbitkan The Wealth of Nations", "Manifesto Komunis terbit", "Marx menerbitkan Das Kapital", "Bismarck memperkenalkan pensiun negara", "Revolusi Bolshevik di Rusia", "Lenin memperkenalkan NEP", "Rencana Lima Tahun pertama Uni Soviet", "New Deal Roosevelt", "UUD 1945 disahkan dengan Pasal 33", "Mark Jerman lahir dan Blokade Berlin", "Yugoslavia memperkenalkan swakelola buruh", "Model Rehn-Meidner di Swedia", "Lompatan Jauh ke Depan", "Dekret Presiden 5 Juli 1959", "Chile menjalankan resep Chicago Boys", "Deng Xiaoping membuka ekonomi Tiongkok", "Privatisasi British Telecom", "Doi Moi: Vietnam membuka ekonomi", "Tembok Berlin runtuh", "Runtuhnya Uni Soviet", "Tiongkok masuk WTO", "Danantara diluncurkan"] },
@@ -8682,27 +9191,23 @@ window.TIMELINE = {
         { pt: "NV Handel Maatschappij Kian Gwan", info: "dagang gula, disita negara 1961", past: true },
         { pt: "PT Rajawali Nusantara Indonesia", info: "BUMN penerus aset OTHC; kini ID FOOD", products: ["Gula", "Kina", "Rajawali"] } ] }
     },
+    {"name": "Rockefeller Family", "group": "dunia", "role": {"era": "1870–kini", "base": "Cleveland, lalu New York", "sector": "Minyak, bank, filantropi", "summary": "Standard Oil menguasai sekitar 90 persen pengilangan minyak Amerika sampai dipecah Mahkamah Agung pada 1911. Keluarga ini lalu menjadi contoh bagaimana harta monopoli diubah menjadi yayasan, universitas, dan pengaruh politik selama lima generasi.", "how": ["Efisiensi dan skala: kilang besar, potongan tarif rahasia dengan perusahaan kereta, dan membeli pesaing yang kalah.", "Trust dan holding untuk mengendalikan puluhan perusahaan lintas negara bagian.", "Setelah dipecah, saham pecahan Standard Oil justru naik dan Rockefeller makin kaya."], "end": "Harta dikunci dalam trust keluarga 1934 dan 1952 serta yayasan. Generasi ketiga menjadi Wakil Presiden, gubernur, dan bankir Chase Manhattan; generasi berikutnya malah melepas saham energi fosil.", "lesson": "Monopoli memang mendatangkan kekayaan, tapi juga undang-undang yang membatasinya. Filantropi besar dan pendidikan anak-anak menjaga nama dan pengaruh keluarga lebih lama daripada hartanya."}, "tree": {"name": "William Avery Rockefeller Sr.", "years": "1810–1906", "spouse": {"name": "Eliza Davison"}, "children": [{"ref": "John D. Rockefeller Sr.", "spouse": {"name": "Laura Spelman", "info": "nama Spelman College diambil darinya"}, "children": [{"ref": "John D. Rockefeller Jr.", "spouse": {"name": "Abby Aldrich", "info": "salah satu pendiri MoMA"}, "children": [{"name": "Abby Rockefeller", "years": "1903–1976"}, {"name": "John D. Rockefeller III", "years": "1906–1978", "info": "Lincoln Center"}, {"name": "Nelson Rockefeller", "years": "1908–1979", "info": "Gubernur New York; Wakil Presiden AS 1974–1977"}, {"name": "Laurance Rockefeller", "years": "1910–2004", "info": "pemodal ventura dan konservasionis"}, {"name": "Winthrop Rockefeller", "years": "1912–1973", "info": "Gubernur Arkansas"}, {"name": "David Rockefeller", "years": "1915–2017", "info": "pemimpin Chase Manhattan Bank"}]}]}, {"name": "William A. Rockefeller Jr.", "years": "1841–1922", "info": "ikut mendirikan Standard Oil"}]}, "biz": {"group": "Standard Oil dan warisannya", "companies": [{"pt": "Standard Oil", "info": "didirikan 1870, dipecah Mahkamah Agung AS 1911", "past": true, "products": ["kini ExxonMobil", "Chevron", "Marathon"]}, {"pt": "Chase Manhattan Bank", "info": "lama dikendalikan keluarga; kini bagian JPMorgan Chase", "past": true}, {"pt": "Rockefeller Foundation", "info": "New York, 1913"}, {"pt": "Universitas Chicago", "info": "didanai Rockefeller, 1890"}, {"pt": "Rockefeller Center", "info": "New York, dibangun Jr. 1930-an"}]}},
     {
-      name: "Rockefeller Family",
-      tree: { ref: "John D. Rockefeller Sr.", children: [ { ref: "John D. Rockefeller Jr." } ] },
-      biz: { group: "Standard Oil", companies: [
-        { pt: "Standard Oil", info: "dipecah Mahkamah Agung AS 1911", past: true, products: ["kini ExxonMobil", "Chevron", "Marathon"] },
-        { pt: "Rockefeller Center", info: "New York, dibangun Jr. 1930-an" } ] }
-    },
-    {
-      name: "Bonaparte Family",
+      name: "Bonaparte Family", group: "dunia",
       tree: { name: "Carlo Buonaparte", years: "1746–1785",
         children: [ { ref: "Napoleon Bonaparte" },
           { name: "Louis Bonaparte", info: "Raja Belanda 1806–1810", children: [ { name: "Napoleon III", info: "Kaisar Prancis 1852–1870" } ] } ] }
     },
     {
-      name: "Genghis Khan Family",
+      name: "Genghis Khan Family", group: "dunia",
       tree: { ref: "Genghis Khan",
         children: [ { name: "Tolui", info: "putra bungsu",
           children: [ { ref: "Kubilai Khan", info: "Pendiri Dinasti Yuan; mengirim pasukan ke Jawa 1292–1293" } ] } ] }
     },
     {
       name: "Rothschild Family",
+      group: "dunia",
+      role: {"era": "1760-an–kini", "base": "Frankfurt, lalu London, Paris, Wina, Napoli", "sector": "Perbankan internasional, obligasi negara", "summary": "Keluarga bankir yang mendominasi keuangan Eropa antara 1820-an dan 1870-an dan memiliki kekayaan pribadi terbesar di dunia abad ke-19. Mereka membiayai perang melawan Napoleon, pembelian saham Terusan Suez oleh Inggris, dan kereta api Eropa.", "how": ["Lima putra Mayer Amschel membuka bank di lima ibu kota, sehingga uang dan kabar bisa bergerak lintas negara lebih cepat daripada pemerintah.", "Spesialis menjual obligasi pemerintah kepada investor di negara lain.", "Pernikahan di dalam keluarga menjaga modal tetap utuh."], "end": "Dominasinya berakhir saat bank-bank saham gabungan yang lebih besar muncul. Kekayaan terbagi ke banyak keturunan; kini tersisa cabang Inggris dan Prancis (Rothschild & Co).", "lesson": "Jaringan dan informasi adalah keunggulan; dan keluarga yang terkenal kaya selalu menjadi sasaran teori konspirasi, padahal faktanya cukup menarik tanpa mitos."},
       tree: { ref: "Mayer Amschel Rothschild", spouse: { name: "Gutle Schnapper" },
         children: [
           { name: "Amschel Mayer von Rothschild", years: "1773–1855", info: "Cabang Frankfurt" },
@@ -8721,7 +9226,18 @@ window.TIMELINE = {
         { pt: "Rothschild & Co", info: "bank penasihat keuangan, Paris dan London" },
         { pt: "Bnito", info: "minyak Baku, dijual ke Shell 1912", past: true },
         { pt: "Bumi plc", info: "kongsi Nathaniel dengan Bakrie 2010–2013", past: true } ] }
-    }
+    },
+    {"name": "Medici Family", "group": "dunia", "role": {"era": "1397–1737", "base": "Firenze, Italia", "sector": "Perbankan, lalu politik dan Gereja", "summary": "Bankir terbesar Eropa abad ke-15 dan bankir Paus. Mereka memakai uang untuk membeli kekuasaan: memimpin Firenze tanpa gelar raja, melahirkan empat Paus dan dua ratu Prancis, dan membiayai Renaisans dari Brunelleschi sampai Michelangelo.", "how": ["Jaringan cabang di kota-kota dagang utama, masing-masing kemitraan terpisah supaya rugi satu cabang tidak menular.", "Surat wesel dan pembukuan berpasangan: uang berpindah antarkota tanpa koin, dan bunga disamarkan sebagai selisih kurs.", "Mengelola keuangan Paus, nasabah terbesar dan paling stabil di Eropa."], "end": "Bank runtuh tahun 1494 karena pinjaman macet kepada raja dan bangsawan serta manajer cabang yang lemah. Keluarga bertahan sebagai penguasa Toskana sampai 1737, lalu punah; warisannya adalah seni di Uffizi.", "lesson": "Kekayaan yang dipinjamkan kepada pihak yang tidak bisa digugat (raja) sebenarnya bukan kekayaan; dan generasi yang lebih suka politik daripada bisnis lambat laun menghabiskan modal."}, "tree": {"name": "Giovanni di Bicci de' Medici", "years": "±1360–1429", "info": "Pendiri Bank Medici, 1397", "spouse": {"name": "Piccarda Bueri"}, "children": [{"ref": "Cosimo de' Medici", "spouse": {"name": "Contessina de' Bardi"}, "children": [{"name": "Piero di Cosimo de' Medici", "years": "1416–1469", "info": "'il Gottoso'; kolektor seni", "spouse": {"name": "Lucrezia Tornabuoni", "info": "penyair, penasihat Lorenzo"}, "children": [{"ref": "Lorenzo de' Medici", "spouse": {"name": "Clarice Orsini"}, "children": [{"name": "Piero di Lorenzo de' Medici", "info": "diusir dari Firenze 1494"}, {"name": "Giovanni de' Medici", "years": "1475–1521", "info": "Paus Leo X, 1513–1521"}]}, {"name": "Giuliano de' Medici", "years": "1453–1478", "info": "terbunuh dalam Konspirasi Pazzi", "children": [{"name": "Giulio de' Medici", "info": "Paus Klemens VII, 1523–1534"}]}]}]}, {"name": "Lorenzo il Vecchio", "info": "adik Cosimo; garis keturunannya melahirkan para Grand Duke Toskana mulai Cosimo I (1569)"}]}, "biz": {"group": "Banco dei Medici", "companies": [{"pt": "Bank Medici", "info": "Firenze, 1397–1494; bankir Paus", "past": true, "products": ["Cabang Roma", "Venesia", "Jenewa", "Bruges", "London", "Avignon"]}, {"pt": "Galeri Uffizi", "info": "koleksi Medici yang dikunci di Firenze lewat Pakta Keluarga 1737", "products": ["Botticelli", "Michelangelo", "Leonardo"]}]}},
+    {"name": "Fugger Family", "group": "dunia", "role": {"era": "1367–1657 (sebagai perusahaan)", "base": "Augsburg, Jerman", "sector": "Tekstil, tambang, perbankan", "summary": "Menggantikan Medici sebagai bankir terbesar Eropa. Fugger nyaris memonopoli tembaga Eropa dan menjadi kreditor utama dinasti Habsburg: uang Fugger ikut mengangkat Maximilian I dan memenangkan pemilihan Karel V sebagai kaisar.", "how": ["Integrasi vertikal: dari menambang perak dan tembaga sampai melebur dan menjualnya ke Antwerpen dan Lisboa.", "Pinjaman kepada raja dibayar dengan hak tambang, bukan hanya janji.", "Pembukuan ketat dan jaringan agen yang mengirim kabar pasar dari seluruh Eropa."], "end": "Raja Spanyol Philip II gagal bayar tiga kali (1557, 1560, 1575) dan Fugger kehilangan sebagian besar kekayaannya. Perusahaan dibubarkan 1657; keluarga bertahan sebagai bangsawan dan tuan tanah, dan Fuggerei masih berdiri.", "lesson": "Kreditor terbesar seorang penguasa adalah pihak yang paling dirugikan saat penguasa itu gagal bayar. Diversifikasi debitur sama pentingnya dengan diversifikasi aset."}, "tree": {"name": "Hans Fugger", "info": "penenun; tiba di Augsburg 1367", "children": [{"name": "Jakob Fugger the Elder", "years": "1398–1469", "spouse": {"name": "Barbara Bäsinger", "info": "putri kepala percetakan uang"}, "children": [{"name": "Ulrich Fugger"}, {"name": "Georg Fugger", "children": [{"name": "Anton Fugger", "years": "1493–1560", "info": "penerus Jakob; bankir Karel V"}]}, {"ref": "Jakob Fugger"}]}]}, "biz": {"group": "Fugger von der Lilie", "companies": [{"pt": "Tambang tembaga Neusohl", "info": "kini Banská Bystrica, Slovakia; bersama Jan Thurzo, 1495", "past": true}, {"pt": "Tambang perak Tirol", "info": "Schwaz; dikembalikan ke Habsburg 1657", "past": true}, {"pt": "Fuggerei", "info": "perumahan sosial tertua yang masih dihuni; sewa 0,88 euro per tahun"}]}},
+    {"name": "Mitsui Family", "group": "dunia", "role": {"era": "1673–kini (sebagai grup)", "base": "Edo (Tokyo), Jepang", "sector": "Dagang kain, bank, lalu konglomerat", "summary": "Dari satu toko kain di Edo menjadi bankir pemerintah Tokugawa, lalu salah satu zaibatsu terbesar Jepang modern. Mitsui menunjukkan bagaimana pedagang bisa menjadi pemodal industrialisasi sebuah negara.", "how": ["Inovasi ritel: jual tunai dengan harga pas, sesuatu yang baru di Jepang abad ke-17.", "Masuk ke penukaran uang dan menjadi agen keuangan pemerintah.", "Setelah Restorasi Meiji mendirikan bank swasta pertama Jepang (1876) dan merambah tambang, dagang, dan industri."], "end": "Zaibatsu dibubarkan pendudukan Amerika setelah 1945. Perusahaannya berkumpul lagi sebagai grup longgar tanpa kendali keluarga: Mitsui & Co., Mitsukoshi, SMBC.", "lesson": "Nama dan jaringan bisa bertahan lebih lama dari kendali keluarga; perusahaan yang dikelola profesional sering lebih awet daripada yang dipegang pewaris."}, "tree": {"name": "Mitsui Takatoshi", "years": "1622–1694", "info": "pendiri toko Echigoya di Edo (1673); belajar dagang dari ibunya, Shuhō"}, "biz": {"group": "Mitsui Group", "companies": [{"pt": "Mitsukoshi", "info": "dulu toko kain Echigoya; kini department store", "products": ["Nihonbashi"]}, {"pt": "Sumitomo Mitsui Banking Corporation", "info": "penerus Mitsui Bank (1876)"}, {"pt": "Mitsui & Co.", "info": "sogo shosha, perusahaan dagang umum"}]}},
+    {"name": "Du Pont Family", "group": "dunia", "role": {"era": "1802–kini", "base": "Wilmington, Delaware, AS", "sector": "Mesiu, lalu kimia dan otomotif", "summary": "Dari pabrik mesiu menjadi raksasa kimia dunia. Keluarga du Pont memimpin perusahaan lebih dari satu abad, menemukan nilon dan Teflon, dan sempat mengendalikan General Motors.", "how": ["Riset sebagai mesin pertumbuhan: laboratorium DuPont melahirkan neoprena, nilon, dan banyak polimer.", "Memakai laba perang untuk berinvestasi di industri baru, termasuk saham besar General Motors.", "Kepemilikan keluarga yang terkonsentrasi di satu perusahaan selama beberapa generasi."], "end": "Keluarga lama-lama melepas kendali; DuPont bergabung dengan Dow (2017) lalu dipecah tiga. Kekayaan keluarga (diperkirakan 14,3 miliar dolar, 2016) terbagi ke lebih dari 3.500 kerabat.", "lesson": "Perusahaan yang bertahan dua abad biasanya berubah total isinya: dari mesiu ke nilon. Yang diwariskan bukan produk, melainkan kebiasaan berinovasi."}, "tree": {"name": "Pierre Samuel du Pont de Nemours", "years": "1739–1817", "info": "ekonom fisiokrat Prancis", "children": [{"ref": "Éleuthère Irénée du Pont", "children": [{"name": "Alfred V. du Pont", "children": [{"name": "Lammot du Pont", "children": [{"name": "Pierre S. du Pont", "years": "1870–1954", "info": "cicit E. I.; memimpin DuPont, lalu presiden General Motors"}]}]}]}]}, "biz": {"group": "DuPont", "companies": [{"pt": "E. I. du Pont de Nemours and Company", "info": "mesiu sejak 1802, kimia sejak abad ke-20; gabung dengan Dow 2017", "past": true, "products": ["Nilon", "Teflon", "Kevlar", "Neoprena"]}, {"pt": "General Motors", "info": "saham besar keluarga du Pont pada 1920-an", "past": true}]}},
+    {"name": "Krupp Family", "group": "dunia", "role": {"era": "1587–1999 (sebagai keluarga pemilik)", "base": "Essen, Jerman", "sector": "Baja dan persenjataan", "summary": "Pabrik baja yang menjadi pemasok senjata Prusia dan Kekaisaran Jerman, lalu Nazi. Krupp mewakili hubungan erat antara industri berat dan negara: makmur saat perang, dan ikut diadili setelahnya.", "how": ["Keunggulan teknik baja tuang yang awalnya dikuasai Inggris.", "Pelanggan utama adalah negara, sehingga pesanan meriam terjamin.", "Perusahaan diwariskan utuh kepada satu ahli waris, termasuk kepada Bertha Krupp pada 1902."], "end": "Alfried Krupp dihukum di Nuremberg (1948) karena kerja paksa, dibebaskan 1951. Setelah wafatnya, perusahaan diserahkan ke yayasan; tahun 1999 bergabung dengan Thyssen menjadi ThyssenKrupp.", "lesson": "Bisnis yang bergantung pada satu pelanggan, apalagi negara yang berperang, ikut menanggung dosa dan nasib pelanggannya."}, "tree": {"name": "Friedrich Krupp", "years": "1787–1826", "info": "pendiri pabrik baja tuang di Essen, 1811", "children": [{"ref": "Alfred Krupp", "spouse": {"name": "Bertha Eichhoff"}, "children": [{"name": "Friedrich Alfred 'Fritz' Krupp", "years": "1854–1902", "spouse": {"name": "Margarethe 'Magda' von Ende"}, "children": [{"name": "Bertha Krupp", "years": "1886–1957", "info": "mewarisi perusahaan saat remaja", "spouse": {"name": "Gustav Krupp von Bohlen und Halbach"}, "children": [{"name": "Alfried Krupp von Bohlen und Halbach", "years": "1907–1967", "info": "dihukum di Nuremberg 1948; yayasannya kini pemegang saham terbesar ThyssenKrupp"}]}]}]}]}, "biz": {"group": "Krupp", "companies": [{"pt": "Fried. Krupp AG", "info": "baja, meriam, kapal; Essen", "past": true}, {"pt": "ThyssenKrupp AG", "info": "gabungan Thyssen dan Krupp sejak 1999", "products": ["Baja", "Lift", "Kapal selam"]}, {"pt": "Villa Hügel", "info": "rumah keluarga di Essen yang dirancang Alfred Krupp"}]}},
+    {"name": "Wallenberg Family", "group": "dunia", "role": {"era": "1856–kini", "base": "Stockholm, Swedia", "sector": "Bank, lalu holding industri", "summary": "Dinasti yang membiayai industrialisasi Swedia dan masih mengendalikan sebagian besar industri besarnya lewat Investor AB. Pada 1970-an perusahaan mereka mempekerjakan sekitar 40 persen tenaga kerja industri Swedia.", "how": ["Bank sebagai pusat: memberi kredit, lalu mengambil saham perusahaan yang dibiayai.", "Saham dengan hak suara berbeda memungkinkan kendali dengan modal relatif kecil.", "Yayasan keluarga (Knut and Alice Wallenberg Foundation) memegang saham dan mendanai riset."], "end": "Masih bertahan sampai generasi kelima. Kuncinya, ahli waris dididik dan diseleksi; tidak semua keturunan otomatis memimpin. Motto keluarga: 'esse non videri', menjadi, bukan terlihat.", "lesson": "Dinasti bisa bertahan bila kepemilikan dikunci di yayasan dan pemimpinnya dipilih karena mampu, bukan karena urutan lahir."}, "tree": {"ref": "André Oscar Wallenberg", "children": [{"name": "Knut Agathon Wallenberg", "years": "1853–1938", "info": "bankir dan Menteri Luar Negeri Swedia; pendiri yayasan Knut and Alice Wallenberg"}, {"name": "Marcus Wallenberg Sr.", "years": "1864–1943", "children": [{"name": "Jacob Wallenberg", "years": "1892–1980"}, {"name": "Marcus Wallenberg Jr.", "years": "1899–1982"}]}, {"name": "Gustaf Wallenberg", "info": "diplomat", "children": [{"name": "Raoul Wallenberg", "info": "cucu Gustaf; diplomat yang menyelamatkan puluhan ribu Yahudi di Budapest tahun 1944, lalu hilang dalam tahanan Soviet"}]}]}, "biz": {"group": "Investor AB", "companies": [{"pt": "Investor AB", "info": "holding keluarga sejak 1916", "products": ["Ericsson", "ABB", "Atlas Copco", "AstraZeneca", "EQT"]}, {"pt": "SEB", "info": "penerus Stockholms Enskilda Bank (1856)"}]}},
+    {"name": "Vanderbilt Family", "group": "dunia", "role": {"era": "1810-an–1950-an", "base": "New York, AS", "sector": "Kapal uap dan rel kereta", "summary": "Keluarga terkaya Amerika di Gilded Age. Cornelius Vanderbilt menguasai jalur kapal lalu rel kereta New York; keturunannya membangun rumah-rumah megah di Fifth Avenue, Newport, dan Biltmore.", "how": ["Perang harga brutal sampai pesaing menyerah atau membayar supaya ia pergi.", "Konsolidasi jalur kereta menjadi satu jaringan (New York Central).", "Lobi dan manipulasi politik, sehingga ia dijuluki robber baron."], "end": "Hampir seluruh harta diwariskan ke satu putra, lalu dibagi-bagi dan dihabiskan untuk gaya hidup. Dalam beberapa dekade sepuluh rumah megah Fifth Avenue dirobohkan; tidak ada keturunan yang masuk daftar orang terkaya.", "lesson": "Contoh klasik pepatah 'dari kemeja lengan pendek kembali ke kemeja lengan pendek dalam tiga generasi': harta tanpa mesin penghasil dan disiplin cepat menguap."}, "tree": {"ref": "Cornelius Vanderbilt", "spouse": {"name": "Sophia Johnson"}, "children": [{"name": "William Henry Vanderbilt", "years": "1821–1885", "info": "orang terkaya Amerika sampai wafat", "children": [{"name": "Cornelius Vanderbilt II", "years": "1843–1899", "children": [{"name": "Reginald Vanderbilt", "years": "1880–1925", "children": [{"name": "Gloria Vanderbilt", "years": "1924–2019", "info": "perancang busana", "children": [{"name": "Anderson Cooper", "info": "jurnalis"}]}]}]}, {"name": "William Kissam Vanderbilt", "years": "1849–1920"}, {"name": "George Washington Vanderbilt II", "years": "1862–1914", "info": "membangun Biltmore di North Carolina"}]}]}, "biz": {"group": "Vanderbilt", "companies": [{"pt": "New York Central Railroad", "info": "jalur kereta utama New York", "past": true}, {"pt": "Grand Central", "info": "stasiun yang dibangun Commodore, 1871"}, {"pt": "Vanderbilt University", "info": "Nashville, 1873"}]}},
+    {"name": "Morgan Family", "group": "dunia", "role": {"era": "1850-an–1940-an", "base": "New York dan London", "sector": "Investment banking", "summary": "House of Morgan adalah bankir paling berpengaruh di Amerika menjelang abad ke-20. J. P. Morgan menyatukan rel kereta, listrik, dan baja lewat merger, dan dua kali menjadi 'bank sentral swasta' sebelum The Fed berdiri.", "how": ["Menjual saham dan obligasi Amerika kepada investor Eropa lewat jaringan London ayahnya, Junius.", "Reorganisasi perusahaan bangkrut lalu menempatkan orangnya di dewan direksi ('Morganization').", "Merger raksasa: General Electric (1892) dan US Steel (1901)."], "end": "Kekuasaan Morgan saat Panik 1907 justru meyakinkan Amerika butuh bank sentral (The Fed, 1913). Glass–Steagall memaksa banknya dipecah (1935) menjadi J.P. Morgan dan Morgan Stanley; keluarganya tidak lagi mengendalikan keduanya.", "lesson": "Ketika satu orang terlalu penting bagi stabilitas sistem, sistemnya akan membuat aturan supaya tidak bergantung pada orang itu lagi."}, "tree": {"name": "Junius Spencer Morgan", "years": "1813–1890", "info": "bankir di London", "children": [{"ref": "J. P. Morgan", "spouse": {"name": "Frances Louisa Tracy"}, "children": [{"name": "J. P. 'Jack' Morgan Jr.", "years": "1867–1943", "info": "memimpin bank saat Perang Dunia I", "children": [{"name": "Henry Sturgis Morgan", "years": "1900–1982", "info": "ikut mendirikan Morgan Stanley, 1935"}]}]}]}, "biz": {"group": "House of Morgan", "companies": [{"pt": "J.P. Morgan & Co.", "info": "kini JPMorgan Chase setelah merger dengan Chase Manhattan, 2000", "products": ["JPMorgan Chase"]}, {"pt": "Morgan Stanley", "info": "investment bank, dipisah 1935"}, {"pt": "US Steel", "info": "merger 1901; kini milik Nippon Steel", "past": true}, {"pt": "General Electric", "info": "merger yang didanai Morgan, 1892", "past": true}]}},
+    {"name": "Mellon Family", "group": "dunia", "role": {"era": "1869–kini", "base": "Pittsburgh, AS", "sector": "Bank dan modal industri", "summary": "Bank keluarga Mellon menjadi pemodal awal perusahaan aluminium, minyak, dan baja di Pittsburgh. Andrew Mellon kemudian menjadi Menteri Keuangan Amerika selama boom 1920-an dan pendiri National Gallery of Art.", "how": ["Bank yang tidak sekadar meminjamkan tetapi ikut memiliki saham perusahaan muda, mirip venture capital awal.", "Taruhan pada teknologi baru: proses aluminium (Alcoa) dan minyak Texas (Gulf Oil)."], "end": "Bank keluarga melebur menjadi BNY Mellon. Harta keluarga banyak dialirkan ke museum, universitas (Carnegie Mellon), dan yayasan.", "lesson": "Modal yang sabar di perusahaan teknologi baru bisa jauh lebih menguntungkan daripada sekadar bunga pinjaman."}, "tree": {"name": "Thomas Mellon", "years": "1813–1908", "info": "hakim; pendiri T. Mellon & Sons, 1869", "children": [{"name": "Richard B. Mellon", "info": "bankir, adik Andrew"}, {"ref": "Andrew Mellon", "children": [{"name": "Ailsa Mellon Bruce", "years": "1901–1969"}, {"name": "Paul Mellon", "years": "1907–1999", "info": "kolektor dan dermawan seni"}]}]}, "biz": {"group": "Mellon", "companies": [{"pt": "Mellon Bank", "info": "kini BNY Mellon", "past": true}, {"pt": "Alcoa", "info": "aluminium; keluarga Mellon pemodal awal dan pemilik utama"}, {"pt": "Gulf Oil", "info": "bergabung dengan Chevron 1985", "past": true}]}},
+    {"name": "Tata Family", "group": "dunia", "role": {"era": "1868–kini", "base": "Bombay (Mumbai), India", "sector": "Tekstil, baja, lalu konglomerat", "summary": "Membangun industri berat India saat masih dijajah Inggris: baja, listrik, maskapai, dan institut sains. Grup Tata unik karena sekitar dua pertiga saham induknya dimiliki yayasan amal keluarga.", "how": ["Membangun apa yang dibutuhkan negara: baja, listrik, hotel kelas dunia, maskapai.", "Modal dari investor India sendiri ketika bank Inggris enggan.", "Yayasan memegang mayoritas saham, sehingga laba ikut membiayai pendidikan dan kesehatan."], "end": "Masih bertahan dan tumbuh: membeli Tetley, Corus, dan Jaguar Land Rover, serta membeli kembali Air India (2022). Kepemimpinan beberapa kali dipegang orang di luar garis keturunan langsung.", "lesson": "Kekayaan yang diikat pada misi dan dikelola yayasan bisa bertahan lebih dari satu abad tanpa pecah di antara ahli waris."}, "tree": {"name": "Nusserwanji Tata", "info": "pedagang pertama di keluarga pendeta Parsi", "children": [{"ref": "Jamsetji Tata", "spouse": {"name": "Hirabai Daboo"}, "children": [{"name": "Dorabji Tata", "years": "1859–1932", "info": "ketua kedua; mewujudkan Tata Steel", "spouse": {"name": "Meherbai Tata"}}, {"name": "Ratanji Tata", "years": "1871–1918", "info": "dermawan, pelopor studi kemiskinan", "spouse": {"name": "Navajbai Tata"}, "children": [{"name": "Naval Tata", "years": "1904–1989", "info": "anak angkat", "children": [{"name": "Ratan Tata", "years": "1937–2024", "info": "ketua Tata Sons 1991–2012"}]}]}]}]}, "biz": {"group": "Tata Group", "companies": [{"pt": "Tata Sons", "info": "induk grup; sekitar 66% dimiliki Tata Trusts"}, {"pt": "Tata Steel", "info": "Jamshedpur, 1907"}, {"pt": "Tata Motors", "info": "pemilik Jaguar Land Rover sejak 2008", "products": ["Jaguar", "Land Rover"]}, {"pt": "Indian Hotels Company", "products": ["Taj Mahal Palace, Mumbai"]}, {"pt": "Air India", "info": "didirikan JRD Tata 1932, dinasionalisasi 1953, kembali ke Tata 2022"}]}},
+    {"name": "Ford Family", "group": "dunia", "role": {"era": "1903–kini", "base": "Detroit dan Dearborn, Michigan, AS", "sector": "Otomotif", "summary": "Henry Ford membuat mobil menjadi barang massal lewat Model T, ban berjalan, dan upah tinggi. Keluarganya masih memegang kendali Ford lebih dari seabad kemudian.", "how": ["Produksi massal dan standarisasi: satu model, satu warna, harga turun tiap tahun.", "Upah lima dolar sehari menekan pergantian buruh dan menciptakan pembeli.", "Saham kelas B memberi keluarga 40 persen hak suara walau kepemilikannya kecil."], "end": "Masih mengendalikan perusahaan. Henry Ford sendiri terlalu lama bertahan dengan Model T dan disalip General Motors yang menawarkan banyak model.", "lesson": "Inovasi yang menang hari ini bisa menjadi kebiasaan yang menghambat besok; pendiri yang tak mau berubah bisa merugikan perusahaannya sendiri."}, "tree": {"ref": "Henry Ford", "spouse": {"name": "Clara Bryant"}, "children": [{"name": "Edsel Ford", "years": "1893–1943", "info": "presiden Ford", "children": [{"name": "Henry Ford II", "years": "1917–1987", "info": "memimpin Ford setelah Perang Dunia II"}, {"name": "William Clay Ford Sr.", "years": "1925–2014", "children": [{"name": "William Clay Ford Jr.", "info": "ketua eksekutif Ford"}]}]}]}, "biz": {"group": "Ford", "companies": [{"pt": "Ford Motor Company", "info": "Dearborn; keluarga memegang saham kelas B", "products": ["Ford", "Lincoln"]}]}}
   ]
 };
 
