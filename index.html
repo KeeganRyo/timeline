@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=58">
+<link rel="stylesheet" href="styles.css?v=59">
 </head>
 <body>
 
@@ -69,31 +69,20 @@
         </div>
       </div>
       <div class="hr">
-        <div class="feat" id="feat"></div>
-        <dl class="stats" id="stats"></dl>
+        <a class="hnext" id="hnext" href="#belajar"></a>
       </div>
-      <p class="hbig" aria-hidden="true">TIMELINE</p>
+      <dl class="hstats" id="stats"></dl>
     </div>
   </div>
 </section>
 
-<section class="band shortcuts" id="pintasan" aria-labelledby="sc-h">
-  <div class="wrap">
-    <h2 class="sec sm" id="sc-h">Where to start?</h2>
-    <div class="scgrid">
-      <a class="sc" href="#belajar"><span class="scic"><i data-ic="graduation-cap"></i></span><b>Continue Learning</b><small>Pelajaran 3 menit</small></a>
-      <a class="sc" href="#linimasa"><span class="scic"><i data-ic="git-commit-vertical"></i></span><b>Timeline</b><small>Kejadian dari masa ke masa</small></a>
-      <a class="sc" href="#hitung"><span class="scic"><i data-ic="calculator"></i></span><b>Then vs Now</b><small>Hitung nilai uang</small></a>
-      <a class="sc" href="#kamus"><span class="scic"><i data-ic="book-open"></i></span><b>Glossary</b><small>Arti kata ekonomi</small></a>
-      <a class="sc" href="#kutipan"><span class="scic"><i data-ic="quote"></i></span><b>Quotes</b><small>Kata investor &amp; pengusaha</small></a>
-      <a class="sc" href="#peta"><span class="scic"><i data-ic="map"></i></span><b>Map</b><small>Di mana semuanya terjadi</small></a>
-    </div>
-  </div>
-</section>
-
-<section class="band qday" id="kutipan-hari-ini" aria-label="Quote of the Day">
-  <div class="wrap">
+<section class="band qday" id="kutipan-hari-ini" aria-label="Today">
+  <div class="wrap tdgrid">
     <figure class="qhero" id="qhero" aria-live="polite"></figure>
+    <div class="otd" id="hari-ini">
+      <div class="otdh"><h2 class="sec sm"><span class="sic"><i data-ic="calendar-days"></i></span>On This Day</h2><p class="dday" id="dday"></p></div>
+      <div id="today"></div>
+    </div>
   </div>
 </section>
 
@@ -105,24 +94,6 @@
     <div class="le-grid">
       <div class="le-path" id="lpath"></div>
       <aside class="le-side" id="lside" aria-label="Kemajuan belajar"></aside>
-    </div>
-  </div>
-</section>
-
-<section class="band daily" id="hari-ini">
-  <div class="wrap dgrid">
-    <div>
-      <h2 class="sec"><span class="sic"><i data-ic="calendar-days"></i></span>On This Day</h2>
-      <p class="dday" id="dday"></p>
-      <div id="today"></div>
-    </div>
-    <div>
-      <div class="dhead">
-        <h2 class="sec"><span class="sic"><i data-ic="lightbulb"></i></span>Did You Know?</h2>
-        <button id="shuffle" class="btn" type="button"><i data-ic="shuffle"></i>Acak lagi</button>
-      </div>
-      <p class="dday" id="tcount"></p>
-      <div class="trivia" id="trivia"></div>
     </div>
   </div>
 </section>
@@ -473,27 +444,27 @@
   </div>
 </footer>
 
-<script src="icons.js?v=58"></script>
-<script src="sound.js?v=58"></script>
-<script src="data.js?v=58"></script>
-<script src="learn.js?v=58"></script>
-<script src="learn2.js?v=58"></script>
-<script src="explain.js?v=58"></script>
-<script src="names.js?v=58"></script>
-<script src="quotes.js?v=58"></script>
-<script src="images/manifest.js?v=58"></script>
-<script src="notion-data.js?v=58"></script>
+<script src="icons.js?v=59"></script>
+<script src="sound.js?v=59"></script>
+<script src="data.js?v=59"></script>
+<script src="learn.js?v=59"></script>
+<script src="learn2.js?v=59"></script>
+<script src="explain.js?v=59"></script>
+<script src="names.js?v=59"></script>
+<script src="quotes.js?v=59"></script>
+<script src="images/manifest.js?v=59"></script>
+<script src="notion-data.js?v=59"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="series.js?v=58"></script>
-<script src="app.js?v=58"></script>
-<script src="charts.js?v=58"></script>
-<script src="schools.js?v=58"></script>
-<script src="markets.js?v=58"></script>
-<script src="systems.js?v=58"></script>
-<script src="buyout.js?v=58"></script>
-<script src="savings.js?v=58"></script>
-<script src="loans.js?v=58"></script>
-<script src="tax.js?v=58"></script>
-<script src="sw-register.js?v=58"></script>
+<script src="series.js?v=59"></script>
+<script src="app.js?v=59"></script>
+<script src="charts.js?v=59"></script>
+<script src="schools.js?v=59"></script>
+<script src="markets.js?v=59"></script>
+<script src="systems.js?v=59"></script>
+<script src="buyout.js?v=59"></script>
+<script src="savings.js?v=59"></script>
+<script src="loans.js?v=59"></script>
+<script src="tax.js?v=59"></script>
+<script src="sw-register.js?v=59"></script>
 </body>
 </html>

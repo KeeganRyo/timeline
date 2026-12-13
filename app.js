@@ -210,9 +210,9 @@
     const ts = all.map(it => it.date.y).concat(all.filter(i => i.end).map(i => i.end.y));
     const lo = Math.min(...ts), hi = Math.max(...ts);
     const n = people.filter(p => state.personal || !p.personal).length;
-    $("#stats").innerHTML = [["Events", all.length], ["People", n], ["Years", yearsBetween({ y: lo }, { y: hi }).toLocaleString("id-ID")]]
-      .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-    $("#lede").textContent = `${all.length} kejadian yang tercatat, dari ${yr(lo)} sampai ${yr(hi)}, lengkap dengan fakta menarik di setiap kejadian.`;
+    $("#stats").innerHTML = [["kejadian", all.length.toLocaleString("id-ID")], ["tokoh", n], ["tahun sejarah", yearsBetween({ y: lo }, { y: hi }).toLocaleString("id-ID")]]
+      .map(([k, v]) => `<div><dd>${esc(v)}</dd><dt>${k}</dt></div>`).join("");
+    $("#lede").textContent = `Sejarah ekonomi dan bisnis dari ${yr(lo)} sampai ${yr(hi)}, dijelaskan dari nol lewat kejadian, tokoh, dan pelajaran tiga menit.`;
   };
 
   // ---- hero: tokoh acak, tombol bar atas, penanda bagian aktif
@@ -271,7 +271,7 @@
   });
   // ---- kerangka app: 5 tab utama, tiap tab punya sub-tab; hanya satu panel yang tampil
   const TABS = [
-    { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["pintasan"], ["kutipan-hari-ini"], ["hari-ini"]] },
+    { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["kutipan-hari-ini"]] },
     { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["investasi", "Investments"], ["mazhab", "Schools"], ["sistem", "Systems"], ["kuis", "Quiz"]] },
     { id: "jelajah", label: "Timeline", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["koleksi", "Collections"], ["peta", "Map"]] },
     { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["pinjam", "Loans"], ["pajak", "Tax"], ["buyout", "Buyout"]] },
@@ -859,20 +859,21 @@
   const renderDaily = () => {
     const dated = items.filter(it => it.date.m && it.date.d && !it.approx && (state.personal || !it.personal));
     const now = dated.filter(it => daysUntil(it.date) === 0);
-    const next = dated.filter(it => daysUntil(it.date) > 0).sort((a, b) => daysUntil(a.date) - daysUntil(b.date)).slice(0, now.length ? 3 : 4);
+    const next = dated.filter(it => daysUntil(it.date) > 0).sort((a, b) => daysUntil(a.date) - daysUntil(b.date)).slice(0, now.length ? 2 : 3);
     $("#dday").textContent = `${TODAY.d} ${BULAN[TODAY.m - 1]} ${TODAY.y}`;
     $("#today").innerHTML =
       (now.length ? now.map(dayRow).join("") : `<p class="dnone">Belum ada kejadian tercatat di tanggal ini.</p>`) +
       (next.length ? `<p class="dsub">Segera</p>${next.map(dayRow).join("")}` : "");
+    const tv = $("#trivia"); if (!tv) return;
     const { pick, total } = trivia();
-    $("#trivia").innerHTML = pick.map(t => `<button class="tcard" type="button" data-jump="${t.ev ? t.ev.id : bornItem(t.who[0]).id}">
+    tv.innerHTML = pick.map(t => `<button class="tcard" type="button" data-jump="${t.ev ? t.ev.id : bornItem(t.who[0]).id}">
         <span class="tfaces">${t.who.map(p => avatar(bornItem(p), "tri")).join("")}${t.ev ? avatar(t.ev, "tri") : ""}</span>
         <span class="ttext">${esc(t.text)}</span>
       </button>`).join("") || `<p class="dnone">Tambah lebih banyak tokoh untuk melihat fakta sezaman.</p>`;
     $("#tcount").textContent = total ? `${total} fakta sezaman dihitung dari data` : "";
   };
-  $("#shuffle").addEventListener("click", () => { shuffleN++; renderDaily(); });
-  for (const id of ["#today", "#trivia"]) $(id).addEventListener("click", ev => {
+  $("#shuffle")?.addEventListener("click", () => { shuffleN++; renderDaily(); });
+  for (const id of ["#today", "#trivia"]) $(id)?.addEventListener("click", ev => {
     const b = ev.target.closest("[data-jump]"); if (b) jumpTo(b.dataset.jump);
   });
 
@@ -1239,7 +1240,7 @@
       streak: isObj(L1.streak) ? { n: Math.max(0, +L1.streak.n || 0), last: String(L1.streak.last || "") } : { n: 0, last: "" },
       miss: Array.isArray(L1.miss) ? L1.miss.filter(m => typeof m === "string") : []
     };
-    const saveL = () => store.set("learn", L);
+    const saveL = () => { store.set("learn", L); renderHomeNext(); };
     const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
     const streakNow = () => (L.streak.last === dayKey() || L.streak.last === yesterday() ? L.streak.n : 0);
@@ -1253,6 +1254,23 @@
       nodes.push({ kind: "review", id: u.id + "-r", u, ui, icon: "trophy", title: `Ulangan unit ${ui + 1}` });
     });
     const curIdx = () => { const i = nodes.findIndex(n => !L.done[n.id]); return i < 0 ? nodes.length : i; };
+    // kartu "lanjutkan belajar" di beranda
+    const renderHomeNext = () => {
+      const el = $("#hnext"); if (!el) return;
+      const lessons = nodes.filter(n => n.kind === "lesson"), doneN = lessons.filter(n => L.done[n.id]).length;
+      const cur = lessons.find(n => !L.done[n.id]);
+      const pct = Math.round(doneN / Math.max(1, lessons.length) * 100);
+      const why = cur && LE.meta && LE.meta[cur.id] ? LE.meta[cur.id].why : "";
+      el.innerHTML = cur
+        ? `<span class="hnl">${IC(cur.u.icon)}${doneN ? "Continue learning" : "Start here"} · Unit ${cur.ui + 1}</span>
+          <b class="hnt">${esc(cur.title)}</b>
+          ${why ? `<span class="hnw">${esc(why)}</span>` : ""}
+          <span class="hnbar" aria-hidden="true"><i style="width:${Math.max(pct, 2)}%"></i></span>
+          <span class="hnm"><span>${doneN} dari ${lessons.length} pelajaran</span><span class="hngo">${doneN ? "Lanjut" : "Mulai"}${IC("arrow-right")}</span></span>`
+        : `<span class="hnl">${IC("trophy")}All lessons done</span><b class="hnt">Semua ${lessons.length} pelajaran selesai</b><span class="hnw">Ulangi soal yang pernah salah lewat latihan acak supaya tidak lupa.</span><span class="hnm"><span>100%</span><span class="hngo">Latihan${IC("arrow-right")}</span></span>`;
+      el.setAttribute("aria-label", cur ? `${doneN ? "Lanjutkan" : "Mulai"} pelajaran: ${cur.title}` : "Semua pelajaran selesai, buka latihan");
+    };
+    renderHomeNext();
     const stepKey = (l, i) => `${l.id}:${i}`;
     const findStep = k => {
       if (k.startsWith("when:")) return { t: "when", event: k.slice(5), key: k };
