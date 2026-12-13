@@ -181,6 +181,7 @@
     return `<span ${attr}>${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(it.face))}</span>`;
   };
 
+  const sfx = (n, a) => window.SFX && window.SFX.play(n, a);
   // ---- state
   const store = {
     get(k, d) { try { const v = localStorage.getItem("tl." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -246,7 +247,19 @@
   setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   $("#tbtheme")?.addEventListener("click", () => {
     const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    store.set("theme", t); setTheme(t, true);
+    store.set("theme", t); setTheme(t, true); sfx(t === "dark" ? "off" : "on");
+  });
+  // ---- suara on/off
+  const syncSound = () => {
+    const b = $("#tbsound"); if (!b || !window.SFX) return;
+    const on = window.SFX.on;
+    b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Matikan efek suara" : "Nyalakan efek suara"); b.title = on ? "Suara aktif" : "Suara mati";
+  };
+  syncSound();
+  $("#tbsound")?.addEventListener("click", () => {
+    if (!window.SFX) return;
+    if (window.SFX.on) { sfx("off"); window.SFX.set(false); } else window.SFX.set(true);
+    syncSound(); toast(window.SFX.on ? "Efek suara aktif" : "Efek suara mati");
   });
   darkMq.addEventListener?.("change", e => { if (!store.get("theme", null)) setTheme(e.matches ? "dark" : "light", true); });
   $("#tbstory")?.addEventListener("click", () => $("#storybtn").click());
@@ -896,7 +909,7 @@
   })();
   const copyText = (t, ok) => {
     const fall = () => { const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); let r = false; try { r = document.execCommand("copy"); } catch {} ta.remove(); toast(r ? ok : t); };
-    try { navigator.clipboard.writeText(t).then(() => toast(ok), fall); } catch { fall(); }
+    try { navigator.clipboard.writeText(t).then(() => { sfx("copy"); toast(ok); }, fall); } catch { fall(); }
   };
   const shareItem = it => {
     const url = evUrl(it), title = it.title + " · Random Timeline";
@@ -916,7 +929,7 @@
   };
   const toggleStar = it => {
     if (saved.stars.has(it.key)) saved.stars.delete(it.key); else saved.stars.add(it.key);
-    saveStars(); syncActs(it);
+    saveStars(); syncActs(it); sfx(saved.stars.has(it.key) ? "save" : "unsave");
     toast(saved.stars.has(it.key) ? "Disimpan ke Simpananku" : "Dihapus dari Simpananku");
   };
   const editNote = (it, btn) => {
@@ -936,8 +949,8 @@
       if (ev.target.closest("[data-nsave]")) {
         const v = ta.value.trim();
         if (v) saved.notes[it.key] = v; else delete saved.notes[it.key];
-        saveNotes(); close(); syncActs(it); toast(v ? "Catatan disimpan" : "Catatan dihapus");
-      } else if (ev.target.closest("[data-ndel]")) { delete saved.notes[it.key]; saveNotes(); close(); syncActs(it); toast("Catatan dihapus"); }
+        saveNotes(); close(); syncActs(it); sfx(v ? "save" : "unsave"); toast(v ? "Catatan disimpan" : "Catatan dihapus");
+      } else if (ev.target.closest("[data-ndel]")) { delete saved.notes[it.key]; saveNotes(); close(); syncActs(it); sfx("unsave"); toast("Catatan dihapus"); }
       else if (ev.target.closest("[data-ncancel]")) close();
     });
     ta.addEventListener("keydown", ev => {
@@ -977,7 +990,7 @@
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
     a.download = `timeline-cadangan-${TODAY.y}-${String(TODAY.m).padStart(2, "0")}-${String(TODAY.d).padStart(2, "0")}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast("Cadangan diunduh");
+    sfx("save"); toast("Cadangan diunduh");
   });
   $("#svimport")?.addEventListener("change", ev => {
     const f = ev.target.files[0]; if (!f) return;
@@ -1001,8 +1014,8 @@
         if (!keys.length) throw 0;
         if (!confirm(`Pulihkan ${keys.length} data dari cadangan ${String(j.at || "").slice(0, 10)}? Progres di perangkat ini akan ditimpa.`)) return;
         keys.forEach(k => localStorage.setItem(k, j.data[k]));
-        toast("Cadangan dipulihkan, memuat ulang…"); setTimeout(() => location.reload(), 700);
-      } catch { toast("File ini bukan cadangan Random Timeline"); }
+        sfx("done"); toast("Cadangan dipulihkan, memuat ulang…"); setTimeout(() => location.reload(), 700);
+      } catch { sfx("bad"); toast("File ini bukan cadangan Random Timeline"); }
       ev.target.value = "";
     };
     rd.readAsText(f);
@@ -1076,6 +1089,7 @@
       ${evs.length ? `<section><h3>Peristiwa lain di masa hidupnya</h3><ul class="pevents">${evs.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmt(e.date))}</span><b>${esc(e.title)}</b><em>usia ${age(p.b, e.date)} tahun</em></button></li>`).join("")}</ul></section>` : ""}
       ${others.length ? `<section><h3>Sezaman</h3><div class="pchips">${others.map(x => chip(x.o, `hidup bersamaan ${x.n} tahun`)).join("")}</div></section>` : ""}
     </div>`;
+    if (sheet.hidden) sfx("open");
     sheet.hidden = false;
     document.body.classList.add("lock");
     sheet.scrollTop = 0;
@@ -1090,7 +1104,7 @@
   };
   const closeProfile = () => {
     if (sheet.hidden) return;
-    sheet.hidden = true; sheet.innerHTML = "";
+    sfx("close"); sheet.hidden = true; sheet.innerHTML = "";
     if (reel.hidden) document.body.classList.remove("lock");
     if (location.hash.startsWith("#tokoh-")) history.pushState(null, "", location.pathname + location.search + paneHash());
   };
@@ -1174,8 +1188,8 @@
     if (ev.target.closest("#qnext")) { nextQ(); $("#qcard").querySelector(".qopt")?.focus(); return; }
     const b = ev.target.closest(".qopt"); if (!b || quiz.done) return;
     const o = quiz.q.opts[+b.dataset.i]; o.pick = true; quiz.done = true;
-    if (o.ok) { quiz.score++; quiz.streak++; if (quiz.streak > quiz.best) { quiz.best = quiz.streak; store.set("best", quiz.best); } }
-    else quiz.streak = 0;
+    if (o.ok) { quiz.score++; quiz.streak++; sfx("ok"); if (quiz.streak > quiz.best) { quiz.best = quiz.streak; store.set("best", quiz.best); if (quiz.best > 1 && quiz.best % 5 === 0) setTimeout(() => sfx("goal"), 420); } }
+    else { quiz.streak = 0; sfx("bad"); }
     renderQuiz();
     $("#qnext")?.focus();
   });
@@ -1317,11 +1331,12 @@
       if (!steps.length) return;
       const meta = kind === "lesson" ? META[id] : null;
       S = { kind, id, node, title, xp, queue: steps, base: steps.length, i: 0, prog: 0, hearts: 5, mistakes: 0, asked: 0, requeued: new Set(), t0: Date.now(), phase: meta ? "intro" : "ask", pick: null, seen: new Set(), names: new Set(), meta };
+      if (ov.hidden) sfx("open");
       ov.hidden = false; document.body.classList.add("lock");
       if (meta) drawIntro(); else drawStep();
       ov.querySelector(".le-x")?.focus();
     };
-    const close = () => { ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; renderLearn(); };
+    const close = () => { if (!ov.hidden) sfx("close"); ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; renderLearn(); };
     const heartsHtml = () => `<span class="le-hearts" aria-label="${S.hearts} nyawa">${IC("heart", "fill")}<b>${S.hearts}</b></span>`;
     const shell = (body, foot) => {
       ov.innerHTML = `<div class="le-top"><button type="button" class="ibtn le-x" data-le="close" aria-label="Keluar dari pelajaran">${IC("x")}</button>
@@ -1404,6 +1419,7 @@
       const ok = judge();
       S.asked++;
       S.phase = ok ? "ok" : "bad";
+      sfx(ok ? "ok" : "bad");
       if (ok) { S.prog++; L.miss = L.miss.filter(k => k !== s.key); }
       else {
         S.mistakes++; S.hearts--;
@@ -1428,6 +1444,7 @@
     const finish = ok => {
       const secs = Math.round((Date.now() - S.t0) / 1000);
       if (!ok) {
+        sfx("fail");
         shell(`<div class="le-end bad"><span class="le-big">${IC("heart-crack")}</span><h2>Nyawamu habis</h2><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
           `<div class="le-foot"><div class="le-fin"><button type="button" class="pill outline" data-le="close">Keluar</button><button type="button" class="pill dark le-go" data-le="retry">${IC("rotate-ccw")}Coba lagi</button></div></div>`);
         ov.querySelector(".le-go").focus();
@@ -1442,6 +1459,8 @@
       const acc = S.asked ? Math.max(0, Math.round((S.asked - S.mistakes) / S.asked * 100)) : 100;
       const evs = S.node && S.node.l ? [...new Set(S.node.l.steps.flatMap(s => [s.see, ...(s.items || [])]).filter(Boolean))].map(evT).filter(Boolean) : [];
       const today = L.days[dayKey()];
+      sfx(perfect ? "win" : "done");
+      if (today >= GOAL && today - gain < GOAL) setTimeout(() => sfx("goal"), 650);
       shell(`<div class="le-end"><span class="le-big">${IC(perfect ? "party-popper" : "trophy")}</span>
           <h2>${perfect ? "Sempurna!" : S.kind === "practice" ? "Latihan selesai!" : "Pelajaran selesai!"}</h2>
           <p>${today >= GOAL && today - gain < GOAL ? "Target harian tercapai. " : ""}${streakNow() > 1 ? `${streakNow()} hari beruntun. ` : ""}${perfect ? "Tanpa satu kesalahan pun." : "Soal yang salah masuk ke daftar latihan."}</p>
@@ -1460,7 +1479,7 @@
         if (k === "close") return close();
         if (k === "retry") { const { kind, id } = S; close(); return start(kind, id); }
         if (k === "goto") { const id = a.dataset.id; close(); return jumpTo(id); }
-        if (k === "go") { if (!S) return; if (S.phase === "intro") { S.phase = "ask"; drawStep(); ov.querySelector(".le-opt,.le-go:not([disabled])")?.focus(); return; } const s = S.queue[S.i]; if (S.phase !== "ask" || s.t === "card") return next(); if (s.t === "match") return answer(); return answer(); }
+        if (k === "go") { if (!S) return; if (S.phase === "intro") { S.phase = "ask"; sfx("start"); drawStep(); ov.querySelector(".le-opt,.le-go:not([disabled])")?.focus(); return; } const s = S.queue[S.i]; if (S.phase !== "ask" || s.t === "card") return next(); if (s.t === "match") return answer(); return answer(); }
       }
       if (!S || S.phase !== "ask") return;
       const s = S.queue[S.i];
@@ -1472,12 +1491,12 @@
         s.flash = null;
         if (!s.sel || s.sel.side === side) s.sel = { side, i: n };
         else {
-          if (s.sel.i === n) { s.got.add(n); }
-          else { s.mis++; s.flash = { [s.sel.side]: s.sel.i, [side]: n }; if (s.mis === 1) { S.hearts--; S.mistakes++; if (!L.miss.includes(s.key)) L.miss.push(s.key); saveL(); } }
+          if (s.sel.i === n) { s.got.add(n); if (s.got.size < s.pairs.length) sfx("pair"); }
+          else { sfx("miss"); s.mis++; s.flash = { [s.sel.side]: s.sel.i, [side]: n }; if (s.mis === 1) { S.hearts--; S.mistakes++; if (!L.miss.includes(s.key)) L.miss.push(s.key); saveL(); } }
           s.sel = null;
         }
         drawStep();
-        if (s.got.size === s.pairs.length) { S.asked++; S.prog++; S.phase = s.mis ? "bad" : "ok"; if (!s.mis) L.miss = L.miss.filter(k => k !== s.key); saveL(); if (S.hearts <= 0) S.phase = "bad"; drawStep(); ov.querySelector(".le-go")?.focus(); }
+        if (s.got.size === s.pairs.length) { S.asked++; S.prog++; S.phase = s.mis ? "bad" : "ok"; sfx(s.mis ? "done" : "ok"); if (!s.mis) L.miss = L.miss.filter(k => k !== s.key); saveL(); if (S.hearts <= 0) S.phase = "bad"; drawStep(); ov.querySelector(".le-go")?.focus(); }
         else if (S.hearts <= 0) finish(false);
         else ov.querySelector(`[data-m="${side}:${n}"]:not([disabled])`)?.focus();
         return;
@@ -1556,7 +1575,7 @@
   const step = d => {
     const n = story.i + d;
     if (n < 0 || n >= story.list.length) { if (d > 0) stopPlay(); return; }
-    story.i = n; showSlide();
+    story.i = n; sfx("page"); showSlide();
   };
   const openStory = (list, title) => {
     list = list.filter(it => state.personal || !it.personal).sort((a, b) => a.t - b.t);
@@ -1568,11 +1587,11 @@
       <div class="rbar"><i></i></div>
       <div class="rstage" aria-live="polite"></div>
       <div class="rnav"><button class="btn rprev" type="button">${IC("chevron-left")}Sebelumnya</button><button class="btn rnext" type="button">Berikutnya${IC("chevron-right")}</button></div>`;
-    reel.hidden = false; document.body.classList.add("lock");
+    sfx("open"); reel.hidden = false; document.body.classList.add("lock");
     showSlide();
     reel.querySelector(".rnext").focus();
   };
-  const closeStory = () => { if (reel.hidden) return; stopPlay(); reel.hidden = true; reel.innerHTML = ""; if (sheet.hidden) document.body.classList.remove("lock"); };
+  const closeStory = () => { if (reel.hidden) return; sfx("close"); stopPlay(); reel.hidden = true; reel.innerHTML = ""; if (sheet.hidden) document.body.classList.remove("lock"); };
   reel.addEventListener("click", ev => {
     if (ev.target.closest(".rclose")) return closeStory();
     if (ev.target.closest(".rprev")) { stopPlay(); return step(-1); }
@@ -1754,6 +1773,7 @@
     closeGpop();
     gpop.innerHTML = `<p class="gterm">${esc(g.term)}</p><p>${esc(g.plain)}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>Asal nama:</b> ${esc(NM[g.term])}</span></p>` : ""}
       <div class="gact">${g.alias.length ? `<button type="button" class="btn" data-gsearch="${i}">${IC("search")}Cari kejadian lain</button>` : ""}<button type="button" class="btn" data-gkamus="${i}">${IC("book-marked")}Buka kamus</button><button type="button" class="btn gx" aria-label="Tutup">Tutup</button></div>`;
+    if (gpop.hidden) sfx("open");
     gpop.hidden = false; gFrom = btn; btn.setAttribute("aria-expanded", "true");
     const r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
     gpop.style.width = w + "px";

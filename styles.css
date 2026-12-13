@@ -1692,3 +1692,10 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--acc-ink);box-shadow:0 
 .le-recap li{margin:0 0 6px;font-size:15px;line-height:1.55}
 .le-recap li:last-child{margin-bottom:0}
 .tnw{white-space:nowrap}
+/* tombol efek suara */
+.tbsound .ic{width:20px;height:20px}
+.tbsound .i-voff{display:none}
+:root[data-sound=off] .tbsound .i-von{display:none}
+:root[data-sound=off] .tbsound .i-voff{display:block;opacity:.6}
+@media(max-width:400px){.tbact{gap:0}.tbact .ibtn{width:36px}}
+@media(max-width:340px){.bname{display:none}}

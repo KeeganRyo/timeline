@@ -217,7 +217,9 @@ window.mountCompare && window.mountCompare(document.getElementById("investasi"),
   body.addEventListener("click", ev => {
     const b = ev.target.closest("[data-rq]");
     if (b) {
+      const was = done();
       ans[b.dataset.rq] = +b.dataset.v; save(); draw();
+      if (done() && !was && window.SFX) window.SFX.play("done");
       if (done()) box.querySelector(".rqres")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       else { const nx = QS.find(q => ans[q.k] == null); nx && body.querySelector(`[data-rq="${nx.k}"]`)?.focus({ preventScroll: true }); }
       return;
