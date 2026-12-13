@@ -864,6 +864,18 @@
     }
   }
   const byKey = new Map(items.map(it => [it.key, it]));
+  // judul yang pernah diganti: link lama tetap jalan, bintang dan catatan lama dipindah ke kunci baru
+  {
+    const byTitle = new Map(items.map(it => [it.title, it]));
+    let moved = false;
+    for (const [o, n] of Object.entries(D.renamed || {})) {
+      const it = byTitle.get(n), k = slug(o); if (!it || !k || byKey.has(k)) continue;
+      byKey.set(k, it);
+      if (saved.stars.delete(k)) { saved.stars.add(it.key); moved = true; }
+      if (saved.notes[k] != null) { if (saved.notes[it.key] == null) saved.notes[it.key] = saved.notes[k]; delete saved.notes[k]; moved = true; }
+    }
+    if (moved) { saveStars(); saveNotes(); }
+  }
   const evUrl = it => location.href.split("#")[0] + "#kejadian-" + it.key;
 
   // toast kecil di bawah layar

@@ -119,7 +119,7 @@ window.TIMELINE = {
       born: "1874-01-29", died: "1960-05-11",
       facts: [
         "Anak laki-laki satu-satunya Rockefeller Sr.",
-        "Membangun Rockefeller Center di New York pada masa Depresi Besar tahun 1930-an."
+        "Membangun Rockefeller Center di New York pada masa Great Depression tahun 1930-an."
       ],
       death: [
         "Menyumbangkan tanah di Manhattan senilai US$8,5 juta yang kini menjadi markas besar PBB."
@@ -127,7 +127,7 @@ window.TIMELINE = {
     },
     {
       name: "Adolf Hitler", region: "eropa", field: "politik",
-      context: "Naik ke kekuasaan di Jerman yang terpukul kekalahan perang, hiperinflasi 1923, dan Depresi Besar. Krisis ekonomi itu membuat janji-janji radikalnya didengar jutaan pemilih.",
+      context: "Naik ke kekuasaan di Jerman yang terpukul kekalahan perang, hiperinflasi 1923, dan Great Depression. Krisis ekonomi itu membuat janji-janji radikalnya didengar jutaan pemilih.",
       born: "1889-04-20", died: "1945-04-30",
       facts: [
         "Lahir di Braunau am Inn, Austria; baru menjadi warga negara Jerman tahun 1932.",
@@ -713,11 +713,11 @@ window.TIMELINE = {
     },
     {
       name: "Nathaniel Rothschild", region: "eropa", field: "bisnis",
-      context: "Keturunan cabang London keluarga Rothschild yang menjadi investor dan pengelola dana. Kongsinya dengan keluarga Bakrie lewat Bumi plc berakhir dengan pertikaian terbuka dan rugi besar.",
+      context: "Keturunan cabang London keluarga Rothschild yang menjadi investor dan fund manager. Kongsinya dengan keluarga Bakrie lewat Bumi plc berakhir dengan pertikaian terbuka dan rugi besar.",
       born: "1971-07-12",
       facts: [
         "Putra Jacob Rothschild; menjadi Baron Rothschild ke-5 setelah ayahnya wafat tahun 2024.",
-        "Pernah menjadi salah satu pimpinan dana lindung nilai Atticus Capital.",
+        "Pernah menjadi salah satu pimpinan hedge fund Atticus Capital.",
         "Mendirikan Vallar plc (2010), perusahaan cangkang yang menjadi Bumi plc."
       ]
     },
@@ -740,12 +740,12 @@ window.TIMELINE = {
         "Menjadi pengawas Royal Mint pada 1696 dan kepalanya sejak 1699 sampai wafat.",
         "Memimpin pencetakan ulang koin perak Inggris dan memburu pemalsu uang; pemalsu terkenal William Chaloner dihukum gantung pada 1699.",
         "Menetapkan koin emas guinea setara 21 shilling pada 1717.",
-        "Konon ia rugi besar dalam gelembung saham South Sea tahun 1720."
+        "Konon ia rugi besar dalam South Sea Bubble tahun 1720."
       ]
     },
     {
       name: "John Law", region: "eropa", field: "ekonomi",
-      context: "Penjudi dan ahli keuangan Skotlandia yang meyakinkan Prancis memakai uang kertas dan menukar utang negara dengan saham Perusahaan Mississippi. Eksperimennya berakhir dengan gelembung terbesar abad ke-18.",
+      context: "Penjudi dan ahli keuangan Skotlandia yang meyakinkan Prancis memakai uang kertas dan menukar utang negara dengan saham Perusahaan Mississippi. Eksperimennya berakhir dengan bubble terbesar abad ke-18.",
       born: "1671-04-21", died: "1729-03-21", sources: ["https://en.wikipedia.org/wiki/John_Law_(economist)"],
       facts: [
         "Kabur dari penjara London setelah membunuh seorang pria dalam duel tahun 1694.",
@@ -770,7 +770,7 @@ window.TIMELINE = {
     },
     {
       name: "Warren Buffett", region: "amerika", field: "bisnis",
-      context: "Anak pialang saham dan anggota Kongres dari Omaha. Setelah membaca buku Benjamin Graham pada usia 19 tahun, ia mengejar Graham ke Columbia, lalu memakai ajarannya untuk mengubah pabrik tekstil Berkshire Hathaway menjadi salah satu perusahaan terbesar dunia.",
+      context: "Anak stockbroker dan anggota Kongres dari Omaha. Setelah membaca buku Benjamin Graham pada usia 19 tahun, ia mengejar Graham ke Columbia, lalu memakai ajarannya untuk mengubah pabrik tekstil Berkshire Hathaway menjadi salah satu perusahaan terbesar dunia.",
       born: "1930-08-30", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett"],
       facts: [
         "Membeli saham pertamanya pada usia 11 tahun.",
@@ -795,7 +795,7 @@ window.TIMELINE = {
     },
     {
       name: "Philip Fisher", region: "amerika", field: "bisnis",
-      context: "Pengelola dana dari San Francisco yang mencari perusahaan bertumbuh dengan manajemen hebat, lalu menyimpannya puluhan tahun. Ia melengkapi Graham: bukan hanya murah, tapi juga bagus.",
+      context: "Fund manager dari San Francisco yang mencari perusahaan bertumbuh dengan manajemen hebat, lalu menyimpannya puluhan tahun. Ia melengkapi Graham: bukan hanya murah, tapi juga bagus.",
       born: "1907-09-08", died: "2004-03-11", sources: ["https://en.wikipedia.org/wiki/Philip_Arthur_Fisher"],
       facts: [
         "Menulis Common Stocks and Uncommon Profits (1958).",
@@ -823,12 +823,12 @@ window.TIMELINE = {
         "Mendirikan Templeton Growth Fund pada 1954 dan menjadi salah satu orang Amerika pertama yang berinvestasi besar di Jepang.",
         "Melepas kewarganegaraan Amerika dan tinggal di Bahama.",
         "Diberi gelar bangsawan oleh Ratu Elizabeth II pada 1987 atas kegiatan filantropinya.",
-        "Merekrut Mark Mobius untuk membuka dana pasar berkembang."
+        "Merekrut Mark Mobius untuk membuka dana emerging market."
       ]
     },
     {
       name: "Mark Mobius", region: "asia", field: "bisnis",
-      context: "Dijuluki 'bapak pasar berkembang'. Ia keliling dunia, termasuk berkali-kali ke Indonesia, mencari perusahaan di negara yang dianggap terlalu berisiko oleh investor Barat.",
+      context: "Dijuluki 'bapak emerging market'. Ia keliling dunia, termasuk berkali-kali ke Indonesia, mencari perusahaan di negara yang dianggap terlalu berisiko oleh investor Barat.",
       born: "1936-08-17", died: "2026-04-15", sources: ["https://en.wikipedia.org/wiki/Mark_Mobius", "https://www.bloomberg.com/news/articles/2026-04-15/mark-mobius-tireless-explorer-of-emerging-markets-dies-at-89"],
       facts: [
         "Dipilih John Templeton pada 1987 untuk memimpin Templeton Emerging Markets Fund.",
@@ -842,12 +842,12 @@ window.TIMELINE = {
     },
     {
       name: "John Bogle", region: "amerika", field: "bisnis",
-      context: "Pendiri Vanguard yang menciptakan reksa dana indeks untuk orang biasa. Gagasannya sederhana: kebanyakan pengelola dana kalah dari pasar setelah biaya, jadi beli saja seluruh pasar dengan biaya serendah mungkin.",
+      context: "Pendiri Vanguard yang menciptakan index fund untuk orang biasa. Gagasannya sederhana: kebanyakan fund manager kalah dari pasar setelah biaya, jadi beli saja seluruh pasar dengan biaya serendah mungkin.",
       born: "1929-05-08", died: "2019-01-16", sources: ["https://en.wikipedia.org/wiki/John_C._Bogle"],
       facts: [
         "Skripsinya di Princeton (1951) tentang reksa dana membuatnya direkrut Walter Morgan, pendiri Wellington Fund.",
         "Mendirikan Vanguard pada 1975 dengan bentuk unik: perusahaannya dimiliki para nasabah reksa dananya.",
-        "Reksa dana indeks pertamanya diejek sebagai 'kebodohan Bogle'.",
+        "Index fund pertamanya diejek sebagai 'kebodohan Bogle'.",
         "Buffett menyebutnya orang yang paling banyak berjasa bagi investor kecil Amerika."
       ]
     },
@@ -856,7 +856,7 @@ window.TIMELINE = {
       context: "Kehilangan ayahnya pada usia 10 tahun, ia menjadi caddy golf di klub tempat para petinggi Fidelity bermain. Dari situ ia masuk Fidelity dan menjadi pengelola reksa dana paling sukses di masanya.",
       born: "1944-01-19", sources: ["https://en.wikipedia.org/wiki/Peter_Lynch"],
       facts: [
-        "Mengelola Fidelity Magellan 1977–1990 dengan imbal hasil rata-rata sekitar 29 persen per tahun.",
+        "Mengelola Fidelity Magellan 1977–1990 dengan yield rata-rata sekitar 29 persen per tahun.",
         "Aset Magellan tumbuh dari sekitar 18 juta menjadi 14 miliar dolar.",
         "Prinsipnya 'beli yang kamu kenal': ide saham bisa datang dari pusat belanja atau dapur sendiri.",
         "Menulis One Up on Wall Street (1989)."
@@ -908,7 +908,7 @@ window.TIMELINE = {
     },
     {
       name: "Jim Simons", region: "amerika", field: "bisnis",
-      context: "Ahli matematika dan mantan pemecah sandi untuk militer Amerika. Ia merekrut ilmuwan, bukan pialang, untuk mencari pola harga dengan komputer, dan mencatat rekor imbal hasil yang belum tertandingi.",
+      context: "Ahli matematika dan mantan pemecah sandi untuk militer Amerika. Ia merekrut ilmuwan, bukan broker, untuk mencari pola harga dengan komputer, dan mencatat rekor yield yang belum tertandingi.",
       born: "1938-04-25", died: "2024-05-10", sources: ["https://en.wikipedia.org/wiki/Jim_Simons"],
       facts: [
         "Teori Chern–Simons yang ia kembangkan dipakai dalam fisika teoretis.",
@@ -922,12 +922,12 @@ window.TIMELINE = {
     },
     {
       name: "Julian Robertson", region: "amerika", field: "bisnis",
-      context: "Pialang asal North Carolina yang mendirikan Tiger Management dan melahirkan generasi pengelola dana yang dijuluki 'Tiger cubs'.",
+      context: "Broker asal North Carolina yang mendirikan Tiger Management dan melahirkan generasi fund manager yang dijuluki 'Tiger cubs'.",
       born: "1932-06-25", died: "2022-08-23", sources: ["https://en.wikipedia.org/wiki/Julian_Robertson"],
       facts: [
         "Mendirikan Tiger pada 1980 dengan modal 8 juta dolar; puncaknya sekitar 22 miliar dolar.",
         "Menutup Tiger pada 2000 karena menolak membeli saham teknologi yang ia anggap menggelembung.",
-        "Mendanai puluhan mantan anak buahnya; beberapa jadi pengelola dana terbesar dunia.",
+        "Mendanai puluhan mantan anak buahnya; beberapa jadi fund manager terbesar dunia.",
         "Salah satu anak didiknya, Bill Hwang, kelak memicu runtuhnya Archegos."
       ],
       death: [
@@ -936,7 +936,7 @@ window.TIMELINE = {
     },
     {
       name: "Jesse Livermore", region: "amerika", field: "bisnis",
-      context: "Kabur dari pertanian ayahnya pada usia 14 tahun dan belajar membaca harga di papan kantor pialang Boston. Spekulan legendaris yang kaya dan bangkrut berkali-kali.",
+      context: "Kabur dari pertanian ayahnya pada usia 14 tahun dan belajar membaca harga di papan kantor broker Boston. Spekulan legendaris yang kaya dan bangkrut berkali-kali.",
       born: "1877-07-26", died: "1940-11-28", sources: ["https://en.wikipedia.org/wiki/Jesse_Livermore"],
       facts: [
         "Dijuluki 'Boy Plunger' karena berani bertaruh besar sejak muda.",
@@ -969,13 +969,13 @@ window.TIMELINE = {
       facts: [
         "Mendirikan Oaktree Capital Management pada 1995, spesialis utang perusahaan bermasalah.",
         "Buffett bilang memo Marks adalah surat pertama yang ia buka.",
-        "Memo 'bubble.com' (Januari 2000) memperingatkan gelembung saham internet.",
+        "Memo 'bubble.com' (Januari 2000) memperingatkan bubble saham internet.",
         "Menulis The Most Important Thing (2011)."
       ]
     },
     {
       name: "Michael Burry", region: "amerika", field: "bisnis",
-      context: "Dokter yang belajar investasi lewat blog dan buku Graham. Ia termasuk yang pertama melihat gelembung kredit perumahan Amerika dan bertaruh melawannya.",
+      context: "Dokter yang belajar investasi lewat blog dan buku Graham. Ia termasuk yang pertama melihat bubble kredit perumahan Amerika dan bertaruh melawannya.",
       born: "1971-06-19", sources: ["https://en.wikipedia.org/wiki/Michael_Burry"],
       facts: [
         "Kehilangan satu mata karena kanker saat balita.",
@@ -997,7 +997,7 @@ window.TIMELINE = {
     },
     {
       name: "Scott Bessent", region: "amerika", field: "politik",
-      context: "Pengelola dana didikan Soros dan Druckenmiller yang ikut dalam taruhan melawan pound 1992 dan yen 2013. Pada 2025 ia menjadi Menteri Keuangan Amerika di bawah Donald Trump.",
+      context: "Fund manager didikan Soros dan Druckenmiller yang ikut dalam taruhan melawan pound 1992 dan yen 2013. Pada 2025 ia menjadi Menteri Keuangan Amerika di bawah Donald Trump.",
       born: "1962-08-21", sources: ["https://en.wikipedia.org/wiki/Scott_Bessent", "https://home.treasury.gov/about/general-information/officials/scott-bessent"],
       facts: [
         "Bekerja untuk Soros pada 1991–2000 dan kembali sebagai kepala investasi Soros Fund Management 2011–2015.",
@@ -1387,7 +1387,7 @@ window.TIMELINE = {
     {
       title: "VOC didirikan", region: "indonesia", field: "bisnis",
       context: "Belanda menyatukan perusahaan-perusahaan dagang yang saling bersaing menjadi satu kongsi agar kuat melawan Portugis dan Inggris di Asia. VOC menjadi perusahaan pertama yang menjual saham ke publik dan cikal bakal penjajahan Belanda di Nusantara.",
-      effects: [["Wisselbank Amsterdam didirikan", "Dagang VOC dan saham-sahamnya butuh sistem pembayaran yang andal; Wisselbank berdiri tujuh tahun kemudian."], ["Duit tembaga VOC beredar di Hindia", "VOC tak hanya berdagang, tapi juga mengurus mata uang di wilayah kekuasaannya."], ["Gelembung tulip pecah di Belanda", "Kekayaan dagang VOC membanjiri Amsterdam dan memicu spekulasi."]],
+      effects: [["Wisselbank Amsterdam didirikan", "Dagang VOC dan saham-sahamnya butuh sistem pembayaran yang andal; Wisselbank berdiri tujuh tahun kemudian."], ["Duit tembaga VOC beredar di Hindia", "VOC tak hanya berdagang, tapi juga mengurus mata uang di wilayah kekuasaannya."], ["Tulip mania pecah di Belanda", "Kekayaan dagang VOC membanjiri Amsterdam dan memicu spekulasi."]],
       date: "1602-03-20", sources: ["https://en.wikipedia.org/wiki/Dutch_East_India_Company"],
       facts: [
         "Kongsi dagang Belanda ini sering disebut perusahaan multinasional pertama dan yang pertama menjual saham ke publik.",
@@ -1919,17 +1919,17 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Gelembung tulip pecah di Belanda", region: "eropa", field: "ekonomi",
+      title: "Tulip mania pecah di Belanda", region: "eropa", field: "ekonomi",
       context: "Belanda abad ke-17 adalah negara terkaya di Eropa berkat perdagangan, termasuk dari VOC. Uang yang melimpah dan pasar berjangka yang baru lahir membuat orang berspekulasi pada barang mewah seperti tulip.",
       date: "1637-02", approx: true, sources: ["https://en.wikipedia.org/wiki/Tulip_mania"],
       facts: [
         "Harga satu umbi tulip langka sempat setara rumah di Amsterdam, lalu ambruk dalam hitungan minggu pada Februari 1637.",
-        "Sering disebut gelembung spekulasi pertama yang tercatat, walau sejarawan kini menilai dampaknya ke ekonomi Belanda tidak separah legendanya.",
+        "Sering disebut bubble spekulasi pertama yang tercatat, walau sejarawan kini menilai dampaknya ke ekonomi Belanda tidak separah legendanya.",
         "Terjadi di masa keemasan Belanda, ketika VOC yang didirikan 1602 sedang menguasai perdagangan rempah."
       ]
     },
     {
-      title: "Gelembung South Sea pecah", region: "eropa", field: "ekonomi",
+      title: "South Sea Bubble pecah", region: "eropa", field: "ekonomi",
       who: ["Isaac Newton"],
       effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith mengkritik monopoli dagang dan perusahaan saham gabungan, termasuk South Sea Company."]],
       context: "Inggris ingin mengurangi utang perangnya dengan menukarnya menjadi saham perusahaan dagang. Janji keuntungan dari perdagangan dengan Amerika Selatan memicu demam saham yang melibatkan bangsawan sampai rakyat biasa.",
@@ -1946,14 +1946,14 @@ window.TIMELINE = {
       context: "Saat itu negara-negara Eropa percaya kekayaan berarti menumpuk emas dan membatasi impor (merkantilisme). Smith berargumen bahwa pasar bebas dan pembagian kerja yang membuat bangsa kaya, gagasan yang menjadi dasar ilmu ekonomi modern.",
       date: "1776-03-09", sources: ["https://en.wikipedia.org/wiki/The_Wealth_of_Nations"],
       facts: [
-        "Buku ini memperkenalkan gagasan 'tangan tak terlihat' dan pembagian kerja, contoh terkenalnya pabrik peniti.",
+        "Buku ini memperkenalkan gagasan 'invisible hand' dan pembagian kerja, contoh terkenalnya pabrik peniti.",
         "Smith mengkritik monopoli dagang seperti East India Company; VOC dan perusahaan sejenis jadi contoh buruk di bukunya.",
         "Terbit di tahun yang sama dengan Deklarasi Kemerdekaan Amerika Serikat."
       ]
     },
     {
       title: "Bank sentral Amerika (The Fed) dibentuk", region: "amerika", field: "ekonomi",
-      effects: [["Crash Wall Street dan awal Depresi Besar", "The Fed menaikkan bunga pada 1928–1929 lalu gagal menyelamatkan ribuan bank yang runtuh."]],
+      effects: [["Crash Wall Street dan awal Great Depression", "The Fed menaikkan bunga pada 1928–1929 lalu gagal menyelamatkan ribuan bank yang runtuh."]],
       context: "Amerika berkali-kali dilanda kepanikan bank karena tidak punya bank sentral yang bisa meminjamkan uang darurat. The Fed dibentuk sebagai 'penolong terakhir', dan kini keputusannya menggerakkan pasar seluruh dunia.",
       date: "1913-12-23", sources: ["https://en.wikipedia.org/wiki/Federal_Reserve_Act"],
       facts: [
@@ -1962,7 +1962,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Crash Wall Street dan awal Depresi Besar", region: "amerika", field: "ekonomi",
+      title: "Crash Wall Street dan awal Great Depression", region: "amerika", field: "ekonomi",
       who: ["Jesse Livermore", "Benjamin Graham"],
       context: "Tahun 1920-an Amerika makmur, dan banyak orang membeli saham dengan uang pinjaman. Saat harga berbalik turun, penjualan paksa memicu kejatuhan beruntun, lalu kebijakan yang keliru mengubah crash menjadi depresi global.",
       date: "1929-10-29", sources: ["https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929", "https://en.wikipedia.org/wiki/Great_Depression"],
@@ -1976,7 +1976,7 @@ window.TIMELINE = {
         ["Graham dan Dodd menerbitkan Security Analysis", "Nyaris bangkrut dalam crash, Graham merumuskan cara berinvestasi yang menomorsatukan keamanan."],
         ["Keynes menerbitkan The General Theory", "Depresi yang tak kunjung pulih membuat Keynes menulis ulang teori ekonomi."],
         ["Roosevelt melarang warga menyimpan emas", "Kepanikan bank selama Depresi membuat warga menimbun emas, sehingga Roosevelt menariknya ke tangan negara."],
-        ["Inggris keluar dari standar emas", "Depresi Besar dan krisis bank di Eropa menguras cadangan emas Inggris."],
+        ["Inggris keluar dari standar emas", "Great Depression dan krisis bank di Eropa menguras cadangan emas Inggris."],
         ["Malaise melanda Hindia Belanda", "Harga gula, karet, dan kopi dunia anjlok, ekspor koloni ikut runtuh."],
         ["New Deal Roosevelt", "Depresi memaksa Amerika memakai belanja negara besar-besaran untuk memulihkan ekonomi."],
         ["Konferensi Bretton Woods", "Trauma perang dagang dan devaluasi 1930-an jadi alasan dunia membangun sistem moneter bersama."]
@@ -2216,7 +2216,7 @@ window.TIMELINE = {
       ],
       effects: [
         ["Black Monday", "Dolar yang terus melemah setelah Plaza dan ketegangan soal kurs ikut memicu kepanikan pasar."],
-        ["Gelembung ekonomi Jepang pecah", "Bank Jepang menurunkan bunga untuk meredam yen kuat, memicu gelembung aset."],
+        ["Bubble ekonomi Jepang pecah", "Bank Jepang menurunkan bunga untuk meredam yen kuat, memicu bubble aset."],
         ["Paket Oktober 1988 (Pakto 88)", "Masuknya modal dan pabrik Jepang mendorong Indonesia membuka sektor keuangan."]
       ]
     },
@@ -2237,8 +2237,8 @@ window.TIMELINE = {
     },
     {
       title: "Black Monday", region: "amerika", field: "ekonomi",
-      effects: [["Buffett membeli saham Coca-Cola", "Harga saham yang jatuh setelah crash memberi Buffett kesempatan membeli merek terbaik dunia."], ["Gelembung ekonomi Jepang pecah", "Khawatir mengulang kejatuhan pasar, Bank of Japan menunda menaikkan bunga; gelembung saham dan tanah makin besar sebelum pecah."]],
-      context: "Pasar saham naik tajam sejak 1982 di tengah kekhawatiran defisit dan bunga. Program perdagangan otomatis yang menjual saat harga turun mempercepat kejatuhan.",
+      effects: [["Buffett membeli saham Coca-Cola", "Harga saham yang jatuh setelah crash memberi Buffett kesempatan membeli merek terbaik dunia."], ["Bubble ekonomi Jepang pecah", "Khawatir mengulang kejatuhan pasar, Bank of Japan menunda menaikkan bunga; bubble saham dan tanah makin besar sebelum pecah."]],
+      context: "Stock market naik tajam sejak 1982 di tengah kekhawatiran defisit dan bunga. Program perdagangan otomatis yang menjual saat harga turun mempercepat kejatuhan.",
       date: "1987-10-19", sources: ["https://en.wikipedia.org/wiki/Black_Monday_(1987)"],
       facts: [
         "Dow Jones jatuh 22,6 persen dalam sehari, rekor penurunan harian terbesar sampai sekarang.",
@@ -2246,7 +2246,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Gelembung ekonomi Jepang pecah", region: "asia", field: "ekonomi",
+      title: "Bubble ekonomi Jepang pecah", region: "asia", field: "ekonomi",
       context: "Setelah Plaza Accord, Bank of Japan menurunkan bunga untuk melawan yen kuat, dan kredit murah mengalir ke saham dan tanah. Ketika bunga dinaikkan, harga aset runtuh dan bank-bank Jepang tertimbun kredit macet.",
       date: "1989-12-29", sources: ["https://en.wikipedia.org/wiki/Japanese_asset_price_bubble"],
       note: "Nikkei di puncak",
@@ -2256,8 +2256,8 @@ window.TIMELINE = {
         "Jepang masuk 'dekade yang hilang'; bank-bank Jepang menarik kredit dari Asia, salah satu bahan bakar krisis 1997."
       ],
       effects: [
-        ["Berkshire membeli saham lima perusahaan dagang Jepang", "Tiga dekade setelah gelembung pecah, saham Jepang murah dan diabaikan, saat Buffett datang membeli."],
-        ["Jepang mengakhiri suku bunga negatif", "Puluhan tahun deflasi setelah gelembung pecah membuat bunga Jepang ditahan di nol bahkan negatif."],
+        ["Berkshire membeli saham lima perusahaan dagang Jepang", "Tiga dekade setelah bubble pecah, saham Jepang murah dan diabaikan, saat Buffett datang membeli."],
+        ["Jepang mengakhiri suku bunga negatif", "Puluhan tahun deflasi setelah bubble pecah membuat bunga Jepang ditahan di nol bahkan negatif."],
         ["Krisis Asia dimulai di Thailand", "Bank Jepang yang terluka mulai menarik pinjaman jangka pendek dari Asia Tenggara."]
       ]
     },
@@ -2381,7 +2381,7 @@ window.TIMELINE = {
       date: "1998-08-17", sources: ["https://en.wikipedia.org/wiki/1998_Russian_financial_crisis"],
       facts: [
         "Rusia mendevaluasi rubel dan menghentikan pembayaran utang dalam negeri.",
-        "Dana lindung nilai LTCM di Amerika, yang dikelola dua peraih Nobel ekonomi, nyaris bangkrut dan harus diselamatkan konsorsium bank atas prakarsa The Fed.",
+        "Hedge fund LTCM di Amerika, yang dikelola dua peraih Nobel ekonomi, nyaris bangkrut dan harus diselamatkan konsorsium bank atas prakarsa The Fed.",
         "Harga minyak yang anjlok ke sekitar 11 dolar per barel memperparah krisis Rusia."
       ]
     },
@@ -2409,15 +2409,15 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Gelembung dot-com pecah", region: "amerika", field: "ekonomi",
-      effects: [["Tiger Management ditutup", "Robertson menolak ikut membeli saham internet, investornya kabur, dan ia menutup Tiger saat gelembung mulai pecah."], ["Lehman Brothers bangkrut", "The Fed memangkas bunga setelah dot-com pecah, ikut memicu gelembung perumahan."]],
-      context: "Internet baru menyebar dan investor membayar mahal saham perusahaan yang bahkan belum untung. Bunga yang naik dan laba yang tak kunjung datang memecahkan gelembung itu.",
+      title: "Dot-com bubble pecah", region: "amerika", field: "ekonomi",
+      effects: [["Tiger Management ditutup", "Robertson menolak ikut membeli saham internet, investornya kabur, dan ia menutup Tiger saat bubble mulai pecah."], ["Lehman Brothers bangkrut", "The Fed memangkas bunga setelah dot-com pecah, ikut memicu bubble perumahan."]],
+      context: "Internet baru menyebar dan investor membayar mahal saham perusahaan yang bahkan belum untung. Bunga yang naik dan laba yang tak kunjung datang memecahkan bubble itu.",
       date: "2000-03-10", sources: ["https://en.wikipedia.org/wiki/Dot-com_bubble"],
       note: "Nasdaq di puncak",
       facts: [
         "Indeks Nasdaq mencapai 5.048 lalu kehilangan hampir 80 persen nilainya sampai Oktober 2002.",
         "Ratusan startup internet bangkrut, tapi Amazon dan Google bertahan dan menjadi raksasa.",
-        "Satu dekade kemudian giliran startup Indonesia seperti Tokopedia dan Gojek tumbuh dengan modal ventura."
+        "Satu dekade kemudian giliran startup Indonesia seperti Tokopedia dan Gojek tumbuh dengan venture capital."
       ]
     },
     {
@@ -2532,7 +2532,7 @@ window.TIMELINE = {
       date: "2020-03-11", sources: ["https://en.wikipedia.org/wiki/COVID-19_pandemic"],
       facts: [
         "Sembilan hari sebelumnya Indonesia mengumumkan dua kasus pertama.",
-        "Ekonomi dunia menyusut sekitar 3 persen pada 2020, resesi terdalam sejak Depresi Besar.",
+        "Ekonomi dunia menyusut sekitar 3 persen pada 2020, resesi terdalam sejak Great Depression.",
         "Bank sentral di seluruh dunia memangkas bunga dan mencetak uang; e-commerce dan bank digital melesat."
       ],
       effects: [
@@ -2636,7 +2636,7 @@ window.TIMELINE = {
       ],
       effects: [
         ["Mark Jerman lahir dan Blokade Berlin", "Trauma hiperinflasi 1923 membuat Jerman Barat dan Bundesbank sangat menjaga nilai mark."],
-        ["Crash Wall Street dan awal Depresi Besar", "Jerman hidup dari pinjaman Amerika setelah 1924; begitu kredit itu berhenti pada 1929, ekonominya ambruk lagi."]
+        ["Crash Wall Street dan awal Great Depression", "Jerman hidup dari pinjaman Amerika setelah 1924; begitu kredit itu berhenti pada 1929, ekonominya ambruk lagi."]
       ]
     },
     {
@@ -3233,7 +3233,7 @@ window.TIMELINE = {
       title: "Hitler menjadi Kanselir Jerman", region: "eropa", field: "politik",
       date: "1933-01-30", sources: ["https://en.wikipedia.org/wiki/Adolf_Hitler%27s_rise_to_power"],
       who: ["Adolf Hitler"],
-      context: "Depresi Besar membuat sekitar enam juta orang Jerman menganggur. Partai Nazi menjadi partai terbesar di parlemen, dan para politisi konservatif mengira bisa mengendalikan Hitler.",
+      context: "Great Depression membuat sekitar enam juta orang Jerman menganggur. Partai Nazi menjadi partai terbesar di parlemen, dan para politisi konservatif mengira bisa mengendalikan Hitler.",
       facts: [
         "Presiden Hindenburg mengangkat Hitler sebagai kanselir.",
         "Undang-Undang Pemberian Kuasa (Maret 1933) memberinya kekuasaan diktator; proyek persenjataan dan jalan tol menurunkan pengangguran sambil menyiapkan perang."
@@ -4365,7 +4365,7 @@ window.TIMELINE = {
     {
       title: "Jiwasraya gagal bayar polis", region: "indonesia", field: "bisnis",
       date: "2018-10-10", sources: ["https://finance.detik.com/moneter/d-4864822/terbongkarnya-skandal-gigantik-jiwasraya"],
-      context: "Asuransi jiwa BUMN tertua ini menjual produk JS Saving Plan lewat bank-bank dengan janji imbal hasil tinggi dan pasti. Dananya diputar di saham gorengan dan reksa dana yang dikendalikan segelintir pengusaha, sehingga saat polis jatuh tempo uangnya tidak ada.",
+      context: "Asuransi jiwa BUMN tertua ini menjual produk JS Saving Plan lewat bank-bank dengan janji yield tinggi dan pasti. Dananya diputar di saham gorengan dan reksa dana yang dikendalikan segelintir pengusaha, sehingga saat polis jatuh tempo uangnya tidak ada.",
       facts: [
         "Klaim polis jatuh tempo Rp802 miliar gagal dibayar pada Oktober 2018.",
         "Tunggakan mencapai Rp12,4 triliun pada Desember 2019.",
@@ -4615,12 +4615,12 @@ window.TIMELINE = {
         "Baru dinasionalisasi tahun 1946."
       ],
       effects: [
-        ["Gelembung South Sea pecah", "Model 'utang negara ditukar hak istimewa perusahaan' dipakai lagi oleh South Sea Company, dengan akhir yang kacau."],
+        ["South Sea Bubble pecah", "Model 'utang negara ditukar hak istimewa perusahaan' dipakai lagi oleh South Sea Company, dengan akhir yang kacau."],
         ["Inggris menerapkan standar emas", "Uang kertas Bank of England yang bisa ditukar emas menjadi tulang punggung standar emas Inggris."]
       ]
     },
     {
-      title: "Gelembung Mississippi John Law pecah", region: "eropa", field: "ekonomi",
+      title: "Mississippi Bubble John Law pecah", region: "eropa", field: "ekonomi",
       who: ["John Law"],
       date: "1720-05", sources: ["https://en.wikipedia.org/wiki/Mississippi_Company"],
       context: "Ekonom Skotlandia John Law meyakinkan Prancis yang bangkrut akibat perang Louis XIV untuk memakai uang kertas dan menukar utang negara dengan saham Perusahaan Mississippi. Harga saham melambung, Law mencetak uang untuk menopangnya, lalu semuanya runtuh.",
@@ -4725,7 +4725,7 @@ window.TIMELINE = {
       ],
       effects: [
         ["Jerman beralih ke standar emas", "Jerman yang baru bersatu meniru Inggris agar masuk ke sistem keuangan terkuat dunia."],
-        ["Inggris keluar dari standar emas", "Lebih dari seabad pound dipatok emas, sampai Depresi Besar memaksa Inggris melepasnya."]
+        ["Inggris keluar dari standar emas", "Lebih dari seabad pound dipatok emas, sampai Great Depression memaksa Inggris melepasnya."]
       ]
     },
     {
@@ -4823,7 +4823,7 @@ window.TIMELINE = {
     {
       title: "Belanda dan Hindia beralih ke standar emas", region: "indonesia", field: "ekonomi",
       date: "1875", sources: ["https://en.wikipedia.org/wiki/Netherlands_Indies_guilder", "https://en.wikipedia.org/wiki/Gold_standard"],
-      context: "Gulden Belanda dipatok ke emas lewat undang-undang koin 1875, dan Hindia Belanda menyusul pada 1877. Sejak itu gulden Hindia ikut naik-turun bersama sistem emas dunia, termasuk saat Depresi Besar.",
+      context: "Gulden Belanda dipatok ke emas lewat undang-undang koin 1875, dan Hindia Belanda menyusul pada 1877. Sejak itu gulden Hindia ikut naik-turun bersama sistem emas dunia, termasuk saat Great Depression.",
       facts: [
         "Belanda sudah menghentikan pencetakan koin perak sejak 1873 karena harga perak jatuh.",
         "Gulden Hindia tetap setara gulden Belanda.",
@@ -4917,7 +4917,7 @@ window.TIMELINE = {
       context: "Spekulasi gagal atas saham tembaga memicu rush ke bank dan trust di New York. Amerika belum punya bank sentral, sehingga bankir J. P. Morgan mengumpulkan para bankir di perpustakaannya dan tak membiarkan mereka pulang sebelum sepakat menalangi lembaga yang goyah.",
       facts: [
         "Bursa New York turun hampir 50 persen dari puncaknya setahun sebelumnya.",
-        "Morgan juga mengatur pembelian Tennessee Coal & Iron oleh US Steel untuk menyelamatkan sebuah pialang.",
+        "Morgan juga mengatur pembelian Tennessee Coal & Iron oleh US Steel untuk menyelamatkan sebuah broker.",
         "Krisis ini meyakinkan Kongres bahwa negara tak bisa bergantung pada satu bankir."
       ],
       effects: [
@@ -4938,7 +4938,7 @@ window.TIMELINE = {
     {
       title: "Inggris keluar dari standar emas", region: "eropa", field: "ekonomi",
       date: "1931-09-21", sources: ["https://en.wikipedia.org/wiki/Gold_standard"],
-      context: "Depresi Besar dan krisis bank di Austria dan Jerman memicu pelarian modal dari London. Setelah cadangan emasnya terkuras, Inggris berhenti menukar pound dengan emas. Pound melemah sekitar seperempat, dan ekspornya pulih lebih cepat daripada negara yang bertahan di emas.",
+      context: "Great Depression dan krisis bank di Austria dan Jerman memicu pelarian modal dari London. Setelah cadangan emasnya terkuras, Inggris berhenti menukar pound dengan emas. Pound melemah sekitar seperempat, dan ekspornya pulih lebih cepat daripada negara yang bertahan di emas.",
       facts: [
         "Dipicu runtuhnya bank Creditanstalt di Wina pada Mei 1931.",
         "Puluhan negara mengikuti dalam beberapa bulan.",
@@ -5464,7 +5464,7 @@ window.TIMELINE = {
       ],
       effects: [
         ["Bank of England didirikan", "Swedia menunjukkan uang kertas bank bisa jalan asal jumlahnya dijaga; Inggris membangun bank serupa tiga dekade kemudian."],
-        ["Gelembung Mississippi John Law pecah", "Pelajaran Stockholm, uang kertas yang dicetak berlebihan pasti runtuh, terulang dalam skala jauh lebih besar di Prancis."]
+        ["Mississippi Bubble John Law pecah", "Pelajaran Stockholm, uang kertas yang dicetak berlebihan pasti runtuh, terulang dalam skala jauh lebih besar di Prancis."]
       ]
     },
     {
@@ -5606,7 +5606,7 @@ window.TIMELINE = {
     {
       title: "Roosevelt melarang warga menyimpan emas", region: "amerika", field: "politik",
       date: "1933-04-05", sources: ["https://en.wikipedia.org/wiki/Executive_Order_6102", "https://en.wikipedia.org/wiki/Gold_Reserve_Act"],
-      context: "Di tengah Depresi Besar, bank-bank ambruk dan orang menimbun emas. Presiden Franklin Roosevelt memerintahkan warga menyerahkan emas ke pemerintah dengan harga 20,67 dolar per ons. Setahun kemudian harga emas dinaikkan menjadi 35 dolar, artinya dolar didevaluasi sekitar 41 persen.",
+      context: "Di tengah Great Depression, bank-bank ambruk dan orang menimbun emas. Presiden Franklin Roosevelt memerintahkan warga menyerahkan emas ke pemerintah dengan harga 20,67 dolar per ons. Setahun kemudian harga emas dinaikkan menjadi 35 dolar, artinya dolar didevaluasi sekitar 41 persen.",
       facts: [
         "Larangan memiliki emas batangan bagi warga Amerika berlaku sampai 1974.",
         "Emas yang terkumpul disimpan di Fort Knox, yang dibangun pada 1936.",
@@ -5908,7 +5908,7 @@ window.TIMELINE = {
       date: "2015-01-15", sources: ["https://en.wikipedia.org/wiki/Swiss_franc"],
       context: "Franc Swiss dianggap tempat berlindung saat krisis, sehingga terlalu kuat dan menyusahkan eksportir Swiss. Sejak 2011 bank sentral Swiss menahan franc di 1,20 per euro. Pada 15 Januari 2015 batas itu dicabut mendadak, dan franc melonjak sekitar 30 persen dalam hitungan menit.",
       facts: [
-        "Beberapa pialang valuta asing langsung bangkrut.",
+        "Beberapa broker valas langsung bangkrut.",
         "Bank sentral Swiss sudah membeli euro dalam jumlah raksasa untuk mempertahankan batas itu.",
         "Pelajarannya: patokan kurs bisa dicabut kapan saja, dan janji bank sentral ada batasnya."
       ]
@@ -6035,7 +6035,7 @@ window.TIMELINE = {
       date: "2022-05-09", sources: ["https://en.wikipedia.org/wiki/Terra_(blockchain)", "https://en.wikipedia.org/wiki/Do_Kwon"],
       context: "UST adalah stablecoin 'algoritmik': nilainya dijaga satu dolar bukan dengan cadangan dolar, tapi lewat pertukaran dengan token LUNA. Saat UST lepas dari satu dolar, penjualan panik menghancurkan keduanya dalam beberapa hari.",
       facts: [
-        "Platform Anchor menjanjikan imbal hasil sekitar 20 persen untuk simpanan UST, terlalu bagus untuk masuk akal.",
+        "Platform Anchor menjanjikan yield sekitar 20 persen untuk simpanan UST, terlalu bagus untuk masuk akal.",
         "Puluhan miliar dolar nilai pasar lenyap dalam sekitar seminggu.",
         "Pendirinya, Do Kwon, ditangkap di Montenegro pada 2023 dan mengaku bersalah di pengadilan Amerika pada 2025."
       ],
@@ -6084,7 +6084,7 @@ window.TIMELINE = {
       facts: [
         "Yen sempat melemah ke sekitar 161 per dolar pada Juli 2024, terlemah sejak 1986.",
         "Kenaikan bunga berikutnya akhir Juli memicu penjualan besar; indeks Nikkei anjlok 12,4 persen pada 5 Agustus 2024.",
-        "Guncangan itu ikut menggoyang pasar saham dan mata uang Asia, termasuk rupiah."
+        "Guncangan itu ikut menggoyang stock market dan mata uang Asia, termasuk rupiah."
       ]
     },
     {
@@ -6215,7 +6215,7 @@ window.TIMELINE = {
       title: "Keynes menerbitkan The General Theory", region: "eropa", field: "ekonomi",
       date: "1936-02-04", sources: ["https://en.wikipedia.org/wiki/The_General_Theory_of_Employment,_Interest_and_Money"],
       who: ["John Maynard Keynes"],
-      context: "Di tengah Depresi Besar, ekonom lama berkata pasar akan pulih sendiri. Keynes menjawab: saat semua orang berhenti belanja, pengangguran bisa bertahan lama, dan pemerintah harus menambal dengan belanja sendiri meski harus berutang.",
+      context: "Di tengah Great Depression, ekonom lama berkata pasar akan pulih sendiri. Keynes menjawab: saat semua orang berhenti belanja, pengangguran bisa bertahan lama, dan pemerintah harus menambal dengan belanja sendiri meski harus berutang.",
       facts: [
         "Melahirkan cabang ilmu makroekonomi modern.",
         "Kalimat terkenalnya: 'Dalam jangka panjang, kita semua mati' berasal dari buku lain (1923), tapi menggambarkan sikapnya.",
@@ -6363,17 +6363,17 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bogle meluncurkan reksa dana indeks pertama", region: "amerika", field: "ekonomi",
+      title: "Bogle meluncurkan index fund pertama", region: "amerika", field: "ekonomi",
       date: "1976-08-31", sources: ["https://en.wikipedia.org/wiki/Vanguard_500_Index_Fund", "https://en.wikipedia.org/wiki/John_C._Bogle"],
       who: ["John Bogle"],
       context: "Vanguard menawarkan reksa dana yang membeli seluruh saham dalam indeks S&P 500, tanpa memilih-milih, dengan biaya sangat rendah. Para pesaing mengejeknya sebagai 'kebodohan Bogle' dan 'tidak Amerika'.",
       facts: [
         "Penawaran pertamanya hanya mengumpulkan sekitar 11 juta dolar dari target 150 juta.",
-        "Kini reksa dana indeks dan ETF mengelola puluhan triliun dolar dan menguasai lebih dari separuh dana saham di Amerika.",
+        "Kini index fund dan ETF mengelola puluhan triliun dolar dan menguasai lebih dari separuh dana saham di Amerika.",
         "Biaya rendah membuat jutaan penabung biasa menyimpan lebih banyak hasil investasinya."
       ],
       effects: [
-        ["Buffett memenangi taruhan melawan hedge fund", "Buffett bertaruh bahwa reksa dana indeks murah ala Bogle akan mengalahkan hedge fund mahal."]
+        ["Buffett memenangi taruhan melawan hedge fund", "Buffett bertaruh bahwa index fund murah ala Bogle akan mengalahkan hedge fund mahal."]
       ]
     },
     {
@@ -6392,7 +6392,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Templeton merekrut Mark Mobius untuk pasar berkembang", region: "asia", field: "ekonomi",
+      title: "Templeton merekrut Mark Mobius untuk emerging market", region: "asia", field: "ekonomi",
       date: "1987-02", sources: ["https://en.wikipedia.org/wiki/Mark_Mobius"],
       who: ["John Templeton", "Mark Mobius"],
       context: "John Templeton menunjuk Mark Mobius untuk mengelola salah satu dana pertama yang khusus membeli saham di negara berkembang. Saat itu banyak bursa di Asia, termasuk Jakarta, baru mulai dibuka untuk investor asing.",
@@ -6402,7 +6402,7 @@ window.TIMELINE = {
         "Indonesia membuka bursanya untuk pembelian saham oleh asing lewat deregulasi pasar modal 1987–1989."
       ],
       effects: [
-        ["Krisis Asia dimulai di Thailand", "Dana pasar berkembang seperti milik Mobius ikut membawa uang deras ke Asia Tenggara pada awal 1990-an, dan uang itu kabur saat krisis."]
+        ["Krisis Asia dimulai di Thailand", "Dana emerging market seperti milik Mobius ikut membawa uang deras ke Asia Tenggara pada awal 1990-an, dan uang itu kabur saat krisis."]
       ]
     },
     {
@@ -6475,14 +6475,14 @@ window.TIMELINE = {
       title: "Howard Marks menulis memo bubble.com", region: "amerika", field: "ekonomi",
       date: "2000-01-02", sources: ["https://en.wikipedia.org/wiki/Howard_Marks_(investor)", "https://www.oaktreecapital.com/insights/memo/bubble-com"],
       who: ["Howard Marks"],
-      context: "Di puncak demam saham internet, Howard Marks mengirim memo kepada nasabah Oaktree yang menyamakan keadaan itu dengan gelembung-gelembung dalam sejarah: semua orang yakin 'kali ini berbeda'.",
+      context: "Di puncak demam saham internet, Howard Marks mengirim memo kepada nasabah Oaktree yang menyamakan keadaan itu dengan bubble-bubble dalam sejarah: semua orang yakin 'kali ini berbeda'.",
       facts: [
         "Memonya dikirim tepat di awal tahun 2000.",
-        "Ia menunjuk tanda-tanda gelembung: harga tanpa laba, pemula yang kaya mendadak, dan rasa takut ketinggalan.",
+        "Ia menunjuk tanda-tanda bubble: harga tanpa laba, pemula yang kaya mendadak, dan rasa takut ketinggalan.",
         "Memo ini membuat Marks terkenal di luar kalangan nasabahnya."
       ],
       effects: [
-        ["Gelembung dot-com pecah", "Dua bulan kemudian, peringatan Marks terbukti."]
+        ["Dot-com bubble pecah", "Dua bulan kemudian, peringatan Marks terbukti."]
       ]
     },
     {
@@ -6539,18 +6539,18 @@ window.TIMELINE = {
       title: "Buffett memenangi taruhan melawan hedge fund", region: "amerika", field: "ekonomi",
       date: "2017-12-31", note: "taruhan berjalan 2008–2017", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett"],
       who: ["Warren Buffett", "John Bogle"],
-      context: "Pada 2008 Buffett bertaruh 1 juta dolar bahwa reksa dana indeks S&P 500 berbiaya murah akan mengalahkan kumpulan hedge fund pilihan pengelola Protégé Partners selama 10 tahun. Indeks naik sekitar 126 persen; rata-rata hedge fund pilihan itu hanya sekitar 36 persen.",
+      context: "Pada 2008 Buffett bertaruh 1 juta dolar bahwa index fund S&P 500 berbiaya murah akan mengalahkan kumpulan hedge fund pilihan pengelola Protégé Partners selama 10 tahun. Indeks naik sekitar 126 persen; rata-rata hedge fund pilihan itu hanya sekitar 36 persen.",
       facts: [
         "Hadiahnya diberikan ke yayasan amal Girls Inc. di Omaha.",
         "Protégé mengakui kalah sebelum masa taruhan berakhir.",
-        "Buffett meminta agar sebagian besar warisan untuk istrinya ditanam di reksa dana indeks."
+        "Buffett meminta agar sebagian besar warisan untuk istrinya ditanam di index fund."
       ]
     },
     {
       title: "Berkshire membeli saham lima perusahaan dagang Jepang", region: "asia", field: "ekonomi",
       date: "2020-08-30", sources: ["https://en.wikipedia.org/wiki/Berkshire_Hathaway"],
       who: ["Warren Buffett"],
-      context: "Tepat di ulang tahun ke-90, Buffett mengumumkan Berkshire membeli sekitar 5 persen saham Itochu, Marubeni, Mitsubishi, Mitsui, dan Sumitomo. Tiga puluh tahun setelah gelembung Jepang pecah, saham-saham itu murah dan membayar dividen bagus.",
+      context: "Tepat di ulang tahun ke-90, Buffett mengumumkan Berkshire membeli sekitar 5 persen saham Itochu, Marubeni, Mitsubishi, Mitsui, dan Sumitomo. Tiga puluh tahun setelah bubble Jepang pecah, saham-saham itu murah dan membayar dividen bagus.",
       facts: [
         "Berkshire membiayainya dengan menerbitkan obligasi dalam yen berbunga sangat rendah.",
         "Kepemilikannya kemudian dinaikkan mendekati 10 persen.",
@@ -6803,7 +6803,7 @@ window.TIMELINE = {
     {
       title: "Panik 1825 di London", region: "eropa", field: "ekonomi",
       date: "1825-12", sources: ["https://en.wikipedia.org/wiki/Panic_of_1825"],
-      context: "Gelembung investasi di tambang dan obligasi negara-negara baru Amerika Latin pecah. Dua belas bank di Inggris tutup, dan Bank of England nyaris kehabisan emas sampai Banque de France mengirim bantuan.",
+      context: "Bubble investasi di tambang dan obligasi negara-negara baru Amerika Latin pecah. Dua belas bank di Inggris tutup, dan Bank of England nyaris kehabisan emas sampai Banque de France mengirim bantuan.",
       facts: [
         "Disebut krisis ekonomi modern pertama yang bukan akibat perang atau bencana.",
         "Salah satu negara yang obligasinya laku dijual, Poyais, ternyata fiktif, karangan penipu Gregor MacGregor.",
@@ -6912,7 +6912,7 @@ window.TIMELINE = {
       context: "Ekonom London School of Economics Lionel Robbins menulis bahwa ekonomi adalah ilmu yang mempelajari perilaku manusia dalam menghadapi tujuan yang banyak dengan sarana yang langka dan bisa dipakai untuk berbagai keperluan. Definisi ini menjadikan kelangkaan dan pilihan sebagai inti ilmu ekonomi.",
       facts: [
         "Inti definisinya: keinginan tidak terbatas, sumber daya terbatas, jadi orang harus memilih.",
-        "Setiap pilihan punya biaya peluang: hal terbaik yang dilepas karena memilih yang lain.",
+        "Setiap pilihan punya opportunity cost: hal terbaik yang dilepas karena memilih yang lain.",
         "Sampai sekarang definisi ini yang paling sering muncul di halaman pertama buku pelajaran ekonomi."
       ]
     },
@@ -6941,7 +6941,7 @@ window.TIMELINE = {
     {
       title: "Ricardo menjelaskan keunggulan komparatif", region: "eropa", field: "ekonomi",
       date: "1817-04-19", sources: ["https://en.wikipedia.org/wiki/On_the_Principles_of_Political_Economy_and_Taxation", "https://en.wikipedia.org/wiki/Comparative_advantage"],
-      context: "David Ricardo, pialang saham London yang jadi ekonom, menunjukkan sesuatu yang tidak terduga: dua negara tetap sama-sama untung berdagang walaupun salah satunya lebih jago membuat semua barang. Kuncinya, masing-masing fokus pada barang yang paling efisien ia buat dibanding barang lain.",
+      context: "David Ricardo, stockbroker London yang jadi ekonom, menunjukkan sesuatu yang tidak terduga: dua negara tetap sama-sama untung berdagang walaupun salah satunya lebih jago membuat semua barang. Kuncinya, masing-masing fokus pada barang yang paling efisien ia buat dibanding barang lain.",
       facts: [
         "Bukunya, On the Principles of Political Economy and Taxation, pertama terbit 19 April 1817.",
         "Contohnya terkenal: Inggris membuat kain, Portugal membuat anggur, lalu keduanya saling tukar.",
@@ -6965,14 +6965,14 @@ window.TIMELINE = {
       facts: [
         "Air berlimpah, jadi segelas air tambahan nyaris tak berguna. Berlian langka, jadi satu butir tambahan sangat dihargai.",
         "Léon Walras di Swiss sampai ke gagasan serupa beberapa tahun kemudian.",
-        "Buku Menger tahun 1871 dianggap awal Mazhab Austria. Sejak saat ini ilmu ekonomi makin banyak memakai matematika."
+        "Buku Menger tahun 1871 dianggap awal Austrian School. Sejak saat ini ilmu ekonomi makin banyak memakai matematika."
       ],
       effects: [["Alfred Marshall menerbitkan Principles of Economics", "Marshall menggabungkan pikiran marginal dengan biaya produksi menjadi grafik permintaan dan penawaran."]]
     },
     {
       title: "Hayek menerbitkan The Road to Serfdom", region: "eropa", field: "ekonomi",
       date: "1944-03", sources: ["https://en.wikipedia.org/wiki/The_Road_to_Serfdom", "https://en.wikipedia.org/wiki/Austrian_school_of_economics"],
-      context: "Di tengah Perang Dunia II, banyak negara mengatur ekonominya dari pusat. Friedrich Hayek, ekonom Mazhab Austria, memperingatkan: perencanaan ekonomi oleh negara, sebaik apa pun niatnya, pelan-pelan mengikis kebebasan warganya.",
+      context: "Di tengah Perang Dunia II, banyak negara mengatur ekonominya dari pusat. Friedrich Hayek, ekonom Austrian School, memperingatkan: perencanaan ekonomi oleh negara, sebaik apa pun niatnya, pelan-pelan mengikis kebebasan warganya.",
       facts: [
         "Terbit di Inggris oleh Routledge pada Maret 1944 dan langsung laris, padahal kertas sedang dijatah karena perang.",
         "Hayek berbagi Hadiah Nobel Ekonomi 1974 dengan Gunnar Myrdal, yang pandangannya justru berseberangan.",
@@ -6982,7 +6982,7 @@ window.TIMELINE = {
     {
       title: "Friedman dan Schwartz menerbitkan A Monetary History", region: "amerika", field: "ekonomi",
       date: "1963", sources: ["https://en.wikipedia.org/wiki/A_Monetary_History_of_the_United_States", "https://en.wikipedia.org/wiki/Monetarism"],
-      context: "Milton Friedman dan Anna Schwartz meneliti data uang Amerika dari 1867 sampai 1960. Kesimpulan mereka: Depresi Besar jadi parah karena bank sentral membiarkan jumlah uang menyusut, dan inflasi selalu soal terlalu banyak uang yang dicetak.",
+      context: "Milton Friedman dan Anna Schwartz meneliti data uang Amerika dari 1867 sampai 1960. Kesimpulan mereka: Great Depression jadi parah karena bank sentral membiarkan jumlah uang menyusut, dan inflasi selalu soal terlalu banyak uang yang dicetak.",
       facts: [
         "Kalimat paling terkenal aliran ini: inflasi selalu dan di mana pun adalah fenomena moneter.",
         "Mereka mulai menulis akhir 1940-an, lalu terbit lewat Princeton University Press tahun 1963.",
@@ -6997,13 +6997,13 @@ window.TIMELINE = {
       facts: [
         "Rasa sakit kehilangan Rp100 ribu terasa lebih besar daripada senangnya mendapat Rp100 ribu. Ini disebut loss aversion.",
         "Kahneman meraih Nobel Ekonomi 2002. Tversky sudah wafat sehingga tidak bisa ikut menerima.",
-        "Dari sini lahir ekonomi perilaku. Richard Thaler, penulis Nudge, meraih Nobel 2017."
+        "Dari sini lahir behavioral economics. Richard Thaler, penulis Nudge, meraih Nobel 2017."
       ]
     },
     {
       title: "Reagan memangkas pajak besar-besaran", region: "amerika", field: "ekonomi",
       date: "1981-08-13", sources: ["https://en.wikipedia.org/wiki/Economic_Recovery_Tax_Act_of_1981", "https://en.wikipedia.org/wiki/Supply-side_economics"],
-      context: "Setelah satu dekade inflasi dan ekonomi lesu, Presiden Reagan mencoba resep ekonomi sisi penawaran: turunkan pajak supaya orang dan perusahaan lebih semangat bekerja dan berinvestasi. Pendukungnya berharap penerimaan pajak tidak turun karena ekonomi tumbuh lebih cepat.",
+      context: "Setelah satu dekade inflasi dan ekonomi lesu, Presiden Reagan mencoba resep supply-side economics: turunkan pajak supaya orang dan perusahaan lebih semangat bekerja dan berinvestasi. Pendukungnya berharap penerimaan pajak tidak turun karena ekonomi tumbuh lebih cepat.",
       facts: [
         "Tarif pajak penghasilan tertinggi turun dari 70 persen menjadi 50 persen, yang terendah dari 14 menjadi 11 persen.",
         "Gagasannya bersandar pada kurva Laffer: tarif pajak yang terlalu tinggi bisa justru mengurangi penerimaan negara.",
@@ -7028,7 +7028,7 @@ window.TIMELINE = {
       facts: [
         "Sasaran awal mereka perusahaan keluarga yang didirikan setelah Perang Dunia II dan pendirinya bingung mencari penerus.",
         "Per Maret 2026, KKR mengelola aset sekitar 758 miliar dolar.",
-        "Sekarang KKR juga memberi pinjaman (kredit privat), membeli infrastruktur, properti, dan perusahaan asuransi."
+        "Sekarang KKR juga memberi pinjaman (private credit), membeli infrastruktur, properti, dan perusahaan asuransi."
       ],
       effects: [["KKR mengambil alih RJR Nabisco", "Dua belas tahun kemudian KKR memenangkan pengambilalihan terbesar di zamannya."]]
     },
@@ -7064,9 +7064,9 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "IMF: kredit privat tembus 2 triliun dolar", region: "amerika", field: "ekonomi",
+      title: "IMF: private credit tembus 2 triliun dolar", region: "amerika", field: "ekonomi",
       date: "2024-04", sources: ["https://en.wikipedia.org/wiki/Private_credit"],
-      context: "Setelah krisis 2008, aturan bank diperketat dan bank mengurangi pinjaman berisiko. Celahnya diisi dana kredit privat: pinjaman langsung dari dana investasi ke perusahaan, tanpa lewat bank. IMF memperkirakan pasarnya sudah sedikit di atas 2 triliun dolar dan meminta pengawasan lebih ketat.",
+      context: "Setelah krisis 2008, aturan bank diperketat dan bank mengurangi pinjaman berisiko. Celahnya diisi dana private credit: pinjaman langsung dari dana investasi ke perusahaan, tanpa lewat bank. IMF memperkirakan pasarnya sudah sedikit di atas 2 triliun dolar dan meminta pengawasan lebih ketat.",
       facts: [
         "Perkiraan ukurannya berbeda-beda: IMF menyebut sedikit di atas 2 triliun dolar, JPMorgan menyebut lebih besar.",
         "Tahun 2024 dana utang privat membiayai 77 persen pinjaman leveraged buyout di dunia.",
@@ -7113,14 +7113,14 @@ window.TIMELINE = {
         "Reksa dana terbuka pertama yang unitnya bisa dijual kembali kapan saja lahir di Amerika tahun 1924: Massachusetts Investors Trust.",
         "Di Indonesia, reksa dana sekarang bisa dibeli mulai puluhan ribu rupiah lewat aplikasi."
       ],
-      effects: [["Bogle meluncurkan reksa dana indeks pertama", "Dua abad kemudian, ide patungan ini dibuat semurah mungkin: beli semua saham di indeks."]]
+      effects: [["Bogle meluncurkan index fund pertama", "Dua abad kemudian, ide patungan ini dibuat semurah mungkin: beli semua saham di indeks."]]
     },
     {
       title: "Kesepakatan Buttonwood, cikal bakal Bursa New York", region: "amerika", field: "ekonomi",
       date: "1792-05-17", sources: ["https://en.wikipedia.org/wiki/Buttonwood_Agreement"],
-      context: "Dua puluh empat pialang terkemuka New York menandatangani kesepakatan di 68 Wall Street: mereka hanya berdagang di antara mereka sendiri, tanpa juru lelang, dengan komisi minimum yang sama. Kelompok inilah yang kemudian menjadi Bursa Saham New York (NYSE).",
+      context: "Dua puluh empat broker terkemuka New York menandatangani kesepakatan di 68 Wall Street: mereka hanya berdagang di antara mereka sendiri, tanpa juru lelang, dengan komisi minimum yang sama. Kelompok inilah yang kemudian menjadi Bursa Saham New York (NYSE).",
       facts: [
-        "Dinamai Buttonwood karena para pialang biasa berkumpul di bawah pohon buttonwood (sejenis platanus) di Wall Street.",
+        "Dinamai Buttonwood karena para broker biasa berkumpul di bawah pohon buttonwood (sejenis platanus) di Wall Street.",
         "Komisi minimum warisan kesepakatan ini baru dihapus pengawas pasar modal Amerika tahun 1975.",
         "Bursa saham tertua yang modern tetap Amsterdam, yang lahir untuk memperdagangkan saham VOC sejak 1602."
       ]
@@ -7128,10 +7128,10 @@ window.TIMELINE = {
     {
       title: "Goldman Sachs didirikan", region: "amerika", field: "bisnis",
       date: "1869", sources: ["https://en.wikipedia.org/wiki/Goldman_Sachs", "https://en.wikipedia.org/wiki/Commercial_paper"],
-      context: "Marcus Goldman membuka kantor satu ruangan di basement di New York. Firmanya merintis pemakaian commercial paper: surat utang jangka pendek yang membantu pengusaha mendapat uang cepat. Commercial paper adalah salah satu isi utama pasar uang.",
+      context: "Marcus Goldman membuka kantor satu ruangan di basement di New York. Firmanya merintis pemakaian commercial paper: surat utang jangka pendek yang membantu pengusaha mendapat uang cepat. Commercial paper adalah salah satu isi utama money market.",
       facts: [
         "Goldman Sachs dikenal sebagai perintis pemakaian commercial paper untuk para pengusaha.",
-        "Pasar uang adalah tempat pinjam-meminjam jangka pendek, biasanya kurang dari setahun.",
+        "Money market adalah tempat pinjam-meminjam jangka pendek, biasanya kurang dari setahun.",
         "Goldman Sachs kemudian menjadi salah satu bank investasi terbesar di dunia."
       ]
     },
@@ -7150,17 +7150,17 @@ window.TIMELINE = {
     {
       title: "Indeks Dow Jones pertama diterbitkan", region: "amerika", field: "ekonomi",
       date: "1896-05-26", sources: ["https://en.wikipedia.org/wiki/Dow_Jones_Industrial_Average"],
-      context: "Wartawan Charles Dow ingin satu angka yang menggambarkan naik-turunnya pasar saham. Ia merata-ratakan harga 12 saham perusahaan industri besar. Lahirlah indeks saham: satu angka untuk membaca suasana seluruh bursa.",
+      context: "Wartawan Charles Dow ingin satu angka yang menggambarkan naik-turunnya stock market. Ia merata-ratakan harga 12 saham perusahaan industri besar. Lahirlah indeks saham: satu angka untuk membaca suasana seluruh bursa.",
       facts: [
         "Nilai awalnya sekitar 40.",
         "Di Indonesia, indeks yang paling sering disebut adalah IHSG (Indeks Harga Saham Gabungan).",
-        "Indeks juga memungkinkan reksa dana indeks: membeli semua saham di dalamnya tanpa memilih-milih."
+        "Indeks juga memungkinkan index fund: membeli semua saham di dalamnya tanpa memilih-milih."
       ]
     },
     {
       title: "Amerika mulai melelang Treasury bills", region: "amerika", field: "ekonomi",
       date: "1929", sources: ["https://en.wikipedia.org/wiki/United_States_Treasury_security"],
-      context: "Pemerintah Amerika meniru Inggris: surat utang jangka pendek negara (Treasury bills) dijual lewat lelang kepada penawar harga tertinggi. T-bill menjadi alat pasar uang paling aman di dunia, tempat bank, perusahaan, dan dana pasar uang menyimpan uang untuk beberapa minggu atau bulan.",
+      context: "Pemerintah Amerika meniru Inggris: surat utang jangka pendek negara (Treasury bills) dijual lewat lelang kepada penawar harga tertinggi. T-bill menjadi alat money market paling aman di dunia, tempat bank, perusahaan, dan dana money market menyimpan uang untuk beberapa minggu atau bulan.",
       facts: [
         "T-bill tidak membayar bunga. Ia dijual di bawah nilai nominal, dan selisihnya adalah keuntungan pembeli.",
         "Jangka waktunya pendek, paling lama sekitar satu tahun.",
@@ -7168,13 +7168,13 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "ARD, firma modal ventura pertama, berdiri", region: "amerika", field: "bisnis",
+      title: "ARD, firma venture capital pertama, berdiri", region: "amerika", field: "bisnis",
       date: "1946", sources: ["https://en.wikipedia.org/wiki/American_Research_and_Development_Corporation", "https://en.wikipedia.org/wiki/Venture_capital"],
-      context: "Profesor Harvard Georges Doriot memimpin American Research and Development Corporation di Boston, firma yang sengaja menanam uang di perusahaan baru yang berisiko tinggi. Inilah lahirnya modal ventura (venture capital) modern.",
+      context: "Profesor Harvard Georges Doriot memimpin American Research and Development Corporation di Boston, firma yang sengaja menanam uang di perusahaan baru yang berisiko tinggi. Inilah lahirnya venture capital (venture capital) modern.",
       facts: [
-        "Tahun 1957 ARD menanam 70 ribu dolar di Digital Equipment Corporation (DEC). Nilainya kemudian melonjak berlipat-lipat dan menjadi kisah sukses modal ventura pertama.",
+        "Tahun 1957 ARD menanam 70 ribu dolar di Digital Equipment Corporation (DEC). Nilainya kemudian melonjak berlipat-lipat dan menjadi kisah sukses venture capital pertama.",
         "Murid-murid Doriot ikut mendanai Fairchild Semiconductor dan Intel, cikal bakal Silicon Valley.",
-        "Modal ventura bertaruh pada banyak startup sekaligus: sebagian besar gagal, tapi satu yang sukses besar bisa menutup semuanya."
+        "Venture capital bertaruh pada banyak startup sekaligus: sebagian besar gagal, tapi satu yang sukses besar bisa menutup semuanya."
       ]
     },
     {
@@ -7182,8 +7182,8 @@ window.TIMELINE = {
       date: "1949", sources: ["https://en.wikipedia.org/wiki/Alfred_Winslow_Jones", "https://en.wikipedia.org/wiki/Hedge_fund"],
       context: "Wartawan dan sosiolog Alfred Winslow Jones membuat dana yang membeli saham yang ia anggap bagus sekaligus menjual kosong saham yang ia anggap jelek. Kalau pasar jatuh, kerugian di satu sisi ditutup untung di sisi lain. Ia menyebutnya hedged fund, dana yang dilindungi.",
       facts: [
-        "Strategi beli dan jual kosong sekaligus ini disebut long-short.",
-        "Jones memungut biaya kelola 2 persen dan 20 persen dari keuntungan. Skema 2 dan 20 ini kemudian ditiru hampir semua hedge fund.",
+        "Strategi beli dan short selling sekaligus ini disebut long-short.",
+        "Jones memungut biaya kelola 2 persen dan 20 persen dari keuntungan. Skema 2 and 20 ini kemudian ditiru hampir semua hedge fund.",
         "Hedge fund hanya boleh menerima investor kaya dan lembaga, sehingga aturannya lebih longgar daripada reksa dana."
       ],
       effects: [["Soros dan Rogers mendirikan Quantum Fund", "Generasi berikutnya membawa hedge fund ke taruhan besar di mata uang dan negara."]]
@@ -7191,7 +7191,7 @@ window.TIMELINE = {
     {
       title: "Reserve Fund, reksa dana pasar uang pertama", region: "amerika", field: "ekonomi",
       date: "1971", sources: ["https://en.wikipedia.org/wiki/Money_market_fund"],
-      context: "Saat itu aturan Amerika (Regulation Q) membatasi bunga rekening bank, sementara bunga surat utang jangka pendek bisa lebih tinggi. Bruce Bent dan Henry Brown membuat Reserve Fund: uang banyak orang dikumpulkan lalu ditaruh di pasar uang, sehingga orang biasa ikut menikmati bunganya.",
+      context: "Saat itu aturan Amerika (Regulation Q) membatasi bunga rekening bank, sementara bunga surat utang jangka pendek bisa lebih tinggi. Bruce Bent dan Henry Brown membuat Reserve Fund: uang banyak orang dikumpulkan lalu ditaruh di money market, sehingga orang biasa ikut menikmati bunganya.",
       facts: [
         "Reksa dana pasar uang menaruh uang di T-bill, deposito, dan commercial paper yang jatuh temponya pendek.",
         "Nilainya dijaga tetap 1 dolar per unit, sehingga terasa seaman tabungan, padahal tidak dijamin.",
@@ -7204,7 +7204,7 @@ window.TIMELINE = {
       date: "1978", sources: ["https://en.wikipedia.org/wiki/Angel_investor"],
       context: "Profesor William Wetzel dari University of New Hampshire meneliti dari mana pengusaha mendapat modal awal. Ia memakai kata angel, istilah dari dunia teater Broadway untuk orang kaya yang mendanai pertunjukan yang nyaris tutup, untuk orang kaya yang menanam uang pribadinya di usaha rintisan.",
       facts: [
-        "Angel investor memakai uangnya sendiri, beda dengan modal ventura yang mengelola uang orang lain.",
+        "Angel investor memakai uangnya sendiri, beda dengan venture capital yang mengelola uang orang lain.",
         "Biasanya angel masuk paling awal, saat usahanya baru berupa ide dan tim kecil.",
         "Imbalannya saham dengan harga murah. Risikonya: kebanyakan startup gagal dan uangnya hilang."
       ]
@@ -7216,7 +7216,7 @@ window.TIMELINE = {
       facts: [
         "Milken pernah dibayar 295 juta dolar setahun, gaji karyawan tertinggi di zaman modern saat itu.",
         "Junk bond adalah obligasi dengan peringkat kredit rendah: bunganya tinggi karena risiko gagal bayarnya juga tinggi.",
-        "Sekarang namanya lebih halus: obligasi imbal hasil tinggi (high yield)."
+        "Sekarang namanya lebih halus: obligasi high yield (high yield)."
       ]
     },
     {
@@ -7226,7 +7226,7 @@ window.TIMELINE = {
       facts: [
         "Contoh klasik angel investor: orang yang sudah sukses menanam uang pribadinya di startup yang baru seumur jagung.",
         "Investasi kecil di tahap paling awal bisa bernilai miliaran dolar kalau startupnya berhasil.",
-        "Setelah angel, Google mendapat dana dari firma modal ventura Sequoia dan Kleiner Perkins tahun 1999."
+        "Setelah angel, Google mendapat dana dari firma venture capital Sequoia dan Kleiner Perkins tahun 1999."
       ]
     },
     {
@@ -7245,17 +7245,17 @@ window.TIMELINE = {
       context: "Facebook baru berumur beberapa bulan dan masih dijalankan mahasiswa. Peter Thiel, salah satu pendiri PayPal, menanam 500 ribu dolar untuk 10,2 persen saham. Ia menjadi investor luar pertama Facebook.",
       facts: [
         "Valuasi tersirat Facebook saat itu sekitar 5 juta dolar.",
-        "Thiel kemudian mendirikan firma modal ventura Founders Fund.",
+        "Thiel kemudian mendirikan firma venture capital Founders Fund.",
         "Polanya umum di Silicon Valley: pendiri startup yang sukses menjadi angel investor bagi generasi berikutnya."
       ]
     },
     {
       title: "Reserve Primary Fund jatuh di bawah 1 dolar", region: "amerika", field: "ekonomi",
       date: "2008-09-16", sources: ["https://en.wikipedia.org/wiki/Reserve_Primary_Fund", "https://en.wikipedia.org/wiki/Money_market_fund"],
-      context: "Sehari setelah Lehman Brothers bangkrut, dana pasar uang besar milik Reserve, perusahaan yang membuat dana pasar uang pertama, harus mencoret commercial paper Lehman yang dipegangnya. Nilai unitnya turun ke 97 sen, di bawah 1 dolar. Peristiwa ini disebut breaking the buck, dan investor panik menarik uang dari dana pasar uang lain.",
+      context: "Sehari setelah Lehman Brothers bangkrut, dana money market besar milik Reserve, perusahaan yang membuat dana money market pertama, harus mencoret commercial paper Lehman yang dipegangnya. Nilai unitnya turun ke 97 sen, di bawah 1 dolar. Peristiwa ini disebut breaking the buck, dan investor panik menarik uang dari dana money market lain.",
       facts: [
-        "Untuk menghentikan kepanikan, Departemen Keuangan Amerika menjamin dana pasar uang dengan dana sampai 50 miliar dolar.",
-        "Pelajarannya: pasar uang memang risikonya rendah, tapi bukan nol.",
+        "Untuk menghentikan kepanikan, Departemen Keuangan Amerika menjamin dana money market dengan dana sampai 50 miliar dolar.",
+        "Pelajarannya: money market memang risikonya rendah, tapi bukan nol.",
         "Reserve Primary Fund akhirnya dilikuidasi."
       ]
     },
@@ -7274,7 +7274,7 @@ window.TIMELINE = {
       date: "1710", sources: ["https://en.wikipedia.org/wiki/D%C5%8Djima_Rice_Exchange", "https://en.wikipedia.org/wiki/Futures_contract"],
       context: "Di Osaka, para samurai digaji dengan beras, dan pedagang menukarnya dengan uang di pasar Dojima. Sejak sekitar 1710, orang mulai memperdagangkan kupon beras untuk panen yang belum tiba. Inilah salah satu pasar berjangka (futures) pertama di dunia.",
       facts: [
-        "Kontrak berjangka adalah janji membeli atau menjual barang di masa depan dengan harga yang disepakati sekarang.",
+        "Futures adalah janji membeli atau menjual barang di masa depan dengan harga yang disepakati sekarang.",
         "Petani dan pedagang memakainya untuk mengunci harga; spekulan memakainya untuk bertaruh.",
         "Keshogunan kemudian mengakui dan mengatur pasar ini secara resmi."
       ]
@@ -7282,10 +7282,10 @@ window.TIMELINE = {
     {
       title: "Chicago Board of Trade didirikan", region: "amerika", field: "ekonomi",
       date: "1848-04-03", sources: ["https://en.wikipedia.org/wiki/Chicago_Board_of_Trade"],
-      context: "Chicago jadi simpul gandum dari ladang-ladang di barat Amerika. Para pedagang mendirikan Chicago Board of Trade untuk merapikan jual beli hasil panen. Di sinilah kontrak berjangka distandarkan dan diperdagangkan besar-besaran.",
+      context: "Chicago jadi simpul gandum dari ladang-ladang di barat Amerika. Para pedagang mendirikan Chicago Board of Trade untuk merapikan jual beli hasil panen. Di sinilah futures distandarkan dan diperdagangkan besar-besaran.",
       facts: [
-        "CBOT adalah salah satu bursa berjangka dan opsi tertua di dunia.",
-        "Kontrak berjangka melindungi petani dari jatuhnya harga saat panen raya.",
+        "CBOT adalah salah satu bursa futures dan options tertua di dunia.",
+        "Futures melindungi petani dari jatuhnya harga saat panen raya.",
         "Sekarang CBOT menjadi bagian dari CME Group."
       ]
     },
@@ -7322,15 +7322,15 @@ window.TIMELINE = {
       effects: [["Bank Muamalat, bank syariah pertama Indonesia, berdiri", "Gagasan perbankan tanpa bunga menyebar ke negara-negara Muslim, termasuk Indonesia."]]
     },
     {
-      title: "CBOE membuka perdagangan opsi saham", region: "amerika", field: "ekonomi",
+      title: "CBOE membuka perdagangan stock options", region: "amerika", field: "ekonomi",
       date: "1973-04-26", sources: ["https://en.wikipedia.org/wiki/Cboe_Global_Markets", "https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model"],
-      context: "Chicago Board Options Exchange menjadi bursa pertama yang memperdagangkan opsi saham yang seragam. Di tahun yang sama, Fischer Black dan Myron Scholes menerbitkan rumus untuk menghitung harga wajar sebuah opsi.",
+      context: "Chicago Board Options Exchange menjadi bursa pertama yang memperdagangkan stock options yang seragam. Di tahun yang sama, Fischer Black dan Myron Scholes menerbitkan rumus untuk menghitung harga wajar sebuah option.",
       facts: [
-        "Opsi adalah hak, bukan kewajiban, untuk membeli atau menjual saham di harga tertentu sebelum tanggal tertentu.",
-        "Merton dan Scholes meraih Nobel Ekonomi 1997 untuk rumus harga opsi ini. Setahun kemudian, hedge fund tempat mereka bergabung, LTCM, runtuh.",
+        "Option adalah hak, bukan kewajiban, untuk membeli atau menjual saham di harga tertentu sebelum tanggal tertentu.",
+        "Merton dan Scholes meraih Nobel Ekonomi 1997 untuk rumus harga option ini. Setahun kemudian, hedge fund tempat mereka bergabung, LTCM, runtuh.",
         "Hari pertama perdagangannya dipilih untuk merayakan ulang tahun ke-125 Chicago Board of Trade."
       ],
-      effects: [["LTCM runtuh dan diselamatkan 14 bank", "Model harga opsi yang canggih tetap tidak bisa menyelamatkan dana yang memakai utang terlalu besar."]]
+      effects: [["LTCM runtuh dan diselamatkan 14 bank", "Model harga option yang canggih tetap tidak bisa menyelamatkan dana yang memakai utang terlalu besar."]]
     },
     {
       title: "401(k) lahir, pensiun yang ditabung sendiri", region: "amerika", field: "ekonomi",
@@ -7344,7 +7344,7 @@ window.TIMELINE = {
     },
     {
       title: "Bank Muamalat, bank syariah pertama Indonesia, berdiri", region: "indonesia", field: "bisnis",
-      date: "1991-11-01", sources: ["https://en.wikipedia.org/wiki/Bank_Muamalat_Indonesia"],
+      date: "1991-11-01", sources: ["https://en.wikipedia.org/wiki/Bank_Muamalat_Indonesia", "https://id.wikipedia.org/wiki/Bank_Muamalat_Indonesia"],
       context: "Atas prakarsa Majelis Ulama Indonesia dan dukungan pemerintah, Bank Muamalat didirikan sebagai bank syariah pertama di Indonesia. Bank ini mulai beroperasi 1 Mei 1992.",
       facts: [
         "Bank syariah tidak memberi bunga, melainkan bagi hasil, jual beli dengan margin, atau sewa.",
@@ -7356,7 +7356,7 @@ window.TIMELINE = {
     {
       title: "Barings, bank tertua Inggris, runtuh karena satu pedagang", region: "asia", field: "ekonomi",
       date: "1995-02-26", sources: ["https://en.wikipedia.org/wiki/Barings_Bank", "https://en.wikipedia.org/wiki/Nick_Leeson"],
-      context: "Nick Leeson, pedagang muda Barings di Singapura, bertaruh besar-besaran lewat kontrak berjangka indeks saham Jepang dan menyembunyikan kerugiannya. Gempa Kobe membuat pasar Jepang anjlok, dan kerugiannya mencapai 827 juta pound. Barings, bank yang berumur lebih dari dua abad, dinyatakan bangkrut.",
+      context: "Nick Leeson, pedagang muda Barings di Singapura, bertaruh besar-besaran lewat futures indeks saham Jepang dan menyembunyikan kerugiannya. Gempa Kobe membuat pasar Jepang anjlok, dan kerugiannya mencapai 827 juta pound. Barings, bank yang berumur lebih dari dua abad, dinyatakan bangkrut.",
       facts: [
         "Bank Belanda ING membeli Barings seharga 1 pound dan mengambil alih semua utangnya.",
         "Derivatif bisa melipatgandakan kerugian dengan sangat cepat, apalagi tanpa pengawasan.",
@@ -7377,15 +7377,15 @@ window.TIMELINE = {
     {
       title: "Kickstarter diluncurkan", region: "amerika", field: "bisnis",
       date: "2009-04-28", sources: ["https://en.wikipedia.org/wiki/Kickstarter"],
-      context: "Kickstarter memungkinkan siapa saja mengumpulkan dana dari banyak orang untuk sebuah proyek: game, film, alat baru. Pendukung mendapat hadiah atau produknya nanti, bukan saham. Inilah urun dana (crowdfunding) berbasis hadiah.",
+      context: "Kickstarter memungkinkan siapa saja mengumpulkan dana dari banyak orang untuk sebuah proyek: game, film, alat baru. Pendukung mendapat hadiah atau produknya nanti, bukan saham. Inilah crowdfunding (crowdfunding) berbasis hadiah.",
       facts: [
         "Didirikan oleh Perry Chen, Yancey Strickler, dan Charles Adler.",
-        "Urun dana berbasis hadiah berbeda dengan urun dana saham, yang memberi pendukung sebagian kepemilikan usaha.",
+        "Crowdfunding berbasis hadiah berbeda dengan crowdfunding saham, yang memberi pendukung sebagian kepemilikan usaha.",
         "Proyek yang sudah didanai tetap bisa gagal, dan uang pendukung belum tentu kembali."
       ]
     },
     {
-      title: "JOBS Act membuka urun dana saham", region: "amerika", field: "politik",
+      title: "JOBS Act membuka crowdfunding saham", region: "amerika", field: "politik",
       date: "2012-04-05", sources: ["https://en.wikipedia.org/wiki/Jumpstart_Our_Business_Startups_Act", "https://en.wikipedia.org/wiki/Equity_crowdfunding"],
       context: "Presiden Obama menandatangani undang-undang yang, antara lain, mengizinkan perusahaan kecil menjual saham ke banyak orang biasa lewat internet. Sebelumnya, menawarkan saham ke publik wajib lewat proses yang mahal seperti IPO.",
       facts: [
@@ -7396,7 +7396,7 @@ window.TIMELINE = {
     },
     {
       title: "BPJS Ketenagakerjaan beroperasi penuh", region: "indonesia", field: "ekonomi",
-      date: "2015-07-01", sources: ["https://en.wikipedia.org/wiki/BPJS_Ketenagakerjaan"],
+      date: "2015-07-01", sources: ["https://en.wikipedia.org/wiki/BPJS_Ketenagakerjaan", "https://id.wikipedia.org/wiki/BPJS_Ketenagakerjaan"],
       context: "PT Jamsostek, yang mengurus jaminan sosial pekerja sejak 1977, berubah menjadi BPJS Ketenagakerjaan pada 1 Januari 2014, lalu beroperasi penuh mulai 1 Juli 2015. Pekerja dan pemberi kerja membayar iuran untuk jaminan hari tua, pensiun, kecelakaan kerja, dan kematian.",
       facts: [
         "Jaminan Hari Tua (JHT) adalah tabungan yang dicairkan saat pensiun, berhenti bekerja, atau keadaan tertentu.",
@@ -7406,9 +7406,10 @@ window.TIMELINE = {
     },
     {
       title: "OJK mulai mengatur pinjaman P2P", region: "indonesia", field: "ekonomi",
-      date: "2016", sources: ["https://en.wikipedia.org/wiki/Peer-to-peer_lending"],
+      date: "2016", sources: ["https://id.wikipedia.org/wiki/Pinjaman_daring", "https://en.wikipedia.org/wiki/Peer-to-peer_lending"],
       context: "Pinjaman online tumbuh sangat cepat di Indonesia. Otoritas Jasa Keuangan mulai mengatur layanan pinjam-meminjam uang berbasis teknologi, sehingga platform wajib terdaftar dan berizin. Di luar itu, pinjol ilegal tetap marak dengan bunga mencekik dan penagihan kasar.",
       facts: [
+        "Aturan pertamanya POJK Nomor 77/POJK.01/2016 tentang layanan pinjam-meminjam uang berbasis teknologi informasi. Istilah resminya sekarang pinjaman daring (pindar).",
         "Sebelum meminjam atau mendanai, cek apakah platformnya berizin OJK.",
         "Bagi pemberi dana, bunga tinggi P2P datang dengan risiko gagal bayar yang tidak dijamin LPS.",
         "Bagi peminjam, bunga dan denda yang menumpuk bisa membuat utang membengkak cepat."
@@ -7416,7 +7417,7 @@ window.TIMELINE = {
     },
     {
       title: "Bank Syariah Indonesia lahir dari merger", region: "indonesia", field: "bisnis",
-      date: "2021-02-01", sources: ["https://en.wikipedia.org/wiki/Bank_Syariah_Indonesia"],
+      date: "2021-02-01", sources: ["https://en.wikipedia.org/wiki/Bank_Syariah_Indonesia", "https://id.wikipedia.org/wiki/Bank_Syariah_Indonesia"],
       context: "Tiga bank syariah milik BUMN, yaitu BRI Syariah, BNI Syariah, dan Mandiri Syariah, digabung menjadi Bank Syariah Indonesia (BSI). Tujuannya membuat satu bank syariah yang cukup besar untuk bersaing.",
       facts: [
         "Izin merger dari OJK keluar 27 Januari 2021, dengan BRI Syariah sebagai perusahaan yang dipertahankan.",
@@ -7434,13 +7435,13 @@ window.TIMELINE = {
     "Bismarck memperkenalkan pensiun negara": [52.52, 13.405, "Berlin"],
     "Amerika melahirkan REIT, saham properti untuk semua": [38.89, -77.009, "Washington, D.C."],
     "Mit Ghamr, bank syariah modern pertama": [30.717, 31.25, "Mit Ghamr, Mesir"],
-    "CBOE membuka perdagangan opsi saham": [41.877, -87.632, "Chicago"],
+    "CBOE membuka perdagangan stock options": [41.877, -87.632, "Chicago"],
     "401(k) lahir, pensiun yang ditabung sendiri": [38.89, -77.009, "Washington, D.C."],
     "Bank Muamalat, bank syariah pertama Indonesia, berdiri": [-6.208, 106.82, "Jakarta"],
     "Barings, bank tertua Inggris, runtuh karena satu pedagang": [1.283, 103.851, "Singapura"],
     "Zopa, pinjaman P2P pertama": [51.507, -0.128, "London"],
     "Kickstarter diluncurkan": [40.713, -73.99, "New York"],
-    "JOBS Act membuka urun dana saham": [38.897, -77.037, "Gedung Putih, Washington"],
+    "JOBS Act membuka crowdfunding saham": [38.897, -77.037, "Gedung Putih, Washington"],
     "BPJS Ketenagakerjaan beroperasi penuh": [-6.226, 106.81, "Jakarta"],
     "OJK mulai mengatur pinjaman P2P": [-6.181, 106.833, "Jakarta"],
     "Bank Syariah Indonesia lahir dari merger": [-6.2, 106.823, "Jakarta"],
@@ -7453,7 +7454,7 @@ window.TIMELINE = {
     "Standard Oil Trust dibentuk": [41.499, -81.694, "Cleveland"],
     "Indeks Dow Jones pertama diterbitkan": [40.706, -74.011, "New York"],
     "Amerika mulai melelang Treasury bills": [38.898, -77.034, "Washington, D.C."],
-    "ARD, firma modal ventura pertama, berdiri": [42.36, -71.058, "Boston"],
+    "ARD, firma venture capital pertama, berdiri": [42.36, -71.058, "Boston"],
     "Alfred Winslow Jones membuat hedge fund pertama": [40.754, -73.984, "New York"],
     "Reserve Fund, reksa dana pasar uang pertama": [40.752, -73.977, "New York"],
     "Istilah angel investor dipakai untuk pemodal startup": [43.136, -70.934, "University of New Hampshire"],
@@ -7474,7 +7475,7 @@ window.TIMELINE = {
     "Blackstone didirikan": [40.76, -73.973, "New York"],
     "KKR mengambil alih RJR Nabisco": [40.755, -73.976, "New York"],
     "Blackstone melantai di bursa": [40.707, -74.011, "Bursa Saham New York"],
-    "IMF: kredit privat tembus 2 triliun dolar": [38.899, -77.044, "Washington, D.C."],
+    "IMF: private credit tembus 2 triliun dolar": [38.899, -77.044, "Washington, D.C."],
     "Xenophon menulis Oeconomicus": [37.984, 23.728, "Athena"],
     "Aristoteles memisahkan mengurus rumah tangga dari mengejar uang": [37.98, 23.733, "Athena"],
     "Alfred Marshall menerbitkan Principles of Economics": [52.205, 0.119, "Cambridge, Inggris"],
@@ -7551,9 +7552,9 @@ window.TIMELINE = {
     "Berkshire membeli See's Candies": [34.05, -118.24, "Los Angeles"],
     "Soros dan Rogers mendirikan Quantum Fund": [40.706, -74.009, "Wall Street, New York"],
     "Ray Dalio mendirikan Bridgewater": [41.14, -73.36, "Westport, Connecticut"],
-    "Bogle meluncurkan reksa dana indeks pertama": [40.04, -75.52, "Valley Forge, Pennsylvania"],
+    "Bogle meluncurkan index fund pertama": [40.04, -75.52, "Valley Forge, Pennsylvania"],
     "Julian Robertson mendirikan Tiger Management": [40.706, -74.009, "Wall Street, New York"],
-    "Templeton merekrut Mark Mobius untuk pasar berkembang": [1.29, 103.85, "Singapura"],
+    "Templeton merekrut Mark Mobius untuk emerging market": [1.29, 103.85, "Singapura"],
     "Buffett membeli saham Coca-Cola": [33.77, -84.4, "Atlanta"],
     "Druckenmiller bergabung dengan Soros": [40.706, -74.009, "Wall Street, New York"],
     "Black Wednesday: Soros mengalahkan Bank of England": [51.514, -0.088, "Bank of England, London"],
@@ -7672,7 +7673,7 @@ window.TIMELINE = {
     "Galleon Manila mulai berlayar": [14.59, 120.97, "Manila"],
     "Wisselbank Amsterdam didirikan": [52.373, 4.893, "Amsterdam"],
     "Bank of England didirikan": [51.514, -0.088, "London"],
-    "Gelembung Mississippi John Law pecah": [48.866, 2.333, "Paris"],
+    "Mississippi Bubble John Law pecah": [48.866, 2.333, "Paris"],
     "Duit tembaga VOC beredar di Hindia": [-6.13, 106.81, "Batavia"],
     "Kemerdekaan Amerika Serikat": [39.949, -75.15, "Philadelphia"],
     "Dolar Amerika lahir lewat Coinage Act": [39.95, -75.16, "Philadelphia"],
@@ -7878,11 +7879,11 @@ window.TIMELINE = {
     "Tiongkok menyalip Jepang": [39.904, 116.407, "Beijing"],
     "Evergrande gagal bayar": [22.543, 114.058, "Shenzhen"],
     "Javier Milei menang pemilu Argentina": [-34.608, -58.437, "Buenos Aires"],
-    "Gelembung tulip pecah di Belanda": [52.37, 4.9, "Amsterdam"],
-    "Gelembung South Sea pecah": [51.513, -0.088, "London"],
+    "Tulip mania pecah di Belanda": [52.37, 4.9, "Amsterdam"],
+    "South Sea Bubble pecah": [51.513, -0.088, "London"],
     "Adam Smith menerbitkan The Wealth of Nations": [55.953, -3.188, "Edinburgh"],
     "Bank sentral Amerika (The Fed) dibentuk": [38.893, -77.045, "Washington, D.C."],
-    "Crash Wall Street dan awal Depresi Besar": [40.707, -74.011, "Wall Street, New York"],
+    "Crash Wall Street dan awal Great Depression": [40.707, -74.011, "Wall Street, New York"],
     "Malaise melanda Hindia Belanda": [-6.2, 106.816, "Batavia"],
     "New Deal Roosevelt": [38.897, -77.036, "Washington, D.C."],
     "Konferensi Bretton Woods": [44.258, -71.441, "Bretton Woods, New Hampshire"],
@@ -7902,7 +7903,7 @@ window.TIMELINE = {
     "Plaza Accord": [40.764, -73.974, "Hotel Plaza, New York"],
     "Harga minyak anjlok 1986": [24.713, 46.675, "Riyadh"],
     "Black Monday": [40.707, -74.011, "Wall Street, New York"],
-    "Gelembung ekonomi Jepang pecah": [35.681, 139.767, "Tokyo"],
+    "Bubble ekonomi Jepang pecah": [35.681, 139.767, "Tokyo"],
     "Runtuhnya Uni Soviet": [55.752, 37.617, "Moskow"],
     "Black Wednesday dan George Soros": [51.514, -0.089, "Bank of England, London"],
     "WTO berdiri": [46.224, 6.141, "Jenewa"],
@@ -7913,7 +7914,7 @@ window.TIMELINE = {
     "Rusia gagal bayar utang": [55.752, 37.617, "Moskow"],
     "G20 dibentuk": [52.52, 13.405, "Berlin (pertemuan pertama)"],
     "Euro diluncurkan": [50.11, 8.682, "Bank Sentral Eropa, Frankfurt"],
-    "Gelembung dot-com pecah": [40.757, -73.986, "Nasdaq, New York"],
+    "Dot-com bubble pecah": [40.757, -73.986, "Nasdaq, New York"],
     "Tiongkok masuk WTO": [25.285, 51.531, "Doha (KTT WTO)"],
     "Lehman Brothers bangkrut": [40.76, -73.983, "New York"],
     "G20 menjadi KTT kepala negara": [38.897, -77.036, "Washington, D.C."],
@@ -8057,10 +8058,10 @@ window.TIMELINE = {
     ["Warren Buffett", "Greg Abel", "bos", "Dipilih sebagai penerus; CEO Berkshire sejak 1 Januari 2026."],
     ["Warren Buffett", "Lo Kheng Hong", "pengaruh", "Lo Kheng Hong belajar dari surat dan buku Buffett, sampai dijuluki 'Warren Buffett Indonesia'."],
     ["Warren Buffett", "Li Lu", "pengaruh", "Ceramah Buffett di Columbia pada 1993 membuat Li Lu memilih jalan investasi nilai."],
-    ["John Bogle", "Warren Buffett", "pengaruh", "Buffett menyarankan orang biasa membeli reksa dana indeks ala Bogle, dan memujinya di surat tahunan 2017."],
+    ["John Bogle", "Warren Buffett", "pengaruh", "Buffett menyarankan orang biasa membeli index fund ala Bogle, dan memujinya di surat tahunan 2017."],
     ["Walter Morgan", "John Bogle", "bos", "Pendiri Wellington Fund merekrut Bogle setelah membaca skripsinya, lalu menyiapkannya sebagai penerus."],
     ["D. George Sullivan", "Peter Lynch", "bos", "Presiden Fidelity yang golfnya dibawakan Lynch saat jadi caddy; ia membuka jalan Lynch magang di Fidelity (1966)."],
-    ["John Templeton", "Mark Mobius", "bos", "Templeton memilih Mobius pada 1987 untuk memimpin dana pasar berkembang."],
+    ["John Templeton", "Mark Mobius", "bos", "Templeton memilih Mobius pada 1987 untuk memimpin dana emerging market."],
     ["Karl Popper", "George Soros", "guru", "Soros belajar filsafat di bawah Popper di London School of Economics; dari Popper ia meminjam gagasan 'masyarakat terbuka'."],
     ["George Soros", "Jim Rogers", "mitra", "Bersama mendirikan Quantum Fund pada 1970-an."],
     ["George Soros", "Stanley Druckenmiller", "bos", "Druckenmiller mengelola Quantum Fund 1988–2000; Soros mengajarinya berani bertaruh besar saat yakin."],
@@ -8088,10 +8089,10 @@ window.TIMELINE = {
   ],
   lineages: [
     {"title": "Aliran Benjamin Graham", "root": "Benjamin Graham", "desc": "Investasi nilai: hitung nilai sebenarnya, beli jauh di bawahnya. Dari kelas di Columbia lahir investor terkaya abad ke-20."},
-    {"title": "Aliran Soros", "root": "Karl Popper", "desc": "Dari filsafat ke pasar uang: pasar tidak selalu benar, dan saat salahnya besar, taruhannya bisa besar juga."},
+    {"title": "Aliran Soros", "root": "Karl Popper", "desc": "Dari filsafat ke money market: pasar tidak selalu benar, dan saat salahnya besar, taruhannya bisa besar juga."},
     {"title": "Tiger cubs", "root": "Julian Robertson", "desc": "Anak didik Tiger Management yang membuka dana sendiri, dari raksasa teknologi sampai keruntuhan Archegos."},
-    {"title": "Pasar berkembang", "root": "John Templeton", "desc": "Beli saat orang lain pesimis, di negara yang dianggap terlalu berisiko."},
-    {"title": "Reksa dana indeks", "root": "Walter Morgan", "desc": "Dari dana tertua Amerika ke gagasan beli seluruh pasar dengan biaya serendah mungkin."},
+    {"title": "Emerging market", "root": "John Templeton", "desc": "Beli saat orang lain pesimis, di negara yang dianggap terlalu berisiko."},
+    {"title": "Index fund", "root": "Walter Morgan", "desc": "Dari dana tertua Amerika ke gagasan beli seluruh pasar dengan biaya serendah mungkin."},
     {"title": "Rumah Peneleh", "root": "H.O.S. Tjokroaminoto", "desc": "Satu rumah kos di Surabaya melahirkan pemimpin tiga aliran besar: nasionalis, komunis, dan Islam."},
     {"title": "Teknokrat ekonomi", "root": "Sumitro Djojohadikusumo", "desc": "Fakultas Ekonomi UI yang menyiapkan para perancang ekonomi Orde Baru."}
   ],
@@ -8099,7 +8100,7 @@ window.TIMELINE = {
   collections: [
     { title: "Investor legendaris", desc: "Graham, Buffett, Munger, Soros, Templeton, Bogle, Dalio, sampai Lo Kheng Hong: siapa belajar dari siapa, dan bagaimana taruhan mereka bersinggungan dengan krisis.",
       people: ["Jesse Livermore", "John Maynard Keynes", "Benjamin Graham", "Philip Fisher", "John Templeton", "Walter Schloss", "Charlie Munger", "Warren Buffett", "John Bogle", "George Soros", "Jim Rogers", "Julian Robertson", "Mark Mobius", "Jim Simons", "Peter Lynch", "Ray Dalio", "Howard Marks", "Stanley Druckenmiller", "Scott Bessent", "Lo Kheng Hong", "Li Lu", "Michael Burry"],
-      events: ["Jesse Livermore bertaruh turun saat Panik 1907", "Graham dan Dodd menerbitkan Security Analysis", "Keynes menerbitkan The General Theory", "Templeton membeli semua saham di bawah 1 dolar", "The Intelligent Investor terbit", "Buffett belajar dari Graham di Columbia", "Buffett mendirikan Buffett Partnership", "Fisher menerbitkan Common Stocks and Uncommon Profits", "Buffett bertemu Charlie Munger", "Buffett mengambil alih Berkshire Hathaway", "Berkshire membeli See's Candies", "Soros dan Rogers mendirikan Quantum Fund", "Ray Dalio mendirikan Bridgewater", "Bogle meluncurkan reksa dana indeks pertama", "Julian Robertson mendirikan Tiger Management", "Templeton merekrut Mark Mobius untuk pasar berkembang", "Black Monday", "Buffett membeli saham Coca-Cola", "Druckenmiller bergabung dengan Soros", "Black Wednesday: Soros mengalahkan Bank of England", "Mahathir menyalahkan Soros atas krisis", "Lo Kheng Hong memborong saham saat krisis 1998", "Howard Marks menulis memo bubble.com", "Gelembung dot-com pecah", "Tiger Management ditutup", "Michael Burry bertaruh melawan kredit perumahan", "Lehman Brothers bangkrut", "Buffett menanam 5 miliar dolar di Goldman Sachs", "Berkshire membeli saham BYD", "Buffett memenangi taruhan melawan hedge fund", "Berkshire membeli saham lima perusahaan dagang Jepang", "Archegos runtuh", "BYD masuk pasar Indonesia", "Scott Bessent menjadi Menteri Keuangan Amerika", "Ray Dalio diumumkan sebagai penasihat Danantara", "Buffett mengumumkan pensiun sebagai CEO", "Buffett mundur sebagai ketua Berkshire"] },
+      events: ["Jesse Livermore bertaruh turun saat Panik 1907", "Graham dan Dodd menerbitkan Security Analysis", "Keynes menerbitkan The General Theory", "Templeton membeli semua saham di bawah 1 dolar", "The Intelligent Investor terbit", "Buffett belajar dari Graham di Columbia", "Buffett mendirikan Buffett Partnership", "Fisher menerbitkan Common Stocks and Uncommon Profits", "Buffett bertemu Charlie Munger", "Buffett mengambil alih Berkshire Hathaway", "Berkshire membeli See's Candies", "Soros dan Rogers mendirikan Quantum Fund", "Ray Dalio mendirikan Bridgewater", "Bogle meluncurkan index fund pertama", "Julian Robertson mendirikan Tiger Management", "Templeton merekrut Mark Mobius untuk emerging market", "Black Monday", "Buffett membeli saham Coca-Cola", "Druckenmiller bergabung dengan Soros", "Black Wednesday: Soros mengalahkan Bank of England", "Mahathir menyalahkan Soros atas krisis", "Lo Kheng Hong memborong saham saat krisis 1998", "Howard Marks menulis memo bubble.com", "Dot-com bubble pecah", "Tiger Management ditutup", "Michael Burry bertaruh melawan kredit perumahan", "Lehman Brothers bangkrut", "Buffett menanam 5 miliar dolar di Goldman Sachs", "Berkshire membeli saham BYD", "Buffett memenangi taruhan melawan hedge fund", "Berkshire membeli saham lima perusahaan dagang Jepang", "Archegos runtuh", "BYD masuk pasar Indonesia", "Scott Bessent menjadi Menteri Keuangan Amerika", "Ray Dalio diumumkan sebagai penasihat Danantara", "Buffett mengumumkan pensiun sebagai CEO", "Buffett mundur sebagai ketua Berkshire"] },
     { title: "Sejarah rupiah", desc: "Dari koin emas Mataram Kuno, kepeng Tiongkok, dan duit VOC sampai ORI, Gunting Sjafruddin, krisis 1998, rupiah digital, dan Rp18.000.",
       events: ["Koin emas dan perak Mataram Kuno", "Kepeng Tiongkok jadi uang Jawa", "Dirham emas Samudra Pasai", "Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Belanda dan Hindia beralih ke standar emas", "Malaise melanda Hindia Belanda", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "Uang NICA beredar di Jawa", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "ORIDA, uang daerah Republik", "Gunting Sjafruddin", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "Sanering uang 1959", "Rupiah khusus Riau dan Irian Barat", "Redenominasi rupiah 1965", "Devaluasi rupiah 1971", "Devaluasi Kenop 15", "Devaluasi rupiah 1983", "Devaluasi rupiah 1986", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Soeharto melirik currency board", "Bank Indonesia menjadi independen", "Pecahan Rp100.000 pertama diterbitkan", "UU Mata Uang 2011", "Taper tantrum", "Indonesia memulai transaksi mata uang lokal", "QRIS diluncurkan", "Proyek Garuda: rupiah digital", "Bank emas Pegadaian dan BSI diresmikan", "Redenominasi rupiah masuk rencana pemerintah", "Rupiah tembus Rp18.000", "Perry Warjiyo mundur dari Bank Indonesia"] },
     { title: "Mata uang penguasa dunia", desc: "Drakhma, denarius, dinar, florin, real Spanyol, pound, dan dolar: kenapa satu mata uang bisa menguasai dunia, lalu digantikan.",
@@ -8109,7 +8110,7 @@ window.TIMELINE = {
     { title: "Uang digital dan kripto", desc: "Bitcoin, stablecoin, Libra, yuan digital, dan rupiah digital: siapa yang berhak mencetak uang di era internet.",
       events: ["Bitcoin lahir", "Bitcoin dipakai membeli pizza", "Tether (USDT) lahir", "India menarik 86 persen uang tunainya", "Facebook mengumumkan Libra", "QRIS diluncurkan", "Tiongkok menguji yuan digital", "Bahama meluncurkan Sand Dollar", "El Salvador menjadikan bitcoin alat bayar sah", "Terra-LUNA runtuh", "FTX bangkrut", "Proyek Garuda: rupiah digital", "ETF Bitcoin disetujui di Amerika", "UU GENIUS mengatur stablecoin"] },
     { title: "Sejarah uang", desc: "Dari koin pertama di Lydia, uang kertas Tiongkok, perak dunia, bank sentral, standar emas, sampai bitcoin, QRIS, dan emas 4.000 dolar.",
-      events: ["Kerang cowrie dipakai sebagai uang", "Denarius Romawi pertama dicetak", "Dinar emas Abdul Malik", "Koin emas dan perak Mataram Kuno", "Kepeng Tiongkok jadi uang Jawa", "Real Spanyol jadi uang dunia", "Stockholms Banco menerbitkan uang kertas pertama Eropa", "Newton menetapkan harga emas", "Assignat, uang kertas Revolusi Prancis", "Roosevelt melarang warga menyimpan emas", "Mark Jerman lahir dan Blokade Berlin", "Uang kertas dan koin euro beredar", "Tether (USDT) lahir", "Rupiah tembus Rp18.000", "Koin pertama dicetak di Lydia", "Uang kertas jiaozi di Tiongkok", "Kubilai Khan menerbitkan uang kertas chao", "Dinasti Ming berdiri", "Bank Medici didirikan", "Perak Potosí ditemukan", "Galleon Manila mulai berlayar", "Wisselbank Amsterdam didirikan", "Gelembung tulip pecah di Belanda", "Bank of England didirikan", "Gelembung Mississippi John Law pecah", "Gelembung South Sea pecah", "Duit tembaga VOC beredar di Hindia", "Kemerdekaan Amerika Serikat", "Revolusi Prancis", "Dolar Amerika lahir lewat Coinage Act", "Napoleon mendirikan Banque de France", "Inggris menerapkan standar emas", "Javasche Bank didirikan", "Greenback dicetak untuk Perang Saudara Amerika", "Jerman beralih ke standar emas", "Belanda dan Hindia beralih ke standar emas", "Panik 1907 dan J. P. Morgan", "Bank sentral Amerika (The Fed) dibentuk", "Fixing harga emas London dimulai", "Hiperinflasi Jerman", "Inggris keluar dari standar emas", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "Konferensi Bretton Woods", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "Sanering uang 1959", "Redenominasi rupiah 1965", "Nixon menghentikan konversi dolar ke emas", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Volcker menaikkan suku bunga", "Krisis utang Amerika Latin", "Euro diluncurkan", "Bitcoin lahir", "QRIS diluncurkan", "Aset bank sentral Rusia dibekukan", "ETF Bitcoin disetujui di Amerika", "Bank emas Pegadaian dan BSI diresmikan", "UU GENIUS mengatur stablecoin", "Harga emas menembus 4.000 dolar"] },
+      events: ["Kerang cowrie dipakai sebagai uang", "Denarius Romawi pertama dicetak", "Dinar emas Abdul Malik", "Koin emas dan perak Mataram Kuno", "Kepeng Tiongkok jadi uang Jawa", "Real Spanyol jadi uang dunia", "Stockholms Banco menerbitkan uang kertas pertama Eropa", "Newton menetapkan harga emas", "Assignat, uang kertas Revolusi Prancis", "Roosevelt melarang warga menyimpan emas", "Mark Jerman lahir dan Blokade Berlin", "Uang kertas dan koin euro beredar", "Tether (USDT) lahir", "Rupiah tembus Rp18.000", "Koin pertama dicetak di Lydia", "Uang kertas jiaozi di Tiongkok", "Kubilai Khan menerbitkan uang kertas chao", "Dinasti Ming berdiri", "Bank Medici didirikan", "Perak Potosí ditemukan", "Galleon Manila mulai berlayar", "Wisselbank Amsterdam didirikan", "Tulip mania pecah di Belanda", "Bank of England didirikan", "Mississippi Bubble John Law pecah", "South Sea Bubble pecah", "Duit tembaga VOC beredar di Hindia", "Kemerdekaan Amerika Serikat", "Revolusi Prancis", "Dolar Amerika lahir lewat Coinage Act", "Napoleon mendirikan Banque de France", "Inggris menerapkan standar emas", "Javasche Bank didirikan", "Greenback dicetak untuk Perang Saudara Amerika", "Jerman beralih ke standar emas", "Belanda dan Hindia beralih ke standar emas", "Panik 1907 dan J. P. Morgan", "Bank sentral Amerika (The Fed) dibentuk", "Fixing harga emas London dimulai", "Hiperinflasi Jerman", "Inggris keluar dari standar emas", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "Konferensi Bretton Woods", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "Sanering uang 1959", "Redenominasi rupiah 1965", "Nixon menghentikan konversi dolar ke emas", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Volcker menaikkan suku bunga", "Krisis utang Amerika Latin", "Euro diluncurkan", "Bitcoin lahir", "QRIS diluncurkan", "Aset bank sentral Rusia dibekukan", "ETF Bitcoin disetujui di Amerika", "Bank emas Pegadaian dan BSI diresmikan", "UU GENIUS mengatur stablecoin", "Harga emas menembus 4.000 dolar"] },
     { title: "Rothschild, minyak, dan Shell", desc: "Fakta, bukan mitos: dari ghetto Frankfurt, keuangan perang melawan Napoleon, saham Suez, minyak Baku dan Sumatra, sampai kongsi dengan Bakrie.",
       events: ["Mayer Amschel Rothschild menjadi agen istana Hesse", "Kemerdekaan Amerika Serikat", "Nathan Rothschild membiayai pasukan Wellington", "Pertempuran Waterloo", "Inggris menerapkan standar emas", "Mitos Rothschild dan Waterloo lahir", "Terusan Suez dibuka", "Perang Prancis–Prusia", "Inggris membeli saham Terusan Suez dengan pinjaman Rothschild", "Standard Oil didirikan", "Rothschild masuk ke minyak Baku (Bnito)", "Sumur minyak Telaga Said", "Royal Dutch didirikan untuk minyak Sumatra", "Kapal tanker Murex melewati Suez", "Royal Dutch dan Shell bergabung", "Standard Oil dipecah", "Fixing harga emas London dimulai", "Embargo minyak Amerika terhadap Jepang", "Nasionalisasi perusahaan Belanda", "Shell menjual aset Indonesia ke Permina", "Pertamina dibentuk", "Krisis utang Pertamina", "Bakrie dan Rothschild membentuk Bumi plc", "Perseteruan Bakrie–Rothschild di Bumi plc"] },
     { title: "Bank-bank Indonesia", desc: "Dari duit tembaga VOC dan Javasche Bank sampai BLBI, Mandiri, QRIS, bank emas, dan Rp200 triliun di bank BUMN.",
@@ -8122,16 +8123,16 @@ window.TIMELINE = {
       events: ["Perang Aceh", "Pemberontakan PRRI/Permesta", "Operasi Trikora", "Perjanjian New York", "Kontrak Karya Freeport", "Pepera di Papua", "Gas Arun ditemukan", "GAM dideklarasikan", "Operasi Seroja (invasi Timor Timur)", "Soeharto membubarkan IGGI", "Referendum Timor Timur", "Otonomi daerah berlaku", "Tsunami Aceh", "Perjanjian damai Helsinki", "UU Minerba 2009", "Indonesia ambil alih 51% saham Freeport", "Kasus korupsi tata niaga timah"] },
     { title: "Dari kongsi dagang ke merdeka", desc: "Rantai panjang dari Revolusi Prancis, Daendels, tanam paksa, dan Perang Dunia sampai proklamasi dan pengakuan kedaulatan.",
       events: ["Marco Polo singgah di Sumatra", "Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Jardine Matheson didirikan", "Cikal bakal BRI berdiri di Purwokerto", "Royal Dutch didirikan untuk minyak Sumatra", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "BNI didirikan sebagai bank sentral Republik", "Perang Candu Pertama", "Pemberontakan Taiping", "Terusan Suez dibuka", "Perang Aceh", "Koeli Ordonnantie dan poenale sanctie", "Agresi Militer Belanda I", "Agresi Militer Belanda II", "VOC didirikan", "Revolusi Prancis", "VOC bangkrut dan dibubarkan", "Daendels menjadi Gubernur Jenderal Hindia Belanda", "Inggris merebut Jawa", "Pertempuran Waterloo", "Hindia Belanda dikembalikan ke Belanda", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Undang-Undang Agraria 1870", "Sumur minyak Telaga Said", "Politik Etis", "Budi Utomo didirikan", "Sumpah Pemuda", "Malaise melanda Hindia Belanda", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Proklamasi Kemerdekaan Indonesia", "Oeang Republik Indonesia (ORI) diterbitkan", "Konferensi Meja Bundar"] },
-    { title: "Dua perang dunia dan minyak", desc: "Bagaimana Versailles, Depresi Besar, dan perebutan minyak menyeret dunia, dan Hindia Belanda, ke dalam perang.",
+    { title: "Dua perang dunia dan minyak", desc: "Bagaimana Versailles, Great Depression, dan perebutan minyak menyeret dunia, dan Hindia Belanda, ke dalam perang.",
       people: ["John D. Rockefeller Sr.", "Adolf Hitler"],
-      events: ["Royal Dutch dan Shell bergabung", "Inggris keluar dari standar emas", "Standard Oil didirikan", "Sumur minyak Telaga Said", "Standard Oil dipecah", "Perang Dunia I pecah", "Revolusi Bolshevik di Rusia", "Perjanjian Versailles", "Hiperinflasi Jerman", "Crash Wall Street dan awal Depresi Besar", "Hitler menjadi Kanselir Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Serangan Pearl Harbor", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Konferensi Bretton Woods", "Marshall Plan"] },
+      events: ["Royal Dutch dan Shell bergabung", "Inggris keluar dari standar emas", "Standard Oil didirikan", "Sumur minyak Telaga Said", "Standard Oil dipecah", "Perang Dunia I pecah", "Revolusi Bolshevik di Rusia", "Perjanjian Versailles", "Hiperinflasi Jerman", "Crash Wall Street dan awal Great Depression", "Hitler menjadi Kanselir Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Serangan Pearl Harbor", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Konferensi Bretton Woods", "Marshall Plan"] },
     { title: "Reformasi dan sesudahnya", desc: "Dari peluru di Trisakti sampai pemilu langsung, KPK, otonomi daerah, dan tiga presiden pilihan rakyat.",
       people: ["Prabowo Subianto", "Hashim Djojohadikusumo"],
       events: ["Demo Agustus 2025", "Purbaya menggantikan Sri Mulyani", "Tragedi Trisakti", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Pemilu 1999", "Bank Indonesia menjadi independen", "Otonomi daerah berlaku", "KPK dibentuk", "Bom Bali", "SBY dilantik, presiden pilihan langsung pertama", "Tsunami Aceh", "Partai Gerindra didirikan", "Jokowi dilantik menjadi presiden", "UU Cipta Kerja disahkan", "UU Ibu Kota Negara disahkan", "Prabowo dilantik menjadi presiden", "Program Makan Bergizi Gratis dimulai", "Danantara diluncurkan"] },
     { title: "Hilirisasi, Tiongkok, dan komoditas", desc: "Batu bara, nikel, sawit: bagaimana permintaan Tiongkok dan larangan ekspor mengubah peta kekayaan Indonesia.",
       people: ["Low Tuck Kwong", "Prajogo Pangestu", "Garibaldi Thohir"],
       events: ["UU Minerba 2009", "Mandatori biodiesel B30", "Insentif PPN mobil listrik", "Pabrik sel baterai Hyundai–LG diresmikan", "Tiongkok menerapkan 'tiga garis merah'", "Deng Xiaoping membuka ekonomi Tiongkok", "Tiongkok masuk WTO", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bayan Resources melantai di bursa", "Tiongkok menyalip Jepang", "Tiongkok meluncurkan Belt and Road", "Larangan ekspor mineral mentah 2014", "Smelter nikel Morowali diresmikan", "Larangan ekspor bijih nikel", "Larangan ekspor batu bara sebulan", "Larangan ekspor minyak goreng dan CPO", "Kereta Cepat Whoosh diresmikan", "Prajogo Pangestu jadi orang terkaya Indonesia", "Haji Isam membeli 30% saham Bayan"] },
-    { title: "Ekonomi negara: rantai sebab-akibat", desc: "Dari gelembung tulip sampai tarif Trump: krisis, kebijakan, dan keputusan yang saling memicu, dan dampaknya ke Indonesia.",
+    { title: "Ekonomi negara: rantai sebab-akibat", desc: "Dari tulip mania sampai tarif Trump: krisis, kebijakan, dan keputusan yang saling memicu, dan dampaknya ke Indonesia.",
       match: { field: "ekonomi" },
       events: ["VOC didirikan", "VOC bangkrut dan dibubarkan", "Krisis utang Pertamina", "Paket Oktober 1988 (Pakto 88)", "16 bank dilikuidasi", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Mobil nasional Timor", "Peristiwa Malari", "Runtuhnya Uni Soviet", "KTT G20 Bali", "Rusia menginvasi Ukraina", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bank Century diselamatkan", "Djarum membeli BCA", "Sjamsul Nursalim jadi tersangka BLBI", "Indonesia ambil alih 51% saham Freeport", "Sritex dinyatakan pailit", "Danantara diluncurkan", "Bursa Efek Jakarta diaktifkan kembali"] },
     { title: "Orde Baru", desc: "Dari malam 30 September sampai lengsernya Soeharto, dan orang-orang di sekitarnya.",
@@ -8152,7 +8153,7 @@ window.TIMELINE = {
         "Vonis skandal Jiwasraya", "Sritex dinyatakan pailit", "Heboh pagar laut Tangerang", "Mobil nasional Timor", "VOC bangkrut dan dibubarkan"] },
     { title: "Era digital", desc: "Generasi baru: dari ojek online sampai IPO raksasa di bursa.",
       events: ["Tokopedia didirikan", "Gojek didirikan", "Bukalapak didirikan", "Blibli didirikan", "Traveloka didirikan", "Gojek dan Tokopedia merger menjadi GoTo", "IPO Bukalapak", "IPO GoTo"] },
-    { title: "Bursa dan pasar modal", desc: "Dari bursa kolonial di Batavia sampai IPO raksasa dan dana kekayaan negara.",
+    { title: "Bursa dan pasar modal", desc: "Dari bursa kolonial di Batavia sampai IPO raksasa dan sovereign wealth fund.",
       events: ["Bursa efek pertama dibuka di Batavia", "Bursa Efek Jakarta diaktifkan kembali", "Paket Oktober 1988 (Pakto 88)", "Indosat dijual ke STT Singapura", "IPO Adaro Energy", "IPO Bukalapak", "IPO GoTo", "IPO Barito Renewables (BREN)", "Danantara diluncurkan"] },
     { title: "Akuisisi dan langkah besar", desc: "Beli, jual, merger, dan ekspansi: langkah bisnis yang mengubah peta konglomerat.",
       events: ["Indocement didirikan", "Mochtar Riady memimpin BCA", "First Pacific didirikan di Hong Kong", "Mochtar Riady membeli Bank Perniagaan Indonesia", "Lippo Bank lahir", "Mochtar Riady keluar dari BCA",
@@ -8165,15 +8166,15 @@ window.TIMELINE = {
     { title: "Dinasti keluarga", desc: "Kekayaan dan kekuasaan yang diwariskan dari orang tua ke anak.",
       people: ["John D. Rockefeller Sr.", "John D. Rockefeller Jr.", "Michael Hartono", "Budi Hartono", "Sudono Salim", "Anthony Salim", "Putera Sampoerna", "Prabowo Subianto", "Hashim Djojohadikusumo",
         "William Soeryadjaya", "Edwin Soeryadjaya", "Mochtar Riady", "James Riady", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo", "Achmad Bakrie", "Aburizal Bakrie"] },
-    { title: "Mazhab ekonomi", desc: "Dari merkantilisme zaman VOC, Adam Smith, Marx, dan Keynes sampai monetarisme, ekonomi perilaku, dan pemotongan pajak Reagan: gagasan yang saling bantah dan kejadian yang membuktikan atau mematahkannya.",
+    { title: "Mazhab ekonomi", desc: "Dari merkantilisme zaman VOC, Adam Smith, Marx, dan Keynes sampai monetarisme, behavioral economics, dan pemotongan pajak Reagan: gagasan yang saling bantah dan kejadian yang membuktikan atau mematahkannya.",
       people: ["John Maynard Keynes"],
-      events: ["Buku Thomas Mun, pegangan kaum merkantilis, terbit", "Quesnay menggambar Tableau économique", "Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif", "Marx menerbitkan Das Kapital", "Revolusi marginal: Menger dan Jevons", "Alfred Marshall menerbitkan Principles of Economics", "Crash Wall Street dan awal Depresi Besar", "Keynes menerbitkan The General Theory", "Hayek menerbitkan The Road to Serfdom", "Friedman dan Schwartz menerbitkan A Monetary History", "Embargo minyak 1973", "Kahneman dan Tversky menerbitkan teori prospek", "Volcker menaikkan suku bunga", "Reagan memangkas pajak besar-besaran", "Lehman Brothers bangkrut"] },
-    { title: "Private equity dan pasar privat", desc: "Membeli perusahaan dengan utang, memperbaikinya, lalu menjualnya lagi: dari J. P. Morgan dan LBO pertama McLean sampai KKR, Blackstone, dan pasar kredit privat 2 triliun dolar.",
+      events: ["Buku Thomas Mun, pegangan kaum merkantilis, terbit", "Quesnay menggambar Tableau économique", "Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif", "Marx menerbitkan Das Kapital", "Revolusi marginal: Menger dan Jevons", "Alfred Marshall menerbitkan Principles of Economics", "Crash Wall Street dan awal Great Depression", "Keynes menerbitkan The General Theory", "Hayek menerbitkan The Road to Serfdom", "Friedman dan Schwartz menerbitkan A Monetary History", "Embargo minyak 1973", "Kahneman dan Tversky menerbitkan teori prospek", "Volcker menaikkan suku bunga", "Reagan memangkas pajak besar-besaran", "Lehman Brothers bangkrut"] },
+    { title: "Private equity dan private markets", desc: "Membeli perusahaan dengan utang, memperbaikinya, lalu menjualnya lagi: dari J. P. Morgan dan LBO pertama McLean sampai KKR, Blackstone, dan pasar private credit 2 triliun dolar.",
       people: ["J. P. Morgan"],
-      events: ["McLean Industries melakukan leveraged buyout pertama", "KKR didirikan", "Blackstone didirikan", "KKR mengambil alih RJR Nabisco", "Gelembung dot-com pecah", "Blackstone melantai di bursa", "Lehman Brothers bangkrut", "IMF: kredit privat tembus 2 triliun dolar", "Danantara diluncurkan"] },
-    { title: "Jenis-jenis investasi", desc: "Saham, obligasi, pasar uang, reksa dana, hedge fund, modal ventura, angel investor, private equity, dan trust fund: kapan masing-masing lahir dan kejadian yang membentuknya.",
+      events: ["McLean Industries melakukan leveraged buyout pertama", "KKR didirikan", "Blackstone didirikan", "KKR mengambil alih RJR Nabisco", "Dot-com bubble pecah", "Blackstone melantai di bursa", "Lehman Brothers bangkrut", "IMF: private credit tembus 2 triliun dolar", "Danantara diluncurkan"] },
+    { title: "Jenis-jenis investasi", desc: "Saham, obligasi, money market, reksa dana, hedge fund, venture capital, angel investor, private equity, dan trust fund: kapan masing-masing lahir dan kejadian yang membentuknya.",
       people: ["J. P. Morgan", "George Soros", "John Bogle"],
-      events: ["Venesia menerbitkan prestiti, cikal bakal obligasi negara", "Statute of Uses: Henry VIII menertibkan cikal bakal trust", "VOC didirikan", "Bank of England didirikan", "Inggris menerbitkan consol, obligasi tanpa jatuh tempo", "Van Ketwich membuat dana investasi pertama", "Kesepakatan Buttonwood, cikal bakal Bursa New York", "Goldman Sachs didirikan", "Standard Oil Trust dibentuk", "Indeks Dow Jones pertama diterbitkan", "Bursa efek pertama dibuka di Batavia", "Amerika mulai melelang Treasury bills", "ARD, firma modal ventura pertama, berdiri", "Alfred Winslow Jones membuat hedge fund pertama", "McLean Industries melakukan leveraged buyout pertama", "Reserve Fund, reksa dana pasar uang pertama", "Bogle meluncurkan reksa dana indeks pertama", "Istilah angel investor dipakai untuk pemodal startup", "KKR mengambil alih RJR Nabisco", "Drexel Burnham Lambert bangkrut, akhir era junk bond", "Black Wednesday: Soros mengalahkan Bank of England", "Bechtolsheim memberi cek 100 ribu dolar untuk Google", "LTCM runtuh dan diselamatkan 14 bank", "Peter Thiel menjadi investor luar pertama Facebook", "Reserve Primary Fund jatuh di bawah 1 dolar", "Archegos runtuh", "IMF: kredit privat tembus 2 triliun dolar", "Lloyd's: asuransi kapal lahir di kedai kopi", "Pasar beras Dojima memperdagangkan beras masa depan", "Bismarck memperkenalkan pensiun negara", "Amerika melahirkan REIT, saham properti untuk semua", "Mit Ghamr, bank syariah modern pertama", "CBOE membuka perdagangan opsi saham", "Bank Muamalat, bank syariah pertama Indonesia, berdiri", "Zopa, pinjaman P2P pertama", "OJK mulai mengatur pinjaman P2P"] }
+      events: ["Venesia menerbitkan prestiti, cikal bakal obligasi negara", "Statute of Uses: Henry VIII menertibkan cikal bakal trust", "VOC didirikan", "Bank of England didirikan", "Inggris menerbitkan consol, obligasi tanpa jatuh tempo", "Van Ketwich membuat dana investasi pertama", "Kesepakatan Buttonwood, cikal bakal Bursa New York", "Goldman Sachs didirikan", "Standard Oil Trust dibentuk", "Indeks Dow Jones pertama diterbitkan", "Bursa efek pertama dibuka di Batavia", "Amerika mulai melelang Treasury bills", "ARD, firma venture capital pertama, berdiri", "Alfred Winslow Jones membuat hedge fund pertama", "McLean Industries melakukan leveraged buyout pertama", "Reserve Fund, reksa dana pasar uang pertama", "Bogle meluncurkan index fund pertama", "Istilah angel investor dipakai untuk pemodal startup", "KKR mengambil alih RJR Nabisco", "Drexel Burnham Lambert bangkrut, akhir era junk bond", "Black Wednesday: Soros mengalahkan Bank of England", "Bechtolsheim memberi cek 100 ribu dolar untuk Google", "LTCM runtuh dan diselamatkan 14 bank", "Peter Thiel menjadi investor luar pertama Facebook", "Reserve Primary Fund jatuh di bawah 1 dolar", "Archegos runtuh", "IMF: private credit tembus 2 triliun dolar", "Lloyd's: asuransi kapal lahir di kedai kopi", "Pasar beras Dojima memperdagangkan beras masa depan", "Bismarck memperkenalkan pensiun negara", "Amerika melahirkan REIT, saham properti untuk semua", "Mit Ghamr, bank syariah modern pertama", "CBOE membuka perdagangan stock options", "Bank Muamalat, bank syariah pertama Indonesia, berdiri", "Zopa, pinjaman P2P pertama", "OJK mulai mengatur pinjaman P2P"] }
   ],
 
   families: [
@@ -8217,7 +8218,7 @@ window.TIMELINE = {
         { pt: "PT Hartono Istana Teknologi", info: "elektronik", products: ["Polytron"] },
         { pt: "PT Global Digital Niaga Tbk", code: "BELI", info: "e-commerce", products: ["Blibli", "tiket.com", "Ranch Market"] },
         { pt: "PT Sarana Menara Nusantara Tbk", code: "TOWR", info: "menara telekomunikasi", products: ["Protelindo"] },
-        { pt: "GDP Venture", info: "modal ventura Martin Hartono", products: ["Kaskus", "kumparan"] },
+        { pt: "GDP Venture", info: "venture capital Martin Hartono", products: ["Kaskus", "kumparan"] },
         { pt: "PT Grand Indonesia", info: "properti", products: ["Grand Indonesia", "Hotel Indonesia Kempinski"] },
         { pt: "Como 1907", info: "klub sepak bola Italia, lewat SENT Entertainment" } ] }
     },
@@ -8546,4 +8547,20 @@ window.TIMELINE = {
         { pt: "Bumi plc", info: "kongsi Nathaniel dengan Bakrie 2010–2013", past: true } ] }
     }
   ]
+};
+
+// judul lama → judul baru, supaya bintang, catatan, dan link lama tetap mengarah ke kejadian yang sama
+window.TIMELINE.renamed = {
+  "Gelembung tulip pecah di Belanda": "Tulip mania pecah di Belanda",
+  "Gelembung South Sea pecah": "South Sea Bubble pecah",
+  "Crash Wall Street dan awal Depresi Besar": "Crash Wall Street dan awal Great Depression",
+  "Gelembung ekonomi Jepang pecah": "Bubble ekonomi Jepang pecah",
+  "Gelembung dot-com pecah": "Dot-com bubble pecah",
+  "Gelembung Mississippi John Law pecah": "Mississippi Bubble John Law pecah",
+  "Bogle meluncurkan reksa dana indeks pertama": "Bogle meluncurkan index fund pertama",
+  "Templeton merekrut Mark Mobius untuk pasar berkembang": "Templeton merekrut Mark Mobius untuk emerging market",
+  "IMF: kredit privat tembus 2 triliun dolar": "IMF: private credit tembus 2 triliun dolar",
+  "ARD, firma modal ventura pertama, berdiri": "ARD, firma venture capital pertama, berdiri",
+  "CBOE membuka perdagangan opsi saham": "CBOE membuka perdagangan stock options",
+  "JOBS Act membuka urun dana saham": "JOBS Act membuka crowdfunding saham"
 };

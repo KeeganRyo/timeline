@@ -26,10 +26,10 @@ window.LEARN = {
           ]
         },
         {
-          id: "u0l2", title: "Biaya peluang dan harga", icon: "scale",
+          id: "u0l2", title: "Opportunity cost dan harga", icon: "scale",
           steps: [
-            { t: "card", title: "Harga tersembunyi setiap pilihan", text: ["Setiap memilih sesuatu, kamu melepas pilihan lain. Pilihan terbaik yang kamu lepas disebut biaya peluang.", "Sabtu ini kamu bisa kerja sampingan dapat Rp150 ribu, atau nongkrong. Kalau nongkrong, biayanya bukan cuma uang jajan, tapi juga Rp150 ribu yang tidak jadi kamu dapat."] },
-            { t: "pick", q: "Kamu memilih kuliah 4 tahun daripada langsung bekerja. Apa biaya peluangnya?", opts: ["Gaji 4 tahun yang tidak kamu dapat", "Hanya uang kuliahnya", "Tidak ada biayanya"], why: "Biaya peluang menghitung kesempatan yang hilang, bukan hanya uang yang keluar." },
+            { t: "card", title: "Harga tersembunyi setiap pilihan", text: ["Setiap memilih sesuatu, kamu melepas pilihan lain. Pilihan terbaik yang kamu lepas disebut opportunity cost.", "Sabtu ini kamu bisa kerja sampingan dapat Rp150 ribu, atau nongkrong. Kalau nongkrong, biayanya bukan cuma uang jajan, tapi juga Rp150 ribu yang tidak jadi kamu dapat."] },
+            { t: "pick", q: "Kamu memilih kuliah 4 tahun daripada langsung bekerja. Apa biaya peluangnya?", opts: ["Gaji 4 tahun yang tidak kamu dapat", "Hanya uang kuliahnya", "Tidak ada biayanya"], why: "Opportunity cost menghitung kesempatan yang hilang, bukan hanya uang yang keluar." },
             { t: "card", title: "Langka berarti mahal", text: ["Harga adalah sinyal kelangkaan. Kalau yang mau membeli banyak tapi barangnya sedikit, harga naik. Kalau barangnya berlimpah, harga turun.", "Pala dulu hanya tumbuh di Kepulauan Banda, sehingga di Eropa harganya luar biasa mahal. Demi menguasainya, VOC membantai orang Banda."], see: "Pembantaian Banda dan monopoli pala" },
             { t: "tf", q: "Monopoli adalah cara membuat barang tetap langka supaya bisa dijual mahal.", a: true, why: "Kalau hanya satu penjual, ia bisa mengatur jumlah barang dan harganya." },
             { t: "card", title: "Pulau Run atau Manhattan?", text: ["Tahun 1667 Belanda memilih mempertahankan Pulau Run, pulau pala kecil di Banda, dan membiarkan Inggris memegang Manhattan.", "Saat itu pilihan itu masuk akal: pala jauh lebih langka dan berharga. Nilai sesuatu bergantung pada kelangkaannya saat itu, dan bisa berubah."], see: "Perjanjian Breda: Pulau Run ditukar Manhattan" },
@@ -225,14 +225,14 @@ window.LEARN = {
           ]
         },
         {
-          id: "u5l2", title: "Gelembung dan crash", icon: "sparkles",
+          id: "u5l2", title: "Bubble dan crash", icon: "sparkles",
           steps: [
-            { t: "card", title: "Gelembung", text: ["Saat harga naik hanya karena semua orang ikut-ikutan, terbentuklah gelembung.", "Di Belanda tahun 1637, satu umbi tulip langka sempat setara harga rumah, lalu ambruk dalam hitungan minggu. Saat gelembung pecah, yang paling akhir ikut membeli biasanya paling rugi."], see: "Gelembung tulip pecah di Belanda" },
-            { t: "pick", q: "Apa ciri sebuah gelembung?", opts: ["Harga naik karena ikut-ikutan, bukan karena nilai sebenarnya", "Harga naik karena laba perusahaan naik", "Harga stabil bertahun-tahun"], why: "Kenaikan yang sehat didorong laba dan nilai nyata. Gelembung didorong rasa takut ketinggalan." },
-            { t: "pick", q: "Temanmu bilang: 'Beli sekarang, semua orang lagi beli, pasti naik!' Ini tanda...", opts: ["Kemungkinan gelembung, perlu hati-hati", "Investasi yang pasti aman", "Saran resmi dari OJK"], why: "Kata 'pasti naik' dan 'semua orang lagi beli' adalah tanda klasik gelembung." },
+            { t: "card", title: "Bubble", text: ["Saat harga naik hanya karena semua orang ikut-ikutan, terbentuklah bubble.", "Di Belanda tahun 1637, satu umbi tulip langka sempat setara harga rumah, lalu ambruk dalam hitungan minggu. Saat bubble pecah, yang paling akhir ikut membeli biasanya paling rugi."], see: "Tulip mania pecah di Belanda" },
+            { t: "pick", q: "Apa ciri sebuah bubble?", opts: ["Harga naik karena ikut-ikutan, bukan karena nilai sebenarnya", "Harga naik karena laba perusahaan naik", "Harga stabil bertahun-tahun"], why: "Kenaikan yang sehat didorong laba dan nilai nyata. Bubble didorong rasa takut ketinggalan." },
+            { t: "pick", q: "Temanmu bilang: 'Beli sekarang, semua orang lagi beli, pasti naik!' Ini tanda...", opts: ["Kemungkinan bubble, perlu hati-hati", "Investasi yang pasti aman", "Saran resmi dari OJK"], why: "Kata 'pasti naik' dan 'semua orang lagi beli' adalah tanda klasik bubble." },
             { t: "card", title: "Crash", text: ["Harga saham bisa jatuh sangat cepat. Black Monday 1987: Dow Jones turun 22,6 persen dalam sehari.", "Tahun 2008 Lehman Brothers bangkrut dan bursa seluruh dunia panik. Perdagangan di Bursa Efek Indonesia sempat dihentikan tiga hari."], see: "Black Monday" },
             { t: "tf", q: "Saat Black Monday 1987, bursa Amerika jatuh sekitar 22 persen dalam sehari.", a: true, why: "Sampai sekarang itu rekor penurunan harian terbesar Dow Jones." },
-            { t: "order", q: "Urutkan dari yang paling lama", items: ["Gelembung tulip pecah di Belanda", "Black Monday", "Lehman Brothers bangkrut"] }
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Tulip mania pecah di Belanda", "Black Monday", "Lehman Brothers bangkrut"] }
           ]
         },
         {
@@ -240,12 +240,12 @@ window.LEARN = {
           steps: [
             { t: "card", title: "Investasi nilai", text: ["Benjamin Graham, lewat buku Security Analysis (1934), mengajarkan: hitung dulu nilai sebenarnya sebuah perusahaan, lalu beli hanya kalau harganya jauh di bawah nilai itu.", "Selisih antara nilai dan harga disebut margin keamanan, semacam bantalan kalau hitunganmu meleset."], see: "Graham dan Dodd menerbitkan Security Analysis" },
             { t: "pick", q: "Apa itu margin keamanan?", opts: ["Membeli jauh di bawah nilai wajar sebagai bantalan", "Menyimpan uang di bawah kasur", "Membeli saham yang naiknya paling cepat"], why: "Kalau kamu membeli jauh lebih murah dari nilainya, salah hitung sedikit tidak langsung membuatmu rugi." },
-            { t: "card", title: "Bunga majemuk", text: ["Hasil investasi yang ditanam lagi ikut menghasilkan. Hasilnya menumpuk di atas hasil.", "Rp10 juta yang tumbuh 10 persen setahun menjadi sekitar Rp26 juta setelah 10 tahun, dan sekitar Rp67 juta setelah 20 tahun. Bahan bakarnya adalah waktu."] },
-            { t: "pick", q: "Rp10 juta tumbuh 10 persen setahun dan hasilnya selalu ditanam lagi. Setelah 20 tahun kira-kira jadi...", opts: ["Rp67 juta", "Rp30 juta", "Rp20 juta"], why: "Tanpa bunga majemuk hanya Rp30 juta. Dengan hasil yang ditanam lagi, jadi sekitar Rp67 juta." },
-            { t: "card", title: "Murah dan sabar", text: ["John Bogle (1976) meluncurkan reksa dana indeks: beli semua saham di pasar dengan biaya sangat murah.", "Warren Buffett bertaruh dana indeks akan mengalahkan hedge fund yang mahal selama 10 tahun, dan ia menang."], see: "Buffett memenangi taruhan melawan hedge fund" },
+            { t: "card", title: "Compound interest", text: ["Hasil investasi yang ditanam lagi ikut menghasilkan. Hasilnya menumpuk di atas hasil.", "Rp10 juta yang tumbuh 10 persen setahun menjadi sekitar Rp26 juta setelah 10 tahun, dan sekitar Rp67 juta setelah 20 tahun. Bahan bakarnya adalah waktu."] },
+            { t: "pick", q: "Rp10 juta tumbuh 10 persen setahun dan hasilnya selalu ditanam lagi. Setelah 20 tahun kira-kira jadi...", opts: ["Rp67 juta", "Rp30 juta", "Rp20 juta"], why: "Tanpa compound interest hanya Rp30 juta. Dengan hasil yang ditanam lagi, jadi sekitar Rp67 juta." },
+            { t: "card", title: "Murah dan sabar", text: ["John Bogle (1976) meluncurkan index fund: beli semua saham di pasar dengan biaya sangat murah.", "Warren Buffett bertaruh index fund akan mengalahkan hedge fund yang mahal selama 10 tahun, dan ia menang."], see: "Buffett memenangi taruhan melawan hedge fund" },
             { t: "tf", q: "Buffett kalah dalam taruhan melawan hedge fund.", a: false, why: "Buffett menang telak. Biaya yang tinggi menggerus hasil hedge fund dari tahun ke tahun." },
             { t: "blank", q: "\"Takutlah saat orang lain ___, dan serakahlah saat orang lain takut.\"", opts: ["serakah", "tidur", "menabung"], why: "Kutipan Buffett yang sering diulang Lo Kheng Hong: beli saat orang panik, hati-hati saat orang euforia." },
-            { t: "order", q: "Urutkan dari yang paling lama", items: ["Graham dan Dodd menerbitkan Security Analysis", "Bogle meluncurkan reksa dana indeks pertama", "Buffett memenangi taruhan melawan hedge fund"] }
+            { t: "order", q: "Urutkan dari yang paling lama", items: ["Graham dan Dodd menerbitkan Security Analysis", "Bogle meluncurkan index fund pertama", "Buffett memenangi taruhan melawan hedge fund"] }
           ]
         }
       ]
@@ -346,7 +346,7 @@ window.LEARN = {
         {
           id: "u8l2", title: "Perusahaan yang kebanyakan utang", icon: "building-2",
           steps: [
-            { t: "card", title: "Utang membuat cepat besar", text: ["Utang bisa membuat perusahaan tumbuh jauh lebih cepat daripada kalau hanya memakai modal sendiri. Tapi cicilan tetap harus dibayar, untung atau rugi.", "Asia Pulp & Paper milik Sinar Mas membangun pabrik kertas raksasa dengan utang dolar. Setelah krisis 1998, APP gagal bayar sekitar 13,9 miliar dolar."], see: "Asia Pulp & Paper berhenti membayar utang" },
+            { t: "card", title: "Utang membuat cepat besar", text: ["Utang bisa membuat perusahaan tumbuh jauh lebih cepat daripada kalau hanya memakai equity. Tapi cicilan tetap harus dibayar, untung atau rugi.", "Asia Pulp & Paper milik Sinar Mas membangun pabrik kertas raksasa dengan utang dolar. Setelah krisis 1998, APP gagal bayar sekitar 13,9 miliar dolar."], see: "Asia Pulp & Paper berhenti membayar utang" },
             { t: "pick", q: "Kenapa utang dolar berbahaya bagi perusahaan yang pendapatannya rupiah?", opts: ["Kalau rupiah jatuh, cicilannya membengkak sementara pendapatannya tetap", "Karena bunga dolar selalu lebih tinggi", "Karena dolar dilarang di Indonesia"], why: "Pendapatan dalam rupiah, kewajiban dalam dolar. Kurs jatuh berarti beban naik tanpa pendapatan ikut naik." },
             { t: "card", title: "Evergrande", text: ["Evergrande, pengembang properti terbesar Tiongkok, meminjam besar-besaran untuk terus membangun. Saat Beijing membatasi utang pengembang pada 2020, Evergrande yang paling berutang jatuh lebih dulu.", "Kewajibannya sekitar 300 miliar dolar. Krisis properti Tiongkok ikut menekan permintaan nikel dan batu bara dari Indonesia."], see: "Evergrande gagal bayar" },
             { t: "tf", q: "Perusahaan yang untung di atas kertas tetap bisa bangkrut kalau tak punya uang tunai untuk membayar utang yang jatuh tempo.", a: true, why: "Kebangkrutan sering terjadi karena kehabisan uang tunai, bukan semata karena rugi." },
@@ -428,7 +428,7 @@ window.LEARN = {
             { t: "pick", q: "Investasi tumbuh 6 persen setahun. Kira-kira berapa lama uangnya jadi dua kali lipat?", opts: ["12 tahun", "6 tahun", "36 tahun"], why: "72 dibagi 6 = 12 tahun." },
             { t: "card", title: "Inflasi juga memakai aturan 72", text: ["Rumus yang sama berlaku terbalik. Kalau inflasi 6 persen setahun, harga barang jadi dua kali lipat dalam sekitar 12 tahun.", "Uang tunai yang didiamkan kehilangan daya belinya. Coba bagian Dulu vs sekarang untuk melihat berapa yang dibutuhkan hari ini agar setara dengan uang tahun lalu."] },
             { t: "tf", q: "Kalau inflasi 4 persen dan bunga tabunganmu 2 persen, daya beli uangmu sebenarnya turun.", a: true, why: "Uangmu bertambah 2 persen, tapi harga naik 4 persen. Hasil riilnya minus sekitar 2 persen." },
-            { t: "card", title: "Biaya kecil, efek besar", text: ["Biaya 2 persen setahun terdengar kecil. Rp10 juta yang tumbuh 7 persen setahun jadi sekitar Rp76 juta setelah 30 tahun. Dipotong biaya 2 persen, jadi hanya tumbuh 5 persen, hasilnya sekitar Rp43 juta.", "Karena itu Bogle meluncurkan reksa dana indeks berbiaya murah, dan banyak investor biasa memakainya."], see: "Bogle meluncurkan reksa dana indeks pertama" },
+            { t: "card", title: "Biaya kecil, efek besar", text: ["Biaya 2 persen setahun terdengar kecil. Rp10 juta yang tumbuh 7 persen setahun jadi sekitar Rp76 juta setelah 30 tahun. Dipotong biaya 2 persen, jadi hanya tumbuh 5 persen, hasilnya sekitar Rp43 juta.", "Karena itu Bogle meluncurkan index fund berbiaya murah, dan banyak investor biasa memakainya."], see: "Bogle meluncurkan index fund pertama" },
             { t: "blank", q: "Menurut aturan 72, inflasi 9 persen membuat harga jadi dua kali lipat dalam sekitar ___ tahun.", opts: ["8", "9", "72"], why: "72 dibagi 9 = 8 tahun." }
           ]
         },
@@ -440,7 +440,7 @@ window.LEARN = {
             { t: "card", title: "Skema Ponzi", text: ["Dalam skema Ponzi, hasil untuk investor lama dibayar dari uang investor baru, bukan dari usaha sungguhan. Selama uang baru terus masuk, semuanya tampak lancar.", "Begitu uang baru melambat atau banyak orang menarik dana bersamaan, skemanya runtuh."] },
             { t: "tf", q: "Skema Ponzi bisa bertahan lama selama uang dari investor baru terus mengalir.", a: true, why: "Itulah sebabnya skema seperti ini sering terlihat sukses di awal, lalu runtuh mendadak." },
             { t: "card", title: "Nama besar bukan jaminan", text: ["Jiwasraya adalah asuransi milik negara, dan produk JS Saving Plan dijual lewat bank-bank besar. Tetap saja, Oktober 2018 Jiwasraya gagal membayar polis yang jatuh tempo.", "FTX punya sponsor terkenal dan dipuji banyak orang, tapi ternyata memakai uang nasabah untuk kepentingan perusahaan saudaranya."], see: "Jiwasraya gagal bayar polis" },
-            { t: "match", q: "Pasangkan kasus dengan pelajarannya", pairs: [["Terra-LUNA", "Bunga tinggi yang tak masuk akal"], ["FTX", "Uang nasabah dipakai diam-diam"], ["Jiwasraya", "Nama besar tetap bisa gagal bayar"], ["Gelembung Mississippi", "Harga naik karena uang dicetak terus"]] },
+            { t: "match", q: "Pasangkan kasus dengan pelajarannya", pairs: [["Terra-LUNA", "Bunga tinggi yang tak masuk akal"], ["FTX", "Uang nasabah dipakai diam-diam"], ["Jiwasraya", "Nama besar tetap bisa gagal bayar"], ["Mississippi Bubble", "Harga naik karena uang dicetak terus"]] },
             { t: "pick", q: "Sebelum berinvestasi di Indonesia, apa yang paling sederhana untuk dicek?", opts: ["Apakah produk dan perusahaannya terdaftar dan diawasi OJK", "Seberapa ramai iklannya di media sosial", "Apakah temanmu sudah untung"], why: "Terdaftar di OJK bukan jaminan untung, tapi tidak terdaftar adalah tanda bahaya besar." }
           ]
         }
@@ -456,7 +456,7 @@ window.LEARN = {
             { t: "card", title: "Merkantilisme", text: ["Di zaman VOC, raja dan pedagang Eropa percaya negara kaya kalau emas dan peraknya menumpuk.", "Caranya: ekspor sebanyak-banyaknya, impor sesedikit mungkin, dan kuasai koloni sebagai sumber bahan mentah murah."], see: "Buku Thomas Mun, pegangan kaum merkantilis, terbit" },
             { t: "pick", q: "Menurut kaum merkantilis, negara kaya kalau...", opts: ["Emas dan peraknya menumpuk lewat surplus dagang", "Rakyatnya bebas berdagang dengan siapa saja", "Pajaknya rendah"], why: "Karena itu mereka menyukai tarif, monopoli dagang, dan koloni." },
             { t: "card", title: "Fisiokrat: kekayaan dari tanah", text: ["Di Prancis, dokter raja François Quesnay menggambar ekonomi sebagai aliran yang berputar dari petani ke pemilik tanah ke pengrajin.", "Menurut kaum fisiokrat, hanya pertanian yang benar-benar menghasilkan lebih dari yang dipakai."], see: "Quesnay menggambar Tableau économique" },
-            { t: "card", title: "Adam Smith: kekayaan dari kerja", text: ["Smith membantah keduanya. Kekayaan bangsa adalah barang dan jasa yang diproduksi rakyatnya.", "Pembagian kerja dan perdagangan bebas membuat semua orang lebih makmur, seolah dituntun tangan tak terlihat."], see: "Adam Smith menerbitkan The Wealth of Nations" },
+            { t: "card", title: "Adam Smith: kekayaan dari kerja", text: ["Smith membantah keduanya. Kekayaan bangsa adalah barang dan jasa yang diproduksi rakyatnya.", "Pembagian kerja dan perdagangan bebas membuat semua orang lebih makmur, seolah dituntun invisible hand."], see: "Adam Smith menerbitkan The Wealth of Nations" },
             { t: "match", q: "Pasangkan mazhab dengan sumber kekayaannya", pairs: [["Merkantilisme", "Emas dari surplus dagang"], ["Fisiokrat", "Tanah dan pertanian"], ["Klasik", "Kerja dan pembagian kerja"]] },
             { t: "order", q: "Urutkan dari yang paling lama", items: ["Buku Thomas Mun, pegangan kaum merkantilis, terbit", "Quesnay menggambar Tableau économique", "Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif"] }
           ]
@@ -464,10 +464,10 @@ window.LEARN = {
         {
           id: "u11l2", title: "Marx, marginal, dan Keynes", icon: "factory",
           steps: [
-            { t: "card", title: "Marx dan nilai lebih", text: ["Karl Marx menulis bahwa untung pemilik pabrik berasal dari kerja buruh yang tidak dibayar penuh. Ia menyebutnya nilai lebih.", "Menurutnya kapitalisme akan terus dilanda krisis. Gagasannya jadi dasar negara-negara komunis abad ke-20."], see: "Marx menerbitkan Das Kapital" },
+            { t: "card", title: "Marx dan surplus value", text: ["Karl Marx menulis bahwa untung pemilik pabrik berasal dari kerja buruh yang tidak dibayar penuh. Ia menyebutnya surplus value.", "Menurutnya kapitalisme akan terus dilanda krisis. Gagasannya jadi dasar negara-negara komunis abad ke-20."], see: "Marx menerbitkan Das Kapital" },
             { t: "card", title: "Paradoks air dan berlian", text: ["Air sangat penting tapi murah, berlian tidak penting tapi mahal. Kenapa?", "Tahun 1871 Menger dan Jevons menjawab: harga ditentukan guna satu unit tambahan (marginal). Air berlimpah, jadi segelas lagi nyaris tak berharga."], ex: "Gelas air pertama saat haus sangat berharga; gelas kelima nyaris tidak.", see: "Revolusi marginal: Menger dan Jevons" },
             { t: "blank", q: "Menurut kaum marginalis, harga ditentukan oleh guna satu unit ___.", opts: ["tambahan", "pertama", "rata-rata"], why: "Itulah arti marginal: tambahan satu unit lagi." },
-            { t: "card", title: "Keynes: pemerintah harus turun tangan", text: ["Depresi Besar tak kunjung pulih. Keynes bilang saat semua orang berhenti belanja, ekonomi bisa terjebak lesu lama.", "Jalan keluarnya: pemerintah belanja sendiri untuk menambal permintaan yang hilang, meski harus berutang."], see: "Keynes menerbitkan The General Theory" },
+            { t: "card", title: "Keynes: pemerintah harus turun tangan", text: ["Great Depression tak kunjung pulih. Keynes bilang saat semua orang berhenti belanja, ekonomi bisa terjebak lesu lama.", "Jalan keluarnya: pemerintah belanja sendiri untuk menambal permintaan yang hilang, meski harus berutang."], see: "Keynes menerbitkan The General Theory" },
             { t: "tf", q: "Menurut Keynes, saat resesi pemerintah sebaiknya ikut menghemat belanja seperti rumah tangga.", a: false, why: "Keynes justru menyarankan pemerintah belanja lebih banyak saat swasta berhenti belanja." },
             { t: "pick", q: "Siapa yang memperingatkan bahwa perencanaan ekonomi oleh negara bisa mengikis kebebasan?", opts: ["Friedrich Hayek", "John Maynard Keynes", "Karl Marx"], why: "Hayek menulis The Road to Serfdom tahun 1944. Ia rival intelektual terbesar Keynes." }
           ]
@@ -477,65 +477,65 @@ window.LEARN = {
           steps: [
             { t: "card", title: "Monetarisme", text: ["Tahun 1970-an harga naik terus padahal ekonomi lesu: stagflasi. Resep Keynesian kebingungan.", "Milton Friedman menjawab: inflasi selalu soal terlalu banyak uang. Volcker kemudian mengerem uang dan inflasi Amerika turun, meski harus lewat resesi."], see: "Friedman dan Schwartz menerbitkan A Monetary History" },
             { t: "blank", q: "Friedman: inflasi selalu dan di mana pun adalah fenomena ___.", opts: ["moneter", "politik", "musiman"], why: "Artinya, inflasi berasal dari jumlah uang yang tumbuh lebih cepat dari barang." },
-            { t: "card", title: "Sisi penawaran", text: ["Pendukungnya bilang turunkan pajak supaya orang lebih semangat bekerja dan berinvestasi.", "Tahun 1981 Reagan memotong pajak penghasilan tertinggi dari 70 menjadi 50 persen. Ekonominya tumbuh, tapi defisitnya ikut membengkak."], see: "Reagan memangkas pajak besar-besaran" },
-            { t: "card", title: "Ekonomi perilaku", text: ["Kahneman dan Tversky membuktikan manusia tidak serasional anggapan ekonom.", "Kehilangan Rp100 ribu terasa lebih sakit daripada senangnya mendapat Rp100 ribu. Ini disebut loss aversion."], see: "Kahneman dan Tversky menerbitkan teori prospek" },
-            { t: "match", q: "Pasangkan mazhab dengan resepnya saat ekonomi bermasalah", pairs: [["Keynesian", "Pemerintah belanja lebih banyak"], ["Monetarisme", "Jaga jumlah uang tetap stabil"], ["Sisi penawaran", "Turunkan pajak"], ["Mazhab Austria", "Biarkan investasi keliru bangkrut"]] },
+            { t: "card", title: "Supply-side", text: ["Pendukungnya bilang turunkan pajak supaya orang lebih semangat bekerja dan berinvestasi.", "Tahun 1981 Reagan memotong pajak penghasilan tertinggi dari 70 menjadi 50 persen. Ekonominya tumbuh, tapi defisitnya ikut membengkak."], see: "Reagan memangkas pajak besar-besaran" },
+            { t: "card", title: "Behavioral economics", text: ["Kahneman dan Tversky membuktikan manusia tidak serasional anggapan ekonom.", "Kehilangan Rp100 ribu terasa lebih sakit daripada senangnya mendapat Rp100 ribu. Ini disebut loss aversion."], see: "Kahneman dan Tversky menerbitkan teori prospek" },
+            { t: "match", q: "Pasangkan mazhab dengan resepnya saat ekonomi bermasalah", pairs: [["Keynesian", "Pemerintah belanja lebih banyak"], ["Monetarisme", "Jaga jumlah uang tetap stabil"], ["Supply-side", "Turunkan pajak"], ["Austrian School", "Biarkan investasi keliru bangkrut"]] },
             { t: "order", q: "Urutkan dari yang paling lama", items: ["Marx menerbitkan Das Kapital", "Keynes menerbitkan The General Theory", "Friedman dan Schwartz menerbitkan A Monetary History", "Reagan memangkas pajak besar-besaran"] }
           ]
         }
       ]
     },
     {
-      id: "u12", title: "Pasar privat", icon: "briefcase",
-      desc: "Private equity, leveraged buyout, dan kredit privat: uang besar yang bekerja di luar bursa.",
+      id: "u12", title: "Private markets", icon: "briefcase",
+      desc: "Private equity, leveraged buyout, dan private credit: uang besar yang bekerja di luar bursa.",
       lessons: [
         {
           id: "u12l1", title: "Apa itu private equity?", icon: "handshake",
           steps: [
             { t: "card", title: "Di luar bursa", text: ["Saham Unilever atau BCA bisa dibeli siapa saja di bursa. Tapi kebanyakan perusahaan di dunia tidak tercatat di bursa.", "Private equity adalah dana yang membeli saham perusahaan seperti ini, memperbaikinya beberapa tahun, lalu menjualnya lagi dengan harapan untung."] },
             { t: "pick", q: "Dana private equity biasanya untung dengan cara...", opts: ["Membeli perusahaan, memperbaikinya, lalu menjualnya lagi", "Menyimpan uang di deposito", "Membeli saham sedikit-sedikit tiap bulan"], why: "Untungnya baru benar-benar didapat saat perusahaan dijual lagi (exit)." },
-            { t: "card", title: "GP dan LP", text: ["Firma seperti KKR dan Blackstone adalah pengelolanya, disebut GP (general partner).", "Uangnya datang dari LP (limited partner): dana pensiun, asuransi, dana kekayaan negara, dan orang kaya. Uang itu terkunci bertahun-tahun."] },
-            { t: "card", title: "Skema 2 dan 20", text: ["Pengelola biasanya mengambil biaya sekitar 2 persen per tahun dari dana yang dikelola, untung atau rugi.", "Ditambah carried interest, biasanya 20 persen dari keuntungan. Istilah ini berasal dari kapten kapal abad ke-16 yang mendapat 20 persen untung dari barang yang ia angkut."] },
-            { t: "blank", q: "Carried interest untuk pengelola dana biasanya ___ persen dari keuntungan.", opts: ["20", "2", "50"], why: "Ditambah biaya pengelolaan sekitar 2 persen per tahun: skema 2 dan 20." },
-            { t: "match", q: "Pasangkan istilah dengan artinya", pairs: [["GP", "Firma pengelola dana"], ["LP", "Pemilik uang di dalam dana"], ["Carried interest", "Bagian untung untuk pengelola"], ["Exit", "Saat perusahaan dijual lagi"]] }
+            { t: "card", title: "GP dan LP", text: ["Firma seperti KKR dan Blackstone adalah pengelolanya, disebut GP (general partner).", "Uangnya datang dari LP (limited partner): dana pensiun, asuransi, sovereign wealth fund, dan orang kaya. Uang itu terkunci bertahun-tahun."] },
+            { t: "card", title: "Skema 2 and 20", text: ["Pengelola biasanya mengambil biaya sekitar 2 persen per tahun dari dana yang dikelola, untung atau rugi.", "Ditambah carried interest, biasanya 20 persen dari keuntungan. Istilah ini berasal dari kapten kapal abad ke-16 yang mendapat 20 persen untung dari barang yang ia angkut."] },
+            { t: "blank", q: "Carried interest untuk fund manager biasanya ___ persen dari keuntungan.", opts: ["20", "2", "50"], why: "Ditambah management fee sekitar 2 persen per tahun: skema 2 and 20." },
+            { t: "match", q: "Pasangkan istilah dengan artinya", pairs: [["GP", "Firma fund manager"], ["LP", "Pemilik uang di dalam dana"], ["Carried interest", "Bagian untung untuk pengelola"], ["Exit", "Saat perusahaan dijual lagi"]] }
           ]
         },
         {
           id: "u12l2", title: "Membeli pakai utang", icon: "landmark",
           steps: [
             { t: "card", title: "Leveraged buyout", text: ["Dalam leveraged buyout (LBO), sebagian besar harga beli dibayar dengan pinjaman.", "Utangnya dibebankan ke perusahaan yang dibeli, dan cicilannya dibayar dari laba perusahaan itu sendiri."], see: "McLean Industries melakukan leveraged buyout pertama" },
-            { t: "card", title: "Kenapa utang melipatgandakan hasil", text: ["Perusahaan dibeli Rp800 miliar: Rp320 miliar modal sendiri, Rp480 miliar utang. Beberapa tahun kemudian dijual Rp1.000 miliar dan utangnya tinggal Rp400 miliar.", "Modal sendiri Rp320 miliar jadi Rp600 miliar, hampir dua kali lipat, padahal nilai perusahaannya hanya naik 25 persen."], ex: "Coba sendiri di menu Data, Simulasi LBO." },
-            { t: "tf", q: "Utang hanya memperbesar untung, tidak pernah memperbesar rugi.", a: false, why: "Kalau nilai perusahaan jatuh di bawah utangnya, seluruh modal sendiri habis. Pemberi pinjaman dibayar lebih dulu." },
+            { t: "card", title: "Kenapa utang melipatgandakan hasil", text: ["Perusahaan dibeli Rp800 miliar: Rp320 miliar equity, Rp480 miliar utang. Beberapa tahun kemudian dijual Rp1.000 miliar dan utangnya tinggal Rp400 miliar.", "Equity Rp320 miliar jadi Rp600 miliar, hampir dua kali lipat, padahal nilai perusahaannya hanya naik 25 persen."], ex: "Coba sendiri di menu Data, Simulasi LBO." },
+            { t: "tf", q: "Utang hanya memperbesar untung, tidak pernah memperbesar rugi.", a: false, why: "Kalau nilai perusahaan jatuh di bawah utangnya, seluruh equity habis. Pemberi pinjaman dibayar lebih dulu." },
             { t: "card", title: "Barbarians at the Gate", text: ["Tahun 1988 KKR memenangkan perang tawaran untuk RJR Nabisco, perusahaan rokok dan biskuit raksasa, senilai 25 miliar dolar.", "Itu LBO terbesar di zamannya, dan kisahnya jadi buku serta film tentang keserakahan Wall Street."], see: "KKR mengambil alih RJR Nabisco" },
             { t: "pick", q: "Dalam LBO, utang untuk membeli perusahaan biasanya dibayar dari...", opts: ["Laba perusahaan yang dibeli", "Pajak negara", "Tabungan karyawan"], why: "Itu sebabnya perusahaan hasil LBO sering memangkas biaya: labanya harus cukup untuk membayar bunga." },
             { t: "order", q: "Urutkan dari yang paling lama", items: ["McLean Industries melakukan leveraged buyout pertama", "KKR didirikan", "Blackstone didirikan", "KKR mengambil alih RJR Nabisco", "Blackstone melantai di bursa"] }
           ]
         },
         {
-          id: "u12l3", title: "Kredit privat", icon: "coins",
+          id: "u12l3", title: "Private credit", icon: "coins",
           steps: [
-            { t: "card", title: "Saat bank mundur", text: ["Setelah krisis 2008, aturan bank diperketat dan bank mengurangi pinjaman berisiko ke perusahaan.", "Celahnya diisi dana investasi yang meminjamkan langsung ke perusahaan. Ini disebut kredit privat."], see: "Lehman Brothers bangkrut" },
-            { t: "pick", q: "Kredit privat adalah pinjaman ke perusahaan yang diberikan oleh...", opts: ["Dana investasi, bukan bank", "Bank sentral", "Pemerintah daerah"], why: "Bunganya lebih tinggi daripada pinjaman bank, tapi pengawasannya lebih longgar." },
-            { t: "card", title: "Dua triliun dolar", text: ["IMF memperkirakan pasar kredit privat dunia sudah sedikit di atas 2 triliun dolar pada 2024, dan meminta pengawasan lebih ketat.", "Masalahnya, pinjaman ini tidak diperdagangkan di bursa, jadi sulit diketahui nilai sebenarnya saat krisis datang."], see: "IMF: kredit privat tembus 2 triliun dolar" },
-            { t: "tf", q: "Investasi di pasar privat bisa dicairkan kapan saja seperti saham di bursa.", a: false, why: "Uang di pasar privat biasanya terkunci bertahun-tahun. Imbalannya, investor berharap hasil yang lebih tinggi." },
-            { t: "card", title: "Siapa pemilik uangnya", text: ["Dana pensiun, perusahaan asuransi, dan dana kekayaan negara adalah investor besar di pasar privat.", "Jadi tabungan pensiun pekerja di banyak negara ikut tertanam di perusahaan yang dibeli private equity."] },
+            { t: "card", title: "Saat bank mundur", text: ["Setelah krisis 2008, aturan bank diperketat dan bank mengurangi pinjaman berisiko ke perusahaan.", "Celahnya diisi dana investasi yang meminjamkan langsung ke perusahaan. Ini disebut private credit."], see: "Lehman Brothers bangkrut" },
+            { t: "pick", q: "Private credit adalah pinjaman ke perusahaan yang diberikan oleh...", opts: ["Dana investasi, bukan bank", "Bank sentral", "Pemerintah daerah"], why: "Bunganya lebih tinggi daripada pinjaman bank, tapi pengawasannya lebih longgar." },
+            { t: "card", title: "Dua triliun dolar", text: ["IMF memperkirakan pasar private credit dunia sudah sedikit di atas 2 triliun dolar pada 2024, dan meminta pengawasan lebih ketat.", "Masalahnya, pinjaman ini tidak diperdagangkan di bursa, jadi sulit diketahui nilai sebenarnya saat krisis datang."], see: "IMF: private credit tembus 2 triliun dolar" },
+            { t: "tf", q: "Investasi di private markets bisa dicairkan kapan saja seperti saham di bursa.", a: false, why: "Uang di private markets biasanya terkunci bertahun-tahun. Imbalannya, investor berharap hasil yang lebih tinggi." },
+            { t: "card", title: "Siapa pemilik uangnya", text: ["Dana pensiun, perusahaan asuransi, dan sovereign wealth fund adalah investor besar di private markets.", "Jadi tabungan pensiun pekerja di banyak negara ikut tertanam di perusahaan yang dibeli private equity."] },
             { t: "match", q: "Pasangkan dengan tahunnya", pairs: [["LBO pertama McLean", "1955"], ["KKR didirikan", "1976"], ["Blackstone didirikan", "1985"], ["RJR Nabisco dibeli KKR", "1988"]] }
           ]
         }
       ]
     },
     {
-      id: "u13", title: "Saham, obligasi, dan pasar uang", icon: "trending-up",
+      id: "u13", title: "Saham, obligasi, dan money market", icon: "trending-up",
       desc: "Tiga pasar yang bisa dimasuki siapa saja: apa bedanya, bagaimana untungnya, dan dari mana asalnya.",
       lessons: [
         {
-          id: "u13l1", title: "Pasar saham", icon: "trending-up",
+          id: "u13l1", title: "Stock market", icon: "trending-up",
           steps: [
             { t: "card", title: "Memiliki sepotong perusahaan", text: ["Saham adalah bukti kepemilikan sebagian kecil perusahaan. Kalau perusahaannya untung dan tumbuh, harga sahamnya naik dan kamu bisa dapat dividen.", "Kalau perusahaannya merugi, harga sahamnya bisa jatuh dalam. Pemegang saham paling akhir dibayar kalau perusahaan bangkrut."] },
-            { t: "card", title: "Dari VOC ke Wall Street", text: ["VOC adalah perusahaan pertama yang menjual saham ke publik, dan sahamnya diperdagangkan di Amsterdam sejak 1602.", "Tahun 1792, 24 pialang menandatangani Kesepakatan Buttonwood di Wall Street, cikal bakal Bursa New York."], see: "Kesepakatan Buttonwood, cikal bakal Bursa New York" },
+            { t: "card", title: "Dari VOC ke Wall Street", text: ["VOC adalah perusahaan pertama yang menjual saham ke publik, dan sahamnya diperdagangkan di Amsterdam sejak 1602.", "Tahun 1792, 24 broker menandatangani Kesepakatan Buttonwood di Wall Street, cikal bakal Bursa New York."], see: "Kesepakatan Buttonwood, cikal bakal Bursa New York" },
             { t: "pick", q: "Membeli saham artinya kamu...", opts: ["Memiliki sebagian kecil perusahaan", "Meminjamkan uang ke perusahaan", "Menitipkan uang di bank"], why: "Yang meminjamkan uang adalah pembeli obligasi. Pemegang saham adalah pemilik." },
             { t: "card", title: "Indeks: satu angka untuk seluruh pasar", text: ["Tahun 1896 Charles Dow merata-ratakan harga 12 saham besar. Lahirlah indeks saham pertama yang terkenal.", "Di Indonesia, indeks yang paling sering disebut adalah IHSG."], see: "Indeks Dow Jones pertama diterbitkan" },
-            { t: "tf", q: "Saham di Bursa Efek Indonesia bisa dijual di hari bursa mana pun.", a: true, why: "Itulah kelebihan pasar saham: mudah dicairkan. Uangnya masuk dua hari bursa setelah transaksi." },
+            { t: "tf", q: "Saham di Bursa Efek Indonesia bisa dijual di hari bursa mana pun.", a: true, why: "Itulah kelebihan stock market: mudah dicairkan. Uangnya masuk dua hari bursa setelah transaksi." },
             { t: "order", q: "Urutkan dari yang paling lama", items: ["VOC didirikan", "Kesepakatan Buttonwood, cikal bakal Bursa New York", "Indeks Dow Jones pertama diterbitkan", "Bursa efek pertama dibuka di Batavia"] }
           ]
         },
@@ -545,19 +545,19 @@ window.LEARN = {
             { t: "card", title: "Meminjamkan, bukan memiliki", text: ["Membeli obligasi artinya meminjamkan uang ke negara atau perusahaan. Kamu menerima bunga rutin yang disebut kupon.", "Saat jatuh tempo, uang pokokmu dikembalikan. Risikonya: penerbit gagal bayar."], ex: "Obligasi Rp1 juta dengan kupon 6 persen membayar Rp60 ribu setahun." },
             { t: "card", title: "Seumur hampir 900 tahun", text: ["Tahun 1172 Venesia mewajibkan warga kaya meminjamkan uang ke negara dengan bunga. Ini salah satu leluhur obligasi negara.", "Tahun 1751 Inggris menerbitkan consol: obligasi yang bunganya dibayar selamanya tanpa tanggal pelunasan."], see: "Venesia menerbitkan prestiti, cikal bakal obligasi negara" },
             { t: "blank", q: "Bunga rutin yang dibayarkan obligasi disebut ___.", opts: ["kupon", "dividen", "carry"], why: "Dividen adalah bagian laba untuk pemegang saham, bukan bunga obligasi." },
-            { t: "card", title: "Harga dan imbal hasil bergerak berlawanan", text: ["Kalau suku bunga naik, obligasi lama yang kuponnya lebih rendah jadi kurang menarik, sehingga harganya turun.", "Saat harga turun, imbal hasil bagi pembeli baru justru naik. Jadi harga obligasi dan imbal hasilnya selalu bergerak berlawanan arah."] },
-            { t: "tf", q: "Kalau harga obligasi turun, imbal hasilnya untuk pembeli baru ikut turun.", a: false, why: "Berlawanan: harga turun membuat imbal hasil naik, karena kupon yang sama didapat dengan harga lebih murah." },
+            { t: "card", title: "Harga dan yield bergerak berlawanan", text: ["Kalau suku bunga naik, obligasi lama yang kuponnya lebih rendah jadi kurang menarik, sehingga harganya turun.", "Saat harga turun, yield bagi pembeli baru justru naik. Jadi harga obligasi dan imbal hasilnya selalu bergerak berlawanan arah."] },
+            { t: "tf", q: "Kalau harga obligasi turun, imbal hasilnya untuk pembeli baru ikut turun.", a: false, why: "Berlawanan: harga turun membuat yield naik, karena kupon yang sama didapat dengan harga lebih murah." },
             { t: "card", title: "Junk bond", text: ["Obligasi dari perusahaan berisiko punya peringkat kredit rendah dan bunganya tinggi. Julukannya junk bond.", "Tahun 1980-an Michael Milken di bank Drexel memakainya untuk membiayai banyak leveraged buyout, sampai Drexel bangkrut tahun 1990."], see: "Drexel Burnham Lambert bangkrut, akhir era junk bond" },
             { t: "pick", q: "Kenapa junk bond membayar bunga lebih tinggi?", opts: ["Karena risiko gagal bayarnya lebih tinggi", "Karena dijamin negara", "Karena jatuh temponya lebih pendek"], why: "Bunga tinggi adalah imbalan atas risiko. Makin rendah peringkat kredit, makin tinggi bunga yang diminta pembeli." }
           ]
         },
         {
-          id: "u13l3", title: "Pasar uang", icon: "wallet",
+          id: "u13l3", title: "Money market", icon: "wallet",
           steps: [
-            { t: "card", title: "Pinjaman jangka pendek", text: ["Pasar uang adalah tempat pinjam-meminjam kurang dari setahun: deposito, Treasury bill atau SPN, dan commercial paper.", "Risikonya rendah dan mudah dicairkan, tapi hasilnya juga kecil."] },
-            { t: "match", q: "Pasangkan alat pasar uang dengan penerbitnya", pairs: [["Deposito", "Bank"], ["Treasury bill atau SPN", "Negara"], ["Commercial paper", "Perusahaan besar"]] },
-            { t: "card", title: "Pasar uang untuk orang biasa", text: ["Tahun 1971 Bruce Bent dan Henry Brown membuat reksa dana pasar uang pertama. Orang biasa akhirnya bisa ikut menikmati bunga pasar uang.", "Nilai unitnya dijaga tetap 1 dolar, sehingga terasa seaman tabungan."], see: "Reserve Fund, reksa dana pasar uang pertama" },
-            { t: "card", title: "Aman, tapi bukan nol risiko", text: ["September 2008, sehari setelah Lehman bangkrut, Reserve Primary Fund turun ke 97 sen karena memegang surat utang Lehman.", "Investor panik menarik uang dari dana pasar uang lain, dan pemerintah Amerika terpaksa menjaminnya."], see: "Reserve Primary Fund jatuh di bawah 1 dolar" },
+            { t: "card", title: "Pinjaman jangka pendek", text: ["Money market adalah tempat pinjam-meminjam kurang dari setahun: deposito, Treasury bill atau SPN, dan commercial paper.", "Risikonya rendah dan mudah dicairkan, tapi hasilnya juga kecil."] },
+            { t: "match", q: "Pasangkan alat money market dengan penerbitnya", pairs: [["Deposito", "Bank"], ["Treasury bill atau SPN", "Negara"], ["Commercial paper", "Perusahaan besar"]] },
+            { t: "card", title: "Money market untuk orang biasa", text: ["Tahun 1971 Bruce Bent dan Henry Brown membuat reksa dana pasar uang pertama. Orang biasa akhirnya bisa ikut menikmati bunga money market.", "Nilai unitnya dijaga tetap 1 dolar, sehingga terasa seaman tabungan."], see: "Reserve Fund, reksa dana pasar uang pertama" },
+            { t: "card", title: "Aman, tapi bukan nol risiko", text: ["September 2008, sehari setelah Lehman bangkrut, Reserve Primary Fund turun ke 97 sen karena memegang surat utang Lehman.", "Investor panik menarik uang dari dana money market lain, dan pemerintah Amerika terpaksa menjaminnya."], see: "Reserve Primary Fund jatuh di bawah 1 dolar" },
             { t: "tf", q: "Reksa dana pasar uang tidak mungkin rugi sama sekali.", a: false, why: "Risikonya rendah, tapi kalau surat utang di dalamnya gagal bayar, nilainya bisa turun, seperti tahun 2008." },
             { t: "pick", q: "Untuk dana darurat, mana yang paling cocok?", opts: ["Deposito atau reksa dana pasar uang", "Saham satu perusahaan", "Investasi di startup"], why: "Dana darurat harus aman dan cepat dicairkan, justru saat keadaan buruk." }
           ]
@@ -566,7 +566,7 @@ window.LEARN = {
     },
     {
       id: "u14", title: "Hedge fund, ventura, dan trust", icon: "compass",
-      desc: "Investasi yang biasanya hanya untuk orang kaya: hedge fund, modal ventura, angel investor, dan trust fund.",
+      desc: "Investasi yang biasanya hanya untuk orang kaya: hedge fund, venture capital, angel investor, dan trust fund.",
       lessons: [
         {
           id: "u14l1", title: "Hedge fund", icon: "shield-check",
@@ -580,13 +580,13 @@ window.LEARN = {
           ]
         },
         {
-          id: "u14l2", title: "Modal ventura dan angel", icon: "rocket",
+          id: "u14l2", title: "Venture capital dan angel", icon: "rocket",
           steps: [
             { t: "card", title: "Angel: uang pribadi, paling awal", text: ["Angel investor adalah orang kaya yang menanam uang pribadinya di usaha yang baru mulai. Istilahnya dari teater Broadway, untuk pemodal pertunjukan yang nyaris tutup.", "Tahun 1998 Andy Bechtolsheim memberi 100 ribu dolar untuk Google yang masih dijalankan dua mahasiswa Stanford."], see: "Bechtolsheim memberi cek 100 ribu dolar untuk Google" },
-            { t: "card", title: "Modal ventura: uang orang lain, banyak taruhan", text: ["Firma modal ventura mengelola uang dana pensiun dan orang kaya, lalu menyebarnya ke banyak startup.", "Tahun 1957 ARD menanam 70 ribu dolar di Digital Equipment Corporation. Nilainya melonjak berlipat-lipat dan menjadi kisah sukses modal ventura pertama."], see: "ARD, firma modal ventura pertama, berdiri" },
-            { t: "match", q: "Pasangkan pemodal dengan cirinya", pairs: [["Angel investor", "Uang pribadi, masuk paling awal"], ["Modal ventura", "Mengelola uang orang lain untuk banyak startup"], ["Private equity", "Membeli perusahaan yang sudah mapan"]] },
-            { t: "card", title: "Tahap-tahap pendanaan", text: ["Startup biasanya mulai dari modal sendiri, lalu seed dari angel investor, lalu seri A, B, C dari modal ventura.", "Ujungnya IPO di bursa atau dibeli perusahaan lain. Di situlah para investor awal menikmati hasilnya."], ex: "Gojek dan Tokopedia melewati banyak putaran pendanaan sebelum bergabung dan IPO sebagai GoTo." },
-            { t: "tf", q: "Sebagian besar startup yang didanai modal ventura akhirnya sukses besar.", a: false, why: "Kebanyakan gagal. Modal ventura bertahan karena satu atau dua yang sukses besar bisa menutup semua kerugian." },
+            { t: "card", title: "Venture capital: uang orang lain, banyak taruhan", text: ["Firma venture capital mengelola uang dana pensiun dan orang kaya, lalu menyebarnya ke banyak startup.", "Tahun 1957 ARD menanam 70 ribu dolar di Digital Equipment Corporation. Nilainya melonjak berlipat-lipat dan menjadi kisah sukses venture capital pertama."], see: "ARD, firma venture capital pertama, berdiri" },
+            { t: "match", q: "Pasangkan pemodal dengan cirinya", pairs: [["Angel investor", "Uang pribadi, masuk paling awal"], ["Venture capital", "Mengelola uang orang lain untuk banyak startup"], ["Private equity", "Membeli perusahaan yang sudah mapan"]] },
+            { t: "card", title: "Tahap-tahap pendanaan", text: ["Startup biasanya mulai dari equity, lalu seed dari angel investor, lalu seri A, B, C dari venture capital.", "Ujungnya IPO di bursa atau dibeli perusahaan lain. Di situlah para investor awal menikmati hasilnya."], ex: "Gojek dan Tokopedia melewati banyak putaran pendanaan sebelum bergabung dan IPO sebagai GoTo." },
+            { t: "tf", q: "Sebagian besar startup yang didanai venture capital akhirnya sukses besar.", a: false, why: "Kebanyakan gagal. Venture capital bertahan karena satu atau dua yang sukses besar bisa menutup semua kerugian." },
             { t: "blank", q: "Peter Thiel menanam 500 ribu dolar untuk sekitar 10 persen saham ___ tahun 2004.", opts: ["Facebook", "Google", "Gojek"], why: "Ia menjadi investor luar pertama Facebook, contoh klasik angel investor." }
           ]
         },

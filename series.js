@@ -8,7 +8,7 @@ window.SERIES = {
     sub: "Seberapa cepat harga barang naik dalam setahun. Batang tinggi berarti uang cepat kehilangan daya beli.",
     unit: "%",
     kind: "bar",
-    source: "IMF World Economic Outlook (lewat Wikipedia: Economy of Indonesia)",
+    source: "IMF World Economic Outlook (lewat Wikipedia: Economy of Indonesia; dicocokkan dengan id.wikipedia: Ekonomi Indonesia)",
     url: "https://en.wikipedia.org/wiki/Economy_of_Indonesia",
     note: "Rata-rata inflasi setahun, bukan inflasi Desember ke Desember. Angka 2025 masih perkiraan IMF. Pada 1964–1967, sebelum tabel ini dimulai, inflasi sempat sekitar 1.000% setahun.",
     data: {
@@ -81,7 +81,7 @@ window.SERIES = {
       1990: ["IPO Gudang Garam", "IPO Gudang Garam"],
       1997: ["Krisis Asia dimulai di Thailand", "Krisis Asia"],
       1998: ["Lo Kheng Hong memborong saham saat krisis 1998", "Lo Kheng Hong borong saham"],
-      2000: ["Gelembung dot-com pecah", "Dot-com pecah"],
+      2000: ["Dot-com bubble pecah", "Dot-com pecah"],
       2007: ["BEJ dan BES bergabung menjadi BEI", "BEI lahir"],
       2008: ["Lehman Brothers bangkrut", "Krisis 2008"],
       2020: ["WHO menyatakan pandemi COVID-19", "Pandemi"],

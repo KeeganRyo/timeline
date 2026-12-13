@@ -420,13 +420,13 @@ window.IMAGES = {
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:British_American_Tobacco_Headquarters.jpg"
  },
- "Gelembung tulip pecah di Belanda": {
+ "Tulip mania pecah di Belanda": {
   "src": "images/gelembung-tulip-pecah-di-belanda.jpg",
   "artist": "Jan Brueghel the Younger",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Jan_Brueghel_the_Younger,_Satire_on_Tulip_Mania,_c._1640.jpg"
  },
- "Gelembung South Sea pecah": {
+ "South Sea Bubble pecah": {
   "src": "images/gelembung-south-sea-pecah.jpg",
   "artist": "MostEpic",
   "license": "CC BY-SA 4.0",
@@ -444,7 +444,7 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Reserve_System.svg"
  },
- "Crash Wall Street dan awal Depresi Besar": {
+ "Crash Wall Street dan awal Great Depression": {
   "src": "images/crash-wall-street-dan-awal-depresi-besar.jpg",
   "artist": "US-gov",
   "license": "Public domain",
@@ -576,7 +576,7 @@ window.IMAGES = {
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:2025_G20_Johannesburg_summit_Family_Photo.jpg"
  },
- "Gelembung dot-com pecah": {
+ "Dot-com bubble pecah": {
   "src": "images/gelembung-dot-com-pecah.jpg",
   "artist": "Lalala666 at English Wikipedia",
   "license": "Public domain",
@@ -894,7 +894,7 @@ window.IMAGES = {
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Plaza_Sudirman-Marein_-_panoramio.jpg"
  },
- "Gelembung ekonomi Jepang pecah": {
+ "Bubble ekonomi Jepang pecah": {
   "src": "images/gelembung-ekonomi-jepang-pecah.jpg",
   "artist": "Wikideas1",
   "license": "CC0",
@@ -1788,7 +1788,7 @@ window.IMAGES = {
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bank-of-England.jpg"
  },
- "Gelembung Mississippi John Law pecah": {
+ "Mississippi Bubble John Law pecah": {
   "src": "images/gelembung-mississippi-john-law-pecah.jpg",
   "artist": "Rama",
   "license": "Public domain",
@@ -2316,7 +2316,7 @@ window.IMAGES = {
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sees_Candies_headquarters.jpg"
  },
- "Templeton merekrut Mark Mobius untuk pasar berkembang": {
+ "Templeton merekrut Mark Mobius untuk emerging market": {
   "src": "images/templeton-merekrut-mark-mobius-untuk-pasar-berkembang.jpg",
   "artist": "Coolcaesar",
   "license": "CC BY-SA 4.0",
