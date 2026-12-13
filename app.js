@@ -726,11 +726,11 @@
   const bizOf = p => (D.families || []).filter(f => f.biz && inTree(f.tree, p.name));
   $("#families").innerHTML = (D.families || []).map(f => `<article class="fam">
       <h3>${esc(f.name)}</h3>
-      <div class="tree"><ul>${famTree(f.tree)}</ul></div>
+      <div class="tree"><ul>${famTree(f.tree)}</ul></div><p class="treehint">Geser ke kiri dan kanan untuk melihat seluruh silsilah.</p>
       ${f.biz ? bizHtml(f.biz) : ""}
     </article>`).join("");
   // pohon lebar: mulai dari tengah supaya akar keluarga langsung terlihat
-  const centerTrees = () => document.querySelectorAll("#families .tree").forEach(t => { if (t.scrollWidth > t.clientWidth) t.scrollLeft = (t.scrollWidth - t.clientWidth) / 2; });
+  const centerTrees = () => document.querySelectorAll("#families .tree").forEach(t => { const w = t.scrollWidth > t.clientWidth + 2; t.classList.toggle("wide", w); if (w) t.scrollLeft = (t.scrollWidth - t.clientWidth) / 2; });
   requestAnimationFrame(centerTrees);
   new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { centerTrees(); o.disconnect(); } }).observe($("#families"));
 

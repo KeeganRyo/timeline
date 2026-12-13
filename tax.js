@@ -19,11 +19,11 @@
   const OPRE = [10e6, 50e6, 100e6, 300e6];
   form.innerHTML = `
     <div class="fxtoggle tmode" role="group" aria-label="Jenis penghasilan"><button type="button" class="tab" data-tm="kar">Karyawan</button><button type="button" class="tab" data-tm="umkm">UMKM</button></div>
-    <div id="tkar">
+    <div id="tkar" class="tpane">
     <label class="cfield" for="tgaji"><span>Gaji bruto per bulan</span></label>
     <div class="cin"><b>Rp</b><input id="tgaji" type="text" inputmode="numeric" autocomplete="off" maxlength="14"></div>
     <div class="cpre">${PRE.map(v => `<button type="button" class="chip" data-tg="${v}">${nf(v / 1e6)} juta</button>`).join("")}</div>
-    <label class="cfield" for="tbonus"><span>THR dan bonus setahun</span></label>
+    <label class="cfield cyr" for="tbonus"><span>THR dan bonus setahun</span></label>
     <div class="cin"><b>Rp</b><input id="tbonus" type="text" inputmode="numeric" autocomplete="off" maxlength="14"></div>
     <div class="cfield cyr"><span>Status</span></div>
     <div class="cquick" role="group" aria-label="Status pernikahan"><button type="button" class="chip" data-ts="TK">Lajang</button><button type="button" class="chip" data-ts="K">Menikah</button></div>
@@ -32,7 +32,7 @@
     <label class="tchk"><input type="checkbox" id="tiur"> <span>Potong iuran JHT 2% dan JP 1% dari gaji</span></label>
     <p class="lnote">${IC("info")}<span>Perkiraan untuk karyawan tetap. Tanggungan maksimal 3 orang. Batas upah iuran JP diabaikan. Tunjangan dan natura lain belum dihitung. Aturan bisa berubah, jadi cek pajak.go.id untuk angka resminya.</span></p>
     </div>
-    <div id="tumkm" hidden>
+    <div id="tumkm" class="tpane" hidden>
     <label class="cfield" for="tomzet"><span>Omzet rata-rata per bulan</span></label>
     <div class="cin"><b>Rp</b><input id="tomzet" type="text" inputmode="numeric" autocomplete="off" maxlength="14"></div>
     <div class="cpre">${OPRE.map(v => `<button type="button" class="chip" data-to="${v}">${nf(v / 1e6)} juta</button>`).join("")}</div>
