@@ -8,35 +8,35 @@ window.SCHOOL_QS = [
   ["negara", "Seberapa besar peran negara?"]
 ];
 window.SCHOOLS = [
-  { id: "merkantilisme", name: "Merkantilisme", ic: "ship", era: "Abad ke-16 sampai 18", from: 1550, to: 1776,
+  { id: "merkantilisme", name: "Mercantilism", idn: "Merkantilisme", ic: "ship", era: "Abad ke-16 sampai 18", from: 1550, to: 1776,
     who: ["Thomas Mun", "Jean-Baptiste Colbert"],
     idea: "Negara kaya kalau emas dan peraknya menumpuk. Caranya: ekspor sebanyak-banyaknya, impor sesedikit mungkin, dan kuasai koloni sebagai sumber bahan mentah murah.",
     a: { kaya: "Emas dan perak yang masuk lewat surplus dagang.", harga: "Bukan perhatian utama. Emas yang masuk dianggap kekuatan, bukan pemicu harga naik.", krisis: "Lindungi industri dalam negeri dengan tarif dan larangan impor.", negara: "Besar: tarif, monopoli dagang, dan koloni." },
     legacy: "Ditinggalkan para ekonom setelah Adam Smith, tapi semangatnya hidup lagi tiap kali negara berlomba menaikkan tarif.",
     events: ["VOC didirikan", "Buku Thomas Mun, pegangan kaum merkantilis, terbit", "Pembantaian Banda dan monopoli pala"],
     src: "https://en.wikipedia.org/wiki/Mercantilism" },
-  { id: "fisiokrat", name: "Fisiokrat", ic: "sprout", era: "Prancis, 1750-an sampai 1780-an", from: 1756, to: 1790,
+  { id: "fisiokrat", name: "Physiocrats", idn: "Fisiokrat", ic: "sprout", era: "Prancis, 1750-an sampai 1780-an", from: 1756, to: 1790,
     who: ["François Quesnay", "Anne Robert Jacques Turgot"],
     idea: "Kekayaan sejati lahir dari tanah. Hanya pertanian yang menghasilkan lebih dari yang dipakai; pabrik dan pedagang cuma mengubah bentuk dan memindahkan barang.",
     a: { kaya: "Tanah dan hasil pertanian.", harga: "Aturan dagang yang berbelit membuat harga hasil panen tidak wajar.", krisis: "Bebaskan perdagangan gandum dan sederhanakan pajak.", negara: "Kecil. Semboyan laissez-faire (biarkan saja) lahir dari lingkaran mereka." },
     legacy: "Model aliran ekonomi pertama, Tableau économique, dan gagasan pasar bebas yang kemudian diambil Adam Smith.",
     events: ["Quesnay menggambar Tableau économique"],
     src: "https://en.wikipedia.org/wiki/Physiocracy" },
-  { id: "klasik", name: "Klasik", ic: "landmark", era: "1776 sampai sekitar 1870", from: 1776, to: 1871,
+  { id: "klasik", name: "Classical economics", idn: "Ekonomi klasik", ic: "landmark", era: "1776 sampai sekitar 1870", from: 1776, to: 1871,
     who: ["Adam Smith", "David Ricardo", "Jean-Baptiste Say", "Thomas Malthus", "John Stuart Mill"],
     idea: "Kekayaan bangsa adalah barang dan jasa yang diproduksi rakyatnya. Pembagian kerja, perdagangan bebas, dan kepentingan pribadi yang bersaing di pasar, seolah dituntun invisible hand, membuat semua orang lebih makmur.",
     a: { kaya: "Kerja manusia, pembagian kerja, dan perdagangan.", harga: "Jumlah uang yang bertambah lebih cepat dari barang.", krisis: "Pasar akan pulih sendiri. Hukum Say: penawaran menciptakan permintaannya sendiri.", negara: "Kecil: pertahanan, hukum, dan prasarana umum." },
     legacy: "Fondasi ilmu ekonomi. Keunggulan komparatif Ricardo masih jadi dasar argumen perdagangan bebas.",
     events: ["Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif"],
     src: "https://en.wikipedia.org/wiki/Classical_economics" },
-  { id: "marxian", name: "Marxian", ic: "factory", era: "Sejak 1867", from: 1867,
+  { id: "marxian", name: "Marxian economics", ic: "factory", era: "Sejak 1867", from: 1867,
     who: ["Karl Marx", "Friedrich Engels"],
     idea: "Nilai barang berasal dari kerja. Untung pemilik modal adalah surplus value: bagian kerja buruh yang tidak dibayar. Karena itu kapitalisme penuh pertentangan kelas dan krisis yang berulang.",
     a: { kaya: "Kerja buruh. Pemilik modal mengambil nilai lebihnya.", harga: "Bukan fokus utama. Yang dipersoalkan siapa yang menikmati hasil kerja.", krisis: "Krisis adalah bawaan kapitalisme. Jalan keluarnya mengubah siapa yang memiliki alat produksi.", negara: "Pada negara-negara komunis, negara menguasai pabrik, tanah, dan perencanaan." },
     legacy: "Dasar ideologi negara komunis abad ke-20. Kritiknya soal ketimpangan dan krisis tetap dibaca sampai sekarang.",
     events: ["Marx menerbitkan Das Kapital"],
     src: "https://en.wikipedia.org/wiki/Marxian_economics" },
-  { id: "neoklasik", name: "Neoklasik", ic: "scale", era: "Sejak 1871", from: 1871,
+  { id: "neoklasik", name: "Neoclassical economics", idn: "Neoklasik", ic: "scale", era: "Sejak 1871", from: 1871,
     who: ["William Stanley Jevons", "Carl Menger", "Léon Walras", "Alfred Marshall"],
     idea: "Harga ditentukan oleh guna marginal, yaitu guna satu unit tambahan, dan bertemunya permintaan dengan penawaran. Ekonomi mulai dihitung dengan matematika dan grafik.",
     a: { kaya: "Pilihan orang yang saling menukar barang sesuai kebutuhannya.", harga: "Permintaan lebih besar dari penawaran, atau uang beredar bertambah.", krisis: "Biasanya pasar menyesuaikan diri; negara cukup memperbaiki kegagalan pasar.", negara: "Terbatas: mengatur monopoli, polusi, dan barang publik." },
@@ -57,7 +57,7 @@ window.SCHOOLS = [
     legacy: "Melahirkan makroekonomi. Dipakai lagi saat krisis 2008 dan pandemi, tapi sempat runtuh pamornya karena stagflasi 1970-an.",
     events: ["Keynes menerbitkan The General Theory", "Konferensi Bretton Woods", "Embargo minyak 1973"],
     src: "https://en.wikipedia.org/wiki/Keynesian_economics" },
-  { id: "monetarisme", name: "Monetarisme", ic: "banknote", era: "Sejak 1960-an, puncaknya 1970-an sampai 1980-an", from: 1963,
+  { id: "monetarisme", name: "Monetarism", idn: "Monetarisme", ic: "banknote", era: "Sejak 1960-an, puncaknya 1970-an sampai 1980-an", from: 1963,
     who: ["Milton Friedman", "Anna Schwartz"],
     idea: "Inflasi selalu dan di mana pun adalah fenomena moneter. Yang paling menentukan naik-turunnya ekonomi adalah jumlah uang beredar, jadi bank sentral cukup menjaganya tumbuh pelan dan stabil.",
     a: { kaya: "Pasar bebas dengan uang yang stabil.", harga: "Terlalu banyak uang dicetak.", krisis: "Jangan biarkan jumlah uang menyusut seperti tahun 1930-an. Selebihnya, ikuti aturan yang tetap.", negara: "Kecil. Bank sentral sebaiknya mengikuti aturan, bukan selera." },
@@ -131,14 +131,14 @@ window.mountCompare = (root, cfg) => {
     const used = new Set();
     const evs = s.events.map(evOK).filter(Boolean);
     $(".mzcard").innerHTML = `
-      <div class="mzhead"><span class="mzic">${IC(s.ic)}</span><div><h3>${esc(s.name)}</h3><p class="mzera">${esc(s.era)}</p></div></div>
+      <div class="mzhead"><span class="mzic">${IC(s.ic)}</span><div><h3>${esc(s.name)}</h3><p class="mzera">${s.idn ? `${esc(s.idn)} · ` : ""}${esc(s.era)}</p></div></div>
       ${TL.nameBox ? TL.nameBox((window.NAME_KEYS || {})[s.id] || [s.name], "mznm") : ""}
       <p class="mzwho">${IC(cfg.whoIc || "users")}<span>${cfg.whoLab ? `<b>${esc(cfg.whoLab)}:</b> ` : ""}${s.who.map(esc).join(", ")}</span></p>
       <p class="mzidea">${gloss(s.idea, used)}</p>
       ${cfg.meters && s.m ? `<dl class="mzmeters">${cfg.meters.map(([k, lab, lo, hi]) => meter(lab, s.m[k], lo, hi)).join("")}</dl>` : ""}
       <dl class="mzqa">${QS.map(([k, lab]) => `<div><dt>${esc(lab)}</dt><dd>${gloss(s.a[k], used)}</dd></div>`).join("")}</dl>
       <p class="mzleg">${IC(cfg.legIc || "history")}<span><b>${esc(cfg.legLab || "Warisannya")}:</b> ${gloss(s.legacy, used)}</span></p>
-      ${evs.length ? `<div class="mzev"><h4>Kejadian terkait</h4><div class="mzchips">${evs.map(it => `<button type="button" class="chip" data-mzgo="${esc(it.id)}">${IC("arrow-up-right")}${esc(it.title)}</button>`).join("")}</div></div>` : ""}
+      ${evs.length ? `<div class="mzev"><h4>Related Events</h4><div class="mzchips">${evs.map(it => `<button type="button" class="chip" data-mzgo="${esc(it.id)}">${IC("arrow-up-right")}${esc(it.title)}</button>`).join("")}</div></div>` : ""}
       <a class="mzsrc" href="${esc(s.src)}" target="_blank" rel="noopener">${IC("link")}Sumber: Wikipedia</a>`;
   };
   const drawCmp = () => {

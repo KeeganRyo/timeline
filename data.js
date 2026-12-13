@@ -8088,98 +8088,98 @@ window.TIMELINE = {
     ["Junius Spencer Morgan", "J. P. Morgan", "guru", "Ayah dan guru bisnis yang membuka jalan J. P. Morgan di dunia perbankan London dan New York."]
   ],
   lineages: [
-    {"title": "Aliran Benjamin Graham", "root": "Benjamin Graham", "desc": "Investasi nilai: hitung nilai sebenarnya, beli jauh di bawahnya. Dari kelas di Columbia lahir investor terkaya abad ke-20."},
-    {"title": "Aliran Soros", "root": "Karl Popper", "desc": "Dari filsafat ke money market: pasar tidak selalu benar, dan saat salahnya besar, taruhannya bisa besar juga."},
+    {"title": "The Benjamin Graham School", "root": "Benjamin Graham", "desc": "Investasi nilai: hitung nilai sebenarnya, beli jauh di bawahnya. Dari kelas di Columbia lahir investor terkaya abad ke-20."},
+    {"title": "The Soros Lineage", "root": "Karl Popper", "desc": "Dari filsafat ke money market: pasar tidak selalu benar, dan saat salahnya besar, taruhannya bisa besar juga."},
     {"title": "Tiger cubs", "root": "Julian Robertson", "desc": "Anak didik Tiger Management yang membuka dana sendiri, dari raksasa teknologi sampai keruntuhan Archegos."},
     {"title": "Emerging market", "root": "John Templeton", "desc": "Beli saat orang lain pesimis, di negara yang dianggap terlalu berisiko."},
     {"title": "Index fund", "root": "Walter Morgan", "desc": "Dari dana tertua Amerika ke gagasan beli seluruh pasar dengan biaya serendah mungkin."},
     {"title": "Rumah Peneleh", "root": "H.O.S. Tjokroaminoto", "desc": "Satu rumah kos di Surabaya melahirkan pemimpin tiga aliran besar: nasionalis, komunis, dan Islam."},
-    {"title": "Teknokrat ekonomi", "root": "Sumitro Djojohadikusumo", "desc": "Fakultas Ekonomi UI yang menyiapkan para perancang ekonomi Orde Baru."}
+    {"title": "Economic Technocrats", "root": "Sumitro Djojohadikusumo", "desc": "Fakultas Ekonomi UI yang menyiapkan para perancang ekonomi Orde Baru."}
   ],
 
   collections: [
-    { title: "Investor legendaris", desc: "Graham, Buffett, Munger, Soros, Templeton, Bogle, Dalio, sampai Lo Kheng Hong: siapa belajar dari siapa, dan bagaimana taruhan mereka bersinggungan dengan krisis.",
+    { title: "Legendary Investors", desc: "Graham, Buffett, Munger, Soros, Templeton, Bogle, Dalio, sampai Lo Kheng Hong: siapa belajar dari siapa, dan bagaimana taruhan mereka bersinggungan dengan krisis.",
       people: ["Jesse Livermore", "John Maynard Keynes", "Benjamin Graham", "Philip Fisher", "John Templeton", "Walter Schloss", "Charlie Munger", "Warren Buffett", "John Bogle", "George Soros", "Jim Rogers", "Julian Robertson", "Mark Mobius", "Jim Simons", "Peter Lynch", "Ray Dalio", "Howard Marks", "Stanley Druckenmiller", "Scott Bessent", "Lo Kheng Hong", "Li Lu", "Michael Burry"],
       events: ["Jesse Livermore bertaruh turun saat Panik 1907", "Graham dan Dodd menerbitkan Security Analysis", "Keynes menerbitkan The General Theory", "Templeton membeli semua saham di bawah 1 dolar", "The Intelligent Investor terbit", "Buffett belajar dari Graham di Columbia", "Buffett mendirikan Buffett Partnership", "Fisher menerbitkan Common Stocks and Uncommon Profits", "Buffett bertemu Charlie Munger", "Buffett mengambil alih Berkshire Hathaway", "Berkshire membeli See's Candies", "Soros dan Rogers mendirikan Quantum Fund", "Ray Dalio mendirikan Bridgewater", "Bogle meluncurkan index fund pertama", "Julian Robertson mendirikan Tiger Management", "Templeton merekrut Mark Mobius untuk emerging market", "Black Monday", "Buffett membeli saham Coca-Cola", "Druckenmiller bergabung dengan Soros", "Black Wednesday: Soros mengalahkan Bank of England", "Mahathir menyalahkan Soros atas krisis", "Lo Kheng Hong memborong saham saat krisis 1998", "Howard Marks menulis memo bubble.com", "Dot-com bubble pecah", "Tiger Management ditutup", "Michael Burry bertaruh melawan kredit perumahan", "Lehman Brothers bangkrut", "Buffett menanam 5 miliar dolar di Goldman Sachs", "Berkshire membeli saham BYD", "Buffett memenangi taruhan melawan hedge fund", "Berkshire membeli saham lima perusahaan dagang Jepang", "Archegos runtuh", "BYD masuk pasar Indonesia", "Scott Bessent menjadi Menteri Keuangan Amerika", "Ray Dalio diumumkan sebagai penasihat Danantara", "Buffett mengumumkan pensiun sebagai CEO", "Buffett mundur sebagai ketua Berkshire"] },
-    { title: "Sejarah rupiah", desc: "Dari koin emas Mataram Kuno, kepeng Tiongkok, dan duit VOC sampai ORI, Gunting Sjafruddin, krisis 1998, rupiah digital, dan Rp18.000.",
+    { title: "History of the Rupiah", desc: "Dari koin emas Mataram Kuno, kepeng Tiongkok, dan duit VOC sampai ORI, Gunting Sjafruddin, krisis 1998, rupiah digital, dan Rp18.000.",
       events: ["Koin emas dan perak Mataram Kuno", "Kepeng Tiongkok jadi uang Jawa", "Dirham emas Samudra Pasai", "Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Belanda dan Hindia beralih ke standar emas", "Malaise melanda Hindia Belanda", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "Uang NICA beredar di Jawa", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "ORIDA, uang daerah Republik", "Gunting Sjafruddin", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "Sanering uang 1959", "Rupiah khusus Riau dan Irian Barat", "Redenominasi rupiah 1965", "Devaluasi rupiah 1971", "Devaluasi Kenop 15", "Devaluasi rupiah 1983", "Devaluasi rupiah 1986", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Soeharto melirik currency board", "Bank Indonesia menjadi independen", "Pecahan Rp100.000 pertama diterbitkan", "UU Mata Uang 2011", "Taper tantrum", "Indonesia memulai transaksi mata uang lokal", "QRIS diluncurkan", "Proyek Garuda: rupiah digital", "Bank emas Pegadaian dan BSI diresmikan", "Redenominasi rupiah masuk rencana pemerintah", "Rupiah tembus Rp18.000", "Perry Warjiyo mundur dari Bank Indonesia"] },
-    { title: "Mata uang penguasa dunia", desc: "Drakhma, denarius, dinar, florin, real Spanyol, pound, dan dolar: kenapa satu mata uang bisa menguasai dunia, lalu digantikan.",
+    { title: "World Reserve Currencies", desc: "Drakhma, denarius, dinar, florin, real Spanyol, pound, dan dolar: kenapa satu mata uang bisa menguasai dunia, lalu digantikan.",
       events: ["Perak Laurion membiayai armada Athena", "Denarius Romawi pertama dicetak", "Solidus emas Konstantinus", "Dinar emas Abdul Malik", "Florin emas Firenze", "Real Spanyol jadi uang dunia", "Joachimsthaler, cikal bakal nama dolar", "Perak Potosí ditemukan", "Galleon Manila mulai berlayar", "Wisselbank Amsterdam didirikan", "Bank of England didirikan", "Newton menetapkan harga emas", "Inggris menerapkan standar emas", "Dolar Amerika lahir lewat Coinage Act", "Franc germinal", "Uni Moneter Latin", "Yen lahir", "Inggris keluar dari standar emas", "Roosevelt melarang warga menyimpan emas", "Konferensi Bretton Woods", "Mark Jerman lahir dan Blokade Berlin", "Renminbi diterbitkan", "SDR diciptakan IMF", "Nixon menghentikan konversi dolar ke emas", "Era kurs mengambang dimulai", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Plaza Accord", "Euro diluncurkan", "Uang kertas dan koin euro beredar", "Yuan masuk keranjang SDR IMF", "Aset bank sentral Rusia dibekukan", "Rusia meminta gas dibayar rubel", "Indonesia bergabung dengan BRICS", "Harga emas menembus 4.000 dolar"] },
-    { title: "Hiperinflasi dan krisis mata uang", desc: "Dari koin Romawi yang tinggal sepuhan sampai lira, bolivar, dan rupiah: resep yang sama, korban yang sama.",
+    { title: "Hyperinflation & Currency Crises", desc: "Dari koin Romawi yang tinggal sepuhan sampai lira, bolivar, dan rupiah: resep yang sama, korban yang sama.",
       events: ["Black Wednesday: Soros mengalahkan Bank of England", "Mahathir menyalahkan Soros atas krisis", "Harga minyak anjlok 2014", "Koin perak Romawi tinggal sepuhan", "Dekret harga Diocletianus", "Dinasti Ming berdiri", "Henry VIII mengurangi kadar perak koin", "Continental dollar dicetak untuk perang kemerdekaan", "Assignat, uang kertas Revolusi Prancis", "Hiperinflasi Jerman", "Hiperinflasi Hungaria", "Yuan emas Kuomintang runtuh", "Sanering uang 1959", "Redenominasi rupiah 1965", "Black Wednesday dan George Soros", "Krisis Tequila di Meksiko", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Rusia gagal bayar utang", "Argentina mematok peso ke dolar", "Argentina gagal bayar utang", "Hiperinflasi Zimbabwe", "Ekuador memakai dolar Amerika", "Swiss melepas batas kurs franc", "Krisis lira Turki", "Venezuela mencoret lima nol", "Pound Lebanon runtuh", "Zimbabwe meluncurkan ZiG", "Jepang mengakhiri suku bunga negatif", "Javier Milei menang pemilu Argentina", "Rupiah tembus Rp18.000"] },
-    { title: "Uang digital dan kripto", desc: "Bitcoin, stablecoin, Libra, yuan digital, dan rupiah digital: siapa yang berhak mencetak uang di era internet.",
+    { title: "Digital Money & Crypto", desc: "Bitcoin, stablecoin, Libra, yuan digital, dan rupiah digital: siapa yang berhak mencetak uang di era internet.",
       events: ["Bitcoin lahir", "Bitcoin dipakai membeli pizza", "Tether (USDT) lahir", "India menarik 86 persen uang tunainya", "Facebook mengumumkan Libra", "QRIS diluncurkan", "Tiongkok menguji yuan digital", "Bahama meluncurkan Sand Dollar", "El Salvador menjadikan bitcoin alat bayar sah", "Terra-LUNA runtuh", "FTX bangkrut", "Proyek Garuda: rupiah digital", "ETF Bitcoin disetujui di Amerika", "UU GENIUS mengatur stablecoin"] },
-    { title: "Sejarah uang", desc: "Dari koin pertama di Lydia, uang kertas Tiongkok, perak dunia, bank sentral, standar emas, sampai bitcoin, QRIS, dan emas 4.000 dolar.",
+    { title: "History of Money", desc: "Dari koin pertama di Lydia, uang kertas Tiongkok, perak dunia, bank sentral, standar emas, sampai bitcoin, QRIS, dan emas 4.000 dolar.",
       events: ["Kerang cowrie dipakai sebagai uang", "Denarius Romawi pertama dicetak", "Dinar emas Abdul Malik", "Koin emas dan perak Mataram Kuno", "Kepeng Tiongkok jadi uang Jawa", "Real Spanyol jadi uang dunia", "Stockholms Banco menerbitkan uang kertas pertama Eropa", "Newton menetapkan harga emas", "Assignat, uang kertas Revolusi Prancis", "Roosevelt melarang warga menyimpan emas", "Mark Jerman lahir dan Blokade Berlin", "Uang kertas dan koin euro beredar", "Tether (USDT) lahir", "Rupiah tembus Rp18.000", "Koin pertama dicetak di Lydia", "Uang kertas jiaozi di Tiongkok", "Kubilai Khan menerbitkan uang kertas chao", "Dinasti Ming berdiri", "Bank Medici didirikan", "Perak Potosí ditemukan", "Galleon Manila mulai berlayar", "Wisselbank Amsterdam didirikan", "Tulip mania pecah di Belanda", "Bank of England didirikan", "Mississippi Bubble John Law pecah", "South Sea Bubble pecah", "Duit tembaga VOC beredar di Hindia", "Kemerdekaan Amerika Serikat", "Revolusi Prancis", "Dolar Amerika lahir lewat Coinage Act", "Napoleon mendirikan Banque de France", "Inggris menerapkan standar emas", "Javasche Bank didirikan", "Greenback dicetak untuk Perang Saudara Amerika", "Jerman beralih ke standar emas", "Belanda dan Hindia beralih ke standar emas", "Panik 1907 dan J. P. Morgan", "Bank sentral Amerika (The Fed) dibentuk", "Fixing harga emas London dimulai", "Hiperinflasi Jerman", "Inggris keluar dari standar emas", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "Konferensi Bretton Woods", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "Sanering uang 1959", "Redenominasi rupiah 1965", "Nixon menghentikan konversi dolar ke emas", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Volcker menaikkan suku bunga", "Krisis utang Amerika Latin", "Euro diluncurkan", "Bitcoin lahir", "QRIS diluncurkan", "Aset bank sentral Rusia dibekukan", "ETF Bitcoin disetujui di Amerika", "Bank emas Pegadaian dan BSI diresmikan", "UU GENIUS mengatur stablecoin", "Harga emas menembus 4.000 dolar"] },
-    { title: "Rothschild, minyak, dan Shell", desc: "Fakta, bukan mitos: dari ghetto Frankfurt, keuangan perang melawan Napoleon, saham Suez, minyak Baku dan Sumatra, sampai kongsi dengan Bakrie.",
+    { title: "Rothschild, Oil & Shell", desc: "Fakta, bukan mitos: dari ghetto Frankfurt, keuangan perang melawan Napoleon, saham Suez, minyak Baku dan Sumatra, sampai kongsi dengan Bakrie.",
       events: ["Mayer Amschel Rothschild menjadi agen istana Hesse", "Kemerdekaan Amerika Serikat", "Nathan Rothschild membiayai pasukan Wellington", "Pertempuran Waterloo", "Inggris menerapkan standar emas", "Mitos Rothschild dan Waterloo lahir", "Terusan Suez dibuka", "Perang Prancis–Prusia", "Inggris membeli saham Terusan Suez dengan pinjaman Rothschild", "Standard Oil didirikan", "Rothschild masuk ke minyak Baku (Bnito)", "Sumur minyak Telaga Said", "Royal Dutch didirikan untuk minyak Sumatra", "Kapal tanker Murex melewati Suez", "Royal Dutch dan Shell bergabung", "Standard Oil dipecah", "Fixing harga emas London dimulai", "Embargo minyak Amerika terhadap Jepang", "Nasionalisasi perusahaan Belanda", "Shell menjual aset Indonesia ke Permina", "Pertamina dibentuk", "Krisis utang Pertamina", "Bakrie dan Rothschild membentuk Bumi plc", "Perseteruan Bakrie–Rothschild di Bumi plc"] },
-    { title: "Bank-bank Indonesia", desc: "Dari duit tembaga VOC dan Javasche Bank sampai BLBI, Mandiri, QRIS, bank emas, dan Rp200 triliun di bank BUMN.",
+    { title: "Indonesian Banks", desc: "Dari duit tembaga VOC dan Javasche Bank sampai BLBI, Mandiri, QRIS, bank emas, dan Rp200 triliun di bank BUMN.",
       events: ["Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Belanda dan Hindia beralih ke standar emas", "Cikal bakal BRI berdiri di Purwokerto", "Uang pendudukan Jepang beredar", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "BCA berdiri", "Paket Oktober 1988 (Pakto 88)", "Skandal valas Bank Duta", "Bank Summa dilikuidasi", "Skandal Bapindo (Eddy Tansil)", "16 bank dilikuidasi", "Bank Indonesia mengucurkan BLBI", "Bank Mandiri didirikan", "Obligasi rekap perbankan diterbitkan", "Bank Indonesia menjadi independen", "LPS mulai menjamin simpanan", "Bank Century diselamatkan", "OJK dibentuk", "QRIS diluncurkan", "Bank emas Pegadaian dan BSI diresmikan", "Purbaya menggantikan Sri Mulyani", "Penempatan dana Rp200 triliun di bank Himbara"] },
-    { title: "Perang dan dompet negara", desc: "Bagaimana perang mengosongkan kas, memicu inflasi, embargo, dan kebijakan baru: dari Perang Candu sampai Gaza.",
+    { title: "War & Public Finance", desc: "Bagaimana perang mengosongkan kas, memicu inflasi, embargo, dan kebijakan baru: dari Perang Candu sampai Gaza.",
       events: ["Kemerdekaan Amerika Serikat", "Nathan Rothschild membiayai pasukan Wellington", "Greenback dicetak untuk Perang Saudara Amerika", "Perang Prancis–Prusia", "Aset bank sentral Rusia dibekukan", "Perang Candu Pertama", "Pemberontakan Taiping", "Kian Gwan didirikan", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Perang Aceh", "Politik Etis", "Perang Dunia I pecah", "Perjanjian Versailles", "Hiperinflasi Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Agresi Militer Belanda I", "Agresi Militer Belanda II", "Marshall Plan", "Konferensi Meja Bundar", "Perang Korea", "Kudeta Park Chung-hee dan lahirnya chaebol", "Pemberontakan PRRI/Permesta", "Operasi Trikora", "Konfrontasi Indonesia–Malaysia", "Redenominasi rupiah 1965", "Perang Vietnam", "Nixon menghentikan konversi dolar ke emas", "IGGI dibentuk", "Perang Yom Kippur", "Embargo minyak 1973", "Revolusi Iran dan guncangan minyak kedua", "Perang Teluk", "India membuka ekonominya", "Perang Kongo Kedua", "Hiperinflasi Zimbabwe", "Invasi Amerika ke Irak", "Harga BBM naik 2005 dan BLT", "Rusia menginvasi Ukraina", "Larangan ekspor minyak goreng dan CPO", "Harga BBM subsidi naik 2022", "The Fed menaikkan bunga tercepat dalam 40 tahun", "Perang Israel–Hamas pecah", "Gelombang boikot produk terafiliasi Israel"] },
-    { title: "Insentif dan kebijakan", desc: "Kebijakan yang mengubah perilaku pengusaha: monopoli, lisensi, deregulasi, larangan ekspor, potongan pajak, dan akibatnya bertahun-tahun kemudian.",
+    { title: "Incentives & Policy", desc: "Kebijakan yang mengubah perilaku pengusaha: monopoli, lisensi, deregulasi, larangan ekspor, potongan pajak, dan akibatnya bertahun-tahun kemudian.",
       events: ["Tanam Paksa (Cultuurstelsel) dimulai", "Undang-Undang Agraria 1870", "Koeli Ordonnantie dan poenale sanctie", "Program Benteng", "PP 10/1959 melarang pedagang asing di desa", "UU Penanaman Modal Asing 1967", "IGGI dibentuk", "Pelita I dimulai", "Devaluasi Kenop 15", "Paket Juni 1983 (Pakjun 83)", "Paket Oktober 1988 (Pakto 88)", "Gebrakan Sumarlin: uang ketat 1991", "Mobil nasional Timor", "WTO memutus sengketa mobil nasional", "Bank Indonesia mengucurkan BLBI", "Obligasi rekap perbankan diterbitkan", "LPS mulai menjamin simpanan", "Harga BBM naik 2005 dan BLT", "UU Minerba 2009", "Larangan ekspor mineral mentah 2014", "Tax amnesty Indonesia", "Mandatori biodiesel B30", "Larangan ekspor bijih nikel", "UU Cipta Kerja disahkan", "Larangan ekspor minyak goreng dan CPO", "Insentif PPN mobil listrik", "Pabrik sel baterai Hyundai–LG diresmikan", "UU P2SK disahkan", "PIK 2 Tropical Coastland jadi Proyek Strategis Nasional", "Danantara diluncurkan", "Program Makan Bergizi Gratis dimulai", "PPN 12 persen untuk barang mewah"] },
-    { title: "Konflik daerah dan kekayaan alam", desc: "Aceh, Papua, Timor Timur, dan PRRI: ketika hasil bumi dan cara membaginya memicu perang dan perjanjian.",
+    { title: "Regional Conflict & Natural Resources", desc: "Aceh, Papua, Timor Timur, dan PRRI: ketika hasil bumi dan cara membaginya memicu perang dan perjanjian.",
       events: ["Perang Aceh", "Pemberontakan PRRI/Permesta", "Operasi Trikora", "Perjanjian New York", "Kontrak Karya Freeport", "Pepera di Papua", "Gas Arun ditemukan", "GAM dideklarasikan", "Operasi Seroja (invasi Timor Timur)", "Soeharto membubarkan IGGI", "Referendum Timor Timur", "Otonomi daerah berlaku", "Tsunami Aceh", "Perjanjian damai Helsinki", "UU Minerba 2009", "Indonesia ambil alih 51% saham Freeport", "Kasus korupsi tata niaga timah"] },
-    { title: "Dari kongsi dagang ke merdeka", desc: "Rantai panjang dari Revolusi Prancis, Daendels, tanam paksa, dan Perang Dunia sampai proklamasi dan pengakuan kedaulatan.",
+    { title: "From Trading Company to Independence", desc: "Rantai panjang dari Revolusi Prancis, Daendels, tanam paksa, dan Perang Dunia sampai proklamasi dan pengakuan kedaulatan.",
       events: ["Marco Polo singgah di Sumatra", "Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Jardine Matheson didirikan", "Cikal bakal BRI berdiri di Purwokerto", "Royal Dutch didirikan untuk minyak Sumatra", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "BNI didirikan sebagai bank sentral Republik", "Perang Candu Pertama", "Pemberontakan Taiping", "Terusan Suez dibuka", "Perang Aceh", "Koeli Ordonnantie dan poenale sanctie", "Agresi Militer Belanda I", "Agresi Militer Belanda II", "VOC didirikan", "Revolusi Prancis", "VOC bangkrut dan dibubarkan", "Daendels menjadi Gubernur Jenderal Hindia Belanda", "Inggris merebut Jawa", "Pertempuran Waterloo", "Hindia Belanda dikembalikan ke Belanda", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Undang-Undang Agraria 1870", "Sumur minyak Telaga Said", "Politik Etis", "Budi Utomo didirikan", "Sumpah Pemuda", "Malaise melanda Hindia Belanda", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Proklamasi Kemerdekaan Indonesia", "Oeang Republik Indonesia (ORI) diterbitkan", "Konferensi Meja Bundar"] },
-    { title: "Dua perang dunia dan minyak", desc: "Bagaimana Versailles, Great Depression, dan perebutan minyak menyeret dunia, dan Hindia Belanda, ke dalam perang.",
+    { title: "Two World Wars & Oil", desc: "Bagaimana Versailles, Great Depression, dan perebutan minyak menyeret dunia, dan Hindia Belanda, ke dalam perang.",
       people: ["John D. Rockefeller Sr.", "Adolf Hitler"],
       events: ["Royal Dutch dan Shell bergabung", "Inggris keluar dari standar emas", "Standard Oil didirikan", "Sumur minyak Telaga Said", "Standard Oil dipecah", "Perang Dunia I pecah", "Revolusi Bolshevik di Rusia", "Perjanjian Versailles", "Hiperinflasi Jerman", "Crash Wall Street dan awal Great Depression", "Hitler menjadi Kanselir Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Serangan Pearl Harbor", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Konferensi Bretton Woods", "Marshall Plan"] },
-    { title: "Reformasi dan sesudahnya", desc: "Dari peluru di Trisakti sampai pemilu langsung, KPK, otonomi daerah, dan tiga presiden pilihan rakyat.",
+    { title: "Reformasi & After", desc: "Dari peluru di Trisakti sampai pemilu langsung, KPK, otonomi daerah, dan tiga presiden pilihan rakyat.",
       people: ["Prabowo Subianto", "Hashim Djojohadikusumo"],
       events: ["Demo Agustus 2025", "Purbaya menggantikan Sri Mulyani", "Tragedi Trisakti", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Pemilu 1999", "Bank Indonesia menjadi independen", "Otonomi daerah berlaku", "KPK dibentuk", "Bom Bali", "SBY dilantik, presiden pilihan langsung pertama", "Tsunami Aceh", "Partai Gerindra didirikan", "Jokowi dilantik menjadi presiden", "UU Cipta Kerja disahkan", "UU Ibu Kota Negara disahkan", "Prabowo dilantik menjadi presiden", "Program Makan Bergizi Gratis dimulai", "Danantara diluncurkan"] },
-    { title: "Hilirisasi, Tiongkok, dan komoditas", desc: "Batu bara, nikel, sawit: bagaimana permintaan Tiongkok dan larangan ekspor mengubah peta kekayaan Indonesia.",
+    { title: "Downstreaming, China & Commodities", desc: "Batu bara, nikel, sawit: bagaimana permintaan Tiongkok dan larangan ekspor mengubah peta kekayaan Indonesia.",
       people: ["Low Tuck Kwong", "Prajogo Pangestu", "Garibaldi Thohir"],
       events: ["UU Minerba 2009", "Mandatori biodiesel B30", "Insentif PPN mobil listrik", "Pabrik sel baterai Hyundai–LG diresmikan", "Tiongkok menerapkan 'tiga garis merah'", "Deng Xiaoping membuka ekonomi Tiongkok", "Tiongkok masuk WTO", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bayan Resources melantai di bursa", "Tiongkok menyalip Jepang", "Tiongkok meluncurkan Belt and Road", "Larangan ekspor mineral mentah 2014", "Smelter nikel Morowali diresmikan", "Larangan ekspor bijih nikel", "Larangan ekspor batu bara sebulan", "Larangan ekspor minyak goreng dan CPO", "Kereta Cepat Whoosh diresmikan", "Prajogo Pangestu jadi orang terkaya Indonesia", "Haji Isam membeli 30% saham Bayan"] },
-    { title: "Ekonomi negara: rantai sebab-akibat", desc: "Dari tulip mania sampai tarif Trump: krisis, kebijakan, dan keputusan yang saling memicu, dan dampaknya ke Indonesia.",
+    { title: "National Economy: Cause & Effect", desc: "Dari tulip mania sampai tarif Trump: krisis, kebijakan, dan keputusan yang saling memicu, dan dampaknya ke Indonesia.",
       match: { field: "ekonomi" },
       events: ["VOC didirikan", "VOC bangkrut dan dibubarkan", "Krisis utang Pertamina", "Paket Oktober 1988 (Pakto 88)", "16 bank dilikuidasi", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Mobil nasional Timor", "Peristiwa Malari", "Runtuhnya Uni Soviet", "KTT G20 Bali", "Rusia menginvasi Ukraina", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bank Century diselamatkan", "Djarum membeli BCA", "Sjamsul Nursalim jadi tersangka BLBI", "Indonesia ambil alih 51% saham Freeport", "Sritex dinyatakan pailit", "Danantara diluncurkan", "Bursa Efek Jakarta diaktifkan kembali"] },
-    { title: "Orde Baru", desc: "Dari malam 30 September sampai lengsernya Soeharto, dan orang-orang di sekitarnya.",
+    { title: "The New Order (Orde Baru)", desc: "Dari malam 30 September sampai lengsernya Soeharto, dan orang-orang di sekitarnya.",
       people: ["Soeharto", "Prabowo Subianto", "Sudono Salim"],
       events: ["Shell menjual aset Indonesia ke Permina", "Pertamina dibentuk", "Skandal valas Bank Duta", "IGGI dibentuk", "Operasi Seroja (invasi Timor Timur)", "Gebrakan Sumarlin: uang ketat 1991", "Soeharto membubarkan IGGI", "Gerakan 30 September (G30S/PKI)", "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden", "UU Penanaman Modal Asing 1967", "Soeharto dilantik sebagai Presiden penuh", "Pelita I dimulai", "Peristiwa Malari", "Indonesia swasembada beras", "Bob Hasan menjadi menteri", "Tragedi Trisakti", "Soeharto lengser"] },
-    { title: "Taipan Indonesia", desc: "Dari VOC dan raja gula sampai unicorn: para pendiri dan pewaris kerajaan bisnis terbesar di Indonesia.",
+    { title: "Indonesian Tycoons", desc: "Dari VOC dan raja gula sampai unicorn: para pendiri dan pewaris kerajaan bisnis terbesar di Indonesia.",
       match: { field: "bisnis", region: "indonesia" } },
-    { title: "Penakluk dunia", desc: "Empat orang yang membangun kekaisaran raksasa lewat perang.",
+    { title: "World Conquerors", desc: "Empat orang yang membangun kekaisaran raksasa lewat perang.",
       people: ["Alexander Agung", "Julius Caesar", "Genghis Khan", "Napoleon Bonaparte"],
       events: ["Kubilai Khan menerbitkan uang kertas chao", "Pertempuran Gaugamela", "Caesar menyeberangi Sungai Rubicon", "Augustus menjadi kaisar pertama Romawi", "Temujin dinobatkan menjadi Genghis Khan", "Pasukan Mongol menyerbu Jawa", "Berdirinya Majapahit", "Revolusi Prancis", "Pertempuran Waterloo"] },
-    { title: "Asia abad ke-20", desc: "Pemimpin yang membentuk Asia modern, dari Beijing sampai Singapura.",
+    { title: "20th-Century Asia", desc: "Pemimpin yang membentuk Asia modern, dari Beijing sampai Singapura.",
       people: ["Mao Zedong", "Lee Kuan Yew", "Soeharto"],
       events: ["Republik Rakyat Tiongkok berdiri", "Perang Korea", "Konferensi Asia-Afrika di Bandung", "Lompatan Jauh ke Depan", "Economic Development Board Singapura dibentuk", "Singapura merdeka", "Konfrontasi Indonesia–Malaysia", "Revolusi Kebudayaan", "Temasek didirikan", "Deng Xiaoping membuka ekonomi Tiongkok", "Pelita I dimulai", "Indonesia swasembada beras"] },
-    { title: "Krisis, skandal, dan BLBI", desc: "Bank ambruk, utang raksasa, buronan, dan bencana: sisi gelap para konglomerat.",
+    { title: "Crises, Scandals & BLBI", desc: "Bank ambruk, utang raksasa, buronan, dan bencana: sisi gelap para konglomerat.",
       events: ["Skandal valas Bank Duta", "Bank Mandiri didirikan", "Kasus korupsi Asabri", "Perseteruan Bakrie–Rothschild di Bumi plc", "Gebrakan Sumarlin: uang ketat 1991", "Bank Indonesia mengucurkan BLBI", "Obligasi rekap perbankan diterbitkan", "WTO memutus sengketa mobil nasional", "Jiwasraya gagal bayar polis", "UU P2SK disahkan", "Kasus korupsi tata niaga timah", "Bank Summa dilikuidasi", "Skandal Bapindo (Eddy Tansil)", "Eddy Tansil kabur dari LP Cipinang", "Kerusuhan Mei 1998 dan BCA diambil alih negara",
         "Asia Pulp & Paper berhenti membayar utang", "Semburan lumpur Lapindo", "Sjamsul Nursalim jadi tersangka BLBI", "Bos Texmaco ditangkap saat hendak kabur", "Soeharto lengser",
         "Krisis utang Pertamina", "16 bank dilikuidasi", "Skandal cessie Bank Bali", "Bank Century diselamatkan", "Suap perizinan Meikarta", "Djoko Tjandra ditangkap",
         "Vonis skandal Jiwasraya", "Sritex dinyatakan pailit", "Heboh pagar laut Tangerang", "Mobil nasional Timor", "VOC bangkrut dan dibubarkan"] },
-    { title: "Era digital", desc: "Generasi baru: dari ojek online sampai IPO raksasa di bursa.",
+    { title: "The Digital Era", desc: "Generasi baru: dari ojek online sampai IPO raksasa di bursa.",
       events: ["Tokopedia didirikan", "Gojek didirikan", "Bukalapak didirikan", "Blibli didirikan", "Traveloka didirikan", "Gojek dan Tokopedia merger menjadi GoTo", "IPO Bukalapak", "IPO GoTo"] },
-    { title: "Bursa dan pasar modal", desc: "Dari bursa kolonial di Batavia sampai IPO raksasa dan sovereign wealth fund.",
+    { title: "Stock Exchanges & Capital Markets", desc: "Dari bursa kolonial di Batavia sampai IPO raksasa dan sovereign wealth fund.",
       events: ["Bursa efek pertama dibuka di Batavia", "Bursa Efek Jakarta diaktifkan kembali", "Paket Oktober 1988 (Pakto 88)", "Indosat dijual ke STT Singapura", "IPO Adaro Energy", "IPO Bukalapak", "IPO GoTo", "IPO Barito Renewables (BREN)", "Danantara diluncurkan"] },
-    { title: "Akuisisi dan langkah besar", desc: "Beli, jual, merger, dan ekspansi: langkah bisnis yang mengubah peta konglomerat.",
+    { title: "Acquisitions & Big Moves", desc: "Beli, jual, merger, dan ekspansi: langkah bisnis yang mengubah peta konglomerat.",
       events: ["Indocement didirikan", "Mochtar Riady memimpin BCA", "First Pacific didirikan di Hong Kong", "Mochtar Riady membeli Bank Perniagaan Indonesia", "Lippo Bank lahir", "Mochtar Riady keluar dari BCA",
         "Keluarga Soeryadjaya melepas Astra", "Cycle & Carriage menguasai Astra", "Djarum membeli BCA", "Indosat dijual ke STT Singapura", "Bakrie membeli Kaltim Prima Coal", "Sampoerna dijual ke Philip Morris",
         "Bakrie dan Rothschild membentuk Bumi plc", "CT Corp membeli detik.com", "CT Corp mengambil alih Carrefour Indonesia", "Indonesia ambil alih 51% saham Freeport", "Djarum membeli Como 1907",
         "Indofood membeli Pinehill", "Gojek dan Tokopedia merger menjadi GoTo", "Ahli waris Michael Hartono menerima saham Dwimuria", "Haji Isam membeli 30% saham Bayan"] },
-    { title: "Raja rokok", desc: "Empat keluarga kretek: Sampoerna, Djarum, Gudang Garam, dan ke mana uangnya kemudian mengalir.",
+    { title: "Tobacco Kings", desc: "Empat keluarga kretek: Sampoerna, Djarum, Gudang Garam, dan ke mana uangnya kemudian mengalir.",
       people: ["Putera Sampoerna", "Michael Hartono", "Budi Hartono", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo"],
       events: ["HM Sampoerna didirikan", "Djarum didirikan", "Gudang Garam didirikan", "Pabrik Djarum terbakar", "Djarum membeli BCA", "Sampoerna dijual ke Philip Morris"] },
-    { title: "Dinasti keluarga", desc: "Kekayaan dan kekuasaan yang diwariskan dari orang tua ke anak.",
+    { title: "Family Dynasties", desc: "Kekayaan dan kekuasaan yang diwariskan dari orang tua ke anak.",
       people: ["John D. Rockefeller Sr.", "John D. Rockefeller Jr.", "Michael Hartono", "Budi Hartono", "Sudono Salim", "Anthony Salim", "Putera Sampoerna", "Prabowo Subianto", "Hashim Djojohadikusumo",
         "William Soeryadjaya", "Edwin Soeryadjaya", "Mochtar Riady", "James Riady", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo", "Achmad Bakrie", "Aburizal Bakrie"] },
-    { title: "Mazhab ekonomi", desc: "Dari merkantilisme zaman VOC, Adam Smith, Marx, dan Keynes sampai monetarisme, behavioral economics, dan pemotongan pajak Reagan: gagasan yang saling bantah dan kejadian yang membuktikan atau mematahkannya.",
+    { title: "Schools of Economic Thought", desc: "Dari merkantilisme zaman VOC, Adam Smith, Marx, dan Keynes sampai monetarisme, behavioral economics, dan pemotongan pajak Reagan: gagasan yang saling bantah dan kejadian yang membuktikan atau mematahkannya.",
       people: ["John Maynard Keynes"],
       events: ["Buku Thomas Mun, pegangan kaum merkantilis, terbit", "Quesnay menggambar Tableau économique", "Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif", "Marx menerbitkan Das Kapital", "Revolusi marginal: Menger dan Jevons", "Alfred Marshall menerbitkan Principles of Economics", "Crash Wall Street dan awal Great Depression", "Keynes menerbitkan The General Theory", "Hayek menerbitkan The Road to Serfdom", "Friedman dan Schwartz menerbitkan A Monetary History", "Embargo minyak 1973", "Kahneman dan Tversky menerbitkan teori prospek", "Volcker menaikkan suku bunga", "Reagan memangkas pajak besar-besaran", "Lehman Brothers bangkrut"] },
-    { title: "Private equity dan private markets", desc: "Membeli perusahaan dengan utang, memperbaikinya, lalu menjualnya lagi: dari J. P. Morgan dan LBO pertama McLean sampai KKR, Blackstone, dan pasar private credit 2 triliun dolar.",
+    { title: "Private Equity & Private Markets", desc: "Membeli perusahaan dengan utang, memperbaikinya, lalu menjualnya lagi: dari J. P. Morgan dan LBO pertama McLean sampai KKR, Blackstone, dan pasar private credit 2 triliun dolar.",
       people: ["J. P. Morgan"],
       events: ["McLean Industries melakukan leveraged buyout pertama", "KKR didirikan", "Blackstone didirikan", "KKR mengambil alih RJR Nabisco", "Dot-com bubble pecah", "Blackstone melantai di bursa", "Lehman Brothers bangkrut", "IMF: private credit tembus 2 triliun dolar", "Danantara diluncurkan"] },
-    { title: "Jenis-jenis investasi", desc: "Saham, obligasi, money market, reksa dana, hedge fund, venture capital, angel investor, private equity, dan trust fund: kapan masing-masing lahir dan kejadian yang membentuknya.",
+    { title: "Types of Investments", desc: "Saham, obligasi, money market, reksa dana, hedge fund, venture capital, angel investor, private equity, dan trust fund: kapan masing-masing lahir dan kejadian yang membentuknya.",
       people: ["J. P. Morgan", "George Soros", "John Bogle"],
       events: ["Venesia menerbitkan prestiti, cikal bakal obligasi negara", "Statute of Uses: Henry VIII menertibkan cikal bakal trust", "VOC didirikan", "Bank of England didirikan", "Inggris menerbitkan consol, obligasi tanpa jatuh tempo", "Van Ketwich membuat dana investasi pertama", "Kesepakatan Buttonwood, cikal bakal Bursa New York", "Goldman Sachs didirikan", "Standard Oil Trust dibentuk", "Indeks Dow Jones pertama diterbitkan", "Bursa efek pertama dibuka di Batavia", "Amerika mulai melelang Treasury bills", "ARD, firma venture capital pertama, berdiri", "Alfred Winslow Jones membuat hedge fund pertama", "McLean Industries melakukan leveraged buyout pertama", "Reserve Fund, reksa dana pasar uang pertama", "Bogle meluncurkan index fund pertama", "Istilah angel investor dipakai untuk pemodal startup", "KKR mengambil alih RJR Nabisco", "Drexel Burnham Lambert bangkrut, akhir era junk bond", "Black Wednesday: Soros mengalahkan Bank of England", "Bechtolsheim memberi cek 100 ribu dolar untuk Google", "LTCM runtuh dan diselamatkan 14 bank", "Peter Thiel menjadi investor luar pertama Facebook", "Reserve Primary Fund jatuh di bawah 1 dolar", "Archegos runtuh", "IMF: private credit tembus 2 triliun dolar", "Lloyd's: asuransi kapal lahir di kedai kopi", "Pasar beras Dojima memperdagangkan beras masa depan", "Bismarck memperkenalkan pensiun negara", "Amerika melahirkan REIT, saham properti untuk semua", "Mit Ghamr, bank syariah modern pertama", "CBOE membuka perdagangan stock options", "Bank Muamalat, bank syariah pertama Indonesia, berdiri", "Zopa, pinjaman P2P pertama", "OJK mulai mengatur pinjaman P2P"] }
   ],
 
   families: [
     {
-      name: "Keluarga Soeharto (Cendana)",
+      name: "Soeharto Family (Cendana)",
       tree: { ref: "Soeharto", spouse: { name: "Tien Soeharto", years: "1923–1996", info: "Siti Hartinah" },
         children: [
           { name: "Siti Hardijanti Rukmana", info: "Tutut; Citra Lamtoro Gung, jalan tol; Menteri Sosial 1998", spouse: { name: "Indra Rukmana", info: "almarhum" }, children: [ { name: "Dandy Rukmana", years: "l. 1973" }, { name: "Danty Rukmana", years: "l. 1975" }, { name: "Danny Rukmana", years: "l. 1978" }, { name: "Danvy Sekartaji Rukmana" } ] },
@@ -8188,14 +8188,14 @@ window.TIMELINE = {
           { name: "Titiek Soeharto", years: "l. 1959", info: "Siti Hediati Hariyadi", spouse: { ref: "Prabowo Subianto" }, children: [ { name: "Didit Hediprasetyo", years: "l. 1984" } ] },
           { name: "Tommy Soeharto", info: "Hutomo Mandala Putra; Humpuss, mobil Timor", spouse: { name: "Ardhia Pramesti Regita Cahyani", info: "Tata; menikah 1997, cerai 2006" } },
           { name: "Mamiek Soeharto", info: "Siti Hutami Endang Adiningsih" } ] },
-      biz: { group: "Bisnis keluarga Cendana", companies: [
+      biz: { group: "Cendana Family Business", companies: [
         { pt: "PT Bimantara Citra", info: "Bambang Trihatmodjo; media, telekomunikasi. Kini MNC (PT MNC Asia Holding)", past: true, products: ["RCTI (awal)"] },
         { pt: "PT Humpuss", info: "Tommy Soeharto; pelayaran, minyak", products: ["Humpuss Intermoda"] },
         { pt: "PT Citra Marga Nusaphala Persada Tbk", code: "CMNP", info: "jalan tol, dirintis Tutut", products: ["Tol dalam kota Jakarta"] },
         { pt: "PT Timor Putra Nasional", info: "mobil nasional, bubar setelah 1998", past: true, products: ["Timor S515"] } ] }
     },
     {
-      name: "Keluarga Djojohadikusumo",
+      name: "Djojohadikusumo Family",
       tree: { ref: "Sumitro Djojohadikusumo", info: "Ekonom, menteri di era Sukarno dan Soeharto", spouse: { name: "Dora Marie Sigar" },
         children: [
           { name: "Biantiningsih Djiwandono", info: "Bianti", spouse: { name: "J. Soedradjad Djiwandono", info: "Gubernur BI 1993–1998" } },
@@ -8208,11 +8208,11 @@ window.TIMELINE = {
         { pt: "PT Kiani Kertas", info: "pabrik pulp di Kalimantan Timur, pernah dipegang Prabowo (dulu milik Bob Hasan)", past: true } ] }
     },
     {
-      name: "Keluarga Hartono (Djarum)",
+      name: "Hartono Family (Djarum)",
       tree: { name: "Oei Wie Gwan", years: "w. 1963", info: "Pendiri Djarum di Kudus, 1951; sebelumnya usaha mercon Cap Leo di Rembang", spouse: { name: "Goei Tjoe Nio" },
         children: [ { ref: "Michael Hartono", spouse: { name: "Ikawati Budiarto" }, info: "empat anak; masing-masing mewarisi 49% saham Dwimuria (pengendali BCA) dibagi rata, sekitar 2,9 miliar dolar AS (2026)" }, { ref: "Budi Hartono", spouse: { name: "Widowati Hartono", info: "Giok Hartono" },
           children: [ { name: "Victor Rachmat Hartono", info: "putra sulung; CEO PT Djarum sejak 2026, Presdir Djarum Foundation" }, { name: "Martin Basuki Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] },
-      biz: { group: "Grup Djarum", companies: [
+      biz: { group: "Djarum Group", companies: [
         { pt: "PT Djarum", info: "rokok kretek, Kudus", products: ["Djarum Super", "Djarum 76", "LA Lights", "MLD"] },
         { pt: "PT Bank Central Asia Tbk", code: "BBCA", info: "bank swasta terbesar, dikendalikan sejak 2002", products: ["BCA mobile", "KlikBCA", "Flazz"] },
         { pt: "PT Hartono Istana Teknologi", info: "elektronik", products: ["Polytron"] },
@@ -8223,11 +8223,11 @@ window.TIMELINE = {
         { pt: "Como 1907", info: "klub sepak bola Italia, lewat SENT Entertainment" } ] }
     },
     {
-      name: "Keluarga Salim",
+      name: "Salim Family",
       tree: { ref: "Sudono Salim", info: "anak kedua dari tiga bersaudara: kakak Liem Sioe Hie (lebih dulu merantau ke Kudus), adik Liem Sioe Kong", spouse: { name: "Lie Las Nio", info: "Lilani, putri pedagang cengkih" }, children: [ { name: "Albert Halim", years: "l. 1945", info: "Liem Sien Pin; keluar dari Grup Salim tahun 1980-an" }, { name: "Andree Halim", info: "keluar dari Grup Salim tahun 1998" },
         { ref: "Anthony Salim", spouse: { name: "Siti Margareth Jusuf" }, children: [ { name: "Axton Salim", years: "l. 1979", info: "putra sulung; direksi Indofood" }, { name: "Astrid Salim", years: "l. 1983" }, { name: "Alston Salim", years: "l. 1987" } ] },
         { name: "Mira Salim", years: "l. 1951", spouse: { name: "Franciscus Welirang", info: "direktur Indofood" } } ] },
-      biz: { group: "Grup Salim", companies: [
+      biz: { group: "Salim Group", companies: [
         { pt: "PT Indofood Sukses Makmur Tbk", code: "INDF", info: "pangan terpadu, induk Indofood", products: ["Bogasari (Segitiga Biru, Cakra Kembar)", "Bimoli"] },
         { pt: "PT Indofood CBP Sukses Makmur Tbk", code: "ICBP", info: "produk konsumen bermerek", products: ["Indomie", "Supermi", "Sarimi", "Pop Mie", "Chitato", "Qtela", "Indomilk", "Cap Enaak"] },
         { pt: "PT Salim Ivomas Pratama Tbk", code: "SIMP", info: "perkebunan sawit dan minyak goreng", products: ["Bimoli", "Delima"] },
@@ -8238,7 +8238,7 @@ window.TIMELINE = {
         { pt: "PT Bank Central Asia", info: "milik Salim sampai diambil alih negara 1998", past: true } ] }
     },
     {
-      name: "Keluarga Sampoerna",
+      name: "Sampoerna Family",
       tree: { name: "Liem Seeng Tee", years: "w. 1956", info: "Pendiri HM Sampoerna, Surabaya 1913", spouse: { name: "Siem Tjiang Nio" },
         children: [ { name: "Liem Swie Hwa" },
           { name: "Aga Sampoerna", info: "Liem Swie Ling", children: [ { ref: "Putera Sampoerna", spouse: { name: "Katie Sampoerna", info: "Kathleen Chow Liem" }, info: "empat anak", children: [
@@ -8251,7 +8251,7 @@ window.TIMELINE = {
         { pt: "Sampoerna Foundation", info: "pendidikan", products: ["Sampoerna University", "Sampoerna Academy"] } ] }
     },
     {
-      name: "Keluarga Widjaja (Sinar Mas)",
+      name: "Widjaja Family (Sinar Mas)",
       tree: { ref: "Eka Tjipta Widjaja", spouse: { name: "Trinidewi Lasuki", years: "w. 2017", info: "delapan anak, 26 cucu" }, info: "istri kedua Mellie Pirieh (w. 2009) memberinya tujuh anak: Nanny, Lanny, Jimmy, Fenny, Inneke, Meilay, Jetty; ada pula anak dari hubungan lain (mis. Freddy). Jumlah total anak berbeda antar sumber (15 hingga 40-an)", children: [
         { name: "Teguh Ganda Widjaja", info: "Oei Tjie Goan; putra sulung, pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "Oei Pheng Lian; keuangan", children: [ { name: "Fuganto Widjaja", info: "CEO Golden Energy and Resources; pendiri air Pristine" } ] },
         { name: "Muktar Widjaja", info: "Oei Siong Lian; properti", children: [ { name: "Margaretha Natalia Widjaja" }, { name: "Marcellyna Junita Widjaja" }, { name: "Michael Widjaja", info: "anak ketiga; CEO Sinar Mas Land" } ] }, { name: "Franky Oesman Widjaja", info: "agribisnis, memimpin Golden Agri sejak 1996; dua istri, 15 anak (Bisnis.com)" }, { name: "Sukmawati Widjaja" }, { name: "Freddy Widjaja", info: "dari istri lain (Lidia Herawaty Rusli); menggugat warisan 2020" } ] },
@@ -8265,15 +8265,15 @@ window.TIMELINE = {
         { pt: "PT Dian Swastatika Sentosa Tbk", code: "DSSA", info: "energi, batu bara, dan TV kabel" } ] }
     },
     {
-      name: "Keluarga Wonowidjojo (Gudang Garam)",
+      name: "Wonowidjojo Family (Gudang Garam)",
       tree: { ref: "Surya Wonowidjojo", info: "belajar usaha kretek di pabrik Cap 93 milik pamannya, Tjoa Kok Tjiang, di Kediri; keluar 1956", spouse: { name: "Tan Siok Tjien", years: "w. 2020" }, children: [ { ref: "Rachman Halim", spouse: { name: "Feni Olivia" } }, { ref: "Susilo Wonowidjojo", spouse: { name: "Melinda Setyo" }, children: [ { name: "Indra Wonowidjojo" } ] },
         { name: "Sumarto Wonowidjojo" }, { name: "Sigid Sumargo Wonowidjojo" }, { name: "Juni Setiawati Wonowidjojo", info: "Presiden Komisaris Gudang Garam" }, { name: "Wurniati Wonowidjojo" } ] },
-      biz: { group: "Grup Gudang Garam", companies: [
+      biz: { group: "Gudang Garam Group", companies: [
         { pt: "PT Gudang Garam Tbk", code: "GGRM", info: "rokok kretek, Kediri", products: ["Gudang Garam Merah", "Gudang Garam International", "Surya", "Surya Pro", "Signature"] },
         { pt: "PT Surya Dhoho Investama", info: "infrastruktur", products: ["Bandara Dhoho Kediri"] } ] }
     },
     {
-      name: "Keluarga Riady (Lippo)",
+      name: "Riady Family (Lippo)",
       tree: { name: "Liapi", years: "1887–1959", info: "Li A Pi, pedagang batik asal Fujian", spouse: { name: "Sibelau", years: "1889–1937" }, children: [ { ref: "Mochtar Riady", spouse: { name: "Suryawati Lidya" }, info: "enam anak", children: [ { ref: "James Riady", spouse: { name: "Aileen Hambali", info: "menikah 1982" }, children: [ { name: "John Riady", info: "putra tertua; CEO Lippo Karawaci", spouse: { name: "Chew Xuan Wei", info: "menikah 2015; empat anak" } }, { name: "Stephanie Riady" }, { name: "Caroline Riady", info: "memimpin Siloam Hospitals" }, { name: "Henry Riady", info: "BeritaSatu, First Media", spouse: { name: "Alexandra Yasa", info: "keponakan bos Orang Tua Group" } } ] }, { name: "Andrew Riady" }, { name: "Liliane Riady" }, { name: "Stephen Riady", info: "Executive Chairman OUE Singapura", spouse: { name: "Shincee Leonardi" }, children: [ { name: "Brian Riady" }, { name: "Jennifer Riady" }, { name: "Jessica Riady" } ] }, { name: "Minny Riady" },
         { name: "Rosy Riady", info: "putri sulung; menikah 23 Maret 1974", spouse: { ref: "Dato Sri Tahir" } } ] } ] },
       biz: { group: "Lippo Group", companies: [
@@ -8289,7 +8289,7 @@ window.TIMELINE = {
         { pt: "OVO", info: "dompet digital, sebagian sahamnya dilepas ke Grab", past: true } ] }
     },
     {
-      name: "Keluarga Tahir (Mayapada)",
+      name: "Tahir Family (Mayapada)",
       tree: { ref: "Dato Sri Tahir", info: "4 anak, 12 cucu (2025)", spouse: { name: "Rosy Riady", info: "putri sulung Mochtar Riady; menikah 1974" }, children: [ { name: "Grace Tahir", info: "direktur Mayapada Hospital" }, { name: "Jane Tahir" }, { name: "Victoria Tahir" }, { name: "Jonathan Tahir", info: "CEO Mayapada Group; lulusan NUS, berbasis di Singapura" } ] },
       biz: { group: "Mayapada Group", companies: [
         { pt: "PT Bank Mayapada Internasional Tbk", code: "MAYA", info: "bank" },
@@ -8297,7 +8297,7 @@ window.TIMELINE = {
         { pt: "Tahir Foundation", info: "filantropi" } ] }
     },
     {
-      name: "Keluarga Soeryadjaya (Astra)",
+      name: "Soeryadjaya Family (Astra)",
       tree: { ref: "William Soeryadjaya", spouse: { name: "Lily Anwar" }, children: [
         { name: "Edward Soeryadjaya", info: "putra sulung; pemilik Bank Summa", spouse: { name: "Atilah Soeryadjaya", info: "menikah 1998; sutradara teater, pernikahan keduanya" } }, { ref: "Edwin Soeryadjaya", spouse: { name: "Julie Hendarto", info: "menikah 1985" }, children: [ { name: "Michael Soeryadjaya", years: "l. 1986", info: "Saratoga, direksi Adaro" }, { name: "Marissa Lily Soeryadjaya" }, { name: "Michele Julianne Soeryadjaya", info: "William & Lily Foundation" } ] }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] },
       biz: { group: "Astra lalu Saratoga", companies: [
@@ -8306,7 +8306,7 @@ window.TIMELINE = {
         { pt: "PT Saratoga Investama Sedaya Tbk", code: "SRTG", info: "investasi Edwin bersama Sandiaga Uno", products: ["saham Adaro", "Merdeka Copper Gold", "Mitra Pinasthika Mustika"] } ] }
     },
     {
-      name: "Keluarga Bakrie",
+      name: "Bakrie Family",
       tree: { ref: "Achmad Bakrie", spouse: { name: "Roosniah Nasution", info: "menikah 1945" }, children: [
         { ref: "Aburizal Bakrie", spouse: { name: "Tatty Murnitriati" }, children: [ { name: "Anindya Bakrie", info: "cucu tertua; Ketua Umum Kadin, pemimpin Bakrie Group", spouse: { name: "Firdani Saugi" }, children: [ { name: "Alisha Anastasia Bakrie" }, { name: "Azra Fadilla Bakrie" }, { name: "Akila Abunindya Bakrie" } ] }, { name: "Anindhita Anestya Bakrie" }, { name: "Ardi Bakrie", info: "Anindra Ardiansyah; Wapresdir Bakrie & Brothers", spouse: { name: "Nia Ramadhani", info: "aktris; menikah 2010, tiga anak" } } ] },
         { name: "Roosniah Odi Bakrie" }, { name: "Nirwan Dermawan Bakrie", info: "co-chairman Bakrie Group", children: [ { name: "Adika Nuraga Bakrie", info: "Aga" }, { name: "Adhika Andrayudha Bakrie" } ] }, { name: "Indra Usmansyah Bakrie", info: "co-chairman Bakrie Group" } ] },
@@ -8319,7 +8319,7 @@ window.TIMELINE = {
         { pt: "PT Bakrie Telecom Tbk", code: "BTEL", info: "telekomunikasi", past: true, products: ["Esia"] } ] }
     },
     {
-      name: "Keluarga Ciputra",
+      name: "Ciputra Family",
       tree: { ref: "Ciputra", info: "saat wafat (2019) meninggalkan 4 anak, 4 menantu, 10 cucu, 4 cucu menantu, 7 cicit", spouse: { name: "Dian Sumeler" }, children: [ { name: "Rina Ciputra Sastrawinata", info: "putri sulung", spouse: { name: "Budiarsa Sastrawinata", info: "CEO Ciputra Development" }, children: [ { name: "Anindya Ciputra Sastrawinata" }, { name: "Lalitya Ciputra Sastrawinata" }, { name: "Nararya Ciputra Sastrawinata", info: "generasi ketiga paling aktif" }, { name: "Aditya Ciputra Sastrawinata" } ] }, { name: "Junita Ciputra", spouse: { name: "Harun Hajadi" }, children: [ { name: "Cipta Ciputra Harun", info: "putra sulung; aktif di Ciputra Group" }, { name: "Pitra Ciputra Harun" }, { name: "Tri Ciputra Harun" } ] }, { name: "Candra Ciputra", info: "Presiden Direktur Ciputra Development", spouse: { name: "Sandra Hendharto", info: "komisaris CTRA" }, children: [ { name: "Isabella Alexandra Ciputra" }, { name: "William Hendharto Ciputra" } ] }, { name: "Cakra Ciputra" } ] },
       biz: { group: "Ciputra Group, Jaya, Metropolitan", companies: [
         { pt: "PT Ciputra Development Tbk", code: "CTRA", info: "properti", products: ["CitraLand", "CitraRaya", "Ciputra World", "Ciputra Hospital"] },
@@ -8328,7 +8328,7 @@ window.TIMELINE = {
         { pt: "Universitas Ciputra", info: "pendidikan kewirausahaan" } ] }
     },
     {
-      name: "Keluarga Thohir",
+      name: "Thohir Family",
       tree: { name: "Teddy Thohir", years: "w. 2016", info: "pengusaha, mitra Astra", spouse: { name: "Edna Thohir" }, children: [ { name: "Rika Thohir", years: "l. 1961", info: "Hireka Vitaya" }, { ref: "Garibaldi Thohir", spouse: { name: "Alinda Thohir" }, children: [ { name: "Gabriella Aliifa Thohir" }, { name: "Giovanna Aanisa Thohir" }, { name: "Gamma Abdurrahman Thohir" } ] }, { name: "Erick Thohir", info: "pengusaha dan politikus", spouse: { name: "Elizabeth Tjandra", info: "menikah 1998" }, children: [ { name: "Mahendra Agakhan Thohir", info: "anak sulung" }, { name: "Mahatma Arfala Thohir" }, { name: "Makayla Amadia Thohir" }, { name: "Magisha Afryea Thohir" } ] } ] },
       biz: { group: "Adaro dan Mahaka", companies: [
         { pt: "PT AlamTri Resources Indonesia Tbk", code: "ADRO", info: "dulu Adaro Energy; mineral dan energi" },
@@ -8337,7 +8337,7 @@ window.TIMELINE = {
         { pt: "Inter Milan", info: "dimiliki Erick 2013–2019", past: true } ] }
     },
     {
-      name: "Keluarga Pangestu (Barito)",
+      name: "Pangestu Family (Barito)",
       tree: { ref: "Prajogo Pangestu", spouse: { name: "Herlina Tjandinegara" }, children: [ { name: "Agus Salim Pangestu", info: "putra sulung; Presdir Barito Pacific sejak 2013" }, { name: "Nancy Pangestu Tabardel", info: "family office dan Green Era, Singapura" }, { name: "Baritono Pangestu", info: "Wapresdir Chandra Asri" } ] },
       biz: { group: "Barito Pacific", companies: [
         { pt: "PT Barito Pacific Tbk", code: "BRPT", info: "induk; berawal dari kayu, 1979" },
@@ -8347,7 +8347,7 @@ window.TIMELINE = {
         { pt: "PT Petrosea Tbk", code: "PTRO", info: "jasa tambang" } ] }
     },
     {
-      name: "Keluarga Tanoto (RGE)",
+      name: "Tanoto Family (RGE)",
       tree: { ref: "Sukanto Tanoto", spouse: { name: "Tinah Bingei Tanoto" }, children: [ { name: "Imelda Tanoto", info: "putri sulung; MD RGE dan Pacific Eagle Asset Management" }, { name: "Andre Tanoto", info: "anak tertua; usaha makanan-minuman sendiri; penasihat Tanoto Foundation, private equity" }, { name: "Belinda Tanoto", info: "MD RGE" }, { name: "Anderson Tanoto", info: "MD RGE, disebut calon penerus" } ] },
       biz: { group: "Royal Golden Eagle (dulu Raja Garuda Mas)", companies: [
         { pt: "APRIL / PT Riau Andalan Pulp and Paper", info: "pulp dan kertas", products: ["PaperOne"] },
@@ -8359,7 +8359,7 @@ window.TIMELINE = {
         { pt: "Tanoto Foundation", info: "pendidikan" } ] }
     },
     {
-      name: "Keluarga Tanoesoedibjo (MNC)",
+      name: "Tanoesoedibjo Family (MNC)",
       tree: { name: "Ahmad Tanoesoedibjo", info: "pengusaha, Surabaya", spouse: { name: "Liliek Yohana" }, children: [ { ref: "Hary Tanoesoedibjo", spouse: { name: "Liliana Tanaja", info: "menikah 1986" }, children: [ { name: "Angela Tanoesoedibjo", years: "l. 1987", info: "Ketua Umum Perindo", spouse: { name: "Michael Dharmajaya", info: "direktur MNC Land; menikah 2012" } }, { name: "Valencia Tanoesoedibjo", spouse: { name: "Kevin Sanjaya Sukamuljo", info: "atlet bulu tangkis" } }, { name: "Jessica Tanoesoedibjo" }, { name: "Clarissa Tanoesoedibjo" }, { name: "Warren Haryputra Tanoesoedibjo", info: "putra satu-satunya" } ] } ] },
       biz: { group: "MNC Group", companies: [
         { pt: "PT MNC Asia Holding Tbk", code: "BHIT", info: "induk, dulu Bhakti Investama" },
@@ -8369,7 +8369,7 @@ window.TIMELINE = {
         { pt: "PT MNC Land Tbk", code: "KPIG", info: "properti", products: ["Lido (MNC Lido City)"] } ] }
     },
     {
-      name: "Keluarga Tanjung (CT Corp)",
+      name: "Tanjung Family (CT Corp)",
       tree: { name: "A.G. Tanjung", spouse: { name: "Halimah" }, children: [
         { ref: "Chairul Tanjung", spouse: { name: "Anita Ratnasari Tanjung" }, children: [ { name: "Putri Indahsari Tanjung", info: "CEO Creativepreneur", spouse: { name: "Guinandra Jatikusumo", info: "menikah 20 Maret 2022" } }, { name: "Rahmat Dwiputra Tanjung" } ] } ] },
       biz: { group: "CT Corp (dulu Para Group)", companies: [
@@ -8380,7 +8380,7 @@ window.TIMELINE = {
         { pt: "Trans Studio", info: "taman hiburan", products: ["Trans Studio Bandung", "Trans Studio Makassar"] } ] }
     },
     {
-      name: "Keluarga Panigoro (Medco)",
+      name: "Panigoro Family (Medco)",
       tree: { name: "Jusuf Panigoro", spouse: { name: "Soehanna" }, info: "11 anak", children: [
         { ref: "Arifin Panigoro", spouse: { name: "Raisis Kartiwa" }, children: [ { name: "Maera Panigoro" }, { name: "Yaser Raimi Panigoro" } ] }, { name: "Dedi Sjahrir Panigoro" }, { name: "Yani Yuhani Panigoro" },
         { name: "Hilmi Panigoro", years: "l. 4 Apr 1955", info: "lahir di Bandung; Presiden Direktur Medco sejak 2015" } ] },
@@ -8390,20 +8390,20 @@ window.TIMELINE = {
         { pt: "Medco Power Indonesia", info: "listrik, termasuk panas bumi" } ] }
     },
     {
-      name: "Keluarga Djoko Susanto (Alfamart)",
+      name: "Djoko Susanto Family (Alfamart)",
       tree: { ref: "Djoko Susanto", spouse: { name: "Tan Lie Tjen", info: "Liliana Tanuwijaya" }, children: [ { name: "Hanto Djoko Susanto" }, { name: "Rita Djoko Susanto" }, { name: "Feny Djoko Susanto", info: "Presiden Komisaris Alfamart" }, { name: "Budiyanto Djoko Susanto", info: "komisaris Alfamart" }, { name: "Harryanto Susanto" } ] },
-      biz: { group: "Grup Alfa", companies: [
+      biz: { group: "Alfa Group", companies: [
         { pt: "PT Sumber Alfaria Trijaya Tbk", code: "AMRT", info: "minimarket", products: ["Alfamart", "Alfagift", "Dan+Dan", "Lawson"] },
         { pt: "PT Midi Utama Indonesia Tbk", code: "MIDI", info: "supermarket kecil", products: ["Alfamidi", "Alfa Express"] } ] }
     },
     {
-      name: "Keluarga Low Tuck Kwong (Bayan)",
+      name: "Low Tuck Kwong Family (Bayan)",
       tree: { ref: "Low Tuck Kwong", spouse: { name: "Dewi Kam" }, children: [ { name: "David Low Yi Ngo", info: "direksi Bayan (satu sumber)" }, { name: "Elaine Low", info: "menerima saham Bayan senilai sekitar 6,6 miliar dolar AS dari ayahnya (Agustus 2024); ikut menjual total 30,25% saham Bayan ke Jhonlin Baratama milik Haji Isam (2026)" } ] },
       biz: { group: "Bayan", companies: [
         { pt: "PT Bayan Resources Tbk", code: "BYAN", info: "batu bara, Kalimantan Timur; 30,25% dijual ke Haji Isam 2026" } ] }
     },
     {
-      name: "Keluarga Sugianto Kusuma (Agung Sedayu)",
+      name: "Sugianto Kusuma Family (Agung Sedayu)",
       tree: { ref: "Aguan", spouse: { name: "Rebecca Halim", info: "Li Ping" }, children: [ { name: "Alexander Halim Kusuma", info: "putra sulung; Komut Erajaya" }, { name: "Richard Halim Kusuma", info: "direktur Agung Sedayu, komisaris PANI" }, { name: "Lareina Halim Kusuma" }, { name: "Luvena Katherine Halim" } ] },
       biz: { group: "Agung Sedayu Group", companies: [
         { pt: "PT Pantai Indah Kapuk Dua Tbk", code: "PANI", info: "properti", products: ["PIK 2"] },
@@ -8418,7 +8418,7 @@ window.TIMELINE = {
         { pt: "Tambling Wildlife Nature Conservation", info: "konservasi di Lampung" } ] }
     },
     {
-      name: "Keluarga Setiawan (Kalbe)",
+      name: "Setiawan Family (Kalbe)",
       tree: { ref: "Boenjamin Setiawan", info: "anak ke-4 dari 6; KALBE dari inisial Khouw Liep Boen dan Khouw Liep Bing", spouse: { name: "Poppy Hadiman" }, children: [ { name: "Shinta Deviyanti Setiawan", info: "komisaris Mitra Keluarga" }, { name: "Sanadi Boenjamin", info: "komisaris Enseval" } ] },
       biz: { group: "Kalbe Group", companies: [
         { pt: "PT Kalbe Farma Tbk", code: "KLBF", info: "farmasi dan nutrisi", products: ["Promag", "Mixagrip", "Fatigon", "Extra Joss", "Prenagen", "Diabetasol", "Hydro Coco", "Woods"] },
@@ -8428,13 +8428,13 @@ window.TIMELINE = {
         { pt: "Stem Cell and Cancer Institute", info: "riset, dirintis Boenjamin" } ] }
     },
     {
-      name: "Keluarga Muljadi (Tempo Scan)",
+      name: "Muljadi Family (Tempo Scan)",
       tree: { ref: "Kartini Muljadi" },
       biz: { group: "Tempo Scan Group", companies: [
         { pt: "PT Tempo Scan Pacific Tbk", code: "TSPC", info: "farmasi dan produk konsumen", products: ["Bodrex", "Hemaviton", "Marina", "My Baby", "Vidoran", "Bodrexin"] } ] }
     },
     {
-      name: "Keluarga Bob Hasan",
+      name: "Bob Hasan Family",
       tree: { ref: "Bob Hasan", info: "anak angkat Jenderal Gatot Soebroto", spouse: { name: "Pertiwi Hasan" }, children: [ { name: "Siti Taskiyah" }, { name: "Mohamad Satya Permadi" }, { name: "Mohamad Prasandi Iqro" } ] },
       biz: { group: "Nusamba dan Kalimanis", companies: [
         { pt: "PT Nusamba", info: "holding yang ikut dimiliki yayasan Soeharto", past: true },
@@ -8442,7 +8442,7 @@ window.TIMELINE = {
         { pt: "Asosiasi Panel Kayu Indonesia (Apkindo)", info: "kartel kayu lapis era Orde Baru", past: true } ] }
     },
     {
-      name: "Keluarga Sariaatmadja (Emtek)",
+      name: "Sariaatmadja Family (Emtek)",
       tree: { ref: "Eddy Kusnadi Sariaatmadja", spouse: { name: "Sofi Wijaya" }, children: [ { name: "Alvin Sariaatmadja", years: "l. 1983", info: "Presiden Direktur Emtek" }, { name: "Adi Sariaatmadja" } ] },
       biz: { group: "Emtek Group", companies: [
         { pt: "PT Elang Mahkota Teknologi Tbk", code: "EMTK", info: "induk; media, teknologi, kesehatan" },
@@ -8452,29 +8452,29 @@ window.TIMELINE = {
         { pt: "PT Sarana Meditama Metropolitan Tbk", code: "SAME", info: "rumah sakit", products: ["Omni Hospitals"] } ] }
     },
     {
-      name: "Keluarga Atmadja (Mayora)",
+      name: "Atmadja Family (Mayora)",
       tree: { ref: "Jogi Hendra Atmadja", children: [ { name: "Andra Sukrendra Atmadja", info: "direksi Mayora" }, { name: "Hendarta Atmadja", info: "direksi Mayora" }, { name: "Wardhana Atmadja", info: "direksi Mayora" } ] },
       biz: { group: "Mayora Group", companies: [
         { pt: "PT Mayora Indah Tbk", code: "MYOR", info: "makanan dan minuman", products: ["Roma", "Kopiko", "Danisa", "Beng-Beng", "Energen", "Torabika", "Le Minerale", "Teh Pucuk Harum", "Slai O'lai"] } ] }
     },
     {
-      name: "Keluarga Katuari dan Sutanto (Wings)",
+      name: "Katuari & Sutanto Families (Wings)",
       tree: { name: "Johannes Ferdinand Katuari", info: "pendiri Wings bersama Harjo Sutanto", children: [ { name: "Eddy William Katuari", info: "bos Wings, pemilik The Apurva Kempinski Bali" } ] },
       biz: { group: "Wings Group", companies: [
         { pt: "PT Wings Surya", info: "sabun, deterjen, produk rumah tangga", products: ["Ekonomi", "So Klin", "Daia", "Nuvo", "Giv", "Emeron", "Mama Lemon"] },
         { pt: "PT Prakarsa Alam Segar", info: "makanan dan minuman", products: ["Mie Sedaap", "Top Coffee", "Floridina", "Ale-Ale"] } ] }
     },
     {
-      name: "Keluarga Nursalim (Gajah Tunggal)",
+      name: "Nursalim Family (Gajah Tunggal)",
       tree: { ref: "Sjamsul Nursalim", spouse: { name: "Itjih Nursalim" }, children: [ { name: "Michelle Liem Mei Fung", info: "putri sulung; direktur Tuan Sing", spouse: { name: "David Lee Kay Tuan", info: "memimpin Tuan Sing sejak 2003" } }, { name: "Liem Mei Kim" }, { name: "Cherie Nursalim", info: "GITI Tire" }, { name: "William Nursalim", info: "putra bungsu; CEO Tuan Sing sejak 2008" } ] },
-      biz: { group: "Grup Gajah Tunggal", companies: [
+      biz: { group: "Gajah Tunggal Group", companies: [
         { pt: "PT Gajah Tunggal Tbk", code: "GJTL", info: "ban", products: ["GT Radial", "Zeneos", "IRC"] },
         { pt: "PT Bank Dagang Nasional Indonesia", info: "BDNI; ditutup 1998, utang BLBI", past: true },
         { pt: "Tuan Sing Holdings", info: "properti di Singapura, dipimpin anak dan menantu" },
         { pt: "PT Mitra Adiperkasa Tbk", code: "MAPI", info: "ritel gaya hidup, dikaitkan dengan keluarga Nursalim", products: ["Zara", "Starbucks Indonesia", "SOGO", "Sports Station"] } ] }
     },
     {
-      name: "Keluarga Rachmat (Triputra)",
+      name: "Rachmat Family (Triputra)",
       tree: { ref: "Theodore Rachmat", children: [ { name: "Christian Ariano Rachmat", info: "Wapresdir AlamTri (Adaro)" }, { name: "Arif Patrick Rachmat", info: "Triputra" }, { name: "Ayu Patricia Rachmat" } ] },
       biz: { group: "Triputra Group", companies: [
         { pt: "PT Triputra Agro Persada Tbk", code: "TAPG", info: "perkebunan sawit" },
@@ -8482,7 +8482,7 @@ window.TIMELINE = {
         { pt: "PT Kirana Megatara", info: "karet remah" } ] }
     },
     {
-      name: "Keluarga Murdaya",
+      name: "Murdaya Family",
       tree: { ref: "Murdaya Poo", spouse: { name: "Siti Hartati Murdaya", info: "menikah 1971" }, children: [ { name: "Prajna Murdaya" }, { name: "Metta Murdaya" }, { name: "Upekkha Murdaya" }, { name: "Karuna Murdaya" } ] },
       biz: { group: "Central Cipta Murdaya", companies: [
         { pt: "PT Jakarta International Expo", info: "pameran", products: ["JIExpo Kemayoran", "Jakarta Fair"] },
@@ -8490,7 +8490,7 @@ window.TIMELINE = {
         { pt: "PT Hardaya Inti Plantations", info: "sawit, Sulawesi Tengah" } ] }
     },
     {
-      name: "Keluarga Sondakh (Rajawali)",
+      name: "Sondakh Family (Rajawali)",
       tree: { ref: "Peter Sondakh", info: "empat anak" },
       biz: { group: "Rajawali Corpora", companies: [
         { pt: "PT Eagle High Plantations Tbk", code: "BWPT", info: "sawit" },
@@ -8499,7 +8499,7 @@ window.TIMELINE = {
         { pt: "RCTI", info: "ikut didirikan 1989", past: true } ] }
     },
     {
-      name: "Keluarga Oei (Kian Gwan)",
+      name: "Oei Family (Kian Gwan)",
       tree: { name: "Oei Tjie Sien", info: "Pendiri Kian Gwan, Semarang 1863",
         children: [ { ref: "Oei Tiong Ham", info: "8 istri, sekitar 26 anak", spouse: { name: "Goei Bing Nio", info: "istri pertama" }, children: [ { name: "Oei Tjong-lan", info: "Gwendoline" }, { name: "Oei Hui-lan", info: "istri diplomat Tiongkok Wellington Koo" }, { name: "Oei Tjong Swan", info: "dari istri lain" }, { name: "Oei Tjong Hauw", info: "dari istri lain; pemimpin OTHC" } ] } ] },
       biz: { group: "Oei Tiong Ham Concern", companies: [
@@ -8507,26 +8507,26 @@ window.TIMELINE = {
         { pt: "PT Rajawali Nusantara Indonesia", info: "BUMN penerus aset OTHC; kini ID FOOD", products: ["Gula", "Kina", "Rajawali"] } ] }
     },
     {
-      name: "Keluarga Rockefeller",
+      name: "Rockefeller Family",
       tree: { ref: "John D. Rockefeller Sr.", children: [ { ref: "John D. Rockefeller Jr." } ] },
       biz: { group: "Standard Oil", companies: [
         { pt: "Standard Oil", info: "dipecah Mahkamah Agung AS 1911", past: true, products: ["kini ExxonMobil", "Chevron", "Marathon"] },
         { pt: "Rockefeller Center", info: "New York, dibangun Jr. 1930-an" } ] }
     },
     {
-      name: "Keluarga Bonaparte",
+      name: "Bonaparte Family",
       tree: { name: "Carlo Buonaparte", years: "1746–1785",
         children: [ { ref: "Napoleon Bonaparte" },
           { name: "Louis Bonaparte", info: "Raja Belanda 1806–1810", children: [ { name: "Napoleon III", info: "Kaisar Prancis 1852–1870" } ] } ] }
     },
     {
-      name: "Keluarga Genghis Khan",
+      name: "Genghis Khan Family",
       tree: { ref: "Genghis Khan",
         children: [ { name: "Tolui", info: "putra bungsu",
           children: [ { ref: "Kubilai Khan", info: "Pendiri Dinasti Yuan; mengirim pasukan ke Jawa 1292–1293" } ] } ] }
     },
     {
-      name: "Keluarga Rothschild",
+      name: "Rothschild Family",
       tree: { ref: "Mayer Amschel Rothschild", spouse: { name: "Gutle Schnapper" },
         children: [
           { name: "Amschel Mayer von Rothschild", years: "1773–1855", info: "Cabang Frankfurt" },

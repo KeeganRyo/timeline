@@ -226,7 +226,7 @@
           <p class="cbig"><b>${esc(rp(a))}</b> di tahun ${y} punya daya beli kira-kira sama dengan <b class="hl">${esc(rp(need))}</b> di ${END}.</p>
           <p class="csub">Artinya harga barang rata-rata naik sekitar <b>${nf(priceRatio(y), priceRatio(y) < 10 ? 1 : 0)} kali lipat</b>. Kalau uangnya cuma disimpan, daya belinya tinggal ${esc(rp(keep))} versi ${y}, sekitar ${nf(Math.round(keep / a * 100))}%.</p>
         </div>
-        <h4 class="ch4">Kalau di tahun ${y} uang itu…</h4>
+        <h4 class="ch4">If in ${y} that money…</h4>
         <ul class="cbars" style="--need:${pct(need)}">
           ${rows.map(r => `<li class="${r.v && r.v >= need ? "win" : r.v ? "lose" : "na"}">
             <span class="clab">${IC(r.ic)}${esc(r.t)}</span>

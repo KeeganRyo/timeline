@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=53">
 </head>
 <body>
 
@@ -46,11 +46,11 @@
     <a class="brand" href="#beranda" aria-label="Random Timeline, ke beranda"><span class="logo"><i></i></span><span class="bname">Random Timeline</span></a>
     <nav class="tabbar" id="tabbar" aria-label="Menu utama"></nav>
     <div class="tbact">
-      <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di linimasa" title="Cari"><i data-ic="search"></i></button>
-      <a class="ibtn" id="tbsaved" href="#simpan" aria-label="Simpananku" title="Simpananku"><i data-ic="bookmark"></i></a>
+      <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di Timeline" title="Cari"><i data-ic="search"></i></button>
+      <a class="ibtn" id="tbsaved" href="#simpan" aria-label="Saved" title="Saved"><i data-ic="bookmark"></i></a>
       <button class="ibtn tbsound" id="tbsound" type="button" data-sfx="none" aria-pressed="true" aria-label="Matikan efek suara" title="Suara aktif"><i data-ic="volume-2" class="i-von"></i><i data-ic="volume-x" class="i-voff"></i></button>
       <button class="ibtn tbtheme" id="tbtheme" type="button" aria-label="Ganti ke mode gelap" title="Mode gelap"><i data-ic="moon" class="i-moon"></i><i data-ic="sun" class="i-sun"></i></button>
-      <button class="pill flame" id="tbstory" type="button"><i data-ic="play"></i>Mode cerita</button>
+      <button class="pill flame" id="tbstory" type="button"><i data-ic="play"></i>Story Mode</button>
     </div>
   </div>
   <div class="subnav" id="subnav" hidden></div>
@@ -60,12 +60,12 @@
   <div class="wrap">
     <div class="hcard">
       <div class="hl">
-        <p class="eyebrow">Catatan sejarah pribadi</p>
-        <h1 id="hero-h">Kejadian dulu.<br>Lalu polanya.</h1>
+        <p class="eyebrow">Personal history journal</p>
+        <h1 id="hero-h">History first.<br>Then the patterns.</h1>
         <p class="lede" id="lede">Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.</p>
         <div class="hcta">
           <a class="pill light" href="#belajar">Mulai belajar <span class="arr" aria-hidden="true"><i data-ic="arrow-up-right"></i></span></a>
-          <a class="pill ghost" href="#linimasa">Buka linimasa</a>
+          <a class="pill ghost" href="#linimasa">Buka Timeline</a>
         </div>
       </div>
       <div class="hr">
@@ -79,19 +79,19 @@
 
 <section class="band shortcuts" id="pintasan" aria-labelledby="sc-h">
   <div class="wrap">
-    <h2 class="sec sm" id="sc-h">Mau ngapain hari ini?</h2>
+    <h2 class="sec sm" id="sc-h">Where to start?</h2>
     <div class="scgrid">
-      <a class="sc" href="#belajar"><span class="scic"><i data-ic="graduation-cap"></i></span><b>Lanjut belajar</b><small>Pelajaran 3 menit</small></a>
-      <a class="sc" href="#linimasa"><span class="scic"><i data-ic="git-commit-vertical"></i></span><b>Linimasa</b><small>Kejadian dari masa ke masa</small></a>
-      <a class="sc" href="#hitung"><span class="scic"><i data-ic="calculator"></i></span><b>Dulu vs sekarang</b><small>Hitung nilai uang</small></a>
-      <a class="sc" href="#kamus"><span class="scic"><i data-ic="book-open"></i></span><b>Kamus istilah</b><small>Arti kata ekonomi</small></a>
-      <a class="sc" href="#kutipan"><span class="scic"><i data-ic="quote"></i></span><b>Kutipan</b><small>Kata investor &amp; pengusaha</small></a>
-      <a class="sc" href="#peta"><span class="scic"><i data-ic="map"></i></span><b>Peta</b><small>Di mana semuanya terjadi</small></a>
+      <a class="sc" href="#belajar"><span class="scic"><i data-ic="graduation-cap"></i></span><b>Continue Learning</b><small>Pelajaran 3 menit</small></a>
+      <a class="sc" href="#linimasa"><span class="scic"><i data-ic="git-commit-vertical"></i></span><b>Timeline</b><small>Kejadian dari masa ke masa</small></a>
+      <a class="sc" href="#hitung"><span class="scic"><i data-ic="calculator"></i></span><b>Then vs Now</b><small>Hitung nilai uang</small></a>
+      <a class="sc" href="#kamus"><span class="scic"><i data-ic="book-open"></i></span><b>Glossary</b><small>Arti kata ekonomi</small></a>
+      <a class="sc" href="#kutipan"><span class="scic"><i data-ic="quote"></i></span><b>Quotes</b><small>Kata investor &amp; pengusaha</small></a>
+      <a class="sc" href="#peta"><span class="scic"><i data-ic="map"></i></span><b>Map</b><small>Di mana semuanya terjadi</small></a>
     </div>
   </div>
 </section>
 
-<section class="band qday" id="kutipan-hari-ini" aria-label="Kutipan hari ini">
+<section class="band qday" id="kutipan-hari-ini" aria-label="Quote of the Day">
   <div class="wrap">
     <figure class="qhero" id="qhero" aria-live="polite"></figure>
   </div>
@@ -99,7 +99,7 @@
 
 <section class="band learn" id="belajar" aria-labelledby="learn-h">
   <div class="wrap">
-    <h2 class="sec" id="learn-h"><span class="sic"><i data-ic="graduation-cap"></i></span>Belajar</h2>
+    <h2 class="sec" id="learn-h"><span class="sic"><i data-ic="graduation-cap"></i></span>Learn</h2>
     <p class="intro">Pelajaran tiga menit tentang uang, bank, inflasi, sampai saham. Dijelaskan dari nol, lalu langsung dicoba dengan soal. Kumpulkan XP, jaga hari beruntun, dan buka unit berikutnya satu per satu. Kemajuanmu tersimpan di perangkat ini.</p>
     <div class="le-grid">
       <div class="le-path" id="lpath"></div>
@@ -111,13 +111,13 @@
 <section class="band daily" id="hari-ini">
   <div class="wrap dgrid">
     <div>
-      <h2 class="sec"><span class="sic"><i data-ic="calendar-days"></i></span>Hari ini dalam sejarah</h2>
+      <h2 class="sec"><span class="sic"><i data-ic="calendar-days"></i></span>On This Day</h2>
       <p class="dday" id="dday"></p>
       <div id="today"></div>
     </div>
     <div>
       <div class="dhead">
-        <h2 class="sec"><span class="sic"><i data-ic="lightbulb"></i></span>Tahukah kamu?</h2>
+        <h2 class="sec"><span class="sic"><i data-ic="lightbulb"></i></span>Did You Know?</h2>
         <button id="shuffle" class="btn" type="button"><i data-ic="shuffle"></i>Acak lagi</button>
       </div>
       <p class="dday" id="tcount"></p>
@@ -129,13 +129,13 @@
 <section class="band kamus" id="kamus" aria-labelledby="kamus-h">
   <div class="wrap kgrid">
     <div>
-      <h2 class="sec" id="kamus-h"><span class="sic"><i data-ic="book-open"></i></span>Mulai dari sini</h2>
-      <p class="intro">Belum pernah belajar ekonomi? Baca langkah-langkah singkat ini dulu. Setelah itu linimasa akan jauh lebih masuk akal. Kata bergaris titik di mana pun bisa diketuk untuk melihat artinya, lengkap dengan asal-usul namanya.</p>
+      <h2 class="sec" id="kamus-h"><span class="sic"><i data-ic="book-open"></i></span>Start Here</h2>
+      <p class="intro">Belum pernah belajar ekonomi? Baca langkah-langkah singkat ini dulu. Setelah itu Timeline akan jauh lebih masuk akal. Kata bergaris titik di mana pun bisa diketuk untuk melihat artinya, lengkap dengan asal-usul namanya.</p>
       <div class="primer" id="primer"></div>
     </div>
     <div>
       <div class="dhead">
-        <h2 class="sec"><span class="sic"><i data-ic="notebook-text"></i></span>Kamus istilah</h2>
+        <h2 class="sec"><span class="sic"><i data-ic="notebook-text"></i></span>Glossary</h2>
         <span class="dday" id="gcount"></span>
       </div>
       <label class="gsearch"><span class="sr">Cari istilah</span><input id="gq" type="search" placeholder="Cari istilah, misalnya inflasi" autocomplete="off"></label>
@@ -148,7 +148,7 @@
 <section class="band mazhab invest" id="investasi" aria-labelledby="inv-h">
   <div class="wrap">
     <div class="dhead">
-      <h2 class="sec" id="inv-h"><span class="sic"><i data-ic="compass"></i></span>Peta investasi</h2>
+      <h2 class="sec" id="inv-h"><span class="sic"><i data-ic="compass"></i></span>Investment Map</h2>
       <p class="dsub mzcount"></p>
     </div>
     <p class="intro">Dari emas dan obligasi sampai saham, reksa dana, properti, sukuk, dana pensiun, derivatif, P2P lending, kripto, hedge fund, private equity, dan venture capital. Apa bedanya, siapa yang boleh ikut, seberapa berisiko, dan kapan masing-masing lahir. Ketuk satu jenis untuk melihat isinya, atau cek dulu profil risikomu.</p>
@@ -160,7 +160,7 @@
       <div class="mzrail" role="group" aria-label="Pilih jenis investasi"></div>
       <article class="mzcard" aria-live="polite"></article>
     </div>
-    <h3 class="mzh3">Satu pertanyaan, banyak jawaban</h3>
+    <h3 class="mzh3">One Question, Many Answers</h3>
     <div class="qchips mzqs" role="group" aria-label="Pilih pertanyaan"></div>
     <ol class="mzcmp"></ol>
   </div>
@@ -169,7 +169,7 @@
 <section class="band mazhab" id="mazhab" aria-labelledby="mz-h">
   <div class="wrap">
     <div class="dhead">
-      <h2 class="sec" id="mz-h"><span class="sic"><i data-ic="library"></i></span>Mazhab ekonomi</h2>
+      <h2 class="sec" id="mz-h"><span class="sic"><i data-ic="library"></i></span>Schools of Economic Thought</h2>
       <p class="dsub mzcount" id="mzcount"></p>
     </div>
     <p class="intro">Ekonom sudah berdebat ratusan tahun: dari mana kekayaan, kenapa harga naik, dan apa yang harus dilakukan saat krisis. Ini peta alirannya, dari merkantilisme zaman VOC sampai MMT. Ketuk satu mazhab untuk melihat isinya.</p>
@@ -177,7 +177,7 @@
       <div class="mzrail" id="mzrail" role="group" aria-label="Pilih mazhab"></div>
       <article class="mzcard" id="mzcard" aria-live="polite"></article>
     </div>
-    <h3 class="mzh3">Satu pertanyaan, banyak jawaban</h3>
+    <h3 class="mzh3">One Question, Many Answers</h3>
     <div class="qchips mzqs" id="mzqs" role="group" aria-label="Pilih pertanyaan"></div>
     <ol class="mzcmp" id="mzcmp"></ol>
   </div>
@@ -186,10 +186,10 @@
 <section class="band quotes" id="kutipan" aria-labelledby="qt-h">
   <div class="wrap">
     <div class="dhead">
-      <h2 class="sec" id="qt-h"><span class="sic"><i data-ic="quote"></i></span>Kutipan</h2>
+      <h2 class="sec" id="qt-h"><span class="sic"><i data-ic="quote"></i></span>Quotes</h2>
       <p class="dsub" id="qtcount"></p>
     </div>
-    <p class="intro">Kata-kata investor, pengusaha, dan pemikir tentang kerja keras, uang, dan hidup. Setiap kutipan dicantumkan sumbernya, plus teks aslinya kalau diterjemahkan.</p>
+    <p class="intro">Kata-kata investor, pengusaha, dan pemikir tentang kerja keras, uang, dan hidup. Setiap kutipan ditulis dalam bahasa aslinya, lengkap dengan sumber dan artinya.</p>
     <div class="qchips" id="qchips" role="group" aria-label="Pilih tema kutipan"></div>
     <div class="qgrid" id="qgrid"></div>
   </div>
@@ -197,15 +197,15 @@
 
 <section class="band cols" id="koleksi" aria-labelledby="col-h">
   <div class="wrap">
-    <h2 class="sec" id="col-h"><span class="sic"><i data-ic="layers"></i></span>Koleksi</h2>
-    <p class="intro">Kumpulan kejadian dengan satu tema. Putar sebagai cerita, satu kejadian per layar, atau tampilkan saja di linimasa.</p>
+    <h2 class="sec" id="col-h"><span class="sic"><i data-ic="layers"></i></span>Collections</h2>
+    <p class="intro">Kumpulan kejadian dengan satu tema. Putar sebagai cerita, satu kejadian per layar, atau tampilkan saja di Timeline.</p>
     <div class="colgrid" id="collections"></div>
   </div>
 </section>
 
 <section class="band calc" id="hitung" aria-labelledby="calc-h">
   <div class="wrap">
-    <h2 class="sec" id="calc-h"><span class="sic"><i data-ic="calculator"></i></span>Dulu vs sekarang</h2>
+    <h2 class="sec" id="calc-h"><span class="sic"><i data-ic="calculator"></i></span>Then vs Now</h2>
     <p class="intro">Uang seratus ribu di tahun 1997 itu setara berapa sekarang? Dan kalau dulu ditukar dolar, dibelikan emas, atau ditaruh di saham, sekarang jadi berapa? Pilih jumlah dan tahunnya, hasilnya langsung muncul.</p>
     <div class="cgrid">
       <form class="cform" id="cform" aria-label="Isian kalkulator">
@@ -224,13 +224,13 @@
 
 <section class="band anal" id="analisis" aria-labelledby="anal-h">
   <div class="wrap">
-    <h2 class="sec" id="anal-h"><span class="sic"><i data-ic="chart-line"></i></span>Analisis</h2>
+    <h2 class="sec" id="anal-h"><span class="sic"><i data-ic="chart-line"></i></span>Analysis</h2>
     <p class="intro">Benang merah di balik ratusan kejadian: kenapa uang kehilangan nilai, siapa yang menguasai mata uang dunia, dan kenapa rupiah terus melemah.</p>
     <figure class="fx" id="fx">
       <div class="fxhead">
         <div>
-          <h3>Berapa rupiah untuk satu dolar Amerika</h3>
-          <p class="fxsub">1970 sampai pertengahan 2026. Titik bulat adalah kejadian; ketuk untuk membukanya di linimasa.</p>
+          <h3>Rupiah per US Dollar</h3>
+          <p class="fxsub">1970 sampai pertengahan 2026. Titik bulat adalah kejadian; ketuk untuk membukanya di Timeline.</p>
         </div>
         <div class="fxtoggle" role="group" aria-label="Skala grafik">
           <button type="button" class="tab" data-scale="lin" aria-pressed="true">Skala biasa</button>
@@ -267,7 +267,7 @@
 
 <section class="band calc lbo" id="buyout" aria-labelledby="lbo-h">
   <div class="wrap">
-    <h2 class="sec" id="lbo-h"><span class="sic"><i data-ic="briefcase"></i></span>Simulasi buyout</h2>
+    <h2 class="sec" id="lbo-h"><span class="sic"><i data-ic="briefcase"></i></span>Buyout Simulator</h2>
     <p class="intro">Begini cara private equity seperti KKR dan Blackstone mencari untung: membeli perusahaan dengan uang pinjaman, mencicil utangnya dari laba perusahaan itu sendiri, lalu menjualnya lagi. Geser angkanya dan lihat kenapa utang bisa melipatgandakan untung, dan juga rugi.</p>
     <div class="cgrid">
       <form class="cform" id="lform" aria-label="Isian simulasi buyout"></form>
@@ -278,14 +278,14 @@
 
 <section class="band calc nabung" id="nabung" aria-labelledby="nb-h">
   <div class="wrap">
-    <h2 class="sec" id="nb-h"><span class="sic"><i data-ic="piggy-bank"></i></span>Nabung rutin</h2>
+    <h2 class="sec" id="nb-h"><span class="sic"><i data-ic="piggy-bank"></i></span>Savings Plan</h2>
     <p class="intro">Kalau sejak dulu kamu menyisihkan uang yang sama tiap bulan, sekarang jadi berapa? Bandingkan menyimpannya sebagai uang tunai, di deposito, dalam emas, atau di saham yang ikut naik-turunnya IHSG, dengan data asli sejak 1999.</p>
     <div class="cgrid">
       <form class="cform" id="nform" aria-label="Isian simulasi nabung rutin"></form>
       <div class="cout" id="nout" aria-live="polite"></div>
     </div>
     <div class="nchart">
-      <h3 class="mzh3">Perjalanan nilainya tiap tahun</h3>
+      <h3 class="mzh3">Year-by-Year Growth</h3>
       <div class="nlegend" id="nlegend"></div>
       <div class="nplotw"><div class="nplot" id="nplot"></div><div class="ntip" id="ntip" hidden></div></div>
       <details class="ntablew"><summary>Lihat sebagai tabel</summary><div class="ntscroll"><table class="ntable" id="ntable"></table></div></details>
@@ -300,7 +300,7 @@
 <section class="band life" id="rentang" aria-labelledby="life-h">
   <div class="wrap">
     <div class="life-head">
-      <h2 class="sec" id="life-h"><span class="sic"><i data-ic="hourglass"></i></span>Rentang hidup</h2>
+      <h2 class="sec" id="life-h"><span class="sic"><i data-ic="hourglass"></i></span>Lifespans</h2>
       <div class="tabs" id="eras" role="tablist" aria-label="Pilih era"></div>
     </div>
     <div class="readout" id="readout" aria-live="polite"></div>
@@ -311,7 +311,7 @@
 
 <main class="band" id="linimasa">
   <div class="wrap">
-    <h2 class="sec"><span class="sic"><i data-ic="git-commit-vertical"></i></span>Linimasa</h2>
+    <h2 class="sec"><span class="sic"><i data-ic="git-commit-vertical"></i></span>Timeline</h2>
     <div class="controls" id="controls">
       <div class="crow">
         <label class="search">
@@ -321,7 +321,7 @@
         <div class="toggles">
           <button id="ftoggle" class="btn" type="button" aria-expanded="false" aria-controls="fpanel"><i data-ic="sliders-horizontal"></i>Filter<span class="fcount" id="fcount" hidden></span></button>
           <button id="order" class="btn" type="button">Terlama dulu</button>
-          <button id="storybtn" class="btn dark" type="button"><i data-ic="play"></i>Mode cerita</button>
+          <button id="storybtn" class="btn dark" type="button"><i data-ic="play"></i>Story Mode</button>
           <button id="reset" class="btn link" type="button" hidden><i data-ic="x"></i>Hapus filter</button>
         </div>
       </div>
@@ -341,7 +341,7 @@
 
 <section class="band mapband" id="peta" aria-labelledby="map-h">
   <div class="wrap">
-    <h2 class="sec" id="map-h"><span class="sic"><i data-ic="map"></i></span>Peta</h2>
+    <h2 class="sec" id="map-h"><span class="sic"><i data-ic="map"></i></span>Map</h2>
     <p class="intro" id="mapnote"></p>
     <div class="map" id="map" role="region" aria-label="Peta lokasi kejadian"></div>
     <p class="hint">Klik penanda untuk melihat kejadian di tempat itu. Lokasi yang ditulis Claude masih draf.</p>
@@ -350,8 +350,8 @@
 
 <section class="band fams" id="silsilah" aria-labelledby="fam-h">
   <div class="wrap">
-    <h2 class="sec" id="fam-h"><span class="sic"><i data-ic="network"></i></span>Silsilah keluarga</h2>
-    <p class="intro">Hubungan keluarga antartokoh di linimasa. Nama bergaris bawah bisa diklik untuk membuka kisahnya. Silsilah hanya memuat anggota yang relevan, bukan keluarga lengkap.</p>
+    <h2 class="sec" id="fam-h"><span class="sic"><i data-ic="network"></i></span>Family Trees</h2>
+    <p class="intro">Hubungan keluarga antartokoh di Timeline. Nama bergaris bawah bisa diklik untuk membuka kisahnya. Silsilah hanya memuat anggota yang relevan, bukan keluarga lengkap.</p>
     <div class="famgrid" id="families"></div>
   </div>
 </section>
@@ -359,7 +359,7 @@
 <section class="band lineage" id="guru" aria-labelledby="guru-h">
   <div class="wrap">
     <div class="dhead">
-      <h2 class="sec" id="guru-h"><span class="sic"><i data-ic="users"></i></span>Guru dan murid</h2>
+      <h2 class="sec" id="guru-h"><span class="sic"><i data-ic="users"></i></span>Mentors &amp; Protégés</h2>
       <span class="dday" id="lcount"></span>
     </div>
     <p class="intro">Siapa belajar dari siapa. Ilmu, cara berpikir, dan jaringan diwariskan seperti silsilah keluarga: dari ruang kelas Benjamin Graham, rumah kos Tjokroaminoto, sampai meja Soros. Nama bergaris bawah membuka profilnya.</p>
@@ -370,8 +370,8 @@
 <section class="band quiz" id="kuis" aria-labelledby="quiz-h">
   <div class="wrap qwrap">
     <div>
-      <h2 class="sec" id="quiz-h"><span class="sic"><i data-ic="brain"></i></span>Kuis</h2>
-      <p class="intro">Uji ingatan dari isi linimasa lu sendiri. Soal dibuat acak setiap kali, jadi nggak akan habis.</p>
+      <h2 class="sec" id="quiz-h"><span class="sic"><i data-ic="brain"></i></span>Quiz</h2>
+      <p class="intro">Uji ingatan dari isi Timeline lu sendiri. Soal dibuat acak setiap kali, jadi nggak akan habis.</p>
       <dl class="qscore" id="qscore"></dl>
     </div>
     <div class="qcard" id="qcard" aria-live="polite"></div>
@@ -381,14 +381,14 @@
 <section class="band saved" id="simpan" aria-labelledby="saved-h">
   <div class="wrap">
     <div class="dhead">
-      <h2 class="sec" id="saved-h"><span class="sic"><i data-ic="bookmark"></i></span>Simpananku</h2>
+      <h2 class="sec" id="saved-h"><span class="sic"><i data-ic="bookmark"></i></span>Saved</h2>
       <p class="dsub" id="svcount"></p>
     </div>
     <p class="intro">Kejadian yang lu tandai dan catatan lu sendiri. Semuanya tersimpan di perangkat ini saja, termasuk progres Belajar dan Kuis.</p>
     <div class="svgrid">
       <div id="svlist"></div>
       <aside class="svside" aria-labelledby="bk-h">
-        <h3 id="bk-h"><i data-ic="shield-check"></i>Cadangan</h3>
+        <h3 id="bk-h"><i data-ic="shield-check"></i>Backup</h3>
         <p>Data di browser bisa hilang kalau riwayat dihapus atau ganti HP. Unduh cadangan sesekali, lalu pulihkan di perangkat mana pun.</p>
         <div class="svbtns">
           <button type="button" class="pill sm dark" id="svexport"><i data-ic="download"></i>Unduh cadangan</button>
@@ -402,7 +402,7 @@
 
 <div class="sheet" id="profile" hidden></div>
 <div class="le-ov" id="lesson" role="dialog" aria-modal="true" aria-label="Pelajaran" hidden></div>
-<div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="Mode cerita" hidden></div>
+<div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="Story Mode" hidden></div>
 
 <footer class="band foot">
   <div class="wrap">
@@ -418,23 +418,23 @@
   </div>
 </footer>
 
-<script src="icons.js?v=52"></script>
-<script src="sound.js?v=52"></script>
-<script src="data.js?v=52"></script>
-<script src="learn.js?v=52"></script>
-<script src="explain.js?v=52"></script>
-<script src="names.js?v=52"></script>
-<script src="quotes.js?v=52"></script>
-<script src="images/manifest.js?v=52"></script>
-<script src="notion-data.js?v=52"></script>
+<script src="icons.js?v=53"></script>
+<script src="sound.js?v=53"></script>
+<script src="data.js?v=53"></script>
+<script src="learn.js?v=53"></script>
+<script src="explain.js?v=53"></script>
+<script src="names.js?v=53"></script>
+<script src="quotes.js?v=53"></script>
+<script src="images/manifest.js?v=53"></script>
+<script src="notion-data.js?v=53"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="series.js?v=52"></script>
-<script src="app.js?v=52"></script>
-<script src="charts.js?v=52"></script>
-<script src="schools.js?v=52"></script>
-<script src="markets.js?v=52"></script>
-<script src="buyout.js?v=52"></script>
-<script src="savings.js?v=52"></script>
-<script src="sw-register.js?v=52"></script>
+<script src="series.js?v=53"></script>
+<script src="app.js?v=53"></script>
+<script src="charts.js?v=53"></script>
+<script src="schools.js?v=53"></script>
+<script src="markets.js?v=53"></script>
+<script src="buyout.js?v=53"></script>
+<script src="savings.js?v=53"></script>
+<script src="sw-register.js?v=53"></script>
 </body>
 </html>

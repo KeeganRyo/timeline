@@ -92,7 +92,7 @@
         <p class="cbig">Nabung <b>${esc(rp(a))}</b> tiap bulan sejak ${y0}: total setoran <b>${esc(rp(R.cash))}</b> selama ${months} bulan.</p>
         <p class="csub">Karena harga terus naik, supaya daya belinya tetap utuh, uang itu harus menjadi sekitar <b>${esc(rp(R.need))}</b> di akhir ${END}.</p>
       </div>
-      <h4 class="ch4">Kalau setorannya ditaruh di…</h4>
+      <h4 class="ch4">If the deposits went into…</h4>
       <ul class="cbars" style="--need:${pct(R.need)}">
         ${vals.map(o => `<li class="${o.v >= R.need ? "win" : "lose"}">
           <span class="clab">${IC(o.ic)}${esc(o.name)}</span>

@@ -74,12 +74,12 @@
           : `Equity <b>${esc(rp(L.eq0))}</b> jadi <b class="hl">${esc(rp(L.eq))}</b>: ${multTxt(L.moic)} dalam ${v.n} tahun.`}</p>
         <p class="csub">${wiped ? "IRR: −100%." : `IRR sekitar <b>${pctTxt(L.irr)} per tahun</b>.`} Laba perusahaan bergerak dari Rp${E0} miliar ke Rp${nf(L.e)} miliar, lalu dijual ${nf(v.x, v.x % 1 ? 1 : 0)} kali laba: ${esc(rp(L.ev))}.</p>
       </div>
-      <h4 class="ch4">Siapa memiliki perusahaan itu</h4>
+      <h4 class="ch4">Who Owns the Company</h4>
       <ul class="lbars">
         ${bar("Saat dibeli", "tahun 0", L.eq0, L.debt0, 0)}
         ${bar("Saat dijual", `tahun ${v.n}`, L.eq, debtN, wiped ? 0 : cashN)}
       </ul>
-      <h4 class="ch4">Dibanding membeli tunai</h4>
+      <h4 class="ch4">Versus Buying with Cash</h4>
       <ul class="cbars lcmp" style="--need:${(1 / Math.max(L.moic, U.moic, 1) * 100).toFixed(2)}%">
         ${[["Dengan utang " + v.d + "%", L, "landmark"], ["Tanpa utang", U, "wallet"]].map(([t, R, ic]) => `<li class="${R.moic >= 1 ? "win" : "lose"}">
           <span class="clab">${IC(ic)}${esc(t)}</span>
@@ -89,7 +89,7 @@
       </ul>
       <p class="clegend"><s aria-hidden="true"></s>Garis putus-putus: 1×, modal kembali utuh.</p>
       <div class="cexp"><p>${IC("lightbulb")}<span><b>Pelajarannya:</b> ${esc(lesson)}</span></p></div>
-      ${lev && !wiped && gain > 0 ? `<h4 class="ch4">Siapa dapat apa (skema 2 and 20)</h4>
+      ${lev && !wiped && gain > 0 ? `<h4 class="ch4">Who Gets What (2 and 20)</h4>
       <dl class="lfee">
         <div><dt>Biaya kelola untuk pengelola (GP)</dt><dd>${esc(rp(fee))}</dd><p>2% dari modal per tahun, selama ${v.n} tahun, untung atau rugi.</p></div>
         <div><dt>Carried interest untuk GP</dt><dd>${esc(rp(carry))}</dd><p>20% dari keuntungan setelah biaya.</p></div>

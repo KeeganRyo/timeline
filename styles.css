@@ -1848,3 +1848,7 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 /* layar penuh (pelajaran, mode cerita): kaca beku lebar di atas latar */
 :root[data-theme] :is(.le-ov,.reel){background:color-mix(in srgb,var(--canvas) 62%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(40px);backdrop-filter:saturate(1.5) blur(40px)}
 :root[data-theme] :is(.le-opt,.le-chip,.le-m,.le-ev){background:var(--gl-sheen),var(--gl2)}
+/* kutipan: kalimat asli besar, terjemahan kecil di bawahnya */
+.qorig{font-style:normal}
+.qorig span{font-weight:600;color:var(--ink2)}
+.qhero .qorig span{color:rgba(255,255,255,.8)}

@@ -1,74 +1,74 @@
 // Penjelasan untuk orang awam: primer dasar, kamus istilah, cerita koleksi, dan "Gampangnya" per kejadian.
 window.EXPLAIN = {
 primer: [
-  { title: "Ekonomi itu soal memilih",
+  { title: "Economics Is About Choices",
     body: [
       "Keinginan manusia tidak ada habisnya, tapi sumber dayanya terbatas: tanah, air, tenaga, waktu, dan uang. Karena tidak semua bisa didapat, kita harus memilih. Ilmu ekonomi pada dasarnya ilmu tentang cara memilih itu. Kalau semua serba berlimpah seperti udara, ilmu ekonomi tidak perlu ada.",
       "Setiap pilihan punya harga tersembunyi, yaitu opportunity cost: hal terbaik yang kamu lepas. Rp100 ribu bisa untuk nonton atau beli buku, tidak bisa dua-duanya. Dari kelangkaan pula muncul harga: barang langka mahal, barang berlimpah murah. Pala dulu semahal emas karena hanya tumbuh di Banda.",
       "Namanya berasal dari bahasa Yunani oikonomia: oikos (rumah tangga) dan nomos (aturan, pengelolaan). Arti aslinya 'mengurus rumah tangga', yaitu membagi harta yang terbatas supaya cukup. Kemudian istilahnya meluas ke rumah tangga negara (ekonomi politik), lalu menjadi ilmu tersendiri bernama economics."
     ],
     see: ["Xenophon menulis Oeconomicus", "Montchrestien memperkenalkan istilah ekonomi politik", "Pembantaian Banda dan monopoli pala", "Adam Smith menerbitkan The Wealth of Nations", "Alfred Marshall menerbitkan Principles of Economics", "Lionel Robbins mendefinisikan ekonomi sebagai ilmu kelangkaan"] },
-  { title: "Uang itu janji yang dipercaya bersama",
+  { title: "Money Is a Shared Promise",
     body: [
       "Sebelum ada uang, orang barter: beras ditukar ikan. Repotnya, kamu harus menemukan orang yang punya ikan dan kebetulan butuh beras. Uang memecahkan masalah ini. Semua orang mau menerimanya karena yakin orang lain juga mau.",
       "Awalnya uang berupa logam berharga seperti emas, perak, atau tembaga. Lalu muncul koin bercap raja, uang kertas, dan sekarang angka di aplikasi. Bentuknya berubah, intinya sama: uang berharga selama orang percaya. Kalau kepercayaan hilang, uang bisa jadi sekadar kertas."
     ],
     see: ["Koin pertama dicetak di Lydia", "Uang kertas jiaozi di Tiongkok", "Bitcoin lahir", "QRIS diluncurkan"] },
-  { title: "Bank: tempat menitip sekaligus meminjam",
+  { title: "Banks: Where You Save and Borrow",
     body: [
       "Bank menerima titipan uang dari banyak orang, lalu meminjamkan sebagian besar uang itu ke orang lain dengan bunga. Dari selisih bunga pinjaman dan bunga tabungan, bank mendapat untung.",
-      "Artinya uangmu tidak tersimpan utuh di brankas. Ini aman selama tidak semua nasabah mengambil uangnya bersamaan. Kalau tersebar kabar bank bermasalah dan semua orang berebut menarik uang (rush), bank yang sehat pun bisa ambruk. Pola ini muncul berkali-kali di linimasa, dari 1997 sampai Silicon Valley Bank."
+      "Artinya uangmu tidak tersimpan utuh di brankas. Ini aman selama tidak semua nasabah mengambil uangnya bersamaan. Kalau tersebar kabar bank bermasalah dan semua orang berebut menarik uang (rush), bank yang sehat pun bisa ambruk. Pola ini muncul berkali-kali di Timeline, dari 1997 sampai Silicon Valley Bank."
     ],
     see: ["Bank Medici didirikan", "16 bank dilikuidasi", "LPS mulai menjamin simpanan", "Silicon Valley Bank runtuh"] },
-  { title: "Bank sentral: penjaga nilai uang",
+  { title: "Central Banks: Guardians of Money",
     body: [
       "Bank sentral adalah 'bank untuk para bank' yang dimiliki negara. Di Indonesia namanya Bank Indonesia, di Amerika The Fed. Hanya bank sentral yang boleh mencetak uang resmi.",
       "Tugas utamanya menjaga nilai uang. Alat utamanya suku bunga. Kalau bunga dinaikkan, pinjaman jadi mahal, orang menahan belanja, dan harga berhenti naik. Kalau bunga diturunkan, pinjaman murah dan ekonomi bergairah. Saat bank-bank panik, bank sentral juga bisa menjadi penolong terakhir dengan meminjamkan uang darurat. Itulah yang terjadi dengan BLBI."
     ],
     see: ["Bank of England didirikan", "Bank sentral Amerika (The Fed) dibentuk", "Bank Indonesia berdiri", "Volcker menaikkan suku bunga"] },
-  { title: "Inflasi: kebanyakan uang, barangnya sedikit",
+  { title: "Inflation: Too Much Money, Too Few Goods",
     body: [
       "Inflasi artinya harga-harga naik, sehingga uang yang sama bisa membeli lebih sedikit. Sedikit inflasi itu normal. Masalahnya muncul ketika pemerintah mencetak uang untuk membayar belanjanya, sementara barang yang tersedia tidak bertambah. Terlalu banyak uang mengejar barang yang sama, dan harga pun melonjak.",
       "Kalau sudah parah sekali disebut hiperinflasi: harga naik setiap hari dan orang membawa uang segerobak untuk membeli roti. Indonesia pernah mengalaminya di tahun 1960-an, sampai nol pada uang harus dicoret."
     ],
     see: ["Hiperinflasi Jerman", "Sanering uang 1959", "Redenominasi rupiah 1965", "Hiperinflasi Zimbabwe"] },
-  { title: "Kurs: harga rupiah dalam dolar",
+  { title: "Exchange Rates: The Rupiah's Price in Dollars",
     body: [
       "Kurs adalah harga satu mata uang dalam mata uang lain, misalnya berapa rupiah untuk satu dolar. Kurs penting karena kita membeli minyak, gandum, dan mesin dari luar negeri dengan dolar, dan banyak perusahaan berutang dalam dolar.",
       "Kalau rupiah melemah, barang impor jadi mahal dan utang dolar membengkak dalam rupiah. Itulah yang menghancurkan banyak perusahaan pada 1997–1998: utangnya tidak bertambah dalam dolar, tapi dalam rupiah jumlahnya berlipat empat. Sebaliknya, rupiah yang lemah membuat ekspor kita lebih murah di mata pembeli luar negeri."
     ],
     see: ["Konferensi Bretton Woods", "Nixon menghentikan konversi dolar ke emas", "Devaluasi rupiah 1983", "Rupiah dilepas mengambang"] },
-  { title: "Standar emas dan dolar",
+  { title: "The Gold Standard and the Dollar",
     body: [
       "Dulu nilai uang dipatok ke emas. Satu lembar uang bisa ditukar dengan sejumlah emas tertentu, sehingga pemerintah tidak bisa mencetak uang seenaknya. Kelemahannya, saat krisis atau perang negara tidak punya ruang gerak.",
       "Setelah Perang Dunia II, dunia memakai dolar sebagai pusat, dan hanya dolar yang terikat ke emas. Pada 1971 Amerika memutus ikatan itu. Sejak itu uang hanya dijamin kepercayaan pada negara penerbitnya. Dolar tetap menjadi uang utama dunia, terutama karena minyak dijual dalam dolar."
     ],
     see: ["Inggris menerapkan standar emas", "Inggris keluar dari standar emas", "Nixon menghentikan konversi dolar ke emas", "Harga emas menembus 4.000 dolar"] },
-  { title: "Utang dan obligasi",
+  { title: "Debt and Bonds",
     body: [
       "Negara dan perusahaan berutang untuk membiayai hal yang tidak bisa dibayar sekaligus: jalan, pabrik, perang. Salah satu caranya menerbitkan obligasi, yaitu surat utang. Pembeli obligasi meminjamkan uang dan dibayar bunga secara rutin, lalu uangnya dikembalikan saat jatuh tempo.",
       "Utang itu alat, bukan dosa. Bahayanya muncul kalau utang dalam mata uang asing dan kurs jatuh, kalau utang dipakai untuk hal yang tidak menghasilkan, atau kalau pemberi pinjaman tiba-tiba berhenti percaya. Saat itulah terjadi gagal bayar, dan biasanya IMF datang membawa pinjaman bersyarat."
     ],
     see: ["Krisis utang Pertamina", "Krisis utang Amerika Latin", "Argentina gagal bayar utang", "Krisis utang Yunani"] },
-  { title: "Saham dan bursa",
+  { title: "Stocks and Exchanges",
     body: [
       "Saham adalah potongan kepemilikan sebuah perusahaan. Kalau perusahaan untung, pemegang saham ikut menikmati lewat dividen atau harga saham yang naik. Kalau rugi, harga sahamnya turun.",
       "Bursa adalah pasar tempat saham diperjualbelikan. Perusahaan yang pertama kali menjual sahamnya ke publik disebut melakukan IPO. Harga saham ditentukan harapan orang tentang masa depan, jadi bisa menggelembung jauh di atas nilai sebenarnya lalu pecah. Itulah yang terjadi dari tulip mania sampai IPO startup."
     ],
     see: ["VOC didirikan", "Tulip mania pecah di Belanda", "Crash Wall Street dan awal Great Depression", "IPO GoTo"] },
-  { title: "Indonesia hidup dari hasil bumi",
+  { title: "Indonesia Lives on Commodities",
     body: [
       "Sejak zaman VOC, kekayaan Nusantara datang dari menjual hasil bumi: rempah, kopi, gula, karet, lalu minyak, kayu, batu bara, sawit, dan nikel. Barang-barang ini disebut komoditas. Harganya ditentukan pasar dunia dan naik-turun tajam.",
       "Saat harga komoditas tinggi, negara kebanjiran uang dan pembangunan melesat, seperti boom minyak 1970-an dan batu bara 2000-an. Saat harganya jatuh, anggaran bolong dan rupiah tertekan. Karena itu pemerintah berkali-kali mencoba naik kelas: tidak hanya menjual bahan mentah, tapi mengolahnya sendiri. Itulah yang disebut hilirisasi."
     ],
     see: ["Tanam Paksa (Cultuurstelsel) dimulai", "Embargo minyak 1973", "Harga minyak anjlok 1986", "Larangan ekspor bijih nikel"] },
-  { title: "Dompet negara: pajak, subsidi, dan izin",
+  { title: "Public Finance: Taxes, Subsidies, and Permits",
     body: [
       "Negara punya dompet bernama APBN. Pemasukannya dari pajak, cukai, dan hasil tambang. Pengeluarannya untuk gaji pegawai, sekolah, jalan, subsidi, dan cicilan utang. Kalau pengeluaran lebih besar dari pemasukan namanya defisit, dan selisihnya ditutup dengan utang.",
       "Pemerintah juga mengatur siapa boleh berbisnis apa: izin, monopoli, kuota impor, larangan ekspor. Siapa yang dekat dengan kekuasaan sering kebagian izin paling menguntungkan. Inilah salah satu cara konglomerat Indonesia tumbuh, dan juga sumber banyak kasus korupsi."
     ],
     see: ["UU Penanaman Modal Asing 1967", "Paket Oktober 1988 (Pakto 88)", "Harga BBM subsidi naik 2022", "Tax amnesty Indonesia"] },
-  { title: "Cara membaca linimasa ini",
+  { title: "How to Read This Timeline",
     body: [
       "Hampir tidak ada kejadian yang berdiri sendiri. Perang menghabiskan kas negara, kas yang kosong membuat negara mencetak uang atau berutang, utang memaksa negara menjual aset atau menerima syarat, dan dari situ lahir peluang bagi pengusaha tertentu.",
       "Di setiap kartu, bagian 'Gampangnya' menjelaskan kejadian dengan bahasa sehari-hari. Kata bergaris titik bisa diketuk untuk melihat artinya. Bagian 'Saling memengaruhi' menunjukkan kejadian apa yang memicunya dan apa yang dipicunya, dan tombol 'Putar rantai' mengurutkan seluruh rantainya seperti cerita."
@@ -756,7 +756,7 @@ Object.assign(window.EXPLAIN.stories, {
 });
 
 window.EXPLAIN.analysis = [
-{ title: "Kenapa uang selalu kehilangan nilai",
+{ title: "Why Money Always Loses Value",
   lede: "Dari koin Romawi sampai rupiah, polanya sama: penerbit uang hampir selalu tergoda membuat uang lebih banyak daripada barang yang bisa dibeli.",
   body: [
     "Di zaman koin logam, cara curangnya adalah mengurangi kadar. Denarius Romawi awalnya hampir perak murni; sekitar tahun 268 koin perak Romawi isinya tinggal kurang dari 5 persen perak, sisanya perunggu berlapis tipis. Henry VIII melakukan hal yang sama di Inggris pada 1540-an. Kaisar dan raja butuh uang untuk perang dan istana, dan mengurangi logam dalam koin terasa lebih mudah daripada menaikkan pajak.",
@@ -766,7 +766,7 @@ window.EXPLAIN.analysis = [
   ],
   see: ["Koin perak Romawi tinggal sepuhan", "Henry VIII mengurangi kadar perak koin", "Continental dollar dicetak untuk perang kemerdekaan", "Assignat, uang kertas Revolusi Prancis", "Hiperinflasi Jerman", "Redenominasi rupiah 1965", "Nixon menghentikan konversi dolar ke emas", "Bank Indonesia menjadi independen"] },
 
-{ title: "Siklus mata uang penguasa dunia",
+{ title: "The Cycle of Reserve Currencies",
   lede: "Satu mata uang menguasai dagang dunia selama satu atau dua abad, lalu digantikan. Penggantiannya lambat, dan hampir selalu menyusul pergeseran kekuatan dagang dan militer.",
   body: [
     "Real Spanyol, dicetak dari perak Potosí dan Meksiko, dipakai dari Manila sampai Boston selama hampir tiga abad. Gulden Belanda dan bank Amsterdam memimpin pada abad ke-17. Pound Inggris, didukung standar emas dan Angkatan Laut Inggris, menguasai abad ke-19. Dolar mengambil alih setelah dua perang dunia dan Bretton Woods.",
@@ -776,7 +776,7 @@ window.EXPLAIN.analysis = [
   ],
   see: ["Real Spanyol jadi uang dunia", "Wisselbank Amsterdam didirikan", "Inggris menerapkan standar emas", "Konferensi Bretton Woods", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Yuan masuk keranjang SDR IMF", "Aset bank sentral Rusia dibekukan", "Harga emas menembus 4.000 dolar"] },
 
-{ title: "Trilema: tiga hal yang tak bisa dimiliki sekaligus",
+{ title: "The Trilemma: Three Things You Can't Have at Once",
   lede: "Kurs tetap, uang bebas keluar-masuk, dan bunga yang diatur sendiri. Setiap negara harus memilih dua, dan banyak krisis terjadi karena mencoba memiliki ketiganya.",
   body: [
     "Bretton Woods memilih kurs tetap dan bunga sendiri, dengan membatasi aliran modal. Ketika modal makin bebas pada 1960-an, sistemnya retak, sampai Nixon menutup jendela emas.",
@@ -786,7 +786,7 @@ window.EXPLAIN.analysis = [
   ],
   see: ["Konferensi Bretton Woods", "Nixon menghentikan konversi dolar ke emas", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Hong Kong mematok dolarnya ke dolar Amerika", "Malaysia menolak IMF dan mematok ringgit", "Krisis utang Yunani", "Rupiah tembus Rp18.000"] },
 
-{ title: "Resep hiperinflasi, dan cara mengakhirinya",
+{ title: "The Recipe for Hyperinflation, and How to End It",
   lede: "Jerman 1923, Hungaria 1946, Indonesia 1965, Zimbabwe 2008, Venezuela 2018: bahan-bahannya hampir sama.",
   body: [
     "Pertama, produksi runtuh: perang, pendudukan, nasionalisasi yang salah urus, atau pertanian yang hancur. Kedua, pemerintah tetap harus membayar gaji, tentara, dan utang, tapi pajaknya tak cukup. Ketiga, bank sentral disuruh mencetak uang untuk menutup kekurangan itu.",
@@ -796,7 +796,7 @@ window.EXPLAIN.analysis = [
   ],
   see: ["Dekret harga Diocletianus", "Hiperinflasi Jerman", "Hiperinflasi Hungaria", "Redenominasi rupiah 1965", "Soeharto dilantik sebagai Pejabat Presiden", "Hiperinflasi Zimbabwe", "Venezuela mencoret lima nol", "Zimbabwe meluncurkan ZiG"] },
 
-{ title: "Kenapa rupiah terus melemah",
+{ title: "Why the Rupiah Keeps Weakening",
   lede: "Pada 1971 satu dolar setara Rp415. Pada pertengahan 2026, sekitar Rp18.000. Terhadap dolar, rupiah kehilangan kira-kira 97–98 persen nilainya dalam 55 tahun.",
   body: [
     "Sebagian besar pelemahan itu terjadi lewat lompatan, bukan pelan-pelan. Rupiah didevaluasi pada 1971, 1978, 1983, dan 1986, hampir selalu saat harga minyak jatuh dan pendapatan ekspor menyusut. Lalu krisis 1997–1998 memotong nilainya hingga sepertiga dalam beberapa bulan.",
@@ -806,7 +806,7 @@ window.EXPLAIN.analysis = [
   ],
   see: ["Devaluasi rupiah 1971", "Devaluasi Kenop 15", "Devaluasi rupiah 1983", "Devaluasi rupiah 1986", "Harga minyak anjlok 1986", "Rupiah dilepas mengambang", "Taper tantrum", "Rupiah tembus Rp18.000", "Perry Warjiyo mundur dari Bank Indonesia"] },
 
-{ title: "Uang negara atau uang swasta?",
+{ title: "State Money or Private Money?",
   lede: "Pertanyaan yang dikira baru karena bitcoin sebenarnya sudah tua: siapa yang boleh menerbitkan uang?",
   body: [
     "Uang kertas di Eropa lahir dari bank swasta: Stockholms Banco, goldsmith London, bank-bank Amerika abad ke-19 yang masing-masing menerbitkan uang kertasnya sendiri. Hasilnya sering kacau: bank bangkrut, uangnya jadi kertas tak berharga. Karena itulah negara mengambil alih, misalnya lewat monopoli Bank of England pada 1844 dan The Fed pada 1913.",
@@ -925,7 +925,7 @@ Object.assign(window.EXPLAIN.stories, {
 });
 
 window.EXPLAIN.analysis.push(
-{ title: "Apa yang sama dari para investor legendaris",
+{ title: "What Legendary Investors Have in Common",
   lede: "Gaya mereka berbeda jauh, dari Buffett yang sabar sampai Soros yang agresif. Tapi kalau dirunut, ada beberapa kebiasaan yang selalu muncul.",
   body: [
     "Pertama, mereka belajar dari guru, dan gurunya belajar dari krisis. Graham merumuskan 'margin keamanan' setelah nyaris bangkrut pada 1929. Buffett menyerap itu di kelas Graham, lalu Munger mengubahnya. Lo Kheng Hong di Jakarta belajar dari surat-surat Buffett. Ilmu investasi menyebar seperti silsilah keluarga.",

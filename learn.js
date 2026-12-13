@@ -11,7 +11,7 @@ window.LEARN = {
   goal: 20,
   units: [
     {
-      id: "u0", title: "Kenapa ada ekonomi?", icon: "scale",
+      id: "u0", title: "Why Economics?", icon: "scale",
       desc: "Keinginan tak terbatas, sumber daya terbatas. Dari situ lahir pilihan, harga, dan nama 'ekonomi'.",
       lessons: [
         {
@@ -50,7 +50,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u1", title: "Apa itu uang?", icon: "coins",
+      id: "u1", title: "What Is Money?", icon: "coins",
       desc: "Dari tukar beras dengan ikan sampai bayar pakai QRIS.",
       lessons: [
         {
@@ -90,7 +90,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u2", title: "Bank dan bunga", icon: "landmark",
+      id: "u2", title: "Banks & Interest", icon: "landmark",
       desc: "Ke mana uang tabunganmu pergi, dan kenapa bank bisa panik.",
       lessons: [
         {
@@ -131,7 +131,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u3", title: "Inflasi", icon: "trending-up",
+      id: "u3", title: "Inflation", icon: "trending-up",
       desc: "Kenapa harga bakso naik terus, dan siapa yang menjaganya.",
       lessons: [
         {
@@ -170,7 +170,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u4", title: "Kurs dan rupiah", icon: "banknote",
+      id: "u4", title: "Exchange Rates & the Rupiah", icon: "banknote",
       desc: "Kenapa harga dolar naik-turun, dan apa yang terjadi tahun 1998.",
       lessons: [
         {
@@ -209,7 +209,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u5", title: "Saham dan investasi", icon: "chart-line",
+      id: "u5", title: "Stocks & Investing", icon: "chart-line",
       desc: "Ikut memiliki perusahaan, dan cara berpikir investor legendaris.",
       lessons: [
         {
@@ -251,7 +251,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u6", title: "Dompet negara", icon: "wallet",
+      id: "u6", title: "Public Finance", icon: "wallet",
       desc: "Dari mana negara dapat uang, ke mana uangnya pergi, dan kenapa minyak penting.",
       lessons: [
         {
@@ -290,7 +290,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u7", title: "Krisis", icon: "siren",
+      id: "u7", title: "Crises", icon: "siren",
       desc: "Tiga krisis besar yang dirasakan Indonesia: 1998, 2008, dan Covid. Pemicunya beda, polanya mirip.",
       lessons: [
         {
@@ -329,7 +329,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u8", title: "Utang dan gagal bayar", icon: "scale",
+      id: "u8", title: "Debt & Default", icon: "scale",
       desc: "Kenapa negara dan perusahaan bisa gagal bayar, dan apa hubungannya dengan suku bunga.",
       lessons: [
         {
@@ -368,7 +368,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u9", title: "Komoditas", icon: "pickaxe",
+      id: "u9", title: "Commodities", icon: "pickaxe",
       desc: "Sawit, batu bara, dan nikel: kekayaan alam Indonesia dan rebutan untungnya.",
       lessons: [
         {
@@ -407,7 +407,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u10", title: "Keuangan pribadi", icon: "piggy-bank",
+      id: "u10", title: "Personal Finance", icon: "piggy-bank",
       desc: "Pelajaran sejarah yang bisa langsung dipakai: dana darurat, kekuatan waktu, dan mengenali penipuan.",
       lessons: [
         {
@@ -447,7 +447,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u11", title: "Mazhab ekonomi", icon: "library",
+      id: "u11", title: "Schools of Economic Thought", icon: "library",
       desc: "Ratusan tahun perdebatan: dari mana kekayaan, kenapa harga naik, dan apa yang harus dilakukan saat krisis.",
       lessons: [
         {
@@ -486,7 +486,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u12", title: "Private markets", icon: "briefcase",
+      id: "u12", title: "Private Markets", icon: "briefcase",
       desc: "Private equity, leveraged buyout, dan private credit: uang besar yang bekerja di luar bursa.",
       lessons: [
         {
@@ -525,7 +525,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u13", title: "Saham, obligasi, dan money market", icon: "trending-up",
+      id: "u13", title: "Stocks, Bonds & Money Markets", icon: "trending-up",
       desc: "Tiga pasar yang bisa dimasuki siapa saja: apa bedanya, bagaimana untungnya, dan dari mana asalnya.",
       lessons: [
         {
@@ -565,7 +565,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u14", title: "Hedge fund, venture capital, dan trust", icon: "compass",
+      id: "u14", title: "Hedge Funds, VC & Trusts", icon: "compass",
       desc: "Investasi yang biasanya hanya untuk orang kaya: hedge fund, venture capital, angel investor, dan trust fund.",
       lessons: [
         {

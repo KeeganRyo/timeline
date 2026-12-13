@@ -4,7 +4,7 @@ window.SERIES = {
   // Inflasi harga konsumen Indonesia, rata-rata tahunan (%). IMF World Economic Outlook,
   // lewat tabel indikator di artikel Wikipedia "Economy of Indonesia". 2025 masih perkiraan IMF.
   inflation: {
-    title: "Inflasi Indonesia per tahun",
+    title: "Indonesia's Annual Inflation",
     sub: "Seberapa cepat harga barang naik dalam setahun. Batang tinggi berarti uang cepat kehilangan daya beli.",
     unit: "%",
     kind: "bar",
@@ -34,7 +34,7 @@ window.SERIES = {
   // Suku bunga acuan Bank Indonesia di akhir tahun (%): SBI 1 bulan sampai 2004,
   // BI Rate 2005–2015, BI-7 Day Reverse Repo Rate sejak 2016.
   bi: {
-    title: "Suku bunga acuan Bank Indonesia",
+    title: "Bank Indonesia Policy Rate",
     sub: "Harga pinjaman uang dari bank sentral. Saat dinaikkan, kredit jadi mahal dan rupiah dijaga; saat diturunkan, ekonomi didorong.",
     unit: "%",
     kind: "step",
@@ -60,7 +60,7 @@ window.SERIES = {
 
   // IHSG (IDX Composite) di penutupan akhir tahun. Wikipedia "IDX Composite", tabel Annual Returns.
   ihsg: {
-    title: "IHSG, indeks harga saham Indonesia",
+    title: "IHSG (Jakarta Composite Index)",
     sub: "Rata-rata harga saham di Bursa Efek Indonesia. Naik saat investor optimistis, jatuh saat krisis.",
     unit: "",
     kind: "line",
@@ -91,7 +91,7 @@ window.SERIES = {
 
   // Harga emas dunia, rata-rata tahunan harga London (LBMA), dolar per troy ounce (31,1 gram).
   gold: {
-    title: "Harga emas dunia",
+    title: "World Gold Price",
     sub: "Dolar Amerika per troy ounce (31,1 gram). Emas cenderung naik saat orang takut pada inflasi, perang, atau krisis bank.",
     unit: "$",
     kind: "line",

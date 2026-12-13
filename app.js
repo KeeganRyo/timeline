@@ -77,7 +77,8 @@
     }
     return (it.approx ? "sekitar " : "") + fmt(it.date);
   };
-  const century = y => (y > 0 ? `Abad ke-${Math.ceil(y / 100)}` : `Abad ke-${Math.ceil(-y / 100)} SM`);
+  const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+  const century = y => (y > 0 ? `${ord(Math.ceil(y / 100))} century` : `${ord(Math.ceil(-y / 100))} century BC`);
   const initials = name => name.replace(/\(.*?\)/g, "").split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
 
@@ -209,7 +210,7 @@
     const ts = all.map(it => it.date.y).concat(all.filter(i => i.end).map(i => i.end.y));
     const lo = Math.min(...ts), hi = Math.max(...ts);
     const n = people.filter(p => state.personal || !p.personal).length;
-    $("#stats").innerHTML = [["Kejadian", all.length], ["Tokoh", n], ["Tahun", yearsBetween({ y: lo }, { y: hi }).toLocaleString("id-ID")]]
+    $("#stats").innerHTML = [["Events", all.length], ["People", n], ["Years", yearsBetween({ y: lo }, { y: hi }).toLocaleString("id-ID")]]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
     $("#lede").textContent = `${all.length} kejadian yang tercatat, dari ${yr(lo)} sampai ${yr(hi)}, lengkap dengan fakta menarik di setiap kejadian.`;
   };
@@ -224,7 +225,7 @@
     const span = p.x ? `${yr(p.b.y)}–${yr(p.x.y)}` : `Lahir ${yr(p.b.y)}`;
     el.innerHTML = `<button type="button" class="fcard" data-profile="${p.id}">
         <span class="fpic"><img src="${esc(ph.src)}" alt="" loading="lazy"></span>
-        <span class="ftext"><span class="flab">Tokoh acak</span><b>${esc(p.name)}</b><span class="fyrs">${esc(span)}</span></span>
+        <span class="ftext"><span class="flab">Random figure</span><b>${esc(p.name)}</b><span class="fyrs">${esc(span)}</span></span>
       </button>
       <div class="fnav"><i></i><button type="button" class="fbtn" data-feat="-1" aria-label="Tokoh sebelumnya">${IC("arrow-left")}</button><button type="button" class="fbtn on" data-feat="1" aria-label="Tokoh berikutnya">${IC("arrow-right")}</button></div>`;
     if (swap) el.querySelector(".fcard").classList.add("swap");
@@ -270,12 +271,12 @@
   });
   // ---- kerangka app: 5 tab utama, tiap tab punya sub-tab; hanya satu panel yang tampil
   const TABS = [
-    { id: "beranda", label: "Beranda", ic: "house", stack: true, panes: [["top"], ["pintasan"], ["kutipan-hari-ini"], ["hari-ini"]] },
-    { id: "belajar", label: "Belajar", ic: "graduation-cap", panes: [["belajar", "Pelajaran"], ["kamus", "Kamus"], ["investasi", "Investasi"], ["mazhab", "Mazhab"], ["kuis", "Kuis"]] },
-    { id: "jelajah", label: "Linimasa", ic: "git-commit-vertical", panes: [["linimasa", "Linimasa"], ["koleksi", "Koleksi"], ["peta", "Peta"]] },
-    { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Dulu vs sekarang"], ["analisis", "Grafik"], ["nabung", "Nabung"], ["buyout", "Buyout"]] },
-    { id: "tokoh", label: "Tokoh", ic: "users", panes: [["kutipan", "Kutipan"], ["guru", "Guru & murid"], ["silsilah", "Silsilah"], ["rentang", "Sezaman"]] },
-    { id: "simpan", label: "Simpananku", ic: "bookmark", hide: true, panes: [["simpan"]] }
+    { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["pintasan"], ["kutipan-hari-ini"], ["hari-ini"]] },
+    { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["investasi", "Investments"], ["mazhab", "Schools"], ["kuis", "Quiz"]] },
+    { id: "jelajah", label: "Timeline", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["koleksi", "Collections"], ["peta", "Map"]] },
+    { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["buyout", "Buyout"]] },
+    { id: "tokoh", label: "People", ic: "users", panes: [["kutipan", "Quotes"], ["guru", "Mentors"], ["silsilah", "Family Trees"], ["rentang", "Lifespans"]] },
+    { id: "simpan", label: "Saved", ic: "bookmark", hide: true, panes: [["simpan"]] }
   ];
   const paneTab = new Map();
   for (const t of TABS) for (const [p] of t.panes) paneTab.set(p, t);
@@ -758,7 +759,7 @@
     const { up, mates, down, n } = mentorsOf(p);
     if (!n) return "";
     const grp = (t, rows) => rows.length ? `<p class="plabel">${t}</p><ul class="mlist">${rows.join("")}</ul>` : "";
-    return `<section><h3>Guru dan murid</h3>
+    return `<section><h3>Mentors &amp; Protégés</h3>
       ${grp("Belajar dari", up.map(m => mentorRow(m.from, KIND_UP[m.kind], m.how, m.kind)))}
       ${grp("Mitra", mates.map(m => mentorRow(m.from === p.name ? m.to : m.from, "Mitra", m.how, "mitra")))}
       ${grp("Murid dan penerus", down.map(m => mentorRow(m.to, KIND_DOWN[m.kind], m.how, m.kind)))}
@@ -785,7 +786,7 @@
         <ul class="ltree">${node(l.root, 0, new Set(), null)}</ul>
       </article>`).join("");
     const rest = MENT.filter(m => !covered.has(m));
-    lineEl.innerHTML = cards + (rest.length ? `<article class="lcard lrest"><h3>Hubungan lain</h3><p class="ldesc">Guru, atasan, dan mitra yang membentuk tokoh-tokoh lain di linimasa.</p>
+    lineEl.innerHTML = cards + (rest.length ? `<article class="lcard lrest"><h3>Other Connections</h3><p class="ldesc">Guru, atasan, dan mitra yang membentuk tokoh-tokoh lain di Timeline.</p>
       <ul class="mlist">${rest.map(m => {
         const a = byName[m.from], b = byName[m.to];
         const nm = (n, q) => q ? `<button type="button" class="glink strong" data-profile="${q.id}">${esc(n)}</button>` : `<b>${esc(n)}</b>`;
@@ -930,7 +931,7 @@
   const toggleStar = it => {
     if (saved.stars.has(it.key)) saved.stars.delete(it.key); else saved.stars.add(it.key);
     saveStars(); syncActs(it); sfx(saved.stars.has(it.key) ? "save" : "unsave");
-    toast(saved.stars.has(it.key) ? "Disimpan ke Simpananku" : "Dihapus dari Simpananku");
+    toast(saved.stars.has(it.key) ? "Disimpan ke Saved" : "Dihapus dari Saved");
   };
   const editNote = (it, btn) => {
     const box = btn.closest(".iacts"), mn = box.nextElementSibling;
@@ -980,7 +981,7 @@
           <button type="button" class="iact" data-share="${it.id}">${IC("share-2")}<span>Bagikan</span></button>
         </div>
       </li>`).join("")}</ul>`
-      : `<div class="svempty">${IC("star")}<p><b>Belum ada yang disimpan.</b> Buka kejadian di linimasa, lalu ketuk <b>Simpan</b> atau <b>Catatan</b>. Semuanya muncul di sini.</p><a class="pill sm dark" href="#linimasa">Buka linimasa</a></div>`;
+      : `<div class="svempty">${IC("star")}<p><b>Belum ada yang disimpan.</b> Buka kejadian di Timeline, lalu ketuk <b>Simpan</b> atau <b>Catatan</b>. Semuanya muncul di sini.</p><a class="pill sm dark" href="#linimasa">Buka Timeline</a></div>`;
   }
   svList && svList.addEventListener("click", ev => { const g = ev.target.closest("[data-goto]"); if (g) jumpTo(g.dataset.goto); });
   $("#svexport")?.addEventListener("click", () => {
@@ -1069,25 +1070,25 @@
           <p class="page">${esc(ageTxt)}</p>
           <div class="tags"><span class="tag cat-${esc(p.field)}"><i></i>${esc(LABEL[p.field] || p.field)}</span><span class="tag">${esc(LABEL[p.region] || p.region)}</span></div>
           ${ph && ph.artist ? `<p class="pcred">Foto: ${esc(ph.artist)}, ${esc(ph.license)}</p>` : ""}
-          <div class="pact"><button class="btn" type="button" data-goto="${born.id}">${IC("list")}Lihat di linimasa</button><button class="btn" type="button" id="pcopy">${IC("link")}<span>Salin link</span></button></div>
+          <div class="pact"><button class="btn" type="button" data-goto="${born.id}">${IC("list")}Lihat di Timeline</button><button class="btn" type="button" id="pcopy">${IC("link")}<span>Salin link</span></button></div>
         </div>
       </header>
-      ${p.context ? `<section><h3>Konteks</h3><p class="pctx">${esc(p.context)}</p></section>` : ""}
-      <section><h3>Kehidupan</h3>
+      ${p.context ? `<section><h3>Context</h3><p class="pctx">${esc(p.context)}</p></section>` : ""}
+      <section><h3>Life</h3>
         <div class="plife">
           <div><p class="plabel">Lahir, ${esc(fmtWhen(born))}</p>${born.note ? `<p class="pnote">${esc(born.note)}</p>` : ""}${factsHtml(born)}</div>
           ${died ? `<div><p class="plabel">Wafat, ${esc(fmt(died.date))}</p>${died.facts.length ? factsHtml(died) : `<p class="empty">Belum ada catatan.</p>`}</div>` : ""}
         </div>
       </section>
-      ${fam.length ? `<section><h3>Keluarga</h3><div class="pchips">${fam.map(f => {
+      ${fam.length ? `<section><h3>Family</h3><div class="pchips">${fam.map(f => {
         const q = f.m.ref ? byName[f.m.ref] : null;
         return q ? chip(q, f.rel) : `<span class="pchip off"><span class="av chip">${esc(initials(f.m.name))}</span><span><b>${esc(f.m.name)}</b><em>${esc(f.rel)}</em></span></span>`;
       }).join("")}</div></section>` : ""}
       ${mentorSection(p)}
-      ${bizOf(p).length ? `<section><h3>Bisnis keluarga</h3>${bizOf(p).map(f => bizHtml(f.biz)).join("")}</section>` : ""}
-      ${inv.length ? `<section><h3>Terlibat langsung</h3><ul class="pevents">${inv.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmtWhen(e))}</span><b>${esc(e.title)}</b><em>${e.t >= dec(p.b) ? `usia ${age(p.b, e.date)} tahun` : p.x && e.t > dec(p.x) ? `${yearsBetween(p.x, e.date)} tahun setelah wafat` : ""}</em></button></li>`).join("")}</ul></section>` : ""}
-      ${evs.length ? `<section><h3>Peristiwa lain di masa hidupnya</h3><ul class="pevents">${evs.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmt(e.date))}</span><b>${esc(e.title)}</b><em>usia ${age(p.b, e.date)} tahun</em></button></li>`).join("")}</ul></section>` : ""}
-      ${others.length ? `<section><h3>Sezaman</h3><div class="pchips">${others.map(x => chip(x.o, `hidup bersamaan ${x.n} tahun`)).join("")}</div></section>` : ""}
+      ${bizOf(p).length ? `<section><h3>Family Business</h3>${bizOf(p).map(f => bizHtml(f.biz)).join("")}</section>` : ""}
+      ${inv.length ? `<section><h3>Directly Involved</h3><ul class="pevents">${inv.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmtWhen(e))}</span><b>${esc(e.title)}</b><em>${e.t >= dec(p.b) ? `usia ${age(p.b, e.date)} tahun` : p.x && e.t > dec(p.x) ? `${yearsBetween(p.x, e.date)} tahun setelah wafat` : ""}</em></button></li>`).join("")}</ul></section>` : ""}
+      ${evs.length ? `<section><h3>Other Events in Their Lifetime</h3><ul class="pevents">${evs.map(e => `<li><button type="button" data-goto="${e.id}"><span>${esc(fmt(e.date))}</span><b>${esc(e.title)}</b><em>usia ${age(p.b, e.date)} tahun</em></button></li>`).join("")}</ul></section>` : ""}
+      ${others.length ? `<section><h3>Contemporaries</h3><div class="pchips">${others.map(x => chip(x.o, `hidup bersamaan ${x.n} tahun`)).join("")}</div></section>` : ""}
     </div>`;
     if (sheet.hidden) sfx("open");
     sheet.hidden = false;
@@ -1256,12 +1257,12 @@
           <div class="le-stat">${IC("award")}<b>${doneN}/${all}</b><span>selesai</span></div>
         </div>
         <div class="le-box">
-          <div class="le-boxh">${IC("target")}<b>Target harian</b><span>${today}/${GOAL} XP</span></div>
+          <div class="le-boxh">${IC("target")}<b>Daily Goal</b><span>${today}/${GOAL} XP</span></div>
           <div class="le-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="${Math.min(today, GOAL)}" aria-label="Target harian"><i style="width:${pct}%"></i></div>
           <p>${today >= GOAL ? "Target hari ini tercapai. Mantap!" : `Kurang ${GOAL - today} XP lagi. Satu pelajaran memberi 10 sampai 15 XP.`}</p>
         </div>
         <div class="le-box">
-          <div class="le-boxh">${IC("rotate-ccw")}<b>Latihan</b></div>
+          <div class="le-boxh">${IC("rotate-ccw")}<b>Practice</b></div>
           <p>${missN ? `Ada ${missN} soal yang pernah salah. Ulangi sampai benar supaya nempel.` : "Belum ada soal yang salah. Latihan acak mengambil soal dari pelajaran yang sudah selesai."}</p>
           <button type="button" class="pill dark sm" data-le="practice" ${doneN ? "" : "disabled"}>${IC("dumbbell")}${missN ? "Ulangi yang salah" : "Latihan acak"}</button>
         </div>
@@ -1445,7 +1446,7 @@
       const secs = Math.round((Date.now() - S.t0) / 1000);
       if (!ok) {
         sfx("fail");
-        shell(`<div class="le-end bad"><span class="le-big">${IC("heart-crack")}</span><h2>Nyawamu habis</h2><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
+        shell(`<div class="le-end bad"><span class="le-big">${IC("heart-crack")}</span><h2>Out of hearts</h2><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
           `<div class="le-foot"><div class="le-fin"><button type="button" class="pill outline" data-le="close">Keluar</button><button type="button" class="pill dark le-go" data-le="retry">${IC("rotate-ccw")}Coba lagi</button></div></div>`);
         ov.querySelector(".le-go").focus();
         return;
@@ -1466,7 +1467,7 @@
           <p>${today >= GOAL && today - gain < GOAL ? "Target harian tercapai. " : ""}${streakNow() > 1 ? `${streakNow()} hari beruntun. ` : ""}${perfect ? "Tanpa satu kesalahan pun." : "Soal yang salah masuk ke daftar latihan."}</p>
           ${S.meta ? `<div class="le-recap"><p class="le-gh">${IC("list-ordered")}<b>Intinya</b></p><ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol></div>` : ""}
           <div class="le-res"><div class="xp">${IC("zap")}<b>+${gain}</b><span>XP</span></div><div>${IC("target")}<b>${acc}%</b><span>akurasi</span></div><div>${IC("clock")}<b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</b><span>waktu</span></div></div>
-          ${evs.length ? `<div class="le-evs"><p>${IC("book-open")}Baca lebih lanjut di linimasa</p><ul class="pseel">${evs.map(it => `<li><button type="button" data-le="goto" data-id="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul></div>` : ""}
+          ${evs.length ? `<div class="le-evs"><p>${IC("book-open")}Baca lebih lanjut di Timeline</p><ul class="pseel">${evs.map(it => `<li><button type="button" data-le="goto" data-id="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul></div>` : ""}
         </div>`,
         `<div class="le-foot"><div class="le-fin"><span></span><button type="button" class="pill flame le-go" data-le="close">Lanjut</button></div></div>`);
       ov.querySelector(".le-top .le-bar i").style.width = "100%";
@@ -1559,7 +1560,7 @@
         ${whyHtml(it)}
         ${ctxHtml(it, used)}
         ${factsHtml(it, used)}
-        <div class="sact"><button class="btn" type="button" data-goto="${it.id}">${IC("list")}Lihat di linimasa</button>${it.person ? `<button class="btn" type="button" data-profile="${it.person.id}">${IC("user")}Profil</button>` : ""}</div>
+        <div class="sact"><button class="btn" type="button" data-goto="${it.id}">${IC("list")}Lihat di Timeline</button>${it.person ? `<button class="btn" type="button" data-profile="${it.person.id}">${IC("user")}Profil</button>` : ""}</div>
       </div>
     </div>`;
   };
@@ -1627,7 +1628,7 @@
   }, true);
   $("#storybtn").addEventListener("click", () => {
     const list = shownItems();
-    openStory(list, state.col ? state.col.title : list.length === visibleAll().length ? "Seluruh linimasa" : "Linimasa terfilter");
+    openStory(list, state.col ? state.col.title : list.length === visibleAll().length ? "Seluruh Timeline" : "Timeline terfilter");
   });
 
   // ---- collections
@@ -1650,7 +1651,7 @@
           <p class="cdesc">${esc(c.desc || "")}</p>
           ${EX.stories[c.title] ? `<details class="cstory"><summary>Baca pengantarnya</summary>${EX.stories[c.title].map(p => `<p>${gloss(p)}</p>`).join("")}</details>` : ""}
           <p class="cmeta">${list.length} kejadian, ${esc(yr(list[0].date.y))} sampai ${esc(yr(list[list.length - 1].date.y))}</p>
-          <div class="cact"><button class="btn dark" type="button" data-story="${c.i}">${IC("play")}Putar cerita</button><button class="btn" type="button" data-col="${c.i}">${IC("list")}Lihat di linimasa</button></div>
+          <div class="cact"><button class="btn dark" type="button" data-story="${c.i}">${IC("play")}Putar cerita</button><button class="btn" type="button" data-col="${c.i}">${IC("list")}Lihat di Timeline</button></div>
         </div>
       </article>`;
     }).join("");
@@ -1674,7 +1675,7 @@
     if (!map) return;
     const list = shownItems().filter(it => it.place);
     const all = shownItems();
-    $("#mapnote").textContent = `${list.length} dari ${all.length} kejadian yang tampil punya lokasi. Peta mengikuti filter di linimasa.`;
+    $("#mapnote").textContent = `${list.length} dari ${all.length} kejadian yang tampil punya lokasi. Peta mengikuti filter di Timeline.`;
     const groups = new Map();
     for (const it of list) {
       const k = it.place[0].toFixed(2) + "," + it.place[1].toFixed(2);
@@ -1725,7 +1726,7 @@
       return `<details class="pstep"${i === 0 ? " open" : ""}>
         <summary><span class="pnum">${i + 1}</span>${esc(st.title)}</summary>
         <div class="pbody">${st.body.map(b => `<p>${gloss(b)}</p>`).join("")}
-        ${see.length ? `<p class="psee">Contohnya di linimasa:</p><ul class="pseel">${see.map(it => `<li><button type="button" data-goto="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>` : ""}</div>
+        ${see.length ? `<p class="psee">Contohnya di Timeline:</p><ul class="pseel">${see.map(it => `<li><button type="button" data-goto="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>` : ""}</div>
       </details>`;
     }).join("");
     const order = GL.map((g, i) => i).sort((a, b) => GL[a].term.localeCompare(GL[b].term, "id"));
@@ -1741,7 +1742,7 @@
       const hit = (!q ? order : [...order.filter(starts), ...order.filter(i => !starts(i) && named(i)), ...order.filter(i => !named(i) && meant(i))]).filter(inCat);
       $("#glist").innerHTML = hit.map(i => {
         const g = GL[i];
-        return `<div class="gitem" id="istilah-${i}"><dt>${esc(g.term)}${catOf.has(g.term) && !gcat ? `<small>${esc(catOf.get(g.term))}</small>` : ""}</dt><dd><p>${gloss(g.plain, new Set([i]))}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>Asal nama:</b> ${esc(NM[g.term])}</span></p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">Cari di linimasa</button>` : ""}</dd></div>`;
+        return `<div class="gitem" id="istilah-${i}"><dt>${esc(g.term)}${catOf.has(g.term) && !gcat ? `<small>${esc(catOf.get(g.term))}</small>` : ""}</dt><dd><p>${gloss(g.plain, new Set([i]))}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>Asal nama:</b> ${esc(NM[g.term])}</span></p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">Cari di Timeline</button>` : ""}</dd></div>`;
       }).join("") || `<p class="empty">Istilah tidak ditemukan.</p>`;
       $("#gcount").textContent = `${hit.length} istilah`;
     };
@@ -1937,9 +1938,10 @@
       const inner = `${face}<span><b>${esc(q.by)}</b><small>${esc(q.role || "")}</small></span>`;
       return p ? `<button type="button" class="qwho" data-profile="${p.id}" title="Profil ${esc(p.name)}">${inner}</button>` : `<span class="qwho">${inner}</span>`;
     };
-    const plain = q => `“${q.text}” (${q.by})`;
-    const body = (q, big) => `<blockquote class="qtext"><p>${esc(q.text)}</p></blockquote>
-      ${q.orig ? `<p class="qorig" lang="en">${esc(q.orig)}</p>` : ""}
+    // kutipan tampil dalam bahasa aslinya; terjemahan Indonesia jadi baris kecil di bawahnya
+    const plain = q => `“${q.orig || q.text}” (${q.by})`;
+    const body = (q, big) => `<blockquote class="qtext"${q.orig ? ' lang="en"' : ""}><p>${esc(q.orig || q.text)}</p></blockquote>
+      ${q.orig ? `<p class="qorig"><span>Artinya:</span> ${esc(q.text)}</p>` : ""}
       ${q.note ? `<p class="qnote">${IC("lightbulb")}${esc(q.note)}</p>` : ""}
       <figcaption class="qfoot">${who(q, big ? 46 : 34)}<button type="button" class="ibtn qcopy" data-qcopy="${QT.indexOf(q)}" aria-label="Salin kutipan ${esc(q.by)}" title="Salin">${IC("copy")}</button></figcaption>
       <p class="qsrc">${esc(q.src)}</p>`;
@@ -1947,7 +1949,7 @@
     let heroI = dayIdx(), heroDay = true;
     const drawHero = () => {
       const q = QT[heroI];
-      qHero.innerHTML = `<div class="qhtop"><p class="qhlab">${IC("quote")}${heroDay ? "Kutipan hari ini" : "Kutipan acak"}</p>
+      qHero.innerHTML = `<div class="qhtop"><p class="qhlab">${IC("quote")}${heroDay ? "Quote of the Day" : "Random Quote"}</p>
         <button type="button" class="pill sm ghost qnext" data-qnext>${IC("shuffle")}Kutipan lain</button></div>${body(q, true)}`;
     };
     let tag = "semua";
