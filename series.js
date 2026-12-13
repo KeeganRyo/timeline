@@ -178,6 +178,41 @@ window.SERIES = {
     }
   },
 
+  // Kemiskinan ekstrem: persen penduduk yang hidup di bawah $2,15 per hari (harga PPP 2017), garis kemiskinan internasional Bank Dunia.
+  poverty: {
+    title: "Extreme Poverty",
+    sub: "Persen penduduk yang hidup dengan kurang dari $2,15 sehari, garis kemiskinan internasional Bank Dunia (disesuaikan dengan daya beli).",
+    unit: "%",
+    kind: "line",
+    source: "World Bank Poverty and Inequality Platform, diolah Our World in Data",
+    url: "https://github.com/owid/poverty-data",
+    note: "Dihitung dari survei pengeluaran rumah tangga (Susenas). Metode survei beberapa kali berubah, jadi bandingkan antarperiode dengan hati-hati. BPS memakai garis kemiskinan nasionalnya sendiri, sehingga angka resmi BPS berbeda dari grafik ini.",
+    data: {
+      1984: 74.2, 1987: 74.3, 1990: 62.8, 1993: 62.1, 1996: 51.3, 1998: 69.1, 1999: 46.0, 2000: 43.6, 2001: 39.9, 2002: 26.8, 2003: 26.4, 2004: 27.0, 2005: 24.6, 2006: 30.6, 2007: 25.2, 2008: 24.7, 2009: 21.0, 2010: 18.3, 2011: 15.7, 2012: 13.7, 2013: 11.2, 2014: 9.3, 2015: 8.3, 2016: 7.5, 2017: 6.6, 2018: 5.4, 2019: 4.4, 2020: 3.8, 2021: 3.5
+    },
+    marks: {
+      1998: ["Krisis Asia dimulai di Thailand", "Krisis 1998"],
+      2006: ["Harga BBM naik 2005 dan BLT", "Setelah BBM naik"]
+    }
+  },
+
+  // Rasio Gini konsumsi, skala 0-100 (BPS menulisnya 0 sampai 1).
+  gini: {
+    title: "Inequality (Gini Index)",
+    sub: "0 berarti semua orang sama rata, 100 berarti satu orang menguasai semuanya. BPS menulis angka yang sama dalam skala 0 sampai 1, misalnya 0,38.",
+    unit: "",
+    kind: "line",
+    source: "World Bank Poverty and Inequality Platform, diolah Our World in Data",
+    url: "https://github.com/owid/poverty-data",
+    note: "Dihitung dari pengeluaran rumah tangga, bukan penghasilan atau kekayaan, jadi ketimpangan orang superkaya cenderung tidak tertangkap. Metode survei beberapa kali berubah.",
+    data: {
+      1984: 33.5, 1987: 31.4, 1990: 32.3, 1993: 33.2, 1996: 35.6, 1998: 32.2, 1999: 32.1, 2000: 29.5, 2001: 30.0, 2002: 32.8, 2003: 33.0, 2004: 33.9, 2005: 34.1, 2006: 35.3, 2007: 36.7, 2008: 36.1, 2009: 36.0, 2010: 37.2, 2011: 40.5, 2012: 40.5, 2013: 40.8, 2014: 40.2, 2015: 40.4, 2016: 39.3, 2017: 38.8, 2018: 38.4, 2019: 37.6, 2020: 37.6, 2021: 37.9
+    },
+    marks: {
+      1998: ["Krisis Asia dimulai di Thailand", "Krisis 1998"]
+    }
+  },
+
   // Harga emas dunia, rata-rata tahunan harga London (LBMA), dolar per troy ounce (31,1 gram).
   gold: {
     title: "World Gold Price",

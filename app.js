@@ -1309,7 +1309,7 @@
         const uDone = uNodes.filter(n => L.done[n.id]).length;
         return `<section class="le-unit" aria-labelledby="leu-${ui}">
           <header class="le-uhead">
-            <div><p class="le-uno">Unit ${ui + 1} · ${uDone}/${uNodes.length}</p><h3 id="leu-${ui}">${esc(u.title)}</h3><p class="le-udesc">${esc(u.desc)}</p></div>
+            <div><p class="le-uno">Unit ${ui + 1} · ${uDone}/${uNodes.length}${u.level ? `<span class="le-lvl lv${u.level}">${["", "Pemula", "Menengah", "Lanjutan"][u.level]}</span>` : ""}</p><h3 id="leu-${ui}">${esc(u.title)}</h3><p class="le-udesc">${esc(u.desc)}</p></div>
             <span class="le-uic">${IC(u.icon)}</span>
           </header>
           <ol class="le-nodes">${uNodes.map(n => {
@@ -1385,6 +1385,7 @@
     const drawIntro = () => {
       const l = S.node.l, terms = lessonTerms(l), qn = l.steps.filter(s => s.t !== "card").length;
       shell(`<p class="le-kind">${IC(S.node.u.icon)}${esc(S.node.u.title)} · Pelajaran ${S.node.li + 1}</p><h2 class="le-h">${esc(S.title)}</h2>
+        ${S.meta.why ? `<div class="le-why"><p class="le-gh">${IC("lightbulb")}<b>Kenapa ini penting buat kamu</b></p><p>${gloss(S.meta.why)}</p></div>` : ""}
         <div class="le-goal"><p class="le-gh">${IC("target")}<b>Setelah pelajaran ini, kamu bisa</b></p><p>${gloss(S.meta.goal)}</p></div>
         ${terms.length ? `<div class="le-kw"><p class="le-gh">${IC("book-marked")}<b>Kata kunci</b><span>Ketuk untuk melihat arti dan asal namanya</span></p><div class="le-kwl">${terms.map(i => `<button type="button" class="term le-kwb" data-term="${i}" aria-expanded="false">${esc(GL[i].term)}</button>`).join("")}</div></div>` : ""}
         <p class="le-meta">${IC("clock")}${l.steps.filter(s => s.t === "card").length} konsep, ${qn} soal, sekitar 3 menit</p>`,

@@ -137,7 +137,7 @@
   // ---- kartu indikator dengan tab
   const ind = $("#ind");
   if (ind) {
-    const order = [["inflation", "Inflasi", "flame"], ["bi", "Suku bunga BI", "landmark"], ["ihsg", "IHSG", "trending-up"], ["gold", "Emas", "coins"], ["growth", "Pertumbuhan", "chart-column"], ["gdp", "PDB", "landmark"], ["gdppc", "PDB per kapita", "users"], ["unemp", "Pengangguran", "users-round"]];
+    const order = [["inflation", "Inflasi", "flame"], ["bi", "Suku bunga BI", "landmark"], ["ihsg", "IHSG", "trending-up"], ["gold", "Emas", "coins"], ["growth", "Pertumbuhan", "chart-column"], ["gdp", "PDB", "landmark"], ["gdppc", "PDB per kapita", "users"], ["unemp", "Pengangguran", "users-round"], ["poverty", "Kemiskinan", "hand-heart"], ["gini", "Ketimpangan", "scale"]];
     const tabs = ind.querySelector(".indtabs"), plot = $("#indplot"), live = $("#indlive");
     let ch = null, curKey = store("ind", "inflation");
     if (!order.some(([k]) => k === curKey)) curKey = "inflation";
@@ -150,6 +150,7 @@
         const avg = arr => arr.reduce((a, b) => a + b.v, 0) / arr.length;
         return [["Tertinggi", `${fmtV(s, hi.v)} (${hi.when})`], ["Rata-rata 1980-an", fmtV(s, +avg(P.filter(p => p.y < 1990)).toFixed(1))], ["Rata-rata 2015–2024", fmtV(s, +avg(P.filter(p => p.y >= 2015 && p.y <= 2024)).toFixed(1))], [`Terbaru (${last.when})`, fmtV(s, last.v)]];
       }
+      if (k === "poverty" || k === "gini") return [[`${P[0].when}`, fmtV(s, P[0].v)], ["Tertinggi", `${fmtV(s, hi.v)} (${hi.when})`], ["Terendah", `${fmtV(s, lo.v)} (${lo.when})`], [`Terbaru (${last.when})`, fmtV(s, last.v)]];
       if (k === "growth" || k === "unemp") {
         const avg = arr => arr.reduce((a, b) => a + b.v, 0) / arr.length;
         return [["Tertinggi", `${fmtV(s, hi.v)} (${hi.when})`], ["Terendah", `${fmtV(s, lo.v)} (${lo.when})`], ["Rata-rata 2010–2024", fmtV(s, +avg(P.filter(p => p.y >= 2010 && p.y <= 2024)).toFixed(1))], [`Terbaru (${last.when})`, fmtV(s, last.v)]];

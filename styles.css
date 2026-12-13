@@ -1874,3 +1874,9 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 .pajak .cbars{margin-bottom:4px}
 .pajak .cpre{margin-bottom:18px}
 .pajak .tmode{margin-bottom:16px}
+/* kenapa penting + level unit */
+.le-why{margin:0 0 14px;padding:16px 18px;border-radius:18px;background:var(--paper)}
+.le-why>p:last-child{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.le-lvl{display:inline-block;margin-left:10px;padding:3px 8px;border-radius:99px;font:600 10.5px/1.2 var(--mono);letter-spacing:.06em;background:rgba(255,255,255,.14);color:#fff;vertical-align:1px}
+.le-lvl.lv1{background:rgba(94,234,212,.28)}
+.le-lvl.lv3{background:rgba(251,191,36,.3)}

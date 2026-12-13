@@ -509,6 +509,8 @@ window.LEARN2.push({
         { t: "card", title: "Rasio Gini", text: ["Rasio Gini mengukur seberapa timpang pembagian pendapatan atau pengeluaran. Angka 0 berarti semua orang sama persis; angka 1 berarti satu orang memiliki semuanya.", "Gini Indonesia sekitar 0,38 menurut BPS. Negara Nordik sekitar 0,25 sampai 0,28; Afrika Selatan di atas 0,6."] },
         { t: "pick", q: "Negara dengan rasio Gini 0,6 dibanding negara dengan 0,3...", opts: ["Lebih timpang", "Lebih merata", "Lebih kaya"], why: "Makin mendekati 1, makin timpang. Gini tidak mengukur seberapa kaya sebuah negara, hanya seberapa rata." },
         { t: "card", title: "Garis kemiskinan", text: ["BPS menghitung garis kemiskinan dari pengeluaran minimum untuk makanan dan kebutuhan dasar. Orang yang pengeluarannya di bawah garis itu dihitung miskin.", "Bank Dunia juga memakai garis kemiskinan internasional dalam dolar. Karena garisnya berbeda, angka kemiskinan Indonesia versi BPS dan Bank Dunia bisa sangat berbeda."] },
+        { t: "card", title: "Empat puluh tahun yang mengubah hidup", text: ["Menurut data Bank Dunia, tahun 1984 sekitar 74 persen penduduk Indonesia hidup dengan kurang dari $2,15 sehari (disesuaikan dengan daya beli). Tahun 2021 angkanya tinggal sekitar 3,5 persen.", "Jalannya tidak mulus. Krisis 1998 sempat mendorong angka itu dari 51 persen (1996) ke 69 persen (1998). Lihat grafik Kemiskinan dan Ketimpangan di bagian Charts."], see: "Krisis Asia dimulai di Thailand" },
+        { t: "pick", q: "Apa yang terjadi pada kemiskinan ekstrem Indonesia saat krisis 1998?", opts: ["Melonjak tajam setelah bertahun-tahun turun", "Terus turun seperti biasa", "Tidak berubah"], why: "Harga melonjak dan banyak orang kehilangan pekerjaan, sehingga jutaan orang kembali jatuh miskin." },
         { t: "card", title: "Kurva Kuznets", text: ["Simon Kuznets menduga ketimpangan naik saat negara mulai industrialisasi, lalu turun saat negara makin kaya.", "Sejak 1980-an ketimpangan di banyak negara kaya justru naik lagi, sehingga dugaan itu ternyata tidak otomatis berlaku."], see: "Kuznets menghitung pendapatan nasional Amerika" },
         { t: "tf", q: "Negara dengan PDB per kapita tinggi pasti punya rasio Gini rendah.", a: false, why: "Amerika kaya tapi cukup timpang. Kemakmuran rata-rata dan pemerataan adalah dua hal berbeda." },
         { t: "blank", q: "Ukuran ketimpangan dari 0 sampai 1 disebut rasio ___.", opts: ["Gini", "P/E", "utang"], why: "Dinamai dari ahli statistik Italia, Corrado Gini." }
@@ -768,6 +770,119 @@ window.LEARN2.push({
   ]
 });
 
+// ---------------------------------------------------------------- kenapa penting + level unit
+// why: satu-dua kalimat yang menjawab "buat apa aku belajar ini?" dengan contoh sehari-hari.
+window.LEARN_WHY = {
+  u0l1: "Setiap hari kamu memilih: uang jajan dipakai untuk apa, waktu dipakai untuk apa. Ekonomi adalah ilmu tentang memilih, jadi semua pelajaran lain berangkat dari sini.",
+  u0l2: "Setiap pilihan ada harganya, walau tidak selalu berupa uang. Kalau kamu bisa melihat harga tersembunyi itu, keputusanmu soal sekolah, kerja, dan belanja jadi lebih jernih.",
+  u0l3: "Kata ekonomi dipakai di berita setiap hari. Tahu asal katanya membuatmu sadar ekonomi sebenarnya urusan dekat: cara mengatur rumah tangga, lalu negara.",
+  u15l1: "Harga cabai, tiket konser, dan kos-kosan naik turun bukan karena kebetulan. Kalau paham tarik-menarik permintaan dan penawaran, kamu bisa menebak kenapa harga berubah.",
+  u15l2: "Pemerintah sering mematok harga, misalnya minyak goreng atau BBM. Pelajaran ini menjelaskan kenapa niat baik itu kadang malah membuat barang hilang dari rak.",
+  u15l3: "Harga yang kamu bayar sangat bergantung pada berapa banyak penjualnya. Ini menjelaskan kenapa tarif ojek online atau harga semen bisa terasa 'diatur'.",
+  u29l1: "Keputusan sehari-hari jarang 'semua atau tidak sama sekali', tapi 'tambah sedikit lagi atau berhenti'. Cara berpikir ini membantumu berhenti di waktu yang tepat, termasuk berhenti mempertahankan kerugian.",
+  u29l2: "Mau buka usaha kecil? Kamu perlu tahu berapa yang harus terjual supaya tidak rugi. Pelajaran ini memberi rumus sederhananya.",
+  u29l3: "Bentuk pasar menentukan apakah kamu mendapat harga murah atau dipaksa membayar mahal. Ini juga alasan negara punya wasit persaingan usaha.",
+  u29l4: "Pasar bebas tidak selalu benar: polusi, jalan rusak, dan barang bekas yang ternyata cacat adalah contohnya. Di sinilah peran negara dan aturan masuk akal.",
+  u29l5: "Banyak keputusan bergantung pada apa yang dilakukan orang lain, dari perang harga sampai kerja kelompok. Teori permainan membantumu membaca langkah lawan.",
+  u16l1: "Setiap negara harus menjawab pertanyaan yang sama: membuat apa, bagaimana, dan untuk siapa. Jawabannya menentukan hidupmu, dari harga beras sampai siapa yang boleh punya pabrik.",
+  u16l2: "Kata kapitalis, sosialis, dan komunis sering dipakai sebagai ejekan politik. Setelah pelajaran ini kamu tahu arti sebenarnya dan bisa menilai sendiri.",
+  u16l3: "Indonesia bukan kapitalis murni dan bukan komunis. Memahami Pasal 33 menjelaskan kenapa ada BUMN, subsidi, dan koperasi di sekitarmu.",
+  u1l1: "Uang begitu biasa sampai kita lupa itu penemuan. Tahu asal-usulnya membantumu paham apa yang sebenarnya membuat uang bernilai.",
+  u1l2: "Uang kertas bernilai karena semua orang percaya. Kalau kepercayaan itu hilang, tabunganmu ikut hilang, dan sejarah punya banyak contohnya.",
+  u1l3: "Kamu mungkin lebih sering bayar pakai QRIS daripada uang tunai. Pelajaran ini menjelaskan apa yang terjadi di balik layar, dan bedanya dengan kripto.",
+  u2l1: "Tabunganmu tidak diam di brankas bank. Tahu cara bank mencari untung membantumu memilih tabungan, deposito, atau pinjaman dengan lebih cerdas.",
+  u2l2: "Bank bisa runtuh dalam hitungan hari kalau semua orang panik. Memahami ini membantumu tetap tenang saat ada kabar buruk tentang bank.",
+  u2l3: "Ada lembaga yang menjamin tabunganmu, tapi ada syaratnya. Kalau tahu aturannya, uangmu tidak hilang hanya karena bunganya terlalu tinggi.",
+  u3l1: "Kenapa harga bakso naik terus dari tahun ke tahun? Inflasi diam-diam mengurangi nilai uangmu, jadi kamu perlu mengenalinya.",
+  u3l2: "Di beberapa negara orang pernah membawa uang segerobak untuk membeli roti. Tahu pemicunya membantumu membaca tanda bahaya.",
+  u3l3: "Saat BI menaikkan atau menurunkan suku bunga, cicilan dan bunga tabunganmu ikut berubah. Pelajaran ini menjelaskan kenapa.",
+  u17l1: "PDB adalah angka yang paling sering muncul di berita ekonomi. Kalau bisa membacanya, kamu bisa menilai sendiri klaim 'ekonomi tumbuh' atau 'ekonomi lesu'.",
+  u17l2: "Resesi berarti PHK lebih banyak dan cari kerja lebih susah. Tahu cara membaca angka pertumbuhan membantumu bersiap lebih awal.",
+  u17l3: "Pengangguran rendah tidak selalu berarti semua orang hidup layak. Pelajaran ini mengajarimu melihat apa yang tidak tertangkap angka.",
+  u30l1: "Saat ekonomi lesu atau kepanasan, harga dan lowongan kerja ikut berubah. Gambaran besar ini membantumu memahami berita ekonomi tanpa bingung.",
+  u30l2: "Bansos, potongan pajak, dan naik-turunnya bunga KPR adalah hasil dua 'pedal' ekonomi. Kamu jadi tahu siapa memegang pedal yang mana.",
+  u30l3: "Kenapa bank sentral rela membuat ekonomi melambat demi menekan inflasi? Jawabannya ada di hubungan pengangguran dan harga.",
+  u30l4: "Kenapa sebagian negara jadi kaya dan yang lain tidak? Jawabannya menentukan masa depan gaji generasimu.",
+  u30l5: "Rupiah melemah, investor asing kabur, harga barang impor naik: semuanya terhubung. Pelajaran ini menunjukkan benang merahnya.",
+  u4l1: "Harga iPhone, tiket ke luar negeri, dan bensin dipengaruhi kurs. Tahu cara membaca kurs membuatmu paham kenapa harga-harga itu berubah.",
+  u4l2: "Indonesia pernah mematok rupiah lalu melepasnya. Pilihan ini menentukan seberapa besar guncangan yang terasa di dompetmu.",
+  u4l3: "Krisis 1998 mengubah Indonesia selamanya: harga melonjak, bank tutup, presiden jatuh. Memahaminya membantu mengenali tanda bahaya yang sama.",
+  u18l1: "Hampir semua barang di sekitarmu melibatkan negara lain. Pelajaran ini menjelaskan kenapa berdagang membuat kedua pihak untung.",
+  u18l2: "Saat negara menaikkan tarif impor, harga barang yang kamu beli bisa ikut naik. Pelajaran ini menjawab siapa yang sebenarnya membayar.",
+  u18l3: "Ponselmu dirakit dari komponen puluhan negara. Kalau satu mata rantai putus, harga dan pekerjaan di Indonesia ikut terdampak.",
+  u5l1: "Saham bukan judi kalau kamu tahu apa yang dibeli: sepotong kecil kepemilikan sebuah perusahaan. Ini dasar sebelum berinvestasi.",
+  u5l2: "Setiap generasi punya gelembung yang membuat banyak orang bangkrut. Mengenali tandanya bisa menyelamatkan tabunganmu.",
+  u5l3: "Investor paling sukses ternyata sering memakai cara yang sederhana dan sabar. Kamu bisa meniru cara berpikirnya, bukan saham pilihannya.",
+  u19l1: "Sebelum membeli saham, kamu perlu tahu perusahaannya benar-benar untung atau tidak. Laporan laba rugi adalah tempat jawabannya.",
+  u19l2: "Perusahaan yang terlihat untung bisa bangkrut karena kehabisan uang tunai. Neraca dan arus kas menunjukkan kesehatan yang sebenarnya.",
+  u19l3: "Saham bagus belum tentu layak dibeli kalau harganya terlalu mahal. Rasio sederhana ini membantumu menilai mahal atau murah.",
+  u13l1: "IHSG disebut di berita setiap hari. Tahu cara kerja bursa dan indeks membantumu memahami apa artinya saat IHSG naik atau anjlok.",
+  u13l2: "Obligasi dan SBN ritel bisa jadi tempat menabung yang lebih tenang dari saham. Kamu perlu tahu cara kerjanya sebelum membeli.",
+  u13l3: "Reksa dana pasar uang sering ditawarkan sebagai 'tempat parkir aman'. Pelajaran ini menjelaskan kenapa aman tidak sama dengan tanpa risiko.",
+  u20l1: "Tidak ada untung besar tanpa risiko besar. Memahami ini melindungimu dari tawaran yang terdengar terlalu indah.",
+  u20l2: "Menaruh semua uang di satu tempat adalah cara tercepat kehilangan semuanya. Diversifikasi adalah sabuk pengamanmu.",
+  u20l3: "Ada cara berinvestasi yang murah, sederhana, dan tidak perlu menebak pasar. Ini cocok untuk pemula yang sibuk.",
+  u21l1: "Musuh terbesar investor sering adalah otaknya sendiri. Mengenali jebakan pikiran membantumu tidak menjual di harga terendah.",
+  u21l2: "Saham yang ramai dibicarakan di media sosial bisa jadi jebakan. Pelajaran ini mengajarimu mengenali FOMO dan permainan bandar.",
+  u21l3: "Rencana sederhana yang ditaati lebih ampuh daripada strategi pintar yang ditinggalkan saat panik.",
+  u6l1: "APBN membiayai sekolah, jalan, dan subsidi BBM yang kamu nikmati. Kalau bisa membacanya, kamu bisa menilai janji politik dengan kepala dingin.",
+  u6l2: "Utang negara sering jadi bahan debat. Pelajaran ini membantumu membedakan utang yang sehat dan yang berbahaya.",
+  u6l3: "Indonesia kaya hasil bumi, tapi kekayaan alam bisa jadi berkah atau kutukan. Pelajaran ini menjelaskan bedanya.",
+  u23l1: "Kamu membayar pajak setiap kali belanja, bahkan sebelum punya gaji. Tahu fungsinya membantumu menilai ke mana uang itu pergi.",
+  u23l2: "Begitu mulai bekerja, gajimu dipotong PPh 21. Kalau tahu cara hitungnya, kamu bisa memeriksa slip gaji dan mengisi SPT dengan benar.",
+  u23l3: "Bunga deposito, dividen, dan kupon SBN dipotong pajak yang berbeda. Membandingkan investasi harus memakai hasil setelah pajak.",
+  u31l1: "Pajak pernah memicu revolusi dan membiayai perang. Sejarahnya menjelaskan kenapa sekarang pajak harus disetujui wakil rakyat.",
+  u31l2: "Pajak kendaraan, PBB rumah, dan pajak restoran dibayar ke pemerintah daerah, bukan pusat. Kamu jadi tahu uangmu masuk ke kas yang mana.",
+  u31l3: "Jutaan orang Indonesia punya usaha kecil. Kalau kamu berjualan, aturan pajak UMKM menentukan berapa yang harus disetor.",
+  u31l4: "Apakah semua orang membayar pajak secara adil? Pelajaran ini memberi alat untuk menilai sendiri, termasuk beda menghindar dan menggelapkan pajak.",
+  u31l5: "Perusahaan raksasa bisa membayar pajak lebih kecil dari warung di dekat rumahmu. Pelajaran ini menjelaskan caranya dan upaya dunia menghentikannya.",
+  u7l1: "Orang tuamu mungkin masih ingat harga melonjak dan bank tutup tahun 1998. Memahami urutan kejadiannya membantu mengenali krisis berikutnya.",
+  u7l2: "Krisis kredit rumah di Amerika membuat orang di seluruh dunia kehilangan pekerjaan. Ini contoh bagaimana keuangan dunia saling terhubung.",
+  u7l3: "Pandemi membuat ekonomi berhenti mendadak. Pelajaran ini menjelaskan kenapa krisis ini berbeda dan bagaimana pemerintah merespons.",
+  u8l1: "Negara pun bisa gagal bayar, dan rakyatnya yang paling menderita. Tahu prosesnya membantu memahami berita tentang utang negara.",
+  u8l2: "Utang bisa mempercepat pertumbuhan usaha, tapi juga bisa menenggelamkannya. Pelajaran ini menimbang kedua sisinya.",
+  u8l3: "Kalau kamu memegang obligasi atau reksa dana pendapatan tetap, naik-turunnya suku bunga langsung memengaruhi nilainya.",
+  u22l1: "Bank sentral mengatur nilai uang di dompetmu. Sejarahnya menjelaskan kenapa lembaga ini begitu berkuasa.",
+  u22l2: "Satu keputusan BI Rate bisa mengubah cicilan rumah, bunga deposito, dan harga saham. Pelajaran ini menelusuri jalurnya.",
+  u22l3: "Bank sentral pernah 'mencetak uang' dalam jumlah raksasa. Kamu perlu tahu kenapa, dan kenapa politisi tidak boleh mengendalikannya.",
+  u9l1: "Minyak goreng di dapurmu terhubung dengan harga sawit dunia. Ini menjelaskan kenapa harganya bisa tiba-tiba langka atau mahal.",
+  u9l2: "Batu bara membuat banyak orang Indonesia kaya, sekaligus menyumbang polusi. Naik-turunnya mempengaruhi APBN dan rupiah.",
+  u9l3: "Nikel Indonesia dipakai di baterai mobil listrik dunia. Pelajaran ini menjelaskan kenapa pemerintah melarang ekspor bijihnya, dan apa harganya.",
+  u24l1: "Asap pabrik dan sampah plastik punya biaya yang tidak tercantum di label harga. Pelajaran ini menjelaskan siapa yang akhirnya membayar.",
+  u24l2: "Dunia sedang beralih dari batu bara dan minyak. Cara memberi harga pada karbon akan memengaruhi tagihan listrik dan pekerjaanmu.",
+  u24l3: "Banyak produk mengaku 'hijau'. Pelajaran ini membantumu membedakan yang sungguhan dari yang sekadar pemasaran.",
+  u10l1: "Kehilangan pekerjaan atau sakit bisa terjadi kapan saja. Dana darurat membuatmu tidak perlu berutang saat itu terjadi.",
+  u10l2: "Menabung sejak muda punya kekuatan yang luar biasa, dan inflasi diam-diam menggerogotinya. Aturan 72 membuat hitungannya gampang.",
+  u10l3: "Setiap tahun banyak orang kehilangan tabungan karena investasi bodong. Mengenali ciri-cirinya adalah perlindungan termurah.",
+  u25l1: "Paylater dan kartu kredit membuat belanja terasa ringan sampai tagihannya menumpuk. Kenali cara kerjanya sebelum terjebak.",
+  u25l2: "Bunga 'cuma 1 persen sebulan' bisa jauh lebih mahal dari kelihatannya. Pelajaran ini mengajarimu membongkar trik angka bunga.",
+  u25l3: "Kalau sudah terlanjur berutang, ada strategi untuk keluar. Pelajaran ini memberi langkah yang bisa langsung dipakai.",
+  u26l1: "Hampir semua orang sekarang punya dompet digital. Tahu cara kerjanya membantumu memilih yang aman dan tidak tertipu.",
+  u26l2: "Kripto bisa membuat orang kaya mendadak atau kehilangan semuanya. Pahami teknologinya sebelum tergoda harganya.",
+  u26l3: "Bank sentral di banyak negara sedang menyiapkan uang digital sendiri, termasuk rupiah digital. Ini bisa mengubah cara kamu menyimpan uang.",
+  u14l1: "Hedge fund sering disebut di berita krisis. Pelajaran ini menjelaskan siapa mereka dan kenapa tidak cocok untuk sembarang orang.",
+  u14l2: "Startup seperti Gojek dan Tokopedia tumbuh dari uang investor awal. Kamu jadi paham cara startup dibiayai, dan kenapa banyak yang gagal.",
+  u14l3: "Orang kaya sering menyimpan harta lewat trust. Ini juga asal kata antitrust dalam aturan persaingan usaha.",
+  u12l1: "Banyak perusahaan besar dimiliki investor yang tidak terlihat di bursa. Pelajaran ini membuka dunia private equity.",
+  u12l2: "Utang bisa melipatgandakan untung, tapi juga rugi. Contoh leveraged buyout menunjukkan pelajaran yang berlaku juga untuk keuangan pribadi.",
+  u12l3: "Pinjaman di luar bank tumbuh sangat cepat. Kamu perlu tahu dari mana uangnya dan siapa yang menanggung risikonya.",
+  u11l1: "Gagasan para pemikir lama masih memengaruhi kebijakan hari ini. Pelajaran ini menunjukkan dari mana perdebatan ekonomi bermula.",
+  u11l2: "Marx, Keynes, dan para ekonom marginal masih dikutip politisi sampai sekarang. Kenali gagasan aslinya supaya tidak mudah dibohongi.",
+  u11l3: "Ternyata manusia tidak selalu rasional saat mengatur uang. Temuan ini mengubah cara kita menabung dan berinvestasi.",
+  u27l1: "Ekonomi yang tumbuh belum tentu dinikmati semua orang. Angka kemiskinan dan ketimpangan menunjukkan siapa yang tertinggal.",
+  u27l2: "Kenapa sebagian negara kaya dan yang lain tidak? Jawabannya menentukan apa yang perlu dilakukan Indonesia.",
+  u27l3: "Indonesia punya target menjadi negara maju tahun 2045. Generasimulah yang akan menentukan apakah target itu tercapai.",
+  u28l1: "Setiap teknologi baru membuat orang takut kehilangan pekerjaan. Sejarah menunjukkan apa yang biasanya terjadi.",
+  u28l2: "AI generatif sudah bisa menulis, menggambar, dan membuat kode. Kamu perlu tahu pekerjaan mana yang paling terdampak.",
+  u28l3: "AI akan memengaruhi karier hampir semua orang. Pelajaran ini membantumu menyiapkan diri sejak sekarang."
+};
+// level unit: 1 = Pemula, 2 = Menengah, 3 = Lanjutan
+window.LEARN_LEVEL = {
+  u0: 1, u15: 1, u16: 1, u1: 1, u2: 1, u3: 1, u17: 1, u4: 1, u5: 1, u23: 1, u10: 1, u25: 1, u26: 1,
+  u29: 2, u30: 2, u18: 2, u19: 2, u13: 2, u20: 2, u21: 2, u6: 2, u31: 2, u7: 2, u8: 2, u9: 2, u24: 2, u11: 2, u27: 2, u28: 2,
+  u22: 3, u14: 3, u12: 3
+};
+
 // ---------------------------------------------------------------- merge ke LEARN
 (function () {
   const L = window.LEARN; if (!L || !window.LEARN2) return;
@@ -780,6 +895,8 @@ window.LEARN2.push({
     if (!L.units.some(x => x.id === u.id)) L.units.push(u);
   }
   const ord = ["u0", "u15", "u29", "u16", "u1", "u2", "u3", "u17", "u30", "u4", "u18", "u5", "u19", "u13", "u20", "u21", "u6", "u23", "u31", "u7", "u8", "u22", "u9", "u24", "u10", "u25", "u26", "u14", "u12", "u11", "u27", "u28"];
+  for (const [id, w] of Object.entries(window.LEARN_WHY || {})) (L.meta[id] = L.meta[id] || {}).why = w;
+  for (const u of L.units) if (window.LEARN_LEVEL && window.LEARN_LEVEL[u.id]) u.level = window.LEARN_LEVEL[u.id];
   const by = Object.fromEntries(L.units.map(u => [u.id, u]));
   L.units = ord.filter(id => by[id]).map(id => by[id]).concat(L.units.filter(u => !ord.includes(u.id)));
 })();
