@@ -240,7 +240,7 @@
     const root = document.documentElement;
     if (anim) { root.classList.add("tswitch"); clearTimeout(setTheme.tm); setTheme.tm = setTimeout(() => root.classList.remove("tswitch"), 400); }
     root.dataset.theme = t;
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === "dark" ? "#000000" : "#ffffff";
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === "dark" ? "#06060a" : "#eef0f6";
     const b = $("#tbtheme");
     if (b) { const lbl = t === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"; b.setAttribute("aria-label", lbl); b.title = t === "dark" ? "Mode terang" : "Mode gelap"; }
   };
