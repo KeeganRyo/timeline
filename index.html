@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=54">
+<link rel="stylesheet" href="styles.css?v=55">
 </head>
 <body>
 
@@ -332,6 +332,23 @@
   </div>
 </section>
 
+<section class="band calc nabung pajak" id="pajak" aria-labelledby="pk-h">
+  <div class="wrap">
+    <h2 class="sec" id="pk-h"><span class="sic"><i data-ic="receipt"></i></span>Income Tax Calculator</h2>
+    <p class="intro">Berapa sebenarnya PPh 21 dari gajimu? Masukkan gaji, THR, dan status keluarga, lalu lihat langkah hitungnya: biaya jabatan, PTKP, sampai pajak per lapisan tarif.</p>
+    <div class="cgrid">
+      <form class="cform" id="tform" aria-label="Isian kalkulator PPh 21"></form>
+      <div class="cout" id="tout" aria-live="polite"></div>
+    </div>
+    <div class="nchart">
+      <div class="nlesson">
+        <p><b>Tarif berlapis.</b> Rp60 juta pertama penghasilan kena pajak dikenai 5%, lapisan berikutnya sampai Rp250 juta 15%, lalu 25%, 30%, dan 35% untuk di atas Rp5 miliar. Karena itu tarif efektif selalu lebih rendah dari tarif tertinggimu.</p>
+        <p><b>Potongan bulanan.</b> Sejak 2024 kantor memotong PPh 21 bulanan dengan tarif efektif rata-rata (TER), sehingga potongan tiap bulan bisa berbeda. Di bulan terakhir, totalnya dihitung ulang supaya sama dengan hitungan setahun seperti di atas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band life" id="rentang" aria-labelledby="life-h">
   <div class="wrap">
     <div class="life-head">
@@ -406,7 +423,8 @@
   <div class="wrap qwrap">
     <div>
       <h2 class="sec" id="quiz-h"><span class="sic"><i data-ic="brain"></i></span>Quiz</h2>
-      <p class="intro">Uji ingatan dari isi Timeline lu sendiri. Soal dibuat acak setiap kali, jadi nggak akan habis.</p>
+      <p class="intro">Uji ingatan dari isi Timeline, pelajaran, dan kamus. Soal dibuat acak setiap kali, jadi nggak akan habis.</p>
+      <div class="fxtoggle qmode" id="qmode" role="group" aria-label="Jenis soal"></div>
       <dl class="qscore" id="qscore"></dl>
     </div>
     <div class="qcard" id="qcard" aria-live="polite"></div>
@@ -453,26 +471,27 @@
   </div>
 </footer>
 
-<script src="icons.js?v=54"></script>
-<script src="sound.js?v=54"></script>
-<script src="data.js?v=54"></script>
-<script src="learn.js?v=54"></script>
-<script src="learn2.js?v=54"></script>
-<script src="explain.js?v=54"></script>
-<script src="names.js?v=54"></script>
-<script src="quotes.js?v=54"></script>
-<script src="images/manifest.js?v=54"></script>
-<script src="notion-data.js?v=54"></script>
+<script src="icons.js?v=55"></script>
+<script src="sound.js?v=55"></script>
+<script src="data.js?v=55"></script>
+<script src="learn.js?v=55"></script>
+<script src="learn2.js?v=55"></script>
+<script src="explain.js?v=55"></script>
+<script src="names.js?v=55"></script>
+<script src="quotes.js?v=55"></script>
+<script src="images/manifest.js?v=55"></script>
+<script src="notion-data.js?v=55"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="series.js?v=54"></script>
-<script src="app.js?v=54"></script>
-<script src="charts.js?v=54"></script>
-<script src="schools.js?v=54"></script>
-<script src="markets.js?v=54"></script>
-<script src="systems.js?v=54"></script>
-<script src="buyout.js?v=54"></script>
-<script src="savings.js?v=54"></script>
-<script src="loans.js?v=54"></script>
-<script src="sw-register.js?v=54"></script>
+<script src="series.js?v=55"></script>
+<script src="app.js?v=55"></script>
+<script src="charts.js?v=55"></script>
+<script src="schools.js?v=55"></script>
+<script src="markets.js?v=55"></script>
+<script src="systems.js?v=55"></script>
+<script src="buyout.js?v=55"></script>
+<script src="savings.js?v=55"></script>
+<script src="loans.js?v=55"></script>
+<script src="tax.js?v=55"></script>
+<script src="sw-register.js?v=55"></script>
 </body>
 </html>

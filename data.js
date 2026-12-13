@@ -1027,7 +1027,22 @@ window.TIMELINE = {
         "Sukarno menikahi putrinya, Siti Oetari, pada 1921.",
         "Ditetapkan sebagai Pahlawan Nasional pada 1961."
       ]
-    }
+    },
+    {"name": "Adam Smith", "region": "eropa", "field": "ekonomi", "born": "1723-06-16", "died": "1790-07-17", "note": "Tanggal lahirnya tidak tercatat; ini tanggal pembaptisannya di Kirkcaldy, Skotlandia.", "context": "Profesor filsafat moral dari Skotlandia yang sering disebut bapak ilmu ekonomi. Ia hidup di masa merkantilisme, saat negara mengira kekayaan berarti menimbun emas, dan ia menjawab bahwa kekayaan bangsa berasal dari kerja dan perdagangan.", "sources": ["https://en.wikipedia.org/wiki/Adam_Smith"], "facts": ["Mengajar filsafat moral di Universitas Glasgow; buku pertamanya, The Theory of Moral Sentiments (1759), membahas simpati dan moral, bukan pasar.", "The Wealth of Nations (1776) membuka dengan contoh pabrik peniti: sepuluh pekerja yang membagi tugas bisa membuat puluhan ribu peniti sehari.", "Istilah 'invisible hand' yang terkenal itu hanya muncul sekali di The Wealth of Nations.", "Di akhir hidupnya ia justru bekerja sebagai komisaris bea cukai di Edinburgh."], "death": ["Wafat di Edinburgh tahun 1790. Sebelum meninggal ia meminta sebagian besar naskahnya yang belum terbit dibakar."]},
+    {"name": "David Ricardo", "region": "eropa", "field": "ekonomi", "born": "1772-04-18", "died": "1823-09-11", "context": "Pialang saham London yang kaya raya lalu menjadi ekonom paling berpengaruh setelah Adam Smith. Ia menjelaskan kenapa negara tetap untung berdagang walaupun lebih jago dalam segala hal.", "sources": ["https://en.wikipedia.org/wiki/David_Ricardo"], "facts": ["Anak keluarga Yahudi Sefardim asal Belanda; mulai bekerja bersama ayahnya di bursa London umur 14.", "Tertarik ekonomi setelah membaca The Wealth of Nations tahun 1799.", "Principles of Political Economy and Taxation (1817) memakai contoh kain Inggris dan anggur Portugal untuk menjelaskan keunggulan komparatif.", "Menjadi anggota parlemen Inggris sejak 1819 sampai wafat."], "death": ["Wafat tahun 1823 karena infeksi telinga, di usia 51 tahun."]},
+    {"name": "Karl Marx", "region": "eropa", "field": "ekonomi", "born": "1818-05-05", "died": "1883-03-14", "context": "Filsuf dan ekonom Jerman yang menyaksikan buruh pabrik bekerja 14 jam sehari di awal Revolusi Industri. Ia meramalkan kapitalisme akan runtuh oleh perjuangan kelas, dan gagasannya kelak dipakai negara-negara komunis.", "sources": ["https://en.wikipedia.org/wiki/Karl_Marx"], "facts": ["Belajar hukum dan filsafat di Bonn dan Berlin, lalu bekerja sebagai jurnalis.", "Diusir dari Prusia, Prancis, dan Belgia, lalu menetap di London sejak 1849.", "Bertahun-tahun meneliti di ruang baca British Museum untuk menulis Das Kapital; jilid pertamanya terbit 1867.", "Hidup sering miskin dan bergantung pada bantuan sahabatnya, Friedrich Engels."], "death": ["Wafat di London tahun 1883 dan dimakamkan di pemakaman Highgate. Jilid kedua dan ketiga Das Kapital disunting Engels setelah ia wafat."]},
+    {"name": "Friedrich Engels", "region": "eropa", "field": "ekonomi", "born": "1820-11-28", "died": "1895-08-05", "context": "Anak pemilik pabrik tekstil yang justru menjadi pengkritik kapitalisme paling tajam. Ia sahabat, rekan menulis, dan penyokong dana Karl Marx.", "sources": ["https://en.wikipedia.org/wiki/Friedrich_Engels"], "facts": ["Bekerja di pabrik kapas milik keluarganya di Manchester, kota industri terbesar di dunia saat itu.", "Menulis The Condition of the Working Class in England (1845) dari pengamatan langsung di permukiman buruh.", "Menulis Manifesto Komunis bersama Marx tahun 1848.", "Menyunting dan menerbitkan jilid kedua dan ketiga Das Kapital."], "death": ["Wafat di London tahun 1895 karena kanker. Abunya ditebar di laut dekat Eastbourne."]},
+    {"name": "Vladimir Lenin", "region": "eropa", "field": "politik", "born": "1870-04-22", "died": "1924-01-21", "context": "Revolusioner Rusia yang memimpin kaum Bolshevik merebut kekuasaan tahun 1917 dan mendirikan negara komunis pertama di dunia.", "sources": ["https://en.wikipedia.org/wiki/Vladimir_Lenin"], "facts": ["Nama aslinya Vladimir Ilyich Ulyanov; kakaknya, Alexander, dihukum gantung tahun 1887 karena terlibat rencana membunuh Tsar.", "Pernah diasingkan ke Siberia dan bertahun-tahun hidup di pengasingan di Eropa.", "Setelah perang saudara membuat ekonomi ambruk, ia memperkenalkan NEP tahun 1921 yang kembali mengizinkan pasar dan usaha kecil."], "death": ["Wafat tahun 1924 setelah beberapa kali terkena stroke. Jasadnya diawetkan dan dipajang di mausoleum di Lapangan Merah, Moskwa."]},
+    {"name": "Friedrich Hayek", "region": "eropa", "field": "ekonomi", "born": "1899-05-08", "died": "1992-03-23", "context": "Ekonom Austria yang memperingatkan bahwa perencanaan ekonomi oleh negara akan menggerus kebebasan. Lawan debat terbesar Keynes dan inspirasi kebijakan pasar bebas tahun 1980-an.", "sources": ["https://en.wikipedia.org/wiki/Friedrich_Hayek"], "facts": ["Bertempur di Perang Dunia I, lalu belajar di Wina dan ikut seminar Ludwig von Mises.", "Pindah ke London School of Economics tahun 1931 dan berdebat sengit dengan Keynes soal penyebab depresi.", "The Road to Serfdom (1944) menjadi buku laris; versi ringkasnya dimuat majalah Reader's Digest.", "Mendirikan Mont Pelerin Society tahun 1947 dan menerima Nobel Ekonomi tahun 1974."], "death": ["Wafat di Freiburg, Jerman, tahun 1992, beberapa bulan setelah Uni Soviet bubar."]},
+    {"name": "Milton Friedman", "region": "amerika", "field": "ekonomi", "born": "1912-07-31", "died": "2006-11-16", "context": "Ekonom Universitas Chicago yang menghidupkan kembali kepercayaan pada pasar bebas dan menegaskan bahwa inflasi adalah soal jumlah uang beredar.", "sources": ["https://en.wikipedia.org/wiki/Milton_Friedman"], "facts": ["Anak imigran Yahudi dari Eropa Timur yang lahir di Brooklyn, New York.", "Bersama Anna Schwartz menulis A Monetary History of the United States (1963), yang menyimpulkan The Fed memperparah Great Depression.", "Menerima Nobel Ekonomi tahun 1976.", "Menjelaskan gagasannya ke publik lewat buku dan acara televisi Free to Choose (1980)."], "death": ["Wafat di San Francisco tahun 2006 di usia 94 tahun."]},
+    {"name": "Paul Volcker", "region": "amerika", "field": "ekonomi", "born": "1927-09-05", "died": "2019-12-08", "context": "Ketua The Fed yang menjinakkan inflasi dua digit Amerika dengan suku bunga sangat tinggi, walaupun harus menanggung resesi dan amarah publik.", "sources": ["https://en.wikipedia.org/wiki/Paul_Volcker"], "facts": ["Tingginya sekitar dua meter, sehingga dijuluki 'Tall Paul'.", "Ditunjuk Presiden Carter menjadi Ketua The Fed tahun 1979 dan menjabat sampai 1987.", "Menaikkan suku bunga sampai sekitar 20 persen; inflasi Amerika turun dari dua digit menjadi sekitar 3 persen pada 1983.", "Aturan yang melarang bank berspekulasi dengan uangnya sendiri setelah krisis 2008 dinamai Volcker Rule."], "death": ["Wafat di New York tahun 2019 di usia 92 tahun."]},
+    {"name": "Margaret Thatcher", "region": "eropa", "field": "politik", "born": "1925-10-13", "died": "2013-04-08", "context": "Perdana menteri perempuan pertama Inggris (1979–1990). Ia menjual banyak perusahaan negara, melawan serikat buruh, dan bersama Reagan memimpin gelombang pasar bebas yang kelak disebut neoliberalisme.", "sources": ["https://en.wikipedia.org/wiki/Margaret_Thatcher"], "facts": ["Anak pemilik toko kelontong di Grantham; belajar kimia di Universitas Oxford.", "Pemerintahannya memprivatisasi British Telecom, British Gas, dan British Airways.", "Bertahan menghadapi mogok besar penambang batu bara tahun 1984–1985.", "Julukan 'Iron Lady' awalnya diberikan media Uni Soviet."], "death": ["Wafat di London tahun 2013 setelah terkena stroke."]},
+    {"name": "Deng Xiaoping", "region": "asia", "field": "politik", "born": "1904-08-22", "died": "1997-02-19", "context": "Pemimpin Tiongkok yang membuka ekonomi negaranya setelah kematian Mao. Pembaruannya mengangkat ratusan juta orang dari kemiskinan, sambil mempertahankan kekuasaan partai komunis.", "sources": ["https://en.wikipedia.org/wiki/Deng_Xiaoping"], "facts": ["Tahun 1920-an belajar sambil bekerja di Prancis, tempat ia bergabung dengan gerakan komunis.", "Dua kali disingkirkan dari kekuasaan, termasuk saat Revolusi Kebudayaan.", "Mulai 1978 mengizinkan petani menjual sisa panen dan membuka zona ekonomi khusus seperti Shenzhen.", "Dikenal dengan ungkapan: tidak penting kucing hitam atau kucing putih, asalkan bisa menangkap tikus.", "Ia juga yang memerintahkan penumpasan protes Tiananmen tahun 1989."], "death": ["Wafat di Beijing tahun 1997, beberapa bulan sebelum Hong Kong dikembalikan ke Tiongkok."]},
+    {"name": "Otto von Bismarck", "region": "eropa", "field": "politik", "born": "1815-04-01", "died": "1898-07-30", "context": "Kanselir Prusia yang menyatukan Jerman lewat tiga perang, lalu membangun jaminan sosial pertama di dunia supaya buruh tidak berpaling ke kaum sosialis.", "sources": ["https://en.wikipedia.org/wiki/Otto_von_Bismarck"], "facts": ["Menyatukan Jerman tahun 1871 setelah perang melawan Denmark, Austria, dan Prancis, lalu menjadi kanselir pertama Kekaisaran Jerman.", "Memperkenalkan asuransi kesehatan (1883), asuransi kecelakaan kerja (1884), dan pensiun hari tua (1889) bagi pekerja.", "Pada saat yang sama ia melarang organisasi dan surat kabar sosialis."], "death": ["Dipecat Kaisar Wilhelm II tahun 1890 dan wafat di Friedrichsruh tahun 1898."]},
+    {"name": "Daniel Kahneman", "region": "dunia", "field": "ekonomi", "born": "1934-03-05", "died": "2024-03-27", "context": "Psikolog Israel-Amerika yang menunjukkan bahwa manusia tidak serasional yang diasumsikan buku ekonomi. Ia psikolog, tapi menerima Nobel Ekonomi.", "sources": ["https://en.wikipedia.org/wiki/Daniel_Kahneman"], "facts": ["Melewati masa kecil di Paris saat diduduki Nazi.", "Bertugas di unit psikologi militer Israel, lalu menjadi dosen di Universitas Ibrani Yerusalem.", "Bersama Amos Tversky menerbitkan teori prospek tahun 1979.", "Menerima Nobel Ekonomi tahun 2002 dan menulis buku laris Thinking, Fast and Slow (2011)."], "death": ["Wafat di Swiss tahun 2024 di usia 90 tahun."]},
+    {"name": "Amos Tversky", "region": "dunia", "field": "ekonomi", "born": "1937-03-16", "died": "1996-06-02", "context": "Psikolog kognitif Israel, rekan kerja Daniel Kahneman. Bersama-sama mereka memetakan jalan pintas pikiran yang membuat orang salah menilai risiko.", "sources": ["https://en.wikipedia.org/wiki/Amos_Tversky"], "facts": ["Pernah menjadi tentara terjun payung Israel dan menerima penghargaan keberanian.", "Kerja samanya dengan Kahneman dimulai akhir 1960-an di Yerusalem.", "Kemudian mengajar di Universitas Stanford."], "death": ["Wafat tahun 1996 karena kanker kulit, sehingga tidak ikut menerima Nobel tahun 2002, karena hadiah itu tidak diberikan kepada orang yang sudah wafat."]},
+    {"name": "Harry Markowitz", "region": "amerika", "field": "ekonomi", "born": "1927-08-24", "died": "2023-06-22", "context": "Ekonom Amerika yang membuktikan secara matematis kenapa diversifikasi bekerja, dan melahirkan teori portofolio modern.", "sources": ["https://en.wikipedia.org/wiki/Harry_Markowitz"], "facts": ["Lahir di Chicago dan belajar di Universitas Chicago.", "Menerbitkan Portfolio Selection di Journal of Finance tahun 1952, lalu bekerja di RAND Corporation.", "Menerima Nobel Ekonomi tahun 1990 bersama Merton Miller dan William Sharpe."], "death": ["Wafat di San Diego tahun 2023 di usia 95 tahun."]},
+    {"name": "Simon Kuznets", "region": "amerika", "field": "ekonomi", "born": "1901-04-30", "died": "1985-07-08", "context": "Ekonom kelahiran Kekaisaran Rusia yang merancang cara menghitung pendapatan nasional, cikal bakal PDB yang kini dipakai semua negara.", "sources": ["https://en.wikipedia.org/wiki/Simon_Kuznets"], "facts": ["Lahir di Pinsk (kini Belarus) dan pindah ke Amerika tahun 1922.", "Bekerja di National Bureau of Economic Research dan tahun 1934 menyerahkan perhitungan pendapatan nasional Amerika kepada Kongres.", "Mengingatkan bahwa kesejahteraan bangsa sulit disimpulkan dari pendapatan nasional saja.", "Menerima Nobel Ekonomi tahun 1971."], "death": ["Wafat di Cambridge, Massachusetts, tahun 1985."]}
   ],
 
   events: [
@@ -1941,7 +1956,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Adam Smith menerbitkan The Wealth of Nations", region: "eropa", field: "ekonomi",
+      title: "Adam Smith menerbitkan The Wealth of Nations", "who": ["Adam Smith"], region: "eropa", field: "ekonomi",
       effects: [["Undang-Undang Agraria 1870", "Gagasan pasar bebas ala Smith menjadi pegangan kaum liberal Belanda yang mengakhiri monopoli negara."]],
       context: "Saat itu negara-negara Eropa percaya kekayaan berarti menumpuk emas dan membatasi impor (merkantilisme). Smith berargumen bahwa pasar bebas dan pembagian kerja yang membuat bangsa kaya, gagasan yang menjadi dasar ilmu ekonomi modern.",
       date: "1776-03-09", sources: ["https://en.wikipedia.org/wiki/The_Wealth_of_Nations"],
@@ -2170,7 +2185,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Deng Xiaoping membuka ekonomi Tiongkok", region: "asia", field: "ekonomi",
+      title: "Deng Xiaoping membuka ekonomi Tiongkok", "who": ["Deng Xiaoping"], region: "asia", field: "ekonomi",
       context: "Setelah kekacauan Revolusi Kebudayaan dan wafatnya Mao, Tiongkok sangat miskin. Deng memilih jalan pragmatis: 'tidak penting kucing hitam atau putih, asal bisa menangkap tikus'.",
       date: "1978-12-18", sources: ["https://en.wikipedia.org/wiki/Chinese_economic_reform"],
       facts: [
@@ -2193,7 +2208,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Volcker menaikkan suku bunga", region: "amerika", field: "ekonomi",
+      title: "Volcker menaikkan suku bunga", "who": ["Paul Volcker"], region: "amerika", field: "ekonomi",
       context: "Inflasi Amerika di akhir 1970-an mencapai dua digit akibat dua guncangan minyak. Volcker memilih obat pahit: bunga sangat tinggi yang memicu resesi tapi mematahkan inflasi.",
       date: "1979-10-06", sources: ["https://en.wikipedia.org/wiki/Paul_Volcker"],
       facts: [
@@ -3190,7 +3205,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Revolusi Bolshevik di Rusia", region: "eropa", field: "politik",
+      title: "Revolusi Bolshevik di Rusia", "who": ["Vladimir Lenin"], region: "eropa", field: "politik",
       date: "1917-11-07", sources: ["https://en.wikipedia.org/wiki/October_Revolution"],
       context: "Rusia kalah dan kelaparan dalam Perang Dunia I, dan Tsar sudah turun takhta pada Februari 1917. Partai Bolshevik pimpinan Lenin merebut kekuasaan dari pemerintahan sementara.",
       facts: [
@@ -4781,7 +4796,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Prancis–Prusia", region: "eropa", field: "perang",
+      title: "Perang Prancis–Prusia", "who": ["Otto von Bismarck"], region: "eropa", field: "perang",
       date: "1870-07-19", end: "1871-05-10", sources: ["https://en.wikipedia.org/wiki/Franco-Prussian_War"],
       context: "Bismarck memancing Prancis di bawah Napoleon III untuk berperang demi menyatukan negara-negara Jerman. Prusia menang telak, Kekaisaran Jerman diproklamasikan di Versailles, dan Prancis dipaksa membayar ganti rugi 5 miliar franc.",
       facts: [
@@ -6939,7 +6954,7 @@ window.TIMELINE = {
       effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith menyerap gagasan fisiokrat bahwa ekonomi berjalan sendiri tanpa perlu banyak diatur."]]
     },
     {
-      title: "Ricardo menjelaskan keunggulan komparatif", region: "eropa", field: "ekonomi",
+      title: "Ricardo menjelaskan keunggulan komparatif", "who": ["David Ricardo"], region: "eropa", field: "ekonomi",
       date: "1817-04-19", sources: ["https://en.wikipedia.org/wiki/On_the_Principles_of_Political_Economy_and_Taxation", "https://en.wikipedia.org/wiki/Comparative_advantage"],
       context: "David Ricardo, stockbroker London yang jadi ekonom, menunjukkan sesuatu yang tidak terduga: dua negara tetap sama-sama untung berdagang walaupun salah satunya lebih jago membuat semua barang. Kuncinya, masing-masing fokus pada barang yang paling efisien ia buat dibanding barang lain.",
       facts: [
@@ -6949,7 +6964,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Marx menerbitkan Das Kapital", region: "eropa", field: "ekonomi",
+      title: "Marx menerbitkan Das Kapital", "who": ["Karl Marx"], region: "eropa", field: "ekonomi",
       date: "1867-09", sources: ["https://en.wikipedia.org/wiki/Das_Kapital", "https://en.wikipedia.org/wiki/Marxian_economics"],
       context: "Di masa pabrik-pabrik Inggris mempekerjakan buruh berjam-jam dengan upah kecil, Karl Marx menulis bahwa untung pemilik modal berasal dari kerja buruh yang tidak dibayar penuh. Menurutnya kapitalisme akan terus dilanda krisis dan akhirnya digantikan sistem lain.",
       facts: [
@@ -6970,7 +6985,7 @@ window.TIMELINE = {
       effects: [["Alfred Marshall menerbitkan Principles of Economics", "Marshall menggabungkan pikiran marginal dengan biaya produksi menjadi grafik permintaan dan penawaran."]]
     },
     {
-      title: "Hayek menerbitkan The Road to Serfdom", region: "eropa", field: "ekonomi",
+      title: "Hayek menerbitkan The Road to Serfdom", "who": ["Friedrich Hayek"], region: "eropa", field: "ekonomi",
       date: "1944-03", sources: ["https://en.wikipedia.org/wiki/The_Road_to_Serfdom", "https://en.wikipedia.org/wiki/Austrian_school_of_economics"],
       context: "Di tengah Perang Dunia II, banyak negara mengatur ekonominya dari pusat. Friedrich Hayek, ekonom Austrian School, memperingatkan: perencanaan ekonomi oleh negara, sebaik apa pun niatnya, pelan-pelan mengikis kebebasan warganya.",
       facts: [
@@ -6980,7 +6995,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Friedman dan Schwartz menerbitkan A Monetary History", region: "amerika", field: "ekonomi",
+      title: "Friedman dan Schwartz menerbitkan A Monetary History", "who": ["Milton Friedman"], region: "amerika", field: "ekonomi",
       date: "1963", sources: ["https://en.wikipedia.org/wiki/A_Monetary_History_of_the_United_States", "https://en.wikipedia.org/wiki/Monetarism"],
       context: "Milton Friedman dan Anna Schwartz meneliti data uang Amerika dari 1867 sampai 1960. Kesimpulan mereka: Great Depression jadi parah karena bank sentral membiarkan jumlah uang menyusut, dan inflasi selalu soal terlalu banyak uang yang dicetak.",
       facts: [
@@ -6991,7 +7006,7 @@ window.TIMELINE = {
       effects: [["Volcker menaikkan suku bunga", "Volcker memakai cara pandang monetaris: rem jumlah uang untuk mematikan inflasi, meski harus ada resesi."]]
     },
     {
-      title: "Kahneman dan Tversky menerbitkan teori prospek", region: "amerika", field: "ekonomi",
+      title: "Kahneman dan Tversky menerbitkan teori prospek", "who": ["Daniel Kahneman", "Amos Tversky"], region: "amerika", field: "ekonomi",
       date: "1979", sources: ["https://en.wikipedia.org/wiki/Prospect_theory", "https://en.wikipedia.org/wiki/Behavioral_economics"],
       context: "Ekonomi lama menganggap manusia selalu menghitung untung rugi dengan rasional. Dua psikolog, Daniel Kahneman dan Amos Tversky, menunjukkan lewat percobaan bahwa orang jauh lebih takut rugi daripada senang untung, dan keputusannya berubah tergantung cara pilihan disajikan.",
       facts: [
@@ -7290,7 +7305,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bismarck memperkenalkan pensiun negara", region: "eropa", field: "politik",
+      title: "Bismarck memperkenalkan pensiun negara", "who": ["Otto von Bismarck"], region: "eropa", field: "politik",
       date: "1889", sources: ["https://en.wikipedia.org/wiki/Pension"],
       context: "Kanselir Jerman Otto von Bismarck ingin meredam gerakan buruh dan sosialis. Salah satu caranya: undang-undang asuransi hari tua dan cacat. Pekerja dan majikan membayar iuran, dan pekerja menerima uang setelah tua atau tidak bisa bekerja.",
       facts: [
@@ -7437,7 +7452,7 @@ window.TIMELINE = {
       facts: ["Pasal 33 ayat 2: cabang-cabang produksi yang penting bagi negara dan menguasai hajat hidup orang banyak dikuasai oleh negara.", "Pasal 33 ayat 3: bumi, air, dan kekayaan alam yang terkandung di dalamnya dipergunakan untuk sebesar-besarnya kemakmuran rakyat.", "Mohammad Hatta, yang dikenal sebagai Bapak Koperasi, menafsirkan pasal ini dengan koperasi sebagai sokoguru ekonomi."]
     },
     {
-      title: "Manifesto Komunis terbit",
+      title: "Manifesto Komunis terbit", "who": ["Karl Marx", "Friedrich Engels"],
       region: "eropa",
       field: "politik",
       sources: ["https://en.wikipedia.org/wiki/The_Communist_Manifesto"],
@@ -7447,7 +7462,7 @@ window.TIMELINE = {
       facts: ["Dibuka dengan kalimat bahwa sejarah semua masyarakat adalah sejarah perjuangan kelas.", "Ditutup dengan seruan: kaum buruh sedunia, bersatulah!", "Isinya baru berpengaruh besar puluhan tahun kemudian, ketika partai-partai sosialis tumbuh di Eropa."]
     },
     {
-      title: "Lenin memperkenalkan NEP",
+      title: "Lenin memperkenalkan NEP", "who": ["Vladimir Lenin"],
       region: "eropa",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/New_Economic_Policy"],
@@ -7495,7 +7510,7 @@ window.TIMELINE = {
       facts: ["Menurut memoar Milton dan Rose Friedman, tahun 1975 Pinochet berpaling ke para Chicago Boys.", "Inflasi akhirnya turun dan ekspor tumbuh, tapi pengangguran sempat melonjak dan krisis bank menghantam tahun 1982.", "Chile sering disebut laboratorium pertama neoliberalisme."]
     },
     {
-      title: "Privatisasi British Telecom",
+      title: "Privatisasi British Telecom", "who": ["Margaret Thatcher"],
       region: "eropa",
       field: "bisnis",
       sources: ["https://en.wikipedia.org/wiki/BT_Group"],
@@ -7513,7 +7528,7 @@ window.TIMELINE = {
       facts: ["Kongres ke-6 berlangsung 15 sampai 18 Desember 1986.", "Petani dan usaha swasta boleh menjual hasilnya di pasar, dan investasi asing dibuka.", "Seperti Tiongkok, Vietnam tetap dipimpin partai komunis sambil memakai mesin pasar."]
     },
     {
-      title: "Kuznets menghitung pendapatan nasional Amerika",
+      title: "Kuznets menghitung pendapatan nasional Amerika", "who": ["Simon Kuznets"],
       region: "amerika",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/Simon_Kuznets", "https://en.wikipedia.org/wiki/Gross_domestic_product"],
@@ -7522,7 +7537,7 @@ window.TIMELINE = {
       facts: ["Laporannya diserahkan kepada Senat Amerika tahun 1934.", "Ini cikal bakal PDB, angka yang sekarang dipakai semua negara untuk mengukur ekonominya.", "Kuznets sendiri mengingatkan bahwa kesejahteraan sebuah bangsa sulit disimpulkan hanya dari pendapatan nasional."]
     },
     {
-      title: "Markowitz menerbitkan Portfolio Selection",
+      title: "Markowitz menerbitkan Portfolio Selection", "who": ["Harry Markowitz"],
       region: "amerika",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/Modern_portfolio_theory"],
@@ -7570,6 +7585,7 @@ window.TIMELINE = {
   ],
 
   places: {
+    "Markowitz menerbitkan Portfolio Selection": [41.7886, -87.5987, "Universitas Chicago, Amerika Serikat"],
     "UUD 1945 disahkan dengan Pasal 33": [-6.1756, 106.8303, "Gedung Pancasila, Jakarta"],
     "Manifesto Komunis terbit": [51.5074, -0.1278, "London"],
     "Lenin memperkenalkan NEP": [55.7558, 37.6173, "Moskwa"],
@@ -8240,10 +8256,19 @@ window.TIMELINE = {
     ["Aristoteles", "Alexander Agung", "guru", "Mengajar Alexander sejak usia 13 tahun di Mieza, Makedonia."],
     ["Isaac Barrow", "Isaac Newton", "guru", "Guru matematika Newton di Cambridge yang menyerahkan jabatan profesornya kepada Newton (1669)."],
     ["Li Dazhao", "Mao Zedong", "bos", "Kepala perpustakaan Universitas Peking tempat Mao bekerja (1918); mengenalkannya pada Marxisme."],
-    ["Junius Spencer Morgan", "J. P. Morgan", "guru", "Ayah dan guru bisnis yang membuka jalan J. P. Morgan di dunia perbankan London dan New York."]
+    ["Junius Spencer Morgan", "J. P. Morgan", "guru", "Ayah dan guru bisnis yang membuka jalan J. P. Morgan di dunia perbankan London dan New York."],
+    ["Adam Smith", "David Ricardo", "pengaruh", "Ricardo tertarik pada ekonomi setelah membaca The Wealth of Nations tahun 1799."],
+    ["David Ricardo", "Karl Marx", "pengaruh", "Teori nilai kerja Ricardo menjadi titik tolak Das Kapital."],
+    ["Karl Marx", "Friedrich Engels", "mitra", "Menulis Manifesto Komunis bersama; Engels membiayai hidup Marx dan menyunting Das Kapital setelah Marx wafat."],
+    ["Karl Marx", "Vladimir Lenin", "pengaruh", "Lenin menjadikan gagasan Marx dasar revolusi 1917 dan negara Soviet."],
+    ["Friedrich Hayek", "Margaret Thatcher", "pengaruh", "Thatcher pernah membanting buku Hayek, The Constitution of Liberty, ke meja sambil berkata: inilah yang kita percayai."],
+    ["Simon Kuznets", "Milton Friedman", "guru", "Friedman bekerja di bawah Kuznets di NBER; disertasinya lahir dari buku yang mereka tulis berdua."],
+    ["Milton Friedman", "Harry Markowitz", "guru", "Friedman ikut menguji disertasi Markowitz di Chicago dan berkelakar bahwa teori portofolio bukan ilmu ekonomi."],
+    ["Amos Tversky", "Daniel Kahneman", "mitra", "Bekerja sama sejak akhir 1960-an; teori prospek lahir dari kerja sama mereka."]
   ],
   lineages: [
     {"title": "The Benjamin Graham School", "root": "Benjamin Graham", "desc": "Investasi nilai: hitung nilai sebenarnya, beli jauh di bawahnya. Dari kelas di Columbia lahir investor terkaya abad ke-20."},
+    {"title": "From Smith to Lenin", "root": "Adam Smith", "desc": "Satu buku melahirkan seorang ekonom, ekonom itu melahirkan kritikusnya, dan sang kritikus mengilhami sebuah revolusi."},
     {"title": "The Soros Lineage", "root": "Karl Popper", "desc": "Dari filsafat ke money market: pasar tidak selalu benar, dan saat salahnya besar, taruhannya bisa besar juga."},
     {"title": "Tiger cubs", "root": "Julian Robertson", "desc": "Anak didik Tiger Management yang membuka dana sendiri, dari raksasa teknologi sampai keruntuhan Archegos."},
     {"title": "Emerging market", "root": "John Templeton", "desc": "Beli saat orang lain pesimis, di negara yang dianggap terlalu berisiko."},
@@ -8253,6 +8278,7 @@ window.TIMELINE = {
   ],
 
   collections: [
+    {"title": "Great Economists", "desc": "Dari Adam Smith sampai Kahneman: orang-orang yang mengubah cara dunia memahami uang, pasar, dan negara, beserta para politisi yang menjalankan gagasan mereka.", "people": ["Adam Smith", "David Ricardo", "Karl Marx", "Friedrich Engels", "Otto von Bismarck", "Vladimir Lenin", "John Maynard Keynes", "Friedrich Hayek", "Simon Kuznets", "Milton Friedman", "Harry Markowitz", "Paul Volcker", "Margaret Thatcher", "Deng Xiaoping", "Daniel Kahneman", "Amos Tversky", "Sumitro Djojohadikusumo", "Widjojo Nitisastro"], "events": ["Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif", "Manifesto Komunis terbit", "Marx menerbitkan Das Kapital", "Bismarck memperkenalkan pensiun negara", "Revolusi Bolshevik di Rusia", "Lenin memperkenalkan NEP", "Kuznets menghitung pendapatan nasional Amerika", "Keynes menerbitkan The General Theory", "Hayek menerbitkan The Road to Serfdom", "Markowitz menerbitkan Portfolio Selection", "Friedman dan Schwartz menerbitkan A Monetary History", "Deng Xiaoping membuka ekonomi Tiongkok", "Kahneman dan Tversky menerbitkan teori prospek", "Volcker menaikkan suku bunga", "Privatisasi British Telecom"]},
     { title: "Economic Systems", desc: "Feodalisme, merkantilisme, kapitalisme, sosialisme, komunisme, model Nordik, sampai kapitalisme negara Tiongkok dan Pasal 33: bagaimana tiap masyarakat memutuskan siapa memiliki apa.",
       events: ["Tanam Paksa (Cultuurstelsel) dimulai", "Adam Smith menerbitkan The Wealth of Nations", "Manifesto Komunis terbit", "Marx menerbitkan Das Kapital", "Bismarck memperkenalkan pensiun negara", "Revolusi Bolshevik di Rusia", "Lenin memperkenalkan NEP", "Rencana Lima Tahun pertama Uni Soviet", "New Deal Roosevelt", "UUD 1945 disahkan dengan Pasal 33", "Mark Jerman lahir dan Blokade Berlin", "Yugoslavia memperkenalkan swakelola buruh", "Model Rehn-Meidner di Swedia", "Lompatan Jauh ke Depan", "Dekret Presiden 5 Juli 1959", "Chile menjalankan resep Chicago Boys", "Deng Xiaoping membuka ekonomi Tiongkok", "Privatisasi British Telecom", "Doi Moi: Vietnam membuka ekonomi", "Tembok Berlin runtuh", "Runtuhnya Uni Soviet", "Tiongkok masuk WTO", "Danantara diluncurkan"] },
     { title: "Legendary Investors", desc: "Graham, Buffett, Munger, Soros, Templeton, Bogle, Dalio, sampai Lo Kheng Hong: siapa belajar dari siapa, dan bagaimana taruhan mereka bersinggungan dengan krisis.",

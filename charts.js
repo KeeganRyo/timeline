@@ -19,10 +19,11 @@
     return { k, y, m: m || 12, x: mm ? y + (mm - .5) / 12 : y + .5, v, label: mk ? mk[1] : "", it, est: (s.est || []).includes(y) && !m, when: m ? `${BLN[m - 1]} ${y}` : String(y) };
   }).sort((a, b) => a.x - b.x);
 
-  const fmtV = (s, v) => s.unit === "%" ? nf(v, 2).replace(/,00$/, "") + "%" : s.unit === "$" ? "$" + nf(v) : nf(v, v < 1000 ? 1 : 0);
+  const fmtV = (s, v) => s.unit === "%" ? nf(v, 2).replace(/,00$/, "") + "%" : s.unit === "$" ? "$" + nf(v) : s.unit === "$bn" ? (v >= 1000 ? `$${nf(v / 1000, 2)} triliun` : `$${nf(v, 1)} miliar`) : nf(v, v < 1000 ? 1 : 0);
   const niceStep = span => { const p = Math.pow(10, Math.floor(Math.log10(span))), r = span / p; return (r <= 1.5 ? 1 : r <= 3 ? 2 : r <= 7 ? 5 : 10) * p; };
   const shortV = (s, v) => {
-    const t = v >= 1000 ? nf(v / 1000, 1) + " rb" : nf(v, v < 10 && v % 1 ? 1 : 0);
+    if (s.unit === "$bn") return v >= 1000 ? "$" + nf(v / 1000, 1) + " T" : "$" + nf(v) + " M";
+    const t = v >= 1000 ? nf(v / 1000, 1) + " rb" : nf(v, Math.abs(v) < 10 && v % 1 ? 1 : 0);
     return s.unit === "%" ? t + "%" : s.unit === "$" ? "$" + t : t;
   };
 
@@ -43,9 +44,9 @@
         const a = Math.log(yt[0]), b = Math.log(yt[yt.length - 1]);
         sy = v => m.t + (1 - (Math.log(v) - a) / (b - a)) * (H - m.t - m.b);
       } else {
-        const step = niceStep(vmax0 / 4), hi = Math.ceil(vmax0 / step) * step;
-        yt = []; for (let v = 0; v <= hi + 1e-9; v += step) yt.push(+v.toFixed(6));
-        sy = v => m.t + (1 - v / hi) * (H - m.t - m.b);
+        const lo0 = Math.min(0, vmin0), step = niceStep((vmax0 - lo0) / 4), hi = Math.ceil(vmax0 / step) * step, lo = Math.floor(lo0 / step) * step;
+        yt = []; for (let v = lo; v <= hi + 1e-9; v += step) yt.push(+v.toFixed(6));
+        sy = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
       }
       const sx = x => m.l + (x - x0) / (x1 - x0) * (W - m.l - m.r);
       const span = x1 - x0, every = span > 40 ? (small ? 10 : 5) : span > 20 ? 5 : 2;
@@ -55,9 +56,11 @@
       const pts = P.map(p => ({ X: sx(p.x), Y: sy(p.v) }));
       let body = "";
       if (s.kind === "bar") {
-        const bw = Math.max(2, (sx(1) - sx(0)) - 2), r = Math.min(4, bw / 2);
-        body = `<g class="ibars">${P.map((p, i) => {
-          const L = pts[i].X - bw / 2, T = pts[i].Y, rr = Math.min(r, base - T);
+        const bw = Math.max(2, (sx(1) - sx(0)) - 2), r = Math.min(4, bw / 2), Z = logScale ? base : sy(0);
+        body = `${Z < base - 1 ? `<line class="fxzero" x1="${m.l}" x2="${W - m.r}" y1="${Z}" y2="${Z}"/>` : ""}<g class="ibars">${P.map((p, i) => {
+          const L = pts[i].X - bw / 2, T = pts[i].Y;
+          if (T > Z) { const rr = Math.min(r, T - Z); return `<path class="neg${p.it ? " mk" : ""}${p.est ? " est" : ""}" d="M${L.toFixed(1)},${Z}V${(T - rr).toFixed(1)}Q${L.toFixed(1)},${T.toFixed(1)} ${(L + rr).toFixed(1)},${T.toFixed(1)}H${(L + bw - rr).toFixed(1)}Q${(L + bw).toFixed(1)},${T.toFixed(1)} ${(L + bw).toFixed(1)},${(T - rr).toFixed(1)}V${Z}Z"/>`; }
+          const base = Z, rr = Math.min(r, base - T);
           return `<path class="${p.it ? "mk" : ""}${p.est ? " est" : ""}" d="M${L.toFixed(1)},${base}V${(T + rr).toFixed(1)}Q${L.toFixed(1)},${T.toFixed(1)} ${(L + rr).toFixed(1)},${T.toFixed(1)}H${(L + bw - rr).toFixed(1)}Q${(L + bw).toFixed(1)},${T.toFixed(1)} ${(L + bw).toFixed(1)},${(T + rr).toFixed(1)}V${base}Z"/>`;
         }).join("")}</g>`;
       } else {
@@ -68,7 +71,7 @@
         const gid = "ga" + Math.random().toString(36).slice(2, 8);
         body = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".26"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="fxarea" fill="url(#${gid})" d="${d}V${base}H${pts[0].X.toFixed(1)}Z"/><path class="fxline" d="${d}"/>`;
       }
-      const marks = P.map((p, i) => p.it ? `<circle cx="${pts[i].X}" cy="${s.kind === "bar" ? pts[i].Y - 9 : pts[i].Y}" r="4.5"/>` : "").join("");
+      const marks = P.map((p, i) => p.it ? `<circle cx="${pts[i].X}" cy="${s.kind === "bar" ? (p.v < 0 ? pts[i].Y + 9 : pts[i].Y - 9) : pts[i].Y}" r="4.5"/>` : "").join("");
       geo = { pts: pts.map((q, i) => s.kind === "bar" ? { X: q.X, Y: q.Y } : q), m, W, H };
       plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
         <g class="fxgrid">${yt.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${m.l - 8}" y="${sy(v) + 4}" text-anchor="end">${shortV(s, v)}</text>`).join("")}</g>
@@ -134,7 +137,7 @@
   // ---- kartu indikator dengan tab
   const ind = $("#ind");
   if (ind) {
-    const order = [["inflation", "Inflasi", "flame"], ["bi", "Suku bunga BI", "landmark"], ["ihsg", "IHSG", "trending-up"], ["gold", "Emas", "coins"]];
+    const order = [["inflation", "Inflasi", "flame"], ["bi", "Suku bunga BI", "landmark"], ["ihsg", "IHSG", "trending-up"], ["gold", "Emas", "coins"], ["growth", "Pertumbuhan", "chart-column"], ["gdp", "PDB", "landmark"], ["gdppc", "PDB per kapita", "users"], ["unemp", "Pengangguran", "users-round"]];
     const tabs = ind.querySelector(".indtabs"), plot = $("#indplot"), live = $("#indlive");
     let ch = null, curKey = store("ind", "inflation");
     if (!order.some(([k]) => k === curKey)) curKey = "inflation";
@@ -146,6 +149,10 @@
       if (k === "inflation") {
         const avg = arr => arr.reduce((a, b) => a + b.v, 0) / arr.length;
         return [["Tertinggi", `${fmtV(s, hi.v)} (${hi.when})`], ["Rata-rata 1980-an", fmtV(s, +avg(P.filter(p => p.y < 1990)).toFixed(1))], ["Rata-rata 2015–2024", fmtV(s, +avg(P.filter(p => p.y >= 2015 && p.y <= 2024)).toFixed(1))], [`Terbaru (${last.when})`, fmtV(s, last.v)]];
+      }
+      if (k === "growth" || k === "unemp") {
+        const avg = arr => arr.reduce((a, b) => a + b.v, 0) / arr.length;
+        return [["Tertinggi", `${fmtV(s, hi.v)} (${hi.when})`], ["Terendah", `${fmtV(s, lo.v)} (${lo.when})`], ["Rata-rata 2010–2024", fmtV(s, +avg(P.filter(p => p.y >= 2010 && p.y <= 2024)).toFixed(1))], [`Terbaru (${last.when})`, fmtV(s, last.v)]];
       }
       if (k === "bi") return [["Puncak krisis", `${fmtV(s, hi.v)} (${hi.when})`], ["Terendah", `${fmtV(s, lo.v)} (${lo.when})`], [`Akhir ${last.when}`, fmtV(s, last.v)]];
       const mult = last.v / first.v;

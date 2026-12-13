@@ -274,7 +274,7 @@
     { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["pintasan"], ["kutipan-hari-ini"], ["hari-ini"]] },
     { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["investasi", "Investments"], ["mazhab", "Schools"], ["sistem", "Systems"], ["kuis", "Quiz"]] },
     { id: "jelajah", label: "Timeline", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["koleksi", "Collections"], ["peta", "Map"]] },
-    { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["pinjam", "Loans"], ["buyout", "Buyout"]] },
+    { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["pinjam", "Loans"], ["pajak", "Tax"], ["buyout", "Buyout"]] },
     { id: "tokoh", label: "People", ic: "users", panes: [["kutipan", "Quotes"], ["guru", "Mentors"], ["silsilah", "Family Trees"], ["rentang", "Lifespans"]] },
     { id: "simpan", label: "Saved", ic: "bookmark", hide: true, panes: [["simpan"]] }
   ];
@@ -1175,16 +1175,48 @@
     return { text: `Tahun berapa: ${it.title}?`, face: it, opts: near(v, 4, Math.max(8, Math.min(60, Math.abs(v) / 25)), x => x !== 0).map(x => ({ label: yr(x), ok: x === v })),
       explain: `${it.title}: ${fmtWhen(it)}.` };
   };
+  // soal konsep: istilah kamus (arti disamarkan) dan soal pilihan dari pelajaran
+  const GLq = ((window.EXPLAIN || {}).glossary || []).filter(g => g.plain && g.plain.length > 40);
+  const CATq = new Map((window.GLOSS_CAT || []).flatMap(([c, ts]) => ts.map(t => [t, c])));
+  const LSq = ((window.LEARN || {}).units || []).flatMap(u => u.lessons.flatMap(l => l.steps
+    .filter(st => (st.t === "pick" || st.t === "blank") && Array.isArray(st.opts) && st.opts.length > 1 || st.t === "tf")
+    .map(st => ({ ...st, unit: u.title, lesson: l.title }))));
+  const firstSent = t => (t.match(/^.+?[.!?](?=\s|$)/) || [t])[0].trim();
+  const maskTerm = (txt, g) => [g.term, ...(g.alias || [])].filter(w => w.length > 2).sort((a, b) => b.length - a.length)
+    .reduce((out, w) => out.replace(new RegExp("(?<![\\p{L}\\d])" + reEsc(w) + "(?![\\p{L}\\d])", "giu"), "___"), txt);
+  const makeConcept = () => {
+    if (LSq.length && (Math.random() < .55 || GLq.length < 4)) {
+      const st = rand(LSq), tail = ` (Pelajaran: ${st.lesson}.)`;
+      if (st.t === "tf") return { text: st.q, tag: st.unit, opts: [{ label: "Benar", ok: st.a === true }, { label: "Salah", ok: st.a === false }], explain: (st.why || "") + tail };
+      return { text: st.q, tag: st.unit, opts: shuffle(st.opts.map((o, i) => ({ label: o, ok: i === 0 }))), explain: (st.why || "") + tail };
+    }
+    const g = rand(GLq), cat = CATq.get(g.term);
+    let alt = GLq.filter(x => x !== g && CATq.get(x.term) === cat); if (alt.length < 3) alt = GLq.filter(x => x !== g);
+    return { text: "Istilah apa yang dijelaskan di sini?", quote: maskTerm(firstSent(g.plain), g), tag: cat ? `Kamus · ${cat}` : "Kamus",
+      opts: shuffle([g, ...shuffle(alt.slice()).slice(0, 3)].map(x => ({ label: x.term, ok: x === g }))), explain: `${g.term}: ${g.plain}` };
+  };
+  const QMODES = [["mix", "Campur"], ["history", "Sejarah"], ["concept", "Konsep"]];
+  quiz.mode = QMODES.some(m => m[0] === store.get("qmode", "mix")) ? store.get("qmode", "mix") : "mix";
+  const makeAny = () => quiz.mode === "history" ? makeQ() : quiz.mode === "concept" ? makeConcept() : (Math.random() < .5 ? makeConcept() : makeQ());
+  const qmodeEl = $("#qmode");
+  const paintMode = () => { if (qmodeEl) qmodeEl.innerHTML = QMODES.map(([k, l]) => `<button type="button" class="tab" data-qmode="${k}" aria-pressed="${k === quiz.mode}">${l}</button>`).join(""); };
+  paintMode();
+  if (qmodeEl) qmodeEl.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-qmode]"); if (!b) return;
+    quiz.mode = b.dataset.qmode; store.set("qmode", quiz.mode); paintMode(); nextQ();
+  });
   const renderQuiz = () => {
     const q = quiz.q;
     $("#qscore").innerHTML = [["Skor", quiz.score], ["Beruntun", quiz.streak], ["Terbaik", quiz.best]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
     $("#qcard").innerHTML = `
       ${q.face ? avatar(q.face, "quiz") : ""}
+      ${q.tag ? `<p class="qtag">${esc(q.tag)}</p>` : ""}
       <p class="qtext">${esc(q.text)}</p>
+      ${q.quote ? `<blockquote class="qdef">${esc(q.quote)}</blockquote>` : ""}
       <div class="qopts ${q.opts.length === 2 ? "two" : ""}">${q.opts.map((o, i) => `<button class="qopt${quiz.done ? (o.ok ? " right" : o.pick ? " wrong" : "") : ""}" type="button" data-i="${i}" ${quiz.done ? "disabled" : ""}>${o.it ? avatar(o.it, "qface") : ""}<span>${esc(o.label)}</span></button>`).join("")}</div>
       <div class="qfoot">${quiz.done ? `<p class="qexp"><b>${q.opts.some(o => o.pick && o.ok) ? "Benar." : "Kurang tepat."}</b> ${esc(q.explain)}</p><button class="btn qnext" type="button" id="qnext">Soal berikutnya${IC("arrow-right")}</button>` : ""}</div>`;
   };
-  const nextQ = () => { quiz.q = makeQ(); quiz.done = false; renderQuiz(); };
+  const nextQ = () => { quiz.q = makeAny(); quiz.done = false; renderQuiz(); };
   $("#qcard").addEventListener("click", ev => {
     if (ev.target.closest("#qnext")) { nextQ(); $("#qcard").querySelector(".qopt")?.focus(); return; }
     const b = ev.target.closest(".qopt"); if (!b || quiz.done) return;

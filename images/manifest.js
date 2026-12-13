@@ -62,7 +62,7 @@ window.IMAGES = {
  },
  "Alexander Agung": {
   "src": "images/alexander-agung.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg"
  },
@@ -158,7 +158,7 @@ window.IMAGES = {
  },
  "Oei Tiong Ham": {
   "src": "images/oei-tiong-ham.jpg",
-  "artist": "Unknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Oei_Tiong_Ham.jpg"
  },
@@ -350,7 +350,7 @@ window.IMAGES = {
  },
  "VOC bangkrut dan dibubarkan": {
   "src": "images/voc-bangkrut-dan-dibubarkan.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Collectie_NMvWereldculturen,_TM-60036462,_Foto,_%27De_Kali_Besar_Zuid_in_de_Chinese_wijk_van_Batavia%27,_fotograaf_onbekend,_1925-1938.jpg"
  },
@@ -512,7 +512,7 @@ window.IMAGES = {
  },
  "Deng Xiaoping membuka ekonomi Tiongkok": {
   "src": "images/deng-xiaoping-membuka-ekonomi-tiongkok.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Deng_Xiaoping_at_the_arrival_ceremony_for_the_Vice_Premier_of_China_(cropped).jpg"
  },
@@ -662,7 +662,7 @@ window.IMAGES = {
  },
  "Hiperinflasi Jerman": {
   "src": "images/hiperinflasi-jerman.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "CC BY-SA 3.0 de",
   "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R1215-506,_Berlin,_Reichsbank,_Geldauflieferungsstelle.jpg"
  },
@@ -788,7 +788,7 @@ window.IMAGES = {
  },
  "Kian Gwan didirikan": {
   "src": "images/kian-gwan-didirikan.jpg",
-  "artist": "Unknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Oei_Tiong_Ham.jpg"
  },
@@ -986,7 +986,7 @@ window.IMAGES = {
  },
  "Politik Etis": {
   "src": "images/politik-etis.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Deventer,_C._Th_van.jpg"
  },
@@ -1028,7 +1028,7 @@ window.IMAGES = {
  },
  "Hitler menjadi Kanselir Jerman": {
   "src": "images/hitler-menjadi-kanselir-jerman.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Hitler_as_young_man.jpg"
  },
@@ -1274,7 +1274,7 @@ window.IMAGES = {
  },
  "Marshall Plan": {
   "src": "images/marshall-plan.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:General_George_C._Marshall,_official_military_photo,_1946_(cropped)(c).JPEG"
  },
@@ -1400,7 +1400,7 @@ window.IMAGES = {
  },
  "Revolusi Kebudayaan": {
   "src": "images/revolusi-kebudayaan.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Red_Guards_Armband_Calligraphy.svg"
  },
@@ -1538,13 +1538,13 @@ window.IMAGES = {
  },
  "Sumur minyak Telaga Said": {
   "src": "images/sumur-minyak-telaga-said.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Met_behulp_van_een_olifant_die_de_wals_trekt_wordt_een_weg_te_Pangkalan_Brandan_plat_gewalst_Langkat_Sumatra_TMnr_10006620.jpg"
  },
  "Lompatan Jauh ke Depan": {
   "src": "images/lompatan-jauh-ke-depan.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Backyard_furnace.jpg"
  },
@@ -1658,7 +1658,7 @@ window.IMAGES = {
  },
  "Referendum Timor Timur": {
   "src": "images/referendum-timor-timur.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bulletin_Timor_1999.png"
  },
@@ -1718,7 +1718,7 @@ window.IMAGES = {
  },
  "J. P. Morgan": {
   "src": "images/j-p-morgan.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:J.P._Morgan_(cropped).jpg"
  },
@@ -1748,13 +1748,13 @@ window.IMAGES = {
  },
  "Marco Polo singgah di Sumatra": {
   "src": "images/marco-polo-singgah-di-sumatra.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Frontispice_%C3%A9dition_de_Nuremberg_1477_(cropped).png"
  },
  "Dinasti Ming berdiri": {
   "src": "images/dinasti-ming-berdiri.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Portrait_assis_de_l%27empereur_Ming_Taizu.jpg"
  },
@@ -1844,7 +1844,7 @@ window.IMAGES = {
  },
  "Royal Dutch didirikan untuk minyak Sumatra": {
   "src": "images/royal-dutch-didirikan-untuk-minyak-sumatra.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Henri_Wilhelm_August_Deterding.jpg"
  },
@@ -2060,7 +2060,7 @@ window.IMAGES = {
  },
  "Demam emas California": {
   "src": "images/demam-emas-california.jpg",
-  "artist": "Unknown authorUnknown author",
+  "artist": "Tidak diketahui",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:1850_Woman_and_Men_in_California_Gold_Rush.jpg"
  },
@@ -2399,5 +2399,77 @@ window.IMAGES = {
   "artist": "President Of Ukraine from Україна",
   "license": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:Howard_Buffett_unveiled_a_plaque_dedicated_to_himself,_as_an_American_philanthropist,_on_the_Walk_of_the_Brave_in_Kyiv,_Ukraine_on_18;December_2023_(cropped).jpg"
+ },
+ "Adam Smith": {
+  "src": "images/adam-smith.jpg",
+  "artist": "Tidak diketahui",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Adam_Smith_The_Muir_portrait.jpg"
+ },
+ "David Ricardo": {
+  "src": "images/david-ricardo.jpg",
+  "artist": "Thomas Phillips",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_David_Ricardo_by_Thomas_Phillips.jpg"
+ },
+ "Karl Marx": {
+  "src": "images/karl-marx.jpg",
+  "artist": "John Jabez Edwin Mayall",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png"
+ },
+ "Friedrich Engels": {
+  "src": "images/friedrich-engels.jpg",
+  "artist": "William Hall (1826–ca. 1898) (cropped and sepia tone removed)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Friedrich_Engels_portrait_(cropped).jpg"
+ },
+ "Vladimir Lenin": {
+  "src": "images/vladimir-lenin.jpg",
+  "artist": "Unknown, presumably official",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lenin_in_1920_(cropped).jpg"
+ },
+ "Friedrich Hayek": {
+  "src": "images/friedrich-hayek.jpg",
+  "artist": "The original uploader was DickClarkMises at English Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Friedrich_Hayek_portrait.jpg"
+ },
+ "Milton Friedman": {
+  "src": "images/milton-friedman.jpg",
+  "artist": "Bachrach Studios",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Milton_Friedman_(4x5_cropped).jpg"
+ },
+ "Paul Volcker": {
+  "src": "images/paul-volcker.jpg",
+  "artist": "Universitätsarchiv St.Gallen (HSG)",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Paul_A._Volcker_(James_D._Wolfensohn)_am_19._Symposium_1989-HSGH_022-000765_(cropped)_(2).jpg"
+ },
+ "Deng Xiaoping": {
+  "src": "images/deng-xiaoping.jpg",
+  "artist": "Tidak diketahui",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Deng_Xiaoping_at_the_arrival_ceremony_for_the_Vice_Premier_of_China_(cropped).jpg"
+ },
+ "Otto von Bismarck": {
+  "src": "images/otto-von-bismarck.jpg",
+  "artist": "Tidak diketahui",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Otto_von_Bismarck_1885_(cropped).jpg"
+ },
+ "Daniel Kahneman": {
+  "src": "images/daniel-kahneman.jpg",
+  "artist": "nrkbeta",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Daniel_Kahneman_(3283955327)_(cropped).jpg"
+ },
+ "Simon Kuznets": {
+  "src": "images/simon-kuznets.jpg",
+  "artist": "Unknown (Associated Press)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Simon_Kuznets_1971b.jpg"
  }
 };
