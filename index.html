@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Random Timeline</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7M2f5PCqFJxundeY2Vn4D0/VxbLa0C6i6tN4CUwb4rE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4VLXWLQZe97jeo4YAlZg8jh3+PbRfmeFJkxaVEM9ClU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
-<script>(function(){var t;try{t=JSON.parse(localStorage.getItem("tl.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#000000":"#ffffff";})()</script>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem("tl.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#06060a":"#eef0f6";})()</script>
 <meta name="description" content="Sejarah uang, bisnis, dan ekonomi dari 1250 SM sampai sekarang, dijelaskan dengan bahasa sehari-hari. Linimasa, pelajaran singkat, dan kalkulator dulu vs sekarang.">
 <link rel="canonical" href="https://keeganryo.github.io/timeline/">
 <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=53">
+<link rel="stylesheet" href="styles.css?v=54">
 </head>
 <body>
 
@@ -183,6 +183,23 @@
   </div>
 </section>
 
+<section class="band mazhab sistem" id="sistem" aria-labelledby="sys-h">
+  <div class="wrap">
+    <div class="dhead">
+      <h2 class="sec" id="sys-h"><span class="sic"><i data-ic="globe"></i></span>Economic Systems</h2>
+      <p class="dsub mzcount"></p>
+    </div>
+    <p class="intro">Setiap masyarakat harus menjawab tiga pertanyaan yang sama: barang apa yang dibuat, bagaimana membuatnya, dan untuk siapa hasilnya. Sistem ekonomi adalah cara menjawabnya. Kapitalisme menyerahkannya kepada pasar, komunisme kepada perencana negara, dan kebanyakan negara hari ini ada di antara keduanya. Ketuk satu sistem untuk melihat sejarah, tujuan, contoh negara, dan hasilnya.</p>
+    <div class="mzgrid">
+      <div class="mzrail" role="group" aria-label="Pilih sistem ekonomi"></div>
+      <article class="mzcard" aria-live="polite"></article>
+    </div>
+    <h3 class="mzh3">One Question, Many Answers</h3>
+    <div class="qchips mzqs" role="group" aria-label="Pilih pertanyaan"></div>
+    <ol class="mzcmp"></ol>
+  </div>
+</section>
+
 <section class="band quotes" id="kutipan" aria-labelledby="qt-h">
   <div class="wrap">
     <div class="dhead">
@@ -292,6 +309,24 @@
       <div class="nlesson">
         <p><b>Compound interest.</b> Bunga dari setoran pertama ikut berbunga di bulan berikutnya. Makin lama uangnya dibiarkan, makin besar bagian hasil yang datang dari bunga, bukan dari setoranmu sendiri. Karena itu mulai lebih awal sering lebih penting daripada menyetor lebih besar.</p>
         <p><b>Biaya kecil, efek besar.</b> Biaya 1% per tahun kedengarannya sepele, tetapi ikut "berbunga" ke arah sebaliknya. Dalam 20 tahun, biaya 1% per tahun bisa memakan sekitar sepersepuluh hasil akhir. Bandingkan management fee reksa dana, biaya admin, dan selisih harga beli-jual emas sebelum memilih.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band calc nabung pinjam" id="pinjam" aria-labelledby="pj-h">
+  <div class="wrap">
+    <h2 class="sec" id="pj-h"><span class="sic"><i data-ic="credit-card"></i></span>Loan Calculator</h2>
+    <p class="intro">Dua pinjaman sama-sama menulis "bunga 1% per bulan", tapi total yang kamu bayar bisa jauh berbeda. Bandingkan bunga flat dan bunga efektif sebelum tanda tangan.</p>
+    <div class="cgrid">
+      <form class="cform" id="pform" aria-label="Isian kalkulator cicilan"></form>
+      <div class="cout" id="pout" aria-live="polite"></div>
+    </div>
+    <div class="nchart">
+      <details class="ntablew"><summary>Lihat jadwal cicilan per bulan</summary><div class="ntscroll"><table class="ntable" id="ptable"></table></div></details>
+      <div class="nlesson">
+        <p><b>Flat vs efektif.</b> Bunga flat selalu dihitung dari pokok awal, walaupun utangmu sudah berkurang. Bunga efektif dihitung dari sisa utang, jadi bagian bunganya makin kecil setiap bulan. Saat membandingkan pinjaman, tanyakan bunga efektif per tahun dan total yang harus dibayar.</p>
+        <p><b>Batas aman.</b> Patokan umum di perbankan: total semua cicilan sebaiknya tidak lebih dari sekitar 30 sampai 35 persen penghasilan bulanan. Lebih dari itu, satu kejadian mendadak bisa membuatmu gali lubang tutup lubang.</p>
       </div>
     </div>
   </div>
@@ -418,23 +453,26 @@
   </div>
 </footer>
 
-<script src="icons.js?v=53"></script>
-<script src="sound.js?v=53"></script>
-<script src="data.js?v=53"></script>
-<script src="learn.js?v=53"></script>
-<script src="explain.js?v=53"></script>
-<script src="names.js?v=53"></script>
-<script src="quotes.js?v=53"></script>
-<script src="images/manifest.js?v=53"></script>
-<script src="notion-data.js?v=53"></script>
+<script src="icons.js?v=54"></script>
+<script src="sound.js?v=54"></script>
+<script src="data.js?v=54"></script>
+<script src="learn.js?v=54"></script>
+<script src="learn2.js?v=54"></script>
+<script src="explain.js?v=54"></script>
+<script src="names.js?v=54"></script>
+<script src="quotes.js?v=54"></script>
+<script src="images/manifest.js?v=54"></script>
+<script src="notion-data.js?v=54"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="series.js?v=53"></script>
-<script src="app.js?v=53"></script>
-<script src="charts.js?v=53"></script>
-<script src="schools.js?v=53"></script>
-<script src="markets.js?v=53"></script>
-<script src="buyout.js?v=53"></script>
-<script src="savings.js?v=53"></script>
-<script src="sw-register.js?v=53"></script>
+<script src="series.js?v=54"></script>
+<script src="app.js?v=54"></script>
+<script src="charts.js?v=54"></script>
+<script src="schools.js?v=54"></script>
+<script src="markets.js?v=54"></script>
+<script src="systems.js?v=54"></script>
+<script src="buyout.js?v=54"></script>
+<script src="savings.js?v=54"></script>
+<script src="loans.js?v=54"></script>
+<script src="sw-register.js?v=54"></script>
 </body>
 </html>

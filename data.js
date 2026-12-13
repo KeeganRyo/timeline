@@ -7425,10 +7425,165 @@ window.TIMELINE = {
         "Tahun 2025 BSI dan Pegadaian diresmikan sebagai bank emas."
       ],
       effects: [["Bank emas Pegadaian dan BSI diresmikan", "Bank syariah hasil merger ini kemudian ikut menjalankan layanan bank emas."]]
+    },
+    {
+      title: "UUD 1945 disahkan dengan Pasal 33",
+      region: "indonesia",
+      field: "ekonomi",
+      sources: ["https://id.wikipedia.org/wiki/Undang-Undang_Dasar_Negara_Republik_Indonesia_Tahun_1945", "https://id.wikipedia.org/wiki/Sistem_ekonomi_Pancasila"],
+      effects: [["Nasionalisasi perusahaan Belanda", "Pasal 33 menjadi dasar hukum ketika perusahaan-perusahaan Belanda diambil alih negara."]],
+      context: "Sehari setelah proklamasi, PPKI mengesahkan Undang-Undang Dasar. Pasal 33 menjadi dasar sistem ekonomi Indonesia: perekonomian sebagai usaha bersama atas asas kekeluargaan, dan kekayaan alam dikuasai negara untuk kemakmuran rakyat.",
+      date: "1945-08-18",
+      facts: ["Pasal 33 ayat 2: cabang-cabang produksi yang penting bagi negara dan menguasai hajat hidup orang banyak dikuasai oleh negara.", "Pasal 33 ayat 3: bumi, air, dan kekayaan alam yang terkandung di dalamnya dipergunakan untuk sebesar-besarnya kemakmuran rakyat.", "Mohammad Hatta, yang dikenal sebagai Bapak Koperasi, menafsirkan pasal ini dengan koperasi sebagai sokoguru ekonomi."]
+    },
+    {
+      title: "Manifesto Komunis terbit",
+      region: "eropa",
+      field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/The_Communist_Manifesto"],
+      effects: [["Marx menerbitkan Das Kapital", "Gagasan pamflet ini dikembangkan Marx menjadi analisis panjang tentang kapitalisme."], ["Revolusi Bolshevik di Rusia", "Lenin dan kaum Bolshevik menjadikan Marx dan Engels pegangan revolusi mereka."]],
+      context: "Karl Marx dan Friedrich Engels menulis pamflet pendek untuk Liga Komunis, terbit di London saat Eropa diguncang gelombang revolusi 1848.",
+      date: "1848-02-21",
+      facts: ["Dibuka dengan kalimat bahwa sejarah semua masyarakat adalah sejarah perjuangan kelas.", "Ditutup dengan seruan: kaum buruh sedunia, bersatulah!", "Isinya baru berpengaruh besar puluhan tahun kemudian, ketika partai-partai sosialis tumbuh di Eropa."]
+    },
+    {
+      title: "Lenin memperkenalkan NEP",
+      region: "eropa",
+      field: "ekonomi",
+      sources: ["https://en.wikipedia.org/wiki/New_Economic_Policy"],
+      effects: [["Rencana Lima Tahun pertama Uni Soviet", "Stalin mengakhiri pasar NEP dan beralih ke perencanaan pusat total."]],
+      context: "Setelah perang saudara dan 'komunisme perang' yang merampas hasil panen, ekonomi Rusia hancur dan petani memberontak. Lenin mundur selangkah: pasar kecil diizinkan lagi.",
+      date: "1921-03-21",
+      facts: ["Penyitaan hasil panen diganti pajak dalam bentuk barang; sisanya boleh dijual petani di pasar.", "Usaha kecil dan perdagangan swasta diizinkan, tapi industri besar, bank, dan perdagangan luar negeri tetap milik negara.", "Stalin menghentikannya mulai 1928 dan menggantinya dengan rencana lima tahun."]
+    },
+    {
+      title: "Rencana Lima Tahun pertama Uni Soviet",
+      region: "eropa",
+      field: "ekonomi",
+      sources: ["https://en.wikipedia.org/wiki/First_five-year_plan_(Soviet_Union)", "https://en.wikipedia.org/wiki/Planned_economy"],
+      effects: [["Runtuhnya Uni Soviet", "Perencanaan pusat yang dimulai di sini bertahan sampai Uni Soviet bubar, dan kelemahannya ikut menjatuhkan negara itu."]],
+      context: "Stalin ingin Uni Soviet menyusul negara industri secepatnya. Badan perencana negara menetapkan target produksi baja, batu bara, dan listrik untuk setiap pabrik.",
+      date: "1928-10",
+      end: "1932-12",
+      facts: ["Inilah bentuk paling murni ekonomi komando: negara memutuskan apa yang diproduksi, berapa banyak, dan berapa harganya.", "Pertanian dipaksa menjadi pertanian kolektif; perlawanan petani dan penyitaan panen ikut memicu bencana kelaparan awal 1930-an.", "Stalin menyatakan rencananya selesai lebih cepat, dalam empat tahun lebih sedikit."]
+    },
+    {
+      title: "Yugoslavia memperkenalkan swakelola buruh",
+      region: "eropa",
+      field: "ekonomi",
+      sources: ["https://en.wikipedia.org/wiki/Socialist_self-management"],
+      context: "Setelah berpisah dari Stalin, Yugoslavia di bawah Tito mencari jalan sosialisme sendiri. Pabrik tidak dikelola birokrat pusat, tapi oleh dewan pekerjanya.",
+      date: "1950",
+      facts: ["Swakelola buruh ditetapkan lewat undang-undang tahun 1950.", "Perusahaan bersaing di pasar, tapi tidak punya pemilik pribadi; pekerja ikut memutuskan dan berbagi hasil.", "Sering disebut sosialisme pasar, jalan tengah antara komando Soviet dan kapitalisme."]
+    },
+    {
+      title: "Model Rehn-Meidner di Swedia",
+      region: "eropa",
+      field: "ekonomi",
+      sources: ["https://en.wikipedia.org/wiki/Rehn%E2%80%93Meidner_model", "https://en.wikipedia.org/wiki/Nordic_model"],
+      context: "Dua ekonom serikat buruh Swedia, Gösta Rehn dan Rudolf Meidner, merancang resep yang kelak jadi ciri model Nordik.",
+      date: "1951",
+      facts: ["Upah untuk pekerjaan yang sama disamakan antarperusahaan, sehingga perusahaan yang tidak efisien terdorong berbenah atau tutup.", "Negara membantu pekerja yang kehilangan pekerjaan untuk dilatih dan pindah ke perusahaan yang tumbuh.", "Pasarnya tetap bebas dan perusahaannya tetap swasta."]
+    },
+    {
+      title: "Chile menjalankan resep Chicago Boys",
+      region: "amerika",
+      field: "ekonomi",
+      sources: ["https://en.wikipedia.org/wiki/Chicago_Boys"],
+      context: "Di bawah kediktatoran Pinochet, ekonom Chile lulusan University of Chicago menjalankan 'terapi kejut': memangkas belanja negara, menjual perusahaan negara, dan membuka perdagangan.",
+      date: "1975",
+      facts: ["Menurut memoar Milton dan Rose Friedman, tahun 1975 Pinochet berpaling ke para Chicago Boys.", "Inflasi akhirnya turun dan ekspor tumbuh, tapi pengangguran sempat melonjak dan krisis bank menghantam tahun 1982.", "Chile sering disebut laboratorium pertama neoliberalisme."]
+    },
+    {
+      title: "Privatisasi British Telecom",
+      region: "eropa",
+      field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/BT_Group"],
+      context: "Pemerintahan Margaret Thatcher menjual perusahaan telepon negara kepada publik, salah satu privatisasi terbesar saat itu.",
+      date: "1984-12-03",
+      facts: ["Sekitar separuh saham ditawarkan kepada publik pada November 1984, dan sahamnya mulai diperdagangkan 3 Desember 1984.", "Jutaan warga biasa ikut membeli saham untuk pertama kalinya.", "Langkah ini menjadi contoh bagi gelombang privatisasi di banyak negara, termasuk penjualan saham BUMN Indonesia."]
+    },
+    {
+      title: "Doi Moi: Vietnam membuka ekonomi",
+      region: "asia",
+      field: "ekonomi",
+      sources: ["https://en.wikipedia.org/wiki/%C4%90%E1%BB%95i_M%E1%BB%9Bi"],
+      context: "Setelah perang dan ekonomi komando, Vietnam dilanda inflasi tinggi dan kekurangan pangan. Kongres ke-6 Partai Komunis memutuskan 'pembaruan' (Đổi Mới).",
+      date: "1986-12-15",
+      facts: ["Kongres ke-6 berlangsung 15 sampai 18 Desember 1986.", "Petani dan usaha swasta boleh menjual hasilnya di pasar, dan investasi asing dibuka.", "Seperti Tiongkok, Vietnam tetap dipimpin partai komunis sambil memakai mesin pasar."]
+    },
+    {
+      title: "Kuznets menghitung pendapatan nasional Amerika",
+      region: "amerika",
+      field: "ekonomi",
+      sources: ["https://en.wikipedia.org/wiki/Simon_Kuznets", "https://en.wikipedia.org/wiki/Gross_domestic_product"],
+      context: "Di tengah Great Depression, Kongres Amerika ingin tahu seberapa parah ekonomi menyusut. Ekonom Simon Kuznets menyusun angka pendapatan nasional 1929 sampai 1932.",
+      date: "1934",
+      facts: ["Laporannya diserahkan kepada Senat Amerika tahun 1934.", "Ini cikal bakal PDB, angka yang sekarang dipakai semua negara untuk mengukur ekonominya.", "Kuznets sendiri mengingatkan bahwa kesejahteraan sebuah bangsa sulit disimpulkan hanya dari pendapatan nasional."]
+    },
+    {
+      title: "Markowitz menerbitkan Portfolio Selection",
+      region: "amerika",
+      field: "ekonomi",
+      sources: ["https://en.wikipedia.org/wiki/Modern_portfolio_theory"],
+      context: "Harry Markowitz, mahasiswa doktoral, menunjukkan dengan matematika kenapa 'jangan taruh semua telur di satu keranjang' masuk akal.",
+      date: "1952",
+      facts: ["Gagasannya: yang penting bukan risiko tiap saham, tapi risiko seluruh portofolio bersama-sama.", "Aset yang naik-turunnya tidak searah saling meredam, sehingga risiko total turun tanpa harus mengorbankan banyak hasil.", "Teori ini jadi dasar diversifikasi dan alokasi aset modern."]
+    },
+    {
+      title: "BankAmericard, kartu kredit massal pertama",
+      region: "amerika",
+      field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Visa_Inc."],
+      context: "Bank of America mengirim kartu kredit tanpa diminta ke warga kota Fresno, California. Untuk pertama kalinya orang biasa bisa berutang di banyak toko dengan satu kartu.",
+      date: "1958-09-18",
+      facts: ["Sekitar 65.000 kartu dikirim begitu saja lewat pos.", "Banyak pemegang kartu menunggak, dan bank merugi besar di tahun-tahun awal.", "BankAmericard kemudian berganti nama menjadi Visa."]
+    },
+    {
+      title: "The Fed memulai quantitative easing",
+      region: "amerika",
+      field: "ekonomi",
+      sources: ["https://en.wikipedia.org/wiki/Quantitative_easing"],
+      effects: [["The Fed menaikkan bunga tercepat dalam 40 tahun", "Banjir uang dari QE ikut disalahkan atas lonjakan inflasi 2021 sampai 2022."]],
+      context: "Suku bunga Amerika sudah hampir nol, tapi krisis belum reda. The Fed memakai senjata baru: mencetak uang untuk membeli surat utang dalam jumlah raksasa.",
+      date: "2008-11",
+      facts: ["Akhir November 2008 The Fed mulai membeli 600 miliar dolar surat berharga berbasis KPR.", "Tujuannya menekan bunga jangka panjang dan mengalirkan uang ke sistem keuangan.", "Bank sentral lain menyusul, dan saat pandemi 2020 Bank Indonesia pun membeli SBN di pasar perdana lewat skema berbagi beban."]
+    },
+    {
+      title: "Perjanjian Paris disepakati",
+      region: "dunia",
+      field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Paris_Agreement"],
+      context: "Pada konferensi iklim COP21, 195 negara dan Uni Eropa sepakat menahan kenaikan suhu bumi jauh di bawah 2 derajat Celsius.",
+      date: "2015-12-12",
+      facts: ["Disepakati secara konsensus 12 Desember 2015 dan mulai berlaku 4 November 2016.", "Tiap negara menetapkan sendiri target pengurangan emisinya.", "Bagi ekonomi, ini berarti batu bara dan minyak berisiko jadi aset terdampar, sementara nikel dan energi terbarukan diburu."]
+    },
+    {
+      title: "GameStop short squeeze",
+      region: "amerika",
+      field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/GameStop_short_squeeze"],
+      context: "Investor ritel yang berkumpul di forum Reddit beramai-ramai membeli saham GameStop, toko gim yang banyak di-short hedge fund.",
+      date: "2021-01-28",
+      facts: ["Saham yang di-short sempat mencapai sekitar 140 persen dari saham yang beredar bebas.", "Pada 28 Januari 2021 harganya sempat di atas 500 dolar sebelum pasar dibuka; Robinhood lalu membatasi pembelian.", "Banyak yang untung besar, tapi yang membeli di puncak karena FOMO rugi dalam."]
     }
   ],
 
   places: {
+    "UUD 1945 disahkan dengan Pasal 33": [-6.1756, 106.8303, "Gedung Pancasila, Jakarta"],
+    "Manifesto Komunis terbit": [51.5074, -0.1278, "London"],
+    "Lenin memperkenalkan NEP": [55.7558, 37.6173, "Moskwa"],
+    "Rencana Lima Tahun pertama Uni Soviet": [55.7558, 37.6173, "Moskwa"],
+    "Yugoslavia memperkenalkan swakelola buruh": [44.7866, 20.4489, "Beograd"],
+    "Model Rehn-Meidner di Swedia": [59.3293, 18.0686, "Stockholm"],
+    "Chile menjalankan resep Chicago Boys": [-33.4489, -70.6693, "Santiago"],
+    "Privatisasi British Telecom": [51.5074, -0.1278, "London"],
+    "Doi Moi: Vietnam membuka ekonomi": [21.0278, 105.8342, "Hanoi"],
+    "Kuznets menghitung pendapatan nasional Amerika": [38.8899, -77.0091, "Washington, D.C."],
+    "BankAmericard, kartu kredit massal pertama": [36.7378, -119.7871, "Fresno, California"],
+    "The Fed memulai quantitative easing": [38.8928, -77.0457, "Washington, D.C."],
+    "Perjanjian Paris disepakati": [48.8566, 2.3522, "Paris"],
+    "GameStop short squeeze": [40.7069, -74.0113, "Wall Street, New York"],
     "Lloyd's: asuransi kapal lahir di kedai kopi": [51.51, -0.08, "Tower Street, London"],
     "Pasar beras Dojima memperdagangkan beras masa depan": [34.697, 135.494, "Dojima, Osaka"],
     "Chicago Board of Trade didirikan": [41.878, -87.632, "Chicago"],
@@ -8098,6 +8253,8 @@ window.TIMELINE = {
   ],
 
   collections: [
+    { title: "Economic Systems", desc: "Feodalisme, merkantilisme, kapitalisme, sosialisme, komunisme, model Nordik, sampai kapitalisme negara Tiongkok dan Pasal 33: bagaimana tiap masyarakat memutuskan siapa memiliki apa.",
+      events: ["Tanam Paksa (Cultuurstelsel) dimulai", "Adam Smith menerbitkan The Wealth of Nations", "Manifesto Komunis terbit", "Marx menerbitkan Das Kapital", "Bismarck memperkenalkan pensiun negara", "Revolusi Bolshevik di Rusia", "Lenin memperkenalkan NEP", "Rencana Lima Tahun pertama Uni Soviet", "New Deal Roosevelt", "UUD 1945 disahkan dengan Pasal 33", "Mark Jerman lahir dan Blokade Berlin", "Yugoslavia memperkenalkan swakelola buruh", "Model Rehn-Meidner di Swedia", "Lompatan Jauh ke Depan", "Dekret Presiden 5 Juli 1959", "Chile menjalankan resep Chicago Boys", "Deng Xiaoping membuka ekonomi Tiongkok", "Privatisasi British Telecom", "Doi Moi: Vietnam membuka ekonomi", "Tembok Berlin runtuh", "Runtuhnya Uni Soviet", "Tiongkok masuk WTO", "Danantara diluncurkan"] },
     { title: "Legendary Investors", desc: "Graham, Buffett, Munger, Soros, Templeton, Bogle, Dalio, sampai Lo Kheng Hong: siapa belajar dari siapa, dan bagaimana taruhan mereka bersinggungan dengan krisis.",
       people: ["Jesse Livermore", "John Maynard Keynes", "Benjamin Graham", "Philip Fisher", "John Templeton", "Walter Schloss", "Charlie Munger", "Warren Buffett", "John Bogle", "George Soros", "Jim Rogers", "Julian Robertson", "Mark Mobius", "Jim Simons", "Peter Lynch", "Ray Dalio", "Howard Marks", "Stanley Druckenmiller", "Scott Bessent", "Lo Kheng Hong", "Li Lu", "Michael Burry"],
       events: ["Jesse Livermore bertaruh turun saat Panik 1907", "Graham dan Dodd menerbitkan Security Analysis", "Keynes menerbitkan The General Theory", "Templeton membeli semua saham di bawah 1 dolar", "The Intelligent Investor terbit", "Buffett belajar dari Graham di Columbia", "Buffett mendirikan Buffett Partnership", "Fisher menerbitkan Common Stocks and Uncommon Profits", "Buffett bertemu Charlie Munger", "Buffett mengambil alih Berkshire Hathaway", "Berkshire membeli See's Candies", "Soros dan Rogers mendirikan Quantum Fund", "Ray Dalio mendirikan Bridgewater", "Bogle meluncurkan index fund pertama", "Julian Robertson mendirikan Tiger Management", "Templeton merekrut Mark Mobius untuk emerging market", "Black Monday", "Buffett membeli saham Coca-Cola", "Druckenmiller bergabung dengan Soros", "Black Wednesday: Soros mengalahkan Bank of England", "Mahathir menyalahkan Soros atas krisis", "Lo Kheng Hong memborong saham saat krisis 1998", "Howard Marks menulis memo bubble.com", "Dot-com bubble pecah", "Tiger Management ditutup", "Michael Burry bertaruh melawan kredit perumahan", "Lehman Brothers bangkrut", "Buffett menanam 5 miliar dolar di Goldman Sachs", "Berkshire membeli saham BYD", "Buffett memenangi taruhan melawan hedge fund", "Berkshire membeli saham lima perusahaan dagang Jepang", "Archegos runtuh", "BYD masuk pasar Indonesia", "Scott Bessent menjadi Menteri Keuangan Amerika", "Ray Dalio diumumkan sebagai penasihat Danantara", "Buffett mengumumkan pensiun sebagai CEO", "Buffett mundur sebagai ketua Berkshire"] },

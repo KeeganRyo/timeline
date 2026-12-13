@@ -272,9 +272,9 @@
   // ---- kerangka app: 5 tab utama, tiap tab punya sub-tab; hanya satu panel yang tampil
   const TABS = [
     { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["pintasan"], ["kutipan-hari-ini"], ["hari-ini"]] },
-    { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["investasi", "Investments"], ["mazhab", "Schools"], ["kuis", "Quiz"]] },
+    { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["investasi", "Investments"], ["mazhab", "Schools"], ["sistem", "Systems"], ["kuis", "Quiz"]] },
     { id: "jelajah", label: "Timeline", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["koleksi", "Collections"], ["peta", "Map"]] },
-    { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["buyout", "Buyout"]] },
+    { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["pinjam", "Loans"], ["buyout", "Buyout"]] },
     { id: "tokoh", label: "People", ic: "users", panes: [["kutipan", "Quotes"], ["guru", "Mentors"], ["silsilah", "Family Trees"], ["rentang", "Lifespans"]] },
     { id: "simpan", label: "Saved", ic: "bookmark", hide: true, panes: [["simpan"]] }
   ];

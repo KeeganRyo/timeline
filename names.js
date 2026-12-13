@@ -244,14 +244,61 @@ window.NAME_KEYS = {
   penawaran: ["Supply-side economics"], perilaku: ["Behavioral economics"], kbaru: ["New Keynesian"], mmt: ["MMT"]
 };
 
+// sistem ekonomi dan topik baru
+Object.assign(window.NAMES, {
+  "Kapitalisme": "Dari Latin caput, kepala. Capitale awalnya berarti pokok harta, misalnya jumlah kepala ternak, lalu modal. Kata kapitalisme baru dipakai luas pertengahan abad ke-19, sering oleh pengkritiknya.",
+  "Sosialisme": "Dari Latin socius, kawan atau sekutu. Kata socialism mulai dipakai di Inggris dan Prancis tahun 1830-an untuk gerakan yang ingin hasil kerja dinikmati bersama.",
+  "Komunisme": "Dari Latin communis, milik bersama. Dipakai di Prancis tahun 1840-an, lalu dipopulerkan Marx dan Engels lewat Manifesto Komunis (1848).",
+  "Feodalisme": "Dari Latin abad pertengahan feudum atau feodum, tanah yang dipinjamkan tuan kepada bawahannya dengan imbalan kesetiaan. Istilah feodalisme sendiri dibuat sejarawan jauh setelah zamannya berakhir.",
+  "Fasisme": "Dari Italia fascio, ikatan atau kelompok, dari Latin fasces: seikat tongkat dengan kapak yang dibawa pengawal pejabat Romawi sebagai lambang kekuasaan. Mussolini memakainya sebagai simbol gerakannya.",
+  "Ekonomi komando": "Komando dari Latin commandare, memerintah. Ekonomi yang berjalan atas perintah perencana negara, bukan sinyal harga.",
+  "Ekonomi campuran": "Disebut campuran karena mencampur mesin pasar dengan peran negara.",
+  "Ekonomi pasar sosial": "Terjemahan Jerman Soziale Marktwirtschaft, istilah yang dibuat ekonom Alfred Müller-Armack tahun 1947 dan menjadi dasar ekonomi Jerman Barat setelah perang.",
+  "Negara kesejahteraan": "Terjemahan welfare state. Istilah ini dipopulerkan di Inggris tahun 1940-an sebagai lawan dari warfare state, negara perang.",
+  "Neoliberalisme": "Neo artinya baru, liberal dari Latin liber, bebas. Istilahnya muncul tahun 1938 di pertemuan para pemikir liberal di Paris, Colloque Walter Lippmann.",
+  "Kapitalisme negara": "Kapitalisme yang pemain utamanya negara: perusahaan dan bank milik negara bersaing di pasar seperti perusahaan swasta.",
+  "Ekonomi Pancasila": "Pancasila dari Sanskerta panca (lima) dan sila (prinsip atau dasar). Istilah ekonomi Pancasila ramai dibahas ekonom Indonesia tahun 1980-an untuk menafsirkan Pasal 33.",
+  "Equilibrium": "Dari Latin aequus (sama) dan libra (timbangan). Timbangan yang seimbang.",
+  "Elastisitas": "Dari Yunani elastos, dapat dilenturkan. Alfred Marshall memakai istilah ini dalam Principles of Economics (1890) untuk mengukur seberapa lentur permintaan terhadap harga.",
+  "Oligopoli": "Dari Yunani oligoi (sedikit) dan polein (menjual). Hanya sedikit penjual. Saudara dekat monopoli.",
+  "Eksternalitas": "Dari Latin externus, dari luar. Biaya atau manfaat yang jatuh di luar transaksi antara penjual dan pembeli.",
+  "Rasio Gini": "Dari nama Corrado Gini, ahli statistik Italia yang menerbitkan ukuran ini tahun 1912.",
+  "Bonus demografi": "Demografi dari Yunani demos (rakyat) dan graphein (menulis): ilmu yang mencatat penduduk. Disebut bonus karena untuk sementara pekerja jauh lebih banyak dari yang ditanggung.",
+  "Middle-income trap": "Jebakan pendapatan menengah. Istilah ini diperkenalkan ekonom Bank Dunia Indermit Gill dan Homi Kharas tahun 2007.",
+  "Kutukan sumber daya": "Terjemahan resource curse, istilah ekonom Richard Auty tahun 1993.",
+  "Produktivitas": "Dari Latin producere, membawa ke depan atau menghasilkan.",
+  "Greenwashing": "Gabungan green (hijau) dan whitewashing (mengapur, menutupi noda). Istilah ini dibuat aktivis lingkungan Jay Westerveld tahun 1986 tentang hotel yang meminta tamu memakai ulang handuk demi lingkungan.",
+  "Quantitative easing": "Pelonggaran kuantitatif: yang dilonggarkan adalah jumlah (kuantitas) uang, bukan harga uang (bunga). Istilahnya diperkenalkan ekonom Richard Werner di Jepang tahun 1990-an.",
+  "FOMO": "Singkatan fear of missing out, takut ketinggalan. Dipopulerkan Patrick McGinnis dalam tulisan di majalah mahasiswa Harvard Business School tahun 2004.",
+  "Anchoring": "Anchor artinya jangkar. Pikiran tertambat pada angka pertama seperti kapal pada jangkarnya. Dipopulerkan Amos Tversky dan Daniel Kahneman tahun 1974.",
+  "Lender of last resort": "Pemberi pinjaman tempat terakhir. Frasa ini dipakai bankir Francis Baring tahun 1797 dan dipopulerkan Walter Bagehot dalam Lombard Street (1873).",
+  "Otomasi": "Dari automation, gabungan automatic dan operation. Dipopulerkan di pabrik mobil Ford tahun 1940-an. Automatic sendiri dari Yunani automatos, bergerak sendiri.",
+  "Blockchain": "Rantai (chain) blok-blok (block) catatan transaksi. Tiap blok menyimpan sidik digital blok sebelumnya, sehingga mengubah satu blok merusak seluruh rantai.",
+  "Paylater": "Dari bahasa Inggris pay later, bayar nanti.",
+  "Bunga flat": "Flat artinya datar: besar bunganya sama setiap bulan karena selalu dihitung dari pokok awal.",
+  "ESG": "Singkatan Environmental, Social, Governance. Dipopulerkan laporan PBB berjudul Who Cares Wins tahun 2004.",
+  "AI generatif": "AI singkatan artificial intelligence, kecerdasan buatan. Istilah AI dibuat John McCarthy tahun 1955 untuk lokakarya Dartmouth. Generatif dari Latin generare, melahirkan atau menghasilkan."
+});
+Object.assign(window.NAME_KEYS, {
+  feodal: ["Feodalisme"], merkantil: ["Merkantilisme"], kapitalisme: ["Kapitalisme"], sosialisme: ["Sosialisme"], komunisme: ["Komunisme", "Ekonomi komando"],
+  fasis: ["Fasisme"], campuran: ["Ekonomi campuran", "Negara kesejahteraan"], pasarsosial: ["Ekonomi pasar sosial"], nordik: ["Negara kesejahteraan"],
+  neoliberal: ["Neoliberalisme"], kapnegara: ["Kapitalisme negara"], pancasila: ["Ekonomi Pancasila"]
+});
+
 // kategori kamus
 window.GLOSS_CAT = [
-  ["Uang", ["Uang", "Rupiah", "Dolar", "Inflasi", "Hiperinflasi", "Deflasi", "Bank sentral", "The Fed", "Suku bunga", "Uang fiat", "Standar emas", "Sanering", "Redenominasi", "Penurunan kadar koin", "Hukum Gresham", "Uang kertas", "Seigniorase", "Dua logam (bimetal)", "Cetak uang", "Taper", "Uang digital bank sentral", "Demonetisasi", "Independensi bank sentral", "Moneter", "Likuiditas", "Stablecoin", "Stablecoin algoritmik", "Kripto", "QRIS"]],
+  ["Uang", ["Uang", "Rupiah", "Dolar", "Inflasi", "Hiperinflasi", "Deflasi", "Bank sentral", "The Fed", "Suku bunga", "Uang fiat", "Standar emas", "Sanering", "Redenominasi", "Penurunan kadar koin", "Hukum Gresham", "Uang kertas", "Seigniorase", "Dua logam (bimetal)", "Cetak uang", "Taper", "Uang digital bank sentral", "Demonetisasi", "Independensi bank sentral", "Moneter", "Likuiditas", "Stablecoin", "Stablecoin algoritmik", "Kripto", "QRIS", "Lender of last resort", "Quantitative easing"]],
   ["Kurs", ["Kurs", "Devaluasi", "Kurs mengambang", "Mematok kurs", "Cadangan devisa", "Currency board", "Dolarisasi", "Dedolarisasi", "Mata uang cadangan", "SDR", "Kontrol modal", "Kurs ganda", "Pasar gelap valuta", "Carry trade", "Trilema", "Petrodolar"]],
   ["Bank dan krisis", ["Bank", "Rush", "Likuidasi", "Pailit", "Gagal bayar", "Obligasi rekap", "BLBI", "BPPN", "Krisis moneter", "Resesi", "Great Depression", "Bubble", "Kredit", "OJK", "LPS", "Himbara", "Ponzi", "Stagflasi", "Bank syariah", "Riba"]],
   ["Investasi", ["Investasi", "Modal", "Aset", "Risiko", "Asuransi", "Polis", "Obligasi", "Saham", "Bursa", "IPO", "Dividen", "Saham gorengan", "Reksa dana", "Spekulasi", "ETF", "Investasi nilai", "Margin keamanan", "Short selling", "Long-short", "Hedge fund", "Index fund", "Indeks saham", "Compound interest", "Leverage", "Kontrarian", "Diversifikasi", "Money market", "Reksa dana pasar uang", "Deposito", "Treasury bill", "Commercial paper", "Breaking the buck", "Kupon", "Jatuh tempo", "Yield", "Peringkat kredit", "Junk bond", "SBN ritel", "Derivatif", "Futures", "Options", "REIT dan DIRE", "Sukuk", "P2P lending", "Crowdfunding", "Unit link", "Dana pensiun", "Jaminan Hari Tua", "Trust fund", "Trustee"]],
   ["Private markets", ["Private markets", "Private equity", "Leveraged buyout", "Private credit", "GP dan LP", "Carried interest", "Skema 2 and 20", "Exit", "Venture capital", "Angel investor", "Pendanaan seed dan seri A", "Investor terakreditasi", "Startup", "Unicorn", "Valuasi", "Merger", "Akuisisi"]],
   ["Negara", ["Pajak", "PDB", "APBN", "Defisit", "Fiskal", "Subsidi", "Rasio pajak", "PPN", "Cukai", "Utang luar negeri", "IMF", "Bank Dunia", "BUMN", "Holding", "Sovereign wealth fund", "Privatisasi", "Nasionalisasi", "Proyek Strategis Nasional", "Omnibus", "Deregulasi", "Kontrol harga", "Rente", "KKN", "Kroni", "Konglomerat", "Taipan", "Penanaman modal asing", "HGU", "Tanam paksa", "Bendahara"]],
-  ["Perdagangan", ["Pasar", "Lelang", "Laba", "Biaya", "Tarif", "Embargo", "Sanksi", "Neraca dagang", "Ekspor dan impor", "Komoditas", "CPO", "LNG", "OPEC", "Hilirisasi", "Smelter", "Kontrak karya", "Bagi hasil", "Konsesi", "Monopoli", "Kartel", "Lisensi", "Kongsi dagang", "BRICS", "G20", "WTO"]],
-  ["Teori", ["Ekonomi", "Ekonomi politik", "Kelangkaan", "Opportunity cost", "Permintaan dan penawaran", "Merkantilisme", "Fisiokrat", "Keunggulan komparatif", "Surplus value", "Guna marginal", "Austrian School", "Keynesian", "Monetarisme", "Rational expectations", "Supply-side economics", "Kurva Laffer", "Behavioral economics", "Loss aversion", "MMT"]]
+  ["Perdagangan", ["Pasar", "Lelang", "Laba", "Biaya", "Tarif", "Embargo", "Sanksi", "Neraca dagang", "Ekspor dan impor", "Komoditas", "CPO", "LNG", "OPEC", "Hilirisasi", "Smelter", "Kontrak karya", "Bagi hasil", "Konsesi", "Monopoli", "Kartel", "Lisensi", "Kongsi dagang", "BRICS", "G20", "WTO", "Oligopoli"]],
+  ["Teori", ["Ekonomi", "Ekonomi politik", "Kelangkaan", "Opportunity cost", "Permintaan dan penawaran", "Merkantilisme", "Fisiokrat", "Keunggulan komparatif", "Surplus value", "Guna marginal", "Austrian School", "Keynesian", "Monetarisme", "Rational expectations", "Supply-side economics", "Kurva Laffer", "Behavioral economics", "Loss aversion", "MMT", "Elastisitas", "Equilibrium"]],
+  ["Sistem ekonomi", ["Sistem ekonomi", "Kapitalisme", "Sosialisme", "Komunisme", "Feodalisme", "Ekonomi komando", "Ekonomi campuran", "Negara kesejahteraan", "Kapitalisme negara"]],
+  ["Laporan keuangan", ["Income statement", "Balance sheet", "Cash flow", "Margin", "EPS", "P/E ratio", "PBV", "ROE", "Dividend yield"]],
+  ["Psikologi investor", ["Asset allocation", "DCA", "Rebalancing", "Drawdown", "FOMO", "Herd behavior", "Anchoring", "Overconfidence", "Pump and dump"]],
+  ["Pajak dan utang pribadi", ["PPh 21", "PTKP", "NPWP", "SPT", "Tarif progresif", "Pajak final", "Kartu kredit", "Paylater", "Bunga flat", "Bunga efektif", "SLIK", "Pinjol ilegal"]],
+  ["Fintech", ["Dompet digital", "Bank digital", "Blockchain", "AI generatif", "Otomasi"]],
+  ["Pembangunan dan iklim", ["PDB per kapita", "Pengangguran", "Sektor informal", "Rasio Gini", "Garis kemiskinan", "Bonus demografi", "Middle-income trap", "Kutukan sumber daya", "Produktivitas", "Eksternalitas", "Pajak karbon", "Perdagangan karbon", "ESG", "Greenwashing", "Stranded asset"]]
 ];
