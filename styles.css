@@ -2372,8 +2372,19 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 .mk.grp .mkf{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc-ink) 35%,transparent),0 0 0 7px color-mix(in srgb,var(--acc-ink) 14%,transparent),0 4px 12px rgb(0 0 0/.3)}
 .mk b{background:var(--grad);color:#04211d;box-shadow:0 2px 6px rgb(0 0 0/.3)}
 .mk:hover .mkf,.mk:focus-visible .mkf{transform:scale(1.08)}
-.mpop{max-height:300px;overflow:auto;padding-right:4px}
-.mpop .mplace:not(:first-child){margin-top:12px}
+/* popup peta: judul di luar area gulir, tombol tutup punya ruang sendiri */
+.leaflet-popup-content-wrapper{padding:0;overflow:hidden}
+.leaflet-popup-content{margin:0;width:auto!important;min-width:220px}
+.leaflet-container a.leaflet-popup-close-button{top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;font:400 20px/1 Inter,sans-serif;color:var(--muted);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.leaflet-container a.leaflet-popup-close-button:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.mpop{display:flex;flex-direction:column;max-height:min(52vh,360px)}
+.mpop .mphead{margin:0;padding:14px 46px 10px 16px;font:600 14px/1.3 Inter,sans-serif;color:var(--ink);border-bottom:1px solid var(--line)}
+.mpop .mphead span{display:block;margin-top:2px;font:400 12px/1.3 Inter,sans-serif;color:var(--muted)}
+.mpop .mpscroll{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 14px;scrollbar-width:thin}
+.mpop .mplace{margin:12px 0 4px;font-size:12.5px;color:var(--muted)}
+.mpop ul li:first-child button{border-top:0}
+.mpop .mplace+ul li:first-child button{border-top:1px solid var(--line)}
+.mpop button{padding:9px 0}
 .leaflet-container{font-family:Inter,system-ui,sans-serif}
 @media(max-width:700px){
   .mapreg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:16px calc(-1*var(--gut,20px)) 12px;padding:2px var(--gut,20px)}

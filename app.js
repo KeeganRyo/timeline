@@ -1856,7 +1856,9 @@
   const popHtml = list => {
     const byPlace = new Map();
     for (const it of list) { const k = it.place[2] || ""; if (!byPlace.has(k)) byPlace.set(k, []); byPlace.get(k).push(it); }
-    return `<div class="mpop">${[...byPlace].map(([pl, xs]) => `<p class="mplace">${esc(pl)}</p><ul>${xs.sort((a, b) => a.t - b.t).map(x => `<li><button type="button" data-goto="${x.id}"><span>${esc(fmtWhen(x))}</span><b>${esc(x.title)}</b></button></li>`).join("")}</ul>`).join("")}</div>`;
+    const places = [...byPlace];
+    const head = places.length === 1 ? esc(places[0][0]) : `${places.length} tempat`;
+    return `<div class="mpop"><p class="mphead">${head}<span>${list.length} kejadian</span></p><div class="mpscroll">${places.map(([pl, xs]) => `${places.length > 1 ? `<p class="mplace">${esc(pl)}</p>` : ""}<ul>${xs.sort((a, b) => a.t - b.t).map(x => `<li><button type="button" data-goto="${x.id}"><span>${esc(fmtWhen(x))}</span><b>${esc(x.title)}</b></button></li>`).join("")}</ul>`).join("")}</div></div>`;
   };
   // gabungkan penanda yang berdekatan di layar, dihitung ulang setiap kali zoom berubah
   const cluster = () => {
@@ -1880,7 +1882,7 @@
       const m = L.marker(ll, { icon, title: multi ? `${c.n} kejadian di ${c.groups.length} tempat` : items.map(x => x.title).join(", "), keyboard: true, riseOnHover: true });
       if (multi && z < map.getMaxZoom() - 1) {
         m.on("click", () => { sfx("tap"); map.flyToBounds(L.latLngBounds(c.groups.map(g => g.ll)), { padding: [60, 60], maxZoom: Math.min(map.getMaxZoom(), z + 4), duration: reduceMotion() ? 0 : .5 }); });
-      } else m.bindPopup(popHtml(items), { maxWidth: 300, maxHeight: 320, autoPanPadding: [20, 20] });
+      } else m.bindPopup(popHtml(items), { maxWidth: 300, minWidth: 220, autoPanPaddingTopLeft: [60, 16], autoPanPaddingBottomRight: [16, 16] });
       m.addTo(layer);
     }
   };
