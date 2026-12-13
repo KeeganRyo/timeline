@@ -1238,7 +1238,8 @@
       xp: Math.max(0, +L1.xp || 0),
       days: isObj(L1.days) ? L1.days : {},
       streak: isObj(L1.streak) ? { n: Math.max(0, +L1.streak.n || 0), last: String(L1.streak.last || "") } : { n: 0, last: "" },
-      miss: Array.isArray(L1.miss) ? L1.miss.filter(m => typeof m === "string") : []
+      miss: Array.isArray(L1.miss) ? L1.miss.filter(m => typeof m === "string") : [],
+      last: typeof L1.last === "string" ? L1.last : ""
     };
     const saveL = () => { store.set("learn", L); renderHomeNext(); };
     const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -1247,22 +1248,36 @@
     const GOAL = LE.goal || 20;
     const leT = new Map(items.filter(it => it.kind === "event").map(it => [it.title, it]));
     const evT = t => leT.get(t);
+    // bab per topik; unit yang tidak masuk bab mana pun dikumpulkan di bab terakhir
+    const CH = (LE.chapters || []).map(c => ({ ...c, units: c.units.filter(id => LE.units.some(u => u.id === id)) })).filter(c => c.units.length);
+    const loose = LE.units.filter(u => !CH.some(c => c.units.includes(u.id))).map(u => u.id);
+    if (loose.length || !CH.length) CH.push({ id: "bx", title: "More", icon: "book-open", after: [], desc: "", units: loose });
+    const chOf = Object.fromEntries(CH.flatMap((c, i) => c.units.map(id => [id, i])));
     // semua titik di jalur, berurutan: pelajaran lalu ulangan unit
     const nodes = [];
     LE.units.forEach((u, ui) => {
-      u.lessons.forEach((l, li) => nodes.push({ kind: "lesson", id: l.id, u, ui, l, li, icon: l.icon, title: l.title }));
-      nodes.push({ kind: "review", id: u.id + "-r", u, ui, icon: "trophy", title: `Ulangan unit ${ui + 1}` });
+      const ch = chOf[u.id];
+      u.lessons.forEach((l, li) => nodes.push({ kind: "lesson", id: l.id, u, ui, ch, l, li, icon: l.icon, title: l.title }));
+      nodes.push({ kind: "review", id: u.id + "-r", u, ui, ch, icon: "trophy", title: `Ulangan unit ${ui + 1}` });
     });
-    const curIdx = () => { const i = nodes.findIndex(n => !L.done[n.id]); return i < 0 ? nodes.length : i; };
+    // tiap bab terbuka; di dalam bab, titik terbuka satu per satu
+    const chHead = c => nodes.find(n => n.ch === c && !L.done[n.id]) || null;
+    const chDone = c => { const ns = nodes.filter(n => n.ch === c && n.kind === "lesson"); return [ns.filter(n => L.done[n.id]).length, ns.length]; };
+    const chFinished = c => !chHead(c);
+    // titik berikutnya: lanjutkan bab yang terakhir dikerjakan, kalau sudah habis ikuti urutan yang disarankan
+    const nextNode = () => {
+      const lc = nodes.find(n => n.id === L.last)?.ch;
+      return (lc != null && chHead(lc)) || nodes.find(n => !L.done[n.id]) || null;
+    };
     // kartu "lanjutkan belajar" di beranda
     const renderHomeNext = () => {
       const el = $("#hnext"); if (!el) return;
       const lessons = nodes.filter(n => n.kind === "lesson"), doneN = lessons.filter(n => L.done[n.id]).length;
-      const cur = lessons.find(n => !L.done[n.id]);
+      const cur = nextNode();
       const pct = Math.round(doneN / Math.max(1, lessons.length) * 100);
-      const why = cur && LE.meta && LE.meta[cur.id] ? LE.meta[cur.id].why : "";
+      const why = !cur ? "" : cur.kind === "review" ? "Campuran soal dari semua pelajaran di unit ini, supaya yang tadi dipelajari benar-benar nempel." : LE.meta && LE.meta[cur.id] ? LE.meta[cur.id].why : "";
       el.innerHTML = cur
-        ? `<span class="hnl">${IC(cur.u.icon)}${doneN ? "Continue learning" : "Start here"} · Unit ${cur.ui + 1}</span>
+        ? `<span class="hnl">${IC(cur.u.icon)}${doneN ? "Continue learning" : "Start here"} · ${esc(CH[cur.ch].title)}</span>
           <b class="hnt">${esc(cur.title)}</b>
           ${why ? `<span class="hnw">${esc(why)}</span>` : ""}
           <span class="hnbar" aria-hidden="true"><i style="width:${Math.max(pct, 2)}%"></i></span>
@@ -1271,6 +1286,8 @@
       el.setAttribute("aria-label", cur ? `${doneN ? "Lanjutkan" : "Mulai"} pelajaran: ${cur.title}` : "Semua pelajaran selesai, buka latihan");
     };
     renderHomeNext();
+    // dari kartu beranda langsung ke titik berikutnya di jalur
+    $("#hnext")?.addEventListener("click", () => setTimeout(() => $("#lpath .le-start")?.closest("li")?.scrollIntoView({ block: "center" }), 80));
     const stepKey = (l, i) => `${l.id}:${i}`;
     const findStep = k => {
       if (k.startsWith("when:")) return { t: "when", event: k.slice(5), key: k };
@@ -1298,7 +1315,7 @@
     const renderSide = () => {
       const today = L.days[dayKey()] || 0, pct = Math.min(100, Math.round(today / GOAL * 100));
       const doneN = nodes.filter(n => L.done[n.id]).length, all = nodes.length;
-      const cur = nodes[Math.min(curIdx(), all - 1)];
+      const cur = nextNode();
       const missN = L.miss.filter(findStep).length;
       $("#lside").innerHTML = `
         <div class="le-stats">
@@ -1320,30 +1337,51 @@
     };
 
     const renderPath = () => {
-      const ci = curIdx();
+      const nx = nextNode();
       let k = 0;
-      $("#lpath").innerHTML = LE.units.map((u, ui) => {
+      const unit = (u, ui) => {
         const uNodes = nodes.filter(n => n.ui === ui);
         const uDone = uNodes.filter(n => L.done[n.id]).length;
+        const head = chHead(uNodes[0].ch);
         return `<section class="le-unit" aria-labelledby="leu-${ui}">
           <header class="le-uhead">
             <div><p class="le-uno">Unit ${ui + 1} · ${uDone}/${uNodes.length}${u.level ? `<span class="le-lvl lv${u.level}">${["", "Pemula", "Menengah", "Lanjutan"][u.level]}</span>` : ""}</p><h3 id="leu-${ui}">${esc(u.title)}</h3><p class="le-udesc">${esc(u.desc)}</p></div>
             <span class="le-uic">${IC(u.icon)}</span>
           </header>
           <ol class="le-nodes">${uNodes.map(n => {
-            const gi = nodes.indexOf(n), state = L.done[n.id] ? "done" : gi === ci ? "cur" : gi < ci ? "done" : "lock";
+            const state = L.done[n.id] ? "done" : n === head ? "cur" : "lock";
             const off = [0, -1, -1.6, -1, 0, 1, 1.6, 1][k++ % 8];
             const lab = n.kind === "review" ? "Ulangan unit" : `Pelajaran ${n.li + 1}`;
             const open = sel === n.id;
             return `<li class="le-nwrap${open ? " open" : ""}" style="--off:${off}">
-              ${state === "cur" && !open ? `<span class="le-start" aria-hidden="true">Mulai</span>` : ""}
+              ${n === nx && !open ? `<span class="le-start" aria-hidden="true">Mulai</span>` : ""}
               <button type="button" class="le-node ${state}${n.kind === "review" ? " rev" : ""}" data-node="${n.id}" aria-expanded="${open}" aria-label="${esc(`${lab}: ${n.title}${state === "lock" ? ", terkunci" : state === "done" ? ", selesai" : ""}`)}">${IC(state === "lock" ? "lock" : state === "done" && n.kind !== "review" ? "check" : n.icon)}</button>
             </li>${open ? `<li class="le-popli" style="--ax:${off * (matchMedia("(max-width: 900px)").matches ? 40 : 58)}px"><div class="le-pop ${state}" role="group">
                 <p class="le-plab">${esc(lab)}</p><b>${esc(n.title)}</b>
-                <p>${state === "lock" ? "Selesaikan dulu titik sebelumnya untuk membuka ini." : n.kind === "review" ? "Campuran soal dari semua pelajaran di unit ini." : META[n.id] ? `${esc(META[n.id].goal)} ${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.` : `${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.`}</p>
+                <p>${state === "lock" ? "Selesaikan dulu titik sebelumnya di bab ini untuk membuka ini." : n.kind === "review" ? "Campuran soal dari semua pelajaran di unit ini." : META[n.id] ? `${esc(META[n.id].goal)} ${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.` : `${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.`}</p>
                 ${state === "lock" ? "" : `<button type="button" class="pill ${state === "done" ? "light" : "flame"} sm" data-le="start" data-id="${n.id}">${state === "done" ? `${IC("rotate-ccw")}Ulangi +5 XP` : `${IC("play")}Mulai +${n.kind === "review" ? 20 : 10} XP`}</button>`}
               </div></li>` : ""}`;
           }).join("")}</ol>
+        </section>`;
+      };
+      const nav = CH.length > 1 ? `<nav class="le-chnav" aria-label="Bab">${CH.map((c, i) => {
+        const [d, t] = chDone(i);
+        return `<a href="#bab-${c.id}" class="le-chip${d === t ? " fin" : ""}${nx && nx.ch === i ? " on" : ""}" data-ch="${c.id}">${IC(d === t ? "check" : c.icon)}<span><b>${i + 1}. ${esc(c.title)}</b><em>${d}/${t}</em></span></a>`;
+      }).join("")}</nav>` : "";
+      $("#lpath").innerHTML = nav + CH.map((c, ci) => {
+        const [d, t] = chDone(ci);
+        const need = (c.after || []).map(id => CH.findIndex(x => x.id === id)).filter(i => i >= 0 && !chFinished(i));
+        const lv = [...new Set(c.units.map(id => LE.units.find(u => u.id === id)?.level).filter(Boolean))].sort();
+        return `<section class="le-ch" id="bab-${c.id}" aria-labelledby="lch-${c.id}">
+          <header class="le-chead">
+            <p class="le-chno">${IC(c.icon)}Chapter ${ci + 1} · ${c.units.length} unit · ${d}/${t} pelajaran</p>
+            <h3 class="le-cht" id="lch-${c.id}" tabindex="-1">${esc(c.title)}</h3>
+            ${c.desc ? `<p class="le-chd">${esc(c.desc)}</p>` : ""}
+            <span class="le-chbar" aria-hidden="true"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></span>
+            ${lv.length ? `<p class="le-chlv">${lv.map(l => `<span class="le-lvl lv${l}">${["", "Pemula", "Menengah", "Lanjutan"][l]}</span>`).join("")}</p>` : ""}
+            ${need.length && d === 0 ? `<p class="le-chafter">${IC("route")}<span>Paling enak setelah ${need.map(i => `<a href="#bab-${CH[i].id}" data-ch="${CH[i].id}">${esc(CH[i].title)}</a>`).join(" dan ")}. Tetap boleh mulai dari sini; istilah yang belum kamu kenal bisa diketuk untuk penjelasannya.</span></p>` : ""}
+          </header>
+          ${c.units.map(id => { const ui = LE.units.findIndex(u => u.id === id); return unit(LE.units[ui], ui); }).join("")}
         </section>`;
       }).join("");
     };
@@ -1506,6 +1544,7 @@
       const gain = S.xp + (perfect && S.asked ? 5 : 0);
       L.xp += gain; L.days[dayKey()] = (L.days[dayKey()] || 0) + gain;
       if (L.streak.last !== dayKey()) { L.streak.n = L.streak.last === yesterday() ? L.streak.n + 1 : 1; L.streak.last = dayKey(); }
+      if (S.kind !== "practice") L.last = S.id;
       if (S.kind !== "practice") L.done[S.id] = { at: dayKey(), best: Math.max(L.done[S.id]?.best || 0, S.asked ? Math.round((S.asked - S.mistakes) / S.asked * 100) : 100) };
       saveL();
       const acc = S.asked ? Math.max(0, Math.round((S.asked - S.mistakes) / S.asked * 100)) : 100;
@@ -1573,6 +1612,8 @@
       const a = ev.target.closest("[data-le]");
       if (a && a.dataset.le === "start") { const n = nodes.find(x => x.id === a.dataset.id); sel = null; return start(n.kind, n.id); }
       if (a && a.dataset.le === "practice") return start("practice");
+      const c = ev.target.closest("[data-ch]");
+      if (c) { ev.preventDefault(); const t = document.getElementById("bab-" + c.dataset.ch); if (t) { t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); t.querySelector(".le-cht")?.focus({ preventScroll: true }); } return; }
       const b = ev.target.closest("[data-node]");
       if (b) { sel = sel === b.dataset.node ? null : b.dataset.node; renderPath(); $(`[data-node="${b.dataset.node}"]`)?.focus(); return; }
       if (sel && !ev.target.closest(".le-pop")) { sel = null; renderPath(); }

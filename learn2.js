@@ -882,6 +882,28 @@ window.LEARN_LEVEL = {
   u29: 2, u30: 2, u18: 2, u19: 2, u13: 2, u20: 2, u21: 2, u6: 2, u31: 2, u7: 2, u8: 2, u9: 2, u24: 2, u11: 2, u27: 2, u28: 2,
   u22: 3, u14: 3, u12: 3
 };
+// bab: kelompok unit per topik. "after" = bab yang sebaiknya selesai dulu (saran, bukan kunci).
+// Urutan di dalam bab disusun supaya tiap unit hanya memakai konsep yang sudah dibahas sebelumnya.
+window.LEARN_CHAPTERS = [
+  { id: "b1", title: "Foundations", icon: "sprout", after: [],
+    desc: "Bahasa dasar ekonomi: kelangkaan, harga, siapa yang memutuskan, uang, bank, dan inflasi. Semua bab lain memakai konsep dari sini.",
+    units: ["u0", "u15", "u16", "u1", "u2", "u3"] },
+  { id: "b2", title: "Your Money", icon: "wallet", after: ["b1"],
+    desc: "Yang langsung kepakai: dana darurat, jebakan utang, dompet digital dan kripto, lalu pajak dari gajimu.",
+    units: ["u10", "u25", "u26", "u23"] },
+  { id: "b3", title: "Investing", icon: "trending-up", after: ["b1", "b2"],
+    desc: "Dari saham pertama sampai private equity: jenis aset, risiko, psikologi, membaca laporan keuangan, lalu dunia investor besar.",
+    units: ["u5", "u13", "u20", "u21", "u19", "u14", "u12"] },
+  { id: "b4", title: "How the Economy Works", icon: "globe", after: ["b1"],
+    desc: "Dari satu toko ke satu negara: mikroekonomi, cara mengukur ekonomi, rupiah, perdagangan, APBN, lalu makroekonomi yang menyatukan semuanya.",
+    units: ["u29", "u17", "u4", "u18", "u6", "u30"] },
+  { id: "b5", title: "Crises & Policy", icon: "siren", after: ["b3", "b4"],
+    desc: "Saat ekonomi goyah dan negara turun tangan: sistem pajak, gagal bayar, tiga krisis besar, dan bank sentral dari dekat.",
+    units: ["u31", "u8", "u7", "u22"] },
+  { id: "b6", title: "Big Questions", icon: "lightbulb", after: ["b4"],
+    desc: "Pertanyaan yang belum selesai diperdebatkan: kekayaan alam, iklim, ketimpangan, AI, dan mazhab-mazhab pemikiran ekonomi.",
+    units: ["u9", "u24", "u27", "u28", "u11"] }
+];
 
 // ---------------------------------------------------------------- merge ke LEARN
 (function () {
@@ -894,7 +916,9 @@ window.LEARN_LEVEL = {
     }
     if (!L.units.some(x => x.id === u.id)) L.units.push(u);
   }
-  const ord = ["u0", "u15", "u29", "u16", "u1", "u2", "u3", "u17", "u30", "u4", "u18", "u5", "u19", "u13", "u20", "u21", "u6", "u23", "u31", "u7", "u8", "u22", "u9", "u24", "u10", "u25", "u26", "u14", "u12", "u11", "u27", "u28"];
+  // enam bab per topik; urutan unit di dalam bab mengikuti prasyarat, bab boleh dibuka dalam urutan apa pun
+  L.chapters = window.LEARN_CHAPTERS || [];
+  const ord = L.chapters.flatMap(c => c.units);
   for (const [id, w] of Object.entries(window.LEARN_WHY || {})) (L.meta[id] = L.meta[id] || {}).why = w;
   for (const u of L.units) if (window.LEARN_LEVEL && window.LEARN_LEVEL[u.id]) u.level = window.LEARN_LEVEL[u.id];
   const by = Object.fromEntries(L.units.map(u => [u.id, u]));
