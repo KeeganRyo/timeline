@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Random Timeline</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4VLXWLQZe97jeo4YAlZg8jh3+PbRfmeFJkxaVEM9ClU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4VLXWLQZe97jeo4YAlZg8jh3+PbRfmeFJkxaVEM9ClU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem("tl.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#06060a":"#eef0f6";})()</script>
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=65">
+<link rel="stylesheet" href="styles.css?v=66">
 </head>
 <body>
 
@@ -381,8 +381,9 @@
   <div class="wrap">
     <h2 class="sec" id="map-h"><span class="sic"><i data-ic="map"></i></span>Map</h2>
     <p class="intro" id="mapnote"></p>
+    <div class="mapreg" id="mapreg" role="group" aria-label="Lompat ke wilayah"></div>
     <div class="map" id="map" role="region" aria-label="Peta lokasi kejadian"></div>
-    <p class="hint">Klik penanda untuk melihat kejadian di tempat itu. Lokasi yang ditulis Claude masih draf.</p>
+    <p class="hint">Ketuk penanda berangka untuk memperbesar, ketuk foto untuk melihat kejadiannya. Geser dengan satu jari, perbesar dengan dua jari. Lokasi yang ditulis Claude masih draf.</p>
   </div>
 </section>
 
@@ -467,29 +468,29 @@
   </div>
 </footer>
 
-<script src="icons.js?v=65"></script>
-<script src="sound.js?v=65"></script>
-<script src="data.js?v=65"></script>
-<script src="learn.js?v=65"></script>
-<script src="learn2.js?v=65"></script>
-<script src="explain.js?v=65"></script>
-<script src="names.js?v=65"></script>
-<script src="quotes.js?v=65"></script>
-<script src="images/manifest.js?v=65"></script>
-<script src="notion-data.js?v=65"></script>
+<script src="icons.js?v=66"></script>
+<script src="sound.js?v=66"></script>
+<script src="data.js?v=66"></script>
+<script src="learn.js?v=66"></script>
+<script src="learn2.js?v=66"></script>
+<script src="explain.js?v=66"></script>
+<script src="names.js?v=66"></script>
+<script src="quotes.js?v=66"></script>
+<script src="images/manifest.js?v=66"></script>
+<script src="notion-data.js?v=66"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="series.js?v=65"></script>
-<script src="rhymes.js?v=65"></script>
-<script src="app.js?v=65"></script>
-<script src="games.js?v=65"></script>
-<script src="charts.js?v=65"></script>
-<script src="schools.js?v=65"></script>
-<script src="markets.js?v=65"></script>
-<script src="systems.js?v=65"></script>
-<script src="buyout.js?v=65"></script>
-<script src="savings.js?v=65"></script>
-<script src="loans.js?v=65"></script>
-<script src="tax.js?v=65"></script>
-<script src="sw-register.js?v=65"></script>
+<script src="series.js?v=66"></script>
+<script src="rhymes.js?v=66"></script>
+<script src="app.js?v=66"></script>
+<script src="games.js?v=66"></script>
+<script src="charts.js?v=66"></script>
+<script src="schools.js?v=66"></script>
+<script src="markets.js?v=66"></script>
+<script src="systems.js?v=66"></script>
+<script src="buyout.js?v=66"></script>
+<script src="savings.js?v=66"></script>
+<script src="loans.js?v=66"></script>
+<script src="tax.js?v=66"></script>
+<script src="sw-register.js?v=66"></script>
 </body>
 </html>

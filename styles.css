@@ -2361,3 +2361,23 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
   .gct>span{font-size:14px}
   .gcb{grid-column:2;justify-self:start;margin-top:8px}
 }
+
+/* peta: wilayah cepat, penanda berkelompok */
+.mapreg{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
+.mapreg .chip{min-height:38px}
+.map{margin-top:0}
+.mkf{width:var(--mk,44px);height:var(--mk,44px)}
+.map.far .mkf{transform:scale(.82)}
+.map.far .mk b{transform:translate(-4px,4px) scale(.92)}
+.mk.grp .mkf{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc-ink) 35%,transparent),0 0 0 7px color-mix(in srgb,var(--acc-ink) 14%,transparent),0 4px 12px rgb(0 0 0/.3)}
+.mk b{background:var(--grad);color:#04211d;box-shadow:0 2px 6px rgb(0 0 0/.3)}
+.mk:hover .mkf,.mk:focus-visible .mkf{transform:scale(1.08)}
+.mpop{max-height:300px;overflow:auto;padding-right:4px}
+.mpop .mplace:not(:first-child){margin-top:12px}
+.leaflet-container{font-family:Inter,system-ui,sans-serif}
+@media(max-width:700px){
+  .mapreg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:16px calc(-1*var(--gut,20px)) 12px;padding:2px var(--gut,20px)}
+  .mapreg::-webkit-scrollbar{display:none}
+  .mapreg .chip{flex:none}
+  .map{height:min(64vh,520px)}
+}

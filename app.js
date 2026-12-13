@@ -1840,47 +1840,81 @@
 
   // ---- map (Leaflet, loaded only when the section comes near)
   const mapEl = $("#map");
-  let map = null, layer = null, lastKey = "";
+  let map = null, layer = null, lastKey = "", groups = [], fitAll = null;
+  const REGIONS = [["dunia", "Dunia", null], ["indonesia", "Indonesia", [[-11, 94], [6, 141]]], ["asia", "Asia", [[-10, 60], [50, 146]]], ["eropa", "Eropa", [[35, -11], [60, 40]]], ["amerika", "Amerika", [[-38, -122], [52, -62]]], ["afrika", "Afrika & Timur Tengah", [[-35, -18], [38, 60]]]];
+  const regEl = $("#mapreg");
+  if (regEl) {
+    regEl.innerHTML = REGIONS.map(([k, l]) => `<button type="button" class="chip" data-mreg="${k}" aria-pressed="${k === "dunia"}">${esc(l)}</button>`).join("");
+    regEl.addEventListener("click", ev => {
+      const b = ev.target.closest("[data-mreg]"); if (!b || !map) return;
+      const r = REGIONS.find(x => x[0] === b.dataset.mreg);
+      for (const x of regEl.querySelectorAll("[data-mreg]")) x.setAttribute("aria-pressed", x === b);
+      if (r[2]) map.flyToBounds(r[2], { padding: [16, 16], duration: reduceMotion() ? 0 : .6 }); else if (fitAll) fitAll();
+      sfx("tap");
+    });
+  }
+  const popHtml = list => {
+    const byPlace = new Map();
+    for (const it of list) { const k = it.place[2] || ""; if (!byPlace.has(k)) byPlace.set(k, []); byPlace.get(k).push(it); }
+    return `<div class="mpop">${[...byPlace].map(([pl, xs]) => `<p class="mplace">${esc(pl)}</p><ul>${xs.sort((a, b) => a.t - b.t).map(x => `<li><button type="button" data-goto="${x.id}"><span>${esc(fmtWhen(x))}</span><b>${esc(x.title)}</b></button></li>`).join("")}</ul>`).join("")}</div>`;
+  };
+  // gabungkan penanda yang berdekatan di layar, dihitung ulang setiap kali zoom berubah
+  const cluster = () => {
+    if (!map) return;
+    layer.clearLayers();
+    const z = map.getZoom(), R = z < 3 ? 46 : 54, out = [];
+    for (const g of [...groups].sort((a, b) => b.items.length - a.items.length)) {
+      const p = map.project(g.ll, z);
+      const c = out.find(c => c.p.distanceTo(p) < R);
+      if (c) { c.groups.push(g); c.n += g.items.length; } else out.push({ p, groups: [g], n: g.items.length });
+    }
+    for (const c of out) {
+      const items = c.groups.flatMap(g => g.items).sort((a, b) => a.t - b.t);
+      const it = items.find(x => x.photo) || items[0], ph = it.photo, multi = c.groups.length > 1;
+      const ll = multi ? map.unproject(L.point(c.groups.reduce((s, g) => s + map.project(g.ll, z).x, 0) / c.groups.length, c.groups.reduce((s, g) => s + map.project(g.ll, z).y, 0) / c.groups.length), z) : c.groups[0].ll;
+      const size = c.n >= 20 ? 54 : c.n >= 5 ? 48 : 42;
+      const icon = L.divIcon({
+        className: "mk" + (multi ? " grp" : ""), iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2 + 2],
+        html: `<span class="mkf cat-${esc(it.field)}" style="--mk:${size}px">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(it.face))}</span>${c.n > 1 ? `<b>${c.n}</b>` : ""}`
+      });
+      const m = L.marker(ll, { icon, title: multi ? `${c.n} kejadian di ${c.groups.length} tempat` : items.map(x => x.title).join(", "), keyboard: true, riseOnHover: true });
+      if (multi && z < map.getMaxZoom() - 1) {
+        m.on("click", () => { sfx("tap"); map.flyToBounds(L.latLngBounds(c.groups.map(g => g.ll)), { padding: [60, 60], maxZoom: Math.min(map.getMaxZoom(), z + 4), duration: reduceMotion() ? 0 : .5 }); });
+      } else m.bindPopup(popHtml(items), { maxWidth: 300, maxHeight: 320, autoPanPadding: [20, 20] });
+      m.addTo(layer);
+    }
+  };
   const drawMap = () => {
     if (!map) return;
     const list = shownItems().filter(it => it.place);
     const all = shownItems();
-    $("#mapnote").textContent = `${list.length} dari ${all.length} kejadian yang tampil punya lokasi. Peta mengikuti filter di Timeline.`;
-    const groups = new Map();
+    $("#mapnote").textContent = `${list.length} dari ${all.length} kejadian yang tampil punya lokasi. Peta mengikuti filter di Timeline. Angka di penanda adalah jumlah kejadian; ketuk untuk memperbesar.`;
+    const gm = new Map();
     for (const it of list) {
       const k = it.place[0].toFixed(2) + "," + it.place[1].toFixed(2);
-      if (!groups.has(k)) groups.set(k, []);
-      groups.get(k).push(it);
+      if (!gm.has(k)) gm.set(k, { ll: L.latLng(it.place[0], it.place[1]), items: [] });
+      gm.get(k).items.push(it);
     }
-    layer.clearLayers();
-    for (const [, g] of groups) {
-      g.sort((a, b) => a.t - b.t);
-      const it = g[0], ph = it.photo;
-      const icon = L.divIcon({
-        className: "mk", iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -20],
-        html: `<span class="mkf cat-${esc(it.field)}">${ph ? `<img src="${esc(ph.src)}" alt="">` : esc(initials(it.face))}</span>${g.length > 1 ? `<b>${g.length}</b>` : ""}`
-      });
-      L.marker([it.place[0], it.place[1]], { icon, title: g.map(x => x.title).join(", "), keyboard: true })
-        .bindPopup(`<div class="mpop"><p class="mplace">${esc(it.place[2])}</p><ul>${g.map(x => `<li><button type="button" data-goto="${x.id}"><span>${esc(fmtWhen(x))}</span><b>${esc(x.title)}</b></button></li>`).join("")}</ul></div>`, { maxWidth: 280 })
-        .addTo(layer);
-    }
-    const key = [...groups.keys()].join("|");
-    if (key !== lastKey && list.length) {
-      lastKey = key;
-      map.fitBounds(L.latLngBounds(list.map(it => [it.place[0], it.place[1]])), { padding: [40, 40], maxZoom: 6 });
-    }
+    groups = [...gm.values()];
+    const key = [...gm.keys()].join("|");
+    fitAll = () => list.length && map.flyToBounds(L.latLngBounds(list.map(it => [it.place[0], it.place[1]])), { padding: [24, 24], maxZoom: 5, duration: reduceMotion() ? 0 : .6 });
+    if (key !== lastKey && list.length) { lastKey = key; map.fitBounds(L.latLngBounds(list.map(it => [it.place[0], it.place[1]])), { padding: [24, 24], maxZoom: 5 }); }
+    cluster();
   };
+  // zoom terkecil: dunia selalu memenuhi kotak peta, tidak ada ruang kosong
+  const fitMin = () => { if (!map) return; const s = map.getSize(); const z = Math.max(1, Math.log2(Math.max(s.x, s.y * 1.25) / 256)); map.setMinZoom(Math.ceil(z * 4) / 4); };
   const initMap = () => {
     if (map || !window.L) return;
-    map = L.map(mapEl, { scrollWheelZoom: false, worldCopyJump: true, zoomSnap: 0.5 }).setView([10, 60], 2);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    map = L.map(mapEl, { scrollWheelZoom: false, worldCopyJump: true, zoomSnap: 0.25, zoomDelta: 1, maxBounds: [[-75, -220], [85, 220]], maxBoundsViscosity: .8 }).setView([10, 60], 2);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18, crossOrigin: false,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
     }).addTo(map);
     layer = L.layerGroup().addTo(map);
-    const zoomCls = () => mapEl.classList.toggle("far", map.getZoom() < 4);
-    map.on("zoomend", zoomCls);
-    drawMap(); zoomCls();
+    const zoomCls = () => mapEl.classList.toggle("far", map.getZoom() < 3.5);
+    map.on("zoomend", () => { zoomCls(); cluster(); });
+    fitMin(); drawMap(); zoomCls();
+    new ResizeObserver(() => { map.invalidateSize(); fitMin(); }).observe(mapEl);
   };
   hooks.push(drawMap);
   addEventListener("tl:pane", e => { if (e.detail === "peta" && map) requestAnimationFrame(() => map.invalidateSize()); });
