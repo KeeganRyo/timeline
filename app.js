@@ -330,6 +330,14 @@
     showPane(id, { push: true });
   });
   // tinggi bar atas dipakai elemen lengket di bawahnya
+  // di HP tab utama melayang di bawah layar. iOS Safari salah menaruh elemen fixed yang ada di dalam
+  // header sticky (ikut tergeser saat scroll), jadi di HP navnya dipindah keluar dari header.
+  const tbAct = topbar.querySelector(".tbact"), mqTab = matchMedia("(max-width: 900px)");
+  const placeTab = () => {
+    if (mqTab.matches) { if (tabbar.parentNode !== document.body) topbar.after(tabbar); }
+    else if (tabbar.parentNode !== tbAct.parentNode) tbAct.before(tabbar);
+  };
+  mqTab.addEventListener?.("change", placeTab); placeTab();
   const setNavH = () => document.documentElement.style.setProperty("--navh", topbar.offsetHeight + "px");
   new ResizeObserver(setNavH).observe(topbar); setNavH();
 
