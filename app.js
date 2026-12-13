@@ -273,7 +273,7 @@
   const TABS = [
     { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["kutipan-hari-ini"]] },
     { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["investasi", "Investments"], ["mazhab", "Schools"], ["sistem", "Systems"], ["kuis", "Quiz"]] },
-    { id: "jelajah", label: "Timeline", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["koleksi", "Collections"], ["peta", "Map"]] },
+    { id: "jelajah", label: "Timeline", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["rima", "Rhymes"], ["koleksi", "Collections"], ["peta", "Map"]] },
     { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["pinjam", "Loans"], ["pajak", "Tax"], ["buyout", "Buyout"]] },
     { id: "tokoh", label: "People", ic: "users", panes: [["kutipan", "Quotes"], ["guru", "Mentors"], ["silsilah", "Family Trees"], ["rentang", "Lifespans"]] },
     { id: "simpan", label: "Saved", ic: "bookmark", hide: true, panes: [["simpan"]] }
@@ -552,6 +552,14 @@
     ? `<ul class="facts">${it.facts.map(f => `<li>${u ? gloss(f, u) : esc(f)}</li>`).join("")}</ul>`
     : it.kind === "died" ? "" : `<p class="empty">Belum ada catatan.</p>`;
   const linkLi = (l, dir) => `<li><button type="button" data-goto="${l.it.id}"><span class="ldir">${dir}</span><b>${esc(l.it.title)}</b><em>${esc(fmtWhen(l.it))}</em></button>${l.why ? `<p>${esc(l.why)}</p>` : ""}</li>`;
+  // pola History Rhymes yang memuat sebuah kejadian (judul -> daftar pola)
+  const RHY = (window.RHYMES && window.RHYMES.patterns) || [];
+  const rhyOf = new Map();
+  for (const p of RHY) for (const [t, n] of p.events) { if (!rhyOf.has(t)) rhyOf.set(t, []); rhyOf.get(t).push({ p, n }); }
+  const rhymeHtml = it => {
+    const hit = it.kind === "event" ? rhyOf.get(it.title) : null; if (!hit) return "";
+    return `<div class="rhy"><h5>${IC("repeat-2")}History rhymes</h5>${hit.map(({ p, n }) => `<p>${esc(n)}</p><button type="button" class="rhylink" data-rima="${esc(p.id)}">${IC(p.icon)}<span>Pola: <b>${esc(p.title)}</b> · ${p.events.length} kejadian</span>${IC("arrow-right")}</button>`).join("")}</div>`;
+  };
   // rantai sebab-akibat: semua pemicu (ke belakang) dan akibat (ke depan) sebuah kejadian.
   // Kalau terlalu panjang untuk diputar, kedalamannya dikurangi sampai muat.
   const CHAIN_MAX = 30;
@@ -604,7 +612,7 @@
         <h4>${esc(it.title)}</h4>
         ${it.aka ? `<p class="sub">${esc(it.aka)}</p>` : ""}
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
-        ${simpleHtml(it, u)}<div class="more">${factsHtml(it, u)}${ctxHtml(it, u)}${it.facts.length > 1 || it.context ? `<button class="morebtn" type="button" aria-expanded="false" data-label="${esc(moreLabel(it))}">${esc(moreLabel(it))}</button>` : ""}${whoHtml(it)}${linksHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${actsHtml(it)}${tagsHtml(it)}</div>
+        ${simpleHtml(it, u)}<div class="more">${factsHtml(it, u)}${ctxHtml(it, u)}${it.facts.length > 1 || it.context ? `<button class="morebtn" type="button" aria-expanded="false" data-label="${esc(moreLabel(it))}">${esc(moreLabel(it))}</button>` : ""}${whoHtml(it)}${linksHtml(it)}${rhymeHtml(it)}${it.person ? `<button class="plink" type="button" data-profile="${it.person.id}">Lihat profil ${esc(it.person.name)}</button>` : ""}${actsHtml(it)}${tagsHtml(it)}</div>
       </div>
     </li>`;
 
@@ -631,6 +639,7 @@
       ${factsHtml(it, used)}
       ${whoHtml(it)}
       ${linksHtml(it)}
+      ${rhymeHtml(it)}
       ${it.place ? `<p class="where">${IC("map-pin")}${esc(it.place[2])}</p>` : ""}
       ${tagsHtml(it)}
       ${srcHtml(it)}
@@ -1767,6 +1776,67 @@
     goPane("linimasa", { scroll: false });
     $("#linimasa").scrollIntoView({ behavior: "auto" });
   });
+
+  // ---- History Rhymes: pola yang berulang, kejadiannya dijajarkan di satu rel waktu
+  const rimaEl = $("#rima");
+  let openRima = () => {};
+  if (rimaEl && RHY.length) {
+    const byT = new Map(items.filter(x => x.kind === "event").map(x => [x.title, x]));
+    const pats = RHY.map((p, i) => ({ ...p, i, evs: p.events.map(([t, n]) => ({ it: byT.get(t), n })).filter(e => e.it).sort((a, b) => a.it.t - b.it.t) })).filter(p => p.evs.length);
+    let cur = Math.max(0, pats.findIndex(p => p.id === store.get("rima", "")));
+    const span = p => `${yr(p.evs[0].it.date.y)} – ${yr(p.evs[p.evs.length - 1].it.date.y)}`;
+    const gapTxt = (a, b) => { const d = b.date.y - a.date.y; return d <= 0 ? "di tahun yang sama" : d === 1 ? "setahun kemudian" : `${d.toLocaleString("id-ID")} tahun kemudian`; };
+    const LU = (window.LEARN && window.LEARN.units) || [];
+    $("#rintro").innerHTML = `<blockquote lang="en"><p>${esc(window.RHYMES.intro.quote)}</p></blockquote><p class="rinote">${esc(window.RHYMES.intro.note)}</p>`;
+    const renderList = () => {
+      $("#rlist").innerHTML = pats.map((p, i) => `<button type="button" class="rpick${i === cur ? " on" : ""}" data-ri="${i}" aria-pressed="${i === cur}">
+          <span class="rpic">${IC(p.icon)}</span><span class="rptx"><b>${esc(p.title)}</b><em>${esc(span(p))} · ${p.evs.length} kejadian</em></span></button>`).join("");
+    };
+    const renderDet = () => {
+      const p = pats[cur], used = new Set();
+      const units = p.units.map(id => ({ u: LU.find(x => x.id === id), ui: LU.findIndex(x => x.id === id) })).filter(x => x.u);
+      $("#rdet").innerHTML = `
+        <header class="rhead">
+          <p class="reyb">${IC(p.icon)}Pattern ${cur + 1} of ${pats.length} · ${esc(span(p))}</p>
+          <h3 id="rdet-h" tabindex="-1">${esc(p.title)}</h3>
+          <p class="rline">${esc(p.line)}</p>
+          <div class="ract"><button type="button" class="btn dark" data-rstory>${IC("play")}Putar sebagai cerita</button></div>
+        </header>
+        <section class="rsec"><h4>${IC("search")}The Recurring Cause</h4><p>${gloss(p.cause, used)}</p></section>
+        <section class="rsec"><h4>${IC("repeat-2")}Events That Rhyme</h4>
+          <ol class="rrail">${p.evs.map((e, k) => `${k ? `<li class="rgap" aria-hidden="true"><span>${esc(gapTxt(p.evs[k - 1].it, e.it))}</span></li>` : ""}<li class="rnode">
+              <span class="ryr">${esc(yr(e.it.date.y))}</span>
+              <button type="button" class="rcard" data-goto="${e.it.id}">${avatar(e.it, "chip")}<span class="rctx"><b>${esc(e.it.title)}</b><span>${esc(e.n)}</span><em>${IC("list")}Lihat di Timeline</em></span></button>
+            </li>`).join("")}</ol>
+        </section>
+        <div class="rcmp">
+          <section class="rbox same"><h4>${IC("check")}What Stays the Same</h4><ul>${p.same.map(x => `<li>${gloss(x, used)}</li>`).join("")}</ul></section>
+          <section class="rbox diff"><h4>${IC("sparkles")}What Changes</h4><ul>${p.diff.map(x => `<li>${gloss(x, used)}</li>`).join("")}</ul></section>
+        </div>
+        <section class="rwatch"><h4>${IC("target")}Spot It Today</h4><p>${gloss(p.watch, used)}</p></section>
+        ${units.length ? `<section class="rsec"><h4>${IC("graduation-cap")}Learn the Basics</h4><div class="rlearn">${units.map(({ u, ui }) => `<button type="button" class="rlu" data-runit="${ui}">${IC(u.icon)}<span><em>Unit ${ui + 1}</em><b>${esc(u.title)}</b></span>${IC("arrow-right")}</button>`).join("")}</div></section>` : ""}
+        <nav class="rpn" aria-label="Pola lain">
+          ${cur > 0 ? `<button type="button" class="rpnb" data-ri="${cur - 1}">${IC("arrow-left")}<span><em>Sebelumnya</em><b>${esc(pats[cur - 1].title)}</b></span></button>` : "<span></span>"}
+          ${cur < pats.length - 1 ? `<button type="button" class="rpnb nx" data-ri="${cur + 1}"><span><em>Berikutnya</em><b>${esc(pats[cur + 1].title)}</b></span>${IC("arrow-right")}</button>` : "<span></span>"}
+        </nav>`;
+    };
+    const select = (i, focus) => {
+      cur = Math.max(0, Math.min(pats.length - 1, i)); store.set("rima", pats[cur].id);
+      renderList(); renderDet();
+      const pick = $("#rlist .rpick.on"); if (pick) { const box = $("#rlist"); if (box.scrollWidth > box.clientWidth) box.scrollLeft = pick.offsetLeft - box.clientWidth / 2 + pick.offsetWidth / 2; }
+      if (focus) { $("#rdet").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }); $("#rdet-h")?.focus({ preventScroll: true }); }
+    };
+    openRima = id => { const i = pats.findIndex(p => p.id === id); if (i < 0) return; select(i); goPane("rima", { scroll: false }); scrollTo(0, 0); };
+    rimaEl.addEventListener("click", ev => {
+      const r = ev.target.closest("[data-ri]"); if (r) { sfx("tap"); return select(+r.dataset.ri, r.classList.contains("rpnb") || matchMedia("(max-width: 900px)").matches); }
+      if (ev.target.closest("[data-rstory]")) { const p = pats[cur]; return openStory(p.evs.map(e => e.it), p.title); }
+      const g = ev.target.closest("[data-goto]"); if (g) return jumpTo(g.dataset.goto);
+      const lu = ev.target.closest("[data-runit]");
+      if (lu) { goPane("belajar", { scroll: false }); setTimeout(() => document.getElementById("leu-" + lu.dataset.runit)?.closest(".le-unit")?.scrollIntoView({ block: "start" }), 60); }
+    });
+    select(cur);
+  }
+  document.addEventListener("click", ev => { const b = ev.target.closest("[data-rima]"); if (b) { ev.preventDefault(); openRima(b.dataset.rima); } });
 
   // ---- map (Leaflet, loaded only when the section comes near)
   const mapEl = $("#map");

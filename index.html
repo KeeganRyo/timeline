@@ -26,7 +26,8 @@
 <meta name="twitter:description" content="Sejarah uang, bisnis, dan ekonomi dari 1250 SM sampai sekarang, dijelaskan dengan bahasa sehari-hari.">
 <meta name="twitter:image" content="https://keeganryo.github.io/timeline/images/og.jpg">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,14 +37,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=61">
+<link rel="stylesheet" href="styles.css?v=62">
 </head>
 <body>
 
 <div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header class="topbar" id="topbar">
   <div class="tbrow">
-    <a class="brand" href="#beranda" aria-label="Random Timeline, ke beranda"><span class="logo"><i></i></span><span class="bname">Random Timeline</span></a>
+    <a class="brand" href="#beranda" aria-label="Random Timeline, ke beranda"><span class="logo"><img src="icons/logo.svg" alt="" width="36" height="36"></span><span class="bname">Random Timeline</span></a>
     <nav class="tabbar" id="tabbar" aria-label="Menu utama"></nav>
     <div class="tbact">
       <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di Timeline" title="Cari"><i data-ic="search"></i></button>
@@ -181,6 +182,18 @@
     <p class="intro">Kata-kata investor, pengusaha, dan pemikir tentang kerja keras, uang, dan hidup. Setiap kutipan ditulis dalam bahasa aslinya, lengkap dengan sumber dan artinya.</p>
     <div class="qchips" id="qchips" role="group" aria-label="Pilih tema kutipan"></div>
     <div class="qgrid" id="qgrid"></div>
+  </div>
+</section>
+
+<section class="band rima" id="rima" aria-labelledby="rima-h">
+  <div class="wrap">
+    <h2 class="sec" id="rima-h"><span class="sic"><i data-ic="repeat-2"></i></span>History Rhymes</h2>
+    <p class="intro">Kejadiannya tidak pernah sama persis, tapi polanya kembali: gelembung, cetak uang, utang dolar, rush bank. Pilih satu pola untuk melihat kejadian-kejadiannya berjajar di satu rel waktu, apa yang selalu sama, apa yang berubah, dan tandanya hari ini.</p>
+    <figure class="rintro" id="rintro"></figure>
+    <div class="rgrid">
+      <div class="rlist" id="rlist" role="group" aria-label="Pilih pola"></div>
+      <article class="rdet" id="rdet" aria-live="polite"></article>
+    </div>
   </div>
 </section>
 
@@ -433,7 +446,7 @@
 <footer class="band foot">
   <div class="wrap">
     <details class="fabout">
-      <summary><span class="logo sm"><i></i></span><span><b>Random Timeline</b><small>Tentang, sumber, dan kredit</small></span><i data-ic="chevron-down" class="fchev"></i></summary>
+      <summary><span class="logo sm"><img src="icons/logo.svg" alt="" width="32" height="32"></span><span><b>Random Timeline</b><small>Tentang, sumber, dan kredit</small></span><i data-ic="chevron-down" class="fchev"></i></summary>
       <div class="fbody">
         <p>Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek; filter "Cek fakta" menampilkan mana yang sudah dan belum. Peta: &copy; OpenStreetMap, CARTO; Leaflet.</p>
         <p>Untuk menambah atau mengoreksi kejadian, ubah <code>data.js</code>. Foto dari Wikimedia Commons dan kiriman pemilik situs (folder <code>images/own</code>); tokoh tanpa foto ditampilkan dengan inisial.</p>
@@ -444,27 +457,28 @@
   </div>
 </footer>
 
-<script src="icons.js?v=61"></script>
-<script src="sound.js?v=61"></script>
-<script src="data.js?v=61"></script>
-<script src="learn.js?v=61"></script>
-<script src="learn2.js?v=61"></script>
-<script src="explain.js?v=61"></script>
-<script src="names.js?v=61"></script>
-<script src="quotes.js?v=61"></script>
-<script src="images/manifest.js?v=61"></script>
-<script src="notion-data.js?v=61"></script>
+<script src="icons.js?v=62"></script>
+<script src="sound.js?v=62"></script>
+<script src="data.js?v=62"></script>
+<script src="learn.js?v=62"></script>
+<script src="learn2.js?v=62"></script>
+<script src="explain.js?v=62"></script>
+<script src="names.js?v=62"></script>
+<script src="quotes.js?v=62"></script>
+<script src="images/manifest.js?v=62"></script>
+<script src="notion-data.js?v=62"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="series.js?v=61"></script>
-<script src="app.js?v=61"></script>
-<script src="charts.js?v=61"></script>
-<script src="schools.js?v=61"></script>
-<script src="markets.js?v=61"></script>
-<script src="systems.js?v=61"></script>
-<script src="buyout.js?v=61"></script>
-<script src="savings.js?v=61"></script>
-<script src="loans.js?v=61"></script>
-<script src="tax.js?v=61"></script>
-<script src="sw-register.js?v=61"></script>
+<script src="series.js?v=62"></script>
+<script src="rhymes.js?v=62"></script>
+<script src="app.js?v=62"></script>
+<script src="charts.js?v=62"></script>
+<script src="schools.js?v=62"></script>
+<script src="markets.js?v=62"></script>
+<script src="systems.js?v=62"></script>
+<script src="buyout.js?v=62"></script>
+<script src="savings.js?v=62"></script>
+<script src="loans.js?v=62"></script>
+<script src="tax.js?v=62"></script>
+<script src="sw-register.js?v=62"></script>
 </body>
 </html>

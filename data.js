@@ -1934,6 +1934,46 @@ window.TIMELINE = {
       ]
     },
     {
+      title: "Black Death melanda Eropa", region: "eropa", field: "ekonomi",
+      context: "Wabah pes terbawa kapal dagang dari Laut Hitam ke pelabuhan Sisilia, lalu menyebar ke seluruh Eropa mengikuti jalur perdagangan dalam beberapa tahun.",
+      date: "1347-10", approx: true, sources: ["https://en.wikipedia.org/wiki/Black_Death"],
+      facts: [
+        "Diperkirakan 30 sampai 60 persen penduduk Eropa meninggal antara 1347 dan 1351.",
+        "Pekerja yang tersisa menjadi langka, sehingga upah buruh tani dan tukang naik tajam.",
+        "Inggris membuat Statute of Labourers (1351) untuk menahan upah di tingkat sebelum wabah; aturan ini ikut menambah kemarahan yang meledak dalam Pemberontakan Petani 1381."
+      ]
+    },
+    {
+      title: "Kaum Luddite merusak mesin tenun", region: "eropa", field: "ekonomi",
+      context: "Penenun terampil di Inggris tengah dan utara kehilangan pekerjaan dan upah karena mesin yang bisa dijalankan pekerja murah. Di tengah harga pangan yang mahal akibat Perang Napoleon, mereka menghancurkan mesin di malam hari.",
+      date: "1811-03", approx: true, sources: ["https://en.wikipedia.org/wiki/Luddite"],
+      facts: [
+        "Nama gerakan ini diambil dari Ned Ludd, tokoh yang mungkin hanya legenda.",
+        "Pemerintah Inggris menjadikan perusakan mesin kejahatan yang bisa dihukum mati (1812) dan mengerahkan ribuan tentara.",
+        "Gerakannya padam sekitar 1816, tapi kata 'Luddite' kini dipakai untuk siapa pun yang menolak teknologi baru."
+      ]
+    },
+    {
+      title: "Tarif Smoot-Hawley disahkan", region: "amerika", field: "ekonomi",
+      context: "Awalnya dirancang untuk melindungi petani Amerika, daftar barangnya terus bertambah selama dibahas di Kongres. Undang-undang ini disahkan ketika ekonomi dunia baru mulai jatuh setelah crash 1929.",
+      date: "1930-06-17", sources: ["https://en.wikipedia.org/wiki/Smoot%E2%80%93Hawley_Tariff_Act"],
+      facts: [
+        "Menaikkan tarif atas lebih dari 20 ribu jenis barang impor.",
+        "Lebih dari seribu ekonom meminta Presiden Herbert Hoover memvetonya, tapi ia tetap menandatanganinya.",
+        "Kanada, negara-negara Eropa, dan lainnya membalas dengan tarif sendiri; perdagangan dunia merosot tajam, walau ekonom masih berdebat seberapa besar peran tarif ini dalam memperparah Depresi."
+      ]
+    },
+    {
+      title: "FDIC dibentuk untuk menjamin simpanan", region: "amerika", field: "ekonomi",
+      context: "Ribuan bank Amerika bangkrut di awal Depresi Besar, dan setiap kebangkrutan memicu rush ke bank lain. Banking Act 1933 membentuk lembaga penjamin simpanan supaya nasabah tidak perlu berebut menarik uang.",
+      date: "1933-06-16", sources: ["https://en.wikipedia.org/wiki/Federal_Deposit_Insurance_Corporation"],
+      facts: [
+        "Sekitar 9.000 bank Amerika gagal antara 1930 dan 1933.",
+        "Penjaminan simpanan mulai berlaku 1 Januari 1934.",
+        "Gagasan yang sama melahirkan LPS di Indonesia, tapi baru setelah krisis 1998."
+      ]
+    },
+    {
       title: "Tulip mania pecah di Belanda", region: "eropa", field: "ekonomi",
       context: "Belanda abad ke-17 adalah negara terkaya di Eropa berkat perdagangan, termasuk dari VOC. Uang yang melimpah dan pasar berjangka yang baru lahir membuat orang berspekulasi pada barang mewah seperti tulip.",
       date: "1637-02", approx: true, sources: ["https://en.wikipedia.org/wiki/Tulip_mania"],
@@ -7678,6 +7718,10 @@ window.TIMELINE = {
 
   places: {
     "Boston Tea Party": [42.3536, -71.0524, "Pelabuhan Boston"],
+    "Black Death melanda Eropa": [38.1938, 15.5540, "Pelabuhan Messina, Sisilia"],
+    "Kaum Luddite merusak mesin tenun": [52.9548, -1.1581, "Nottingham"],
+    "Tarif Smoot-Hawley disahkan": [38.8899, -77.0091, "Gedung Capitol, Washington"],
+    "FDIC dibentuk untuk menjamin simpanan": [38.8977, -77.0365, "Washington"],
     "Pitt memperkenalkan pajak penghasilan": [51.4995, -0.1248, "Westminster, London"],
     "Amandemen ke-16: Amerika memungut pajak penghasilan": [38.8899, -77.0091, "Washington, D.C."],
     "Samuelson menerbitkan buku teks Economics": [42.3601, -71.0942, "MIT, Cambridge, Amerika Serikat"],
