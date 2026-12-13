@@ -1,6 +1,6 @@
 // Network first, so a new version shows as soon as it is online; the cache is only a fallback when offline.
-const CACHE = "timeline-v48";
-const SHELL = ["./", "index.html", "styles.css?v=49", "app.js?v=49", "icons.js?v=49", "learn.js?v=49", "data.js?v=49", "explain.js?v=49", "quotes.js?v=49", "images/manifest.js?v=49", "notion-data.js?v=49", "series.js?v=49", "charts.js?v=49", "schools.js?v=49", "markets.js?v=49", "buyout.js?v=49", "savings.js?v=49", "sw-register.js?v=49", "manifest.webmanifest", "icons/icon-192.png", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+const CACHE = "timeline-v49";
+const SHELL = ["./", "index.html", "styles.css?v=50", "app.js?v=50", "icons.js?v=50", "learn.js?v=50", "data.js?v=50", "explain.js?v=50", "names.js?v=50", "quotes.js?v=50", "images/manifest.js?v=50", "notion-data.js?v=50", "series.js?v=50", "charts.js?v=50", "schools.js?v=50", "markets.js?v=50", "buyout.js?v=50", "savings.js?v=50", "sw-register.js?v=50", "manifest.webmanifest", "icons/icon-192.png", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 // hanya file milik situs ini dan font Google yang disimpan untuk offline
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 

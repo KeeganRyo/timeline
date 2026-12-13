@@ -132,6 +132,7 @@ window.mountCompare = (root, cfg) => {
     const evs = s.events.map(evOK).filter(Boolean);
     $(".mzcard").innerHTML = `
       <div class="mzhead"><span class="mzic">${IC(s.ic)}</span><div><h3>${esc(s.name)}</h3><p class="mzera">${esc(s.era)}</p></div></div>
+      ${TL.nameBox ? TL.nameBox((window.NAME_KEYS || {})[s.id] || [s.name], "mznm") : ""}
       <p class="mzwho">${IC(cfg.whoIc || "users")}<span>${cfg.whoLab ? `<b>${esc(cfg.whoLab)}:</b> ` : ""}${s.who.map(esc).join(", ")}</span></p>
       <p class="mzidea">${gloss(s.idea, used)}</p>
       ${cfg.meters && s.m ? `<dl class="mzmeters">${cfg.meters.map(([k, lab, lo, hi]) => meter(lab, s.m[k], lo, hi)).join("")}</dl>` : ""}

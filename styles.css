@@ -1659,3 +1659,36 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--acc-ink);box-shadow:0 
 .nlesson p{margin:0;padding:16px 18px;border-radius:16px;background:var(--gl);box-shadow:inset 0 1px 0 var(--gl-edge),0 0 0 1px var(--gl-ring);line-height:1.6;font-size:14.5px}
 @media (min-width:900px){.nlesson{grid-template-columns:1fr 1fr}}
 
+
+/* Asal nama (etimologi), tujuan & ringkasan pelajaran, kategori kamus */
+.nmbox{margin:16px 0 0;padding:14px 16px;border-radius:16px;background:var(--gl);box-shadow:inset 0 1px 0 var(--gl-edge),0 0 0 1px var(--gl-ring);border-left:3px solid var(--acc-ink)}
+.nmbox p{margin:0 0 6px;font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.nmbox p:last-child{margin-bottom:0}
+.nmbox b{color:var(--ink)}
+.nmbox .nmh{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nmbox .nmh b{color:var(--muted);font-weight:600}
+.nmbox .nmh .ic,.le-gh .ic,.gname .ic,.le-meta .ic{width:15px;height:15px;flex:none;color:var(--acc-ink)}
+.le-nm{margin-top:18px}
+.le-nm p{font-size:15.5px}
+.mznm{margin:4px 0 16px}
+.gname{display:flex;gap:7px;align-items:flex-start;margin:6px 0 4px!important;padding:8px 10px;border-radius:10px;background:var(--gl);font-size:13.5px!important;line-height:1.55;color:var(--ink2)}
+.gname .ic{margin-top:3px}
+.gname b{color:var(--ink);font-weight:600}
+.gpop .gname{font-size:13px!important}
+.gitem dt small{margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--gl2);box-shadow:0 0 0 1px var(--gl-ring);font:500 11px/1.6 Inter,sans-serif;letter-spacing:.04em;color:var(--muted);vertical-align:3px;white-space:nowrap}
+.qchips.gcat{margin:12px 0 14px}
+.le-gh{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.le-gh b{font-weight:600}
+.le-gh span{flex-basis:100%;font-size:13px;letter-spacing:0;text-transform:none;color:var(--faint)}
+.le-goal,.le-kw,.le-recap{margin:0 0 14px;padding:16px 18px;border-radius:18px;background:var(--paper)}
+.le-goal{border-left:4px solid var(--acc-ink)}
+.le-goal>p:last-child{margin:0;font:600 clamp(18px,2.4vw,21px)/1.45 var(--serif);letter-spacing:-.01em}
+.le-kwl{display:flex;flex-wrap:wrap;gap:8px}
+.le-kwb{min-height:36px;padding:0 14px;border-radius:99px;border:2px solid var(--line2);background:var(--card);font:600 14.5px Inter,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
+.le-kwb:hover,.le-kwb[aria-expanded=true]{border-color:var(--acc-ink);color:var(--ink)}
+.le-meta{display:flex;align-items:center;gap:7px;margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.le-recap{max-width:520px;margin:22px auto 0;text-align:left}
+.le-recap ol{margin:0;padding-left:20px}
+.le-recap li{margin:0 0 6px;font-size:15px;line-height:1.55}
+.le-recap li:last-child{margin-bottom:0}
+.tnw{white-space:nowrap}

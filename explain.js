@@ -912,7 +912,7 @@ window.EXPLAIN.glossary.push(
   { term: "Hedge fund", alias: ["hedge fund"], plain: "Dana investasi untuk orang kaya dan lembaga yang boleh memakai cara lebih bebas: short selling, utang, derivatif, di pasar mana saja. Biayanya biasanya mahal.", example: "Quantum Fund, Tiger, Bridgewater." },
   { term: "Index fund", alias: ["reksa dana indeks", "dana indeks", "index fund"], plain: "Reksa dana yang membeli semua saham dalam sebuah indeks, misalnya S&P 500 atau IHSG, tanpa memilih-milih. Biayanya murah karena tak perlu banyak analis.", example: "Index fund pertama Vanguard (1976)." },
   { term: "Compound interest", alias: ["compound interest", "bunga majemuk", "bunga berbunga", "compounding"], plain: "Hasil investasi yang ditanam lagi ikut menghasilkan. Seperti bola salju: makin lama makin cepat membesar.", example: "20 persen setahun selama 60 tahun membuat 1 dolar jadi puluhan ribu dolar." },
-  { term: "Leverage", alias: ["leverage", "uang pinjaman", "daya ungkit"], plain: "Berinvestasi memakai utang. Kalau harga naik, untungnya berlipat; kalau turun, ruginya juga berlipat, dan bisa melebihi equity.", example: "Archegos (2021), Jesse Livermore." },
+  { term: "Leverage", alias: ["leverage", "uang pinjaman", "daya ungkit"], plain: "Berinvestasi memakai utang. Kalau harga naik, untungnya berlipat; kalau turun, ruginya juga berlipat, dan bisa melebihi uang yang kamu taruh sendiri.", example: "Archegos (2021), Jesse Livermore." },
   { term: "Kontrarian", alias: ["kontrarian"], plain: "Investor yang sengaja melawan arus: membeli saat orang lain panik dan menjual saat orang lain serakah.", example: "John Templeton tahun 1939, Lo Kheng Hong tahun 1998." }
 );
 
@@ -1043,7 +1043,7 @@ window.EXPLAIN.glossary.push(
   { term: "Angel investor", alias: ["angel investor", "angel"], plain: "Orang kaya yang menanam uang pribadinya di usaha yang baru mulai, biasanya sebelum venture capital masuk. Istilahnya berasal dari pemodal pertunjukan teater Broadway.", example: "Peter Thiel menanam 500 ribu dolar di Facebook tahun 2004." },
   { term: "Pendanaan seed dan seri A", alias: ["seri a", "seed funding", "pendanaan awal"], plain: "Tahap-tahap startup mencari modal. Seed adalah modal paling awal, sering dari angel investor; seri A, B, C dan seterusnya biasanya dari venture capital, makin lama makin besar.", example: "Ide, seed, seri A, seri B, lalu IPO atau dibeli perusahaan lain." },
   { term: "Investor terakreditasi", alias: ["investor terakreditasi", "accredited investor"], plain: "Orang atau lembaga yang dianggap cukup kaya dan paham risiko, sehingga boleh masuk investasi yang aturannya longgar seperti hedge fund dan private equity.", example: "Di Amerika patokannya antara lain kekayaan bersih di atas 1 juta dolar di luar rumah tinggal." },
-  { term: "Long-short", alias: ["long-short"], plain: "Strategi membeli saham yang diperkirakan naik (long) sekaligus menjual kosong saham yang diperkirakan turun (short), supaya tidak terlalu bergantung pada arah pasar.", example: "Strategi hedge fund pertama Alfred Winslow Jones tahun 1949." },
+  { term: "Long-short", alias: ["long-short"], plain: "Strategi membeli saham yang diperkirakan naik (long) sekaligus melakukan short selling pada saham yang diperkirakan turun (short), supaya tidak terlalu bergantung pada arah pasar.", example: "Strategi hedge fund pertama Alfred Winslow Jones tahun 1949." },
   { term: "Trust fund", alias: ["trust fund", "dana perwalian", "trust"], plain: "Harta yang dititipkan pemiliknya (settlor) ke pengelola (trustee) untuk dikelola demi orang lain (beneficiary), misalnya anak cucu. Pengelola wajib mengikuti aturan pendirinya.", example: "Anak orang kaya yang menerima uang bulanan dari trust fund keluarganya." },
   { term: "Trustee", alias: ["trustee", "settlor", "beneficiary"], plain: "Tiga pihak dalam trust: settlor yang menitipkan harta, trustee yang memegang dan mengelolanya, dan beneficiary yang menikmati hasilnya.", example: "Kakek (settlor) menitipkan saham ke bank (trustee) untuk cucunya (beneficiary)." }
 );
@@ -1059,7 +1059,7 @@ Object.assign(window.EXPLAIN.simple, {
   "Indeks Dow Jones pertama diterbitkan": "Seorang wartawan merata-ratakan harga 12 saham besar. Lahirlah indeks saham, satu angka untuk membaca suasana bursa.",
   "Amerika mulai melelang Treasury bills": "Surat utang jangka pendek negara Amerika dijual lewat lelang dan menjadi tempat paling aman menyimpan uang untuk beberapa bulan.",
   "ARD, firma venture capital pertama, berdiri": "Seorang profesor Harvard memimpin firma yang sengaja menanam uang di perusahaan baru yang berisiko. Lahirlah venture capital.",
-  "Alfred Winslow Jones membuat hedge fund pertama": "Membeli saham bagus sambil menjual kosong saham jelek supaya terlindung saat pasar jatuh. Inilah hedge fund pertama.",
+  "Alfred Winslow Jones membuat hedge fund pertama": "Membeli saham bagus sambil melakukan short selling pada saham jelek supaya terlindung saat pasar jatuh. Inilah hedge fund pertama.",
   "Reserve Fund, reksa dana pasar uang pertama": "Orang biasa akhirnya bisa ikut menikmati bunga money market lewat reksa dana yang nilainya dijaga tetap 1 dolar.",
   "Istilah angel investor dipakai untuk pemodal startup": "Sebutan untuk pemodal teater Broadway dipakai untuk orang kaya yang mendanai usaha rintisan dengan uang pribadinya.",
   "Drexel Burnham Lambert bangkrut, akhir era junk bond": "Bank yang membesarkan obligasi berbunga tinggi dari perusahaan berisiko tumbang setelah praktik ilegalnya terbongkar.",
@@ -1083,4 +1083,24 @@ window.EXPLAIN.glossary.push(
   { term: "Unit link", alias: ["unit link", "unitlink"], plain: "Produk asuransi jiwa yang sebagian preminya diinvestasikan. Biayanya sering besar di tahun-tahun awal, jadi bandingkan dulu dengan membeli asuransi dan investasi secara terpisah.", example: "Dari premi Rp1 juta sebulan, hanya sebagian yang benar-benar diinvestasikan pada tahun pertama." },
   { term: "Dana pensiun", alias: ["dana pensiun", "pensiun"], plain: "Tabungan jangka panjang yang dikumpulkan selama bekerja untuk dipakai setelah berhenti bekerja.", example: "Di Indonesia, pekerja ikut BPJS Ketenagakerjaan, yang punya program Jaminan Hari Tua dan Jaminan Pensiun." },
   { term: "Jaminan Hari Tua", alias: ["Jaminan Hari Tua", "JHT"], plain: "Program BPJS Ketenagakerjaan: sebagian gaji pekerja dan pemberi kerja ditabung tiap bulan, lalu dibayarkan beserta hasil pengembangannya saat pekerja berhenti atau pensiun.", example: "Iuran JHT dipotong dari gaji tiap bulan dan bisa dicek saldonya lewat aplikasi." }
+);
+
+// istilah paling dasar: tanpa alias supaya tidak menandai setiap kata "uang" atau "bank" di seluruh aplikasi,
+// tapi tetap ada di kamus lengkap dengan asal-usul namanya (names.js)
+window.EXPLAIN.glossary.push(
+  { term: "Uang", alias: [], plain: "Apa saja yang diterima semua orang sebagai alat tukar, alat hitung nilai, dan alat simpan kekayaan.", example: "Garam, kerang, koin emas, uang kertas, sampai saldo di aplikasi pernah atau masih menjadi uang." },
+  { term: "Rupiah", alias: [], plain: "Mata uang Indonesia, dikeluarkan Bank Indonesia. Uang pertama Republik, Oeang Republik Indonesia (ORI) tahun 1946, sudah memakai satuan rupiah.", example: "Kode internasionalnya IDR, simbolnya Rp." },
+  { term: "Dolar", alias: [], plain: "Nama mata uang di banyak negara. Yang paling penting dolar Amerika, mata uang yang paling banyak dipakai untuk perdagangan dan cadangan dunia.", example: "Harga minyak dan emas dunia biasanya dihitung dalam dolar Amerika." },
+  { term: "Bank", alias: [], plain: "Lembaga yang menerima titipan uang dari penabung lalu meminjamkannya kepada yang membutuhkan. Untungnya dari selisih bunga pinjaman dan bunga tabungan.", example: "Bank memberi bunga 3 persen ke penabung dan meminta bunga 10 persen dari peminjam." },
+  { term: "Investasi", alias: [], plain: "Menaruh uang atau tenaga sekarang supaya mendapat hasil lebih besar nanti, dengan risiko hasilnya tidak sesuai harapan.", example: "Membeli saham, menanam modal di warung, atau membayar kursus supaya gaji naik." },
+  { term: "Modal", alias: [], plain: "Uang atau barang yang dipakai untuk menjalankan usaha dan menghasilkan pendapatan.", example: "Gerobak, kompor, dan uang belanja bahan adalah modal tukang bakso." },
+  { term: "Aset", alias: [], plain: "Segala sesuatu bernilai yang dimiliki dan bisa menghasilkan uang atau dijual: tabungan, rumah, saham, mesin.", example: "Rumah adalah aset; cicilan rumahnya adalah utang." },
+  { term: "Risiko", alias: [], plain: "Kemungkinan hasilnya berbeda dari yang diharapkan, terutama kemungkinan rugi. Makin tinggi hasil yang dijanjikan, biasanya makin tinggi risikonya.", example: "Deposito berisiko kecil dengan hasil kecil; saham startup berisiko besar dengan kemungkinan hasil besar." },
+  { term: "Asuransi", alias: [], plain: "Perjanjian membayar sedikit secara rutin (premi) supaya kerugian besar yang jarang terjadi ditanggung bersama.", example: "Ribuan pemilik mobil membayar premi; uangnya dipakai mengganti mobil segelintir orang yang kecelakaan." },
+  { term: "Pajak", alias: [], plain: "Pungutan wajib dari warga dan perusahaan kepada negara, tanpa imbalan langsung, untuk membiayai belanja negara.", example: "Pajak penghasilan dipotong dari gaji; PPN ikut dibayar saat belanja." },
+  { term: "Bendahara", alias: [], plain: "Orang atau lembaga yang menyimpan dan mengurus uang sebuah kelompok, dari kas kelas sampai kas negara.", example: "Di kerajaan Melayu, bendahara adalah pejabat tinggi pengurus harta kerajaan." },
+  { term: "Pasar", alias: [], plain: "Tempat atau cara penjual dan pembeli bertemu. Bisa berupa tempat nyata seperti pasar tradisional, bisa juga jaringan seperti pasar saham atau pasar valuta.", example: "Harga cabai di pasar naik saat panen gagal karena barangnya sedikit." },
+  { term: "Lelang", alias: [], plain: "Cara menjual barang kepada penawar harga tertinggi.", example: "Barang sitaan negara dan rumah yang kreditnya macet sering dijual lewat lelang." },
+  { term: "Laba", alias: [], plain: "Untung: pendapatan dikurangi semua biaya.", example: "Warung menjual Rp10 juta sebulan dengan biaya Rp8 juta, labanya Rp2 juta." },
+  { term: "Biaya", alias: [], plain: "Uang yang dikeluarkan untuk mendapatkan atau membuat sesuatu.", example: "Biaya membuat semangkuk bakso: daging, mi, gas, dan tenaga." }
 );

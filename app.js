@@ -9,6 +9,12 @@
   // penjelasan untuk orang awam (explain.js): primer, kamus istilah, cerita koleksi, "Gampangnya"
   const EX = Object.assign({ primer: [], glossary: [], stories: {}, simple: {} }, window.EXPLAIN || {});
   const GL = EX.glossary;
+  // asal-usul nama (names.js): kotak "Kenapa namanya begitu?"
+  const NM = window.NAMES || {};
+  const nameBox = (keys, cls = "") => {
+    const ks = [...new Set(keys)].filter(k => NM[k]); if (!ks.length) return "";
+    return `<div class="nmbox ${cls}"><p class="nmh">${IC("book-marked")}<b>${ks.length === 1 ? `Kenapa namanya ${esc(ks[0])}?` : "Kenapa namanya begitu?"}</b></p>${ks.map(k => `<p>${ks.length > 1 ? `<b>${esc(k)}.</b> ` : ""}${esc(NM[k])}</p>`).join("")}</div>`;
+  };
   const aliasMap = new Map();
   GL.forEach((g, i) => g.alias.forEach(a => aliasMap.set(a.toLowerCase(), i)));
   const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -24,8 +30,12 @@
       const gi = aliasMap.get(m[0].toLowerCase());
       if (gi == null || used.has(gi)) continue;
       used.add(gi);
-      out += esc(str.slice(last, m.index)) + `<button type="button" class="term" data-term="${gi}">${esc(m[0])}</button>`;
-      last = m.index + m[0].length;
+      // Tanda baca di sekitar istilah ikut "dilem" supaya tidak pindah baris sendirian.
+      const tail = /^[)\].,;:!?"']+/.exec(str.slice(m.index + m[0].length));
+      const btn = `<button type="button" class="term" data-term="${gi}">${esc(m[0])}</button>`;
+      const pre = str.slice(last, m.index), lead = /[(\["']+$/.exec(pre), body = lead ? pre.slice(0, lead.index) : pre;
+      out += esc(body) + (tail || lead ? `<span class="tnw">${lead ? esc(lead[0]) : ""}${btn}${tail ? esc(tail[0]) : ""}</span>` : btn);
+      last = m.index + m[0].length + (tail ? tail[0].length : 0);
     }
     return out + esc(str.slice(last));
   };
@@ -1206,6 +1216,19 @@
     const whenOf = u => [...new Set(u.lessons.flatMap(l => l.steps.flatMap(s => [s.see, ...(s.items || [])])).filter(Boolean))]
       .map(evT).filter(it => it && !it.approx && !it.end).map(it => ({ t: "when", event: it.title, key: "when:" + it.title }));
     let sel = null; // titik yang sedang dibuka gelembungnya
+    // kata kunci pelajaran: istilah kamus yang punya asal-usul nama, yang panjang dicek dulu ("Bank sentral" sebelum "Bank")
+    const META = LE.meta || {};
+    const NMK = GL.map((g, i) => ({ i, term: g.term, basic: !g.alias.length, words: [g.term, ...g.alias].filter(w => w.length > 2) }))
+      .filter(n => NM[n.term])
+      .map(n => ({ ...n, len: Math.max(...n.words.map(w => w.length)), re: new RegExp("(?<![\\p{L}\\d])(" + n.words.map(reEsc).join("|") + ")(?![\\p{L}\\d])", "iu") }))
+      .sort((x, y) => y.len - x.len);
+    const findName = (title, text, seen) =>
+      (NMK.find(n => !seen.has(n.term) && n.re.test(title)) || NMK.find(n => !n.basic && !seen.has(n.term) && n.re.test(text)) || {}).term || null;
+    const lessonTerms = l => {
+      const seen = new Set();
+      for (const s of l.steps) if (s.t === "card") { for (let k = 0; k < 2; k++) { const t = findName(s.title, s.text.join(" ") + " " + (s.ex || ""), seen); if (t) seen.add(t); } }
+      return [...seen].slice(0, 6).map(t => GL.findIndex(g => g.term === t)).filter(i => i >= 0);
+    };
 
     const renderSide = () => {
       const today = L.days[dayKey()] || 0, pct = Math.min(100, Math.round(today / GOAL * 100));
@@ -1252,7 +1275,7 @@
               <button type="button" class="le-node ${state}${n.kind === "review" ? " rev" : ""}" data-node="${n.id}" aria-expanded="${open}" aria-label="${esc(`${lab}: ${n.title}${state === "lock" ? ", terkunci" : state === "done" ? ", selesai" : ""}`)}">${IC(state === "lock" ? "lock" : state === "done" && n.kind !== "review" ? "check" : n.icon)}</button>
             </li>${open ? `<li class="le-popli" style="--ax:${off * (matchMedia("(max-width: 900px)").matches ? 40 : 58)}px"><div class="le-pop ${state}" role="group">
                 <p class="le-plab">${esc(lab)}</p><b>${esc(n.title)}</b>
-                <p>${state === "lock" ? "Selesaikan dulu titik sebelumnya untuk membuka ini." : n.kind === "review" ? "Campuran soal dari semua pelajaran di unit ini." : `${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.`}</p>
+                <p>${state === "lock" ? "Selesaikan dulu titik sebelumnya untuk membuka ini." : n.kind === "review" ? "Campuran soal dari semua pelajaran di unit ini." : META[n.id] ? `${esc(META[n.id].goal)} ${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.` : `${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.`}</p>
                 ${state === "lock" ? "" : `<button type="button" class="pill ${state === "done" ? "light" : "flame"} sm" data-le="start" data-id="${n.id}">${state === "done" ? `${IC("rotate-ccw")}Ulangi +5 XP` : `${IC("play")}Mulai +${n.kind === "review" ? 20 : 10} XP`}</button>`}
               </div></li>` : ""}`;
           }).join("")}</ol>
@@ -1292,9 +1315,10 @@
       }
       steps = steps.map(prep).filter(Boolean);
       if (!steps.length) return;
-      S = { kind, id, node, title, xp, queue: steps, base: steps.length, i: 0, prog: 0, hearts: 5, mistakes: 0, asked: 0, requeued: new Set(), t0: Date.now(), phase: "ask", pick: null, seen: new Set() };
+      const meta = kind === "lesson" ? META[id] : null;
+      S = { kind, id, node, title, xp, queue: steps, base: steps.length, i: 0, prog: 0, hearts: 5, mistakes: 0, asked: 0, requeued: new Set(), t0: Date.now(), phase: meta ? "intro" : "ask", pick: null, seen: new Set(), names: new Set(), meta };
       ov.hidden = false; document.body.classList.add("lock");
-      drawStep();
+      if (meta) drawIntro(); else drawStep();
       ov.querySelector(".le-x")?.focus();
     };
     const close = () => { ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; renderLearn(); };
@@ -1309,6 +1333,15 @@
       const st = S.phase === "ask" ? (S.pick === i ? " sel" : "") : o.ok ? " right" : S.pick === i ? " wrong" : " dim";
       return `<button type="button" class="le-opt${st}${extra}" data-opt="${i}" ${S.phase === "ask" ? "" : "disabled"}><kbd>${i + 1}</kbd>${o.ic ? IC(o.ic) : ""}<span>${esc(o.label)}</span></button>`;
     };
+    // layar pembuka: tujuan pelajaran dan kata kunci (bisa diketuk untuk melihat arti dan asal namanya)
+    const drawIntro = () => {
+      const l = S.node.l, terms = lessonTerms(l), qn = l.steps.filter(s => s.t !== "card").length;
+      shell(`<p class="le-kind">${IC(S.node.u.icon)}${esc(S.node.u.title)} · Pelajaran ${S.node.li + 1}</p><h2 class="le-h">${esc(S.title)}</h2>
+        <div class="le-goal"><p class="le-gh">${IC("target")}<b>Setelah pelajaran ini, kamu bisa</b></p><p>${gloss(S.meta.goal)}</p></div>
+        ${terms.length ? `<div class="le-kw"><p class="le-gh">${IC("book-marked")}<b>Kata kunci</b><span>Ketuk untuk melihat arti dan asal namanya</span></p><div class="le-kwl">${terms.map(i => `<button type="button" class="term le-kwb" data-term="${i}" aria-expanded="false">${esc(GL[i].term)}</button>`).join("")}</div></div>` : ""}
+        <p class="le-meta">${IC("clock")}${l.steps.filter(s => s.t === "card").length} konsep, ${qn} soal, sekitar 3 menit</p>`,
+        `<div class="le-foot"><div class="le-fin"><span></span><button type="button" class="pill dark le-go" data-le="go">${IC("play")}Mulai</button></div></div>`);
+    };
     const drawStep = () => {
       const s = S.queue[S.i];
       const unitIc = S.node ? S.node.u.icon : "brain";
@@ -1318,6 +1351,7 @@
         body = `<p class="le-kind">${IC("lightbulb")}Konsep baru</p><h2 class="le-h">${esc(s.title)}</h2>
           <div class="le-card">${s.text.map(p => `<p>${gloss(p)}</p>`).join("")}
           ${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${gloss(s.ex)}</p></div>` : ""}</div>
+          ${(() => { if (S.kind !== "lesson") return ""; const t = s.nm !== undefined ? s.nm : (s.nm = findName(s.title, s.text.join(" ") + " " + (s.ex || ""), S.names)); if (!t) return ""; S.names.add(t); return nameBox([t], "le-nm"); })()}
           ${it ? `<figure class="le-fig">${avatar(it, "lefig")}<figcaption><span>${esc(fmtWhen(it))}</span><b>${esc(it.title)}</b></figcaption></figure>` : ""}`;
         ready = true;
       } else if (s.t === "pick" || s.t === "when") {
@@ -1411,6 +1445,7 @@
       shell(`<div class="le-end"><span class="le-big">${IC(perfect ? "party-popper" : "trophy")}</span>
           <h2>${perfect ? "Sempurna!" : S.kind === "practice" ? "Latihan selesai!" : "Pelajaran selesai!"}</h2>
           <p>${today >= GOAL && today - gain < GOAL ? "Target harian tercapai. " : ""}${streakNow() > 1 ? `${streakNow()} hari beruntun. ` : ""}${perfect ? "Tanpa satu kesalahan pun." : "Soal yang salah masuk ke daftar latihan."}</p>
+          ${S.meta ? `<div class="le-recap"><p class="le-gh">${IC("list-ordered")}<b>Intinya</b></p><ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol></div>` : ""}
           <div class="le-res"><div class="xp">${IC("zap")}<b>+${gain}</b><span>XP</span></div><div>${IC("target")}<b>${acc}%</b><span>akurasi</span></div><div>${IC("clock")}<b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</b><span>waktu</span></div></div>
           ${evs.length ? `<div class="le-evs"><p>${IC("book-open")}Baca lebih lanjut di linimasa</p><ul class="pseel">${evs.map(it => `<li><button type="button" data-le="goto" data-id="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul></div>` : ""}
         </div>`,
@@ -1425,7 +1460,7 @@
         if (k === "close") return close();
         if (k === "retry") { const { kind, id } = S; close(); return start(kind, id); }
         if (k === "goto") { const id = a.dataset.id; close(); return jumpTo(id); }
-        if (k === "go") { if (!S) return; const s = S.queue[S.i]; if (S.phase !== "ask" || s.t === "card") return next(); if (s.t === "match") return answer(); return answer(); }
+        if (k === "go") { if (!S) return; if (S.phase === "intro") { S.phase = "ask"; drawStep(); ov.querySelector(".le-opt,.le-go:not([disabled])")?.focus(); return; } const s = S.queue[S.i]; if (S.phase !== "ask" || s.t === "card") return next(); if (s.t === "match") return answer(); return answer(); }
       }
       if (!S || S.phase !== "ask") return;
       const s = S.queue[S.i];
@@ -1675,19 +1710,26 @@
       </details>`;
     }).join("");
     const order = GL.map((g, i) => i).sort((a, b) => GL[a].term.localeCompare(GL[b].term, "id"));
+    const CATS = window.GLOSS_CAT || [], catOf = new Map(CATS.flatMap(([c, ts]) => ts.map(t => [t, c])));
+    let gcat = "";
+    const renderCats = () => { $("#gcat").innerHTML = [["", "Semua"], ...CATS.map(([c]) => [c, c])].map(([k, lab]) => `<button type="button" class="chip" data-gcat="${esc(k)}" aria-pressed="${k === gcat}">${esc(lab)}</button>`).join(""); };
     const renderGloss = q => {
       q = (q || "").trim().toLowerCase();
+      const inCat = i => !gcat || catOf.get(GL[i].term) === gcat;
       const named = i => [GL[i].term, ...GL[i].alias].join(" ").toLowerCase().includes(q);
       const starts = i => GL[i].term.toLowerCase().startsWith(q);
-      const hit = !q ? order : [...order.filter(starts), ...order.filter(i => !starts(i) && named(i)), ...order.filter(i => !named(i) && GL[i].plain.toLowerCase().includes(q))];
+      const meant = i => (GL[i].plain + " " + (NM[GL[i].term] || "")).toLowerCase().includes(q);
+      const hit = (!q ? order : [...order.filter(starts), ...order.filter(i => !starts(i) && named(i)), ...order.filter(i => !named(i) && meant(i))]).filter(inCat);
       $("#glist").innerHTML = hit.map(i => {
         const g = GL[i];
-        return `<div class="gitem" id="istilah-${i}"><dt>${esc(g.term)}</dt><dd><p>${esc(g.plain)}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">Cari di linimasa</button>` : ""}</dd></div>`;
+        return `<div class="gitem" id="istilah-${i}"><dt>${esc(g.term)}${catOf.has(g.term) && !gcat ? `<small>${esc(catOf.get(g.term))}</small>` : ""}</dt><dd><p>${gloss(g.plain, new Set([i]))}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>Asal nama:</b> ${esc(NM[g.term])}</span></p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">Cari di linimasa</button>` : ""}</dd></div>`;
       }).join("") || `<p class="empty">Istilah tidak ditemukan.</p>`;
       $("#gcount").textContent = `${hit.length} istilah`;
     };
+    renderCats();
     renderGloss("");
     $("#gq").addEventListener("input", ev => renderGloss(ev.target.value));
+    $("#gcat").addEventListener("click", ev => { const b = ev.target.closest("[data-gcat]"); if (!b) return; gcat = b.dataset.gcat; renderCats(); renderGloss($("#gq").value); });
     kamus.addEventListener("click", ev => {
       const g = ev.target.closest("[data-goto]"); if (g) return jumpTo(g.dataset.goto);
       const s = ev.target.closest("[data-gsearch]"); if (s) searchTerm(+s.dataset.gsearch);
@@ -1710,7 +1752,7 @@
     const i = +btn.dataset.term, g = GL[i]; if (!g) return;
     if (gFrom === btn) return closeGpop();
     closeGpop();
-    gpop.innerHTML = `<p class="gterm">${esc(g.term)}</p><p>${esc(g.plain)}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}
+    gpop.innerHTML = `<p class="gterm">${esc(g.term)}</p><p>${esc(g.plain)}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>Asal nama:</b> ${esc(NM[g.term])}</span></p>` : ""}
       <div class="gact">${g.alias.length ? `<button type="button" class="btn" data-gsearch="${i}">${IC("search")}Cari kejadian lain</button>` : ""}<button type="button" class="btn" data-gkamus="${i}">${IC("book-marked")}Buka kamus</button><button type="button" class="btn gx" aria-label="Tutup">Tutup</button></div>`;
     gpop.hidden = false; gFrom = btn; btn.setAttribute("aria-expanded", "true");
     const r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
@@ -1731,7 +1773,7 @@
     if (!sheet.hidden) closeProfile();
     const lov = $("#lesson"); if (lov && !lov.hidden) lov.querySelector('[data-le="close"]')?.click();
     if (s) return searchTerm(+s.dataset.gsearch);
-    $("#gq").value = ""; renderGlossAll();
+    $("#gq").value = ""; const all = $('#gcat [data-gcat=""]'); if (all && all.getAttribute("aria-pressed") !== "true") all.click(); else renderGlossAll();
     goPane("kamus", { scroll: false });
     const el = document.getElementById("istilah-" + k.dataset.gkamus);
     if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); }
@@ -1903,7 +1945,7 @@
     $("#kutipan").addEventListener("click", onQ); qHero.addEventListener("click", onQ);
     drawHero(); drawGrid();
   }
-  window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast };
+  window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast, nameBox };
   renderSaved();
   syncOrder();
   renderDaily();

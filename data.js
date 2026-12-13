@@ -6176,7 +6176,7 @@ window.TIMELINE = {
       title: "Jesse Livermore bertaruh turun saat Panik 1907", region: "amerika", field: "ekonomi",
       date: "1907-10-24", sources: ["https://en.wikipedia.org/wiki/Jesse_Livermore", "https://en.wikipedia.org/wiki/Panic_of_1907"],
       who: ["Jesse Livermore"],
-      context: "Saat bank-bank New York berguguran dan bunga pinjaman melonjak, spekulan berusia 30 tahun ini menjual kosong saham dalam jumlah besar. Menurut kisahnya sendiri, J. P. Morgan mengirim utusan memintanya berhenti agar pasar tidak runtuh total.",
+      context: "Saat bank-bank New York berguguran dan bunga pinjaman melonjak, spekulan berusia 30 tahun ini melakukan short selling pada saham dalam jumlah besar. Menurut kisahnya sendiri, J. P. Morgan mengirim utusan memintanya berhenti agar pasar tidak runtuh total.",
       facts: [
         "Livermore mengaku untung sekitar 3 juta dolar dari kepanikan itu.",
         "Ia lalu membeli kembali saham-saham di harga dasar, membantu menghentikan kejatuhan.",
@@ -6380,7 +6380,7 @@ window.TIMELINE = {
       title: "Julian Robertson mendirikan Tiger Management", region: "amerika", field: "ekonomi",
       date: "1980-05", sources: ["https://en.wikipedia.org/wiki/Tiger_Management"],
       who: ["Julian Robertson"],
-      context: "Dengan modal 8 juta dolar, Julian Robertson membuka hedge fund yang membeli saham perusahaan bagus dan menjual kosong saham perusahaan buruk. Tiger tumbuh menjadi salah satu dana terbesar dunia di akhir 1990-an.",
+      context: "Dengan modal 8 juta dolar, Julian Robertson membuka hedge fund yang membeli saham perusahaan bagus dan melakukan short selling pada saham perusahaan buruk. Tiger tumbuh menjadi salah satu dana terbesar dunia di akhir 1990-an.",
       facts: [
         "Imbal hasilnya rata-rata sekitar 30 persen per tahun sampai 1998.",
         "Robertson merekrut anak muda pintar dan menguji mereka dengan pertanyaan tajam.",
@@ -7180,7 +7180,7 @@ window.TIMELINE = {
     {
       title: "Alfred Winslow Jones membuat hedge fund pertama", region: "amerika", field: "ekonomi",
       date: "1949", sources: ["https://en.wikipedia.org/wiki/Alfred_Winslow_Jones", "https://en.wikipedia.org/wiki/Hedge_fund"],
-      context: "Wartawan dan sosiolog Alfred Winslow Jones membuat dana yang membeli saham yang ia anggap bagus sekaligus menjual kosong saham yang ia anggap jelek. Kalau pasar jatuh, kerugian di satu sisi ditutup untung di sisi lain. Ia menyebutnya hedged fund, dana yang dilindungi.",
+      context: "Wartawan dan sosiolog Alfred Winslow Jones membuat dana yang membeli saham yang ia anggap bagus sekaligus melakukan short selling pada saham yang ia anggap jelek. Kalau pasar jatuh, kerugian di satu sisi ditutup untung di sisi lain. Ia menyebutnya hedged fund, dana yang dilindungi.",
       facts: [
         "Strategi beli dan short selling sekaligus ini disebut long-short.",
         "Jones memungut biaya kelola 2 persen dan 20 persen dari keuntungan. Skema 2 and 20 ini kemudian ditiru hampir semua hedge fund.",
