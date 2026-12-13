@@ -7528,6 +7528,98 @@ window.TIMELINE = {
       facts: ["Kongres ke-6 berlangsung 15 sampai 18 Desember 1986.", "Petani dan usaha swasta boleh menjual hasilnya di pasar, dan investasi asing dibuka.", "Seperti Tiongkok, Vietnam tetap dipimpin partai komunis sambil memakai mesin pasar."]
     },
     {
+      title: "Boston Tea Party",
+      region: "amerika",
+      field: "politik",
+      date: "1773-12-16",
+      sources: ["https://en.wikipedia.org/wiki/Boston_Tea_Party"],
+      context: "Penduduk koloni Amerika menolak membayar pajak yang ditetapkan parlemen Inggris, tempat mereka tidak punya wakil. Tea Act 1773 memberi East India Company hak menjual teh langsung ke koloni.",
+      facts: ["Pada malam 16 Desember 1773, para pemrotes membuang seluruh muatan teh East India Company ke pelabuhan Boston.", "Semboyan mereka, 'no taxation without representation', menjadi prinsip bahwa pajak harus disetujui wakil rakyat.", "Inggris membalas dengan menutup pelabuhan Boston, dan ketegangan berujung pada Revolusi Amerika."],
+      effects: [["Kemerdekaan Amerika Serikat", "Perlawanan terhadap pajak Inggris menjadi salah satu pemicu perang kemerdekaan."]]
+    },
+    {
+      title: "Pitt memperkenalkan pajak penghasilan",
+      region: "eropa",
+      field: "ekonomi",
+      date: "1799",
+      sources: ["https://en.wikipedia.org/wiki/Income_tax_in_the_United_Kingdom"],
+      context: "Inggris membutuhkan uang besar untuk berperang melawan Prancis revolusioner. Perdana Menteri William Pitt the Younger mengumumkan pajak baru dalam anggaran Desember 1798.",
+      facts: ["Pajak penghasilan mulai dipungut tahun 1799 untuk membiayai senjata dan perlengkapan perang.", "Pajak ini sempat dihapus dan dipungut lagi beberapa kali sebelum menjadi permanen.", "Inilah cikal bakal pajak penghasilan modern yang kini dipungut hampir semua negara."]
+    },
+    {
+      title: "Amandemen ke-16: Amerika memungut pajak penghasilan",
+      region: "amerika",
+      field: "ekonomi",
+      date: "1913-02-03",
+      sources: ["https://en.wikipedia.org/wiki/Sixteenth_Amendment_to_the_United_States_Constitution"],
+      context: "Mahkamah Agung Amerika pernah membatalkan pajak penghasilan federal tahun 1895. Untuk memungutnya secara sah, konstitusi harus diubah.",
+      facts: ["Amandemen ke-16 diratifikasi oleh cukup banyak negara bagian pada 3 Februari 1913.", "Amandemen ini mengizinkan Kongres memungut pajak atas penghasilan dari sumber apa pun.", "Pajak penghasilan kemudian menjadi sumber utama penerimaan pemerintah federal Amerika."]
+    },
+    {
+      title: "Frisch memperkenalkan istilah mikro dan makroekonomi",
+      region: "eropa",
+      field: "ekonomi",
+      date: "1933",
+      sources: ["https://en.wikipedia.org/wiki/Ragnar_Frisch"],
+      context: "Ekonom Norwegia Ragnar Frisch ingin membedakan analisis keputusan satu pelaku ekonomi dari analisis ekonomi secara keseluruhan.",
+      facts: ["Frisch memperkenalkan istilah mikroekonomi dan makroekonomi tahun 1933.", "Ia juga ikut mempopulerkan ekonometrika, penggabungan ekonomi, statistik, dan matematika.", "Tahun 1969 Frisch menjadi salah satu penerima pertama Hadiah Nobel Ekonomi."]
+    },
+    {
+      title: "Samuelson menerbitkan buku teks Economics",
+      region: "amerika",
+      field: "ekonomi",
+      date: "1948",
+      sources: ["https://en.wikipedia.org/wiki/Economics_(textbook)"],
+      context: "Setelah Perang Dunia II, universitas Amerika membutuhkan buku pengantar ekonomi yang memasukkan gagasan Keynes. Paul Samuelson dari MIT menulisnya.",
+      facts: ["Buku Economics pertama kali terbit tahun 1948.", "Buku ini memadukan teori harga klasik untuk ekonomi mikro dengan gagasan Keynes untuk ekonomi makro.", "Selama puluhan tahun ia menjadi buku teks ekonomi terlaris di dunia dan diterjemahkan ke banyak bahasa."]
+    },
+    {
+      title: "Nash menerbitkan konsep keseimbangan Nash",
+      region: "amerika",
+      field: "ekonomi",
+      date: "1950",
+      sources: ["https://en.wikipedia.org/wiki/Nash_equilibrium"],
+      context: "John Nash, mahasiswa doktoral matematika di Princeton, mempelajari permainan dengan banyak pemain yang saling memengaruhi.",
+      facts: ["Makalah singkatnya, Equilibrium Points in n-Person Games, terbit tahun 1950.", "Ia membuktikan bahwa permainan semacam itu selalu punya titik keseimbangan: tidak ada pemain yang untung mengubah strateginya sendirian.", "Konsep ini dipakai untuk menganalisis perang harga, lelang, kartel, sampai negosiasi."]
+    },
+    {
+      title: "Solow menerbitkan model pertumbuhan",
+      region: "amerika",
+      field: "ekonomi",
+      date: "1956-02",
+      sources: ["https://en.wikipedia.org/wiki/Solow%E2%80%93Swan_model"],
+      context: "Ekonom bertanya kenapa sebagian negara terus makmur. Robert Solow dari MIT menyusun model sederhana tentang modal, tenaga kerja, dan teknologi.",
+      facts: ["Makalah Solow terbit di Quarterly Journal of Economics edisi Februari 1956. Trevor Swan dari Australia mengembangkan model serupa secara terpisah pada tahun yang sama.", "Model ini menunjukkan tambahan modal makin lama makin kecil hasilnya.", "Kesimpulannya: kenaikan pendapatan per orang dalam jangka panjang terutama datang dari kemajuan teknologi."]
+    },
+    {
+      title: "Kurva Phillips diterbitkan",
+      region: "eropa",
+      field: "ekonomi",
+      date: "1958",
+      sources: ["https://en.wikipedia.org/wiki/Phillips_curve"],
+      context: "Ekonom Selandia Baru A. W. Phillips, yang mengajar di London School of Economics, meneliti data upah dan pengangguran Inggris selama hampir satu abad.",
+      facts: ["Tulisannya terbit di jurnal Economica tahun 1958.", "Ia menemukan bahwa saat pengangguran rendah, upah naik lebih cepat.", "Hubungan ini lalu dibaca sebagai pilihan antara inflasi dan pengangguran, sampai stagflasi 1970-an menunjukkan batasnya."],
+      effects: [["Embargo minyak 1973", "Stagflasi setelah guncangan minyak menunjukkan inflasi dan pengangguran bisa tinggi bersamaan."]]
+    },
+    {
+      title: "Akerlof menerbitkan The Market for Lemons",
+      region: "amerika",
+      field: "ekonomi",
+      date: "1970",
+      sources: ["https://en.wikipedia.org/wiki/The_Market_for_Lemons"],
+      context: "George Akerlof bertanya kenapa mobil bekas yang hampir baru dijual jauh lebih murah dari mobil baru.",
+      facts: ["Makalahnya terbit di Quarterly Journal of Economics tahun 1970.", "Jawabannya informasi asimetris: penjual tahu mutu mobilnya, pembeli tidak, sehingga mobil bagus terdesak keluar dari pasar.", "Tulisan ini mengantar Akerlof meraih Hadiah Nobel Ekonomi tahun 2001."]
+    },
+    {
+      title: "Kesepakatan pajak minimum global 15 persen",
+      region: "global",
+      field: "ekonomi",
+      date: "2021-10-08",
+      sources: ["https://en.wikipedia.org/wiki/Global_minimum_corporate_tax_rate"],
+      context: "Perusahaan multinasional bisa memindahkan laba ke negara bertarif pajak rendah, dan banyak negara berlomba menurunkan tarif untuk menarik investasi.",
+      facts: ["Pada 8 Oktober 2021, 137 negara dalam Inclusive Framework OECD/G20 menyetujui pajak minimum global 15 persen.", "Aturan ini berlaku untuk grup multinasional besar. Kalau labanya dipajaki di bawah 15 persen, negara lain boleh memungut kekurangannya.", "Indonesia termasuk negara yang ikut menyetujui kesepakatan ini."]
+    },
+    {
       title: "Kuznets menghitung pendapatan nasional Amerika", "who": ["Simon Kuznets"],
       region: "amerika",
       field: "ekonomi",
@@ -7585,6 +7677,14 @@ window.TIMELINE = {
   ],
 
   places: {
+    "Boston Tea Party": [42.3536, -71.0524, "Pelabuhan Boston"],
+    "Pitt memperkenalkan pajak penghasilan": [51.4995, -0.1248, "Westminster, London"],
+    "Amandemen ke-16: Amerika memungut pajak penghasilan": [38.8899, -77.0091, "Washington, D.C."],
+    "Samuelson menerbitkan buku teks Economics": [42.3601, -71.0942, "MIT, Cambridge, Amerika Serikat"],
+    "Nash menerbitkan konsep keseimbangan Nash": [40.3431, -74.6551, "Universitas Princeton, Amerika Serikat"],
+    "Solow menerbitkan model pertumbuhan": [42.3601, -71.0942, "MIT, Cambridge, Amerika Serikat"],
+    "Kurva Phillips diterbitkan": [51.5144, -0.1165, "London School of Economics"],
+    "Kesepakatan pajak minimum global 15 persen": [48.8616, 2.2687, "Markas OECD, Paris"],
     "Markowitz menerbitkan Portfolio Selection": [41.7886, -87.5987, "Universitas Chicago, Amerika Serikat"],
     "UUD 1945 disahkan dengan Pasal 33": [-6.1756, 106.8303, "Gedung Pancasila, Jakarta"],
     "Manifesto Komunis terbit": [51.5074, -0.1278, "London"],
@@ -8281,6 +8381,8 @@ window.TIMELINE = {
     {"title": "Great Economists", "desc": "Dari Adam Smith sampai Kahneman: orang-orang yang mengubah cara dunia memahami uang, pasar, dan negara, beserta para politisi yang menjalankan gagasan mereka.", "people": ["Adam Smith", "David Ricardo", "Karl Marx", "Friedrich Engels", "Otto von Bismarck", "Vladimir Lenin", "John Maynard Keynes", "Friedrich Hayek", "Simon Kuznets", "Milton Friedman", "Harry Markowitz", "Paul Volcker", "Margaret Thatcher", "Deng Xiaoping", "Daniel Kahneman", "Amos Tversky", "Sumitro Djojohadikusumo", "Widjojo Nitisastro"], "events": ["Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif", "Manifesto Komunis terbit", "Marx menerbitkan Das Kapital", "Bismarck memperkenalkan pensiun negara", "Revolusi Bolshevik di Rusia", "Lenin memperkenalkan NEP", "Kuznets menghitung pendapatan nasional Amerika", "Keynes menerbitkan The General Theory", "Hayek menerbitkan The Road to Serfdom", "Markowitz menerbitkan Portfolio Selection", "Friedman dan Schwartz menerbitkan A Monetary History", "Deng Xiaoping membuka ekonomi Tiongkok", "Kahneman dan Tversky menerbitkan teori prospek", "Volcker menaikkan suku bunga", "Privatisasi British Telecom"]},
     { title: "Economic Systems", desc: "Feodalisme, merkantilisme, kapitalisme, sosialisme, komunisme, model Nordik, sampai kapitalisme negara Tiongkok dan Pasal 33: bagaimana tiap masyarakat memutuskan siapa memiliki apa.",
       events: ["Tanam Paksa (Cultuurstelsel) dimulai", "Adam Smith menerbitkan The Wealth of Nations", "Manifesto Komunis terbit", "Marx menerbitkan Das Kapital", "Bismarck memperkenalkan pensiun negara", "Revolusi Bolshevik di Rusia", "Lenin memperkenalkan NEP", "Rencana Lima Tahun pertama Uni Soviet", "New Deal Roosevelt", "UUD 1945 disahkan dengan Pasal 33", "Mark Jerman lahir dan Blokade Berlin", "Yugoslavia memperkenalkan swakelola buruh", "Model Rehn-Meidner di Swedia", "Lompatan Jauh ke Depan", "Dekret Presiden 5 Juli 1959", "Chile menjalankan resep Chicago Boys", "Deng Xiaoping membuka ekonomi Tiongkok", "Privatisasi British Telecom", "Doi Moi: Vietnam membuka ekonomi", "Tembok Berlin runtuh", "Runtuhnya Uni Soviet", "Tiongkok masuk WTO", "Danantara diluncurkan"] },
+    { title: "Taxes Through History", desc: "Dari teh yang dibuang ke pelabuhan Boston sampai pajak minimum global: bagaimana pajak memicu revolusi, membiayai perang, menguras jajahan, dan kini diperebutkan antarnegara.",
+      events: ["Boston Tea Party", "Pitt memperkenalkan pajak penghasilan", "Inggris merebut Jawa", "Tanam Paksa (Cultuurstelsel) dimulai", "Amandemen ke-16: Amerika memungut pajak penghasilan", "Reagan memangkas pajak besar-besaran", "Kasus pajak Asian Agri", "Tax amnesty Indonesia", "Kesepakatan pajak minimum global 15 persen", "Insentif PPN mobil listrik", "PPN 12 persen untuk barang mewah"] },
     { title: "Legendary Investors", desc: "Graham, Buffett, Munger, Soros, Templeton, Bogle, Dalio, sampai Lo Kheng Hong: siapa belajar dari siapa, dan bagaimana taruhan mereka bersinggungan dengan krisis.",
       people: ["Jesse Livermore", "John Maynard Keynes", "Benjamin Graham", "Philip Fisher", "John Templeton", "Walter Schloss", "Charlie Munger", "Warren Buffett", "John Bogle", "George Soros", "Jim Rogers", "Julian Robertson", "Mark Mobius", "Jim Simons", "Peter Lynch", "Ray Dalio", "Howard Marks", "Stanley Druckenmiller", "Scott Bessent", "Lo Kheng Hong", "Li Lu", "Michael Burry"],
       events: ["Jesse Livermore bertaruh turun saat Panik 1907", "Graham dan Dodd menerbitkan Security Analysis", "Keynes menerbitkan The General Theory", "Templeton membeli semua saham di bawah 1 dolar", "The Intelligent Investor terbit", "Buffett belajar dari Graham di Columbia", "Buffett mendirikan Buffett Partnership", "Fisher menerbitkan Common Stocks and Uncommon Profits", "Buffett bertemu Charlie Munger", "Buffett mengambil alih Berkshire Hathaway", "Berkshire membeli See's Candies", "Soros dan Rogers mendirikan Quantum Fund", "Ray Dalio mendirikan Bridgewater", "Bogle meluncurkan index fund pertama", "Julian Robertson mendirikan Tiger Management", "Templeton merekrut Mark Mobius untuk emerging market", "Black Monday", "Buffett membeli saham Coca-Cola", "Druckenmiller bergabung dengan Soros", "Black Wednesday: Soros mengalahkan Bank of England", "Mahathir menyalahkan Soros atas krisis", "Lo Kheng Hong memborong saham saat krisis 1998", "Howard Marks menulis memo bubble.com", "Dot-com bubble pecah", "Tiger Management ditutup", "Michael Burry bertaruh melawan kredit perumahan", "Lehman Brothers bangkrut", "Buffett menanam 5 miliar dolar di Goldman Sachs", "Berkshire membeli saham BYD", "Buffett memenangi taruhan melawan hedge fund", "Berkshire membeli saham lima perusahaan dagang Jepang", "Archegos runtuh", "BYD masuk pasar Indonesia", "Scott Bessent menjadi Menteri Keuangan Amerika", "Ray Dalio diumumkan sebagai penasihat Danantara", "Buffett mengumumkan pensiun sebagai CEO", "Buffett mundur sebagai ketua Berkshire"] },
@@ -8351,7 +8453,7 @@ window.TIMELINE = {
         "William Soeryadjaya", "Edwin Soeryadjaya", "Mochtar Riady", "James Riady", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo", "Achmad Bakrie", "Aburizal Bakrie"] },
     { title: "Schools of Economic Thought", desc: "Dari merkantilisme zaman VOC, Adam Smith, Marx, dan Keynes sampai monetarisme, behavioral economics, dan pemotongan pajak Reagan: gagasan yang saling bantah dan kejadian yang membuktikan atau mematahkannya.",
       people: ["John Maynard Keynes"],
-      events: ["Buku Thomas Mun, pegangan kaum merkantilis, terbit", "Quesnay menggambar Tableau économique", "Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif", "Marx menerbitkan Das Kapital", "Revolusi marginal: Menger dan Jevons", "Alfred Marshall menerbitkan Principles of Economics", "Crash Wall Street dan awal Great Depression", "Keynes menerbitkan The General Theory", "Hayek menerbitkan The Road to Serfdom", "Friedman dan Schwartz menerbitkan A Monetary History", "Embargo minyak 1973", "Kahneman dan Tversky menerbitkan teori prospek", "Volcker menaikkan suku bunga", "Reagan memangkas pajak besar-besaran", "Lehman Brothers bangkrut"] },
+      events: ["Buku Thomas Mun, pegangan kaum merkantilis, terbit", "Quesnay menggambar Tableau économique", "Adam Smith menerbitkan The Wealth of Nations", "Ricardo menjelaskan keunggulan komparatif", "Marx menerbitkan Das Kapital", "Revolusi marginal: Menger dan Jevons", "Alfred Marshall menerbitkan Principles of Economics", "Crash Wall Street dan awal Great Depression", "Frisch memperkenalkan istilah mikro dan makroekonomi", "Keynes menerbitkan The General Theory", "Hayek menerbitkan The Road to Serfdom", "Samuelson menerbitkan buku teks Economics", "Nash menerbitkan konsep keseimbangan Nash", "Solow menerbitkan model pertumbuhan", "Kurva Phillips diterbitkan", "Akerlof menerbitkan The Market for Lemons", "Friedman dan Schwartz menerbitkan A Monetary History", "Embargo minyak 1973", "Kahneman dan Tversky menerbitkan teori prospek", "Volcker menaikkan suku bunga", "Reagan memangkas pajak besar-besaran", "Lehman Brothers bangkrut"] },
     { title: "Private Equity & Private Markets", desc: "Membeli perusahaan dengan utang, memperbaikinya, lalu menjualnya lagi: dari J. P. Morgan dan LBO pertama McLean sampai KKR, Blackstone, dan pasar private credit 2 triliun dolar.",
       people: ["J. P. Morgan"],
       events: ["McLean Industries melakukan leveraged buyout pertama", "KKR didirikan", "Blackstone didirikan", "KKR mengambil alih RJR Nabisco", "Dot-com bubble pecah", "Blackstone melantai di bursa", "Lehman Brothers bangkrut", "IMF: private credit tembus 2 triliun dolar", "Danantara diluncurkan"] },

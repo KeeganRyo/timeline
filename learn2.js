@@ -579,6 +579,195 @@ window.LEARN2.push({
   ]
 });
 
+// ---------------------------------------------------------------- Microeconomics
+window.LEARN2.push({
+  id: "u29", title: "Microeconomics", icon: "store",
+  desc: "Ekonomi dari dekat: keputusan satu orang, satu toko, satu pasar. Biaya, bentuk pasar, kegagalan pasar, dan teori permainan.",
+  lessons: [
+    { id: "u29l1", title: "Berpikir di margin", icon: "scale",
+      goal: "Membedakan mikro dan makro, lalu memakai biaya dan manfaat marginal untuk mengambil keputusan.",
+      recap: ["Mikroekonomi melihat orang, perusahaan, dan satu pasar; makroekonomi melihat ekonomi satu negara.", "Keputusan yang baik membandingkan manfaat dan biaya dari satu langkah tambahan.", "Sunk cost sudah hilang dan tidak boleh ikut menentukan keputusan berikutnya."],
+      steps: [
+        { t: "card", title: "Mikro dan makro", text: ["Tahun 1933 ekonom Norwegia Ragnar Frisch memperkenalkan istilah mikroekonomi dan makroekonomi.", "Mikro melihat dari dekat: kenapa harga cabai naik, berapa harga yang dipasang warung kopi, berapa jam kamu mau lembur. Makro melihat gambaran besar: PDB, inflasi, pengangguran, dan suku bunga satu negara."], see: "Frisch memperkenalkan istilah mikro dan makroekonomi" },
+        { t: "match", q: "Masuk mikro atau makro?", pairs: [["Harga tiket konser naik karena peminatnya banyak", "Mikro"], ["Inflasi Indonesia tahun ini", "Makro"], ["Warung menambah satu karyawan", "Mikro"], ["Bank Indonesia menurunkan BI Rate", "Makro"]] },
+        { t: "card", title: "Satu langkah lagi", text: ["Ekonom jarang bertanya 'semua atau tidak sama sekali'. Mereka bertanya: kalau saya menambah satu lagi, apa untung dan ruginya?", "Inilah berpikir di margin. Toko roti akan memanggang satu loyang lagi selama tambahan penjualannya lebih besar dari tambahan biaya tepung, listrik, dan tenaga."], ex: "Satu jam belajar tambahan sebelum ujian manfaatnya besar. Jam ke-10 tanpa tidur manfaatnya kecil dan biayanya besar. Margin yang menentukan kapan berhenti." },
+        { t: "pick", q: "Kapan perusahaan sebaiknya berhenti menambah produksi?", opts: ["Saat biaya membuat satu unit tambahan sudah melebihi pendapatan dari unit itu", "Saat pabrik penuh", "Saat untung totalnya mulai positif"], why: "Selama satu unit tambahan masih memberi pendapatan lebih besar dari biayanya, menambah produksi menambah untung." },
+        { t: "card", title: "Jebakan sunk cost", text: ["Sunk cost adalah biaya yang sudah keluar dan tidak bisa kembali, apa pun keputusanmu.", "Contohnya tiket bioskop yang sudah dibeli. Kalau filmnya membosankan, uang tiket tetap hilang entah kamu bertahan atau pulang. Yang perlu ditimbang hanya: dua jam ke depan lebih berharga dipakai untuk apa?"] },
+        { t: "tf", q: "Proyek yang sudah menghabiskan banyak uang harus dilanjutkan supaya uangnya tidak sia-sia.", a: false, why: "Uang yang sudah keluar tetap hilang. Lanjutkan hanya kalau manfaat ke depan lebih besar dari biaya ke depan." }
+      ] },
+    { id: "u29l2", title: "Biaya dan skala usaha", icon: "factory",
+      goal: "Membedakan biaya tetap dan variabel, menghitung titik impas, dan memahami skala ekonomi.",
+      recap: ["Biaya tetap tidak berubah walau produksi naik; biaya variabel naik mengikuti produksi.", "Titik impas = biaya tetap dibagi selisih harga dan biaya variabel per unit.", "Skala ekonomi membuat biaya per unit turun saat produksi makin besar."],
+      steps: [
+        { t: "card", title: "Dua jenis biaya", text: ["Biaya tetap harus dibayar berapa pun yang terjual: sewa tempat, cicilan mesin, gaji tetap.", "Biaya variabel naik turun mengikuti produksi: bahan baku, kemasan, ongkos kirim per paket."] },
+        { t: "match", q: "Pasangkan biaya warung kopi dengan jenisnya", pairs: [["Sewa ruko per bulan", "Biaya tetap"], ["Biji kopi dan susu", "Biaya variabel"], ["Cicilan mesin espresso", "Biaya tetap"], ["Gelas plastik", "Biaya variabel"]] },
+        { t: "card", title: "Titik impas", text: ["Setiap gelas yang terjual menyumbang selisih harga jual dan biaya variabelnya. Selisih ini dipakai untuk menutup biaya tetap.", "Titik impas adalah jumlah penjualan saat semua biaya tetap sudah tertutup. Di atas titik itu, barulah usaha untung."], ex: "Sewa dan cicilan Rp9 juta sebulan. Kopi dijual Rp20 ribu dengan biaya bahan Rp8 ribu, jadi tiap gelas menyumbang Rp12 ribu. Titik impasnya 9 juta / 12 ribu = 750 gelas sebulan, sekitar 25 gelas sehari." },
+        { t: "pick", q: "Biaya tetap Rp6 juta, harga Rp15 ribu, biaya variabel Rp5 ribu per unit. Berapa titik impasnya?", opts: ["600 unit", "400 unit", "1.200 unit"], why: "Tiap unit menyumbang 15 - 5 = Rp10 ribu. Rp6 juta dibagi Rp10 ribu = 600 unit." },
+        { t: "card", title: "Makin besar, makin murah", text: ["Pabrik mi instan yang membuat jutaan bungkus bisa membeli tepung dalam jumlah raksasa dengan harga murah dan membagi biaya mesin ke banyak bungkus. Biaya per bungkusnya jauh lebih rendah dari usaha rumahan.", "Inilah skala ekonomi. Ia menjelaskan kenapa banyak industri dikuasai segelintir perusahaan besar. Tapi ada batasnya: perusahaan yang terlalu besar bisa lamban dan boros."] },
+        { t: "tf", q: "Skala ekonomi membuat biaya per unit turun ketika produksi bertambah.", a: true, why: "Biaya tetap dibagi ke lebih banyak unit, dan pembelian besar mendapat harga lebih murah." }
+      ] },
+    { id: "u29l3", title: "Bentuk pasar", icon: "users",
+      goal: "Membedakan persaingan sempurna, persaingan monopolistik, oligopoli, dan monopoli.",
+      recap: ["Makin banyak penjual, makin kecil kekuatan tiap penjual atas harga.", "Persaingan monopolistik bersaing lewat merek dan rasa; oligopoli dikuasai sedikit pemain besar.", "Monopoli bisa memasang harga tinggi, karena itu negara punya aturan persaingan usaha."],
+      steps: [
+        { t: "card", title: "Dari ramai ke sendirian", text: ["Persaingan sempurna: banyak penjual barang yang sama persis, seperti petani cabai di pasar induk. Tidak ada yang bisa menaikkan harga sendirian.", "Persaingan monopolistik: banyak penjual, tapi barangnya dibedakan lewat merek dan rasa, seperti kedai kopi dan warung bakso. Masing-masing punya sedikit kekuatan harga."] },
+        { t: "card", title: "Sedikit pemain, satu pemain", text: ["Oligopoli: pasar dikuasai segelintir perusahaan besar, seperti operator seluler atau maskapai. Mereka saling mengamati dan kadang tergoda bersekongkol.", "Monopoli: hanya ada satu penjual. Ia bisa memasang harga lebih tinggi dan produksi lebih sedikit. Standard Oil milik Rockefeller pernah menguasai sekitar 90 persen kilang minyak Amerika sampai dipecah pengadilan."], see: "Standard Oil dipecah" },
+        { t: "match", q: "Pasangkan contoh dengan bentuk pasarnya", pairs: [["Petani cabai di pasar induk", "Persaingan sempurna"], ["Kedai kopi dengan merek masing-masing", "Persaingan monopolistik"], ["Tiga operator seluler besar", "Oligopoli"], ["Satu-satunya pemasok listrik di sebuah pulau", "Monopoli"]] },
+        { t: "pick", q: "Kenapa monopoli cenderung merugikan konsumen?", opts: ["Tanpa pesaing, penjual bisa menaikkan harga dan mengurangi produksi", "Karena barangnya selalu palsu", "Karena monopoli dilarang memakai teknologi"], why: "Tanpa ancaman pesaing, tidak ada yang memaksa harga turun atau mutu naik." },
+        { t: "card", title: "Wasit persaingan", text: ["Di Indonesia, persaingan usaha diawasi KPPU berdasarkan UU Nomor 5 Tahun 1999. Kartel harga dan penyalahgunaan posisi dominan bisa dihukum denda.", "Tidak semua monopoli buruk. Untuk jaringan listrik atau air, satu jaringan lebih efisien daripada dua yang tumpang tindih. Itu disebut monopoli alamiah, dan harganya biasanya diatur negara."] },
+        { t: "tf", q: "Di pasar persaingan sempurna, satu petani bisa menaikkan harga cabai sesukanya.", a: false, why: "Pembeli akan pindah ke ratusan petani lain yang menjual cabai yang sama dengan harga pasar." }
+      ] },
+    { id: "u29l4", title: "Saat pasar gagal", icon: "triangle-alert",
+      goal: "Mengenali kegagalan pasar: eksternalitas, barang publik, dan informasi asimetris.",
+      recap: ["Eksternalitas adalah dampak transaksi pada orang yang tidak ikut bertransaksi.", "Barang publik sulit dibiayai pasar karena orang bisa ikut menikmati tanpa membayar (free rider).", "Informasi asimetris bisa merusak pasar, seperti pasar mobil bekas dalam tulisan Akerlof."],
+      steps: [
+        { t: "card", title: "Pasar tidak selalu benar", text: ["Pasar bekerja baik kalau harga mencerminkan semua biaya dan manfaat. Kadang itu tidak terjadi, dan ekonom menyebutnya kegagalan pasar.", "Contoh paling umum adalah eksternalitas. Pabrik yang membuang limbah ke sungai tidak membayar kerugian nelayan di hilir, jadi harga barangnya terlalu murah dan produksinya terlalu banyak."] },
+        { t: "card", title: "Penumpang gelap", text: ["Lampu jalan, mercusuar, dan pertahanan negara dinikmati semua orang, dibayar atau tidak. Ini disebut barang publik.", "Karena orang bisa ikut menikmati tanpa membayar, sulit menjualnya lewat pasar. Masalah ini disebut free rider, dan karena itulah barang publik biasanya dibiayai pajak."] },
+        { t: "pick", q: "Mana yang paling tepat disebut barang publik?", opts: ["Lampu penerangan jalan", "Sepiring nasi goreng", "Tiket pesawat"], why: "Satu orang menikmati lampu jalan tidak mengurangi jatah orang lain, dan sulit melarang orang yang tidak membayar untuk ikut menikmatinya." },
+        { t: "card", title: "Pasar mobil bekas", text: ["Tahun 1970 George Akerlof menulis The Market for Lemons. Penjual mobil bekas tahu mobilnya bagus atau rusak, pembeli tidak. Pembeli lalu hanya mau membayar harga rata-rata.", "Akibatnya pemilik mobil bagus enggan menjual, sehingga yang tersisa di pasar makin banyak mobil buruk. Informasi asimetris bisa membuat pasar menyusut. Garansi, inspeksi, dan ulasan adalah cara pasar melawannya."], see: "Akerlof menerbitkan The Market for Lemons" },
+        { t: "match", q: "Pasangkan masalah dengan jenis kegagalan pasarnya", pairs: [["Asap pabrik mengganggu warga sekitar", "Eksternalitas negatif"], ["Warga enggan iuran ronda tapi tetap merasa aman", "Free rider"], ["Penjual tahu cacat barangnya, pembeli tidak", "Informasi asimetris"]] },
+        { t: "tf", q: "Pajak karbon adalah cara memasukkan biaya polusi ke dalam harga.", a: true, why: "Pajak membuat pencemar ikut membayar kerugian yang selama ini ditanggung orang lain, sehingga eksternalitasnya masuk ke harga." }
+      ] },
+    { id: "u29l5", title: "Teori permainan", icon: "puzzle",
+      goal: "Memahami dilema tahanan, keseimbangan Nash, dan kenapa kartel sulit bertahan.",
+      recap: ["Teori permainan mempelajari keputusan yang hasilnya bergantung pada keputusan orang lain.", "Keseimbangan Nash: tidak ada pemain yang mau mengubah pilihannya sendirian.", "Dilema tahanan menjelaskan perang harga dan kenapa kartel mudah pecah."],
+      steps: [
+        { t: "card", title: "Keputusan yang saling bergantung", text: ["Harga yang tepat untuk tokomu bergantung pada harga toko sebelah. Teori permainan mempelajari keadaan seperti ini.", "Tahun 1950 John Nash menunjukkan bahwa permainan semacam ini selalu punya titik keseimbangan: keadaan ketika tidak ada pemain yang untung kalau mengubah pilihannya sendirian. Itulah keseimbangan Nash."], see: "Nash menerbitkan konsep keseimbangan Nash" },
+        { t: "card", title: "Dilema tahanan", text: ["Dua tersangka diperiksa terpisah. Kalau keduanya diam, masing-masing dihukum 1 tahun. Kalau satu mengaku dan yang lain diam, yang mengaku bebas dan yang diam dihukum 10 tahun. Kalau keduanya mengaku, masing-masing 5 tahun.", "Apa pun pilihan temannya, mengaku selalu lebih menguntungkan bagi diri sendiri. Akhirnya keduanya mengaku dan dihukum 5 tahun, padahal kalau sama-sama diam cukup 1 tahun."] },
+        { t: "pick", q: "Dua SPBU bersebelahan. Kalau keduanya pasang harga tinggi, sama-sama untung besar. Tapi yang memotong harga sendirian merebut semua pembeli. Apa yang paling mungkin terjadi?", opts: ["Keduanya memotong harga dan untungnya sama-sama menipis", "Keduanya bertahan di harga tinggi selamanya", "Keduanya tutup"], why: "Ini dilema tahanan. Masing-masing tergoda memotong harga, sehingga keseimbangannya justru perang harga." },
+        { t: "card", title: "Kenapa kartel rapuh", text: ["Kartel adalah kesepakatan para penjual untuk membatasi produksi supaya harga naik. Masalahnya, setiap anggota tergoda diam-diam memproduksi lebih banyak dan menikmati harga tinggi.", "OPEC berkali-kali menghadapi anggota yang melanggar kuota. Ketika anggota saling curiga, kesepakatan bisa runtuh dan harga minyak anjlok."], see: "OPEC didirikan" },
+        { t: "tf", q: "Dalam keseimbangan Nash, hasilnya selalu yang terbaik untuk semua pemain.", a: false, why: "Dilema tahanan menunjukkan keseimbangan Nash bisa lebih buruk bagi semua pemain dibanding kalau mereka bisa saling percaya." },
+        { t: "order", q: "Urutkan dari yang paling lama", items: ["Revolusi marginal: Menger dan Jevons", "Frisch memperkenalkan istilah mikro dan makroekonomi", "Nash menerbitkan konsep keseimbangan Nash", "Akerlof menerbitkan The Market for Lemons"] }
+      ] }
+  ]
+});
+
+// ---------------------------------------------------------------- Macroeconomics
+window.LEARN2.push({
+  id: "u30", title: "Macroeconomics", icon: "globe",
+  desc: "Ekonomi dari jauh: permintaan dan penawaran agregat, kebijakan fiskal dan moneter, kurva Phillips, pertumbuhan, dan ekonomi terbuka.",
+  lessons: [
+    { id: "u30l1", title: "Gambaran besar", icon: "earth",
+      goal: "Memahami permintaan agregat, penawaran agregat, dan output gap.",
+      recap: ["Permintaan agregat = konsumsi + investasi + belanja pemerintah + ekspor bersih.", "Penawaran agregat adalah kemampuan ekonomi memproduksi barang dan jasa.", "Output gap negatif berarti ekonomi lesu; output gap positif berarti ekonomi kepanasan dan inflasi mengintai."],
+      steps: [
+        { t: "card", title: "Satu negara, satu pasar raksasa", text: ["Makroekonomi memperlakukan seluruh negara seperti satu pasar. Sisi permintaannya disebut permintaan agregat: total belanja rumah tangga, perusahaan, pemerintah, dan pembeli luar negeri.", "Sisi penawarannya disebut penawaran agregat: berapa banyak barang dan jasa yang bisa diproduksi dengan pekerja, mesin, dan teknologi yang ada."] },
+        { t: "card", title: "Buku yang mengajari dunia", text: ["Tahun 1948 Paul Samuelson menerbitkan buku teks Economics. Buku ini memperkenalkan generasi mahasiswa pada pembagian mikro dan makro, serta gagasan Keynes tentang permintaan agregat.", "Sampai sekarang hampir semua buku pengantar ekonomi mengikuti susunan yang dipopulerkannya."], see: "Samuelson menerbitkan buku teks Economics" },
+        { t: "match", q: "Pasangkan dengan komponen permintaan agregat", pairs: [["Keluarga membeli motor baru", "Konsumsi"], ["Pabrik membeli mesin baru", "Investasi"], ["Pemerintah membangun jalan tol", "Belanja pemerintah"], ["Batu bara dijual ke India", "Ekspor"]] },
+        { t: "card", title: "Output gap", text: ["Output potensial adalah produksi yang bisa dicapai kalau semua pekerja dan mesin dipakai secara wajar. Selisih produksi nyata dengan potensialnya disebut output gap.", "Kalau negatif, banyak pabrik menganggur dan orang sulit mencari kerja. Kalau positif, ekonomi bekerja melebihi kemampuannya dan harga-harga cenderung naik."] },
+        { t: "pick", q: "Permintaan melonjak jauh di atas kemampuan produksi. Apa risikonya?", opts: ["Inflasi naik", "Pengangguran melonjak", "Harga-harga turun"], why: "Terlalu banyak uang mengejar barang yang terbatas, sehingga harga naik." },
+        { t: "tf", q: "Saat resesi, output gap biasanya negatif.", a: true, why: "Produksi nyata jatuh di bawah kemampuannya: pabrik menganggur dan pekerja kehilangan pekerjaan." }
+      ] },
+    { id: "u30l2", title: "Gas dan rem: fiskal vs moneter", icon: "gauge",
+      goal: "Membandingkan kebijakan fiskal dan moneter, serta memahami multiplier dan crowding out.",
+      recap: ["Kebijakan fiskal dijalankan pemerintah lewat belanja dan pajak; kebijakan moneter dijalankan bank sentral lewat suku bunga.", "Multiplier: satu rupiah belanja bisa memutar ekonomi lebih dari satu rupiah.", "Crowding out: utang pemerintah yang besar bisa menaikkan bunga dan menyingkirkan investasi swasta."],
+      steps: [
+        { t: "card", title: "Dua pedal", text: ["Kebijakan fiskal ada di tangan pemerintah dan DPR: menaikkan atau menurunkan belanja dan pajak lewat APBN.", "Kebijakan moneter ada di tangan bank sentral: menaikkan atau menurunkan suku bunga dan mengatur jumlah uang. Di Indonesia, Bank Indonesia lewat BI Rate."] },
+        { t: "match", q: "Fiskal atau moneter?", pairs: [["Bansos tunai saat pandemi", "Fiskal"], ["BI Rate turun 0,25 persen", "Moneter"], ["Insentif PPN mobil listrik", "Fiskal"], ["The Fed menaikkan suku bunga", "Moneter"]] },
+        { t: "card", title: "Efek berantai", text: ["Pemerintah membayar kontraktor Rp1 miliar untuk membangun jembatan. Kontraktor membayar pekerja, pekerja belanja di warung, pemilik warung belanja ke grosir.", "Satu rupiah belanja awal berputar berkali-kali. Inilah multiplier yang ditekankan Keynes saat Great Depression: kalau swasta tidak mau belanja, pemerintah bisa memulai putarannya."], see: "Keynes menerbitkan The General Theory" },
+        { t: "card", title: "Stabilisator otomatis dan crowding out", text: ["Sebagian rem dan gas bekerja sendiri. Saat resesi penerimaan pajak turun dan bantuan sosial naik tanpa perlu keputusan baru. Ini disebut stabilisator otomatis.", "Tapi utang punya harga. Kalau pemerintah meminjam sangat banyak, persaingan memperebutkan dana bisa menaikkan bunga, sehingga perusahaan swasta batal berinvestasi. Ini disebut crowding out."] },
+        { t: "pick", q: "Inflasi Amerika menembus belasan persen di akhir 1970-an. Pedal apa yang diinjak Paul Volcker?", opts: ["Rem moneter: suku bunga dinaikkan tajam", "Gas fiskal: belanja pemerintah dinaikkan", "Gas moneter: uang dicetak lebih banyak"], why: "Volcker menaikkan suku bunga sampai sekitar 20 persen. Inflasi turun, tapi Amerika sempat resesi." },
+        { t: "tf", q: "Menurunkan suku bunga adalah contoh kebijakan fiskal.", a: false, why: "Suku bunga diatur bank sentral, jadi itu kebijakan moneter. Fiskal menyangkut belanja dan pajak pemerintah." }
+      ] },
+    { id: "u30l3", title: "Pengangguran vs inflasi", icon: "thermometer",
+      goal: "Memahami kurva Phillips dan kenapa ia runtuh saat stagflasi.",
+      recap: ["Kurva Phillips: pengangguran rendah sering disertai upah dan harga yang naik cepat.", "Hubungan itu tidak stabil; ekspektasi inflasi bisa menggesernya.", "Stagflasi 1970-an menunjukkan inflasi dan pengangguran bisa tinggi bersamaan."],
+      steps: [
+        { t: "card", title: "Kurva yang terkenal", text: ["Tahun 1958 ekonom Selandia Baru A. W. Phillips menerbitkan data hampir seabad dari Inggris di jurnal Economica: saat pengangguran rendah, upah naik cepat; saat pengangguran tinggi, upah naik pelan.", "Ekonom lain lalu membacanya sebagai menu pilihan: mau pengangguran rendah, terimalah inflasi lebih tinggi."], see: "Kurva Phillips diterbitkan" },
+        { t: "pick", q: "Menurut kurva Phillips versi awal, apa yang biasanya menyertai pengangguran yang sangat rendah?", opts: ["Upah dan harga naik lebih cepat", "Harga-harga turun", "Suku bunga nol"], why: "Pekerja langka, perusahaan berebut pekerja dengan menaikkan upah, lalu biaya itu diteruskan ke harga." },
+        { t: "card", title: "Menu yang ternyata palsu", text: ["Milton Friedman dan Edmund Phelps mengingatkan bahwa pekerja akan menyesuaikan diri. Kalau inflasi terus tinggi, mereka menuntut kenaikan upah lebih besar, dan pengangguran kembali ke tingkat semula sementara inflasi tetap tinggi.", "Tahun 1970-an membuktikannya. Embargo minyak membuat harga melonjak sementara pengangguran juga naik. Gabungan buruk ini disebut stagflasi."], see: "Embargo minyak 1973" },
+        { t: "tf", q: "Stagflasi berarti inflasi tinggi dan pengangguran tinggi terjadi bersamaan.", a: true, why: "Stagnasi ekonomi ditambah inflasi. Kurva Phillips versi awal tidak bisa menjelaskannya." },
+        { t: "card", title: "Pelajaran untuk bank sentral", text: ["Kini bank sentral menjaga ekspektasi inflasi: kalau masyarakat percaya inflasi akan rendah, pedagang tidak buru-buru menaikkan harga dan pekerja tidak menuntut kenaikan upah berlebihan.", "Karena itu Bank Indonesia mengumumkan sasaran inflasi dan berusaha keras agar dipercaya."] },
+        { t: "blank", q: "Inflasi tinggi yang terjadi bersamaan dengan ekonomi lesu disebut ___.", opts: ["stagflasi", "deflasi", "hiperinflasi"], why: "Stagflasi gabungan stagnasi dan inflasi, seperti yang dialami banyak negara di era 1970-an." }
+      ] },
+    { id: "u30l4", title: "Pertumbuhan jangka panjang", icon: "sprout",
+      goal: "Memahami model Solow: modal, tenaga kerja, dan teknologi sebagai sumber pertumbuhan.",
+      recap: ["Ekonomi tumbuh karena tambahan pekerja, tambahan modal, dan kemajuan teknologi.", "Menambah modal terus-menerus makin lama makin kecil hasil tambahannya.", "Dalam jangka panjang, kenaikan pendapatan per orang terutama datang dari produktivitas dan teknologi."],
+      steps: [
+        { t: "card", title: "Tiga bahan pertumbuhan", text: ["Tahun 1956 Robert Solow menerbitkan model pertumbuhan yang masih diajarkan hingga sekarang. Produksi bergantung pada tiga hal: tenaga kerja, modal seperti mesin dan jalan, serta teknologi atau cara kerja yang lebih pintar.", "Pertanyaannya: mana yang membuat orang makin makmur dalam jangka panjang?"], see: "Solow menerbitkan model pertumbuhan" },
+        { t: "card", title: "Hasil yang makin menyusut", text: ["Satu traktor pertama di desa melipatgandakan panen. Traktor kesepuluh menambah jauh lebih sedikit. Menambah modal tanpa ilmu baru makin lama makin kecil hasil tambahannya.", "Kesimpulan Solow: tabungan dan investasi bisa mempercepat pertumbuhan untuk sementara, tapi kemakmuran yang terus naik hanya datang dari kemajuan teknologi dan produktivitas."] },
+        { t: "pick", q: "Menurut model Solow, apa sumber utama kenaikan pendapatan per orang dalam jangka sangat panjang?", opts: ["Kemajuan teknologi dan produktivitas", "Menambah jumlah penduduk", "Mencetak uang lebih banyak"], why: "Tambahan modal hasilnya makin kecil, dan tambahan penduduk tidak menaikkan pendapatan per orang. Yang bisa terus mendorongnya adalah teknologi." },
+        { t: "card", title: "Mengejar ketertinggalan", text: ["Model Solow juga meramalkan negara miskin bisa tumbuh lebih cepat, karena tambahan modal di sana masih sangat produktif. Korea Selatan dan Tiongkok tumbuh pesat sambil mengejar teknologi negara maju.", "Tapi mengejar tidak otomatis. Banyak negara terjebak di pendapatan menengah karena pendidikan, institusi, atau inovasinya tidak ikut naik."], see: "Deng Xiaoping membuka ekonomi Tiongkok" },
+        { t: "tf", q: "Menambah mesin terus-menerus tanpa teknologi baru akan membuat pertumbuhan naik tanpa batas.", a: false, why: "Hasil tambahan modal makin kecil. Tanpa teknologi baru, pertumbuhan per orang akhirnya melambat." },
+        { t: "blank", q: "Hasil per pekerja atau per jam kerja disebut ___.", opts: ["produktivitas", "inflasi", "subsidi"], why: "Produktivitas yang naik memungkinkan upah naik tanpa memicu inflasi." }
+      ] },
+    { id: "u30l5", title: "Ekonomi terbuka", icon: "ship",
+      goal: "Membaca neraca pembayaran dan memahami trilema kebijakan ekonomi terbuka.",
+      recap: ["Neraca pembayaran mencatat semua aliran uang antara satu negara dan dunia.", "Transaksi berjalan mencatat dagang barang, jasa, dan pendapatan; neraca modal dan finansial mencatat investasi dan pinjaman.", "Trilema: kurs tetap, aliran modal bebas, dan suku bunga mandiri tidak bisa didapat ketiganya sekaligus."],
+      steps: [
+        { t: "card", title: "Buku kas sebuah negara", text: ["Neraca pembayaran mencatat semua uang yang masuk dan keluar dari sebuah negara.", "Transaksi berjalan berisi ekspor-impor barang dan jasa, pembayaran bunga dan dividen, serta kiriman uang pekerja migran. Neraca modal dan finansial berisi investasi pabrik, pembelian saham dan obligasi, serta pinjaman."] },
+        { t: "match", q: "Masuk bagian mana di neraca pembayaran?", pairs: [["Ekspor sawit ke India", "Transaksi berjalan"], ["Investor asing membangun pabrik baterai", "Neraca finansial"], ["Kiriman uang pekerja migran ke keluarga", "Transaksi berjalan"], ["Fund asing membeli SBN", "Neraca finansial"]] },
+        { t: "card", title: "Defisit yang perlu ditambal", text: ["Kalau transaksi berjalan defisit, negara harus menambalnya dengan modal asing yang masuk. Selama investor percaya, tidak masalah.", "Masalah muncul saat modal mendadak pergi. Tahun 1997 modal kabur dari Asia Tenggara, kurs runtuh, dan krisis menjalar."], see: "Krisis Asia dimulai di Thailand" },
+        { t: "card", title: "Trilema", text: ["Negara ingin tiga hal: kurs yang stabil, aliran modal yang bebas, dan suku bunga yang bisa diatur sendiri. Ekonomi terbuka hanya bisa memilih dua.", "Hong Kong mematok kurs dan membiarkan modal bebas, jadi bunganya mengikuti Amerika. Indonesia membiarkan rupiah mengambang supaya Bank Indonesia bisa mengatur bunga sendiri."] },
+        { t: "pick", q: "Sebuah negara mematok kursnya ke dolar dan membebaskan aliran modal. Apa yang harus dikorbankan?", opts: ["Kebebasan mengatur suku bunga sendiri", "Ekspor", "Pajak penghasilan"], why: "Kalau bunganya jauh di bawah Amerika, modal kabur dan patokan kurs jebol. Jadi bunganya harus mengikuti Amerika." },
+        { t: "order", q: "Urutkan dari yang paling lama", items: ["Keynes menerbitkan The General Theory", "Samuelson menerbitkan buku teks Economics", "Solow menerbitkan model pertumbuhan", "Kurva Phillips diterbitkan", "Volcker menaikkan suku bunga"] }
+      ] }
+  ]
+});
+
+// ---------------------------------------------------------------- Tax System Deep Dive
+window.LEARN2.push({
+  id: "u31", title: "Tax System Deep Dive", icon: "landmark",
+  desc: "Sejarah pajak, pajak pusat dan daerah, pajak UMKM, keadilan pajak, dan perang pajak antarnegara.",
+  lessons: [
+    { id: "u31l1", title: "Sejarah pajak", icon: "scroll-text",
+      goal: "Menelusuri bagaimana pajak membentuk sejarah, dari Boston sampai Hindia Belanda.",
+      recap: ["Pajak tanpa persetujuan rakyat memicu perlawanan, seperti Boston Tea Party.", "Pajak penghasilan modern lahir untuk membiayai perang.", "Di Hindia Belanda, pungutan kolonial seperti sewa tanah dan Tanam Paksa menguras rakyat."],
+      steps: [
+        { t: "card", title: "No taxation without representation", text: ["Penduduk koloni Amerika menolak dipajaki parlemen Inggris yang tidak mewakili mereka. Pada 16 Desember 1773 mereka membuang muatan teh East India Company ke pelabuhan Boston.", "Peristiwa ini menjadi salah satu pemicu Revolusi Amerika. Prinsipnya bertahan sampai sekarang: pajak harus disetujui wakil rakyat. Di Indonesia, pajak ditetapkan dengan undang-undang bersama DPR."], see: "Boston Tea Party" },
+        { t: "card", title: "Pajak penghasilan untuk perang", text: ["Pajak penghasilan modern lahir di Inggris tahun 1799. Perdana Menteri William Pitt the Younger memungutnya untuk membiayai perang melawan Prancis.", "Amerika baru bisa memungut pajak penghasilan secara permanen setelah Amandemen ke-16 diratifikasi pada 3 Februari 1913."], see: "Pitt memperkenalkan pajak penghasilan" },
+        { t: "pick", q: "Untuk apa pajak penghasilan pertama Inggris dipungut?", opts: ["Membiayai perang melawan Prancis", "Membangun jalan kereta api", "Membiayai sekolah gratis"], why: "Pitt membutuhkan uang besar untuk perang melawan Prancis revolusioner, dan pajak lama tidak cukup." },
+        { t: "card", title: "Pajak di tanah jajahan", text: ["Saat Inggris menguasai Jawa, Raffles memperkenalkan sewa tanah (landrente): petani membayar pungutan atas tanah yang dianggap milik penguasa.", "Belanda kemudian menjalankan Tanam Paksa: petani wajib menanam tanaman ekspor untuk pemerintah kolonial. Pungutan ini menguras rakyat dan mengisi kas Belanda."], see: "Tanam Paksa (Cultuurstelsel) dimulai" },
+        { t: "tf", q: "Prinsip 'no taxation without representation' berarti pajak harus disetujui wakil rakyat.", a: true, why: "Karena itu di negara demokrasi pajak ditetapkan lewat undang-undang yang dibahas parlemen." },
+        { t: "order", q: "Urutkan dari yang paling lama", items: ["Boston Tea Party", "Pitt memperkenalkan pajak penghasilan", "Tanam Paksa (Cultuurstelsel) dimulai", "Amandemen ke-16: Amerika memungut pajak penghasilan"] }
+      ] },
+    { id: "u31l2", title: "Pajak pusat dan daerah", icon: "map",
+      goal: "Membedakan pajak yang dipungut pemerintah pusat dan pemerintah daerah.",
+      recap: ["Pajak pusat dipungut Direktorat Jenderal Pajak serta Bea dan Cukai: PPh, PPN, PPnBM, bea masuk, cukai.", "Pajak daerah dipungut provinsi dan kabupaten/kota: pajak kendaraan, PBB, BPHTB, pajak restoran dan hotel.", "Pajak pusat masuk APBN; pajak daerah masuk APBD."],
+      steps: [
+        { t: "card", title: "Dua kasir negara", text: ["Pajak pusat dipungut Kementerian Keuangan. PPh, PPN, dan PPnBM diurus Direktorat Jenderal Pajak. Bea masuk dan cukai diurus Direktorat Jenderal Bea dan Cukai. Uangnya masuk APBN.", "Pajak daerah dipungut pemerintah provinsi dan kabupaten/kota, lalu masuk APBD untuk membiayai jalan daerah, puskesmas, dan sekolah."] },
+        { t: "card", title: "Pajak daerah yang sering kamu temui", text: ["Provinsi memungut pajak kendaraan bermotor (PKB) dan bea balik nama kendaraan. Itulah yang kamu bayar saat memperpanjang STNK.", "Kabupaten/kota memungut PBB rumah dan tanah, BPHTB saat membeli properti, serta pajak makanan, minuman, dan hotel yang tercantum di struk restoran."] },
+        { t: "match", q: "Pajak pusat atau pajak daerah?", pairs: [["PPh dari gaji", "Pajak pusat"], ["Pajak kendaraan saat perpanjang STNK", "Pajak daerah"], ["Cukai rokok", "Pajak pusat"], ["PBB rumah", "Pajak daerah"]] },
+        { t: "pick", q: "Kamu membeli rumah. Pajak daerah apa yang biasanya dibayar pembeli?", opts: ["BPHTB", "PPh 21", "Cukai"], why: "BPHTB (bea perolehan hak atas tanah dan bangunan) dibayar pembeli ke pemerintah kabupaten/kota." },
+        { t: "card", title: "Barang mewah dan barang impor", text: ["Selain PPN, barang tertentu yang dianggap mewah, seperti mobil, kena PPnBM. Tarifnya bisa diturunkan untuk mendorong industri, misalnya insentif untuk mobil listrik.", "Barang impor kena bea masuk di pelabuhan atau bandara. Bea masuk melindungi industri dalam negeri sekaligus menambah penerimaan."], see: "Insentif PPN mobil listrik" },
+        { t: "tf", q: "Pajak kendaraan bermotor masuk ke APBN pemerintah pusat.", a: false, why: "Pajak kendaraan bermotor adalah pajak provinsi, jadi masuk APBD." }
+      ] },
+    { id: "u31l3", title: "Pajak UMKM", icon: "store",
+      goal: "Menghitung pajak final UMKM 0,5 persen dan memahami batas omzetnya.",
+      recap: ["UMKM dengan omzet sampai Rp4,8 miliar setahun bisa memakai PPh final 0,5 persen dari omzet.", "Untuk orang pribadi, omzet sampai Rp500 juta setahun tidak kena pajak.", "Tarif final dipakai dalam jangka waktu terbatas; setelah itu wajib memakai pembukuan dan tarif umum."],
+      steps: [
+        { t: "card", title: "Pajak dari omzet", text: ["Pedagang kecil sering tidak punya pembukuan rapi untuk menghitung laba. Karena itu ada jalan sederhana: PPh final 0,5 persen dari omzet (peredaran bruto), menurut PP Nomor 55 Tahun 2022.", "Syaratnya omzet tidak lebih dari Rp4,8 miliar setahun. Yang dihitung adalah omzet, bukan laba, jadi pajaknya tetap ada walaupun usahanya rugi."] },
+        { t: "card", title: "Rp500 juta pertama bebas", text: ["Sejak UU HPP, pengusaha orang pribadi tidak dikenai pajak untuk omzet sampai Rp500 juta setahun. Yang kena 0,5 persen hanya bagian di atasnya.", "Tarif final ini juga ada batas waktunya: 7 tahun untuk orang pribadi, lebih singkat untuk badan usaha seperti PT. Setelah itu usaha harus memakai pembukuan dan tarif umum."], ex: "Omzet Rp800 juta setahun. Rp500 juta pertama bebas, sisanya Rp300 juta x 0,5% = Rp1,5 juta setahun." },
+        { t: "pick", q: "Pengusaha orang pribadi beromzet Rp1 miliar setahun. Berapa PPh final UMKM-nya?", opts: ["Rp2,5 juta", "Rp5 juta", "Rp0"], why: "Rp500 juta pertama bebas. Sisanya Rp500 juta x 0,5% = Rp2,5 juta." },
+        { t: "tf", q: "Usaha yang merugi tidak perlu membayar PPh final UMKM 0,5 persen.", a: false, why: "PPh final dihitung dari omzet, bukan laba. Karena itu usaha dengan margin tipis perlu menimbang apakah pembukuan dan tarif umum lebih menguntungkan." },
+        { t: "card", title: "Kenapa UMKM penting dipajaki dengan ringan", text: ["UMKM menyerap sebagian besar tenaga kerja Indonesia. Aturan yang sederhana dan ringan mengajak mereka masuk sistem pajak, sehingga lebih mudah mendapat kredit bank dan ikut pengadaan.", "Gunakan kalkulator pajak di bagian Tax, mode UMKM, untuk mencoba angkamu sendiri. Aturan bisa berubah, jadi selalu cek pajak.go.id."] },
+        { t: "blank", q: "PPh final UMKM dihitung dari ___, bukan dari laba.", opts: ["omzet", "aset", "modal"], why: "Omzet atau peredaran bruto adalah total penjualan sebelum dikurangi biaya." }
+      ] },
+    { id: "u31l4", title: "Adil atau tidak", icon: "scale",
+      goal: "Membedakan pajak progresif, proporsional, dan regresif, serta penghindaran dan penggelapan pajak.",
+      recap: ["Progresif: tarif naik mengikuti penghasilan. Proporsional: tarif sama. Regresif: beban terasa lebih berat bagi yang miskin.", "Penghindaran pajak memanfaatkan celah legal; penggelapan pajak melanggar hukum.", "Tax amnesty memberi kesempatan melaporkan harta tersembunyi dengan tebusan ringan."],
+      steps: [
+        { t: "card", title: "Tiga bentuk beban", text: ["Pajak progresif mengenakan tarif lebih tinggi pada penghasilan lebih tinggi, seperti PPh orang pribadi. Pajak proporsional memakai tarif sama untuk semua, seperti PPh final UMKM.", "Pajak regresif terasa lebih berat bagi yang berpenghasilan rendah. PPN cenderung begitu: orang miskin membelanjakan hampir seluruh penghasilannya, sementara orang kaya menabung sebagian."] },
+        { t: "match", q: "Pasangkan dengan bentuk pajaknya", pairs: [["PPh orang pribadi 5 sampai 35 persen", "Progresif"], ["PPh final UMKM 0,5 persen dari omzet", "Proporsional"], ["Cukai rokok bagi keluarga miskin", "Regresif"]] },
+        { t: "pick", q: "Kenapa PPN dianggap cenderung regresif?", opts: ["Bagian penghasilan yang dipakai belanja lebih besar pada orang miskin", "Karena tarif PPN orang kaya lebih rendah", "Karena PPN hanya dibayar orang miskin"], why: "Tarifnya sama, tapi orang miskin membelanjakan hampir seluruh penghasilannya, jadi porsi PPN terhadap penghasilan lebih besar. Karena itu kebutuhan pokok dibebaskan dari PPN." },
+        { t: "card", title: "Menghindar vs menggelapkan", text: ["Penghindaran pajak (tax avoidance) memanfaatkan celah aturan, misalnya memindahkan laba ke negara bertarif rendah. Legal, tapi sering dianggap tidak etis.", "Penggelapan pajak (tax evasion) adalah menyembunyikan penghasilan atau memalsukan laporan. Ini tindak pidana."] },
+        { t: "card", title: "Pengampunan pajak", text: ["Tahun 2016 Indonesia menjalankan tax amnesty: wajib pajak boleh melaporkan harta yang selama ini disembunyikan dengan membayar uang tebusan ringan, dan sanksinya dihapus.", "Pendukungnya menyebut ini cara cepat memperluas basis pajak. Pengkritiknya khawatir pengampunan berulang mengajari orang untuk menunggu amnesti berikutnya."], see: "Tax amnesty Indonesia" },
+        { t: "tf", q: "Memindahkan laba ke negara bertarif rendah lewat celah aturan disebut penggelapan pajak.", a: false, why: "Itu penghindaran pajak. Penggelapan adalah menyembunyikan penghasilan atau memalsukan laporan, dan itu pidana." }
+      ] },
+    { id: "u31l5", title: "Perang pajak antarnegara", icon: "globe",
+      goal: "Memahami transfer pricing, tax haven, dan pajak minimum global 15 persen.",
+      recap: ["Perusahaan multinasional bisa memindahkan laba lewat harga transaksi antar-anak usaha (transfer pricing).", "Negara bersaing menurunkan tarif pajak perusahaan untuk menarik investasi.", "Kesepakatan Oktober 2021 menetapkan pajak minimum global 15 persen untuk perusahaan multinasional besar."],
+      steps: [
+        { t: "card", title: "Laba yang berpindah", text: ["Perusahaan multinasional punya anak usaha di banyak negara. Anak usaha di negara bertarif tinggi bisa 'membeli' merek, paten, atau jasa dari anak usaha di negara bertarif rendah dengan harga mahal.", "Laba pun seolah-olah muncul di negara bertarif rendah. Praktik menetapkan harga antar-anak usaha ini disebut transfer pricing, dan otoritas pajak memeriksanya dengan ketat."] },
+        { t: "card", title: "Balapan ke bawah", text: ["Untuk menarik investasi, banyak negara berlomba menurunkan tarif pajak perusahaan. Beberapa wilayah kecil menawarkan pajak nyaris nol dan kerahasiaan, sehingga disebut tax haven.", "Masalahnya, kalau semua negara terus memotong tarif, tidak ada yang menang: penerimaan menyusut, sementara beban pajak bergeser ke pekerja dan konsumen."] },
+        { t: "pick", q: "Kenapa perusahaan multinasional menaruh hak paten di anak usaha di negara bertarif pajak rendah?", opts: ["Supaya laba dari royalti tercatat di negara yang pajaknya rendah", "Karena paten hanya diakui di sana", "Supaya produknya lebih murah"], why: "Anak usaha lain membayar royalti mahal ke pemegang paten, sehingga laba berpindah ke negara bertarif rendah." },
+        { t: "card", title: "Lantai pajak global", text: ["Pada 8 Oktober 2021, 137 negara dalam Inclusive Framework OECD/G20 menyepakati pajak minimum global 15 persen untuk perusahaan multinasional besar.", "Kalau laba perusahaan dikenai pajak di bawah 15 persen di suatu negara, negara lain boleh memungut kekurangannya. Tujuannya menghentikan balapan ke bawah."], see: "Kesepakatan pajak minimum global 15 persen" },
+        { t: "tf", q: "Pajak minimum global 15 persen dirancang untuk mengurangi insentif memindahkan laba ke tax haven.", a: true, why: "Kalau laba tetap dipajaki minimal 15 persen di mana pun, keuntungan memindahkannya ke negara bertarif nol berkurang." },
+        { t: "order", q: "Urutkan dari yang paling lama", items: ["Amandemen ke-16: Amerika memungut pajak penghasilan", "Reagan memangkas pajak besar-besaran", "Tax amnesty Indonesia", "Kesepakatan pajak minimum global 15 persen"] }
+      ] }
+  ]
+});
+
 // ---------------------------------------------------------------- merge ke LEARN
 (function () {
   const L = window.LEARN; if (!L || !window.LEARN2) return;
@@ -590,7 +779,7 @@ window.LEARN2.push({
     }
     if (!L.units.some(x => x.id === u.id)) L.units.push(u);
   }
-  const ord = ["u0", "u15", "u16", "u1", "u2", "u3", "u17", "u4", "u18", "u5", "u19", "u13", "u20", "u21", "u6", "u23", "u7", "u8", "u22", "u9", "u24", "u10", "u25", "u26", "u14", "u12", "u11", "u27", "u28"];
+  const ord = ["u0", "u15", "u29", "u16", "u1", "u2", "u3", "u17", "u30", "u4", "u18", "u5", "u19", "u13", "u20", "u21", "u6", "u23", "u31", "u7", "u8", "u22", "u9", "u24", "u10", "u25", "u26", "u14", "u12", "u11", "u27", "u28"];
   const by = Object.fromEntries(L.units.map(u => [u.id, u]));
   L.units = ord.filter(id => by[id]).map(id => by[id]).concat(L.units.filter(u => !ord.includes(u.id)));
 })();

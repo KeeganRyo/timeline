@@ -1,3 +1,5 @@
+// Mode UMKM: PPh final 0,5% dari omzet (PP 55/2022) untuk omzet sampai Rp4,8 miliar setahun;
+// orang pribadi tidak dikenai pajak atas omzet sampai Rp500 juta setahun (UU HPP).
 // Kalkulator PPh 21 setahun untuk karyawan tetap (perkiraan), mengikuti UU HPP:
 // bruto setahun - biaya jabatan (5%, maks Rp6 juta) - iuran JHT/JP karyawan - PTKP = PKP (dibulatkan ke ribuan),
 // lalu tarif berlapis 5/15/25/30/35%. Sejak 2024 potongan bulanan memakai tarif efektif rata-rata (TER),
@@ -14,7 +16,10 @@
 
   const form = $("#tform"), out = $("#tout");
   const PRE = [5e6, 10e6, 25e6, 50e6];
+  const OPRE = [10e6, 50e6, 100e6, 300e6];
   form.innerHTML = `
+    <div class="fxtoggle tmode" role="group" aria-label="Jenis penghasilan"><button type="button" class="tab" data-tm="kar">Karyawan</button><button type="button" class="tab" data-tm="umkm">UMKM</button></div>
+    <div id="tkar">
     <label class="cfield" for="tgaji"><span>Gaji bruto per bulan</span></label>
     <div class="cin"><b>Rp</b><input id="tgaji" type="text" inputmode="numeric" autocomplete="off" maxlength="14"></div>
     <div class="cpre">${PRE.map(v => `<button type="button" class="chip" data-tg="${v}">${nf(v / 1e6)} juta</button>`).join("")}</div>
@@ -25,14 +30,68 @@
     <div class="cfield cyr"><span>Tanggungan</span></div>
     <div class="cquick" role="group" aria-label="Jumlah tanggungan">${[0, 1, 2, 3].map(n => `<button type="button" class="chip" data-tn="${n}">${n}</button>`).join("")}</div>
     <label class="tchk"><input type="checkbox" id="tiur"> <span>Potong iuran JHT 2% dan JP 1% dari gaji</span></label>
-    <p class="lnote">${IC("info")}<span>Perkiraan untuk karyawan tetap. Tanggungan maksimal 3 orang. Batas upah iuran JP diabaikan. Tunjangan dan natura lain belum dihitung. Aturan bisa berubah, jadi cek pajak.go.id untuk angka resminya.</span></p>`;
-  const gIn = $("#tgaji"), bIn = $("#tbonus"), iur = $("#tiur");
-  let st = { g: 10e6, b: 10e6, s: "TK", n: 0, i: true };
-  try { const v = JSON.parse(localStorage.getItem("tl.pajak")); if (v && v.g >= 0 && v.b >= 0 && (v.s === "TK" || v.s === "K") && v.n >= 0 && v.n <= 3) st = { ...st, ...v, i: v.i !== false }; } catch {}
-  gIn.value = nf(st.g); bIn.value = nf(st.b); iur.checked = st.i;
+    <p class="lnote">${IC("info")}<span>Perkiraan untuk karyawan tetap. Tanggungan maksimal 3 orang. Batas upah iuran JP diabaikan. Tunjangan dan natura lain belum dihitung. Aturan bisa berubah, jadi cek pajak.go.id untuk angka resminya.</span></p>
+    </div>
+    <div id="tumkm" hidden>
+    <label class="cfield" for="tomzet"><span>Omzet rata-rata per bulan</span></label>
+    <div class="cin"><b>Rp</b><input id="tomzet" type="text" inputmode="numeric" autocomplete="off" maxlength="14"></div>
+    <div class="cpre">${OPRE.map(v => `<button type="button" class="chip" data-to="${v}">${nf(v / 1e6)} juta</button>`).join("")}</div>
+    <div class="cfield cyr"><span>Bentuk usaha</span></div>
+    <div class="cquick" role="group" aria-label="Bentuk usaha"><button type="button" class="chip" data-tj="OP">Orang pribadi</button><button type="button" class="chip" data-tj="BD">PT, CV, koperasi</button></div>
+    <label class="cfield cyr" for="tmargin"><span>Perkiraan laba bersih (% dari omzet)</span></label>
+    <div class="cin"><input id="tmargin" type="text" inputmode="numeric" autocomplete="off" maxlength="2"><b>%</b></div>
+    <p class="lnote">${IC("info")}<span>Perkiraan PPh final UMKM 0,5% menurut PP 55/2022. Berlaku untuk omzet sampai Rp4,8 miliar setahun dan dalam batas waktu tertentu (7 tahun untuk orang pribadi, lebih singkat untuk badan). Aturan bisa berubah, jadi cek pajak.go.id.</span></p>
+    </div>`;
+  const gIn = $("#tgaji"), bIn = $("#tbonus"), iur = $("#tiur"), oIn = $("#tomzet"), mIn = $("#tmargin");
+  let st = { m: "kar", g: 10e6, b: 10e6, s: "TK", n: 0, i: true, o: 50e6, j: "OP", p: 10 };
+  try {
+    const v = JSON.parse(localStorage.getItem("tl.pajak"));
+    if (v && v.g >= 0 && v.b >= 0 && (v.s === "TK" || v.s === "K") && v.n >= 0 && v.n <= 3) st = { ...st, g: v.g, b: v.b, s: v.s, n: v.n, i: v.i !== false };
+    if (v && (v.m === "kar" || v.m === "umkm")) st.m = v.m;
+    if (v && v.o >= 0) st.o = v.o;
+    if (v && (v.j === "OP" || v.j === "BD")) st.j = v.j;
+    if (v && v.p >= 1 && v.p <= 99) st.p = v.p;
+  } catch {}
+  gIn.value = nf(st.g); bIn.value = nf(st.b); iur.checked = st.i; oIn.value = nf(st.o); mIn.value = String(st.p);
   const num = el => Math.min(Math.max(+String(el.value).replace(/\D/g, "") || 0, 0), 1e11);
 
+  const drawUmkm = () => {
+    const o = num(oIn), p = Math.min(Math.max(+mIn.value.replace(/\D/g, "") || 0, 0), 99);
+    st = { ...st, o, p: p || st.p };
+    form.querySelectorAll("[data-to]").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.to === o)));
+    form.querySelectorAll("[data-tj]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.tj === st.j)));
+    try { localStorage.setItem("tl.pajak", JSON.stringify(st)); } catch {}
+    if (!o) { out.innerHTML = `<p class="cempty">Isi omzetnya dulu.</p>`; return; }
+    const year = o * 12, op = st.j === "OP";
+    if (year > 4.8e9) {
+      out.innerHTML = `<div class="chead"><p class="cbig">Omzet setahun <b>${esc(rp(year))}</b> melewati batas Rp4,8 miliar.</p>
+        <p class="csub">Tarif final UMKM 0,5% tidak bisa dipakai. Usaha ini wajib menyelenggarakan pembukuan dan membayar pajak dari laba dengan tarif umum.</p></div>`;
+      return;
+    }
+    const free = op ? Math.min(year, 500e6) : 0;
+    const base = year - free, tax = base * .005;
+    const profit = year * (p || st.p) / 100;
+    const ofProfit = profit ? tax / profit * 100 : 0;
+    const freeMonths = op && o ? Math.min(12, Math.floor(500e6 / o)) : 0;
+    out.innerHTML = `
+      <div class="chead">
+        <p class="cbig">${tax ? `PPh final setahun sekitar <b>${esc(rp(tax))}</b>, rata-rata <b>${esc(rp(tax / 12))}</b> per bulan.` : "Tidak ada <b>PPh final UMKM</b> yang terutang."}</p>
+        <p class="csub">${tax ? `Itu <b>0,5%</b> dari omzet kena pajak. Kalau laba bersihmu sekitar ${nf(p || st.p)}% dari omzet, pajak ini setara <b>${nf(ofProfit, 1)}%</b> dari laba.` : `Omzet setahunmu ${esc(rp(year))} masih di bawah batas bebas Rp500 juta untuk orang pribadi.`}</p>
+      </div>
+      <h4 class="ch4">How It's Calculated</h4>
+      <ol class="tsteps">
+        <li><span>Omzet setahun</span><b>${esc(rp(year))}</b></li>
+        ${op ? `<li><span>Bagian bebas pajak (orang pribadi)</span><b>− ${esc(rp(free))}</b></li>` : ""}
+        <li class="tsum"><span>Omzet kena pajak</span><b>${esc(rp(base))}</b></li>
+        <li><span>PPh final 0,5%</span><b>${esc(rp(tax))}</b></li>
+      </ol>
+      ${tax ? `<div class="cexp"><p>${IC("lightbulb")}<span><b>Pelajarannya:</b> pajak ini dihitung dari omzet, bukan laba, jadi tetap ada walaupun usahamu rugi. ${op && freeMonths < 12 ? `Karena Rp500 juta pertama bebas, setoran biasanya baru dimulai sekitar bulan ke-${freeMonths + 1}, saat omzet kumulatif melewati Rp500 juta. ` : ""}Usaha bermargin sangat tipis perlu menimbang apakah pembukuan dan tarif umum lebih menguntungkan.</span></p></div>` : ""}`;
+  };
+
   const draw = () => {
+    form.querySelectorAll("[data-tm]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.tm === st.m)));
+    $("#tkar").hidden = st.m !== "kar"; $("#tumkm").hidden = st.m !== "umkm";
+    if (st.m === "umkm") return drawUmkm();
     const g = num(gIn), bonus = num(bIn);
     st = { ...st, g, b: bonus, i: iur.checked };
     form.querySelectorAll("[data-tg]").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.tg === g)));
@@ -77,9 +136,13 @@
       ${pkp ? `<div class="cexp"><p>${IC("lightbulb")}<span><b>Pelajarannya:</b> tarif tertinggimu ${nf(layers[layers.length - 1].r * 100)}%, tapi tarif efektifnya hanya ${nf(eff, 1)}%. Tarif yang lebih tinggi hanya berlaku untuk lapisan di atas batasnya, jadi naik gaji tidak pernah membuat penghasilan bersihmu turun.</span></p></div>` : ""}`;
   };
 
-  for (const el of [gIn, bIn]) el.addEventListener("input", () => { const d = el.value.replace(/\D/g, ""); el.value = d ? nf(+d) : ""; draw(); });
+  mIn.addEventListener("input", () => { mIn.value = mIn.value.replace(/\D/g, ""); draw(); });
+  for (const el of [gIn, bIn, oIn]) el.addEventListener("input", () => { const d = el.value.replace(/\D/g, ""); el.value = d ? nf(+d) : ""; draw(); });
   iur.addEventListener("change", draw);
   form.addEventListener("click", ev => {
+    const m = ev.target.closest("[data-tm]"); if (m) { st.m = m.dataset.tm; draw(); return; }
+    const o = ev.target.closest("[data-to]"); if (o) { oIn.value = nf(+o.dataset.to); draw(); return; }
+    const j = ev.target.closest("[data-tj]"); if (j) { st.j = j.dataset.tj; draw(); return; }
     const a = ev.target.closest("[data-tg]"); if (a) { gIn.value = nf(+a.dataset.tg); draw(); return; }
     const b = ev.target.closest("[data-ts]"); if (b) { st.s = b.dataset.ts; draw(); return; }
     const c = ev.target.closest("[data-tn]"); if (c) { st.n = +c.dataset.tn; draw(); }
