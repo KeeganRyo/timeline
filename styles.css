@@ -2112,3 +2112,24 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 :root[data-theme=light] .hcard::after{opacity:.22}
 :root[data-theme=light] :is(.le-uhead,.rhead)::before{opacity:.55}
 :root[data-theme=light] .hnext{background:var(--grain-soft),linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* tombol: teks tidak boleh keluar dari kotaknya */
+.btn,.chip{white-space:nowrap}
+.qfoot{flex-wrap:wrap;align-items:flex-end;gap:12px 16px}
+.qexp{flex:1 1 260px;min-width:0;margin:0}
+.qnext{flex:none;margin-left:auto}
+@media(max-width:560px){.qfoot{flex-direction:column;align-items:stretch}.qnext{justify-content:center;min-height:48px}}
+/* lifespans: nama panjang turun ke baris kedua, bukan terpotong */
+.row{height:auto;min-height:38px}
+.row .nm{white-space:normal;padding-top:4px;padding-bottom:4px}
+.row .nm span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+.row .nm .av{flex:none}
+.row .tr{align-self:stretch}
+.row .bar{top:calc(50% - 3px)}
+/* silsilah: nama panjang dipecah di dalam kartu */
+.person{min-width:0}
+.person :is(.fn,.fy,.fi){max-width:100%;overflow-wrap:anywhere}
+.row .yrs{top:calc(50% - 9px)}
+@media(max-width:560px){.qexp{flex:none}.qnext{margin-left:0;width:100%}}
+@media(max-width:700px){.person{width:118px}.person .fn{font-size:13.5px;overflow-wrap:break-word}}
+@media(max-width:700px){.person .fn{font-size:13px}}
