@@ -272,7 +272,7 @@
   // ---- kerangka app: 5 tab utama, tiap tab punya sub-tab; hanya satu panel yang tampil
   const TABS = [
     { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["kutipan-hari-ini"]] },
-    { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["investasi", "Investments"], ["mazhab", "Schools"], ["sistem", "Systems"], ["kuis", "Quiz"]] },
+    { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["investasi", "Investments"], ["mazhab", "Schools"], ["sistem", "Systems"], ["kuis", "Quiz"], ["main", "Games"]] },
     { id: "jelajah", label: "Timeline", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["rima", "Rhymes"], ["koleksi", "Collections"], ["peta", "Map"]] },
     { id: "data", label: "Data", ic: "chart-line", panes: [["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["pinjam", "Loans"], ["pajak", "Tax"], ["buyout", "Buyout"]] },
     { id: "tokoh", label: "People", ic: "users", panes: [["kutipan", "Quotes"], ["guru", "Mentors"], ["silsilah", "Family Trees"], ["rentang", "Lifespans"]] },
@@ -1497,9 +1497,9 @@
           <div class="le-match"><div>${col(s.left, "L")}</div><div>${col(s.right, "R")}</div></div>`;
         ready = s.got.size === s.pairs.length;
       } else if (s.t === "order") {
-        const tile = (it, where) => `<button type="button" class="le-ev" data-ord="${where}:${it.id}" ${S.phase === "ask" ? "" : "disabled"}>${avatar(it, "leev")}<span>${esc(it.title)}</span>${S.phase !== "ask" ? `<em>${esc(fmtWhen(it))}</em>` : ""}</button>`;
+        const tile = (it, where) => `<button type="button" class="le-ev" data-ord="${where}:${it.id}" ${S.phase === "ask" ? "" : "disabled"}>${avatar(it, "leev")}<span class="le-evt"><span>${esc(it.title)}</span>${S.phase !== "ask" ? `<em>${esc(fmtWhen(it))}</em>` : ""}</span></button>`;
         body = `<p class="le-kind">${IC("list-ordered")}Urutkan</p><h2 class="le-h">${esc(s.q || "Urutkan dari yang paling lama")}</h2>
-          <ol class="le-seq${S.phase === "ok" ? " right" : S.phase === "bad" ? " wrong" : ""}">${s.seq.map((it, n) => `<li><span class="le-n">${n + 1}</span>${tile(it, "S")}</li>`).join("")}${s.seq.length < s.its.length ? `<li class="le-hole"><span class="le-n">${s.seq.length + 1}</span><span>Ketuk kejadian di bawah</span></li>` : ""}</ol>
+          <ol class="le-seq${S.phase === "ok" ? " right" : S.phase === "bad" ? " wrong" : ""}">${s.seq.map((it, n) => `<li${S.phase === "bad" ? ` class="${[...s.its].sort((a, b) => a.t - b.t)[n] === it ? "pos-ok" : "pos-bad"}"` : ""}><span class="le-n">${n + 1}</span>${tile(it, "S")}</li>`).join("")}${s.seq.length < s.its.length ? `<li class="le-hole"><span class="le-n">${s.seq.length + 1}</span><span>Ketuk kejadian di bawah</span></li>` : ""}</ol>
           <div class="le-pool">${s.pool.map(it => tile(it, "P")).join("")}</div>`;
         ready = s.seq.length === s.its.length;
       }
@@ -2137,7 +2137,8 @@
     $("#kutipan").addEventListener("click", onQ); qHero.addEventListener("click", onQ);
     drawHero(); drawGrid();
   }
-  window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast, nameBox };
+  const openUnit = ui => { goPane("belajar", { scroll: false }); setTimeout(() => document.getElementById("leu-" + ui)?.closest(".le-unit")?.scrollIntoView({ block: "start" }), 60); };
+  window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast, nameBox, avatar, fmtWhen, yr, goPane, sfx, openUnit, openRima: id => openRima(id), reduceMotion };
   renderSaved();
   syncOrder();
   renderDaily();
