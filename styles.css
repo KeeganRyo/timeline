@@ -2104,3 +2104,11 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 @media(max-width:900px){
   .rpick{max-width:none}
 }
+
+/* light mode: kartu gelap jadi solid & tajam, bukan kaca gelap tembus pandang yang kelihatan buram */
+:root[data-theme=light]{--grain-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29' opacity='0.13'/%3E%3C/svg%3E");--hero-solid:radial-gradient(120% 90% at 0% 0%,rgba(94,234,212,.30),transparent 55%),radial-gradient(90% 80% at 100% 100%,rgba(139,92,246,.38),transparent 60%),linear-gradient(155deg,#241a5c 0%,#16163d 50%,#0d2833 100%)}
+:root[data-theme=light] :is(.hcard,.le-uhead,.qhero,.rhead){background:var(--grain-soft),linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,0) 42%),var(--hero-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-theme=light] .hcard::before{opacity:.32}
+:root[data-theme=light] .hcard::after{opacity:.22}
+:root[data-theme=light] :is(.le-uhead,.rhead)::before{opacity:.55}
+:root[data-theme=light] .hnext{background:var(--grain-soft),linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));-webkit-backdrop-filter:none;backdrop-filter:none}
