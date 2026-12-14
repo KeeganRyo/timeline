@@ -1278,7 +1278,9 @@
       done: isObj(L1.done) ? L1.done : {},
       xp: Math.max(0, +L1.xp || 0),
       days: isObj(L1.days) ? L1.days : {},
-      streak: isObj(L1.streak) ? { n: Math.max(0, +L1.streak.n || 0), last: String(L1.streak.last || "") } : { n: 0, last: "" },
+      streak: isObj(L1.streak) ? { n: Math.max(0, +L1.streak.n || 0), last: String(L1.streak.last || ""), best: Math.max(0, +L1.streak.best || 0, +L1.streak.n || 0) } : { n: 0, last: "", best: 0 },
+      // streak freeze: menjaga streak saat satu hari terlewat; dapat satu tiap 7 hari beruntun, maksimal 2
+      freeze: isObj(L1.freeze) ? { n: Math.min(2, Math.max(0, +L1.freeze.n || 0)), used: Array.isArray(L1.freeze.used) ? L1.freeze.used.filter(d => typeof d === "string").slice(-60) : [], saved: String(L1.freeze.saved || "") } : { n: 1, used: [], saved: "" },
       miss: Array.isArray(L1.miss) ? L1.miss.filter(m => typeof m === "string") : [],
       last: typeof L1.last === "string" ? L1.last : "",
       // kartu pengulangan berjarak: kunci soal -> { b: kotak 0-5, due: tanggal jatuh tempo, n: dijawab, w: salah }
@@ -1287,10 +1289,20 @@
       prof: isObj(L1.prof) && L1.prof.goal ? L1.prof : null,
       revDay: typeof L1.revDay === "string" ? L1.revDay : ""
     };
-    const saveL = () => { store.set("learn", L); renderHomeNext(); renderPlan(); };
+    const saveL = () => { store.set("learn", L); renderHomeNext(); renderPlan(); renderStreak(); };
     const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
     const streakNow = () => (L.streak.last === dayKey() || L.streak.last === yesterday() ? L.streak.n : 0);
+    const parseDay = k => { const [y, m, d] = String(k).split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+    // hari yang terlewat ditutup otomatis oleh streak freeze, kalau persediaannya cukup
+    (() => {
+      if (!L.streak.n || !L.streak.last || L.streak.last >= yesterday()) return;
+      const miss = []; const d = parseDay(L.streak.last); d.setDate(d.getDate() + 1);
+      while (dayKey(d) < dayKey() && miss.length < 5) { miss.push(dayKey(d)); d.setDate(d.getDate() + 1); }
+      if (!miss.length || miss.length > L.freeze.n || dayKey(d) !== dayKey()) return;
+      L.freeze.n -= miss.length; L.freeze.used.push(...miss); L.freeze.saved = dayKey(); L.streak.last = yesterday();
+      store.set("learn", L);
+    })();
     const MINS = { 5: 10, 10: 20, 20: 40 };
     let GOAL = (L.prof && MINS[L.prof.mins]) || LE.goal || 20;
     // tujuan belajar menentukan urutan bab yang disarankan
@@ -1420,7 +1432,43 @@
         </li>`).join("")}</ol>
         <p class="tp-foot"><span>${IC("flame")}${streakNow()} hari beruntun</span><span>${IC("brain")}${mastered} soal dikuasai</span><span>${IC("zap")}${L.xp} XP total</span></p>`;
     }
-    addEventListener("tl:pane", e => { if (e.detail === "top" || e.detail === "rencana") renderPlan(); });
+    addEventListener("tl:pane", e => { if (e.detail === "top" || e.detail === "rencana") { renderPlan(); renderStreak(); } });
+    // ---- widget streak: hitungan hari beruntun, 7 hari terakhir, dan streak freeze
+    const HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    function renderStreak() {
+      const el = $("#swidget"); if (!el) return;
+      const t = dayKey(), n = streakNow(), doneToday = (L.days[t] || 0) > 0, now = new Date();
+      const used = new Set(L.freeze.used);
+      const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = dayKey(d);
+        return { k, lab: HARI[d.getDay()], st: (L.days[k] || 0) > 0 ? "on" : used.has(k) ? "frz" : k === t ? "now" : "off" }; });
+      const left = 24 - now.getHours();
+      const msg = doneToday ? (n >= 7 ? "Luar biasa. Streak aman, sampai besok!" : "Streak aman hari ini. Sampai besok!")
+        : L.freeze.saved === t && n ? "Streak Freeze menjaga streak-mu kemarin. Lanjutkan hari ini!"
+        : n ? `Belum belajar hari ini. Sisa ${left} jam sebelum streak putus.`
+        : L.streak.best ? "Streak putus. Mulai lagi hari ini, satu pelajaran cukup."
+        : "Selesaikan satu pelajaran untuk mulai streak.";
+      el.className = `swidget${doneToday ? " lit" : ""}`;
+      el.innerHTML = `<div class="sw-main">
+          <p class="sw-n">${IC("flame")}<b>${n}</b><span>hari</span></p>
+          <p class="sw-msg">${esc(msg)}</p>
+          <ol class="sw-week" aria-label="7 hari terakhir">${week.map((w, i) => {
+            const on = s => s === "on"; const jl = on(w.st) && i > 0 && on(week[i - 1].st), jr = on(w.st) && i < 6 && on(week[i + 1].st);
+            const lab = w.st === "on" ? "belajar" : w.st === "frz" ? "dijaga Streak Freeze" : w.st === "now" ? "hari ini, belum" : "tidak belajar";
+            return `<li class="sd ${w.st}${jl ? " jl" : ""}${jr ? " jr" : ""}" aria-label="${w.lab}: ${lab}"><em>${w.lab}</em><span>${w.st === "on" ? IC("check") : w.st === "frz" ? IC("snowflake") : ""}</span></li>`; }).join("")}</ol>
+        </div>
+        <div class="sw-side" aria-hidden="true"><span class="sw-orb">${IC("flame")}</span></div>
+        <div class="sw-foot">
+          <span class="sw-chip frz" title="Streak Freeze menjaga streak kalau kamu absen sehari. Dapat satu tiap 7 hari beruntun, maksimal 2.">${IC("snowflake")}${L.freeze.n} Streak Freeze</span>
+          ${Math.max(L.streak.best || 0, n) ? `<span class="sw-chip">${IC("trophy")}Terbaik ${Math.max(L.streak.best || 0, n)} hari</span>` : ""}
+          ${doneToday ? "" : `<button type="button" class="pill flame sm" data-sw="go">${IC("play")}${n ? "Jaga streak" : "Mulai"}</button>`}
+        </div>`;
+      // ikon aplikasi (PWA yang terpasang): tanda 1 kalau streak belum aman hari ini
+      try { if ("setAppBadge" in navigator) { (n && !doneToday ? navigator.setAppBadge(1) : navigator.clearAppBadge()).catch(() => {}); } } catch {}
+    }
+    $("#swidget")?.addEventListener("click", ev => {
+      if (!ev.target.closest("[data-sw=go]")) return;
+      const nx = nextNode(); if (nx) start(nx.kind, nx.id); else start("practice");
+    });
     $("#tplan")?.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if (!b) return;
       const d = draft || (draft = { goal: "", level: "", mins: 0 });
@@ -1557,7 +1605,7 @@
       }).join("");
     };
     const renderLearn = () => { renderPath(); renderSide(); };
-    renderLearn(); renderPlan();
+    renderLearn(); renderPlan(); renderStreak();
 
     // ---- pemutar pelajaran
     const ov = $("#lesson");
@@ -1717,7 +1765,12 @@
       const perfect = S.mistakes === 0;
       const gain = S.xp + (perfect && S.asked ? 5 : 0);
       L.xp += gain; L.days[dayKey()] = (L.days[dayKey()] || 0) + gain;
-      if (L.streak.last !== dayKey()) { L.streak.n = L.streak.last === yesterday() ? L.streak.n + 1 : 1; L.streak.last = dayKey(); }
+      let gotFreeze = false;
+      if (L.streak.last !== dayKey()) {
+        L.streak.n = L.streak.last === yesterday() ? L.streak.n + 1 : 1; L.streak.last = dayKey(); L.streak.best = Math.max(L.streak.best || 0, L.streak.n);
+        if (L.streak.n % 7 === 0 && L.freeze.n < 2) { L.freeze.n++; gotFreeze = true; }
+      }
+      if (gotFreeze) setTimeout(() => toast(`${L.streak.n} hari beruntun! Dapat 1 Streak Freeze`), 600);
       if (S.kind === "practice") L.revDay = dayKey();
       if (S.kind !== "practice") L.last = S.id;
       if (S.kind !== "practice") L.done[S.id] = { at: dayKey(), best: Math.max(L.done[S.id]?.best || 0, S.asked ? Math.round((S.asked - S.mistakes) / S.asked * 100) : 100) };
