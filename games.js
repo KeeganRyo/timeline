@@ -423,7 +423,7 @@
         <path d="${line(h => growth(h.gap))}" class="gl2"/><path d="${line(h => h.pi)}" class="gl1"/>
         <circle cx="${x(k)}" cy="${y(growth(last.gap))}" r="4" class="gd2"/><circle cx="${x(k)}" cy="${y(last.pi)}" r="4" class="gd1"/>
         <text x="${x(k) + 8}" y="${ly1 + 4}" class="glab">Inflasi</text><text x="${x(k) + 8}" y="${ly2 + 4}" class="glab">Pertumbuhan</text>
-      </svg><figcaption><span class="gleg l1"></span>Inflasi <span class="gleg l2"></span>Pertumbuhan <span class="gleg gbd"></span>Target inflasi ${f1(TARGET - 1)}–${f1(TARGET + 1)}%</figcaption></figure>`;
+      </svg><figcaption><span class="glegi"><span class="gleg l1"></span>Inflasi</span><span class="glegi"><span class="gleg l2"></span>Pertumbuhan</span><span class="glegi"><span class="gleg gbd"></span>Target inflasi ${f1(TARGET - 1)}–${f1(TARGET + 1)}%</span></figcaption></figure>`;
     };
     const stats = () => `<div class="gbstats">
       <div class="gst ${tone(S.pi, TARGET - 1, TARGET + 1)}"><span>Inflasi</span><b>${f1(S.pi)}%</b><em>target ${f1(TARGET)}% ± 1</em></div>

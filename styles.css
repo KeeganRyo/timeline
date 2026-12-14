@@ -2205,6 +2205,8 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 .gevt em{font:500 12.5px/1.3 var(--mono);font-style:normal;color:var(--muted)}
 .gnow{border-radius:18px}
 .gnow .gev{padding:16px 18px}
+.gnow .gk{margin:0;padding:14px 18px 0}
+.gnow .gk+.gev{padding-top:10px}
 .gnow.big .gevt b{font-size:clamp(17px,2.2vw,20px);line-height:1.35}
 .gnow.big .av.chip{width:52px;height:52px}
 .gfb{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;padding:12px 14px;border-radius:14px;font-size:14.5px;line-height:1.45}
@@ -2301,9 +2303,10 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 .gl2{fill:none;stroke:#8b5cf6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .gd1{fill:#14b8a6;stroke:var(--card,#fff);stroke-width:2}.gd2{fill:#8b5cf6;stroke:var(--card,#fff);stroke-width:2}
 .glab{font:600 10px Inter,system-ui,sans-serif;fill:var(--ink)}
-.gbchart figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.gbchart figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:12.5px;color:var(--muted)}
 .gleg{display:inline-block;width:14px;height:3px;border-radius:2px;margin-left:6px}
-.gleg:first-child{margin-left:0}
+.gleg{margin-left:0;flex:none}
+.glegi{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .gleg.l1{background:#14b8a6}.gleg.l2{background:#8b5cf6}.gleg.gbd{height:10px;background:color-mix(in srgb,var(--ok) 22%,transparent)}
 .gbch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .gbc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:64px;padding:8px 4px;border:0;border-radius:16px;cursor:pointer;font:700 14px/1.1 var(--mono);color:var(--ink);
@@ -2464,4 +2467,10 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
   .tp-tx{flex:1 1 calc(100% - 54px)}
   .tp-item .pill{margin-left:54px}
   .tp-opt{flex:1 1 100%}
+}
+
+@media (max-width:420px){
+  .gbch{gap:6px}
+  .gbc{font-size:12.5px;padding:8px 2px;border-radius:14px}
+  .gbc .ic{width:17px;height:17px}
 }
