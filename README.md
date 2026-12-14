@@ -46,3 +46,12 @@ Kejadian baru di database Notion *Random Timeline* otomatis masuk ke webapp tiap
 - Kolom opsional di Notion: **Fakta** (satu fakta per baris), **Wilayah**, **Bidang**, **Catatan**, **Pribadi**.
 - Baris lama yang sudah dirapikan di `data.js` (daftar `knownNotion`) tidak ditimpa.
 - Butuh secret `NOTION_TOKEN` di repo (Settings → Secrets and variables → Actions).
+
+## Cek kesehatan otomatis (QA)
+
+Setiap push menjalankan `.github/workflows/qa.yml`. Dua pemeriksa yang sama bisa dijalankan sendiri:
+
+- `node scripts/qa/check-data.mjs`: semua tanggal valid, tokoh di `who`, koleksi, keluarga, efek, lokasi peta, dan soal pelajaran merujuk ke data yang ada; file foto dan file cache service worker ada; versi `?v=` di `index.html` dan `sw.js` sama. Tanpa paket tambahan.
+- `node scripts/qa/check-ui.mjs`: membuka semua halaman, game, overlay, tutor, dan beberapa pelajaran di Chromium (HP 360px gelap, desktop 1280px terang). Gagal kalau ada error JavaScript, halaman melebar ke samping, atau teks keluar/menempel ke tepi kartunya. Butuh `playwright`.
+
+Kalau tanda centang di GitHub merah, buka tab Actions untuk melihat bagian mana yang rusak dan di halaman mana.

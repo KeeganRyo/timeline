@@ -1,0 +1,116 @@
+// Pemeriksa kesehatan data: jalankan `node scripts/qa/check-data.mjs`.
+// Gagal (exit 1) kalau ada referensi rusak, tanggal salah format, file hilang, atau versi cache tidak sinkron.
+// Tidak butuh paket apa pun, cukup Node 18+.
+import { readFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const read = f => readFileSync(join(ROOT, f), "utf8");
+const errors = [], warns = [];
+const err = (area, msg) => errors.push(`[${area}] ${msg}`);
+const warn = (area, msg) => warns.push(`[${area}] ${msg}`);
+
+// muat semua skrip data seperti di browser, dengan urutan yang sama dengan index.html
+const html = read("index.html");
+const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|explain|names|quotes|notion-data|series|rhymes)\.js$|^images\/manifest\.js$/.test(f));
+const ctx = { window: {}, console };
+ctx.window.window = ctx.window; vm.createContext(ctx);
+for (const f of scripts) {
+  if (!existsSync(join(ROOT, f))) { err("html", `script hilang: ${f}`); continue; }
+  try { vm.runInContext(read(f), ctx, { filename: f }); } catch (e) { err("js", `${f} gagal dijalankan: ${e.message}`); }
+}
+const W = ctx.window, T = W.TIMELINE;
+if (!T) { console.error("TIMELINE tidak termuat"); process.exit(1); }
+
+// ---- tanggal
+const DATE = /^-?\d{1,4}(-\d{2}(-\d{2})?)?$/;
+const num = s => { const neg = s.startsWith("-"); const [y, m = 1, d = 1] = (neg ? s.slice(1) : s).split("-").map(Number); return (neg ? -y : y) * 10000 + m * 100 + d; };
+const okDate = (s, area, what) => {
+  if (typeof s !== "string" || !DATE.test(s)) { err(area, `${what}: format tanggal salah "${s}"`); return false; }
+  const p = (s.startsWith("-") ? s.slice(1) : s).split("-").map(Number);
+  if (p[1] && (p[1] < 1 || p[1] > 12)) { err(area, `${what}: bulan tidak valid "${s}"`); return false; }
+  if (p[2]) { const max = new Date(Date.UTC(2000, p[1], 0)).getUTCDate(); if (p[2] < 1 || p[2] > max) { err(area, `${what}: tanggal tidak valid "${s}"`); return false; } }
+  return true;
+};
+
+// ---- tokoh
+const people = new Map();
+for (const p of T.people) {
+  if (!p.name) { err("people", "tokoh tanpa nama"); continue; }
+  if (people.has(p.name)) err("people", `nama ganda: ${p.name}`);
+  people.set(p.name, p);
+  if (p.born && okDate(p.born, "people", `${p.name} lahir`) && p.died && okDate(p.died, "people", `${p.name} wafat`) && num(p.died) < num(p.born)) err("people", `${p.name}: wafat sebelum lahir`);
+}
+
+// ---- kejadian
+const events = new Map();
+for (const e of T.events) {
+  if (!e.title) { err("events", "kejadian tanpa judul"); continue; }
+  if (events.has(e.title)) err("events", `judul ganda: ${e.title}`);
+  events.set(e.title, e);
+  okDate(e.date, "events", e.title);
+  if (e.end && okDate(e.end, "events", `${e.title} (akhir)`) && num(e.end) < num(e.date)) err("events", `${e.title}: tanggal akhir sebelum awal`);
+  for (const w of e.who || []) if (!people.has(w)) err("events", `${e.title}: tokoh "${w}" tidak ada`);
+  if (!(e.sources || []).length && !e.personal) warn("events", `${e.title}: belum ada sumber`);
+  for (const s of e.sources || []) { const u = typeof s === "string" ? s : s && (s.url || s[1]); if (u && !/^https?:\/\//.test(u)) err("events", `${e.title}: sumber bukan URL "${u}"`); }
+}
+for (const e of T.events) for (const ef of e.effects || []) { const t = Array.isArray(ef) ? ef[0] : ef; if (!events.has(t)) err("events", `${e.title}: efek ke "${t}" tidak ada`); }
+
+// ---- lokasi peta
+for (const [k, v] of Object.entries(T.places || {})) {
+  const base = k.replace(/ (lahir|wafat)$/, "");
+  if (!events.has(k) && !people.has(base)) err("places", `kunci "${k}" tidak cocok dengan kejadian/tokoh`);
+  if (!Array.isArray(v) || Math.abs(v[0]) > 90 || Math.abs(v[1]) > 180) err("places", `${k}: koordinat tidak valid`);
+}
+
+// ---- koleksi, mentor, keluarga
+for (const c of T.collections || []) {
+  for (const n of c.people || []) if (!people.has(n)) err("collections", `${c.title}: tokoh "${n}" tidak ada`);
+  for (const t of c.events || []) if (!events.has(t)) err("collections", `${c.title}: kejadian "${t}" tidak ada`);
+}
+// mentor boleh merujuk nama tanpa profil (tampil sebagai teks), cukup diingatkan
+for (const m of T.mentors || []) for (const n of m.slice(0, 2)) if (!people.has(n)) warn("mentors", `"${n}" belum punya profil`);
+const walk = (n, fam) => { if (!n) return; if (n.ref && !people.has(n.ref)) err("families", `${fam}: ref "${n.ref}" tidak ada`); for (const c of n.children || []) walk(c, fam); };
+for (const f of T.families || []) walk(f.tree, f.name);
+
+// ---- kurikulum belajar
+const L = W.LEARN;
+if (L) {
+  const ids = new Set();
+  for (const u of L.units) for (const l of u.lessons) {
+    if (ids.has(l.id)) err("learn", `id pelajaran ganda: ${l.id}`); ids.add(l.id);
+    l.steps.forEach((s, i) => {
+      const at = `${l.id}#${i}`;
+      if (s.see && !events.has(s.see)) err("learn", `${at}: see "${s.see}" tidak ada`);
+      for (const t of s.items || []) if (!events.has(t)) err("learn", `${at}: urutan "${t}" tidak ada`);
+      if ((s.t === "pick" || s.t === "blank") && !(s.opts || s.options || []).length) err("learn", `${at}: soal tanpa pilihan`);
+      if (s.t === "order" && (s.items || []).length < 2) err("learn", `${at}: soal urutan kurang dari 2 item`);
+      if (s.t === "match" && (s.pairs || []).length < 2) err("learn", `${at}: soal pasangan kurang dari 2`);
+    });
+  }
+  const unitIds = new Set(L.units.map(u => u.id));
+  for (const c of L.chapters || []) for (const u of c.units) if (!unitIds.has(u)) err("learn", `bab ${c.id}: unit "${u}" tidak ada`);
+}
+
+// ---- foto
+for (const [k, v] of Object.entries(W.IMAGES || {})) {
+  if (!v.src || !existsSync(join(ROOT, v.src))) err("images", `${k}: file ${v.src} hilang`);
+  if (!events.has(k) && !people.has(k)) warn("images", `foto "${k}" tidak terpakai`);
+}
+
+// ---- cache & service worker
+const vers = new Set([...html.matchAll(/\?v=(\d+)/g)].map(m => m[1]));
+const sw = read("sw.js");
+const swv = new Set([...sw.matchAll(/\?v=(\d+)/g)].map(m => m[1]));
+if (vers.size !== 1) err("cache", `index.html memakai beberapa versi: ${[...vers]}`);
+if ([...swv].some(v => !vers.has(v))) err("cache", `sw.js (${[...swv]}) tidak sama dengan index.html (${[...vers]})`);
+for (const m of sw.matchAll(/"([^"]+\.(?:js|css|html|png|svg|webmanifest))(?:\?v=\d+)?"/g)) if (!existsSync(join(ROOT, m[1]))) err("sw", `file di cache SW hilang: ${m[1]}`);
+for (const m of html.matchAll(/(?:href|src)="(?!https?:|#|data:|mailto:)([^"?#]+)/g)) if (!existsSync(join(ROOT, m[1]))) err("html", `file hilang: ${m[1]}`);
+
+// ---- laporan
+console.log(`Data: ${people.size} tokoh, ${events.size} kejadian, ${Object.keys(T.places || {}).length} lokasi, ${(T.families || []).length} keluarga, ${L ? L.units.length : 0} unit belajar`);
+if (warns.length) console.log(`\n${warns.length} peringatan:\n  ` + warns.slice(0, 30).join("\n  ") + (warns.length > 30 ? `\n  ...dan ${warns.length - 30} lagi` : ""));
+if (errors.length) { console.error(`\n${errors.length} MASALAH:\n  ` + errors.join("\n  ")); process.exit(1); }
+console.log("\nSemua cek data lulus.");

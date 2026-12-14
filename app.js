@@ -320,6 +320,16 @@
     return true;
   };
   const goPane = (pid, opt = {}) => { if (curPane === pid && !(curTab && curTab.stack)) return; showPane(pid, { push: true, ...opt }); };
+  // render berat untuk panel yang belum terlihat ditunda: jalan saat panel dibuka, atau saat browser senggang setelah halaman pertama tampil
+  const whenShown = (id, fn) => {
+    let done = false;
+    const run = () => { if (done) return; done = true; removeEventListener("tl:pane", on); fn(); };
+    const on = () => { if (paneTab.get(id) === curTab) run(); };
+    if (!curTab || paneTab.get(id) === curTab) return run();
+    addEventListener("tl:pane", on);
+    const idle = window.requestIdleCallback || (f => setTimeout(f, 1));
+    setTimeout(() => idle(run, { timeout: 2500 }), 1200);
+  };
   // tautan #bagian di mana pun: pindah panel tanpa reload
   document.addEventListener("click", ev => {
     if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
@@ -623,7 +633,7 @@
     const used = new Set();
     const ph = it.photo;
     const pic = ph
-      ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}">`
+      ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}" loading="lazy" decoding="async">`
       : it.kind === "event" ? `<span class="bigyr">${esc(fmtWhen(it))}</span>` : `<span class="ini">${esc(initials(it.face))}</span>`;
     const cap = ph && ph.artist ? `<figcaption>Foto: ${esc(ph.artist)}, ${esc(ph.license)}</figcaption>` : "";
     panel.innerHTML = `<article class="plate swap">
@@ -1104,7 +1114,7 @@
     sheet.innerHTML = `<div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="pf-name">
       <button class="pclose" type="button" aria-label="Tutup profil">${IC("x")}Tutup</button>
       <header class="phead">
-        <div class="ppic">${ph ? `<img src="${esc(ph.src)}" alt="${esc(p.name)}">` : `<span>${esc(initials(p.name))}</span>`}</div>
+        <div class="ppic">${ph ? `<img src="${esc(ph.src)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : `<span>${esc(initials(p.name))}</span>`}</div>
         <div class="pinfo">
           <h2 id="pf-name">${esc(p.name)}</h2>
           ${p.aka ? `<p class="paka">${esc(p.aka)}</p>` : ""}
@@ -1172,6 +1182,8 @@
   };
   window.addEventListener("hashchange", fromHash);
   window.addEventListener("popstate", fromHash);
+  // panel awal ditentukan sedini mungkin, supaya panel lain sudah tersembunyi sebelum isinya dirender
+  { let h = ""; try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch {} const pid = ALIAS[h] ?? h; showPane(paneTab.has(pid) ? pid : "top", { scroll: false }); }
   sheet.addEventListener("click", ev => {
     if (ev.target === sheet || ev.target.closest(".pclose")) return closeProfile();
     const g = ev.target.closest("[data-goto]");
@@ -1870,7 +1882,7 @@
     const used = new Set();
     const ph = it.photo;
     return `<div class="slide ${ph ? "" : "nopic"}">
-      <figure class="spic">${ph ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}">` : `<span>${esc(it.kind === "event" ? yr(it.date.y) : initials(it.face))}</span>`}</figure>
+      <figure class="spic">${ph ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}" decoding="async">` : `<span>${esc(it.kind === "event" ? yr(it.date.y) : initials(it.face))}</span>`}</figure>
       <div class="stext">
         <p class="swhen">${esc(fmtWhen(it))}</p>
         <h2>${esc(it.title)}</h2>
@@ -1965,7 +1977,7 @@
       const faces = []; const seen = new Set();
       for (const it of list) { const k = it.person ? it.person.name : it.title; if (seen.has(k) || !it.photo) continue; seen.add(k); faces.push(it); if (faces.length === 4) break; }
       return `<article class="col">
-        <div class="cfaces">${faces.map(it => `<img src="${esc(it.photo.src)}" alt="">`).join("") || `<span>${esc(c.title[0])}</span>`}</div>
+        <div class="cfaces">${faces.map(it => `<img src="${esc(it.photo.src)}" alt="" loading="lazy" decoding="async">`).join("") || `<span>${esc(c.title[0])}</span>`}</div>
         <div class="cbody">
           <h3>${esc(c.title)}</h3>
           <p class="cdesc">${esc(c.desc || "")}</p>
@@ -2045,7 +2057,7 @@
       const lu = ev.target.closest("[data-runit]");
       if (lu) { goPane("belajar", { scroll: false }); setTimeout(() => document.getElementById("leu-" + lu.dataset.runit)?.closest(".le-unit")?.scrollIntoView({ block: "start" }), 60); }
     });
-    select(cur);
+    whenShown("rima", () => select(cur));
   }
   document.addEventListener("click", ev => { const b = ev.target.closest("[data-rima]"); if (b) { ev.preventDefault(); openRima(b.dataset.rima); } });
 
@@ -2116,8 +2128,16 @@
   };
   // zoom terkecil: dunia selalu memenuhi kotak peta, tidak ada ruang kosong
   const fitMin = () => { if (!map) return; const s = map.getSize(); const z = Math.max(1, Math.log2(Math.max(s.x, s.y * 1.25) / 256)); map.setMinZoom(Math.ceil(z * 4) / 4); };
+  // Leaflet (±160 KB) baru dimuat saat peta pertama kali terlihat, bukan di setiap halaman
+  let leafletP = null;
+  const loadLeaflet = () => leafletP || (leafletP = new Promise((ok, no) => {
+    if (window.L && window.L.map) return ok();
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "vendor/leaflet/leaflet.css"; document.head.appendChild(css);
+    const js = document.createElement("script"); js.src = "vendor/leaflet/leaflet.js"; js.onload = () => ok(); js.onerror = () => { leafletP = null; no(); }; document.head.appendChild(js);
+  }));
   const initMap = () => {
-    if (map || !window.L) return;
+    if (map) return;
+    if (!window.L || !window.L.map) { loadLeaflet().then(initMap, () => { $("#mapnote").textContent = "Peta gagal dimuat. Periksa koneksi lalu buka lagi halaman ini."; }); return; }
     map = L.map(mapEl, { scrollWheelZoom: false, worldCopyJump: true, zoomSnap: 0.25, zoomDelta: 1, maxBounds: [[-75, -220], [85, 220]], maxBoundsViscosity: .8 }).setView([10, 60], 2);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18, crossOrigin: false,
@@ -2394,5 +2414,5 @@
   syncChips();
   renderStats();
   drawChart();
-  renderList();
+  whenShown("linimasa", renderList);
 }

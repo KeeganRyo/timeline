@@ -1,0 +1,152 @@
+// Pemeriksa tampilan: buka setiap halaman, game, pelajaran, dan tutor di browser sungguhan,
+// di layar HP (360, mode gelap) dan desktop (1280, mode terang). Gagal kalau ada:
+//   - error JavaScript
+//   - halaman melebar ke samping (scroll horizontal)
+//   - teks keluar dari kartunya
+//   - teks menempel ke tepi kartu (jarak < 8px), seperti label yang menabrak garis
+// Jalankan: `node scripts/qa/check-ui.mjs` (butuh paket playwright dan Chromium).
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { dirname, extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp" };
+
+// server statis kecil, supaya tidak butuh apa pun selain Node
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([/\\])+/, "");
+  const file = join(ROOT, path || "index.html");
+  if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
+  try { const body = await readFile(file); res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" }); res.end(body); }
+  catch { res.writeHead(404); res.end(); }
+});
+await new Promise(r => server.listen(0, "127.0.0.1", r));
+const BASE = `http://127.0.0.1:${server.address().port}/index.html?nosw=1`;
+
+// ---- detektor, dijalankan di dalam halaman
+function detect() {
+  const out = [];
+  const surf = el => { const c = getComputedStyle(el); const r = parseFloat(c.borderTopLeftRadius) || 0;
+    const bg = !/rgba\(0, 0, 0, 0\)|transparent/.test(c.backgroundColor);
+    return r >= 8 && (bg || c.backgroundImage !== "none" || c.boxShadow !== "none" || parseFloat(c.borderLeftWidth) > 0 || parseFloat(c.borderTopWidth) > 0); };
+  const hidden = el => { for (let a = el; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (s.display === "none" || s.visibility === "hidden" || +s.opacity === 0) return true; if (a.tagName === "DETAILS" && !a.open && !a.querySelector(":scope > summary")?.contains(el)) return true; } return false; };
+  const name = e => (e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).join(".") : e.tagName.toLowerCase());
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), seen = new Set(), rg = document.createRange();
+  while (tw.nextNode()) {
+    const t = tw.currentNode; if (!t.data.trim()) continue;
+    const el = t.parentElement; if (!el || seen.has(el)) continue; seen.add(el);
+    if (el.closest("script,style,svg,option,select,textarea,input,.leaflet-container,.av,[hidden]") || hidden(el)) continue;
+    rg.selectNodeContents(t); const tr = rg.getBoundingClientRect(); if (!tr.width || !tr.height) continue;
+    let a = el; while (a && a !== document.body && !surf(a)) a = a.parentElement;
+    if (!a || a === document.body) continue;
+    const c = getComputedStyle(a); if (/auto|scroll|hidden/.test(c.overflowX)) continue;
+    let clipped = false; for (let p = el; p && p !== a; p = p.parentElement) { const q = getComputedStyle(p); if (/auto|scroll|hidden/.test(q.overflowX) || q.position === "absolute" || q.position === "fixed") { clipped = true; break; } }
+    if (clipped) continue;
+    const ar = a.getBoundingClientRect(); if (ar.height < 34) continue;
+    const L = tr.left - ar.left, R = ar.right - tr.right, T = tr.top - ar.top, B = ar.bottom - tr.bottom;
+    const txt = `"${t.data.trim().slice(0, 40)}"`;
+    if (Math.min(L, R) < -1.5 || Math.min(T, B) < -2) out.push(`teks keluar dari ${name(a)}: ${txt}`);
+    else if (L < Math.min(8, parseFloat(c.borderTopLeftRadius) / 2) || R < 6 || T < 3 || B < 3) out.push(`teks menempel tepi ${name(a)}: ${txt} (kiri ${L | 0}, kanan ${R | 0}, atas ${T | 0}, bawah ${B | 0})`);
+  }
+  if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`halaman melebar ${document.documentElement.scrollWidth}px > ${innerWidth}px`);
+  return out;
+}
+
+const PANES = "beranda,rencana,belajar,kamus,investasi,mazhab,sistem,kuis,main,linimasa,rima,koleksi,peta,hitung,analisis,nabung,pinjam,pajak,buyout,kutipan,guru,silsilah,rentang,simpan".split(",");
+const MODES = [{ w: 360, h: 780, theme: "dark" }, { w: 1280, h: 860, theme: "light" }];
+const problems = new Map(); // pesan -> tempat pertama
+const browser = await chromium.launch();
+
+// ---- anggaran kecepatan untuk Beranda: hanya yang perlu untuk layar pertama yang boleh dimuat
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.route(/fonts\.g|tile\.openstreetmap|youtube|wikimedia/, r => r.abort());
+  const p = await ctx.newPage(); const reqs = [];
+  p.on("request", r => reqs.push(new URL(r.url()).pathname));
+  await p.goto(`${BASE}#beranda`, { waitUntil: "load" }); await p.waitForTimeout(400);
+  const imgs = reqs.filter(u => u.startsWith("/images/")).length;
+  const BUDGET = { requests: 45, images: 12 };
+  if (reqs.length > BUDGET.requests) problems.set(`Beranda memuat ${reqs.length} file (batas ${BUDGET.requests})`, "anggaran kecepatan");
+  if (imgs > BUDGET.images) problems.set(`Beranda memuat ${imgs} foto (batas ${BUDGET.images}); foto di panel tersembunyi harus loading="lazy"`, "anggaran kecepatan");
+  if (reqs.some(u => u.includes("leaflet"))) problems.set("Leaflet ikut dimuat di Beranda; seharusnya baru saat peta dibuka", "anggaran kecepatan");
+  const cards = await p.$$eval("#tl > li", e => e.length);
+  if (cards > 0) problems.set(`daftar Timeline (${cards} kartu) dirender saat Beranda dibuka; seharusnya ditunda`, "anggaran kecepatan");
+  await ctx.close();
+}
+
+for (const m of MODES) {
+  const ctx = await browser.newContext({ viewport: { width: m.w, height: m.h } });
+  await ctx.addInitScript(t => { try { localStorage.setItem("tl.theme", JSON.stringify(t)); localStorage.setItem("tl.sound", "false"); } catch {} }, m.theme);
+  await ctx.route(/tile\.openstreetmap|cartocdn|youtube|wikimedia/, r => r.abort());
+  const p = await ctx.newPage(), tag = `${m.w}px ${m.theme}`;
+  let where = "";
+  const add = (msg, at = where) => { const k = `${tag} · ${msg}`; if (!problems.has(k)) problems.set(k, at); };
+  p.on("pageerror", e => add(`error JS: ${e.message}`));
+  p.on("console", x => { if (x.type() === "error" && !/Failed to load resource|ERR_|net::/i.test(x.text())) add(`console error: ${x.text().slice(0, 160)}`); });
+  const check = async at => { where = at; for (const msg of await p.evaluate(detect)) add(msg, at); };
+  const fresh = async hash => { await p.goto("about:blank"); await p.goto(`${BASE}#${hash}`); await p.waitForTimeout(700); };
+
+  await fresh("beranda");
+  for (const pane of PANES) { await p.evaluate(h => { location.hash = h; }, pane); await p.waitForTimeout(450); await check(`halaman #${pane}`); }
+
+  // tutor: isi pengaturan lalu lihat rencana
+  await fresh("rencana");
+  if (await p.$("[data-tpg]")) {
+    await p.click("[data-tpg]"); await p.click("[data-tpl]"); await p.click("[data-tpm]"); await check("tutor: pengaturan");
+    await p.click("[data-tp=save]"); await p.waitForTimeout(300); await check("tutor: rencana");
+  }
+
+  // overlay: cari, simpanan, cerita
+  for (const id of ["tbsearch", "tbsaved", "tbstory"]) {
+    await fresh("linimasa"); const b = p.locator(`#${id}:visible`);
+    if (!(await b.count())) continue;
+    await b.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(400);
+    if (id === "tbsearch") { await p.keyboard.type("medici"); await p.waitForTimeout(400); }
+    await check(`overlay #${id}`);
+  }
+
+  // semua game: layar awal dan beberapa langkah
+  await fresh("main");
+  const games = await p.$$eval("[data-game]", e => e.map(x => x.dataset.game));
+  for (const g of games) {
+    await fresh("main"); await p.click(`[data-game="${g}"]`, { timeout: 5000 }).catch(() => add(`game ${g} tidak bisa dibuka`));
+    await p.waitForTimeout(300); await check(`game ${g}`);
+    for (let r = 0; r < 5; r++) {
+      const b = p.locator(".gstage button:not(.gback):not([disabled]):visible").first();
+      if (!(await b.count())) break;
+      await b.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(250); await check(`game ${g}, langkah ${r + 1}`);
+    }
+  }
+
+  // pelajaran: mainkan beberapa pelajaran pertama dan satu dari bab terakhir, termasuk satu jawaban salah
+  await fresh("belajar");
+  const nodes = await p.evaluate(() => { const n = window.__learn.nodes; return [...n.slice(0, 3), n[n.length - 2]].filter(Boolean).map(x => [x.kind, x.id]); });
+  for (const [kind, id] of nodes) {
+    await p.evaluate(([k, i]) => window.__learn.start(k, i), [kind, id]); await p.waitForTimeout(100);
+    let wrong = true;
+    for (let g = 0; g < 40; g++) {
+      if (await p.$(".le-end")) { await check(`pelajaran ${id}: selesai`); break; }
+      const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
+      await check(`pelajaran ${id}: ${s.t} (${s.ph})`);
+      if (s.ph !== "ask" || s.t === "card") { await p.click(".le-go"); continue; }
+      if (s.t === "match") { for (let q = 0; q < s.pairs; q++) { await p.click(`[data-m="L:${q}"]`); await p.click(`[data-m="R:${q}"]`); } await p.click(".le-go"); continue; }
+      if (s.t === "order") { for (const i of s.its.sort((a, b) => a[1] - b[1]).map(x => x[0])) await p.click(`[data-ord="P:${i}"]`); await p.click(".le-go"); continue; }
+      let pick = s.ok; if (wrong && s.n > 1) { pick = (s.ok + 1) % s.n; wrong = false; }
+      await p.click(`[data-opt="${pick}"]`); await check(`pelajaran ${id}: ${s.t} dijawab`); await p.click(".le-go");
+    }
+    await p.click(".le-go").catch(() => {}); await p.waitForTimeout(100);
+  }
+  await ctx.close();
+}
+await browser.close(); server.close();
+
+if (problems.size) {
+  console.error(`${problems.size} MASALAH TAMPILAN:`);
+  for (const [k, at] of problems) console.error(`  ${k}\n      di ${at}`);
+  process.exit(1);
+}
+console.log(`Semua cek tampilan lulus (${PANES.length} halaman, game, overlay, tutor, pelajaran; 360px gelap dan 1280px terang).`);
