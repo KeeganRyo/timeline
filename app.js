@@ -2223,8 +2223,12 @@
   let openRima = () => {};
   if (rimaEl && RHY.length) {
     const byT = new Map(items.filter(x => x.kind === "event").map(x => [x.title, x]));
-    const pats = RHY.map((p, i) => ({ ...p, i, evs: p.events.map(([t, n]) => ({ it: byT.get(t), n })).filter(e => e.it).sort((a, b) => a.it.t - b.it.t) })).filter(p => p.evs.length);
-    let cur = Math.max(0, pats.findIndex(p => p.id === store.get("rima", "")));
+    const pats = RHY.map((p, i) => ({ ...p, i, evs: p.events.map(([t, n, c, d, k]) => ({ it: byT.get(t), n, c, d, k })).filter(e => e.it).sort((a, b) => a.it.t - b.it.t) })).filter(p => p.evs.length);
+    let cur = Math.max(0, pats.findIndex(p => p.id === store.get("rima", ""))), stg = 0;
+    const stepHtml = p => {
+      const rows = p.evs.filter(e => e.c && e.c[stg]);
+      return `<ol class="rsrow">${rows.map(e => `<li><span class="rsk"><b>${esc(yr(e.it.date.y))}</b>${esc((e.k || e.it.title).replace(/ \d{3,4}$/, ""))}</span><span class="rsv">${esc(e.c[stg])}</span></li>`).join("")}</ol>`;
+    };
     const span = p => `${yr(p.evs[0].it.date.y)} – ${yr(p.evs[p.evs.length - 1].it.date.y)}`;
     const gapTxt = (a, b) => { const d = b.date.y - a.date.y; return d <= 0 ? "di tahun yang sama" : d === 1 ? "setahun kemudian" : `${d.toLocaleString("id-ID")} tahun kemudian`; };
     const LU = (window.LEARN && window.LEARN.units) || [];
@@ -2247,13 +2251,19 @@
         <section class="rsec"><h4>${IC("repeat-2")}Events That Rhyme</h4>
           <ol class="rrail">${p.evs.map((e, k) => `${k ? `<li class="rgap" aria-hidden="true"><span>${esc(gapTxt(p.evs[k - 1].it, e.it))}</span></li>` : ""}<li class="rnode">
               <span class="ryr">${esc(yr(e.it.date.y))}</span>
-              <button type="button" class="rcard" data-goto="${e.it.id}">${avatar(e.it, "chip")}<span class="rctx"><b>${esc(e.it.title)}</b><span>${esc(e.n)}</span><em>${IC("list")}Lihat di Timeline</em></span></button>
+              <button type="button" class="rcard" data-goto="${e.it.id}">${avatar(e.it, "chip")}<span class="rctx"><b>${esc(e.it.title)}</b><span>${esc(e.n)}</span>${e.d ? `<span class="rbeda"><i>Bedanya</i>${esc(e.d)}</span>` : ""}<em>${IC("list")}Lihat di Timeline</em></span></button>
             </li>`).join("")}</ol>
         </section>
+        ${p.stages ? `<section class="rsec rsteps"><h4>${IC("list-ordered")}The Rhyme, Step by Step</h4>
+          <p class="rsnote">Pilih satu tahap untuk melihat bagaimana tiap kejadian melewatinya.</p>
+          <div class="rstabs" role="group" aria-label="Tahap rima">${p.stages.map((x, i) => `<button type="button" class="rstab" data-rst="${i}" aria-pressed="${i === stg}"><span>${i + 1}</span>${esc(x)}</button>`).join("")}</div>
+          <div id="rsbody">${stepHtml(p)}</div>
+        </section>` : ""}
         <div class="rcmp">
           <section class="rbox same"><h4>${IC("check")}What Stays the Same</h4><ul>${p.same.map(x => `<li>${gloss(x, used)}</li>`).join("")}</ul></section>
           <section class="rbox diff"><h4>${IC("sparkles")}What Changes</h4><ul>${p.diff.map(x => `<li>${gloss(x, used)}</li>`).join("")}</ul></section>
         </div>
+        ${p.verdict ? `<section class="rsec rverd"><h4>${IC("scale")}How Close Is the Rhyme</h4><p>${gloss(p.verdict, used)}</p></section>` : ""}
         <section class="rwatch"><h4>${IC("target")}Spot It Today</h4><p>${gloss(p.watch, used)}</p></section>
         ${units.length ? `<section class="rsec"><h4>${IC("graduation-cap")}Learn the Basics</h4><div class="rlearn">${units.map(({ u, ui }) => `<button type="button" class="rlu" data-runit="${ui}">${IC(u.icon)}<span><em>Unit ${ui + 1}</em><b>${esc(u.title)}</b></span>${IC("arrow-right")}</button>`).join("")}</div></section>` : ""}
         <nav class="rpn" aria-label="Pola lain">
@@ -2262,7 +2272,7 @@
         </nav>`;
     };
     const select = (i, focus) => {
-      cur = Math.max(0, Math.min(pats.length - 1, i)); store.set("rima", pats[cur].id);
+      const ni = Math.max(0, Math.min(pats.length - 1, i)); if (ni !== cur) stg = 0; cur = ni; store.set("rima", pats[cur].id);
       renderList(); renderDet();
       const pick = $("#rlist .rpick.on"); if (pick) { const box = $("#rlist"); if (box.scrollWidth > box.clientWidth) box.scrollLeft = pick.offsetLeft - box.clientWidth / 2 + pick.offsetWidth / 2; }
       if (focus) { $("#rdet").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }); $("#rdet-h")?.focus({ preventScroll: true }); }
@@ -2270,6 +2280,8 @@
     openRima = id => { const i = pats.findIndex(p => p.id === id); if (i < 0) return; select(i); goPane("rima", { scroll: false }); scrollTo(0, 0); };
     rimaEl.addEventListener("click", ev => {
       const r = ev.target.closest("[data-ri]"); if (r) { sfx("tap"); return select(+r.dataset.ri, r.classList.contains("rpnb") || matchMedia("(max-width: 900px)").matches); }
+      const st = ev.target.closest("[data-rst]");
+      if (st) { sfx("tap"); stg = +st.dataset.rst; rimaEl.querySelectorAll(".rstab").forEach(b => b.setAttribute("aria-pressed", String(b === st))); $("#rsbody").innerHTML = stepHtml(pats[cur]); return; }
       if (ev.target.closest("[data-rstory]")) { const p = pats[cur]; return openStory(p.evs.map(e => e.it), p.title); }
       const g = ev.target.closest("[data-goto]"); if (g) return jumpTo(g.dataset.goto);
       const lu = ev.target.closest("[data-runit]");
