@@ -1522,6 +1522,16 @@
     const tpOpt = (k, v, cur, lab, sub, ic) => `<button type="button" class="tp-opt" data-tp${k}="${v}" aria-pressed="${cur === v}">${ic ? IC(ic) : ""}<span><b>${esc(lab)}</b>${sub ? `<em>${esc(sub)}</em>` : ""}</span></button>`;
     function renderPlan() {
       const el = $("#tplan"); if (!el) return;
+      el.parentElement.classList.toggle("fresh", !L.prof && !Object.keys(L.done).length);
+      if (!L.prof && !draft) {
+        el.innerHTML = `<div class="tp-setup tp-intro">
+          <p class="tp-k">${IC("compass")}Your Tutor</p>
+          <h2 id="plan-h">Belum tahu mulai dari mana?</h2>
+          <p class="tp-sub">Jawab tiga pertanyaan singkat (30 detik). Tutor menyusun urutan bab dan rencana harian sesuai tujuan dan kemampuanmu, lalu kamu langsung masuk pelajaran pertama.</p>
+          <div class="tp-act"><button type="button" class="pill flame" data-tp="ob">${IC("sparkles")}Atur tutorku</button><button type="button" class="pill outline" data-tp="lesson">${IC("play")}Langsung belajar</button></div>
+        </div>`;
+        return;
+      }
       if (!L.prof || draft) {
         const d = draft || { goal: "", level: "", mins: 0 };
         const ready = d.goal && d.level && d.mins;
@@ -1611,11 +1621,13 @@
     });
     $("#tplan")?.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if (!b) return;
-      const d = draft || (draft = { goal: "", level: "", mins: 0 });
+      if (b.dataset.tpg || b.dataset.tpl || b.dataset.tpm) draft = draft || { goal: "", level: "", mins: 0 };
+      const d = draft || {};
       if (b.dataset.tpg) { d.goal = b.dataset.tpg; return renderPlan(); }
       if (b.dataset.tpl) { d.level = b.dataset.tpl; return renderPlan(); }
       if (b.dataset.tpm) { d.mins = +b.dataset.tpm; return renderPlan(); }
       const k = b.dataset.tp;
+      if (k === "ob") { draft = null; return openOb(); }
       if (k === "save" && d.goal && d.level && d.mins) { L.prof = { goal: d.goal, level: d.level, mins: d.mins }; GOAL = MINS[d.mins]; draft = null; sfx("goal"); saveL(); renderLearn(); toast("Rencana belajarmu sudah disusun"); return; }
       if (k === "cancel") { draft = null; return renderPlan(); }
       if (k === "edit") { draft = { ...L.prof }; renderPlan(); $("#tplan")?.scrollIntoView({ block: "start" }); return; }
@@ -1624,6 +1636,84 @@
       if (k === "weak") { const w = weakSpot(); if (w && w.node) start("lesson", w.node.id); return; }
       if (k === "game") { location.hash = "#main"; return; }
     });
+    // ---- sambutan pertama kali: jelaskan app dengan bahasa awam, atur tutor, lalu langsung ke pelajaran pertama
+    let obEl = null;
+    const OB_Q = [
+      ["goal", "Kamu belajar untuk apa?", "Tidak ada jawaban salah. Ini cuma menentukan bab mana yang muncul duluan.", () => Object.entries(GOALS).map(([k, [lab, ic]]) => [k, lab, "", ic])],
+      ["level", "Seberapa paham ekonomi sekarang?", "Jujur saja. Kalau baru mulai, semuanya dijelaskan dari nol.", () => Object.entries(LEVELS).map(([k, lab]) => [k, lab, k === "new" ? "Istilah seperti inflasi atau saham masih asing" : k === "some" ? "Pernah dengar istilahnya, ingin lebih paham" : "Sudah biasa baca berita ekonomi", k === "new" ? "sprout" : k === "some" ? "book-open" : "graduation-cap"])],
+      ["mins", "Berapa menit sehari?", "Bisa diubah kapan saja. Sedikit tapi rutin lebih membekas daripada banyak sekali.", () => [[5, "santai"], [10, "rutin"], [20, "serius"]].map(([m, t]) => [String(m), `${m} menit`, t, "clock"])]
+    ];
+    const closeOb = done => {
+      if (!obEl) return;
+      store.set("ob", done ? "done" : "skip");
+      obEl.remove(); obEl = null; document.body.classList.remove("lock");
+    };
+    const renderOb = (step, ans) => {
+      const dots = `<ol class="ob-dots" aria-label="Langkah ${step + 1} dari 5">${[0, 1, 2, 3, 4].map(i => `<li class="${i < step ? "on" : i === step ? "now" : ""}"></li>`).join("")}</ol>`;
+      const skip = `<button type="button" class="ob-skip" data-ob="skip">Lewati</button>`;
+      let body;
+      if (step === 0) {
+        body = `<span class="logo ob-logo"><img src="icons/logo.svg" alt="" width="56" height="56"></span>
+          <h2 id="ob-h">Belajar ekonomi dari nol, lewat cerita nyata.</h2>
+          <p class="ob-sub">Tidak perlu latar belakang ekonomi atau keuangan. Kamu cukup penasaran.</p>
+          <ul class="ob-feat">
+            <li>${IC("clock")}<span><b>3 menit per pelajaran</b>Satu konsep, langsung dicoba dengan soal ringan.</span></li>
+            <li>${IC("landmark")}<span><b>Contoh dari sejarah</b>Inflasi, bank, saham dijelaskan lewat kejadian nyata, dari VOC sampai Indomie.</span></li>
+            <li>${IC("book-open")}<span><b>Istilah sulit bisa diketuk</b>Kata bergaris bawah menampilkan arti dan asal katanya.</span></li>
+          </ul>
+          <div class="ob-act"><button type="button" class="pill flame" data-ob="next">${IC("sparkles")}Mulai</button><button type="button" class="pill outline" data-ob="skip">Lihat-lihat dulu</button></div>`;
+      } else if (step <= 3) {
+        const [key, q, sub, opts] = OB_Q[step - 1];
+        body = `<p class="ob-k">${IC("compass")}Your Tutor · ${step}/3</p>
+          <h2 id="ob-h">${esc(q)}</h2><p class="ob-sub">${esc(sub)}</p>
+          <div class="ob-opts">${opts().map(([v, lab, em, ic]) => `<button type="button" class="tp-opt ob-opt" data-obv="${key}:${v}" aria-pressed="${String(ans[key]) === v}">${ic ? IC(ic) : ""}<span><b>${esc(lab)}</b>${em ? `<em>${esc(em)}</em>` : ""}</span></button>`).join("")}</div>
+          <div class="ob-act"><button type="button" class="pill outline sm" data-ob="back">${IC("arrow-left")}Kembali</button></div>`;
+      } else {
+        const n = nextNode();
+        body = `<p class="ob-k">${IC("calendar-check")}Rencanamu siap</p>
+          <h2 id="ob-h">${esc(GOALS[ans.goal][0])}, ${ans.mins} menit sehari.</h2>
+          <p class="ob-sub">Urutan bab sudah disusun untuk tujuanmu. Setiap hari beranda menampilkan satu rencana singkat: pelajaran berikutnya, review, dan tantangan harian.</p>
+          ${n ? `<div class="ob-next">${IC(n.u.icon)}<span><em>Pelajaran pertamamu</em><b>${esc(n.title)}</b><small>${esc(CH[n.ch].title)} · sekitar 3 menit</small></span></div>` : ""}
+          <div class="ob-act">${n ? `<button type="button" class="pill flame" data-ob="go">${IC("play")}Mulai pelajaran</button>` : ""}<button type="button" class="pill outline" data-ob="done">Nanti saja</button></div>`;
+      }
+      obEl.querySelector(".ob-in").innerHTML = `<div class="ob-top">${dots}${step && step < 4 ? skip : ""}</div>${body}`;
+      obEl.dataset.step = step;
+      (obEl.querySelector(".ob-opt[aria-pressed=true]") || obEl.querySelector(".ob-opt, [data-ob=next], [data-ob=go], [data-ob=done]"))?.focus({ preventScroll: true });
+    };
+    const openOb = () => {
+      if (obEl) return;
+      const ans = { goal: "", level: "", mins: 0 };
+      obEl = document.createElement("div");
+      obEl.className = "obdlg";
+      obEl.innerHTML = `<div class="ob-in phin" role="dialog" aria-modal="true" aria-labelledby="ob-h"></div>`;
+      document.body.append(obEl); document.body.classList.add("lock");
+      renderOb(0, ans);
+      obEl.addEventListener("click", ev => {
+        const b = ev.target.closest("button"); if (!b) return;
+        const step = +obEl.dataset.step;
+        if (b.dataset.obv) {
+          const [k, v] = b.dataset.obv.split(":"); ans[k] = k === "mins" ? +v : v; sfx("tap");
+          if (step === 3) { L.prof = { goal: ans.goal, level: ans.level, mins: ans.mins }; GOAL = MINS[ans.mins]; draft = null; saveL(); renderLearn(); sfx("goal"); }
+          return setTimeout(() => obEl && renderOb(step + 1, ans), 160);
+        }
+        const k = b.dataset.ob;
+        if (k === "next") return renderOb(1, ans);
+        if (k === "back") return renderOb(Math.max(0, step - 1), ans);
+        if (k === "skip") { closeOb(false); toast("Tutor bisa diatur kapan saja dari beranda"); return; }
+        if (k === "done") { closeOb(true); return; }
+        if (k === "go") { const n = nextNode(); closeOb(true); if (n) start(n.kind, n.id); }
+      });
+      obEl.addEventListener("keydown", ev => {
+        if (ev.key === "Escape") { ev.preventDefault(); closeOb(false); return; }
+        if (ev.key !== "Tab") return;
+        const f = [...obEl.querySelectorAll("button")]; if (!f.length) return;
+        if (ev.shiftKey && document.activeElement === f[0]) { ev.preventDefault(); f[f.length - 1].focus(); }
+        else if (!ev.shiftKey && document.activeElement === f[f.length - 1]) { ev.preventDefault(); f[0].focus(); }
+      });
+    };
+    window.TL_ONBOARD = openOb;
+    $("#hstart")?.addEventListener("click", ev => { if (!L.prof && !Object.keys(L.done).length) { ev.preventDefault(); openOb(); } });
+    if (!store.get("ob", "") && !L.prof && !Object.keys(L.done).length && /^#?(beranda|top)?$/.test(location.hash)) setTimeout(openOb, 350);
     // dari kartu beranda langsung ke titik berikutnya di jalur
     $("#hnext")?.addEventListener("click", () => setTimeout(() => $("#lpath .le-start")?.closest("li")?.scrollIntoView({ block: "center" }), 80));
     const stepKey = (l, i) => `${l.id}:${i}`;
