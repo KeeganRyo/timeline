@@ -46,7 +46,8 @@ window.TIMELINE = {
 
   people: [
     {
-      name: "Alexander Agung", region: "eropa", field: "politik",
+      name: "Alexander Agung", checked: true, region: "eropa", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Alexander_the_Great"],
       context: "Lahir sebagai putra raja Makedonia di masa negara-kota Yunani saling bersaing. Penaklukannya menyebarkan budaya Yunani sampai India dan membuka jalur dagang Timur–Barat.",
       born: "-356-07-20", died: "-323-06-10",
       note: "Sumber kuno menyebut 20 atau 21 Juli.",
@@ -61,7 +62,8 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Julius Caesar", region: "eropa", field: "politik",
+      name: "Julius Caesar", checked: true, region: "eropa", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Julius_Caesar"],
       context: "Hidup di masa Republik Romawi dilanda perang saudara antara para jenderal dan politisi. Kekuasaannya mengakhiri republik dan membuka jalan bagi Kekaisaran Romawi.",
       born: "-100-07-12", died: "-44-03-15",
       note: "Sumber menyebut 12 atau 13 Juli.",
@@ -75,7 +77,8 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Genghis Khan", region: "asia", field: "politik",
+      name: "Genghis Khan", checked: true, region: "asia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Genghis_Khan"],
       context: "Lahir di tengah suku-suku Mongol yang saling berperang di stepa. Ia menyatukan mereka dan membangun kekaisaran darat terbesar sejarah, yang kelak membuat cucunya, Kubilai Khan, menyerang Jawa.",
       born: "1162", approx: true, died: "1227-08-18",
       note: "Tahun lahir perkiraan; sumber menyebut antara 1155 dan 1167.",
@@ -89,20 +92,22 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Napoleon Bonaparte", region: "eropa", field: "politik",
+      name: "Napoleon Bonaparte", checked: true, region: "eropa", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Napoleon"],
       context: "Muncul dari kekacauan Revolusi Prancis sebagai jenderal muda yang cemerlang. Perangnya mengubah peta Eropa, termasuk membuat Belanda dikuasai Prancis dan Hindia Belanda diperintah Daendels.",
       born: "1769-08-15", died: "1821-05-05",
       facts: [
         "Lahir di Korsika, setahun setelah pulau itu diserahkan Genoa kepada Prancis.",
         "Code Napoléon (1804) menjadi dasar hukum perdata Belanda, dan lewat Belanda juga dasar KUH Perdata Indonesia.",
-        "Daendels, pembangun Jalan Raya Pos Anyer–Panarukan, diangkat menjadi Gubernur Jenderal (1808) oleh adik Napoleon, Raja Louis dari Belanda."
+        "Daendels, pembangun Jalan Raya Pos Anyer–Panarukan, diangkat menjadi Gubernur Jenderal oleh adik Napoleon, Raja Louis dari Belanda, dan mulai bertugas di Jawa tahun 1808."
       ],
       death: [
         "Wafat dalam pengasingan di Pulau Saint Helena, Samudra Atlantik selatan."
       ]
     },
     {
-      name: "John D. Rockefeller Sr.", region: "amerika", field: "bisnis",
+      name: "John D. Rockefeller Sr.", checked: true, region: "amerika", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/John_D._Rockefeller"],
       context: "Tumbuh di Amerika abad ke-19 saat minyak bumi baru ditemukan dan industri bebas aturan. Standard Oil miliknya menjadi monopoli yang memicu lahirnya undang-undang antimonopoli.",
       born: "1839-07-08", died: "1937-05-23",
       facts: [
@@ -114,7 +119,8 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "John D. Rockefeller Jr.", region: "amerika", field: "bisnis",
+      name: "John D. Rockefeller Jr.", checked: true, region: "amerika", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/John_D._Rockefeller_Jr."],
       context: "Mewarisi kekayaan terbesar Amerika di saat nama keluarganya dibenci karena praktik monopoli. Ia mengabdikan hidupnya untuk filantropi dan memulihkan citra keluarga.",
       born: "1874-01-29", died: "1960-05-11",
       facts: [
@@ -126,7 +132,8 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Adolf Hitler", region: "eropa", field: "politik",
+      name: "Adolf Hitler", checked: true, region: "eropa", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Adolf_Hitler"],
       context: "Naik ke kekuasaan di Jerman yang terpukul kekalahan perang, hiperinflasi 1923, dan Great Depression. Krisis ekonomi itu membuat janji-janji radikalnya didengar jutaan pemilih.",
       born: "1889-04-20", died: "1945-04-30",
       facts: [
@@ -138,7 +145,8 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Mao Zedong", region: "asia", field: "politik",
+      name: "Mao Zedong", checked: true, region: "asia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Mao_Zedong"],
       context: "Tumbuh saat Tiongkok dilemahkan kekuatan asing dan panglima perang. Ia memimpin revolusi komunis, tapi kebijakan ekonominya seperti Lompatan Jauh ke Depan berujung bencana kelaparan.",
       born: "1893-12-26", died: "1976-09-09",
       facts: [
@@ -176,7 +184,8 @@ window.TIMELINE = {
       death: []
     },
     {
-      name: "Soeharto", region: "indonesia", field: "politik",
+      name: "Soeharto", checked: true, region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Suharto"],
       context: "Anak petani dari Kemusuk, Yogyakarta, yang meniti karier militer sejak zaman Belanda dan Jepang. Selama 32 tahun berkuasa ia membawa pertumbuhan ekonomi tinggi, sekaligus korupsi dan konglomerasi yang dekat dengan keluarganya.",
       born: "1921-06-08", died: "2008-01-27",
       facts: [
@@ -187,7 +196,8 @@ window.TIMELINE = {
       death: ["Wafat di Jakarta dan dimakamkan di Astana Giribangun, Karanganyar."]
     },
     {
-      name: "Lee Kuan Yew", region: "asia", field: "politik",
+      name: "Lee Kuan Yew", checked: true, region: "asia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Lee_Kuan_Yew"],
       context: "Pengacara lulusan Cambridge yang memimpin Singapura sejak masih koloni Inggris. Ia mengubah pulau tanpa sumber daya alam menjadi pusat keuangan Asia.",
       born: "1923-09-16", died: "2015-03-23",
       facts: [
@@ -272,7 +282,8 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Prabowo Subianto", region: "indonesia", field: "politik",
+      name: "Prabowo Subianto", checked: true, region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Prabowo_Subianto"],
       context: "Putra ekonom Sumitro Djojohadikusumo dan mantan menantu Soeharto. Setelah karier militer yang kontroversial dan beberapa kali kalah pemilu, ia terpilih menjadi presiden pada 2024.",
       born: "1951-10-17",
       facts: [
@@ -612,7 +623,8 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Sukarno", region: "indonesia", field: "politik",
+      name: "Sukarno", checked: true, region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Sukarno"],
       context: "Insinyur lulusan Technische Hoogeschool Bandung yang menjadi orator pergerakan dan dibuang Belanda ke Ende dan Bengkulu. Sebagai presiden pertama ia menyatukan bangsa, tapi di era Demokrasi Terpimpin ekonomi ambruk oleh inflasi dan proyek politik.",
       born: "1901-06-06", died: "1970-06-21",
       facts: [
@@ -623,7 +635,8 @@ window.TIMELINE = {
       death: ["Wafat di Jakarta dalam status tahanan rumah dan dimakamkan di Blitar."]
     },
     {
-      name: "Mohammad Hatta", region: "indonesia", field: "politik",
+      name: "Mohammad Hatta", checked: true, region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Mohammad_Hatta"],
       context: "Ekonom lulusan Rotterdam dari Bukittinggi yang memimpin Perhimpunan Indonesia di Belanda. Ia proklamator, wakil presiden pertama, dan bapak koperasi yang memimpin delegasi Indonesia di KMB.",
       born: "1902-08-12", died: "1980-03-14",
       facts: [
@@ -634,7 +647,8 @@ window.TIMELINE = {
       death: ["Wafat di Jakarta dan dimakamkan di TPU Tanah Kusir."]
     },
     {
-      name: "Sumitro Djojohadikusumo", region: "indonesia", field: "politik",
+      name: "Sumitro Djojohadikusumo", checked: true, region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Sumitro_Djojohadikusumo"],
       context: "Ekonom lulusan Rotterdam yang menjadi menteri di era Sukarno, lalu bergabung dengan pemberontakan PRRI dan hidup di pengasingan. Soeharto memanggilnya pulang menjadi Menteri Perdagangan; anak-anaknya kelak adalah Prabowo dan Hashim.",
       born: "1917-05-29", died: "2001-03-09",
       facts: [
@@ -645,7 +659,8 @@ window.TIMELINE = {
       death: ["Wafat di Jakarta."]
     },
     {
-      name: "Widjojo Nitisastro", region: "indonesia", field: "politik",
+      name: "Widjojo Nitisastro", checked: true, region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Widjojo_Nitisastro"],
       context: "Doktor ekonomi dari Berkeley yang memimpin tim ekonom 'Mafia Berkeley'. Ia merancang stabilisasi setelah hiperinflasi 1965, pembukaan modal asing, dan hubungan dengan para donor IGGI.",
       born: "1927-09-23", died: "2012-03-09",
       facts: [
@@ -656,7 +671,8 @@ window.TIMELINE = {
       death: ["Wafat di Jakarta."]
     },
     {
-      name: "B. J. Habibie", region: "indonesia", field: "politik",
+      name: "B. J. Habibie", checked: true, region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/B._J._Habibie"],
       context: "Insinyur pesawat lulusan Aachen yang lama bekerja di Jerman sebelum dipanggil Soeharto. Ia menjadi presiden di puncak krisis 1998 dan dalam 17 bulan membuka kebebasan pers, partai politik, dan referendum Timor Timur.",
       born: "1936-06-25", died: "2019-09-11",
       facts: [
@@ -667,7 +683,8 @@ window.TIMELINE = {
       death: ["Wafat di Jakarta dan dimakamkan di TMP Kalibata, di samping istrinya, Ainun."]
     },
     {
-      name: "Joko Widodo", region: "indonesia", field: "politik",
+      name: "Joko Widodo", checked: true, region: "indonesia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Joko_Widodo"],
       context: "Pengusaha mebel dari Solo yang naik dari wali kota ke gubernur Jakarta lalu presiden, tanpa latar elite politik maupun militer. Dua periodenya ditandai pembangunan infrastruktur, hilirisasi nikel, dan rencana pemindahan ibu kota.",
       born: "1961-06-21",
       facts: [
@@ -677,7 +694,8 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Kubilai Khan", region: "asia", field: "politik",
+      name: "Kubilai Khan", checked: true, region: "asia", field: "politik",
+      sources: ["https://en.wikipedia.org/wiki/Kublai_Khan"],
       context: "Cucu Genghis Khan yang mendirikan Dinasti Yuan dan memerintah Tiongkok dari Khanbaliq (Beijing). Ia menjadikan uang kertas alat bayar utama kekaisarannya dan mengirim armada ke Jepang, Vietnam, dan Jawa.",
       born: "1215-09-23", died: "1294-02-18",
       facts: [
@@ -688,7 +706,8 @@ window.TIMELINE = {
       death: ["Wafat di Khanbaliq dalam usia 78 tahun."]
     },
     {
-      name: "Mayer Amschel Rothschild", region: "eropa", field: "bisnis",
+      name: "Mayer Amschel Rothschild", checked: true, region: "eropa", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Mayer_Amschel_Rothschild"],
       context: "Pedagang koin dari ghetto Yahudi Frankfurt yang menjadi agen keuangan istana Hesse. Ia mengirim lima putranya ke lima kota Eropa dan membangun jaringan bank keluarga lintas negara pertama.",
       born: "1744-02-23", died: "1812-09-19",
       facts: [
@@ -699,7 +718,8 @@ window.TIMELINE = {
       death: ["Wafat di Frankfurt."]
     },
     {
-      name: "Nathan Mayer Rothschild", region: "eropa", field: "bisnis",
+      name: "Nathan Mayer Rothschild", checked: true, region: "eropa", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Nathan_Mayer_Rothschild"],
       context: "Putra ketiga Mayer Amschel yang pindah ke Inggris sebagai pedagang tekstil di Manchester, lalu menjadi bankir di London. Ia menyalurkan uang perang Inggris melawan Napoleon dan menjadikan N M Rothschild salah satu bank terbesar di masanya.",
       born: "1777-09-16", died: "1836-07-28",
       facts: [
@@ -710,7 +730,8 @@ window.TIMELINE = {
       death: ["Wafat di Frankfurt saat menghadiri pernikahan putranya, Lionel."]
     },
     {
-      name: "J. P. Morgan", region: "amerika", field: "bisnis",
+      name: "J. P. Morgan", checked: true, region: "amerika", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/J._P._Morgan"],
       context: "Bankir paling berkuasa di Amerika pada masanya. Ia mendanai dan menyatukan perusahaan rel kereta, listrik, dan baja, termasuk mendirikan US Steel, dan dua kali menyelamatkan sistem keuangan Amerika sebelum ada bank sentral.",
       born: "1837-04-17", died: "1913-03-31",
       facts: [
@@ -721,7 +742,8 @@ window.TIMELINE = {
       death: ["Wafat di Roma beberapa bulan sebelum The Fed dibentuk."]
     },
     {
-      name: "Nathaniel Rothschild", region: "eropa", field: "bisnis",
+      name: "Nathaniel Rothschild", checked: true, region: "eropa", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Nat_Rothschild"],
       context: "Keturunan cabang London keluarga Rothschild yang menjadi investor dan fund manager. Kongsinya dengan keluarga Bakrie lewat Bumi plc berakhir dengan pertikaian terbuka dan rugi besar.",
       born: "1971-07-12",
       facts: [
@@ -731,7 +753,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Sjafruddin Prawiranegara", region: "indonesia", field: "politik",
+      name: "Sjafruddin Prawiranegara", checked: true, region: "indonesia", field: "politik",
       context: "Ekonom dan politikus Masyumi yang paling banyak mengurus uang Republik di masa awal: menteri keuangan, pencetus Gunting Sjafruddin, dan gubernur pertama Bank Indonesia. Ia juga memimpin pemerintahan darurat saat Yogyakarta diduduki Belanda.",
       born: "1911-02-28", died: "1989-02-15", sources: ["https://en.wikipedia.org/wiki/Sjafruddin_Prawiranegara"],
       facts: [
@@ -742,7 +764,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Isaac Newton", region: "eropa", field: "ekonomi",
+      name: "Isaac Newton", checked: true, region: "eropa", field: "ekonomi",
       context: "Ilmuwan yang merumuskan hukum gravitasi ini menghabiskan 30 tahun terakhir hidupnya mengurus uang Inggris di Royal Mint. Patokan harga emas yang ia tetapkan membawa Inggris ke standar emas.",
       born: "1643-01-04", died: "1727-03-31", sources: ["https://en.wikipedia.org/wiki/Isaac_Newton"],
       facts: [
@@ -753,7 +775,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "John Law", region: "eropa", field: "ekonomi",
+      name: "John Law", checked: true, region: "eropa", field: "ekonomi",
       context: "Penjudi dan ahli keuangan Skotlandia yang meyakinkan Prancis memakai uang kertas dan menukar utang negara dengan saham Perusahaan Mississippi. Eksperimennya berakhir dengan bubble terbesar abad ke-18.",
       born: "1671-04-21", died: "1729-03-21", sources: ["https://en.wikipedia.org/wiki/John_Law_(economist)"],
       facts: [
@@ -764,23 +786,23 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Benjamin Graham", region: "amerika", field: "bisnis",
+      name: "Benjamin Graham", checked: true, region: "amerika", field: "bisnis",
       context: "Lahir di London, besar di New York dalam keluarga yang jatuh miskin. Setelah nyaris bangkrut dalam Crash 1929, ia merumuskan cara berinvestasi yang hati-hati: hitung nilai sebenarnya sebuah perusahaan, lalu beli hanya jika harganya jauh di bawah itu.",
       born: "1894-05-09", died: "1976-09-21", sources: ["https://en.wikipedia.org/wiki/Benjamin_Graham"],
       facts: [
         "Disebut 'bapak investasi nilai'; menulis Security Analysis (1934) dan The Intelligent Investor (1949).",
         "Mengajar di Columbia Business School selama hampir 30 tahun; murid paling terkenalnya Warren Buffett.",
         "Memperkenalkan 'Mr. Market', perumpamaan pasar sebagai rekan bisnis yang suasana hatinya naik-turun setiap hari.",
-        "Dananya, Graham-Newman, rugi sekitar 70 persen pada 1929–1932 sebelum bangkit lagi."
+        "Dana kelolaannya, Benjamin Graham Joint Account (cikal bakal Graham-Newman), rugi sekitar 70 persen pada 1929–1932 sebelum bangkit lagi."
       ],
       death: [
         "Wafat di Prancis pada usia 82 tahun; ia menghabiskan masa tua menerjemahkan sastra dan menulis memoar."
       ]
     },
     {
-      name: "Warren Buffett", region: "amerika", field: "bisnis",
+      name: "Warren Buffett", checked: true, region: "amerika", field: "bisnis",
       context: "Anak stockbroker dan anggota Kongres dari Omaha. Setelah membaca buku Benjamin Graham pada usia 19 tahun, ia mengejar Graham ke Columbia, lalu memakai ajarannya untuk mengubah pabrik tekstil Berkshire Hathaway menjadi salah satu perusahaan terbesar dunia.",
-      born: "1930-08-30", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett"],
+      born: "1930-08-30", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett", "https://www.opb.org/article/2026/09/18/warren-buffett-berkshire-hathaway/"],
       facts: [
         "Membeli saham pertamanya pada usia 11 tahun.",
         "Berkshire Hathaway di bawahnya tumbuh rata-rata sekitar 20 persen per tahun selama hampir 60 tahun.",
@@ -789,7 +811,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Charlie Munger", region: "amerika", field: "bisnis",
+      name: "Charlie Munger", checked: true, region: "amerika", field: "bisnis",
       context: "Pengacara asal Omaha yang menjadi tangan kanan Buffett selama 60 tahun. Dialah yang menggeser Buffett dari mencari saham 'murah' ke membeli bisnis hebat dengan harga wajar.",
       born: "1924-01-01", died: "2023-11-28", sources: ["https://en.wikipedia.org/wiki/Charlie_Munger"],
       facts: [
@@ -803,7 +825,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Philip Fisher", region: "amerika", field: "bisnis",
+      name: "Philip Fisher", checked: true, region: "amerika", field: "bisnis",
       context: "Fund manager dari San Francisco yang mencari perusahaan bertumbuh dengan manajemen hebat, lalu menyimpannya puluhan tahun. Ia melengkapi Graham: bukan hanya murah, tapi juga bagus.",
       born: "1907-09-08", died: "2004-03-11", sources: ["https://en.wikipedia.org/wiki/Philip_Arthur_Fisher"],
       facts: [
@@ -814,7 +836,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Walter Schloss", region: "amerika", field: "bisnis",
+      name: "Walter Schloss", checked: true, region: "amerika", field: "bisnis",
       context: "Mulai bekerja di Wall Street pada usia 18 tahun sebagai pesuruh, lalu ikut kelas malam Benjamin Graham. Ia menjalankan dana kecilnya sendiri selama hampir 50 tahun dengan cara Graham yang paling murni.",
       born: "1916-08-28", died: "2012-02-19", sources: ["https://en.wikipedia.org/wiki/Walter_Schloss"],
       facts: [
@@ -825,7 +847,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "John Templeton", region: "amerika", field: "bisnis",
+      name: "John Templeton", checked: true, region: "amerika", field: "bisnis",
       context: "Anak kota kecil di Tennessee yang menjadi pelopor investasi global. Prinsipnya: beli saat orang lain paling pesimis.",
       born: "1912-11-29", died: "2008-07-08", sources: ["https://en.wikipedia.org/wiki/John_Templeton"],
       facts: [
@@ -836,9 +858,9 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Mark Mobius", region: "asia", field: "bisnis",
+      name: "Mark Mobius", checked: true, region: "asia", field: "bisnis",
       context: "Dijuluki 'bapak emerging market'. Ia keliling dunia, termasuk berkali-kali ke Indonesia, mencari perusahaan di negara yang dianggap terlalu berisiko oleh investor Barat.",
-      born: "1936-08-17", died: "2026-04-15", sources: ["https://en.wikipedia.org/wiki/Mark_Mobius", "https://www.bloomberg.com/news/articles/2026-04-15/mark-mobius-tireless-explorer-of-emerging-markets-dies-at-89"],
+      born: "1936-08-17", died: "2026-04-15", sources: ["https://en.wikipedia.org/wiki/Mark_Mobius", "https://www.bloomberg.com/news/articles/2026-04-15/mark-mobius-tireless-explorer-of-emerging-markets-dies-at-89", "https://www.thinkadvisor.com/2026/04/15/mark-mobius-emerging-markets-investing-pioneer-dies-at-89/"],
       facts: [
         "Dipilih John Templeton pada 1987 untuk memimpin Templeton Emerging Markets Fund.",
         "Dana yang dikelola timnya sempat mencapai puluhan miliar dolar di puluhan negara.",
@@ -850,7 +872,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "John Bogle", region: "amerika", field: "bisnis",
+      name: "John Bogle", checked: true, region: "amerika", field: "bisnis",
       context: "Pendiri Vanguard yang menciptakan index fund untuk orang biasa. Gagasannya sederhana: kebanyakan fund manager kalah dari pasar setelah biaya, jadi beli saja seluruh pasar dengan biaya serendah mungkin.",
       born: "1929-05-08", died: "2019-01-16", sources: ["https://en.wikipedia.org/wiki/John_C._Bogle"],
       facts: [
@@ -861,7 +883,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Peter Lynch", region: "amerika", field: "bisnis",
+      name: "Peter Lynch", checked: true, region: "amerika", field: "bisnis",
       context: "Kehilangan ayahnya pada usia 10 tahun, ia menjadi caddy golf di klub tempat para petinggi Fidelity bermain. Dari situ ia masuk Fidelity dan menjadi pengelola reksa dana paling sukses di masanya.",
       born: "1944-01-19", sources: ["https://en.wikipedia.org/wiki/Peter_Lynch"],
       facts: [
@@ -872,7 +894,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "George Soros", region: "amerika", field: "bisnis",
+      name: "George Soros", checked: true, region: "amerika", field: "bisnis",
       context: "Anak keluarga Yahudi yang selamat dari pendudukan Nazi di Budapest dengan identitas palsu. Belajar filsafat di London di bawah Karl Popper, lalu menjadi spekulan mata uang paling terkenal di dunia.",
       born: "1930-08-12", sources: ["https://en.wikipedia.org/wiki/George_Soros"],
       facts: [
@@ -883,7 +905,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Stanley Druckenmiller", region: "amerika", field: "bisnis",
+      name: "Stanley Druckenmiller", checked: true, region: "amerika", field: "bisnis",
       context: "Putus sekolah doktoral ekonomi untuk bekerja di bank Pittsburgh. Ia mengelola Quantum Fund milik Soros dan dialah yang merancang taruhan melawan pound pada 1992.",
       born: "1953-06-14", sources: ["https://en.wikipedia.org/wiki/Stanley_Druckenmiller"],
       facts: [
@@ -894,7 +916,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Jim Rogers", region: "amerika", field: "bisnis",
+      name: "Jim Rogers", checked: true, region: "amerika", field: "bisnis",
       context: "Besar di Alabama, kuliah di Yale dan Oxford. Rekan Soros di awal Quantum Fund, lalu pensiun muda dan keliling dunia untuk mencari pasar baru, terutama komoditas.",
       born: "1942-10-19", sources: ["https://en.wikipedia.org/wiki/Jim_Rogers"],
       facts: [
@@ -905,18 +927,18 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Ray Dalio", region: "amerika", field: "bisnis",
+      name: "Ray Dalio", checked: true, region: "amerika", field: "bisnis",
       context: "Anak pemain jazz dari Queens yang membeli saham pertamanya pada usia 12 tahun. Bridgewater, yang ia mulai dari apartemen dua kamar, menjadi hedge fund terbesar dunia.",
-      born: "1949-08-08", sources: ["https://en.wikipedia.org/wiki/Ray_Dalio"],
+      born: "1949-08-08", sources: ["https://en.wikipedia.org/wiki/Ray_Dalio", "https://www.thejakartapost.com/business/2025/05/28/ray-dalio-says-no-to-danantara-advisory-role-bloomberg-reports.html", "https://www.bloomberg.com/news/articles/2025-06-04/indonesian-wealth-fund-says-ray-dalio-to-be-informal-adviser"],
       facts: [
         "Mendirikan Bridgewater Associates pada 1975.",
         "Menulis Principles (2017) tentang budaya 'transparansi radikal' di kantornya.",
         "Strategi 'All Weather' miliknya dirancang agar tahan di semua keadaan ekonomi.",
-        "Diumumkan sebagai penasihat Danantara pada Maret 2025, lalu menjadi penasihat informal."
+        "Diumumkan sebagai penasihat Danantara pada Maret 2025; ia batal duduk di dewan penasihat resmi, lalu disebut menjadi penasihat informal tanpa bayaran (Juni 2025)."
       ]
     },
     {
-      name: "Jim Simons", region: "amerika", field: "bisnis",
+      name: "Jim Simons", checked: true, region: "amerika", field: "bisnis",
       context: "Ahli matematika dan mantan pemecah sandi untuk militer Amerika. Ia merekrut ilmuwan, bukan broker, untuk mencari pola harga dengan komputer, dan mencatat rekor yield yang belum tertandingi.",
       born: "1938-04-25", died: "2024-05-10", sources: ["https://en.wikipedia.org/wiki/Jim_Simons"],
       facts: [
@@ -930,7 +952,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Julian Robertson", region: "amerika", field: "bisnis",
+      name: "Julian Robertson", checked: true, region: "amerika", field: "bisnis",
       context: "Broker asal North Carolina yang mendirikan Tiger Management dan melahirkan generasi fund manager yang dijuluki 'Tiger cubs'.",
       born: "1932-06-25", died: "2022-08-23", sources: ["https://en.wikipedia.org/wiki/Julian_Robertson"],
       facts: [
@@ -944,7 +966,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Jesse Livermore", region: "amerika", field: "bisnis",
+      name: "Jesse Livermore", checked: true, region: "amerika", field: "bisnis",
       context: "Kabur dari pertanian ayahnya pada usia 14 tahun dan belajar membaca harga di papan kantor broker Boston. Spekulan legendaris yang kaya dan bangkrut berkali-kali.",
       born: "1877-07-26", died: "1940-11-28", sources: ["https://en.wikipedia.org/wiki/Jesse_Livermore"],
       facts: [
@@ -958,7 +980,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "John Maynard Keynes", region: "eropa", field: "ekonomi",
+      name: "John Maynard Keynes", checked: true, region: "eropa", field: "ekonomi",
       context: "Ekonom paling berpengaruh abad ke-20 dan juga investor yang mengelola dana King's College, Cambridge. Ia mengubah cara negara menghadapi resesi: saat swasta berhenti belanja, pemerintah harus turun tangan.",
       born: "1883-06-05", died: "1946-04-21", sources: ["https://en.wikipedia.org/wiki/John_Maynard_Keynes"],
       facts: [
@@ -972,7 +994,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Howard Marks", region: "amerika", field: "bisnis",
+      name: "Howard Marks", checked: true, region: "amerika", field: "bisnis",
       context: "Pendiri Oaktree Capital yang terkenal lewat memo-memo panjang kepada nasabahnya tentang risiko dan siklus pasar.",
       born: "1946-04-23", sources: ["https://en.wikipedia.org/wiki/Howard_Marks_(investor)"],
       facts: [
@@ -983,7 +1005,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Michael Burry", region: "amerika", field: "bisnis",
+      name: "Michael Burry", checked: true, region: "amerika", field: "bisnis",
       context: "Dokter yang belajar investasi lewat blog dan buku Graham. Ia termasuk yang pertama melihat bubble kredit perumahan Amerika dan bertaruh melawannya.",
       born: "1971-06-19", sources: ["https://en.wikipedia.org/wiki/Michael_Burry"],
       facts: [
@@ -994,7 +1016,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Li Lu", region: "asia", field: "bisnis",
+      name: "Li Lu", checked: true, region: "asia", field: "bisnis",
       context: "Salah satu pemimpin mahasiswa Tiananmen 1989 yang lari ke Amerika. Setelah mendengar ceramah Buffett di Columbia, ia menjadi investor nilai dan anak didik Charlie Munger.",
       born: "1966-04-06", sources: ["https://en.wikipedia.org/wiki/Li_Lu"],
       facts: [
@@ -1005,7 +1027,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Scott Bessent", region: "amerika", field: "politik",
+      name: "Scott Bessent", checked: true, region: "amerika", field: "politik",
       context: "Fund manager didikan Soros dan Druckenmiller yang ikut dalam taruhan melawan pound 1992 dan yen 2013. Pada 2025 ia menjadi Menteri Keuangan Amerika di bawah Donald Trump.",
       born: "1962-08-21", sources: ["https://en.wikipedia.org/wiki/Scott_Bessent", "https://home.treasury.gov/about/general-information/officials/scott-bessent"],
       facts: [
@@ -1027,7 +1049,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "H.O.S. Tjokroaminoto", region: "indonesia", field: "politik",
+      name: "H.O.S. Tjokroaminoto", checked: true, region: "indonesia", field: "politik",
       context: "Pemimpin Sarekat Islam, organisasi massa pertama yang besar di Hindia Belanda. Rumahnya di Surabaya menjadi 'sekolah' bagi pemuda yang kelak memimpin tiga aliran besar: nasionalis, komunis, dan Islam.",
       born: "1882-08-16", died: "1934-12-17", sources: ["https://en.wikipedia.org/wiki/Oemar_Said_Tjokroaminoto"],
       facts: [
@@ -1037,34 +1059,34 @@ window.TIMELINE = {
         "Ditetapkan sebagai Pahlawan Nasional pada 1961."
       ]
     },
-    {"name": "Adam Smith", "region": "eropa", "field": "ekonomi", "born": "1723-06-16", "died": "1790-07-17", "note": "Tanggal lahirnya tidak tercatat; ini tanggal pembaptisannya di Kirkcaldy, Skotlandia.", "context": "Profesor filsafat moral dari Skotlandia yang sering disebut bapak ilmu ekonomi. Ia hidup di masa merkantilisme, saat negara mengira kekayaan berarti menimbun emas, dan ia menjawab bahwa kekayaan bangsa berasal dari kerja dan perdagangan.", "sources": ["https://en.wikipedia.org/wiki/Adam_Smith"], "facts": ["Mengajar filsafat moral di Universitas Glasgow; buku pertamanya, The Theory of Moral Sentiments (1759), membahas simpati dan moral, bukan pasar.", "The Wealth of Nations (1776) membuka dengan contoh pabrik peniti: sepuluh pekerja yang membagi tugas bisa membuat puluhan ribu peniti sehari.", "Istilah 'invisible hand' yang terkenal itu hanya muncul sekali di The Wealth of Nations.", "Di akhir hidupnya ia justru bekerja sebagai komisaris bea cukai di Edinburgh."], "death": ["Wafat di Edinburgh tahun 1790. Sebelum meninggal ia meminta sebagian besar naskahnya yang belum terbit dibakar."]},
-    {"name": "David Ricardo", "region": "eropa", "field": "ekonomi", "born": "1772-04-18", "died": "1823-09-11", "context": "Pialang saham London yang kaya raya lalu menjadi ekonom paling berpengaruh setelah Adam Smith. Ia menjelaskan kenapa negara tetap untung berdagang walaupun lebih jago dalam segala hal.", "sources": ["https://en.wikipedia.org/wiki/David_Ricardo"], "facts": ["Anak keluarga Yahudi Sefardim asal Belanda; mulai bekerja bersama ayahnya di bursa London umur 14.", "Tertarik ekonomi setelah membaca The Wealth of Nations tahun 1799.", "Principles of Political Economy and Taxation (1817) memakai contoh kain Inggris dan anggur Portugal untuk menjelaskan keunggulan komparatif.", "Menjadi anggota parlemen Inggris sejak 1819 sampai wafat."], "death": ["Wafat tahun 1823 karena infeksi telinga, di usia 51 tahun."]},
-    {"name": "Karl Marx", "region": "eropa", "field": "ekonomi", "born": "1818-05-05", "died": "1883-03-14", "context": "Filsuf dan ekonom Jerman yang menyaksikan buruh pabrik bekerja 14 jam sehari di awal Revolusi Industri. Ia meramalkan kapitalisme akan runtuh oleh perjuangan kelas, dan gagasannya kelak dipakai negara-negara komunis.", "sources": ["https://en.wikipedia.org/wiki/Karl_Marx"], "facts": ["Belajar hukum dan filsafat di Bonn dan Berlin, lalu bekerja sebagai jurnalis.", "Diusir dari Prusia, Prancis, dan Belgia, lalu menetap di London sejak 1849.", "Bertahun-tahun meneliti di ruang baca British Museum untuk menulis Das Kapital; jilid pertamanya terbit 1867.", "Hidup sering miskin dan bergantung pada bantuan sahabatnya, Friedrich Engels."], "death": ["Wafat di London tahun 1883 dan dimakamkan di pemakaman Highgate. Jilid kedua dan ketiga Das Kapital disunting Engels setelah ia wafat."]},
-    {"name": "Friedrich Engels", "region": "eropa", "field": "ekonomi", "born": "1820-11-28", "died": "1895-08-05", "context": "Anak pemilik pabrik tekstil yang justru menjadi pengkritik kapitalisme paling tajam. Ia sahabat, rekan menulis, dan penyokong dana Karl Marx.", "sources": ["https://en.wikipedia.org/wiki/Friedrich_Engels"], "facts": ["Bekerja di pabrik kapas milik keluarganya di Manchester, kota industri terbesar di dunia saat itu.", "Menulis The Condition of the Working Class in England (1845) dari pengamatan langsung di permukiman buruh.", "Menulis Manifesto Komunis bersama Marx tahun 1848.", "Menyunting dan menerbitkan jilid kedua dan ketiga Das Kapital."], "death": ["Wafat di London tahun 1895 karena kanker. Abunya ditebar di laut dekat Eastbourne."]},
-    {"name": "Vladimir Lenin", "region": "eropa", "field": "politik", "born": "1870-04-22", "died": "1924-01-21", "context": "Revolusioner Rusia yang memimpin kaum Bolshevik merebut kekuasaan tahun 1917 dan mendirikan negara komunis pertama di dunia.", "sources": ["https://en.wikipedia.org/wiki/Vladimir_Lenin"], "facts": ["Nama aslinya Vladimir Ilyich Ulyanov; kakaknya, Alexander, dihukum gantung tahun 1887 karena terlibat rencana membunuh Tsar.", "Pernah diasingkan ke Siberia dan bertahun-tahun hidup di pengasingan di Eropa.", "Setelah perang saudara membuat ekonomi ambruk, ia memperkenalkan NEP tahun 1921 yang kembali mengizinkan pasar dan usaha kecil."], "death": ["Wafat tahun 1924 setelah beberapa kali terkena stroke. Jasadnya diawetkan dan dipajang di mausoleum di Lapangan Merah, Moskwa."]},
-    {"name": "Friedrich Hayek", "region": "eropa", "field": "ekonomi", "born": "1899-05-08", "died": "1992-03-23", "context": "Ekonom Austria yang memperingatkan bahwa perencanaan ekonomi oleh negara akan menggerus kebebasan. Lawan debat terbesar Keynes dan inspirasi kebijakan pasar bebas tahun 1980-an.", "sources": ["https://en.wikipedia.org/wiki/Friedrich_Hayek"], "facts": ["Bertempur di Perang Dunia I, lalu belajar di Wina dan ikut seminar Ludwig von Mises.", "Pindah ke London School of Economics tahun 1931 dan berdebat sengit dengan Keynes soal penyebab depresi.", "The Road to Serfdom (1944) menjadi buku laris; versi ringkasnya dimuat majalah Reader's Digest.", "Mendirikan Mont Pelerin Society tahun 1947 dan menerima Nobel Ekonomi tahun 1974."], "death": ["Wafat di Freiburg, Jerman, tahun 1992, beberapa bulan setelah Uni Soviet bubar."]},
-    {"name": "Milton Friedman", "region": "amerika", "field": "ekonomi", "born": "1912-07-31", "died": "2006-11-16", "context": "Ekonom Universitas Chicago yang menghidupkan kembali kepercayaan pada pasar bebas dan menegaskan bahwa inflasi adalah soal jumlah uang beredar.", "sources": ["https://en.wikipedia.org/wiki/Milton_Friedman"], "facts": ["Anak imigran Yahudi dari Eropa Timur yang lahir di Brooklyn, New York.", "Bersama Anna Schwartz menulis A Monetary History of the United States (1963), yang menyimpulkan The Fed memperparah Great Depression.", "Menerima Nobel Ekonomi tahun 1976.", "Menjelaskan gagasannya ke publik lewat buku dan acara televisi Free to Choose (1980)."], "death": ["Wafat di San Francisco tahun 2006 di usia 94 tahun."]},
-    {"name": "Paul Volcker", "region": "amerika", "field": "ekonomi", "born": "1927-09-05", "died": "2019-12-08", "context": "Ketua The Fed yang menjinakkan inflasi dua digit Amerika dengan suku bunga sangat tinggi, walaupun harus menanggung resesi dan amarah publik.", "sources": ["https://en.wikipedia.org/wiki/Paul_Volcker"], "facts": ["Tingginya sekitar dua meter, sehingga dijuluki 'Tall Paul'.", "Ditunjuk Presiden Carter menjadi Ketua The Fed tahun 1979 dan menjabat sampai 1987.", "Menaikkan suku bunga sampai sekitar 20 persen; inflasi Amerika turun dari dua digit menjadi sekitar 3 persen pada 1983.", "Aturan yang melarang bank berspekulasi dengan uangnya sendiri setelah krisis 2008 dinamai Volcker Rule."], "death": ["Wafat di New York tahun 2019 di usia 92 tahun."]},
-    {"name": "Margaret Thatcher", "region": "eropa", "field": "politik", "born": "1925-10-13", "died": "2013-04-08", "context": "Perdana menteri perempuan pertama Inggris (1979–1990). Ia menjual banyak perusahaan negara, melawan serikat buruh, dan bersama Reagan memimpin gelombang pasar bebas yang kelak disebut neoliberalisme.", "sources": ["https://en.wikipedia.org/wiki/Margaret_Thatcher"], "facts": ["Anak pemilik toko kelontong di Grantham; belajar kimia di Universitas Oxford.", "Pemerintahannya memprivatisasi British Telecom, British Gas, dan British Airways.", "Bertahan menghadapi mogok besar penambang batu bara tahun 1984–1985.", "Julukan 'Iron Lady' awalnya diberikan media Uni Soviet."], "death": ["Wafat di London tahun 2013 setelah terkena stroke."]},
-    {"name": "Deng Xiaoping", "region": "asia", "field": "politik", "born": "1904-08-22", "died": "1997-02-19", "context": "Pemimpin Tiongkok yang membuka ekonomi negaranya setelah kematian Mao. Pembaruannya mengangkat ratusan juta orang dari kemiskinan, sambil mempertahankan kekuasaan partai komunis.", "sources": ["https://en.wikipedia.org/wiki/Deng_Xiaoping"], "facts": ["Tahun 1920-an belajar sambil bekerja di Prancis, tempat ia bergabung dengan gerakan komunis.", "Dua kali disingkirkan dari kekuasaan, termasuk saat Revolusi Kebudayaan.", "Mulai 1978 mengizinkan petani menjual sisa panen dan membuka zona ekonomi khusus seperti Shenzhen.", "Dikenal dengan ungkapan: tidak penting kucing hitam atau kucing putih, asalkan bisa menangkap tikus.", "Ia juga yang memerintahkan penumpasan protes Tiananmen tahun 1989."], "death": ["Wafat di Beijing tahun 1997, beberapa bulan sebelum Hong Kong dikembalikan ke Tiongkok."]},
-    {"name": "Otto von Bismarck", "region": "eropa", "field": "politik", "born": "1815-04-01", "died": "1898-07-30", "context": "Kanselir Prusia yang menyatukan Jerman lewat tiga perang, lalu membangun jaminan sosial pertama di dunia supaya buruh tidak berpaling ke kaum sosialis.", "sources": ["https://en.wikipedia.org/wiki/Otto_von_Bismarck"], "facts": ["Menyatukan Jerman tahun 1871 setelah perang melawan Denmark, Austria, dan Prancis, lalu menjadi kanselir pertama Kekaisaran Jerman.", "Memperkenalkan asuransi kesehatan (1883), asuransi kecelakaan kerja (1884), dan pensiun hari tua (1889) bagi pekerja.", "Pada saat yang sama ia melarang organisasi dan surat kabar sosialis."], "death": ["Dipecat Kaisar Wilhelm II tahun 1890 dan wafat di Friedrichsruh tahun 1898."]},
-    {"name": "Daniel Kahneman", "region": "dunia", "field": "ekonomi", "born": "1934-03-05", "died": "2024-03-27", "context": "Psikolog Israel-Amerika yang menunjukkan bahwa manusia tidak serasional yang diasumsikan buku ekonomi. Ia psikolog, tapi menerima Nobel Ekonomi.", "sources": ["https://en.wikipedia.org/wiki/Daniel_Kahneman"], "facts": ["Melewati masa kecil di Paris saat diduduki Nazi.", "Bertugas di unit psikologi militer Israel, lalu menjadi dosen di Universitas Ibrani Yerusalem.", "Bersama Amos Tversky menerbitkan teori prospek tahun 1979.", "Menerima Nobel Ekonomi tahun 2002 dan menulis buku laris Thinking, Fast and Slow (2011)."], "death": ["Wafat di Swiss tahun 2024 di usia 90 tahun."]},
-    {"name": "Amos Tversky", "region": "dunia", "field": "ekonomi", "born": "1937-03-16", "died": "1996-06-02", "context": "Psikolog kognitif Israel, rekan kerja Daniel Kahneman. Bersama-sama mereka memetakan jalan pintas pikiran yang membuat orang salah menilai risiko.", "sources": ["https://en.wikipedia.org/wiki/Amos_Tversky"], "facts": ["Pernah menjadi tentara terjun payung Israel dan menerima penghargaan keberanian.", "Kerja samanya dengan Kahneman dimulai akhir 1960-an di Yerusalem.", "Kemudian mengajar di Universitas Stanford."], "death": ["Wafat tahun 1996 karena kanker kulit, sehingga tidak ikut menerima Nobel tahun 2002, karena hadiah itu tidak diberikan kepada orang yang sudah wafat."]},
-    {"name": "Harry Markowitz", "region": "amerika", "field": "ekonomi", "born": "1927-08-24", "died": "2023-06-22", "context": "Ekonom Amerika yang membuktikan secara matematis kenapa diversifikasi bekerja, dan melahirkan teori portofolio modern.", "sources": ["https://en.wikipedia.org/wiki/Harry_Markowitz"], "facts": ["Lahir di Chicago dan belajar di Universitas Chicago.", "Menerbitkan Portfolio Selection di Journal of Finance tahun 1952, lalu bekerja di RAND Corporation.", "Menerima Nobel Ekonomi tahun 1990 bersama Merton Miller dan William Sharpe."], "death": ["Wafat di San Diego tahun 2023 di usia 95 tahun."]},
-    {"name": "Simon Kuznets", "region": "amerika", "field": "ekonomi", "born": "1901-04-30", "died": "1985-07-08", "context": "Ekonom kelahiran Kekaisaran Rusia yang merancang cara menghitung pendapatan nasional, cikal bakal PDB yang kini dipakai semua negara.", "sources": ["https://en.wikipedia.org/wiki/Simon_Kuznets"], "facts": ["Lahir di Pinsk (kini Belarus) dan pindah ke Amerika tahun 1922.", "Bekerja di National Bureau of Economic Research dan tahun 1934 menyerahkan perhitungan pendapatan nasional Amerika kepada Kongres.", "Mengingatkan bahwa kesejahteraan bangsa sulit disimpulkan dari pendapatan nasional saja.", "Menerima Nobel Ekonomi tahun 1971."], "death": ["Wafat di Cambridge, Massachusetts, tahun 1985."]},
+    {"name": "Adam Smith", "checked": true, "region": "eropa", "field": "ekonomi", "born": "1723-06-16", "died": "1790-07-17", "note": "Tanggal lahirnya tidak tercatat; ini tanggal pembaptisannya di Kirkcaldy, Skotlandia.", "context": "Profesor filsafat moral dari Skotlandia yang sering disebut bapak ilmu ekonomi. Ia hidup di masa merkantilisme, saat negara mengira kekayaan berarti menimbun emas, dan ia menjawab bahwa kekayaan bangsa berasal dari kerja dan perdagangan.", "sources": ["https://en.wikipedia.org/wiki/Adam_Smith"], "facts": ["Mengajar filsafat moral di Universitas Glasgow; buku pertamanya, The Theory of Moral Sentiments (1759), membahas simpati dan moral, bukan pasar.", "The Wealth of Nations (1776) membuka dengan contoh pabrik peniti: sepuluh pekerja yang membagi tugas bisa membuat puluhan ribu peniti sehari.", "Istilah 'invisible hand' yang terkenal itu hanya muncul sekali di The Wealth of Nations.", "Di akhir hidupnya ia justru bekerja sebagai komisaris bea cukai di Edinburgh."], "death": ["Wafat di Edinburgh tahun 1790. Sebelum meninggal ia meminta sebagian besar naskahnya yang belum terbit dibakar."]},
+    {"name": "David Ricardo", "checked": true, "region": "eropa", "field": "ekonomi", "born": "1772-04-18", "died": "1823-09-11", "context": "Pialang saham London yang kaya raya lalu menjadi ekonom paling berpengaruh setelah Adam Smith. Ia menjelaskan kenapa negara tetap untung berdagang walaupun lebih jago dalam segala hal.", "sources": ["https://en.wikipedia.org/wiki/David_Ricardo"], "facts": ["Anak keluarga Yahudi Sefardim asal Belanda; mulai bekerja bersama ayahnya di bursa London umur 14.", "Tertarik ekonomi setelah membaca The Wealth of Nations tahun 1799.", "Principles of Political Economy and Taxation (1817) memakai contoh kain Inggris dan anggur Portugal untuk menjelaskan keunggulan komparatif.", "Menjadi anggota parlemen Inggris sejak 1819 sampai wafat."], "death": ["Wafat tahun 1823 karena infeksi telinga, di usia 51 tahun."]},
+    {"name": "Karl Marx", "checked": true, "region": "eropa", "field": "ekonomi", "born": "1818-05-05", "died": "1883-03-14", "context": "Filsuf dan ekonom Jerman yang menyaksikan buruh pabrik bekerja 14 jam sehari di awal Revolusi Industri. Ia meramalkan kapitalisme akan runtuh oleh perjuangan kelas, dan gagasannya kelak dipakai negara-negara komunis.", "sources": ["https://en.wikipedia.org/wiki/Karl_Marx"], "facts": ["Belajar hukum dan filsafat di Bonn dan Berlin, lalu bekerja sebagai jurnalis.", "Diusir dari Prusia, Prancis, dan Belgia, lalu menetap di London sejak 1849.", "Bertahun-tahun meneliti di ruang baca British Museum untuk menulis Das Kapital; jilid pertamanya terbit 1867.", "Hidup sering miskin dan bergantung pada bantuan sahabatnya, Friedrich Engels."], "death": ["Wafat di London tahun 1883 dan dimakamkan di pemakaman Highgate. Jilid kedua dan ketiga Das Kapital disunting Engels setelah ia wafat."]},
+    {"name": "Friedrich Engels", "checked": true, "region": "eropa", "field": "ekonomi", "born": "1820-11-28", "died": "1895-08-05", "context": "Anak pemilik pabrik tekstil yang justru menjadi pengkritik kapitalisme paling tajam. Ia sahabat, rekan menulis, dan penyokong dana Karl Marx.", "sources": ["https://en.wikipedia.org/wiki/Friedrich_Engels"], "facts": ["Bekerja di pabrik kapas milik keluarganya di Manchester, kota industri terbesar di dunia saat itu.", "Menulis The Condition of the Working Class in England (1845) dari pengamatan langsung di permukiman buruh.", "Menulis Manifesto Komunis bersama Marx tahun 1848.", "Menyunting dan menerbitkan jilid kedua dan ketiga Das Kapital."], "death": ["Wafat di London tahun 1895 karena kanker. Abunya ditebar di laut dekat Eastbourne."]},
+    {"name": "Vladimir Lenin", "checked": true, "region": "eropa", "field": "politik", "born": "1870-04-22", "died": "1924-01-21", "context": "Revolusioner Rusia yang memimpin kaum Bolshevik merebut kekuasaan tahun 1917 dan mendirikan negara komunis pertama di dunia.", "sources": ["https://en.wikipedia.org/wiki/Vladimir_Lenin"], "facts": ["Nama aslinya Vladimir Ilyich Ulyanov; kakaknya, Alexander, dihukum gantung tahun 1887 karena terlibat rencana membunuh Tsar.", "Pernah diasingkan ke Siberia dan bertahun-tahun hidup di pengasingan di Eropa.", "Setelah perang saudara membuat ekonomi ambruk, ia memperkenalkan NEP tahun 1921 yang kembali mengizinkan pasar dan usaha kecil."], "death": ["Wafat tahun 1924 setelah beberapa kali terkena stroke. Jasadnya diawetkan dan dipajang di mausoleum di Lapangan Merah, Moskwa."]},
+    {"name": "Friedrich Hayek", "checked": true, "region": "eropa", "field": "ekonomi", "born": "1899-05-08", "died": "1992-03-23", "context": "Ekonom Austria yang memperingatkan bahwa perencanaan ekonomi oleh negara akan menggerus kebebasan. Lawan debat terbesar Keynes dan inspirasi kebijakan pasar bebas tahun 1980-an.", "sources": ["https://en.wikipedia.org/wiki/Friedrich_Hayek"], "facts": ["Bertempur di Perang Dunia I, lalu belajar di Wina dan ikut seminar Ludwig von Mises.", "Pindah ke London School of Economics tahun 1931 dan berdebat sengit dengan Keynes soal penyebab depresi.", "The Road to Serfdom (1944) menjadi buku laris; versi ringkasnya dimuat majalah Reader's Digest.", "Mendirikan Mont Pelerin Society tahun 1947 dan menerima Nobel Ekonomi tahun 1974."], "death": ["Wafat di Freiburg, Jerman, tahun 1992, beberapa bulan setelah Uni Soviet bubar."]},
+    {"name": "Milton Friedman", "checked": true, "region": "amerika", "field": "ekonomi", "born": "1912-07-31", "died": "2006-11-16", "context": "Ekonom Universitas Chicago yang menghidupkan kembali kepercayaan pada pasar bebas dan menegaskan bahwa inflasi adalah soal jumlah uang beredar.", "sources": ["https://en.wikipedia.org/wiki/Milton_Friedman"], "facts": ["Anak imigran Yahudi dari Eropa Timur yang lahir di Brooklyn, New York.", "Bersama Anna Schwartz menulis A Monetary History of the United States (1963), yang menyimpulkan The Fed memperparah Great Depression.", "Menerima Nobel Ekonomi tahun 1976.", "Menjelaskan gagasannya ke publik lewat buku dan acara televisi Free to Choose (1980)."], "death": ["Wafat di San Francisco tahun 2006 di usia 94 tahun."]},
+    {"name": "Paul Volcker", "checked": true, "region": "amerika", "field": "ekonomi", "born": "1927-09-05", "died": "2019-12-08", "context": "Ketua The Fed yang menjinakkan inflasi dua digit Amerika dengan suku bunga sangat tinggi, walaupun harus menanggung resesi dan amarah publik.", "sources": ["https://en.wikipedia.org/wiki/Paul_Volcker"], "facts": ["Tingginya sekitar dua meter, sehingga dijuluki 'Tall Paul'.", "Ditunjuk Presiden Carter menjadi Ketua The Fed tahun 1979 dan menjabat sampai 1987.", "Menaikkan suku bunga sampai sekitar 20 persen; inflasi Amerika turun dari dua digit menjadi sekitar 3 persen pada 1983.", "Aturan yang melarang bank berspekulasi dengan uangnya sendiri setelah krisis 2008 dinamai Volcker Rule."], "death": ["Wafat di New York tahun 2019 di usia 92 tahun."]},
+    {"name": "Margaret Thatcher", "checked": true, "region": "eropa", "field": "politik", "born": "1925-10-13", "died": "2013-04-08", "context": "Perdana menteri perempuan pertama Inggris (1979–1990). Ia menjual banyak perusahaan negara, melawan serikat buruh, dan bersama Reagan memimpin gelombang pasar bebas yang kelak disebut neoliberalisme.", "sources": ["https://en.wikipedia.org/wiki/Margaret_Thatcher"], "facts": ["Anak pemilik toko kelontong di Grantham; belajar kimia di Universitas Oxford.", "Pemerintahannya memprivatisasi British Telecom, British Gas, dan British Airways.", "Bertahan menghadapi mogok besar penambang batu bara tahun 1984–1985.", "Julukan 'Iron Lady' awalnya diberikan media Uni Soviet."], "death": ["Wafat di London tahun 2013 setelah terkena stroke."]},
+    {"name": "Deng Xiaoping", "checked": true, "region": "asia", "field": "politik", "born": "1904-08-22", "died": "1997-02-19", "context": "Pemimpin Tiongkok yang membuka ekonomi negaranya setelah kematian Mao. Pembaruannya mengangkat ratusan juta orang dari kemiskinan, sambil mempertahankan kekuasaan partai komunis.", "sources": ["https://en.wikipedia.org/wiki/Deng_Xiaoping"], "facts": ["Tahun 1920-an belajar sambil bekerja di Prancis, tempat ia bergabung dengan gerakan komunis.", "Beberapa kali disingkirkan dari kekuasaan, termasuk saat Revolusi Kebudayaan.", "Mulai 1978 mengizinkan petani menjual sisa panen dan membuka zona ekonomi khusus seperti Shenzhen.", "Dikenal dengan ungkapan: tidak penting kucing hitam atau kucing putih, asalkan bisa menangkap tikus.", "Ia juga yang memerintahkan penumpasan protes Tiananmen tahun 1989."], "death": ["Wafat di Beijing tahun 1997, beberapa bulan sebelum Hong Kong dikembalikan ke Tiongkok."]},
+    {"name": "Otto von Bismarck", "checked": true, "region": "eropa", "field": "politik", "born": "1815-04-01", "died": "1898-07-30", "context": "Kanselir Prusia yang menyatukan Jerman lewat tiga perang, lalu membangun jaminan sosial pertama di dunia supaya buruh tidak berpaling ke kaum sosialis.", "sources": ["https://en.wikipedia.org/wiki/Otto_von_Bismarck"], "facts": ["Menyatukan Jerman tahun 1871 setelah perang melawan Denmark, Austria, dan Prancis, lalu menjadi kanselir pertama Kekaisaran Jerman.", "Memperkenalkan asuransi kesehatan (1883), asuransi kecelakaan kerja (1884), dan pensiun hari tua (1889) bagi pekerja.", "Pada saat yang sama ia melarang organisasi dan surat kabar sosialis."], "death": ["Dipecat Kaisar Wilhelm II tahun 1890 dan wafat di Friedrichsruh tahun 1898."]},
+    {"name": "Daniel Kahneman", "checked": true, "region": "dunia", "field": "ekonomi", "born": "1934-03-05", "died": "2024-03-27", "context": "Psikolog Israel-Amerika yang menunjukkan bahwa manusia tidak serasional yang diasumsikan buku ekonomi. Ia psikolog, tapi menerima Nobel Ekonomi.", "sources": ["https://en.wikipedia.org/wiki/Daniel_Kahneman"], "facts": ["Melewati masa kecil di Paris saat diduduki Nazi.", "Bertugas di unit psikologi militer Israel, lalu menjadi dosen di Universitas Ibrani Yerusalem.", "Bersama Amos Tversky menerbitkan teori prospek tahun 1979.", "Menerima Nobel Ekonomi tahun 2002 dan menulis buku laris Thinking, Fast and Slow (2011)."], "death": ["Wafat di Swiss tahun 2024 di usia 90 tahun."]},
+    {"name": "Amos Tversky", "checked": true, "region": "dunia", "field": "ekonomi", "born": "1937-03-16", "died": "1996-06-02", "context": "Psikolog kognitif Israel, rekan kerja Daniel Kahneman. Bersama-sama mereka memetakan jalan pintas pikiran yang membuat orang salah menilai risiko.", "sources": ["https://en.wikipedia.org/wiki/Amos_Tversky"], "facts": ["Pernah menjadi tentara terjun payung Israel dan menerima penghargaan keberanian.", "Kerja samanya dengan Kahneman dimulai akhir 1960-an di Yerusalem.", "Kemudian mengajar di Universitas Stanford."], "death": ["Wafat tahun 1996 karena kanker kulit, sehingga tidak ikut menerima Nobel tahun 2002, karena hadiah itu tidak diberikan kepada orang yang sudah wafat."]},
+    {"name": "Harry Markowitz", "checked": true, "region": "amerika", "field": "ekonomi", "born": "1927-08-24", "died": "2023-06-22", "context": "Ekonom Amerika yang membuktikan secara matematis kenapa diversifikasi bekerja, dan melahirkan teori portofolio modern.", "sources": ["https://en.wikipedia.org/wiki/Harry_Markowitz"], "facts": ["Lahir di Chicago dan belajar di Universitas Chicago.", "Menerbitkan Portfolio Selection di Journal of Finance tahun 1952, lalu bekerja di RAND Corporation.", "Menerima Nobel Ekonomi tahun 1990 bersama Merton Miller dan William Sharpe."], "death": ["Wafat di San Diego tahun 2023 di usia 95 tahun."]},
+    {"name": "Simon Kuznets", "checked": true, "region": "amerika", "field": "ekonomi", "born": "1901-04-30", "died": "1985-07-08", "context": "Ekonom kelahiran Kekaisaran Rusia yang merancang cara menghitung pendapatan nasional, cikal bakal PDB yang kini dipakai semua negara.", "sources": ["https://en.wikipedia.org/wiki/Simon_Kuznets"], "facts": ["Lahir di Pinsk (kini Belarus) dan pindah ke Amerika tahun 1922.", "Bekerja di National Bureau of Economic Research dan tahun 1934 menyerahkan perhitungan pendapatan nasional Amerika kepada Kongres.", "Mengingatkan bahwa kesejahteraan bangsa sulit disimpulkan dari pendapatan nasional saja.", "Menerima Nobel Ekonomi tahun 1971."], "death": ["Wafat di Cambridge, Massachusetts, tahun 1985."]},
     {
-      name: "Cosimo de' Medici",
+      name: "Cosimo de' Medici", checked: true,
       region: "eropa",
       field: "bisnis",
       context: "Bankir Firenze yang mewarisi Bank Medici dari ayahnya, Giovanni di Bicci. Ia memakai uang bank untuk membeli pengaruh politik, lalu menjadi penguasa de facto Republik Firenze tanpa pernah bergelar raja.",
       born: "1389-09-27",
       died: "1464-08-01",
-      facts: ["Lahir di Firenze, putra Giovanni di Bicci de' Medici, pendiri Bank Medici.", "Memperluas cabang bank ke London, Pisa, Avignon, Bruges, Milan, dan Lübeck. Keuntungan terbesar datang dari mengelola keuangan Paus di Roma.", "Menghabiskan lebih dari 600.000 florin emas untuk seni dan bangunan, termasuk patung David karya Donatello."],
+      facts: ["Lahir di Firenze, putra Giovanni di Bicci de' Medici, pendiri Bank Medici.", "Memperluas cabang bank ke London, Pisa, Avignon, Bruges, Milan, dan Lübeck. Keuntungan terbesar datang dari mengelola keuangan Paus di Roma.", "Menurut catatan cucunya, Lorenzo, keluarga Medici menghabiskan lebih dari 600.000 florin untuk bangunan, amal, dan pajak antara 1434 dan 1471; patung David karya Donatello diyakini dipesan untuk Cosimo."],
       death: ["Wafat di vila Medici di Careggi, dekat Firenze."],
       sources: ["https://en.wikipedia.org/wiki/Cosimo_de%27_Medici"]
     },
     {
-      name: "Lorenzo de' Medici",
+      name: "Lorenzo de' Medici", checked: true,
       region: "eropa",
       field: "politik",
       context: "Cucu Cosimo yang dijuluki il Magnifico. Ia lebih piawai sebagai politikus dan pelindung seniman daripada bankir: di masanya Renaisans Firenze mencapai puncak, tapi cabang-cabang Bank Medici mulai rugi.",
@@ -1075,7 +1097,7 @@ window.TIMELINE = {
       sources: ["https://en.wikipedia.org/wiki/Lorenzo_de%27_Medici"]
     },
     {
-      name: "Jakob Fugger",
+      name: "Jakob Fugger", checked: true,
       region: "eropa",
       field: "bisnis",
       context: "Pedagang dan bankir Augsburg yang dijuluki 'si Kaya'. Ia menguasai tambang perak dan tembaga Eropa Tengah dan meminjamkan uang kepada dinasti Habsburg, sehingga ikut menentukan siapa yang menjadi kaisar.",
@@ -1086,7 +1108,7 @@ window.TIMELINE = {
       sources: ["https://en.wikipedia.org/wiki/Jakob_Fugger", "https://en.wikipedia.org/wiki/Fugger_family"]
     },
     {
-      name: "Cornelius Vanderbilt",
+      name: "Cornelius Vanderbilt", checked: true,
       region: "amerika",
       field: "bisnis",
       context: "Dijuluki 'the Commodore'. Mulai dari perahu tambang di pelabuhan New York, ia membangun kerajaan kapal uap lalu rel kereta, dan menjadi orang terkaya Amerika sampai wafat tahun 1877.",
@@ -1097,7 +1119,7 @@ window.TIMELINE = {
       sources: ["https://en.wikipedia.org/wiki/Cornelius_Vanderbilt", "https://en.wikipedia.org/wiki/Vanderbilt_family"]
     },
     {
-      name: "Éleuthère Irénée du Pont",
+      name: "Éleuthère Irénée du Pont", checked: true,
       region: "amerika",
       field: "bisnis",
       context: "Kimiawan Prancis yang belajar membuat mesiu dari Lavoisier, lalu pindah ke Amerika setelah Revolusi Prancis. Pabrik mesiunya di Sungai Brandywine menjadi cikal bakal DuPont.",
@@ -1108,7 +1130,7 @@ window.TIMELINE = {
       sources: ["https://en.wikipedia.org/wiki/%C3%89leuth%C3%A8re_Ir%C3%A9n%C3%A9e_du_Pont", "https://en.wikipedia.org/wiki/DuPont_(1802%E2%80%932017)"]
     },
     {
-      name: "Alfred Krupp",
+      name: "Alfred Krupp", checked: true,
       region: "eropa",
       field: "bisnis",
       context: "Pengusaha baja dari Essen yang dijuluki 'Raja Meriam'. Ia mengubah bengkel kecil warisan ayahnya menjadi pemasok senjata terbesar di zamannya untuk Prusia dan Kekaisaran Jerman.",
@@ -1119,7 +1141,7 @@ window.TIMELINE = {
       sources: ["https://en.wikipedia.org/wiki/Alfred_Krupp", "https://en.wikipedia.org/wiki/Krupp_family"]
     },
     {
-      name: "André Oscar Wallenberg",
+      name: "André Oscar Wallenberg", checked: true,
       region: "eropa",
       field: "bisnis",
       context: "Perwira angkatan laut Swedia yang beralih menjadi bankir. Bank yang ia dirikan menjadi pusat jaringan perusahaan keluarga Wallenberg, yang selama lebih dari satu setengah abad memegang saham pengendali di industri terbesar Swedia.",
@@ -1130,7 +1152,7 @@ window.TIMELINE = {
       sources: ["https://en.wikipedia.org/wiki/Andr%C3%A9_Oscar_Wallenberg", "https://en.wikipedia.org/wiki/Wallenberg_family"]
     },
     {
-      name: "Jamsetji Tata",
+      name: "Jamsetji Tata", checked: true,
       region: "asia",
       field: "bisnis",
       context: "Pengusaha Parsi dari India yang disebut salah satu bapak industri India. Ia memulai dari dagang dan pabrik tekstil, lalu merancang pabrik baja, pembangkit listrik, dan institut sains untuk India yang belum merdeka.",
@@ -1141,7 +1163,7 @@ window.TIMELINE = {
       sources: ["https://en.wikipedia.org/wiki/Jamsetji_Tata", "https://en.wikipedia.org/wiki/Tata_family"]
     },
     {
-      name: "Henry Ford",
+      name: "Henry Ford", checked: true,
       region: "amerika",
       field: "bisnis",
       context: "Pendiri Ford Motor Company. Dengan Model T, ban berjalan, dan upah lima dolar sehari, ia menjadikan mobil barang yang bisa dibeli buruhnya sendiri; cara produksinya kemudian disebut Fordisme.",
@@ -1152,7 +1174,7 @@ window.TIMELINE = {
       sources: ["https://en.wikipedia.org/wiki/Henry_Ford", "https://en.wikipedia.org/wiki/Ford_Motor_Company"]
     },
     {
-      name: "Andrew Mellon",
+      name: "Andrew Mellon", checked: true,
       region: "amerika",
       field: "bisnis",
       context: "Bankir Pittsburgh yang mendanai Alcoa dan Gulf Oil, lalu menjadi Menteri Keuangan Amerika selama boom 1920-an sampai Crash 1929. Ia memangkas pajak dan utang negara, dan kemudian menyumbangkan koleksi seninya untuk National Gallery of Art.",
