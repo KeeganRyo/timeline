@@ -230,8 +230,9 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Putera Sampoerna", photo: "images/own/putera-sampoerna.jpg", region: "indonesia", field: "bisnis",
-      context: "Generasi ketiga keluarga Sampoerna yang besar di luar negeri. Ia memodernisasi perusahaan kretek keluarganya, lalu menjualnya di puncak nilai ke Philip Morris.",
+      name: "Putera Sampoerna", checked: true, photo: "images/own/putera-sampoerna.jpg", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Putera_Sampoerna", "https://en.wikipedia.org/wiki/Sampoerna"],
+      context: "Generasi ketiga keluarga Sampoerna yang besar di luar negeri. Ia memodernisasi perusahaan kretek keluarganya, lalu menjual saham mayoritasnya ke Philip Morris tahun 2005.",
       born: "1947-10-13",
       facts: [
         "Generasi ketiga keluarga Sampoerna; HM Sampoerna didirikan kakeknya, Liem Seeng Tee, di Surabaya tahun 1913.",
@@ -417,51 +418,51 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Sukanto Tanoto", photo: "images/own/sukanto-tanoto.jpg", region: "indonesia", field: "bisnis",
+      name: "Sukanto Tanoto", checked: true, photo: "images/own/sukanto-tanoto.jpg", region: "indonesia", field: "bisnis",
       context: "Anak imigran dari Fujian di Medan yang putus sekolah karena sekolah Tionghoa ditutup. Ia membangun Royal Golden Eagle dari kayu lapis menjadi raksasa pulp, sawit, dan energi.",
       born: "1949-12-25",
-      sources: ["https://en.wikipedia.org/wiki/Sukanto_Tanoto"],
+      sources: ["https://en.wikipedia.org/wiki/Sukanto_Tanoto", "https://id.wikipedia.org/wiki/Sukanto_Tanoto"],
       facts: [
         "Lahir di Belawan, Sumatera Utara.",
         "Mendirikan Raja Garuda Mas tahun 1973, yang kini menjadi Royal Golden Eagle (RGE): pulp dan kertas, sawit, serta energi."
       ]
     },
     {
-      name: "Dato Sri Tahir", aka: "Ang Tjoen Ming", region: "indonesia", field: "bisnis",
-      context: "Anak pembuat becak di Surabaya yang menjadi menantu Mochtar Riady. Ia membangun Mayapada dan dikenal sebagai filantropis besar.",
+      name: "Dato Sri Tahir", checked: true, aka: "Ang Tjoen Ming", region: "indonesia", field: "bisnis",
+      context: "Anak keluarga pembuat becak di Surabaya yang menjadi menantu Mochtar Riady. Ia membangun Mayapada dan dikenal sebagai filantropis besar.",
       born: "1952-03-26",
-      note: "Tanggal lahir belum dicek.",
-      sources: ["https://en.wikipedia.org/wiki/Mayapada"],
+      note: "Sumber beda soal tanggal lahir: 24 atau 26 Maret 1952.",
+      sources: ["https://en.wikipedia.org/wiki/Mayapada", "https://id.wikipedia.org/wiki/Tahir"],
       facts: [
-        "Lahir di Surabaya; ayahnya pengusaha becak.",
+        "Lahir di Surabaya; orang tuanya menghidupi keluarga dengan membuat becak.",
         "Menikah dengan Rosy Riady, putri Mochtar Riady.",
-        "Mendirikan Bank Mayapada tahun 1989, cikal bakal Mayapada Group: bank, rumah sakit, properti, dan media."
+        "Mendirikan Mayapada Group tahun 1986; Bank Mayapada didirikan 1989 dan mulai beroperasi 1990, lalu grup merambah rumah sakit, properti, dan media."
       ]
     },
     {
-      name: "Susilo Wonowidjojo", photo: "images/own/susilo-wonowidjojo.jpg", region: "indonesia", field: "bisnis",
+      name: "Susilo Wonowidjojo", checked: true, photo: "images/own/susilo-wonowidjojo.jpg", region: "indonesia", field: "bisnis",
       context: "Putra Surya Wonowidjojo yang memimpin Gudang Garam setelah kakaknya wafat. Di era rokok makin diatur, ia mendorong Gudang Garam ke bisnis lain seperti bandara di Kediri.",
       born: "1956",
-      sources: ["https://en.wikipedia.org/wiki/Susilo_Wonowidjojo"],
+      sources: ["https://en.wikipedia.org/wiki/Susilo_Wonowidjojo", "https://market.bisnis.com/read/20240219/192/1742058/bandara-dhoho-siap-beroperasi-gudang-garam-ggrm-geber-jalan-tol"],
       facts: [
         "Putra Surya Wonowidjojo yang memimpin Gudang Garam setelah kakaknya, Rachman Halim, wafat tahun 2008."
       ]
     },
     {
-      name: "James Riady", photo: "images/own/james-riady.jpg", region: "indonesia", field: "bisnis",
+      name: "James Riady", checked: true, photo: "images/own/james-riady.jpg", region: "indonesia", field: "bisnis",
       context: "Putra Mochtar Riady yang memimpin Lippo generasi kedua. Ia membawa grup ke properti, rumah sakit, ritel, dan pendidikan, termasuk proyek Meikarta.",
       born: "1957-01-07",
-      sources: ["https://en.wikipedia.org/wiki/James_Riady"],
+      sources: ["https://en.wikipedia.org/wiki/James_Riady", "https://industri.kontan.co.id/news/meikarta-bukan-proyek-gagal-ceo-lippo-group-james-riady-beberkan-fakta-dan-data"],
       facts: [
         "Putra Mochtar Riady yang kini memimpin Lippo Group.",
         "Di Amerika Serikat sempat mendirikan Lippo Bank di Los Angeles."
       ]
     },
     {
-      name: "Chairul Tanjung", region: "indonesia", field: "bisnis",
+      name: "Chairul Tanjung", checked: true, region: "indonesia", field: "bisnis",
       context: "Anak wartawan di Jakarta yang mulai berbisnis sejak kuliah kedokteran gigi. Ia membangun CT Corp dari nol menjadi grup media, bank, dan ritel.",
       born: "1962-06-16",
-      sources: ["https://en.wikipedia.org/wiki/Chairul_Tanjung"],
+      sources: ["https://en.wikipedia.org/wiki/Chairul_Tanjung", "https://www.thejakartapost.com/news/2011/12/02/chairul-transforms-business-empire-eyes-expansion.html"],
       facts: [
         "Lahir di Jakarta; mulai berbisnis saat kuliah kedokteran gigi di Universitas Indonesia, dengan berjualan buku dan fotokopi.",
         "Mendirikan Para Group tahun 1987, yang berganti nama menjadi CT Corp tahun 2011: Bank Mega, Trans TV, Trans7, CNN Indonesia, dan Transmart.",
@@ -469,17 +470,17 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Garibaldi Thohir", photo: "images/own/garibaldi-thohir.jpg", aka: "Boy Thohir", region: "indonesia", field: "bisnis",
+      name: "Garibaldi Thohir", checked: true, photo: "images/own/garibaldi-thohir.jpg", aka: "Boy Thohir", region: "indonesia", field: "bisnis",
       context: "Putra Teddy Thohir, mitra lama Astra. Ia menjadi motor Adaro Energy dan salah satu orang terkaya Indonesia.",
       born: "1965-05-01",
-      sources: ["https://en.wikipedia.org/wiki/Adaro_Energy"],
+      sources: ["https://en.wikipedia.org/wiki/Adaro_Energy", "https://www.fortuneidn.com/business/profil-boy-thohir-d7w02-00-fykp7-r08547", "https://finance.detik.com/bursa-dan-valas/d-952622/saham-adaro-dibandrol-rp-1-100"],
       facts: [
         "Lahir di Bandar Lampung; kakak Erick Thohir.",
-        "Presiden Direktur Adaro Energy, yang IPO-nya tahun 2008 disebut terbesar dalam sejarah pasar modal Indonesia saat itu."
+        "Presiden Direktur Adaro Energy (sejak akhir 2024 bernama PT Alamtri Resources Indonesia), yang IPO-nya tahun 2008 disebut terbesar dalam sejarah pasar modal Indonesia saat itu."
       ]
     },
     {
-      name: "Hary Tanoesoedibjo", aka: "HT", region: "indonesia", field: "bisnis",
+      name: "Hary Tanoesoedibjo", checked: true, aka: "HT", region: "indonesia", field: "bisnis",
       context: "Anak pengusaha Surabaya yang belajar keuangan di Kanada. Ia membangun MNC Group di pasar modal dan media, lalu terjun ke politik lewat Perindo.",
       born: "1965-09-26",
       sources: ["https://en.wikipedia.org/wiki/Hary_Tanoesoedibjo"],
@@ -490,7 +491,7 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Djoko Susanto", aka: "Kwok Kwie Fo", region: "indonesia", field: "bisnis",
+      name: "Djoko Susanto", checked: true, aka: "Kwok Kwie Fo", region: "indonesia", field: "bisnis",
       context: "Anak pedagang di Jakarta yang mulai dari kios kecil di Pasar Arjuna. Kemitraannya dengan Sampoerna melahirkan Alfamart.",
       born: "1950-02-09",
       sources: ["https://en.wikipedia.org/wiki/Djoko_Susanto", "https://www.fortuneidn.com/business/siapa-pemilik-alfamart-d7w02-00-fykp7-5x21rm"],
@@ -501,11 +502,11 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Arifin Panigoro", region: "indonesia", field: "bisnis",
-      context: "Insinyur listrik ITB yang masuk bisnis minyak saat sektor itu masih dikuasai asing dan Pertamina. Medco menjadi perusahaan minyak dan gas swasta nasional terbesar.",
+      name: "Arifin Panigoro", checked: true, region: "indonesia", field: "bisnis",
+      context: "Lulusan ITB yang masuk bisnis minyak saat sektor itu masih dikuasai asing dan Pertamina. Medco menjadi perusahaan minyak dan gas swasta nasional terbesar.",
       born: "1945-03-14", died: "2022-02-27",
       note: "Wafat 27 Februari waktu AS (28 Februari dini hari WIB).",
-      sources: ["https://market.bisnis.com/read/20220228/192/1505429/pendiri-grup-medco-arifin-panigoro-meninggal-dunia"],
+      sources: ["https://market.bisnis.com/read/20220228/192/1505429/pendiri-grup-medco-arifin-panigoro-meninggal-dunia", "https://www.setneg.go.id/baca/index/anggota_wantimpres_arifin_panigoro_telah_berpulang", "https://www.liputan6.com/bisnis/read/4899002/profil-arifin-panigoro-pendiri-medco-energi-yang-wafat-di-as"],
       facts: [
         "Lahir di Bandung; dijuluki raja minyak Indonesia.",
         "Mendirikan Medco (Meta Epsi Drilling Company) sekitar 1980, kini PT Medco Energi Internasional Tbk.",
@@ -513,99 +514,98 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Boenjamin Setiawan", region: "indonesia", field: "bisnis",
+      name: "Boenjamin Setiawan", checked: true, region: "indonesia", field: "bisnis",
       context: "Dokter dan farmakolog lulusan Universitas Indonesia. Bersama saudara-saudaranya ia mendirikan Kalbe saat obat-obatan langka di Indonesia.",
       born: "1933-09-23", died: "2023-04-04",
-      sources: ["https://market.bisnis.com/read/20230404/192/1643726/pendiri-kalbe-farma-klbf-boenjamin-setiawan-meninggal-dunia", "https://tirto.id/profil-boenjamin-setiawan-8-orang-terkaya-versi-majalah-forbes-gEuy"],
+      sources: ["https://market.bisnis.com/read/20230404/192/1643726/pendiri-kalbe-farma-klbf-boenjamin-setiawan-meninggal-dunia", "https://tirto.id/profil-boenjamin-setiawan-8-orang-terkaya-versi-majalah-forbes-gEuy", "https://id.wikipedia.org/wiki/Boenjamin_Setiawan", "https://www.klikdokter.com/info-sehat/berita-kesehatan/dr-boenjamin-setiawan-phd"],
       facts: [
         "Lahir di Tegal; seorang dokter yang jadi salah satu orang terkaya Indonesia.",
         "Tahun 1966 mendirikan Kalbe Farma bersama saudara-saudaranya, mulai dari sebuah garasi."
       ]
     },
     {
-      name: "Kartini Muljadi", region: "indonesia", field: "bisnis",
-      context: "Salah satu notaris dan pengacara perempuan pertama yang terkenal di Indonesia. Ia membangun Tempo Scan Pacific dan menjadi perempuan terkaya Indonesia di masanya.",
-      born: "1930", approx: true, died: "2025-10-20",
-      note: "Tahun lahir dihitung dari usia 95 saat wafat.",
-      sources: ["https://www.thejakartapost.com/business/2025/10/21/tempo-scan-group-founder-kartini-muljadi-passes-away-at-95", "https://en.wikipedia.org/wiki/Kartini_Muljadi"],
+      name: "Kartini Muljadi", checked: true, region: "indonesia", field: "bisnis",
+      context: "Hakim yang kemudian menjadi notaris dan pengacara terkemuka di Indonesia. Ia mengambil alih dan membesarkan Tempo Scan (berdiri 1953), lalu menjadi salah satu perempuan terkaya Indonesia.",
+      born: "1930-05-17", died: "2025-10-20",
+      sources: ["https://www.thejakartapost.com/business/2025/10/21/tempo-scan-group-founder-kartini-muljadi-passes-away-at-95", "https://en.wikipedia.org/wiki/Kartini_Muljadi", "https://pintarsaham.id/profil-perusahaan-tempo-scan-pacific-tbk-tspc/"],
       facts: [
         "Awalnya hakim di Jakarta, lalu notaris dan pengacara; membuka firma Kartini Muljadi & Rekan tahun 1990.",
-        "Pemilik Tempo Scan Group (Bodrex, Hemaviton, Marina); Tempo Scan Pacific tercatat di bursa Mei 1994.",
-        "Lama tercatat sebagai satu-satunya perempuan di daftar 50 orang terkaya Indonesia versi Forbes."
+        "Pemilik Tempo Scan Group (Bodrex, Hemaviton, Marina); saham Tempo Scan Pacific tercatat di bursa 17 Juni 1994.",
+        "Pada daftar Forbes 2019 ia perempuan dengan peringkat tertinggi di antara 50 orang terkaya Indonesia."
       ]
     },
     {
-      name: "Eddy Kusnadi Sariaatmadja", region: "indonesia", field: "bisnis",
+      name: "Eddy Kusnadi Sariaatmadja", checked: true, region: "indonesia", field: "bisnis",
       context: "Pengusaha yang memulai bisnisnya dari distribusi komputer. Emtek miliknya kini memegang SCTV, Indosiar, Vidio, dan saham besar di Bukalapak.",
       born: "1953-08-23",
       sources: ["https://en.wikipedia.org/wiki/Eddy_Kusnadi_Sariaatmadja", "https://finance.detik.com/sosok/d-6436198/kisah-eddy-sariaatmadja-konglomerat-stasiun-tv-yang-dulunya-jualan-komputer"],
       facts: [
         "Lahir di Jakarta; memulai Emtek tahun 1983 sebagai distributor komputer Compaq.",
-        "Lewat Emtek menguasai SCTV (2002) dan Indosiar (2011–2013), lalu Vidio, Bukalapak, dan dompet digital DANA."
+        "Lewat Emtek mengambil alih SCTV (2005) dan Indosiar (2011), lalu Vidio, Bukalapak, dan dompet digital DANA."
       ]
     },
     {
-      name: "Jogi Hendra Atmadja", region: "indonesia", field: "bisnis",
-      context: "Pengusaha yang memulai produksi biskuit rumahan bersama keluarganya. Mayora miliknya kini mengekspor Kopiko dan Roma ke lebih dari 100 negara.",
+      name: "Jogi Hendra Atmadja", checked: true, region: "indonesia", field: "bisnis",
+      context: "Pengusaha yang memulai produksi biskuit rumahan bersama keluarganya. Mayora miliknya kini mengekspor Kopiko dan Roma ke banyak negara.",
       born: "1946", approx: true,
       sources: ["https://en.wikipedia.org/wiki/Jogi_Hendra_Atmadja", "https://www.cnnindonesia.com/ekonomi/20210723131118-92-671267/jogi-hendra-atmadja-kaya-raya-dari-camilan"],
       facts: [
         "Mulai dari biskuit rumahan, lalu mendirikan PT Mayora Indah 17 Februari 1977 bersama Raden Soedigdo dan Darmawan Kurnia.",
-        "Mayora punya lebih dari 50 merek: Roma, Kopiko, Danisa, Beng-Beng, Energen, Torabika, Le Minerale."
+        "Merek Mayora antara lain: Roma, Kopiko, Danisa, Beng-Beng, Energen, Torabika, Le Minerale."
       ]
     },
     {
-      name: "Harjo Sutanto", region: "indonesia", field: "bisnis",
-      context: "Generasi pendiri Wings yang mulai dari sabun rumahan di Surabaya. Bersama keluarga Katuari ia membangun pesaing lokal utama Unilever.",
+      name: "Harjo Sutanto", checked: true, aka: "Tan Siek Miauw", region: "indonesia", field: "bisnis",
+      context: "Generasi pendiri Wings yang mulai dari berjualan sabun di Surabaya. Bersama keluarga Katuari ia membangun salah satu pesaing lokal terbesar Unilever.",
       born: "1923", approx: true, died: "2025-09-10",
       note: "Tahun lahir dihitung dari usia 102 saat wafat.",
-      sources: ["https://market.bisnis.com/read/20250912/192/1910708/harjo-sutanto-tutup-usia-ini-rekam-jejak-sang-pendiri-wings-group"],
+      sources: ["https://market.bisnis.com/read/20250912/192/1910708/harjo-sutanto-tutup-usia-ini-rekam-jejak-sang-pendiri-wings-group", "https://finance.detik.com/berita-ekonomi-bisnis/d-8108590/kabar-duka-pendiri-wings-group-harjo-sutanto-meninggal-dunia"],
       facts: [
-        "Asal Tulungagung; tahun 1948 mendirikan Fa Wings di Surabaya bersama Johannes Ferdinand Katuari, memproduksi sabun batangan dari rumah.",
+        "Tahun 1948 mendirikan Fa Wings di Surabaya bersama Johannes Ferdinand Katuari, berjualan sabun.",
         "Wings kemudian jadi raksasa sabun, deterjen, dan Mie Sedaap."
       ]
     },
     {
-      name: "Sjamsul Nursalim", region: "indonesia", field: "bisnis",
+      name: "Sjamsul Nursalim", checked: true, region: "indonesia", field: "bisnis",
       context: "Pemilik Gajah Tunggal dan Bank Dagang Nasional Indonesia. Namanya identik dengan BLBI karena utang besar banknya setelah krisis 1998.",
-      born: "1942", approx: true,
-      aka: "Liem Tjoen Ho",
-      sources: ["https://katadata.co.id/amp/berita/nasional/5e9a51884ab48/gurita-bisnis-sjamsul-nursalim-yang-jadi-tersangka-kpk", "https://kumparan.com/kumparannews/profil-sjamsul-nursalim-tersangka-blbi-yang-jadi-orang-pertama-dapat-sp3-kpk-1vTATRC1tu0"],
+      born: "1942-01-19",
+      aka: "Liem Thoen Ho",
+      sources: ["https://katadata.co.id/amp/berita/nasional/5e9a51884ab48/gurita-bisnis-sjamsul-nursalim-yang-jadi-tersangka-kpk", "https://kumparan.com/kumparannews/profil-sjamsul-nursalim-tersangka-blbi-yang-jadi-orang-pertama-dapat-sp3-kpk-1vTATRC1tu0", "https://www.hukumonline.com/berita/a/kpk-terbitkan-sp3-perkara-sjamsul-nursalim-dan-istri-lt6065ea3840f4e"],
       facts: [
-        "Lahir di Lampung dengan nama Liem Tjoen Ho, anak pedagang karet, lada, dan kopi.",
+        "Lahir di Lampung dengan nama Liem Thoen Ho.",
         "Pemilik Gajah Tunggal dan Bank Dagang Nasional Indonesia (BDNI), salah satu penerima BLBI terbesar saat krisis 1998.",
         "Bersama istrinya, Itjih, jadi tersangka KPK 2019; penyidikannya dihentikan (SP3) tahun 2021."
       ]
     },
     {
-      name: "Theodore Rachmat", region: "indonesia", field: "bisnis",
+      name: "Theodore Rachmat", checked: true, region: "indonesia", field: "bisnis",
       context: "Keponakan William Soeryadjaya yang lama menjadi orang kepercayaan di Astra. Setelah pensiun ia membangun Triputra Group dan ikut mendirikan Adaro.",
-      born: "1943-12", approx: true,
+      born: "1943-12-15",
       aka: "Theodore Permadi Rachmat",
       note: "Sumber beda soal tanggal lahir: 5 atau 15 Desember 1943.",
-      sources: ["https://www.tatlerasia.com/people/theodore-permadi-rachmat", "https://investortrust.id/business/87776/laborare-ex-oratione-kerja-adalah-buah-dari-doa-catatan-ulang-tahun-ke-82-theodore-permadi-tp-rachmat"],
+      sources: ["https://www.tatlerasia.com/people/theodore-permadi-rachmat", "https://investortrust.id/business/87776/laborare-ex-oratione-kerja-adalah-buah-dari-doa-catatan-ulang-tahun-ke-82-theodore-permadi-tp-rachmat", "https://www.thejakartapost.com/news/2013/04/22/teddy-rachmat-says-sky-s-limit.html"],
       facts: [
         "Dikenal sebagai TP Rachmat; lama jadi orang kepercayaan William Soeryadjaya dan pernah memimpin Astra.",
         "Mendirikan Triputra Group (sawit, karet, komponen otomotif) dan ikut memiliki Adaro."
       ]
     },
     {
-      name: "Murdaya Poo", region: "indonesia", field: "bisnis",
-      context: "Pengusaha asal Blitar yang membangun Central Cipta Murdaya bersama istrinya, Siti Hartati. Bisnisnya meliputi elektronik, sepatu Nike, dan properti Jakarta International Expo.",
-      born: "1941", approx: true, died: "2025-04-07",
+      name: "Murdaya Poo", checked: true, region: "indonesia", field: "bisnis",
+      context: "Pengusaha asal Blitar yang membangun Central Cipta Murdaya bersama istrinya, Siti Hartati. Bisnisnya meliputi elektronik, distribusi sepatu Nike, dan properti Jakarta International Expo.",
+      born: "1941-01-12", died: "2025-04-07",
       note: "Sumber beda soal tahun lahir: 1941 atau 1946.",
       sources: ["https://en.wikipedia.org/wiki/Murdaya_Poo", "https://finance.detik.com/sosok/d-7858125/murdaya-poo-pemilik-jiexpo-meninggal-dunia"],
       facts: [
         "Lahir di Blitar; dari tukang koran jadi pendiri Central Cipta Murdaya.",
-        "Pemilik JIExpo Kemayoran dan Pondok Indah Mall; menikah dengan Siti Hartati tahun 1971."
+        "Pemilik JIExpo Kemayoran dan Pondok Indah Mall; menikah dengan Siti Hartati awal 1970-an."
       ]
     },
     {
-      name: "Peter Sondakh", region: "indonesia", field: "bisnis",
+      name: "Peter Sondakh", checked: true, region: "indonesia", field: "bisnis",
       context: "Pengusaha asal Manado yang membangun Rajawali Corpora. Ia dikenal sebagai investor yang membeli, membesarkan, lalu menjual perusahaan, dari Bentoel sampai hotel dan tambang.",
-      born: "1953-06-23",
+      born: "1953-07-23",
       note: "Sumber beda soal tempat lahir: Manado atau Surabaya.",
-      sources: ["https://en.wikipedia.org/wiki/Rajawali_Corpora", "https://www.cermati.com/artikel/peter-sondakh"],
+      sources: ["https://en.wikipedia.org/wiki/Rajawali_Corpora", "https://www.cermati.com/artikel/peter-sondakh", "https://en.tempo.co/amp/679878/peter-sondakh-theres-no-science-to-maneuvering"],
       facts: [
         "Mendirikan PT Rajawali Wira Bhakti Utama (kini Rajawali Corpora) tahun 1984.",
         "Ikut mendirikan RCTI; pernah memiliki rokok Bentoel, yang dijual ke British American Tobacco tahun 2009."
@@ -1016,9 +1016,9 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Lo Kheng Hong", region: "indonesia", field: "bisnis",
+      name: "Lo Kheng Hong", checked: true, region: "indonesia", field: "bisnis",
       context: "Dijuluki 'Warren Buffett Indonesia'. Ia bekerja sebagai pegawai bank sambil berinvestasi saham, lalu menjadi investor penuh dengan cara yang ia pelajari dari Buffett: beli perusahaan bagus saat harganya sedang dibuang orang.",
-      born: "1959-02-20", sources: ["https://www.cnnindonesia.com/ekonomi/20210503095355-92-637804/lo-kheng-hong-", "https://www.fortuneidn.com/market/profil-lo-kheng-hong-00-fykp7-sy26rg"],
+      born: "1959-02-20", sources: ["https://www.cnnindonesia.com/ekonomi/20210503095355-92-637804/lo-kheng-hong-", "https://www.fortuneidn.com/market/profil-lo-kheng-hong-00-fykp7-sy26rg", "https://katadata.co.id/finansial/bursa/67e6671b17a8a/profil-lo-kheng-hong-mantan-bankir-dengan-julukan-warren-buffett-asal-indonesia", "https://market.bisnis.com/read/20220424/7/1526407/ihsg-all-time-high-lo-kheng-hong-masih-ada-saham-mercy-harga-bajaj"],
       facts: [
         "Sempat bekerja sebagai pegawai tata usaha di bank, lalu keluar pada 1996 untuk fokus berinvestasi.",
         "Membeli saham United Tractors di harga sekitar Rp250 saat krisis 1998, ketika perusahaannya rugi besar.",
@@ -2660,7 +2660,7 @@ window.TIMELINE = {
       date: "1983", sources: ["https://en.wikipedia.org/wiki/Emtek"],
       facts: [
         "Elang Mahkota Teknologi dimulai Eddy Kusnadi Sariaatmadja sebagai distributor komputer Compaq.",
-        "Kemudian menguasai SCTV (2002) dan Indosiar, dan kini dipimpin putranya, Alvin Sariaatmadja."
+        "Kemudian mengambil alih SCTV (2005) dan Indosiar (2011), dan kini dipimpin putranya, Alvin Sariaatmadja."
       ]
     },
     {
@@ -4768,7 +4768,7 @@ window.TIMELINE = {
       context: "Tempo Scan, pembuat Bodrex, Hemaviton, dan kosmetik Marina, berkembang dari usaha farmasi keluarga. Di bawah Kartini Muljadi, grup ini ikut gelombang IPO pertengahan 1990-an.",
       facts: [
         "Bapepam menyatakan IPO efektif pada 24 Mei 1994, dan saham TSPC tercatat di bursa 17 Juni 1994.",
-        "Kartini Muljadi lama tercatat sebagai satu-satunya perempuan di daftar orang terkaya Indonesia versi Forbes."
+        "Pada daftar Forbes 2019, Kartini Muljadi adalah perempuan dengan peringkat tertinggi di antara orang terkaya Indonesia."
       ]
     },
     {
@@ -4785,7 +4785,7 @@ window.TIMELINE = {
       title: "Partai Gerindra didirikan", region: "indonesia", field: "politik",
       date: "2008-02-06", sources: ["https://en.wikipedia.org/wiki/Gerindra_Party"],
       who: ["Prabowo Subianto", "Hashim Djojohadikusumo"],
-      context: "Prabowo gagal menjadi calon presiden lewat konvensi Golkar 2004. Adiknya, Hashim, mengusulkan partai baru sebagai kendaraan politik dan menjadi penyandang dana utamanya.",
+      context: "Prabowo gagal menjadi calon presiden lewat konvensi Golkar 2004. Adiknya, Hashim, ikut mendorong pendirian partai baru sebagai kendaraan politik dan menjadi salah satu pendukung pendanaannya.",
       facts: [
         "Hashim mengusulkan kata 'Gerakan' dalam nama Gerakan Indonesia Raya dan membiayai iklan televisinya menjelang Pemilu 2009.",
         "Gerindra menjadi kendaraan Prabowo dalam pemilu presiden 2014, 2019, dan 2024."
@@ -9309,7 +9309,7 @@ window.TIMELINE = {
     },
     {
       name: "Tahir Family (Mayapada)",
-      role: {"era": "1989–kini", "base": "Surabaya, lalu Jakarta", "sector": "Bank, rumah sakit, filantropi", "summary": "Tahir, anak pengusaha becak di Surabaya, menikah dengan Rosy Riady, putri Mochtar Riady. Tahun 1989 ia mendirikan Bank Mayapada, yang berkembang menjadi grup bank, rumah sakit, properti, dan media.", "how": ["Memanfaatkan deregulasi Pakto 88 untuk mendirikan bank.", "Memperluas ke rumah sakit (Mayapada Hospital).", "Membangun nama lewat filantropi besar (Tahir Foundation)."], "end": "Masih berjalan.", "lesson": "Perubahan aturan membuka pintu bagi pendatang baru. Pakto 88 melahirkan puluhan bank, dan yang bertahan adalah yang dikelola hati-hati."},
+      role: {"era": "1989–kini", "base": "Surabaya, lalu Jakarta", "sector": "Bank, rumah sakit, filantropi", "summary": "Tahir, anak keluarga pembuat becak di Surabaya, menikah dengan Rosy Riady, putri Mochtar Riady. Tahun 1989 ia mendirikan Bank Mayapada, yang berkembang menjadi grup bank, rumah sakit, properti, dan media.", "how": ["Memanfaatkan deregulasi Pakto 88 untuk mendirikan bank.", "Memperluas ke rumah sakit (Mayapada Hospital).", "Membangun nama lewat filantropi besar (Tahir Foundation)."], "end": "Masih berjalan.", "lesson": "Perubahan aturan membuka pintu bagi pendatang baru. Pakto 88 melahirkan puluhan bank, dan yang bertahan adalah yang dikelola hati-hati."},
       tree: { ref: "Dato Sri Tahir", info: "4 anak, 12 cucu (2025)", spouse: { name: "Rosy Riady", info: "putri sulung Mochtar Riady; menikah 1974" }, children: [ { name: "Grace Tahir", info: "direktur Mayapada Hospital" }, { name: "Jane Tahir" }, { name: "Victoria Tahir" }, { name: "Jonathan Tahir", info: "CEO Mayapada Group; lulusan NUS, berbasis di Singapura" } ] },
       biz: { group: "Mayapada Group", companies: [
         { pt: "PT Bank Mayapada Internasional Tbk", code: "MAYA", info: "bank" },
@@ -9463,7 +9463,7 @@ window.TIMELINE = {
     },
     {
       name: "Muljadi Family (Tempo Scan)",
-      role: {"era": "Akhir abad ke-20–2025", "base": "Jakarta", "sector": "Hukum, farmasi, produk konsumen", "summary": "Kartini Muljadi, hakim lalu notaris dan pengacara terkenal, memimpin Tempo Scan Group: Bodrex, Hemaviton, kosmetik Marina. Ia lama tercatat sebagai satu-satunya perempuan di daftar 50 orang terkaya Indonesia versi Forbes.", "how": ["Merek obat dan produk konsumen yang dikenal semua rumah tangga.", "Melantaikan Tempo Scan Pacific di bursa (1994).", "Karier hukum dan bisnis berjalan bersamaan."], "end": "Kartini Muljadi wafat Oktober 2025; Tempo Scan tetap berjalan.", "lesson": "Merek yang dipercaya konsumen selama puluhan tahun adalah aset yang sulit ditiru pesaing."},
+      role: {"era": "Akhir abad ke-20–2025", "base": "Jakarta", "sector": "Hukum, farmasi, produk konsumen", "summary": "Kartini Muljadi, hakim lalu notaris dan pengacara terkemuka, memimpin Tempo Scan Group: Bodrex, Hemaviton, kosmetik Marina. Pada daftar Forbes 2019 ia perempuan dengan peringkat tertinggi di antara 50 orang terkaya Indonesia.", "how": ["Merek obat dan produk konsumen yang dikenal semua rumah tangga.", "Melantaikan Tempo Scan Pacific di bursa (1994).", "Karier hukum dan bisnis berjalan bersamaan."], "end": "Kartini Muljadi wafat Oktober 2025; Tempo Scan tetap berjalan.", "lesson": "Merek yang dipercaya konsumen selama puluhan tahun adalah aset yang sulit ditiru pesaing."},
       tree: { ref: "Kartini Muljadi" },
       biz: { group: "Tempo Scan Group", companies: [
         { pt: "PT Tempo Scan Pacific Tbk", code: "TSPC", info: "farmasi dan produk konsumen", products: ["Bodrex", "Hemaviton", "Marina", "My Baby", "Vidoran", "Bodrexin"] } ] }
@@ -9490,14 +9490,14 @@ window.TIMELINE = {
     },
     {
       name: "Atmadja Family (Mayora)",
-      role: {"era": "1977–kini", "base": "Tangerang", "sector": "Makanan dan minuman", "summary": "Jogi Hendra Atmadja memulai produksi biskuit rumahan bersama keluarganya, lalu mendirikan PT Mayora Indah tahun 1977. Mayora kini punya lebih dari 50 merek, dari Roma dan Kopiko sampai Torabika dan Le Minerale.", "how": ["Tumbuh bersama kelas menengah kota yang membeli makanan kemasan.", "Membangun banyak merek untuk banyak selera.", "Mengekspor ke lebih dari 100 negara; Kopiko dikenal di luar negeri."], "end": "Masih berjalan.", "lesson": "Produk murah yang dibeli tiap hari, dijual dalam jumlah sangat besar, bisa membangun kekayaan sebesar industri berat."},
+      role: {"era": "1977–kini", "base": "Tangerang", "sector": "Makanan dan minuman", "summary": "Jogi Hendra Atmadja memulai produksi biskuit rumahan bersama keluarganya, lalu mendirikan PT Mayora Indah tahun 1977. Mayora kini punya banyak merek, dari Roma dan Kopiko sampai Torabika dan Le Minerale.", "how": ["Tumbuh bersama kelas menengah kota yang membeli makanan kemasan.", "Membangun banyak merek untuk banyak selera.", "Mengekspor ke banyak negara; Kopiko dikenal di luar negeri."], "end": "Masih berjalan.", "lesson": "Produk murah yang dibeli tiap hari, dijual dalam jumlah sangat besar, bisa membangun kekayaan sebesar industri berat."},
       tree: { ref: "Jogi Hendra Atmadja", children: [ { name: "Andra Sukrendra Atmadja", info: "direksi Mayora" }, { name: "Hendarta Atmadja", info: "direksi Mayora" }, { name: "Wardhana Atmadja", info: "direksi Mayora" } ] },
       biz: { group: "Mayora Group", companies: [
         { pt: "PT Mayora Indah Tbk", code: "MYOR", info: "makanan dan minuman", products: ["Roma", "Kopiko", "Danisa", "Beng-Beng", "Energen", "Torabika", "Le Minerale", "Teh Pucuk Harum", "Slai O'lai"] } ] }
     },
     {
       name: "Katuari & Sutanto Families (Wings)",
-      role: {"era": "1948–kini", "base": "Surabaya", "sector": "Sabun, deterjen, makanan", "summary": "Johannes Ferdinand Katuari dan Harjo Sutanto mendirikan Fa Wings di Surabaya tahun 1948, membuat sabun batangan dari rumah. Wings menjadi pesaing lokal utama Unilever, lalu masuk makanan dengan Mie Sedaap.", "how": ["Bersaing langsung dengan perusahaan multinasional di pasar yang sama.", "Dua keluarga pendiri menjaga kemitraan lintas generasi.", "Memakai jaringan distribusi sabun untuk meluncurkan produk makanan."], "end": "Masih berjalan; Eddy William Katuari memimpin Wings generasi berikutnya.", "lesson": "Pemain lokal bisa menang melawan raksasa asing kalau lebih paham harga dan selera pasar sendiri."},
+      role: {"era": "1948–kini", "base": "Surabaya", "sector": "Sabun, deterjen, makanan", "summary": "Johannes Ferdinand Katuari dan Harjo Sutanto mendirikan Fa Wings di Surabaya tahun 1948, berjualan sabun. Wings menjadi salah satu pesaing lokal terbesar Unilever, lalu masuk makanan dengan Mie Sedaap.", "how": ["Bersaing langsung dengan perusahaan multinasional di pasar yang sama.", "Dua keluarga pendiri menjaga kemitraan lintas generasi.", "Memakai jaringan distribusi sabun untuk meluncurkan produk makanan."], "end": "Masih berjalan; Eddy William Katuari memimpin Wings generasi berikutnya.", "lesson": "Pemain lokal bisa menang melawan raksasa asing kalau lebih paham harga dan selera pasar sendiri."},
       tree: { name: "Johannes Ferdinand Katuari", info: "pendiri Wings bersama Harjo Sutanto", children: [ { name: "Eddy William Katuari", info: "bos Wings, pemilik The Apurva Kempinski Bali" } ] },
       biz: { group: "Wings Group", companies: [
         { pt: "PT Wings Surya", info: "sabun, deterjen, produk rumah tangga", products: ["Ekonomi", "So Klin", "Daia", "Nuvo", "Giv", "Emeron", "Mama Lemon"] },
