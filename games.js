@@ -14,6 +14,7 @@
   if (typeof G.daily !== "object" || !G.daily) G.daily = {};
   if (typeof G.played !== "object" || !G.played) G.played = {};
   if (!G.streak || typeof G.streak !== "object") G.streak = { n: 0, last: "" };
+  if (typeof G.intro !== "object" || !G.intro) G.intro = {};
   const save = () => store.set("games", G);
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const prettyDay = k => { const [y, m, d] = k.split("-").map(Number); return `${d} ${BULAN[m - 1]} ${y}`; };
@@ -77,7 +78,7 @@
   const head = (g, extra = "", mode = "") => `<div class="ghead">
       <button type="button" class="gback" data-gback aria-label="Kembali ke daftar game">${IC("arrow-left")}</button>
       <div class="ghtx"><p>${IC(g.ic)}${esc(g.tag)}${mode ? ` · ${esc(mode)}` : ""}</p><h3>${esc(g.title)}</h3></div>
-      <div class="ghx">${extra}</div></div>`;
+      <div class="ghx">${extra}<button type="button" class="ghelp" data-ghelp aria-label="Cara main ${esc(g.title)}" title="Cara main">${IC("circle-help")}</button></div></div>`;
 
   const record = (id, score, isDaily, shareText) => {
     const prev = G.best[id]; const best = prev == null || score > prev;
@@ -121,16 +122,22 @@
     }
     const R = isDaily ? rng(hash(t + ":" + id)) : Math.random;
     const make = { susun: gSusun, tahun: gTahun, rima: gRima, siapa: gSiapa, bank: gBank }[id];
-    openStage(); cur = make(g, R, isDaily); cur.g = g; cur.render(); scrollTop(); sfx("start");
+    openStage(); cur = make(g, R, isDaily); cur.g = g;
+    if (!G.intro[id]) showIntro(); else cur.render();
+    scrollTop(); sfx("start");
   };
+  // layar "cara main" bergambar: muncul sekali per game, bisa dibuka lagi lewat tombol tanya
+  const showIntro = () => { if (!cur) return; cur.inIntro = true; stage.innerHTML = head(cur.g) + introHtml(cur.g); };
 
   stage.addEventListener("click", ev => {
     if (ev.target.closest("[data-gback]")) { sfx("close"); showHub(); scrollTop(); return; }
+    if (ev.target.closest("[data-ghelp]")) { sfx("open"); showIntro(); return; }
+    if (ev.target.closest("[data-gplay]")) { if (cur) { G.intro[cur.g.id] = 1; save(); cur.inIntro = false; sfx("start"); cur.render(); scrollTop(); } return; }
     if (ev.target.closest("[data-gshare]")) { if (cur && cur.shareText) share(cur.shareText); return; }
     if (ev.target.closest("[data-gagain]")) { if (cur) start(cur.g.id, false); return; }
     const go = ev.target.closest("[data-ggoto]"); if (go) { jumpTo(go.dataset.ggoto); return; }
     const un = ev.target.closest("[data-gunit]"); if (un) { TL.openUnit(+un.dataset.gunit); return; }
-    if (cur && cur.click) cur.click(ev);
+    if (cur && cur.click && !cur.inIntro) cur.click(ev);
   });
   stage.addEventListener("input", ev => { if (cur && cur.input) cur.input(ev); });
   hub.addEventListener("click", ev => { const b = ev.target.closest("[data-game]"); if (b) { sfx("open"); start(b.dataset.game); } });
@@ -138,6 +145,100 @@
 
   const lives = n => `<span class="glives" aria-label="${n} nyawa">${[0, 1, 2].map(i => IC("heart", i < n ? "on" : "")).join("")}</span>`;
   const evTile = (it, showDate) => `<span class="gev">${avatar(it, "chip")}<span class="gevt"><b>${esc(it.title)}</b>${showDate ? `<em>${esc(fmtWhen(it))}</em>` : ""}</span></span>`;
+  const evT = t => TL.evByTitle.get(t) || null;
+  // potongan konteks: kalimat pertama, angka tahun disamarkan kalau diminta (untuk petunjuk)
+  const firstSentence = (txt, n = 190) => { const m = String(txt || "").match(/^.+?[.!?](\s|$)/); let x = (m ? m[0] : String(txt || "")).trim(); if (x.length > n) x = x.slice(0, n - 1).replace(/\s+\S*$/, "") + "…"; return x; };
+  const maskYears = txt => String(txt).replace(/\b\d{3,4}(-an)?\b/g, "····");
+  const ctxLine = (it, label = "Konteks") => it && it.context ? `<p class="gctx">${IC("lightbulb")}<span><b>${esc(label)}.</b> ${esc(firstSentence(it.context))}</span></p>` : "";
+  const yearPts = (y, gss) => { const MAX = new Date().getFullYear(); const sc = Math.max(8, (MAX + 4 - y) / 8); const e = Math.abs(y - gss); return e === 0 ? 1000 : Math.round(1000 * Math.exp(-e / sc)); };
+
+  const step = (n, title, body) => `<li class="gis"><span class="gisn">${n}</span><div><b>${esc(title)}</b><p>${body}</p></div></li>`;
+  const introWrap = (g, lead, demo, steps, tip) => `<div class="gintro">
+      <p class="gilead">${esc(lead)}</p>
+      <figure class="gidemo"><p class="gk">${IC("sparkles")}Contoh</p>${demo}</figure>
+      <ol class="gisteps">${steps}</ol>
+      ${tip ? `<p class="gitip">${IC("lightbulb")}<span>${tip}</span></p>` : ""}
+      <button type="button" class="btn dark gbig" data-gplay>${IC("play")}Mulai main</button>
+    </div>`;
+  const introHtml = g => {
+    if (g.id === "susun") {
+      const A = evT("Sarinah, toserba pertama Indonesia, dibuka"), B = evT("Plaza Indonesia dibuka"), C = evT("Grand Indonesia dibuka"), X = evT("Mal Taman Anggrek dibuka");
+      const demo = A && B && C && X ? `<div class="gdsus">
+          <div class="gnow"><p class="gk">Kartu berikutnya</p>${evTile(X, false)}</div>
+          <ol class="gline small">
+            <li class="gpl">${evTile(A, true)}</li>
+            <li class="gpl">${evTile(B, true)}</li>
+            <li class="gdslot">${IC("arrow-down")}<span>Taruh di sini: Mal Taman Anggrek dibuka <b>1996</b>, setelah 1990 dan sebelum 2006</span></li>
+            <li class="gpl">${evTile(C, true)}</li>
+          </ol></div>` : "";
+      return introWrap(g, "Susun kejadian sejarah dari yang paling lama ke yang paling baru. Kamu melihat judulnya saja, tanpa tahun.", demo,
+        step(1, "Baca kartu berikutnya", "Pikirkan: kira-kira terjadi zaman apa? Sebelum atau sesudah kartu yang sudah ada?") +
+        step(2, "Pilih celah", "Tekan <i>Taruh di sini</i> di antara dua kartu. Kartu atas lebih lama, kartu bawah lebih baru.") +
+        step(3, "Lihat konteksnya", "Benar atau salah, kartu langsung masuk ke tempat yang tepat lengkap dengan tahun dan konteks singkatnya. Salah tiga kali, permainan selesai."),
+        "Pakai patokan yang kamu tahu. Misalnya, kalau sebuah mal dibuka setelah Plaza Indonesia (1990), ia pasti di bawah kartu itu.");
+    }
+    if (g.id === "tahun") {
+      const E = evT("Djarum membeli BCA"), y = E ? E.date.y : 2002, gs = y - 4, p = yearPts(y, gs), lo = y - 12, hi = y + 8, pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1);
+      const demo = `${E ? `<div class="gnow">${evTile(E, false)}</div>` : ""}
+        <div class="gdruler" role="img" aria-label="Tebakan ${gs}, jawaban ${y}, meleset 4 tahun">
+          <div class="gdbar"><i class="gdgap" style="left:${pos(gs)}%;width:${(pos(y) - pos(gs)).toFixed(1)}%"></i>
+            <span class="gdmk guess" style="left:${pos(gs)}%"><em>Tebakan</em><b>${gs}</b></span>
+            <span class="gdmk ans" style="left:${pos(y)}%"><em>Jawaban</em><b>${y}</b></span></div>
+          <div class="gdends"><span>${lo}</span><span>${hi}</span></div>
+        </div>
+        <p class="gdres">Meleset 4 tahun → <b>+${nf(p)} poin</b>. Tepat → 1.000 poin.</p>`;
+      return introWrap(g, "Lima kejadian, lima tebakan tahun. Makin dekat tebakanmu, makin besar poinnya.", demo,
+        step(1, "Baca judulnya", "Cari petunjuk di judul: nama tokoh, teknologi, atau negara yang baru ada di zaman tertentu.") +
+        step(2, "Geser atau tekan tombol", "Geser penggaris tahun, lalu rapikan dengan tombol ±1, ±10, ±100.") +
+        step(3, "Butuh bantuan? Buka petunjuk", "Petunjuk menampilkan potongan konteks kejadian dengan angka tahun disamarkan. Poin maksimal ronde itu jadi 70%."),
+        "Untuk kejadian kuno, meleset beberapa puluh tahun masih dapat poin lumayan. Untuk kejadian modern, meleset 10 tahun sudah terasa.");
+    }
+    if (g.id === "rima") {
+      const P = (window.RHYMES && window.RHYMES.patterns) || [], b = P.find(x => x.id === "bubble");
+      const ex = b ? b.events.slice(0, 2).map(([t]) => evT(t)).filter(Boolean) : [];
+      const demo = b ? `<div class="gdflow">
+          <div class="gdbox"><p class="gk">${IC("newspaper")}Situasi karangan</p><p>${esc(SCEN[0][1])}</p></div>
+          <span class="gdarrow">${IC("arrow-down")}</span>
+          <div class="gdbox pat"><p class="gk">${IC(b.icon)}Pola sejarah</p><p><b>${esc(b.title)}</b>: ${esc(b.line)}</p></div>
+          <span class="gdarrow">${IC("arrow-down")}</span>
+          <div class="gdbox"><p class="gk">${IC("history")}Pernah terjadi</p><div class="gdevs">${ex.map(it => evTile(it, true)).join("")}</div></div>
+        </div>` : "";
+      return introWrap(g, "Sejarah tidak berulang persis, tapi polanya berima. Baca situasi rekaan, lalu tebak pola lama mana yang sedang terulang.", demo,
+        step(1, "Baca situasinya", "Semua situasi di game ini karangan, bukan berita nyata. Fokus pada sebab dan akibatnya.") +
+        step(2, "Pilih polanya", "Empat pilihan pola, misalnya gelembung spekulasi, cetak uang, atau bank run.") +
+        step(3, "Lihat contoh nyatanya", "Setelah menjawab, kamu melihat kejadian sungguhan dari sejarah yang punya pola sama."), "");
+    }
+    if (g.id === "siapa") {
+      const Q = (window.QUOTES || []).find(q => q.by === "Warren Buffett") || (window.QUOTES || [])[0];
+      const face = by => { const it = TL.items.find(x => x.kind === "born" && x.person && x.person.name === by); return it ? avatar(it, "chip") : `<span class="av chip">${esc(by[0])}</span>`; };
+      const demo = Q ? `<blockquote class="gquote"><p>“${esc(Q.text)}”</p></blockquote>
+        <div class="gopts two"><span class="gopt who ok">${face(Q.by)}<span><b>${esc(Q.by)}</b><em>${esc(Q.role || "")}</em></span></span><span class="gopt who">${face("Peter Lynch")}<span><b>Peter Lynch</b><em>Investor, Amerika</em></span></span></div>
+        <p class="gdres">${IC("book-open")}Sumber: ${esc(Q.src || "")}</p>` : "";
+      return introWrap(g, "Delapan kutipan asli dari investor, pengusaha, dan pemikir. Tebak siapa yang mengatakannya.", demo,
+        step(1, "Baca kutipannya", "Perhatikan gaya dan topiknya: investasi, risiko, kerja keras, atau hidup.") +
+        step(2, "Pilih orangnya", "Pilihan biasanya orang yang mirip, misalnya sesama investor nilai.") +
+        step(3, "Baca sumber dan profilnya", "Setelah menjawab, kamu melihat kalimat aslinya, sumbernya, dan bisa membuka profil tokohnya."), "");
+    }
+    if (g.id === "bank") {
+      const V = evT("Volcker menaikkan suku bunga");
+      const demo = `${chainHtml(0.25)}${V ? `<p class="gk gexk">Contoh nyata</p><button type="button" class="gpbtn" data-ggoto="${esc(V.id)}">${evTile(V, true)}</button>` : ""}`;
+      return introWrap(g, "Kamu ketua bank sentral selama 12 kuartal. Jaga inflasi dekat target 2,5% tanpa membuat ekonomi mati.", demo,
+        step(1, "Baca berita kuartal ini", "Ada kejutan: harga minyak, wabah, dana asing keluar. Kejutannya mirip kejadian nyata.") +
+        step(2, "Pilih suku bunga", "Naikkan untuk mendinginkan harga, turunkan untuk mendorong ekonomi, atau tahan.") +
+        step(3, "Ingat jedanya", "Efek suku bunga baru terasa 1–2 kuartal kemudian, seperti di dunia nyata."),
+        "Angka di game ini simulasi sederhana, bukan data nyata.");
+    }
+    return "";
+  };
+  // rantai sebab-akibat suku bunga, menyala sesuai arah keputusan
+  const chainHtml = d => {
+    const up = d > 0, dn = d < 0;
+    const steps = up ? [["trending-up", "Suku bunga naik"], ["credit-card", "Kredit dan cicilan lebih mahal"], ["shopping-cart", "Belanja dan investasi melambat"], ["trending-down", "Harga mereda"]]
+      : dn ? [["trending-down", "Suku bunga turun"], ["hand-coins", "Kredit lebih murah"], ["shopping-cart", "Belanja dan investasi naik"], ["trending-up", "Ekonomi tumbuh, harga bisa ikut naik"]]
+      : [["minus", "Suku bunga ditahan"], ["scale", "Biaya kredit tetap"], ["clock", "Efek keputusan sebelumnya masih berjalan"]];
+    return `<div class="gchain ${up ? "up" : dn ? "down" : "hold"}" aria-label="Rantai efek suku bunga">${steps.map(([i, t], k) => `${k ? `<span class="gcarr">${IC("arrow-right")}</span>` : ""}<span class="gcst">${IC(i)}<b>${esc(t)}</b></span>`).join("")}</div>
+      <p class="gclag">${IC("clock")}Efeknya baru terasa 1–2 kuartal kemudian.</p>`;
+  };
 
   // =====================================================================
   // 1. Timeline Builder
@@ -156,7 +257,7 @@
       const card = deck[S.i];
       const placed = S.placed;
       const slot = k => `<li class="gslot"><button type="button" class="gsbtn" data-slot="${k}">${IC("plus")}<span>Taruh di sini</span></button></li>`;
-      const fb = S.last ? `<p class="gfb ${S.last.ok ? "ok" : "bad"}" role="status">${IC(S.last.ok ? "circle-check" : "circle-x")}<span>${S.last.ok ? "Tepat!" : `Belum tepat. <b>${esc(S.last.it.title)}</b> terjadi ${esc(fmtWhen(S.last.it))}.`}</span></p>` : "";
+      const fb = S.last ? `<div class="gfbw"><p class="gfb ${S.last.ok ? "ok" : "bad"}" role="status">${IC(S.last.ok ? "circle-check" : "circle-x")}<span>${S.last.ok ? `Tepat! <b>${esc(S.last.it.title)}</b> terjadi ${esc(fmtWhen(S.last.it))}.` : `Belum tepat. <b>${esc(S.last.it.title)}</b> terjadi ${esc(fmtWhen(S.last.it))}.`}</span></p>${ctxLine(S.last.it)}</div>` : "";
       stage.innerHTML = head(g, `${lives(S.life)}<span class="gscore">${IC("layers")}${S.score}</span>`, isDaily ? "Harian" : "") + `
         <div class="gsus">
           <div class="gnow"><p class="gk">Kartu berikutnya</p>${evTile(card, false)}</div>
@@ -199,9 +300,10 @@
     const pick = (f, n) => shuffle(POOL.filter(it => !it.approx && f(yearOf(it))), R).slice(0, n);
     let rounds = [...pick(y => y < 1500, 1), ...pick(y => y >= 1500 && y < 1900, 1), ...pick(y => y >= 1900 && y < 1990, 2), ...pick(y => y >= 1990, 1)];
     rounds = shuffle(rounds, R);
-    const S = { i: 0, guess: 1950, res: [], phase: "ask" };
-    const scale = y => Math.max(8, (MAX + 4 - y) / 8);
-    const pts = (y, gss) => { const e = Math.abs(y - gss); return e === 0 ? 1000 : Math.round(1000 * Math.exp(-e / scale(y))); };
+    const S = { i: 0, guess: 1950, res: [], phase: "ask", hint: false };
+    const pts = (y, gss) => Math.round(yearPts(y, gss) * (S.hint ? 0.7 : 1));
+    // patokan: kejadian lain yang paling dekat tahunnya, supaya jawabannya terasa punya tempat
+    const anchorOf = it => { const y = yearOf(it); let best = null; for (const x of POOL) { if (x === it || x.approx) continue; const d = Math.abs(yearOf(x) - y); if (d > 0 && d <= 15 && (!best || d < best.d)) best = { x, d }; } return best && best.x; };
     const label = y => y < 0 ? `${-y} SM` : String(y);
     const render = () => {
       if (S.i >= rounds.length) return renderEnd();
@@ -211,6 +313,8 @@
         <div class="gyear">
           <p class="gk">Ronde ${S.i + 1} dari ${rounds.length}</p>
           <div class="gnow big">${evTile(it, S.phase !== "ask")}</div>
+          ${S.phase === "ask" ? (S.hint ? (it.context ? `<p class="gctx hint">${IC("lightbulb")}<span><b>Petunjuk.</b> ${esc(maskYears(firstSentence(it.context, 240)))}</span></p>` : "")
+            : `<button type="button" class="btn ghost ghintb" data-ghint>${IC("lightbulb")}Lihat petunjuk <em>(poin maks. 70%)</em></button>`) : ""}
           ${S.phase === "ask" ? `
           <div class="gyin">
             <output class="gyout" aria-live="polite">${label(S.guess)}</output>
@@ -224,18 +328,21 @@
             <p class="gyp"><span>Poin</span><b>+${nf(r.p)}</b></p>
           </div>
           <div class="gymeter" aria-hidden="true"><i style="width:${r.p / 10}%"></i></div>
+          ${ctxLine(it)}
+          ${(a => a ? `<p class="ganchor">${IC("map-pin")}<span>Sebagai patokan: <b>${esc(a.title)}</b> terjadi ${esc(fmtWhen(a))}.</span></p>` : "")(anchorOf(it))}
           <div class="grow2"><button type="button" class="btn ghost" data-ggoto="${esc(it.id)}">${IC("book-open")}Baca kejadian</button><button type="button" class="btn dark" data-gnext>${S.i + 1 < rounds.length ? "Ronde berikutnya" : "Lihat hasil"}${IC("arrow-right")}</button></div>`}
         </div>`;
     };
     const setGuess = v => { S.guess = Math.max(MIN, Math.min(MAX, Math.round(v))); const o = stage.querySelector(".gyout"), r = stage.querySelector(".gyr"); if (o) o.textContent = label(S.guess); if (r) r.value = S.guess; };
     const input = ev => { if (ev.target.matches(".gyr")) { setGuess(+ev.target.value); if (window.SFX && window.SFX.tick) window.SFX.tick((S.guess - MIN) / (MAX - MIN)); } };
     const click = ev => {
+      if (ev.target.closest("[data-ghint]")) { S.hint = true; sfx("open"); render(); return; }
       const d = ev.target.closest("[data-dy]"); if (d) { setGuess(S.guess + +d.dataset.dy); sfx("tap"); return; }
       if (ev.target.closest("[data-gsubmit]")) {
         const it = rounds[S.i], y = yearOf(it), p = pts(y, S.guess);
         S.res[S.i] = { y, g: S.guess, e: Math.abs(y - S.guess), p }; S.phase = "show"; sfx(p >= 700 ? "ok" : p >= 300 ? "select" : "bad"); render(); return;
       }
-      if (ev.target.closest("[data-gnext]")) { S.i++; S.phase = "ask"; render(); }
+      if (ev.target.closest("[data-gnext]")) { S.i++; S.phase = "ask"; S.hint = false; render(); }
     };
     const renderEnd = () => {
       const total = S.res.reduce((a, r) => a + r.p, 0);
@@ -294,6 +401,8 @@
           <p class="gq">Pola sejarah mana yang sedang berulang?</p>
           <div class="gopts">${q.opts.map(p => `<button type="button" class="gopt${done ? (p.id === q.id ? " ok" : p.id === S.pick ? " bad" : "") : ""}" data-gpick="${p.id}" ${done ? "disabled" : ""}>${IC(p.icon)}<span>${esc(p.title)}</span></button>`).join("")}</div>
           ${done ? `<div class="gfb2 ${S.pick === q.id ? "ok" : "bad"}"><p><b>${S.pick === q.id ? "Tepat." : "Belum tepat."}</b> Ini mirip <b>${esc(right.title)}</b>: ${esc(right.line)}</p>
+            ${(ex => ex.length ? `<p class="gk gexk">${IC("history")}Contoh nyata dari sejarah</p><div class="grex">${ex.map(([it, why]) => `<button type="button" class="gpbtn" data-ggoto="${esc(it.id)}">${evTile(it, true)}<span class="grexw">${esc(why)}</span></button>`).join("")}</div>` : "")(
+              shuffle(right.events || [], R).map(([t, why]) => [evT(t), why]).filter(x => x[0]).slice(0, 2))}
             <div class="grow2"><button type="button" class="btn ghost" data-rima="${right.id}">${IC("repeat-2")}Lihat polanya</button><button type="button" class="btn dark" data-gnext>${S.i + 1 < rounds.length ? "Berikutnya" : "Lihat hasil"}${IC("arrow-right")}</button></div></div>` : ""}
         </div>`;
     };
@@ -333,8 +442,9 @@
           <p class="gk">Kutipan ${S.i + 1} dari ${rounds.length}</p>
           <blockquote class="gquote"><p>“${esc(q.text)}”</p>${done && q.orig ? `<p class="gorig">“${esc(q.orig)}”</p>` : ""}</blockquote>
           <div class="gopts two">${opts.map(o => `<button type="button" class="gopt who${done ? (o.by === q.by ? " ok" : o.by === S.pick ? " bad" : "") : ""}" data-gwho="${esc(o.by)}" ${done ? "disabled" : ""}>${face(o.by)}<span><b>${esc(o.by)}</b><em>${esc(o.role || "")}</em></span></button>`).join("")}</div>
-          ${done ? `<div class="gfb2 ${S.pick === q.by ? "ok" : "bad"}"><p><b>${S.pick === q.by ? "Benar." : "Belum tepat."}</b> Ini kata ${esc(q.by)}.${q.src ? ` <span class="gsrc">Sumber: ${esc(q.src)}</span>` : ""}</p>
-            <div class="grow2"><button type="button" class="btn dark" data-gnext>${S.i + 1 < rounds.length ? "Berikutnya" : "Lihat hasil"}${IC("arrow-right")}</button></div></div>` : ""}
+          ${done ? `<div class="gfb2 ${S.pick === q.by ? "ok" : "bad"}"><p><b>${S.pick === q.by ? "Benar." : "Belum tepat."}</b> Ini kata ${esc(q.by)}${q.role ? `, ${esc(q.role)}` : ""}.${q.src ? ` <span class="gsrc">Sumber: ${esc(q.src)}</span>` : ""}</p>
+            ${(p => p && p.person.context ? `<p class="gctx">${face(q.by)}<span>${esc(firstSentence(p.person.context, 220))}</span></p>` : "")(TL.items.find(x => x.kind === "born" && x.person && x.person.name === q.by))}
+            <div class="grow2">${(p => p ? `<button type="button" class="btn ghost" data-ggoto="${esc(p.id)}">${IC("user")}Lihat tokohnya</button>` : "")(TL.items.find(x => x.kind === "born" && x.person && x.person.name === q.by))}<button type="button" class="btn dark" data-gnext>${S.i + 1 < rounds.length ? "Berikutnya" : "Lihat hasil"}${IC("arrow-right")}</button></div></div>` : ""}
         </div>`;
     };
     const click = ev => {
@@ -356,14 +466,14 @@
   // =====================================================================
   const TARGET = 2.5, NEUTRAL = 1.5, QUARTERS = 12;
   const SHOCKS = [
-    { h: "Harga minyak dunia melonjak", d: "Ongkos transportasi dan listrik naik. Harga ikut terdorong naik, sementara usaha melambat.", pi: 1.0, g: -0.3, next: { pi: 0.4 } },
+    { h: "Harga minyak dunia melonjak", d: "Ongkos transportasi dan listrik naik. Harga ikut terdorong naik, sementara usaha melambat.", pi: 1.0, g: -0.3, next: { pi: 0.4 }, ex: "Embargo minyak 1973" },
     { h: "Gagal panen, harga beras naik", d: "Pangan adalah porsi besar belanja rumah tangga. Inflasi naik untuk sementara.", pi: 0.7 },
-    { h: "Bunga di Amerika naik, dana asing keluar", d: "Rupiah melemah sehingga barang impor lebih mahal. Kalau bunga di dalam negeri jauh lebih rendah, tekanannya lebih besar.", pi: 0.4, g: -0.3, fx: true },
+    { h: "Bunga di Amerika naik, dana asing keluar", d: "Rupiah melemah sehingga barang impor lebih mahal. Kalau bunga di dalam negeri jauh lebih rendah, tekanannya lebih besar.", pi: 0.4, g: -0.3, fx: true, ex: "Taper tantrum" },
     { h: "Kredit properti sedang booming", d: "Bank berlomba memberi KPR. Ekonomi terasa panas, tapi utang menumpuk.", g: 0.9, next: { g: -0.4 } },
-    { h: "Krisis keuangan global", d: "Ekspor anjlok dan perusahaan menunda investasi. Permintaan melemah tajam.", g: -2.0, pi: -0.4 },
+    { h: "Krisis keuangan global", d: "Ekspor anjlok dan perusahaan menunda investasi. Permintaan melemah tajam.", g: -2.0, pi: -0.4, ex: "Lehman Brothers bangkrut" },
     { h: "Harga komoditas ekspor naik", d: "Pendapatan dari sawit dan batu bara melonjak. Belanja di dalam negeri ikut naik.", g: 0.7, pi: 0.2 },
-    { h: "Wabah memaksa toko tutup", d: "Orang berhenti bepergian dan belanja. Ekonomi terpukul keras dalam satu kuartal.", g: -2.6, pi: -0.6, next: { g: 0.8 } },
-    { h: "Pemerintah menaikkan harga BBM bersubsidi", d: "Lonjakan sekali jalan. Bank sentral sering melihat apakah efeknya merembet ke harga lain.", pi: 0.9 }
+    { h: "Wabah memaksa toko tutup", d: "Orang berhenti bepergian dan belanja. Ekonomi terpukul keras dalam satu kuartal.", g: -2.6, pi: -0.6, next: { g: 0.8 }, ex: "WHO menyatakan pandemi COVID-19" },
+    { h: "Pemerintah menaikkan harga BBM bersubsidi", d: "Lonjakan sekali jalan. Bank sentral sering melihat apakah efeknya merembet ke harga lain.", pi: 0.9, ex: "Harga BBM subsidi naik 2022" }
   ];
   const STARTS = [
     { name: "Ekonomi terlalu panas", d: "Inflasi sudah di atas target dan kredit tumbuh cepat.", pi: 5, gap: 1.5, i: 4 },
@@ -435,7 +545,9 @@
       if (S.q >= QUARTERS) return renderEnd();
       const nt = S.note;
       const news = S.q === 0 ? `<div class="gnews start">${IC("landmark")}<div><b>Hari pertamamu: ${esc(st.name)}</b><p>${esc(st.d)} Setiap kuartal kamu memilih suku bunga. Efeknya datang terlambat, jadi pikirkan ke depan.</p></div></div>`
-        : `<div class="gnews${nt.sh ? " shock" : ""}">${IC(nt.sh ? "newspaper" : "circle-check")}<div><b>${nt.sh ? esc(nt.sh.h) : "Kuartal tanpa kejutan besar"}</b><p>${nt.sh ? esc(nt.sh.d) + " " : ""}${esc(nt.why)}</p></div></div>`;
+        : `<div class="gnews${nt.sh ? " shock" : ""}">${IC(nt.sh ? "newspaper" : "circle-check")}<div><b>${nt.sh ? esc(nt.sh.h) : "Kuartal tanpa kejutan besar"}</b><p>${nt.sh ? esc(nt.sh.d) + " " : ""}${esc(nt.why)}</p>
+          ${(x => x ? `<p class="gk gexk">Mirip kejadian nyata</p><button type="button" class="gpbtn" data-ggoto="${esc(x.id)}">${evTile(x, true)}</button>` : "")(nt.sh && nt.sh.ex && evT(nt.sh.ex))}</div></div>
+          <details class="gwhy"><summary>${IC("route")}Apa efek keputusanmu tadi?</summary>${chainHtml(nt.d)}</details>`;
       stage.innerHTML = head(g, `<span class="gscore">${IC("gauge")}${score()}</span>`) + `
         <div class="gbank">
           <p class="gk">Kuartal ${S.q + 1} dari ${QUARTERS} · angka simulasi, bukan data nyata</p>

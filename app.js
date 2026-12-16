@@ -120,7 +120,17 @@
 
   // ---- people and timeline items
   const people = D.people.map((p, i) => ({ ...p, id: "p" + i, b: parse(p.born), x: p.died ? parse(p.died) : null }));
-  const photoOf = (key, own) => (own ? { src: own } : IMG[key] || null);
+  // urutan foto: foto dari perangkat ini > foto pilihan di data.js > file di images/own (nama = slug) > Wikimedia
+  const OWN = window.OWN_IMAGES || {};
+  const fileSlug = v => String(v).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const isPic = v => typeof v === "string" && v.length < 400000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+  const MYPH = (() => { try { const v = JSON.parse(localStorage.getItem("tl.photos") || "{}"); const o = {}; if (v && typeof v === "object" && !Array.isArray(v)) for (const [k, x] of Object.entries(v)) if (isPic(x)) o[k] = x; return o; } catch { return {}; } })();
+  const photoOf = (key, own) => {
+    if (isPic(MYPH[key])) return { src: MYPH[key], mine: true };
+    if (own) return { src: own, repo: true };
+    const f = OWN[fileSlug(key)];
+    return f ? { src: f, repo: true } : IMG[key] || null;
+  };
 
   const items = [];
   for (const p of people) {
@@ -137,7 +147,7 @@
   for (const e of D.events) {
     items.push({
       kind: "event", field: e.field, region: e.region, personal: !!e.personal || e.field === "pribadi", checked: !!e.checked,
-      photo: photoOf(e.title, e.photo), face: e.title, sources: e.sources || [],
+      photo: photoOf(e.title, e.photo), ownPhoto: e.photo, face: e.title, sources: e.sources || [],
       title: e.title, date: parse(e.date), end: e.end ? parse(e.end) : null, approx: e.approx, note: e.note, context: e.context, facts: e.facts || [], effects: e.effects || [], whoNames: e.who || [], simple: EX.simple[e.title] || ""
     });
   }
@@ -611,6 +621,7 @@
       <button type="button" class="iact" data-star="${it.id}" aria-pressed="${on}">${IC("star", on ? "fill" : "")}<span>${on ? "Tersimpan" : "Simpan"}</span></button>
       <button type="button" class="iact" data-note="${it.id}" aria-expanded="false">${IC("pencil-line")}<span>${n ? "Ubah catatan" : "Catatan"}</span></button>
       <button type="button" class="iact" data-share="${it.id}">${IC("share-2")}<span>Bagikan</span></button>
+      <button type="button" class="iact" data-photo="${it.id}">${IC("camera")}<span>Foto</span></button>
     </div>
     <div class="mynote"${n ? "" : " hidden"}><p class="mnlab">${IC("notebook-text")}Catatanku</p><p class="mntext">${esc(n)}</p></div>`;
   };
@@ -1018,6 +1029,121 @@
     if (b.dataset.star) toggleStar(it); else if (b.dataset.note) editNote(it, b); else shareItem(it);
   }, true);
 
+  // ---- foto buatan sendiri: pilih foto di perangkat (langsung tampil), lalu unggah ke images/own supaya permanen
+  const photoKey = it => (it.person ? it.person.name : it.title);
+  const REPO_UP = "https://github.com/KeeganRyo/timeline/upload/claude/elegant-johnson-taf482/images/own";
+  const savePhotos = () => {
+    try { localStorage.setItem("tl.photos", JSON.stringify(MYPH)); return true; }
+    catch { toast("Memori browser penuh. Hapus beberapa foto lokal dulu."); return false; }
+  };
+  const refreshPhoto = key => {
+    for (const it of items) if (photoKey(it) === key) it.photo = photoOf(key, it.person ? it.person.photo : it.ownPhoto);
+    renderList(); renderSaved(); renderMyPhotos();
+    const pic = sheet.hidden ? null : sheet.querySelector(".ppic");
+    const pn = sheet.querySelector("#pf-name");
+    if (pic && pn && pn.textContent === key) { const ph = items.find(it => it.person && it.person.name === key)?.photo; pic.innerHTML = ph ? `<img src="${esc(ph.src)}" alt="${esc(key)}">` : `<span>${esc(initials(key))}</span>`; }
+  };
+  // kecilkan foto: sisi terpanjang 480px, JPEG. Cukup tajam untuk avatar dan kartu, tetap ringan di localStorage
+  const shrink = file => new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 480 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error("bukan gambar")); };
+    img.src = url;
+  });
+  const dlData = (href, name) => { const a = document.createElement("a"); a.href = href; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+  const copyTxt = (t, msg) => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(msg), () => toast(t));
+  let phDlg = null;
+  const closePhoto = () => { if (!phDlg) return; const back = phDlg._from; phDlg.remove(); phDlg = null; if (sheet.hidden && reel.hidden) document.body.classList.remove("lock"); back && back.focus && back.focus(); };
+  const openPhoto = (it, from) => {
+    closePhoto();
+    const key = photoKey(it), file = fileSlug(key) + ".jpg", ph = it.photo;
+    const src = !ph ? "Belum ada foto. Inisial dipakai sebagai gantinya."
+      : ph.mine ? "Foto dari perangkat ini. Belum terlihat di perangkat lain."
+      : ph.repo ? "Foto dari folder images/own di repo."
+      : `Wikimedia Commons${ph.artist ? `: ${ph.artist}` : ""}${ph.license ? `, ${ph.license}` : ""}.`;
+    phDlg = document.createElement("div");
+    phDlg.className = "phdlg"; phDlg._from = from;
+    phDlg.innerHTML = `<div class="phin" role="dialog" aria-modal="true" aria-labelledby="ph-h">
+      <button type="button" class="pclose" data-phx aria-label="Tutup">${IC("x")}Tutup</button>
+      <h3 id="ph-h">${IC("camera")}Foto</h3>
+      <p class="phkey">${esc(key)}</p>
+      <div class="phrow">
+        <div class="phprev">${ph ? `<img src="${esc(ph.src)}" alt="">` : `<span>${esc(initials(it.face))}</span>`}</div>
+        <div class="phside">
+          <p class="phsrc">${esc(src)}</p>
+          <div class="phbtns">
+            <label class="pill sm dark">${IC("image-plus")}${ph && ph.mine ? "Ganti foto" : "Pilih foto"}<input type="file" accept="image/*" class="sr" data-phfile></label>
+            ${ph && ph.mine ? `<button type="button" class="pill sm outline" data-phdel>${IC("trash-2")}Hapus</button>` : ""}
+          </div>
+          <p class="hint">Foto dikecilkan otomatis (maks. 480px) dan disimpan di browser ini, ikut masuk file cadangan.</p>
+        </div>
+      </div>
+      <div class="phrepo">
+        <p class="plabel">${IC("folder-up")}Supaya tampil di semua perangkat</p>
+        <ol class="phsteps">
+          <li>${ph && ph.mine ? `<button type="button" class="linkb" data-phdl>Unduh file siap unggah</button>` : "Pilih foto di atas, lalu unduh file siap unggah"} (sudah bernama benar).</li>
+          <li>Unggah ke folder <code>images/own</code> di GitHub dengan nama <code class="phname">${esc(file)}</code> <button type="button" class="linkb" data-phcopy>Salin nama</button></li>
+          <li>Selesai. Situs memasang fotonya otomatis dalam beberapa menit, tanpa ubah kode.</li>
+        </ol>
+        <a class="pill sm outline" href="${REPO_UP}" target="_blank" rel="noopener noreferrer">${IC("external-link")}Buka halaman unggah GitHub</a>
+      </div>
+    </div>`;
+    document.body.appendChild(phDlg); document.body.classList.add("lock");
+    phDlg.querySelector("[data-phx]").focus();
+    phDlg.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.stopPropagation(); closePhoto(); } }, true);
+    phDlg.addEventListener("click", ev => {
+      if (ev.target === phDlg || ev.target.closest("[data-phx]")) return closePhoto();
+      if (ev.target.closest("[data-phdel]")) { delete MYPH[key]; savePhotos(); refreshPhoto(key); sfx("unsave"); toast("Foto lokal dihapus"); return openPhoto(it, from); }
+      if (ev.target.closest("[data-phdl]") && MYPH[key]) return dlData(MYPH[key], file);
+      if (ev.target.closest("[data-phcopy]")) return copyTxt(file, `Nama file disalin: ${file}`);
+    });
+    phDlg.querySelector("[data-phfile]").addEventListener("change", async ev => {
+      const f = ev.target.files && ev.target.files[0]; if (!f) return;
+      try {
+        const data = await shrink(f), prev = MYPH[key];
+        MYPH[key] = data;
+        if (!savePhotos()) { if (prev) MYPH[key] = prev; else delete MYPH[key]; return; }
+        refreshPhoto(key); sfx("save"); toast("Foto dipasang di perangkat ini"); openPhoto(it, from);
+      } catch { toast("File itu tidak bisa dibaca sebagai gambar"); }
+    });
+  };
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-photo]"); if (!b) return;
+    ev.stopPropagation();
+    const it = items.find(i => i.id === b.dataset.photo); if (it) openPhoto(it, b);
+  }, true);
+  // daftar foto lokal + daftar yang belum punya foto (CSV), di bagian Saved
+  const myPh = $("#myph");
+  function renderMyPhotos() {
+    if (!myPh) return;
+    const keys = Object.keys(MYPH).sort();
+    const pub = new Map();
+    for (const it of items) if (!it.personal && !pub.has(photoKey(it))) pub.set(photoKey(it), it);
+    const missing = [...pub.values()].filter(it => !it.photo).length;
+    myPh.innerHTML = `<p>${keys.length ? `<b>${keys.length} foto</b> tersimpan di perangkat ini.` : "Belum ada foto buatanmu."} ${missing} tokoh dan kejadian masih tanpa foto.</p>
+      ${keys.length ? `<ul class="myphl">${keys.map(k => `<li><span class="av chip has"><img src="${esc(MYPH[k])}" alt=""></span><span class="myphn"><b>${esc(k)}</b><code>${esc(fileSlug(k))}.jpg</code></span><button type="button" class="iact" data-myphdl="${esc(k)}" aria-label="Unduh ${esc(k)}">${IC("download")}</button></li>`).join("")}</ul>` : ""}
+      <div class="svbtns"><button type="button" class="pill sm outline" data-myphcsv>${IC("download")}Daftar tanpa foto (CSV)</button></div>`;
+  }
+  myPh && myPh.addEventListener("click", ev => {
+    const d = ev.target.closest("[data-myphdl]");
+    if (d && MYPH[d.dataset.myphdl]) return dlData(MYPH[d.dataset.myphdl], fileSlug(d.dataset.myphdl) + ".jpg");
+    if (ev.target.closest("[data-myphcsv]")) {
+      const seen = new Set(), rows = [["nama", "jenis", "nama_file"]];
+      for (const it of [...items].sort((a, b) => a.t - b.t)) {
+        const k = photoKey(it); if (it.personal || it.photo || seen.has(k)) continue; seen.add(k);
+        rows.push([k, it.person ? "tokoh" : "kejadian", fileSlug(k) + ".jpg"]);
+      }
+      const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
+      dlData(url, "foto-belum-ada.csv"); setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+  });
+
   // ---- bagian Simpananku + cadangan
   const svList = $("#svlist");
   function renderSaved() {
@@ -1122,7 +1248,7 @@
           <p class="page">${esc(ageTxt)}</p>
           <div class="tags"><span class="tag cat-${esc(p.field)}"><i></i>${esc(LABEL[p.field] || p.field)}</span><span class="tag">${esc(LABEL[p.region] || p.region)}</span></div>
           ${ph && ph.artist ? `<p class="pcred">Foto: ${esc(ph.artist)}, ${esc(ph.license)}</p>` : ""}
-          <div class="pact"><button class="btn" type="button" data-goto="${born.id}">${IC("list")}Lihat di Timeline</button><button class="btn" type="button" id="pcopy">${IC("link")}<span>Salin link</span></button></div>
+          <div class="pact"><button class="btn" type="button" data-goto="${born.id}">${IC("list")}Lihat di Timeline</button><button class="btn" type="button" id="pcopy">${IC("link")}<span>Salin link</span></button><button class="btn" type="button" data-photo="${born.id}">${IC("camera")}<span>${ph ? "Ganti foto" : "Tambah foto"}</span></button></div>
         </div>
       </header>
       ${p.context ? `<section><h3>Context</h3><p class="pctx">${esc(p.context)}</p></section>` : ""}
@@ -2406,7 +2532,7 @@
   }
   const openUnit = ui => { goPane("belajar", { scroll: false }); setTimeout(() => document.getElementById("leu-" + ui)?.closest(".le-unit")?.scrollIntoView({ block: "start" }), 60); };
   window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast, nameBox, avatar, fmtWhen, yr, goPane, sfx, openUnit, openRima: id => openRima(id), reduceMotion };
-  renderSaved();
+  renderSaved(); renderMyPhotos();
   syncOrder();
   renderDaily();
   renderCollections();

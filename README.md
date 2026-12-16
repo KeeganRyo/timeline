@@ -36,7 +36,14 @@ Semua data ada di `data.js`; format lengkapnya dijelaskan di bagian atas file it
 
 ## Foto
 
-`python3 scripts/fetch_images.py` mengunduh foto berlisensi bebas dari Wikimedia Commons ke `images/` dan mencatat kreditnya di `images/manifest.js`. Untuk foto sendiri, tambahkan `photo: "images/nama-file.jpg"` di entri tokoh.
+`python3 scripts/fetch_images.py` mengunduh foto berlisensi bebas dari Wikimedia Commons ke `images/` dan mencatat kreditnya di `images/manifest.js`. Kalau foto Wikimedia tidak ada, pasang foto sendiri tanpa mengubah kode:
+
+1. Di aplikasi, buka kartu kejadian atau profil tokoh, ketuk **Foto**, lalu pilih gambar. Foto langsung tampil di perangkat itu (disimpan di browser, ikut file cadangan).
+2. Ketuk **Unduh file siap unggah**. File sudah dikecilkan dan namanya sudah benar, misalnya `sarinah-dibuka.jpg` atau `adam-smith.jpg` (slug dari nama tokoh atau judul kejadian, huruf kecil, spasi jadi tanda hubung).
+3. Unggah file itu ke folder `images/own` di GitHub (tombol **Buka halaman unggah GitHub** di dialog yang sama).
+4. Workflow `Foto sendiri` membuat ulang `images/own/index.js` dan aplikasi memakai fotonya untuk semua orang dalam beberapa menit.
+
+Daftar tokoh dan kejadian yang belum punya foto, lengkap dengan nama file yang diharapkan, bisa diunduh sebagai CSV dari bagian **Saved**. Urutan prioritas foto: foto di perangkat, `photo:` di `data.js`, file di `images/own`, lalu Wikimedia. Kalau mengunggah dari komputer sendiri, jalankan `node scripts/build_own_images.mjs` sebelum commit.
 
 ## Sinkron dari Notion
 

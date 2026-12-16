@@ -1,0 +1,41 @@
+name: Foto sendiri
+
+# Setiap ada foto baru di images/own (misalnya diunggah lewat GitHub web),
+# daftar images/own/index.js dibuat ulang supaya aplikasi langsung memakainya.
+on:
+  push:
+    paths:
+      - "images/own/**"
+      - "!images/own/index.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: own-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Buat daftar foto
+        run: node scripts/build_own_images.mjs
+      - name: Simpan kalau ada perubahan
+        run: |
+          if git diff --quiet -- images/own/index.js; then echo "Tidak ada perubahan"; exit 0; fi
+          git config user.name "own-images"
+          git config user.email "own-images@users.noreply.github.com"
+          git add images/own/index.js
+          git commit -m "Perbarui daftar foto sendiri"
+          git push
+          # commit dari GITHUB_TOKEN tidak memicu build Pages, jadi minta build manual
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Build Pages tidak bisa dipicu, akan ikut push berikutnya"
+        env:
+          GH_TOKEN: ${{ github.token }}

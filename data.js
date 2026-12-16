@@ -9179,6 +9179,7 @@ window.TIMELINE = {
   families: [
     {
       name: "Soeharto Family (Cendana)",
+      role: {"era": "1967–1998", "base": "Jakarta (Jalan Cendana)", "sector": "Jalan tol, media, pelayaran, mobil, properti", "summary": "Keluarga presiden terlama Indonesia. Selama Orde Baru, anak-anak Soeharto mendapat proyek dan izin besar: jalan tol (Tutut), media dan telekomunikasi lewat Bimantara (Bambang), pelayaran dan mobil nasional Timor (Tommy).", "how": ["Izin dan proyek negara: izin TV swasta pertama (RCTI) jatuh ke perusahaan yang terkait keluarga Cendana.", "Fasilitas khusus: mobil Timor mendapat pembebasan pajak, sampai digugat Jepang dan Amerika ke WTO.", "Yayasan yang diketuai Soeharto memiliki bank, misalnya Bank Duta, dan saham di banyak perusahaan."], "end": "Krisis 1998 dan tuntutan IMF membongkar monopoli keluarga dan kroni. Soeharto lengser 21 Mei 1998; Timor bubar, Bimantara kini menjadi bagian MNC.", "lesson": "Bisnis yang tumbuh dari kedekatan dengan kekuasaan ikut goyah saat kekuasaan itu jatuh. Keunggulan dari izin bukanlah keunggulan bersaing."},
       tree: { ref: "Soeharto", spouse: { name: "Tien Soeharto", years: "1923–1996", info: "Siti Hartinah" },
         children: [
           { name: "Siti Hardijanti Rukmana", info: "Tutut; Citra Lamtoro Gung, jalan tol; Menteri Sosial 1998", spouse: { name: "Indra Rukmana", info: "almarhum" }, children: [ { name: "Dandy Rukmana", years: "l. 1973" }, { name: "Danty Rukmana", years: "l. 1975" }, { name: "Danny Rukmana", years: "l. 1978" }, { name: "Danvy Sekartaji Rukmana" } ] },
@@ -9195,6 +9196,7 @@ window.TIMELINE = {
     },
     {
       name: "Djojohadikusumo Family",
+      role: {"era": "1950-an–kini", "base": "Jakarta", "sector": "Kebijakan ekonomi, lalu energi dan sumber daya alam", "summary": "Sumitro Djojohadikusumo adalah ekonom perintis FE UI dan menteri di era Sukarno dan Soeharto. Anak-anaknya memilih jalan berbeda: Prabowo ke militer dan politik hingga menjadi presiden (2024), Hashim ke bisnis energi lewat Arsari Group.", "how": ["Modal awal keluarga ini adalah ilmu dan jaringan: Sumitro mendidik ekonom Orde Baru seperti Widjojo Nitisastro.", "Hashim membangun bisnis energi dan tambang, sebagian di luar negeri.", "Bisnis dan politik berjalan beriringan: Hashim menjadi penyandang dana utama Partai Gerindra sejak 2008."], "end": "Masih berjalan. Sejak Oktober 2024 keluarga ini memegang kursi presiden.", "lesson": "Pengaruh bisa diwariskan lewat pendidikan dan jaringan, bukan hanya harta. Tapi kedekatan bisnis dengan kekuasaan selalu mengundang pertanyaan soal konflik kepentingan."},
       tree: { ref: "Sumitro Djojohadikusumo", info: "Ekonom, menteri di era Sukarno dan Soeharto", spouse: { name: "Dora Marie Sigar" },
         children: [
           { name: "Biantiningsih Djiwandono", info: "Bianti", spouse: { name: "J. Soedradjad Djiwandono", info: "Gubernur BI 1993–1998" } },
@@ -9208,6 +9210,7 @@ window.TIMELINE = {
     },
     {
       name: "Hartono Family (Djarum)",
+      role: {"era": "1951–kini", "base": "Kudus, lalu Jakarta", "sector": "Kretek, perbankan, properti, digital", "summary": "Oei Wie Gwan mendirikan Djarum di Kudus tahun 1951. Setelah pabriknya terbakar dan ia wafat (1963), anaknya Budi dan Michael Hartono membangun ulang Djarum, lalu tahun 2002 membeli BCA, yang menjadi mesin kekayaan utama keluarga terkaya Indonesia.", "how": ["Arus kas besar dari kretek dipakai untuk masuk bisnis lain: elektronik (Polytron), properti (Grand Indonesia), digital (Blibli, GDP Venture).", "Membeli aset bagus saat negara harus menjual: BCA dibeli lewat tender BPPN setelah krisis 1998.", "Bertahan lama dengan memegang bisnis yang kuat, bukan sering jual-beli."], "end": "Masih berjalan. Michael Hartono wafat Maret 2026, dan ahli warisnya menerima saham Dwimuria, induk pemegang saham pengendali BCA.", "lesson": "Krisis adalah saat aset bagus dijual murah. Yang punya uang tunai dan kesabaran, seperti Hartono pada 2002, menikmati hasilnya selama puluhan tahun."},
       tree: { name: "Oei Wie Gwan", years: "w. 1963", info: "Pendiri Djarum di Kudus, 1951; sebelumnya usaha mercon Cap Leo di Rembang", spouse: { name: "Goei Tjoe Nio" },
         children: [ { ref: "Michael Hartono", spouse: { name: "Ikawati Budiarto" }, info: "empat anak; masing-masing mewarisi 49% saham Dwimuria (pengendali BCA) dibagi rata, sekitar 2,9 miliar dolar AS (2026)" }, { ref: "Budi Hartono", spouse: { name: "Widowati Hartono", info: "Giok Hartono" },
           children: [ { name: "Victor Rachmat Hartono", info: "putra sulung; CEO PT Djarum sejak 2026, Presdir Djarum Foundation" }, { name: "Martin Basuki Hartono", info: "investasi digital, GDP Venture" }, { name: "Armand Wahyudi Hartono", info: "Wakil Presiden Direktur BCA" } ] } ] },
@@ -9224,6 +9227,7 @@ window.TIMELINE = {
     },
     {
       name: "Salim Family",
+      role: {"era": "1950-an–kini", "base": "Kudus, Jakarta, Hong Kong", "sector": "Pangan, semen, ritel, perbankan (dulu)", "summary": "Sudono Salim (Liem Sioe Liong) merantau dari Fujian ke Kudus sekitar 1938 dan dekat dengan Soeharto sejak masa revolusi. Di era Orde Baru Salim Group menjadi konglomerat terbesar: Bogasari, Indocement, Indofood, dan BCA.", "how": ["Hak istimewa dari pemerintah: monopoli penggilingan gandum Bogasari (1971).", "Membangun industri yang dibutuhkan pembangunan, seperti semen Indocement, lalu merek konsumen seperti Indomie.", "Menyebar aset ke luar negeri lewat First Pacific di Hong Kong (1981), yang menyelamatkan grup saat krisis."], "end": "Krisis 1998 memukul keras: rumah Liem dibakar, BCA diambil alih negara, dan banyak aset diserahkan untuk utang BLBI. Anthony Salim membangun ulang lewat Indofood dan First Pacific.", "lesson": "Diversifikasi ke luar negeri adalah asuransi terhadap risiko politik di dalam negeri. Tanpa First Pacific, Salim mungkin tidak bangkit lagi."},
       tree: { ref: "Sudono Salim", info: "anak kedua dari tiga bersaudara: kakak Liem Sioe Hie (lebih dulu merantau ke Kudus), adik Liem Sioe Kong", spouse: { name: "Lie Las Nio", info: "Lilani, putri pedagang cengkih" }, children: [ { name: "Albert Halim", years: "l. 1945", info: "Liem Sien Pin; keluar dari Grup Salim tahun 1980-an" }, { name: "Andree Halim", info: "keluar dari Grup Salim tahun 1998" },
         { ref: "Anthony Salim", spouse: { name: "Siti Margareth Jusuf" }, children: [ { name: "Axton Salim", years: "l. 1979", info: "putra sulung; direksi Indofood" }, { name: "Astrid Salim", years: "l. 1983" }, { name: "Alston Salim", years: "l. 1987" } ] },
         { name: "Mira Salim", years: "l. 1951", spouse: { name: "Franciscus Welirang", info: "direktur Indofood" } } ] },
@@ -9239,6 +9243,7 @@ window.TIMELINE = {
     },
     {
       name: "Sampoerna Family",
+      role: {"era": "1913–kini", "base": "Surabaya", "sector": "Kretek, lalu investasi", "summary": "Liem Seeng Tee mendirikan HM Sampoerna di Surabaya tahun 1913. Cucunya, Putera Sampoerna, memodernisasi perusahaan lalu menjualnya ke Philip Morris tahun 2005, salah satu akuisisi terbesar di Indonesia saat itu.", "how": ["Tiga generasi membesarkan satu merek kretek.", "Kemitraan di luar rokok: Sampoerna ikut mendirikan Alfa bersama Djoko Susanto (1989).", "Menjual di harga tinggi saat melihat bisnis rokok akan makin diatur, lalu memutar uangnya ke perkebunan, bank, dan pendidikan."], "end": "Masih berjalan sebagai Sampoerna Strategic, tanpa bisnis rokok.", "lesson": "Tahu kapan menjual sama pentingnya dengan tahu kapan membeli. Putera menjual di puncak, sebelum risiko aturan datang."},
       tree: { name: "Liem Seeng Tee", years: "w. 1956", info: "Pendiri HM Sampoerna, Surabaya 1913", spouse: { name: "Siem Tjiang Nio" },
         children: [ { name: "Liem Swie Hwa" },
           { name: "Aga Sampoerna", info: "Liem Swie Ling", children: [ { ref: "Putera Sampoerna", spouse: { name: "Katie Sampoerna", info: "Kathleen Chow Liem" }, info: "empat anak", children: [
@@ -9252,6 +9257,7 @@ window.TIMELINE = {
     },
     {
       name: "Widjaja Family (Sinar Mas)",
+      role: {"era": "Abad ke-20–kini", "base": "Makassar, lalu Jakarta", "sector": "Kertas, sawit, properti, keuangan, telekomunikasi", "summary": "Eka Tjipta Widjaja datang dari Fujian ke Makassar sebagai anak pedagang miskin, mulai dari berjualan biskuit keliling dan dagang kopra. Sinar Mas tumbuh menjadi raksasa kertas, sawit, properti, dan keuangan.", "how": ["Masuk komoditas yang dibutuhkan dunia: kopra, minyak goreng, sawit, pulp dan kertas.", "Membangun pabrik raksasa dengan utang dolar besar di tahun 1990-an.", "Membagi bisnis ke banyak anak dan cucu: Sinar Mas Land, Golden Agri, Asia Pulp & Paper, Smartfren."], "end": "Masih berjalan. Krisis 1998 membuat Asia Pulp & Paper gagal bayar sekitar 14 miliar dolar (2001), tapi grup bertahan dan direstrukturisasi.", "lesson": "Utang dolar untuk bisnis berpendapatan besar bisa mempercepat pertumbuhan, tapi saat kurs ambruk, utang itu bisa menenggelamkan perusahaan sebesar apa pun."},
       tree: { ref: "Eka Tjipta Widjaja", spouse: { name: "Trinidewi Lasuki", years: "w. 2017", info: "delapan anak, 26 cucu" }, info: "istri kedua Mellie Pirieh (w. 2009) memberinya tujuh anak: Nanny, Lanny, Jimmy, Fenny, Inneke, Meilay, Jetty; ada pula anak dari hubungan lain (mis. Freddy). Jumlah total anak berbeda antar sumber (15 hingga 40-an)", children: [
         { name: "Teguh Ganda Widjaja", info: "Oei Tjie Goan; putra sulung, pernah memimpin Asia Pulp & Paper" }, { name: "Oei Hong Leong", info: "investor di Singapura" }, { name: "Indra Widjaja", info: "Oei Pheng Lian; keuangan", children: [ { name: "Fuganto Widjaja", info: "CEO Golden Energy and Resources; pendiri air Pristine" } ] },
         { name: "Muktar Widjaja", info: "Oei Siong Lian; properti", children: [ { name: "Margaretha Natalia Widjaja" }, { name: "Marcellyna Junita Widjaja" }, { name: "Michael Widjaja", info: "anak ketiga; CEO Sinar Mas Land" } ] }, { name: "Franky Oesman Widjaja", info: "agribisnis, memimpin Golden Agri sejak 1996; dua istri, 15 anak (Bisnis.com)" }, { name: "Sukmawati Widjaja" }, { name: "Freddy Widjaja", info: "dari istri lain (Lidia Herawaty Rusli); menggugat warisan 2020" } ] },
@@ -9267,6 +9273,7 @@ window.TIMELINE = {
     },
     {
       name: "Wonowidjojo Family (Gudang Garam)",
+      role: {"era": "1958–kini", "base": "Kediri", "sector": "Kretek, lalu infrastruktur", "summary": "Surya Wonowidjojo belajar membuat kretek di pabrik Cap 93 milik pamannya, lalu mendirikan Gudang Garam di Kediri tahun 1958. Di tangan anak-anaknya, Rachman Halim lalu Susilo Wonowidjojo, Gudang Garam menjadi produsen kretek terbesar.", "how": ["Keluar dari pabrik keluarga dan bersaing langsung di pasar kretek Jawa Timur yang ketat.", "Fokus pada satu bisnis inti selama puluhan tahun.", "Mencari bisnis baru saat rokok makin dibatasi cukai: Bandara Dhoho Kediri mulai beroperasi 2024."], "end": "Masih berjalan, dipimpin generasi kedua.", "lesson": "Bisnis yang bergantung pada satu produk yang makin diatur harus mencari sumber pendapatan baru sebelum terlambat."},
       tree: { ref: "Surya Wonowidjojo", info: "belajar usaha kretek di pabrik Cap 93 milik pamannya, Tjoa Kok Tjiang, di Kediri; keluar 1956", spouse: { name: "Tan Siok Tjien", years: "w. 2020" }, children: [ { ref: "Rachman Halim", spouse: { name: "Feni Olivia" } }, { ref: "Susilo Wonowidjojo", spouse: { name: "Melinda Setyo" }, children: [ { name: "Indra Wonowidjojo" } ] },
         { name: "Sumarto Wonowidjojo" }, { name: "Sigid Sumargo Wonowidjojo" }, { name: "Juni Setiawati Wonowidjojo", info: "Presiden Komisaris Gudang Garam" }, { name: "Wurniati Wonowidjojo" } ] },
       biz: { group: "Gudang Garam Group", companies: [
@@ -9275,6 +9282,7 @@ window.TIMELINE = {
     },
     {
       name: "Riady Family (Lippo)",
+      role: {"era": "1970-an–kini", "base": "Malang, lalu Jakarta", "sector": "Bank, properti, rumah sakit, ritel, pendidikan", "summary": "Mochtar Riady, anak imigran Fujian dari Malang, menjadi bankir legendaris: membesarkan BCA milik Salim selama 16 tahun sambil membangun bank sendiri, lalu Lippo Group. Putranya, James Riady, membawa Lippo ke properti, rumah sakit Siloam, ritel, dan pendidikan.", "how": ["Belajar dan membesarkan bank orang lain dulu, lalu membangun milik sendiri saat Pakto 88 membuka izin bank.", "Membangun kota mandiri (Lippo Village) lengkap dengan mal, sekolah, dan rumah sakit.", "Masuk ritel dan kesehatan: Matahari, Hypermart, Siloam."], "end": "Masih berjalan. Lippo Bank dilebur ke CIMB Niaga (2008); proyek Meikarta tersandung kasus suap perizinan (2018).", "lesson": "Keahlian yang dibangun di perusahaan orang lain bisa menjadi modal terbesar. Tapi proyek raksasa yang dijual sebelum izinnya lengkap mengundang masalah."},
       tree: { name: "Liapi", years: "1887–1959", info: "Li A Pi, pedagang batik asal Fujian", spouse: { name: "Sibelau", years: "1889–1937" }, children: [ { ref: "Mochtar Riady", spouse: { name: "Suryawati Lidya" }, info: "enam anak", children: [ { ref: "James Riady", spouse: { name: "Aileen Hambali", info: "menikah 1982" }, children: [ { name: "John Riady", info: "putra tertua; CEO Lippo Karawaci", spouse: { name: "Chew Xuan Wei", info: "menikah 2015; empat anak" } }, { name: "Stephanie Riady" }, { name: "Caroline Riady", info: "memimpin Siloam Hospitals" }, { name: "Henry Riady", info: "BeritaSatu, First Media", spouse: { name: "Alexandra Yasa", info: "keponakan bos Orang Tua Group" } } ] }, { name: "Andrew Riady" }, { name: "Liliane Riady" }, { name: "Stephen Riady", info: "Executive Chairman OUE Singapura", spouse: { name: "Shincee Leonardi" }, children: [ { name: "Brian Riady" }, { name: "Jennifer Riady" }, { name: "Jessica Riady" } ] }, { name: "Minny Riady" },
         { name: "Rosy Riady", info: "putri sulung; menikah 23 Maret 1974", spouse: { ref: "Dato Sri Tahir" } } ] } ] },
       biz: { group: "Lippo Group", companies: [
@@ -9292,6 +9300,7 @@ window.TIMELINE = {
     },
     {
       name: "Tahir Family (Mayapada)",
+      role: {"era": "1989–kini", "base": "Surabaya, lalu Jakarta", "sector": "Bank, rumah sakit, filantropi", "summary": "Tahir, anak pengusaha becak di Surabaya, menikah dengan Rosy Riady, putri Mochtar Riady. Tahun 1989 ia mendirikan Bank Mayapada, yang berkembang menjadi grup bank, rumah sakit, properti, dan media.", "how": ["Memanfaatkan deregulasi Pakto 88 untuk mendirikan bank.", "Memperluas ke rumah sakit (Mayapada Hospital).", "Membangun nama lewat filantropi besar (Tahir Foundation)."], "end": "Masih berjalan.", "lesson": "Perubahan aturan membuka pintu bagi pendatang baru. Pakto 88 melahirkan puluhan bank, dan yang bertahan adalah yang dikelola hati-hati."},
       tree: { ref: "Dato Sri Tahir", info: "4 anak, 12 cucu (2025)", spouse: { name: "Rosy Riady", info: "putri sulung Mochtar Riady; menikah 1974" }, children: [ { name: "Grace Tahir", info: "direktur Mayapada Hospital" }, { name: "Jane Tahir" }, { name: "Victoria Tahir" }, { name: "Jonathan Tahir", info: "CEO Mayapada Group; lulusan NUS, berbasis di Singapura" } ] },
       biz: { group: "Mayapada Group", companies: [
         { pt: "PT Bank Mayapada Internasional Tbk", code: "MAYA", info: "bank" },
@@ -9300,6 +9309,7 @@ window.TIMELINE = {
     },
     {
       name: "Soeryadjaya Family (Astra)",
+      role: {"era": "1957–kini", "base": "Jakarta", "sector": "Otomotif (dulu), lalu investasi dan batu bara", "summary": "William Soeryadjaya, yatim piatu dari Majalengka, mendirikan Astra tahun 1957 bersama adiknya. Astra tumbuh menjadi grup otomotif terbesar lewat keagenan Toyota dan Honda, sampai Bank Summa milik putranya, Edward, terlilit kredit macet.", "how": ["Keagenan merek asing yang tepat di saat pasar mobil dan motor Indonesia baru tumbuh.", "Membesarkan profesional, seperti TP Rachmat, yang kelak mendirikan grup sendiri.", "Generasi berikutnya bangkit lewat investasi: Edwin mendirikan Saratoga (1998) dan ikut membesarkan Adaro."], "end": "Keluarga kehilangan Astra tahun 1992 karena menjual saham untuk menanggung utang Bank Summa; Astra kini dikendalikan Jardine. Edwin membangun kembali kekayaan lewat Saratoga dan Adaro.", "lesson": "Satu bisnis yang bermasalah bisa menyeret seluruh grup kalau pemiliknya memberi jaminan pribadi. William memilih membayar utang anaknya dan kehilangan Astra."},
       tree: { ref: "William Soeryadjaya", spouse: { name: "Lily Anwar" }, children: [
         { name: "Edward Soeryadjaya", info: "putra sulung; pemilik Bank Summa", spouse: { name: "Atilah Soeryadjaya", info: "menikah 1998; sutradara teater, pernikahan keduanya" } }, { ref: "Edwin Soeryadjaya", spouse: { name: "Julie Hendarto", info: "menikah 1985" }, children: [ { name: "Michael Soeryadjaya", years: "l. 1986", info: "Saratoga, direksi Adaro" }, { name: "Marissa Lily Soeryadjaya" }, { name: "Michele Julianne Soeryadjaya", info: "William & Lily Foundation" } ] }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] },
       biz: { group: "Astra lalu Saratoga", companies: [
@@ -9309,6 +9319,7 @@ window.TIMELINE = {
     },
     {
       name: "Bakrie Family",
+      role: {"era": "1942–kini", "base": "Lampung, lalu Jakarta", "sector": "Hasil bumi, batu bara, energi, media", "summary": "Achmad Bakrie mulai berdagang kopi, lada, dan karet di Telukbetung, Lampung, tahun 1942. Putranya, Aburizal, membesarkan grup lewat batu bara, telekomunikasi, dan media, sekaligus menjadi menteri dan ketua Golkar.", "how": ["Mengisi celah dagang yang ditinggalkan perusahaan Belanda di masa revolusi.", "Membeli tambang besar saat harga batu bara mulai naik: Kaltim Prima Coal (2003).", "Mencari modal internasional, termasuk kongsi Bumi plc dengan Nathaniel Rothschild (2010)."], "end": "Masih berjalan, tapi terbebani utang. Kongsi dengan Rothschild berakhir dengan pertikaian (2013), dan nama grup lekat dengan lumpur Lapindo (2006).", "lesson": "Ekspansi yang dibiayai utang terasa hebat saat harga komoditas naik, tapi berat saat harga turun."},
       tree: { ref: "Achmad Bakrie", spouse: { name: "Roosniah Nasution", info: "menikah 1945" }, children: [
         { ref: "Aburizal Bakrie", spouse: { name: "Tatty Murnitriati" }, children: [ { name: "Anindya Bakrie", info: "cucu tertua; Ketua Umum Kadin, pemimpin Bakrie Group", spouse: { name: "Firdani Saugi" }, children: [ { name: "Alisha Anastasia Bakrie" }, { name: "Azra Fadilla Bakrie" }, { name: "Akila Abunindya Bakrie" } ] }, { name: "Anindhita Anestya Bakrie" }, { name: "Ardi Bakrie", info: "Anindra Ardiansyah; Wapresdir Bakrie & Brothers", spouse: { name: "Nia Ramadhani", info: "aktris; menikah 2010, tiga anak" } } ] },
         { name: "Roosniah Odi Bakrie" }, { name: "Nirwan Dermawan Bakrie", info: "co-chairman Bakrie Group", children: [ { name: "Adika Nuraga Bakrie", info: "Aga" }, { name: "Adhika Andrayudha Bakrie" } ] }, { name: "Indra Usmansyah Bakrie", info: "co-chairman Bakrie Group" } ] },
@@ -9322,6 +9333,7 @@ window.TIMELINE = {
     },
     {
       name: "Ciputra Family",
+      role: {"era": "1961–kini", "base": "Jakarta, Surabaya", "sector": "Properti dan kota baru", "summary": "Ciputra, arsitek lulusan ITB dari Parigi, Sulawesi Tengah, membangun Ancol lewat Pembangunan Jaya (1961) dan Pondok Indah lewat Metropolitan Development, lalu mendirikan Ciputra Development (1981) bersama keluarganya.", "how": ["Bermitra dengan pemerintah daerah: Jaya adalah kongsi dengan Pemprov DKI.", "Membangun kota, bukan sekadar rumah: Ancol, Pondok Indah, CitraLand, Ciputra World.", "Mengajarkan kewirausahaan lewat Universitas Ciputra."], "end": "Masih berjalan, dipimpin anak dan menantu setelah Ciputra wafat tahun 2019.", "lesson": "Satu orang bisa membangun tiga grup sekaligus kalau ia membawa keahlian yang dibutuhkan semua mitra: dalam kasus Ciputra, merancang kota."},
       tree: { ref: "Ciputra", info: "saat wafat (2019) meninggalkan 4 anak, 4 menantu, 10 cucu, 4 cucu menantu, 7 cicit", spouse: { name: "Dian Sumeler" }, children: [ { name: "Rina Ciputra Sastrawinata", info: "putri sulung", spouse: { name: "Budiarsa Sastrawinata", info: "CEO Ciputra Development" }, children: [ { name: "Anindya Ciputra Sastrawinata" }, { name: "Lalitya Ciputra Sastrawinata" }, { name: "Nararya Ciputra Sastrawinata", info: "generasi ketiga paling aktif" }, { name: "Aditya Ciputra Sastrawinata" } ] }, { name: "Junita Ciputra", spouse: { name: "Harun Hajadi" }, children: [ { name: "Cipta Ciputra Harun", info: "putra sulung; aktif di Ciputra Group" }, { name: "Pitra Ciputra Harun" }, { name: "Tri Ciputra Harun" } ] }, { name: "Candra Ciputra", info: "Presiden Direktur Ciputra Development", spouse: { name: "Sandra Hendharto", info: "komisaris CTRA" }, children: [ { name: "Isabella Alexandra Ciputra" }, { name: "William Hendharto Ciputra" } ] }, { name: "Cakra Ciputra" } ] },
       biz: { group: "Ciputra Group, Jaya, Metropolitan", companies: [
         { pt: "PT Ciputra Development Tbk", code: "CTRA", info: "properti", products: ["CitraLand", "CitraRaya", "Ciputra World Jakarta", "Ciputra World Surabaya", "Ciputra Hospital"] },
@@ -9331,6 +9343,7 @@ window.TIMELINE = {
     },
     {
       name: "Thohir Family",
+      role: {"era": "Akhir abad ke-20–kini", "base": "Jakarta", "sector": "Batu bara, mineral, media", "summary": "Teddy Thohir adalah mitra lama Astra. Putranya, Garibaldi (Boy) Thohir, memimpin Adaro Energy, yang IPO-nya tahun 2008 disebut terbesar di bursa Indonesia saat itu. Adiknya, Erick, membangun Mahaka Media dan sempat memiliki Inter Milan.", "how": ["Membeli tambang batu bara bersama konsorsium, lalu melantaikannya di bursa saat harga sedang tinggi.", "Jaringan dari Astra: Adaro dimiliki konsorsium yang termasuk Edwin Soeryadjaya.", "Diversifikasi ke media dan olahraga."], "end": "Masih berjalan. Adaro berganti nama menjadi AlamTri Resources, dan bisnis batu bara termalnya dipisah tahun 2024.", "lesson": "Waktu masuk bursa itu penting: Adaro IPO tepat sebelum krisis global 2008, saat harga batu bara di puncak."},
       tree: { name: "Teddy Thohir", years: "w. 2016", info: "pengusaha, mitra Astra", spouse: { name: "Edna Thohir" }, children: [ { name: "Rika Thohir", years: "l. 1961", info: "Hireka Vitaya" }, { ref: "Garibaldi Thohir", spouse: { name: "Alinda Thohir" }, children: [ { name: "Gabriella Aliifa Thohir" }, { name: "Giovanna Aanisa Thohir" }, { name: "Gamma Abdurrahman Thohir" } ] }, { name: "Erick Thohir", info: "pengusaha dan politikus", spouse: { name: "Elizabeth Tjandra", info: "menikah 1998" }, children: [ { name: "Mahendra Agakhan Thohir", info: "anak sulung" }, { name: "Mahatma Arfala Thohir" }, { name: "Makayla Amadia Thohir" }, { name: "Magisha Afryea Thohir" } ] } ] },
       biz: { group: "Adaro dan Mahaka", companies: [
         { pt: "PT AlamTri Resources Indonesia Tbk", code: "ADRO", info: "dulu Adaro Energy; mineral dan energi" },
@@ -9340,6 +9353,7 @@ window.TIMELINE = {
     },
     {
       name: "Pangestu Family (Barito)",
+      role: {"era": "1979–kini", "base": "Kalimantan Barat, lalu Jakarta", "sector": "Kayu, petrokimia, energi terbarukan", "summary": "Prajogo Pangestu, anak penyadap karet dari Sambas yang sempat menjadi sopir angkot, belajar bisnis kayu sebagai karyawan Djajanti Group, lalu mendirikan Barito Pacific (1979). Barito beralih ke petrokimia lewat Chandra Asri dan panas bumi lewat Barito Renewables.", "how": ["Belajar di perusahaan orang lain sebelum mendirikan sendiri.", "Berpindah sektor saat zamannya berubah: dari kayu ke petrokimia, lalu energi terbarukan.", "Melantaikan anak usaha di bursa; saham BREN naik berkali lipat setelah IPO (2023)."], "end": "Masih berjalan. November 2023 Prajogo menjadi orang terkaya Indonesia, menggeser keluarga Hartono.", "lesson": "Bisnis yang bergantung pada sumber daya yang habis (hutan) harus bertransformasi. Barito bertahan karena berpindah sektor."},
       tree: { ref: "Prajogo Pangestu", spouse: { name: "Herlina Tjandinegara" }, children: [ { name: "Agus Salim Pangestu", info: "putra sulung; Presdir Barito Pacific sejak 2013" }, { name: "Nancy Pangestu Tabardel", info: "family office dan Green Era, Singapura" }, { name: "Baritono Pangestu", info: "Wapresdir Chandra Asri" } ] },
       biz: { group: "Barito Pacific", companies: [
         { pt: "PT Barito Pacific Tbk", code: "BRPT", info: "induk; berawal dari kayu, 1979" },
@@ -9350,6 +9364,7 @@ window.TIMELINE = {
     },
     {
       name: "Tanoto Family (RGE)",
+      role: {"era": "1973–kini", "base": "Medan, lalu Singapura", "sector": "Pulp dan kertas, sawit, serat", "summary": "Sukanto Tanoto, anak imigran Fujian di Medan yang putus sekolah, mendirikan Raja Garuda Mas tahun 1973. Grup ini menjadi Royal Golden Eagle: APRIL (pulp), Asian Agri (sawit), Apical, Bracell, dan Sateri.", "how": ["Membangun di atas konsesi hutan yang dibagikan Orde Baru.", "Mengolah bahan mentah menjadi produk bernilai lebih: kayu menjadi pulp, kertas, dan serat viscose.", "Ekspansi ke luar negeri, termasuk Bracell di Brasil."], "end": "Masih berjalan. Asian Agri tersangkut perkara penggelapan pajak terbesar di Indonesia saat itu (2012).", "lesson": "Konsesi sumber daya alam memberi start cepat, tapi juga sorotan soal lingkungan, pajak, dan tata kelola."},
       tree: { ref: "Sukanto Tanoto", spouse: { name: "Tinah Bingei Tanoto" }, children: [ { name: "Imelda Tanoto", info: "putri sulung; MD RGE dan Pacific Eagle Asset Management" }, { name: "Andre Tanoto", info: "anak tertua; usaha makanan-minuman sendiri; penasihat Tanoto Foundation, private equity" }, { name: "Belinda Tanoto", info: "MD RGE" }, { name: "Anderson Tanoto", info: "MD RGE, disebut calon penerus" } ] },
       biz: { group: "Royal Golden Eagle (dulu Raja Garuda Mas)", companies: [
         { pt: "APRIL / PT Riau Andalan Pulp and Paper", info: "pulp dan kertas", products: ["PaperOne"] },
@@ -9362,6 +9377,7 @@ window.TIMELINE = {
     },
     {
       name: "Tanoesoedibjo Family (MNC)",
+      role: {"era": "1989–kini", "base": "Surabaya, lalu Jakarta", "sector": "Pasar modal, media, keuangan", "summary": "Hary Tanoesoedibjo, anak pengusaha Surabaya yang belajar keuangan di Kanada, membangun Bhakti Investama dari perusahaan efek menjadi MNC Group: RCTI, MNCTV, GTV, iNews, keuangan, dan properti.", "how": ["Membeli perusahaan lewat pasar modal, termasuk aset media yang dulu milik Bimantara.", "Menggabungkan stasiun TV dalam satu grup.", "Memakai media sebagai panggung politik lewat Partai Perindo (2015)."], "end": "Masih berjalan.", "lesson": "Keahlian keuangan bisa dipakai untuk mengumpulkan aset yang dijual pemilik lama, terutama setelah krisis."},
       tree: { name: "Ahmad Tanoesoedibjo", info: "pengusaha, Surabaya", spouse: { name: "Liliek Yohana" }, children: [ { ref: "Hary Tanoesoedibjo", spouse: { name: "Liliana Tanaja", info: "menikah 1986" }, children: [ { name: "Angela Tanoesoedibjo", years: "l. 1987", info: "Ketua Umum Perindo", spouse: { name: "Michael Dharmajaya", info: "direktur MNC Land; menikah 2012" } }, { name: "Valencia Tanoesoedibjo", spouse: { name: "Kevin Sanjaya Sukamuljo", info: "atlet bulu tangkis" } }, { name: "Jessica Tanoesoedibjo" }, { name: "Clarissa Tanoesoedibjo" }, { name: "Warren Haryputra Tanoesoedibjo", info: "putra satu-satunya" } ] } ] },
       biz: { group: "MNC Group", companies: [
         { pt: "PT MNC Asia Holding Tbk", code: "BHIT", info: "induk, dulu Bhakti Investama" },
@@ -9372,6 +9388,7 @@ window.TIMELINE = {
     },
     {
       name: "Tanjung Family (CT Corp)",
+      role: {"era": "1987–kini", "base": "Jakarta", "sector": "Bank, media, ritel, hiburan", "summary": "Chairul Tanjung, anak wartawan di Jakarta, mulai berjualan buku dan fotokopi saat kuliah kedokteran gigi. Para Group (1987) menjadi CT Corp: Bank Mega, Trans TV, detik.com, CNN Indonesia, Transmart, dan Trans Studio.", "how": ["Membeli bank (Bank Mega) sebagai pusat keuangan grup.", "Masuk media saat Reformasi membuka izin siaran (Trans TV, 2001).", "Mengambil alih perusahaan asing yang kesulitan: Carrefour Indonesia (2012) menjadi Transmart."], "end": "Masih berjalan.", "lesson": "Membangun ekosistem: bank membiayai, media mempromosikan, ritel dan taman hiburan menjual ke penonton yang sama."},
       tree: { name: "A.G. Tanjung", spouse: { name: "Halimah" }, children: [
         { ref: "Chairul Tanjung", spouse: { name: "Anita Ratnasari Tanjung" }, children: [ { name: "Putri Indahsari Tanjung", info: "CEO Creativepreneur", spouse: { name: "Guinandra Jatikusumo", info: "menikah 20 Maret 2022" } }, { name: "Rahmat Dwiputra Tanjung" } ] } ] },
       biz: { group: "CT Corp (dulu Para Group)", companies: [
@@ -9383,6 +9400,7 @@ window.TIMELINE = {
     },
     {
       name: "Panigoro Family (Medco)",
+      role: {"era": "1980–kini", "base": "Bandung, lalu Jakarta", "sector": "Minyak dan gas, tambang, listrik", "summary": "Arifin Panigoro, insinyur listrik ITB, mendirikan Medco tahun 1980 saat minyak Indonesia dikuasai kontraktor asing dan Pertamina. Medco menjadi perusahaan migas swasta nasional terbesar, lalu masuk tembaga dan emas lewat Amman Mineral.", "how": ["Mulai dari jasa pengeboran, lalu memiliki ladang minyak sendiri.", "Membeli aset besar milik asing: tambang Batu Hijau lewat Amman Mineral.", "Masuk listrik, termasuk panas bumi."], "end": "Masih berjalan; Arifin wafat 2022, dan adiknya, Hilmi, memimpin Medco sejak 2015.", "lesson": "Pengusaha lokal bisa masuk sektor yang dikuasai asing kalau punya keahlian teknis, bukan hanya izin."},
       tree: { name: "Jusuf Panigoro", spouse: { name: "Soehanna" }, info: "11 anak", children: [
         { ref: "Arifin Panigoro", spouse: { name: "Raisis Kartiwa" }, children: [ { name: "Maera Panigoro" }, { name: "Yaser Raimi Panigoro" } ] }, { name: "Dedi Sjahrir Panigoro" }, { name: "Yani Yuhani Panigoro" },
         { name: "Hilmi Panigoro", years: "l. 4 Apr 1955", info: "lahir di Bandung; Presiden Direktur Medco sejak 2015" } ] },
@@ -9393,6 +9411,7 @@ window.TIMELINE = {
     },
     {
       name: "Djoko Susanto Family (Alfamart)",
+      role: {"era": "1989–kini", "base": "Jakarta", "sector": "Ritel minimarket", "summary": "Djoko Susanto hanya sekolah sampai kelas 1 SD dan menjaga kios keluarga di Pasar Arjuna. Kemitraannya dengan Sampoerna melahirkan Alfa Toko Gudang Rabat (1989), yang berkembang menjadi Alfamart.", "how": ["Belajar distribusi sebagai mitra dagang Sampoerna.", "Beralih dari gudang rabat ke minimarket setelah krisis 1998 (1999).", "Membuka gerai dalam jumlah besar dan cepat di seluruh Indonesia."], "end": "Masih berjalan. Kemitraan dengan Sampoerna berakhir 2005, saat sahamnya ikut dijual ke Philip Morris.", "lesson": "Di ritel, skala adalah keunggulan: makin banyak gerai, makin murah ongkos per barang dan makin kuat posisi tawar ke pemasok."},
       tree: { ref: "Djoko Susanto", spouse: { name: "Tan Lie Tjen", info: "Liliana Tanuwijaya" }, children: [ { name: "Hanto Djoko Susanto" }, { name: "Rita Djoko Susanto" }, { name: "Feny Djoko Susanto", info: "Presiden Komisaris Alfamart" }, { name: "Budiyanto Djoko Susanto", info: "komisaris Alfamart" }, { name: "Harryanto Susanto" } ] },
       biz: { group: "Alfa Group", companies: [
         { pt: "PT Sumber Alfaria Trijaya Tbk", code: "AMRT", info: "minimarket", products: ["Alfamart", "Alfagift", "Dan+Dan", "Lawson"] },
@@ -9400,12 +9419,14 @@ window.TIMELINE = {
     },
     {
       name: "Low Tuck Kwong Family (Bayan)",
+      role: {"era": "Akhir abad ke-20–kini", "base": "Kalimantan Timur", "sector": "Batu bara", "summary": "Low Tuck Kwong lahir di Singapura, pindah ke Indonesia sebagai kontraktor pekerjaan tanah, dan menjadi WNI tahun 1992. Bayan Resources menjadi salah satu penambang batu bara paling menguntungkan di dunia dan sempat membuatnya orang terkaya Indonesia (2023).", "how": ["Dari kontraktor tambang menjadi pemilik tambang.", "Melantai di bursa saat harga batu bara mencapai rekor (2008).", "Memusatkan kepemilikan sehingga keuntungan besar mengalir ke keluarga."], "end": "Tahun 2026 ia menjual 30,25% saham Bayan ke Haji Isam dan mundur dari kursi direktur utama.", "lesson": "Kekayaan dari komoditas naik turun bersama harganya. Menjual sebagian di saat yang tepat adalah cara mengunci hasil."},
       tree: { ref: "Low Tuck Kwong", spouse: { name: "Dewi Kam" }, children: [ { name: "David Low Yi Ngo", info: "direksi Bayan (satu sumber)" }, { name: "Elaine Low", info: "menerima saham Bayan senilai sekitar 6,6 miliar dolar AS dari ayahnya (Agustus 2024); ikut menjual total 30,25% saham Bayan ke Jhonlin Baratama milik Haji Isam (2026)" } ] },
       biz: { group: "Bayan", companies: [
         { pt: "PT Bayan Resources Tbk", code: "BYAN", info: "batu bara, Kalimantan Timur; 30,25% dijual ke Haji Isam 2026" } ] }
     },
     {
       name: "Sugianto Kusuma Family (Agung Sedayu)",
+      role: {"era": "Akhir abad ke-20–kini", "base": "Jakarta", "sector": "Properti", "summary": "Aguan (Sugianto Kusuma) membesarkan Agung Sedayu Group, pengembang Pantai Indah Kapuk dan Mall of Indonesia. Bersama Grup Salim ia mengembangkan PIK 2 di pesisir Tangerang.", "how": ["Membangun kawasan baru di pesisir utara Jakarta.", "Bermitra dengan grup besar lain (Salim) untuk proyek raksasa.", "Mendapat status Proyek Strategis Nasional untuk PIK 2 (2024), yang memudahkan pembebasan lahan dan perizinan."], "end": "Masih berjalan. Status PSN PIK 2 dicabut September 2025 setelah heboh pagar laut Tangerang.", "lesson": "Fasilitas dari pemerintah mempercepat proyek, tapi juga mengundang sorotan publik saat dampaknya terasa ke warga."},
       tree: { ref: "Aguan", spouse: { name: "Rebecca Halim", info: "Li Ping" }, children: [ { name: "Alexander Halim Kusuma", info: "putra sulung; Komut Erajaya" }, { name: "Richard Halim Kusuma", info: "direktur Agung Sedayu, komisaris PANI" }, { name: "Lareina Halim Kusuma" }, { name: "Luvena Katherine Halim" } ] },
       biz: { group: "Agung Sedayu Group", companies: [
         { pt: "PT Pantai Indah Kapuk Dua Tbk", code: "PANI", info: "properti", products: ["PIK 2"] },
@@ -9413,6 +9434,7 @@ window.TIMELINE = {
     },
     {
       name: "Tomy Winata (Artha Graha)",
+      role: {"era": "1980-an–kini", "base": "Jakarta", "sector": "Bank, properti, konservasi", "summary": "Tomy Winata tumbuh dari keluarga sederhana di Pontianak dan memulai bisnis dari proyek-proyek untuk militer. Artha Graha kemudian merambah bank, properti, dan hotel, termasuk kawasan SCBD di Jakarta.", "how": ["Proyek untuk institusi besar sebagai modal awal.", "Mengembangkan lahan 45 hektare di koridor Sudirman menjadi SCBD (sejak 1987).", "Memiliki bank sendiri (Bank Artha Graha)."], "end": "Masih berjalan.", "lesson": "Lahan di lokasi yang tepat, dikembangkan sabar selama puluhan tahun, bisa menjadi aset paling berharga sebuah grup."},
       tree: { ref: "Tomy Winata", info: "lima anak", children: [ { name: "Andi Winata" }, { name: "Panji Winata" } ] },
       biz: { group: "Artha Graha Network", companies: [
         { pt: "PT Bank Artha Graha Internasional Tbk", code: "INPC", info: "bank" },
@@ -9421,6 +9443,7 @@ window.TIMELINE = {
     },
     {
       name: "Setiawan Family (Kalbe)",
+      role: {"era": "1966–kini", "base": "Jakarta", "sector": "Farmasi, distribusi, rumah sakit", "summary": "Boenjamin Setiawan, dokter dan farmakolog UI, mendirikan Kalbe Farma tahun 1966 bersama saudara-saudaranya, mulai dari garasi rumah, saat obat-obatan langka karena krisis devisa. Nama Kalbe berasal dari inisial Khouw Liep Boen dan Khouw Liep Bing.", "how": ["Keahlian ilmiah pendiri sebagai keunggulan.", "Membangun jaringan distribusi sendiri (Enseval) untuk menjangkau apotek di seluruh Indonesia.", "Masuk rumah sakit (Mitra Keluarga) dan riset (sel punca)."], "end": "Masih berjalan; Boenjamin wafat tahun 2023.", "lesson": "Kekurangan barang saat krisis adalah peluang bagi yang bisa memproduksinya di dalam negeri."},
       tree: { ref: "Boenjamin Setiawan", info: "anak ke-4 dari 6; KALBE dari inisial Khouw Liep Boen dan Khouw Liep Bing", spouse: { name: "Poppy Hadiman" }, children: [ { name: "Shinta Deviyanti Setiawan", info: "komisaris Mitra Keluarga" }, { name: "Sanadi Boenjamin", info: "komisaris Enseval" } ] },
       biz: { group: "Kalbe Group", companies: [
         { pt: "PT Kalbe Farma Tbk", code: "KLBF", info: "farmasi dan nutrisi", products: ["Promag", "Mixagrip", "Fatigon", "Extra Joss", "Prenagen", "Diabetasol", "Hydro Coco", "Woods"] },
@@ -9431,12 +9454,14 @@ window.TIMELINE = {
     },
     {
       name: "Muljadi Family (Tempo Scan)",
+      role: {"era": "Akhir abad ke-20–2025", "base": "Jakarta", "sector": "Hukum, farmasi, produk konsumen", "summary": "Kartini Muljadi, hakim lalu notaris dan pengacara terkenal, memimpin Tempo Scan Group: Bodrex, Hemaviton, kosmetik Marina. Ia lama tercatat sebagai satu-satunya perempuan di daftar 50 orang terkaya Indonesia versi Forbes.", "how": ["Merek obat dan produk konsumen yang dikenal semua rumah tangga.", "Melantaikan Tempo Scan Pacific di bursa (1994).", "Karier hukum dan bisnis berjalan bersamaan."], "end": "Kartini Muljadi wafat Oktober 2025; Tempo Scan tetap berjalan.", "lesson": "Merek yang dipercaya konsumen selama puluhan tahun adalah aset yang sulit ditiru pesaing."},
       tree: { ref: "Kartini Muljadi" },
       biz: { group: "Tempo Scan Group", companies: [
         { pt: "PT Tempo Scan Pacific Tbk", code: "TSPC", info: "farmasi dan produk konsumen", products: ["Bodrex", "Hemaviton", "Marina", "My Baby", "Vidoran", "Bodrexin"] } ] }
     },
     {
       name: "Bob Hasan Family",
+      role: {"era": "Orde Baru (1966–1998)", "base": "Semarang, Jakarta", "sector": "Kayu dan hutan", "summary": "Bob Hasan, anak angkat Jenderal Gatot Subroto, bersahabat dengan Soeharto sejak lama. Ia dijuluki raja hutan karena menguasai hak pengusahaan hutan yang sangat luas dan memimpin Apkindo, kartel kayu lapis era Orde Baru.", "how": ["Konsesi hutan dan kartel ekspor kayu lapis.", "Holding Nusamba yang ikut dimiliki yayasan Soeharto.", "Jabatan publik: Menteri Perindustrian dan Perdagangan di kabinet terakhir Soeharto (1998)."], "end": "Setelah Soeharto lengser, Bob Hasan divonis korupsi dana reboisasi (2001) dan dipenjara di Nusakambangan. Ia wafat tahun 2020.", "lesson": "Kekayaan yang dibangun dari kartel dan kedekatan politik bisa hilang bersama jatuhnya pelindungnya."},
       tree: { ref: "Bob Hasan", info: "anak angkat Jenderal Gatot Soebroto", spouse: { name: "Pertiwi Hasan" }, children: [ { name: "Siti Taskiyah" }, { name: "Mohamad Satya Permadi" }, { name: "Mohamad Prasandi Iqro" } ] },
       biz: { group: "Nusamba dan Kalimanis", companies: [
         { pt: "PT Nusamba", info: "holding yang ikut dimiliki yayasan Soeharto", past: true },
@@ -9445,6 +9470,7 @@ window.TIMELINE = {
     },
     {
       name: "Sariaatmadja Family (Emtek)",
+      role: {"era": "1983–kini", "base": "Jakarta", "sector": "Media, teknologi, kesehatan", "summary": "Eddy Kusnadi Sariaatmadja memulai Emtek tahun 1983 sebagai distributor komputer Compaq. Emtek kemudian menguasai SCTV dan Indosiar, membangun Vidio, dan menjadi pemegang saham terbesar Bukalapak serta dompet digital DANA.", "how": ["Ikut setiap gelombang teknologi: komputer, televisi, lalu internet.", "Membeli stasiun TV yang sudah punya penonton.", "Berinvestasi di startup digital dan bermitra dengan Ant Group untuk DANA."], "end": "Masih berjalan.", "lesson": "Perusahaan bertahan lama kalau mau pindah ke medium baru sebelum medium lamanya surut."},
       tree: { ref: "Eddy Kusnadi Sariaatmadja", spouse: { name: "Sofi Wijaya" }, children: [ { name: "Alvin Sariaatmadja", years: "l. 1983", info: "Presiden Direktur Emtek" }, { name: "Adi Sariaatmadja" } ] },
       biz: { group: "Emtek Group", companies: [
         { pt: "PT Elang Mahkota Teknologi Tbk", code: "EMTK", info: "induk; media, teknologi, kesehatan" },
@@ -9455,12 +9481,14 @@ window.TIMELINE = {
     },
     {
       name: "Atmadja Family (Mayora)",
+      role: {"era": "1977–kini", "base": "Tangerang", "sector": "Makanan dan minuman", "summary": "Jogi Hendra Atmadja memulai produksi biskuit rumahan bersama keluarganya, lalu mendirikan PT Mayora Indah tahun 1977. Mayora kini punya lebih dari 50 merek, dari Roma dan Kopiko sampai Torabika dan Le Minerale.", "how": ["Tumbuh bersama kelas menengah kota yang membeli makanan kemasan.", "Membangun banyak merek untuk banyak selera.", "Mengekspor ke lebih dari 100 negara; Kopiko dikenal di luar negeri."], "end": "Masih berjalan.", "lesson": "Produk murah yang dibeli tiap hari, dijual dalam jumlah sangat besar, bisa membangun kekayaan sebesar industri berat."},
       tree: { ref: "Jogi Hendra Atmadja", children: [ { name: "Andra Sukrendra Atmadja", info: "direksi Mayora" }, { name: "Hendarta Atmadja", info: "direksi Mayora" }, { name: "Wardhana Atmadja", info: "direksi Mayora" } ] },
       biz: { group: "Mayora Group", companies: [
         { pt: "PT Mayora Indah Tbk", code: "MYOR", info: "makanan dan minuman", products: ["Roma", "Kopiko", "Danisa", "Beng-Beng", "Energen", "Torabika", "Le Minerale", "Teh Pucuk Harum", "Slai O'lai"] } ] }
     },
     {
       name: "Katuari & Sutanto Families (Wings)",
+      role: {"era": "1948–kini", "base": "Surabaya", "sector": "Sabun, deterjen, makanan", "summary": "Johannes Ferdinand Katuari dan Harjo Sutanto mendirikan Fa Wings di Surabaya tahun 1948, membuat sabun batangan dari rumah. Wings menjadi pesaing lokal utama Unilever, lalu masuk makanan dengan Mie Sedaap.", "how": ["Bersaing langsung dengan perusahaan multinasional di pasar yang sama.", "Dua keluarga pendiri menjaga kemitraan lintas generasi.", "Memakai jaringan distribusi sabun untuk meluncurkan produk makanan."], "end": "Masih berjalan; Eddy William Katuari memimpin Wings generasi berikutnya.", "lesson": "Pemain lokal bisa menang melawan raksasa asing kalau lebih paham harga dan selera pasar sendiri."},
       tree: { name: "Johannes Ferdinand Katuari", info: "pendiri Wings bersama Harjo Sutanto", children: [ { name: "Eddy William Katuari", info: "bos Wings, pemilik The Apurva Kempinski Bali" } ] },
       biz: { group: "Wings Group", companies: [
         { pt: "PT Wings Surya", info: "sabun, deterjen, produk rumah tangga", products: ["Ekonomi", "So Klin", "Daia", "Nuvo", "Giv", "Emeron", "Mama Lemon"] },
@@ -9468,6 +9496,7 @@ window.TIMELINE = {
     },
     {
       name: "Nursalim Family (Gajah Tunggal)",
+      role: {"era": "1951–kini", "base": "Lampung, Jakarta, Singapura", "sector": "Ban, perbankan (dulu), ritel", "summary": "Sjamsul Nursalim, anak pedagang karet dari Lampung, membesarkan Gajah Tunggal, yang berawal dari ban sepeda dan becak tahun 1951, dan Bank Dagang Nasional Indonesia. BDNI menjadi salah satu penerima BLBI terbesar saat krisis 1998.", "how": ["Industri pengganti impor yang didorong pemerintah tahun 1950-an.", "Memiliki bank sendiri yang ikut membiayai grup.", "Menyimpan bisnis di luar negeri (Tuan Sing Holdings di Singapura)."], "end": "BDNI ditutup 1998. Sjamsul dan istrinya sempat menjadi tersangka KPK (2019); penyidikannya dihentikan tahun 2021. Gajah Tunggal tetap berjalan.", "lesson": "Bank yang dimiliki grup usaha cenderung meminjamkan ke grupnya sendiri. Saat krisis, risikonya ditanggung negara dan pembayar pajak."},
       tree: { ref: "Sjamsul Nursalim", spouse: { name: "Itjih Nursalim" }, children: [ { name: "Michelle Liem Mei Fung", info: "putri sulung; direktur Tuan Sing", spouse: { name: "David Lee Kay Tuan", info: "memimpin Tuan Sing sejak 2003" } }, { name: "Liem Mei Kim" }, { name: "Cherie Nursalim", info: "GITI Tire" }, { name: "William Nursalim", info: "putra bungsu; CEO Tuan Sing sejak 2008" } ] },
       biz: { group: "Gajah Tunggal Group", companies: [
         { pt: "PT Gajah Tunggal Tbk", code: "GJTL", info: "ban", products: ["GT Radial", "Zeneos", "IRC"] },
@@ -9477,6 +9506,7 @@ window.TIMELINE = {
     },
     {
       name: "Rachmat Family (Triputra)",
+      role: {"era": "1998–kini", "base": "Jakarta", "sector": "Sawit, karet, komponen otomotif, batu bara", "summary": "Theodore (TP) Rachmat, keponakan William Soeryadjaya, memimpin Astra selama 14 tahun (1984–1998). Setelah pensiun ia mendirikan Triputra Group bersama mantan rekan-rekannya di Astra dan ikut memiliki Adaro.", "how": ["Ilmu manajemen dari Astra dibawa ke grup sendiri.", "Membangun bersama tim lama yang sudah saling percaya.", "Masuk sektor komoditas: sawit, karet, dan batu bara lewat Adaro."], "end": "Masih berjalan.", "lesson": "Profesional yang berhasil membesarkan perusahaan orang lain sering menjadi pendiri grup yang sukses."},
       tree: { ref: "Theodore Rachmat", children: [ { name: "Christian Ariano Rachmat", info: "Wapresdir AlamTri (Adaro)" }, { name: "Arif Patrick Rachmat", info: "Triputra" }, { name: "Ayu Patricia Rachmat" } ] },
       biz: { group: "Triputra Group", companies: [
         { pt: "PT Triputra Agro Persada Tbk", code: "TAPG", info: "perkebunan sawit" },
@@ -9485,6 +9515,7 @@ window.TIMELINE = {
     },
     {
       name: "Murdaya Family",
+      role: {"era": "Akhir abad ke-20–kini", "base": "Blitar, lalu Jakarta", "sector": "Elektronik, sepatu, properti, pameran", "summary": "Murdaya Poo, dari tukang koran asal Blitar, membangun Central Cipta Murdaya bersama istrinya, Siti Hartati, yang dinikahinya tahun 1971. Bisnisnya meliputi elektronik, sepatu Nike, JIExpo Kemayoran, dan Pondok Indah Mall.", "how": ["Pasangan suami-istri yang membangun grup bersama.", "Manufaktur untuk merek global.", "Properti yang menghasilkan sewa: JIExpo dan Pondok Indah Mall."], "end": "Masih berjalan; Murdaya Poo wafat April 2025.", "lesson": "Aset yang disewakan, seperti mal dan gedung pameran, memberi pemasukan stabil saat bisnis lain naik turun."},
       tree: { ref: "Murdaya Poo", spouse: { name: "Siti Hartati Murdaya", info: "menikah 1971" }, children: [ { name: "Prajna Murdaya" }, { name: "Metta Murdaya" }, { name: "Upekkha Murdaya" }, { name: "Karuna Murdaya" } ] },
       biz: { group: "Central Cipta Murdaya", companies: [
         { pt: "PT Jakarta International Expo", info: "pameran", products: ["JIExpo Kemayoran", "Jakarta Fair"] },
@@ -9497,6 +9528,7 @@ window.TIMELINE = {
     {"name": "Tjandra Family (Mulia)", "role": {"era": "1970-an–kini", "base": "Jakarta", "sector": "Konstruksi, properti, kaca dan keramik", "summary": "Tjandra Kusuma (Tjan Boen Hwa) mendirikan Mulialand awal 1970-an bersama tiga anaknya. Grup Mulia membangun gedung kantor, Hotel Mulia Senayan, dan Mal Taman Anggrek, mal terbesar di Asia Tenggara saat dibuka tahun 1996.", "how": ["Mulai dari konstruksi, lalu memiliki gedung yang dibangunnya sendiri untuk disewakan: Wisma Mulia, Wisma GKBI, Plaza 89.", "Menggandeng mitra yang dekat dengan kekuasaan: Mal Taman Anggrek adalah usaha patungan dengan perusahaan Peter Gontha dan Titiek Soeharto.", "Masuk manufaktur bahan bangunan lewat Mulia Industrindo (1986): kaca dan keramik."], "end": "Masih berjalan; menurut Wikipedia Indonesia grup ini memiliki 41 anak perusahaan di dalam dan luar negeri.", "lesson": "Pembangun yang juga memiliki gedungnya mendapat dua kali: untung konstruksi sekali di awal, lalu sewa bertahun-tahun."}, "tree": {"name": "Tjandra Kusuma", "info": "Tjan Boen Hwa; mendirikan Mulialand awal 1970-an bersama tiga anaknya", "children": [{"name": "Eka Tjandranegara"}, {"name": "Gunawan Tjandra"}, {"name": "Djoko Soegiarto Tjandra"}]}, "biz": {"group": "Grup Mulia", "companies": [{"pt": "PT Mulialand", "info": "konstruksi dan properti", "products": ["Hotel Mulia Senayan", "Mulia Resort Nusa Dua", "Wisma Mulia", "Wisma GKBI"]}, {"pt": "PT Mulia Intipelangi", "info": "pengembang dan pengelola mal", "products": ["Mal Taman Anggrek"]}, {"pt": "PT Mulia Industrindo Tbk", "info": "manufaktur, berdiri 5 November 1986", "products": ["Muliaglass", "Mulia Keramik"]}]}},
     {
       name: "Sondakh Family (Rajawali)",
+      role: {"era": "1984–kini", "base": "Manado, lalu Jakarta", "sector": "Investasi, rokok (dulu), sawit, taksi", "summary": "Peter Sondakh mendirikan Rajawali tahun 1984 dan ikut mendirikan RCTI. Rajawali dikenal lihai membeli perusahaan yang terpuruk, membenahinya, lalu menjualnya dengan untung.", "how": ["Membeli murah perusahaan yang sedang bermasalah.", "Membenahi manajemennya.", "Menjual saat nilainya sudah naik, seperti Bentoel ke British American Tobacco (2009)."], "end": "Masih berjalan.", "lesson": "Investor tidak harus memegang perusahaan selamanya. Untung juga bisa datang dari membenahi lalu menjual."},
       tree: { ref: "Peter Sondakh", info: "empat anak" },
       biz: { group: "Rajawali Corpora", companies: [
         { pt: "PT Eagle High Plantations Tbk", code: "BWPT", info: "sawit" },
@@ -9506,6 +9538,7 @@ window.TIMELINE = {
     },
     {
       name: "Oei Family (Kian Gwan)",
+      role: {"era": "1863–1961", "base": "Semarang", "sector": "Gula, candu, perdagangan", "summary": "Oei Tjie Sien mendirikan Kian Gwan di Semarang tahun 1863. Putranya, Oei Tiong Ham, memegang monopoli candu, membangun kerajaan gula, dan menjadikan Oei Tiong Ham Concern konglomerat pertama di Asia Tenggara; ia disebut orang terkaya di kawasan itu pada masanya.", "how": ["Monopoli candu dari pemerintah kolonial sebagai sumber uang awal.", "Menguasai rantai gula dari pabrik sampai ekspor; tahun 1911–1912 mengekspor sekitar 200 ribu ton.", "Bersaing langsung dengan perusahaan dagang Eropa."], "end": "Setelah Oei Tiong Ham wafat (1924) kekayaan terbagi ke banyak anak dari delapan istri. Tahun 1961 pemerintah Indonesia menyita OTHC; asetnya diteruskan BUMN Rajawali Nusantara Indonesia.", "lesson": "Kekayaan yang dibagi ke terlalu banyak ahli waris dan bergantung pada satu negara bisa hilang dalam satu keputusan politik."},
       tree: { name: "Oei Tjie Sien", info: "Pendiri Kian Gwan, Semarang 1863",
         children: [ { ref: "Oei Tiong Ham", info: "8 istri, sekitar 26 anak", spouse: { name: "Goei Bing Nio", info: "istri pertama" }, children: [ { name: "Oei Tjong-lan", info: "Gwendoline" }, { name: "Oei Hui-lan", info: "istri diplomat Tiongkok Wellington Koo" }, { name: "Oei Tjong Swan", info: "dari istri lain" }, { name: "Oei Tjong Hauw", info: "dari istri lain; pemimpin OTHC" } ] } ] },
       biz: { group: "Oei Tiong Ham Concern", companies: [
@@ -9514,13 +9547,15 @@ window.TIMELINE = {
     },
     {"name": "Rockefeller Family", "group": "dunia", "role": {"era": "1870–kini", "base": "Cleveland, lalu New York", "sector": "Minyak, bank, filantropi", "summary": "Standard Oil menguasai sekitar 90 persen pengilangan minyak Amerika sampai dipecah Mahkamah Agung pada 1911. Keluarga ini lalu menjadi contoh bagaimana harta monopoli diubah menjadi yayasan, universitas, dan pengaruh politik selama lima generasi.", "how": ["Efisiensi dan skala: kilang besar, potongan tarif rahasia dengan perusahaan kereta, dan membeli pesaing yang kalah.", "Trust dan holding untuk mengendalikan puluhan perusahaan lintas negara bagian.", "Setelah dipecah, saham pecahan Standard Oil justru naik dan Rockefeller makin kaya."], "end": "Harta dikunci dalam trust keluarga 1934 dan 1952 serta yayasan. Generasi ketiga menjadi Wakil Presiden, gubernur, dan bankir Chase Manhattan; generasi berikutnya malah melepas saham energi fosil.", "lesson": "Monopoli memang mendatangkan kekayaan, tapi juga undang-undang yang membatasinya. Filantropi besar dan pendidikan anak-anak menjaga nama dan pengaruh keluarga lebih lama daripada hartanya."}, "tree": {"name": "William Avery Rockefeller Sr.", "years": "1810–1906", "spouse": {"name": "Eliza Davison"}, "children": [{"ref": "John D. Rockefeller Sr.", "spouse": {"name": "Laura Spelman", "info": "nama Spelman College diambil darinya"}, "children": [{"ref": "John D. Rockefeller Jr.", "spouse": {"name": "Abby Aldrich", "info": "salah satu pendiri MoMA"}, "children": [{"name": "Abby Rockefeller", "years": "1903–1976"}, {"name": "John D. Rockefeller III", "years": "1906–1978", "info": "Lincoln Center"}, {"name": "Nelson Rockefeller", "years": "1908–1979", "info": "Gubernur New York; Wakil Presiden AS 1974–1977"}, {"name": "Laurance Rockefeller", "years": "1910–2004", "info": "pemodal ventura dan konservasionis"}, {"name": "Winthrop Rockefeller", "years": "1912–1973", "info": "Gubernur Arkansas"}, {"name": "David Rockefeller", "years": "1915–2017", "info": "pemimpin Chase Manhattan Bank"}]}]}, {"name": "William A. Rockefeller Jr.", "years": "1841–1922", "info": "ikut mendirikan Standard Oil"}]}, "biz": {"group": "Standard Oil dan warisannya", "companies": [{"pt": "Standard Oil", "info": "didirikan 1870, dipecah Mahkamah Agung AS 1911", "past": true, "products": ["kini ExxonMobil", "Chevron", "Marathon"]}, {"pt": "Chase Manhattan Bank", "info": "lama dikendalikan keluarga; kini bagian JPMorgan Chase", "past": true}, {"pt": "Rockefeller Foundation", "info": "New York, 1913"}, {"pt": "Universitas Chicago", "info": "didanai Rockefeller, 1890"}, {"pt": "Rockefeller Center", "info": "New York, dibangun Jr. 1930-an"}]}},
     {
-      name: "Bonaparte Family", group: "dunia",
+      name: "Bonaparte Family",
+      role: {"era": "1790-an–1870", "base": "Korsika, Paris, Belanda", "sector": "Kekuasaan politik dan militer", "summary": "Napoleon Bonaparte naik dari kekacauan Revolusi Prancis menjadi kaisar, lalu menempatkan saudara-saudaranya di takhta Eropa. Adiknya, Louis, menjadi Raja Belanda dan mengangkat Daendels sebagai Gubernur Jenderal Hindia Belanda. Keponakannya menjadi Kaisar Napoleon III.", "how": ["Kemenangan militer sebagai sumber kekuasaan.", "Membangun lembaga yang bertahan lama: Banque de France (1800), franc germinal (1803), dan Code Napoléon.", "Menempatkan keluarga di takhta negara taklukan."], "end": "Napoleon kalah di Waterloo (1815) dan wafat di pengasingan. Napoleon III jatuh tahun 1870 setelah kalah perang dari Prusia.", "lesson": "Penaklukan cepat runtuh, tapi lembaga yang dibangun bertahan: hukum perdata Indonesia masih berakar pada Code Napoléon."}, group: "dunia",
       tree: { name: "Carlo Buonaparte", years: "1746–1785",
         children: [ { ref: "Napoleon Bonaparte" },
           { name: "Louis Bonaparte", info: "Raja Belanda 1806–1810", children: [ { name: "Napoleon III", info: "Kaisar Prancis 1852–1870" } ] } ] }
     },
     {
-      name: "Genghis Khan Family", group: "dunia",
+      name: "Genghis Khan Family",
+      role: {"era": "1206–1368", "base": "Stepa Mongolia, lalu Khanbaliq (Beijing)", "sector": "Penaklukan dan kekaisaran", "summary": "Temujin menyatukan suku-suku Mongol dan dinobatkan sebagai Genghis Khan tahun 1206. Cucunya, Kubilai Khan, mendirikan Dinasti Yuan, menjadikan uang kertas alat bayar utama, dan mengirim armada ke Jawa tahun 1293.", "how": ["Menyatukan suku-suku lewat aliansi dan penaklukan.", "Membangun kekaisaran daratan bersambung terbesar dalam sejarah.", "Memakai uang kertas (chao) untuk menyatukan ekonomi kekaisaran."], "end": "Kekaisaran terpecah di antara keturunannya. Di akhir Dinasti Yuan, uang yang terus dicetak untuk membiayai perang memicu inflasi; bersama banjir dan wabah, ini mendorong pemberontakan yang melahirkan Dinasti Ming.", "lesson": "Ekspedisi Kubilai ke Jawa malah dimanfaatkan Raden Wijaya untuk mendirikan Majapahit: kekuatan besar tidak selalu bisa mengendalikan hasilnya."}, group: "dunia",
       tree: { ref: "Genghis Khan",
         children: [ { name: "Tolui", info: "putra bungsu",
           children: [ { ref: "Kubilai Khan", info: "Pendiri Dinasti Yuan; mengirim pasukan ke Jawa 1292–1293" } ] } ] }

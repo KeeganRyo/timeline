@@ -1,7 +1,7 @@
 // Pemeriksa kesehatan data: jalankan `node scripts/qa/check-data.mjs`.
 // Gagal (exit 1) kalau ada referensi rusak, tanggal salah format, file hilang, atau versi cache tidak sinkron.
 // Tidak butuh paket apa pun, cukup Node 18+.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -14,7 +14,7 @@ const warn = (area, msg) => warns.push(`[${area}] ${msg}`);
 
 // muat semua skrip data seperti di browser, dengan urutan yang sama dengan index.html
 const html = read("index.html");
-const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|explain|names|quotes|notion-data|series|rhymes)\.js$|^images\/manifest\.js$/.test(f));
+const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|explain|names|quotes|notion-data|series|rhymes)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
 const ctx = { window: {}, console };
 ctx.window.window = ctx.window; vm.createContext(ctx);
 for (const f of scripts) {
@@ -74,6 +74,13 @@ for (const c of T.collections || []) {
 for (const m of T.mentors || []) for (const n of m.slice(0, 2)) if (!people.has(n)) warn("mentors", `"${n}" belum punya profil`);
 const walk = (n, fam) => { if (!n) return; if (n.ref && !people.has(n.ref)) err("families", `${fam}: ref "${n.ref}" tidak ada`); for (const c of n.children || []) walk(c, fam); };
 for (const f of T.families || []) walk(f.tree, f.name);
+// setiap keluarga wajib punya deskripsi peran yang lengkap
+for (const f of T.families || []) {
+  const r = f.role;
+  if (!r) { err("families", `${f.name}: belum punya role (deskripsi peran)`); continue; }
+  for (const k of ["era", "base", "sector", "summary", "end", "lesson"]) if (typeof r[k] !== "string" || !r[k].trim()) err("families", `${f.name}: role.${k} kosong`);
+  if (!Array.isArray(r.how) || !r.how.length) err("families", `${f.name}: role.how kosong`);
+}
 
 // ---- kurikulum belajar
 const L = W.LEARN;
@@ -98,6 +105,22 @@ if (L) {
 for (const [k, v] of Object.entries(W.IMAGES || {})) {
   if (!v.src || !existsSync(join(ROOT, v.src))) err("images", `${k}: file ${v.src} hilang`);
   if (!events.has(k) && !people.has(k)) warn("images", `foto "${k}" tidak terpakai`);
+}
+
+// foto sendiri: setiap file di images/own harus masuk daftar, dan namanya (slug) cocok dengan tokoh atau kejadian
+{
+  const fslug = v => String(v).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const known = new Set([...people.keys(), ...events.keys()].map(fslug));
+  const own = W.OWN_IMAGES || {};
+  for (const [k, f] of Object.entries(own)) {
+    if (!existsSync(join(ROOT, decodeURIComponent(f)))) err("images", `foto sendiri ${f} hilang`);
+    if (!known.has(k)) warn("images", `images/own: "${k}" tidak cocok dengan nama tokoh atau judul kejadian mana pun`);
+  }
+  const dir = join(ROOT, "images", "own");
+  const files = existsSync(dir) ? readdirSync(dir).filter(f => /\.(jpe?g|png|webp)$/i.test(f)) : [];
+  const listed = new Set(Object.values(own).map(f => decodeURIComponent(f).split("/").pop()));
+  const stale = files.filter(f => !listed.has(f) && !own[fslug(f.replace(/\.[^.]+$/, ""))]);
+  if (stale.length) err("images", `images/own/index.js belum memuat ${stale.join(", ")}: jalankan node scripts/build_own_images.mjs`);
 }
 
 // ---- cache & service worker
