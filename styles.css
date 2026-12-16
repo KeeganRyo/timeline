@@ -2685,3 +2685,12 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 @media (max-width:900px){.tpgrid.fresh .tplan{order:-1}}
 .tp-intro .tp-act{justify-content:flex-start;flex-wrap:wrap}
 @media (max-width:480px){.tp-intro .tp-act .pill{flex:1 1 100%;justify-content:center}}
+
+/* ---- wajah tanpa foto: lencana kamera, ketuk untuk menambah foto ---- */
+.av.nop{overflow:visible;cursor:pointer}
+button.av{border:0;padding:0;margin:0;-webkit-appearance:none;appearance:none;cursor:pointer}
+button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
+.avcam{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;width:clamp(13px,38%,26px);aspect-ratio:1;border-radius:50%;background:var(--acc-ink);color:var(--bg);box-shadow:0 0 0 2px var(--bg);transition:transform .15s;pointer-events:none}
+.avcam .ic{width:60%;height:60%;stroke-width:2.4}
+.av.nop:hover .avcam{transform:scale(1.12)}
+.av.port.nop .avcam,.av.day.nop .avcam,.av.fam.nop .avcam{right:-4px;bottom:-4px}

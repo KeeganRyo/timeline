@@ -186,10 +186,19 @@
   }
 
   // size in px gives a round face; a class name gives a face sized by CSS
-  const avatar = (it, size) => {
-    const ph = it.photo;
-    const attr = typeof size === "number" ? `class="av" style="--s:${size}px"` : `class="av ${size}${ph ? " has" : ""}"`;
-    return `<span ${attr}>${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(it.face))}</span>`;
+  // ed: "in" = wajah di dalam tombol lain (ketuk wajah untuk tambah foto), "btn" = wajah jadi tombol sendiri.
+  // Wajah tanpa foto diberi lencana kamera; data-phk dipakai untuk memperbarui wajah begitu fotonya dipasang.
+  const avatar = (it, size, ed) => {
+    const ph = it.photo, num = typeof size === "number";
+    const cls = num ? "av" : `av ${size}${ph ? " has" : ""}`, sty = num ? ` style="--s:${size}px"` : "";
+    const key = ed ? (it.person ? it.person.name : it.title || it.face) : "";
+    const tag = key ? ` data-phk="${esc(key)}" data-phz="${esc(String(size))}" data-phm="${ed}"` : "";
+    if (key && !ph) {
+      const lab = `Tambah foto ${esc(key)}`, cam = `<i class="avcam" aria-hidden="true">${IC("camera")}</i>`;
+      return ed === "btn" ? `<button type="button" class="${cls} nop"${sty}${tag} aria-label="${lab}" title="${lab}">${esc(initials(it.face))}${cam}</button>`
+        : `<span class="${cls} nop"${sty}${tag} title="${lab}">${esc(initials(it.face))}${cam}</span>`;
+    }
+    return `<span class="${cls}"${sty}${tag}>${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(it.face))}</span>`;
   };
 
   const sfx = (n, a) => window.SFX && window.SFX.play(n, a);
@@ -399,7 +408,7 @@
       const a = pct(dec(p.b), e);
       const b = Math.min(100, pct(p.x ? dec(p.x) : dec(TODAY), e));
       return `<div class="row cat-${esc(p.field)}" data-id="${p.id}">
-        <button class="nm" type="button" data-profile="${p.id}" title="Profil ${esc(p.name)}">${avatar(bornItem(p), 30)}<span>${esc(p.name)}</span></button>
+        <button class="nm" type="button" data-profile="${p.id}" title="Profil ${esc(p.name)}">${avatar(bornItem(p), 30, "in")}<span>${esc(p.name)}</span></button>
         <div class="tr"><span class="bar${p.x ? "" : " alive"}" style="left:${a}%;width:${Math.max(.8, b - a)}%"></span><span class="yrs">${esc(`${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}`)}</span></div>
       </div>`;
     }).join("");
@@ -631,7 +640,7 @@
       <div class="when">${esc(fmtWhen(it))}${it.note ? `<small>${esc(it.note)}</small>` : ""}</div>
       <span class="dot" aria-hidden="true"></span>
       <div class="body">
-        ${avatar(it, "port")}
+        ${avatar(it, "port", "btn")}
         <h4>${esc(it.title)}</h4>
         ${it.aka ? `<p class="sub">${esc(it.aka)}</p>` : ""}
         ${subline(it) ? `<p class="sub">${esc(subline(it))}</p>` : ""}
@@ -749,11 +758,11 @@
   const byName = Object.fromEntries(people.map(p => [p.name, p]));
   const famNode = n => {
     const p = n.ref ? byName[n.ref] : null;
-    const it = p ? bornItem(p) : { photo: null, face: n.name || "?", kind: "born" };
+    const it = p ? bornItem(p) : { photo: n.name ? photoOf(n.name) : null, face: n.name || "?", title: n.name, kind: "born" };
     const name = p ? p.name : n.name;
     const years = p ? `${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}` : n.years || "";
     const info = n.info || (p && p.aka) || "";
-    const inner = `${avatar(it, "fam")}<span class="fn">${esc(name)}</span>${years ? `<span class="fy">${esc(years)}</span>` : ""}${info ? `<span class="fi">${esc(info)}</span>` : ""}`;
+    const inner = `${avatar(it, "fam", p ? "in" : n.name ? "btn" : "")}<span class="fn">${esc(name)}</span>${years ? `<span class="fy">${esc(years)}</span>` : ""}${info ? `<span class="fi">${esc(info)}</span>` : ""}`;
     return p ? `<button class="person linked" type="button" data-profile="${p.id}" title="Profil ${esc(name)}">${inner}</button>` : `<div class="person">${inner}</div>`;
   };
   const famTree = n => `<li><div class="couple">${famNode(n)}${n.spouse ? `<span class="amp" aria-label="menikah dengan">&amp;</span>${famNode(n.spouse)}` : ""}</div>${
@@ -804,13 +813,13 @@
   const KIND_DOWN = { guru: "Murid", bos: "Anak didik", pengaruh: "Terinspirasi olehnya", mitra: "Mitra" };
   const mface = name => {
     const p = byName[name];
-    const it = p ? bornItem(p) : { photo: null, face: name, kind: "born" };
-    return { p, it };
+    const it = p ? bornItem(p) : { photo: photoOf(name), face: name, title: name, kind: "born" };
+    return { p, it, link: !!p && (state.personal || !p.personal) };
   };
   const mentorRow = (name, label, how, kind) => {
-    const { p, it } = mface(name);
+    const { p, it, link } = mface(name);
     const years = p ? `${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}` : "";
-    const head = `${avatar(it, "chip")}<span class="mrn"><b>${esc(name)}</b><em><span class="lkind k-${esc(kind)}">${esc(label)}</span>${years ? ` ${esc(years)}` : ""}</em></span>`;
+    const head = `${avatar(it, "chip", link ? "in" : "btn")}<span class="mrn"><b>${esc(name)}</b><em><span class="lkind k-${esc(kind)}">${esc(label)}</span>${years ? ` ${esc(years)}` : ""}</em></span>`;
     return `<li class="mrow">${p && (state.personal || !p.personal) ? `<button type="button" class="mwho" data-profile="${p.id}">${head}</button>` : `<span class="mwho off">${head}</span>`}${how ? `<p>${esc(how)}</p>` : ""}</li>`;
   };
   const mentorsOf = p => {
@@ -833,13 +842,13 @@
   if (lineEl) {
     const covered = new Set();
     const node = (name, depth, seen, via) => {
-      const { p, it } = mface(name);
+      const { p, it, link } = mface(name);
       const years = p ? `${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}` : "";
       const kids = MENT.filter(m => m.from === name && m.kind !== "mitra");
       const mates = MENT.filter(m => m.kind === "mitra" && (m.from === name || m.to === name));
       mates.forEach(m => covered.add(m));
       const rep = seen.has(name); seen.add(name);
-      const nm = `${avatar(it, "lin")}<span class="lnm"><b>${esc(name)}</b>${years ? `<em>${esc(years)}</em>` : ""}</span>`;
+      const nm = `${avatar(it, "lin", link ? "in" : "btn")}<span class="lnm"><b>${esc(name)}</b>${years ? `<em>${esc(years)}</em>` : ""}</span>`;
       const who = p && (state.personal || !p.personal) ? `<button type="button" class="lwho" data-profile="${p.id}">${nm}</button>` : `<span class="lwho off">${nm}</span>`;
       const mateHtml = mates.length ? `<p class="lmate">Mitra: ${mates.map(m => { const o = m.from === name ? m.to : m.from, q = byName[o]; return q ? `<button type="button" class="glink" data-profile="${q.id}">${esc(o)}</button>` : esc(o); }).join(", ")}</p>` : "";
       const kidsHtml = !rep && kids.length ? `<ul class="lkids">${kids.map(m => { covered.add(m); return node(m.to, depth + 1, seen, m); }).join("")}</ul>` : "";
@@ -876,7 +885,7 @@
     return `${it.date.d} ${BULAN[it.date.m - 1]} (${when}): ${what}`;
   };
   const dayRow = it => `<button class="drow" type="button" data-jump="${it.id}">
-      ${avatar(it, "day")}
+      ${avatar(it, "day", "in")}
       <span class="dt"><span class="dw">${esc(dayLine(it))}</span><span class="dn">${esc(it.title)}</span></span>
     </button>`;
 
@@ -1041,6 +1050,12 @@
   const refreshPhoto = key => {
     for (const it of items) if (photoKey(it) === key) it.photo = photoOf(key, it.person ? it.person.photo : it.ownPhoto);
     renderList(); renderSaved(); renderMyPhotos();
+    const fresh = phItem(key);
+    for (const el of document.querySelectorAll("[data-phk]")) {
+      if (el.dataset.phk !== key) continue;
+      const z = el.dataset.phz;
+      el.outerHTML = avatar(fresh, /^\d+$/.test(z) ? +z : z, el.dataset.phm);
+    }
     const pic = sheet.hidden ? null : sheet.querySelector(".ppic");
     const pn = sheet.querySelector("#pf-name");
     if (pic && pn && pn.textContent === key) { const ph = items.find(it => it.person && it.person.name === key)?.photo; pic.innerHTML = ph ? `<img src="${esc(ph.src)}" alt="${esc(key)}">` : `<span>${esc(initials(key))}</span>`; }
@@ -1060,10 +1075,13 @@
   const dlData = (href, name) => { const a = document.createElement("a"); a.href = href; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
   const copyTxt = (t, msg) => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(msg), () => toast(t));
   let phDlg = null;
-  const closePhoto = () => { if (!phDlg) return; const back = phDlg._from; phDlg.remove(); phDlg = null; if (sheet.hidden && reel.hidden) document.body.classList.remove("lock"); back && back.focus && back.focus(); };
+  const closePhoto = () => {
+    if (!phDlg) return; let back = phDlg._from;
+    // wajah yang tadi diketuk bisa sudah diganti (fotonya baru dipasang): kembalikan fokus ke penggantinya kalau bisa
+    if (back && !back.isConnected && back.dataset && back.dataset.phk) back = [...document.querySelectorAll("[data-phk]")].find(e => e.dataset.phk === back.dataset.phk && e.matches("button,[tabindex]")) || null; phDlg.remove(); phDlg = null; if (sheet.hidden && reel.hidden) document.body.classList.remove("lock"); back && back.focus && back.focus(); };
   const openPhoto = (it, from) => {
     closePhoto();
-    const key = photoKey(it), file = fileSlug(key) + ".jpg", ph = it.photo;
+    const key = photoKey(it), file = fileSlug(key) + ".jpg", ph = photoOf(key, it.person ? it.person.photo : it.ownPhoto);
     const src = !ph ? "Belum ada foto. Inisial dipakai sebagai gantinya."
       : ph.mine ? "Foto dari perangkat ini. Belum terlihat di perangkat lain."
       : ph.repo ? "Foto dari folder images/own di repo."
@@ -1114,6 +1132,16 @@
       } catch { toast("File itu tidak bisa dibaca sebagai gambar"); }
     });
   };
+  // wajah apa pun (tokoh, kejadian, atau nama tanpa profil) bisa dicarikan foto
+  const phItem = key => {
+    const p = people.find(q => q.name === key); if (p) return bornItem(p);
+    return items.find(i => i.title === key) || { title: key, face: key, photo: photoOf(key), kind: "born" };
+  };
+  document.addEventListener("click", ev => {
+    const f = ev.target.closest("[data-phk].nop"); if (!f) return;
+    ev.preventDefault(); ev.stopImmediatePropagation(); sfx("tap");
+    openPhoto(phItem(f.dataset.phk), f.closest("button") || f);
+  }, true);
   document.addEventListener("click", ev => {
     const b = ev.target.closest("[data-photo]"); if (!b) return;
     ev.stopPropagation();
@@ -1121,12 +1149,20 @@
   }, true);
   // daftar foto lokal + daftar yang belum punya foto (CSV), di bagian Saved
   const myPh = $("#myph");
+  // nama yang muncul di Mentors dan Family Trees tapi belum punya profil tokoh
+  const extraNames = () => {
+    const out = new Set(), has = new Set(people.map(p => p.name));
+    for (const m of D.mentors || []) for (const n of [m[0], m[1]]) if (!has.has(n)) out.add(n);
+    const walk = n => { if (!n) return; if (!n.ref && n.name) out.add(n.name); walk(n.spouse); (n.children || []).forEach(walk); };
+    for (const f of D.families || []) walk(f.tree);
+    return [...out].sort();
+  };
   function renderMyPhotos() {
     if (!myPh) return;
     const keys = Object.keys(MYPH).sort();
     const pub = new Map();
     for (const it of items) if (!it.personal && !pub.has(photoKey(it))) pub.set(photoKey(it), it);
-    const missing = [...pub.values()].filter(it => !it.photo).length;
+    const missing = [...pub.values()].filter(it => !it.photo).length + extraNames().filter(n => !photoOf(n)).length;
     myPh.innerHTML = `<p>${keys.length ? `<b>${keys.length} foto</b> tersimpan di perangkat ini.` : "Belum ada foto buatanmu."} ${missing} tokoh dan kejadian masih tanpa foto.</p>
       ${keys.length ? `<ul class="myphl">${keys.map(k => `<li><span class="av chip has"><img src="${esc(MYPH[k])}" alt=""></span><span class="myphn"><b>${esc(k)}</b><code>${esc(fileSlug(k))}.jpg</code></span><button type="button" class="iact" data-myphdl="${esc(k)}" aria-label="Unduh ${esc(k)}">${IC("download")}</button></li>`).join("")}</ul>` : ""}
       <div class="svbtns"><button type="button" class="pill sm outline" data-myphcsv>${IC("download")}Daftar tanpa foto (CSV)</button></div>`;
@@ -1140,6 +1176,7 @@
         const k = photoKey(it); if (it.personal || it.photo || seen.has(k)) continue; seen.add(k);
         rows.push([k, it.person ? "tokoh" : "kejadian", fileSlug(k) + ".jpg"]);
       }
+      for (const n of extraNames()) if (!photoOf(n) && !seen.has(n)) { seen.add(n); rows.push([n, "nama tanpa profil", fileSlug(n) + ".jpg"]); }
       const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
       const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
       dlData(url, "foto-belum-ada.csv"); setTimeout(() => URL.revokeObjectURL(url), 2000);
@@ -1154,7 +1191,7 @@
     const nS = items.filter(it => saved.stars.has(it.key)).length, nN = Object.keys(saved.notes).length;
     $("#svcount").textContent = `${nS} disimpan · ${nN} catatan`;
     svList.innerHTML = list.length ? `<ul class="svl">${list.map(it => `<li>
-        <button type="button" class="svgo" data-goto="${it.id}">${avatar(it, "chip")}<span><em>${esc(fmtWhen(it))}</em><b>${esc(it.title)}</b></span></button>
+        <button type="button" class="svgo" data-goto="${it.id}">${avatar(it, "chip", "in")}<span><em>${esc(fmtWhen(it))}</em><b>${esc(it.title)}</b></span></button>
         ${saved.notes[it.key] ? `<p class="svnote">${esc(saved.notes[it.key])}</p>` : ""}
         <div class="svact">
           <button type="button" class="iact" data-star="${it.id}" aria-pressed="${saved.stars.has(it.key)}">${IC("star", saved.stars.has(it.key) ? "fill" : "")}<span>${saved.stars.has(it.key) ? "Tersimpan" : "Simpan"}</span></button>
@@ -1222,7 +1259,7 @@
     const seen = new Set();
     return out.filter(o => { const k = o.rel + (o.m.ref || o.m.name); if (seen.has(k)) return false; seen.add(k); return true; });
   };
-  const chip = (p, extra) => `<button class="pchip" type="button" data-profile="${p.id}">${avatar(bornItem(p), "chip")}<span><b>${esc(p.name)}</b>${extra ? `<em>${esc(extra)}</em>` : ""}</span></button>`;
+  const chip = (p, extra) => `<button class="pchip" type="button" data-profile="${p.id}">${avatar(bornItem(p), "chip", "in")}<span><b>${esc(p.name)}</b>${extra ? `<em>${esc(extra)}</em>` : ""}</span></button>`;
 
   const openProfile = id => {
     const p = people.find(x => x.id === id);
@@ -2251,7 +2288,7 @@
         <section class="rsec"><h4>${IC("repeat-2")}Events That Rhyme</h4>
           <ol class="rrail">${p.evs.map((e, k) => `${k ? `<li class="rgap" aria-hidden="true"><span>${esc(gapTxt(p.evs[k - 1].it, e.it))}</span></li>` : ""}<li class="rnode">
               <span class="ryr">${esc(yr(e.it.date.y))}</span>
-              <button type="button" class="rcard" data-goto="${e.it.id}">${avatar(e.it, "chip")}<span class="rctx"><b>${esc(e.it.title)}</b><span>${esc(e.n)}</span>${e.d ? `<span class="rbeda"><i>Bedanya</i>${esc(e.d)}</span>` : ""}<em>${IC("list")}Lihat di Timeline</em></span></button>
+              <button type="button" class="rcard" data-goto="${e.it.id}">${avatar(e.it, "chip", "in")}<span class="rctx"><b>${esc(e.it.title)}</b><span>${esc(e.n)}</span>${e.d ? `<span class="rbeda"><i>Bedanya</i>${esc(e.d)}</span>` : ""}<em>${IC("list")}Lihat di Timeline</em></span></button>
             </li>`).join("")}</ol>
         </section>
         ${p.stages ? `<section class="rsec rsteps"><h4>${IC("list-ordered")}The Rhyme, Step by Step</h4>
@@ -2601,7 +2638,7 @@
     const tagName = Object.fromEntries(TAGS);
     const personOf = name => people.find(p => p.name === name && !(p.personal || p.field === "pribadi"));
     const who = (q, size) => {
-      const p = personOf(q.by), face = p ? avatar(bornItem(p) || { face: p.name }, size) : avatar({ face: q.by }, size);
+      const p = personOf(q.by), face = p ? avatar(bornItem(p) || { face: p.name, title: p.name, photo: photoOf(p.name) }, size, "in") : avatar({ face: q.by, title: q.by, photo: photoOf(q.by) }, size, "btn");
       const inner = `${face}<span><b>${esc(q.by)}</b><small>${esc(q.role || "")}</small></span>`;
       return p ? `<button type="button" class="qwho" data-profile="${p.id}" title="Profil ${esc(p.name)}">${inner}</button>` : `<span class="qwho">${inner}</span>`;
     };
