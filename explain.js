@@ -475,7 +475,6 @@ Object.assign(window.EXPLAIN.simple, {
 "Runtuhnya Uni Soviet": "Negara komunis terbesar bubar menjadi 15 negara. Perang Dingin selesai, dan Amerika menjadi satu-satunya negara adidaya.",
 "Keluarga Soeryadjaya melepas Astra": "Bank Summa milik putra William Soeryadjaya bangkrut, dan keluarga itu menjual saham Astra untuk membayar utangnya. Pemilik rela kehilangan perusahaan demi melunasi nasabah bank.",
 "Soeharto membubarkan IGGI": "Belanda mengaitkan bantuan dengan hak asasi manusia setelah penembakan di Dili. Soeharto tersinggung dan membubarkan kelompok donor pimpinan Belanda itu.",
-"Black Wednesday dan George Soros": "Inggris berusaha mempertahankan nilai pound, tapi spekulan seperti George Soros bertaruh Inggris akan menyerah, dan menang. Pelajaran: mempertahankan kurs tetap bisa menguras cadangan devisa.",
 "Bank Summa dilikuidasi": "Bank Summa terlalu banyak meminjamkan uang ke grupnya sendiri untuk properti. Ketika kredit macet, bank ditutup. Ini peringatan dini krisis 1998, yang sayangnya diabaikan.",
 "Skandal Bapindo (Eddy Tansil)": "Bank milik negara memberi kredit raksasa ke Eddy Tansil atas 'surat sakti' pejabat, lalu uangnya raib. Contoh bagaimana bank negara dipakai untuk kepentingan orang dekat.",
 "Tempo Scan Pacific melantai di bursa": "Pembuat Bodrex dan Hemaviton menjual sahamnya ke publik, bagian dari gelombang IPO pertengahan 1990-an.",

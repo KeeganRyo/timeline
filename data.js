@@ -1477,7 +1477,7 @@ window.TIMELINE = {
       facts: ["Saham Agung Podomoro Land tercatat di Bursa Efek Indonesia November 2010.", "Proyeknya antara lain Senayan City, Central Park, Thamrin City, Kalibata City, Mangga Dua Square, dan Emporium Pluit."]
     },
     {
-      title: "Cosimo de' Medici kembali dari pengasingan",
+      title: "Cosimo de' Medici kembali dari pengasingan", checked: true,
       region: "eropa",
       field: "politik",
       date: "1434",
@@ -1487,7 +1487,7 @@ window.TIMELINE = {
       facts: ["Cosimo memilih pengasingan daripada perang jalanan, sehingga pulang dengan reputasi sebagai pihak yang damai.", "Kekuasaannya bertumpu pada utang: banyak keluarga penting Firenze berutang ke Bank Medici."]
     },
     {
-      title: "Konspirasi Pazzi",
+      title: "Konspirasi Pazzi", checked: true,
       region: "eropa",
       field: "politik",
       date: "1478-04-26",
@@ -1497,7 +1497,7 @@ window.TIMELINE = {
       facts: ["Lebih dari 80 orang yang terlibat dihukum mati, sebagian digantung dari jendela Palazzo della Signoria.", "Paus lalu mengucilkan Lorenzo dan berperang dengan Firenze; persaingan bank sudah berubah menjadi perang politik."]
     },
     {
-      title: "Medici diusir, Bank Medici runtuh",
+      title: "Medici diusir, Bank Medici runtuh", checked: true,
       region: "eropa",
       field: "ekonomi",
       date: "1494",
@@ -1508,7 +1508,7 @@ window.TIMELINE = {
       facts: ["Cabang London ditutup tahun 1478 dengan kerugian 51.533 florin emas.", "Pelajaran klasik perbankan: pinjaman besar kepada penguasa yang tak bisa digugat di pengadilan adalah risiko yang sulit ditagih.", "Medici kembali berkuasa tahun 1512, kali ini lewat politik dan Gereja, bukan lewat bank."]
     },
     {
-      title: "Giovanni de' Medici menjadi Paus Leo X",
+      title: "Giovanni de' Medici menjadi Paus Leo X", checked: true,
       region: "eropa",
       field: "politik",
       date: "1513-03-09",
@@ -1517,7 +1517,7 @@ window.TIMELINE = {
       facts: ["Medici melahirkan empat Paus: Leo X, Klemens VII, Pius IV, dan Leo XI.", "Untuk membiayai Santo Petrus, Leo X mengizinkan penjualan indulgensi besar-besaran di Jerman."]
     },
     {
-      title: "Fuggerei, perumahan sosial tertua, didirikan",
+      title: "Fuggerei, perumahan sosial tertua, didirikan", checked: true,
       region: "eropa",
       field: "ekonomi",
       date: "1516",
@@ -1527,7 +1527,7 @@ window.TIMELINE = {
       facts: ["Tahun 1523 sudah berdiri 52 rumah.", "Akta yayasannya diteken tahun 1521 dan dananya masih membiayai Fuggerei sampai sekarang.", "Syarat tambahan penghuni: berdoa tiga kali sehari untuk keluarga Fugger."]
     },
     {
-      title: "Fugger membiayai pemilihan Karel V",
+      title: "Fugger membiayai pemilihan Karel V", checked: true,
       region: "eropa",
       field: "ekonomi",
       date: "1519-06-28",
@@ -1537,7 +1537,7 @@ window.TIMELINE = {
       facts: ["Sebagian besar dana kampanye Karel V datang dari Fugger; sisanya dari bankir lain seperti Welser.", "Karel V kemudian menguasai Spanyol, Belanda, sebagian Italia, Austria, dan jajahan Amerika, tapi selalu berutang kepada bankirnya."]
     },
     {
-      title: "Luther menulis 95 Dalil",
+      title: "Luther menulis 95 Dalil", checked: true,
       region: "eropa",
       field: "politik",
       date: "1517-10-31",
@@ -1547,17 +1547,17 @@ window.TIMELINE = {
       facts: ["Albrecht meminjam dari Jakob Fugger untuk membayar Roma supaya boleh memegang jabatan uskup agung Mainz; separuh hasil indulgensi di wilayahnya dipakai melunasi pinjaman itu.", "Protes ini dianggap awal Reformasi Protestan, yang memecah Gereja Barat."]
     },
     {
-      title: "Spanyol gagal bayar, Fugger terpukul",
+      title: "Spanyol gagal bayar, Fugger terpukul", checked: true,
       region: "eropa",
       field: "ekonomi",
       date: "1557",
       who: ["Jakob Fugger"],
       sources: ["https://en.wikipedia.org/wiki/Fugger_family", "https://en.wikipedia.org/wiki/Jakob_Fugger"],
-      context: "Raja Philip II dari Spanyol, putra Karel V, menghentikan pembayaran utang kerajaan. Ia mengulanginya tahun 1560 dan 1575. Fugger yang meminjamkan sebagian besar uangnya kepada Habsburg kehilangan sebagian besar kekayaannya.",
+      context: "Raja Philip II dari Spanyol, putra Karel V, menghentikan pembayaran utang kerajaan. Ia mengulanginya tahun 1560 dan 1575. Fugger yang meminjamkan sebagian besar uangnya kepada Habsburg menderita kerugian besar.",
       facts: ["Perusahaan dagang Fugger akhirnya dibubarkan tahun 1657, walau keluarganya tetap menjadi tuan tanah dan bangsawan.", "Pola yang sama dengan Medici: kreditor terbesar raja adalah korban terbesar ketika raja tak mau bayar."]
     },
     {
-      title: "Mitsui membuka toko kain Echigoya di Edo",
+      title: "Mitsui membuka toko kain Echigoya di Edo", checked: true,
       region: "asia",
       field: "bisnis",
       date: "1673",
@@ -1566,7 +1566,7 @@ window.TIMELINE = {
       facts: ["Toko ini menjadi department store Mitsukoshi, yang masih berdiri di Nihonbashi.", "Dari kain, Mitsui masuk ke penukaran uang dan menjadi bankir pemerintah Tokugawa."]
     },
     {
-      title: "Pakta Keluarga Medici",
+      title: "Pakta Keluarga Medici", checked: true,
       region: "eropa",
       field: "politik",
       date: "1737-10-31",
@@ -1575,7 +1575,7 @@ window.TIMELINE = {
       facts: ["Koleksi itu kini menjadi inti Galeri Uffizi.", "Kekayaan bank sudah lama habis; yang tersisa dari Medici adalah seni dan kotanya."]
     },
     {
-      title: "Du Pont membangun pabrik mesiu di Brandywine",
+      title: "Du Pont membangun pabrik mesiu di Brandywine", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1802",
@@ -1585,7 +1585,7 @@ window.TIMELINE = {
       facts: ["Pabrik ini memproduksi bahan peledak dari 1802 sampai 1921 dan kini menjadi museum Hagley.", "Perusahaan mesiu ini kelak beralih ke kimia: neoprena, nilon, Teflon, dan Kevlar."]
     },
     {
-      title: "Friedrich Krupp mendirikan pabrik baja tuang",
+      title: "Friedrich Krupp mendirikan pabrik baja tuang", checked: true,
       region: "eropa",
       field: "bisnis",
       date: "1811",
@@ -1594,17 +1594,17 @@ window.TIMELINE = {
       facts: ["Keluarga Krupp sudah tercatat di Essen sejak 1587 sebagai pedagang.", "Dari pabrik ini lahir salah satu produsen senjata terbesar dunia."]
     },
     {
-      title: "Krupp memamerkan baja di Great Exhibition",
+      title: "Krupp memamerkan baja di Great Exhibition", checked: true,
       region: "eropa",
       field: "bisnis",
       date: "1851",
       who: ["Alfred Krupp"],
       sources: ["https://en.wikipedia.org/wiki/Alfred_Krupp"],
       context: "Di pameran dunia pertama di Crystal Palace, London, Alfred Krupp memajang balok baja tuang seberat sekitar 2 ton, terbesar saat itu. Dunia mulai melirik baja Jerman.",
-      facts: ["Di tahun yang sama Krupp mematenkan roda kereta tanpa sambungan, sumber pendapatan utamanya dari rel Amerika."]
+      facts: ["Tak lama kemudian (1852–1853) Krupp mengembangkan roda kereta tanpa sambungan, yang menjadi sumber pendapatan utamanya dari rel kereta Amerika."]
     },
     {
-      title: "Wallenberg mendirikan Stockholms Enskilda Bank",
+      title: "Wallenberg mendirikan Stockholms Enskilda Bank", checked: true,
       region: "eropa",
       field: "ekonomi",
       date: "1856",
@@ -1614,7 +1614,7 @@ window.TIMELINE = {
       facts: ["Kini menjadi SEB setelah bergabung dengan Skandinaviska Banken tahun 1972.", "Pada 1970-an perusahaan-perusahaan Wallenberg mempekerjakan sekitar 40 persen tenaga kerja industri Swedia."]
     },
     {
-      title: "Thomas Mellon membuka bank di Pittsburgh",
+      title: "Thomas Mellon membuka bank di Pittsburgh", checked: true,
       region: "amerika",
       field: "ekonomi",
       date: "1869",
@@ -1623,7 +1623,7 @@ window.TIMELINE = {
       facts: ["Bank ini kelak menjadi Mellon Bank, kini bagian dari BNY Mellon.", "Keluarga Mellon menjadi pemilik utama Alcoa dan Gulf Oil."]
     },
     {
-      title: "Grand Central Depot dibuka",
+      title: "Grand Central Depot dibuka", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1871",
@@ -1633,7 +1633,7 @@ window.TIMELINE = {
       facts: ["Stasiun ini kemudian dibangun ulang menjadi Grand Central Terminal yang berdiri sekarang.", "Vanderbilt dijuluki 'robber baron' karena memakai monopoli dan lobi politik."]
     },
     {
-      title: "Vanderbilt University didirikan",
+      title: "Vanderbilt University didirikan", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1873",
@@ -1643,7 +1643,7 @@ window.TIMELINE = {
       facts: ["Ini sumbangan terbesar Vanderbilt seumur hidupnya; sebagian besar hartanya diwariskan ke satu putra."]
     },
     {
-      title: "Mitsui Bank, bank swasta pertama Jepang",
+      title: "Mitsui Bank, bank swasta pertama Jepang", checked: true,
       region: "asia",
       field: "ekonomi",
       date: "1876-07-01",
@@ -1652,7 +1652,7 @@ window.TIMELINE = {
       facts: ["Kini bagian dari Sumitomo Mitsui Banking Corporation.", "Zaibatsu seperti Mitsui dibubarkan pendudukan Amerika setelah Perang Dunia II, lalu berkumpul lagi sebagai grup usaha yang lebih longgar."]
     },
     {
-      title: "Universitas Chicago didirikan dengan dana Rockefeller",
+      title: "Universitas Chicago didirikan dengan dana Rockefeller", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1890",
@@ -1662,7 +1662,7 @@ window.TIMELINE = {
       facts: ["Rockefeller menyebutnya investasi terbaik yang pernah ia buat.", "Milton Friedman, George Stigler, dan banyak peraih Nobel ekonomi mengajar di sini."]
     },
     {
-      title: "US Steel didirikan",
+      title: "US Steel didirikan", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1901",
@@ -1673,7 +1673,7 @@ window.TIMELINE = {
       facts: ["Morgan mengonsolidasi industri lewat merger, bukan membangun pabrik dari nol.", "Tahun 2025 US Steel diambil alih Nippon Steel dari Jepang."]
     },
     {
-      title: "Hotel Taj Mahal dibuka di Bombay",
+      title: "Hotel Taj Mahal dibuka di Bombay", checked: true,
       region: "asia",
       field: "bisnis",
       date: "1903",
@@ -1683,7 +1683,7 @@ window.TIMELINE = {
       facts: ["Kini dikelola Indian Hotels Company, bagian dari Grup Tata.", "Hotel ini menjadi salah satu sasaran serangan teror Mumbai 2008."]
     },
     {
-      title: "Ford Motor Company didirikan",
+      title: "Ford Motor Company didirikan", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1903-06-16",
@@ -1693,7 +1693,7 @@ window.TIMELINE = {
       facts: ["Keluarga Ford masih mengendalikan 40 persen hak suara lewat saham kelas B, walau kepemilikan sahamnya jauh di bawah separuh."]
     },
     {
-      title: "Tata Iron and Steel Company berdiri",
+      title: "Tata Iron and Steel Company berdiri", checked: true,
       region: "asia",
       field: "bisnis",
       date: "1907-08-26",
@@ -1703,7 +1703,7 @@ window.TIMELINE = {
       facts: ["Kini Tata Steel, salah satu produsen baja terbesar dunia.", "Sekitar 66 persen saham Tata Sons, induk grup ini, dimiliki yayasan amal keluarga Tata."]
     },
     {
-      title: "Model T diluncurkan",
+      title: "Model T diluncurkan", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1908-10-01",
@@ -1713,7 +1713,7 @@ window.TIMELINE = {
       facts: ["Tahun 1918 separuh mobil di Amerika adalah Model T.", "Mobil berubah dari barang mewah menjadi alat transportasi kelas menengah."]
     },
     {
-      title: "Rockefeller Foundation didirikan",
+      title: "Rockefeller Foundation didirikan", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1913-05-14",
@@ -1723,7 +1723,7 @@ window.TIMELINE = {
       facts: ["Yayasan ini mendanai pemberantasan cacing tambang dan penelitian vaksin demam kuning.", "Tahun yang sama Amerika mulai memungut pajak penghasilan; yayasan menjadi cara orang kaya mengelola harta lintas generasi."]
     },
     {
-      title: "Ban berjalan pertama di pabrik Ford",
+      title: "Ban berjalan pertama di pabrik Ford", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1913",
@@ -1733,7 +1733,7 @@ window.TIMELINE = {
       facts: ["Highland Park menjadi pabrik pertama di dunia yang merakit mobil di ban berjalan.", "Cara kerja ini menyebar ke seluruh industri dan dikenal sebagai Fordisme."]
     },
     {
-      title: "Ford menggaji lima dolar sehari",
+      title: "Ford menggaji lima dolar sehari", checked: true,
       region: "amerika",
       field: "ekonomi",
       date: "1914-01-05",
@@ -1743,16 +1743,16 @@ window.TIMELINE = {
       facts: ["Ekonom menyebut ini contoh 'efficiency wage': gaji tinggi bisa lebih murah daripada terus melatih pekerja baru."]
     },
     {
-      title: "Investor AB didirikan",
+      title: "Investor AB didirikan", checked: true,
       region: "eropa",
       field: "ekonomi",
       date: "1916",
       sources: ["https://en.wikipedia.org/wiki/Investor_AB", "https://en.wikipedia.org/wiki/Wallenberg_family"],
       context: "Aturan baru Swedia membatasi bank memegang saham perusahaan, jadi keluarga Wallenberg memindahkan saham industrinya ke perusahaan investasi terpisah. Investor AB menjadi alat keluarga mengendalikan banyak perusahaan sekaligus.",
-      facts: ["Kini memegang saham besar di Ericsson, ABB, Atlas Copco, AstraZeneca, dan EQT.", "Investor AB adalah perusahaan publik paling bernilai di bursa Swedia."]
+      facts: ["Kini memegang saham besar di Ericsson, ABB, Atlas Copco, AstraZeneca, dan EQT.", "Investor AB adalah salah satu perusahaan publik paling bernilai di bursa Swedia."]
     },
     {
-      title: "Andrew Mellon menjadi Menteri Keuangan",
+      title: "Andrew Mellon menjadi Menteri Keuangan", checked: true,
       region: "amerika",
       field: "ekonomi",
       date: "1921-03-09",
@@ -1762,7 +1762,7 @@ window.TIMELINE = {
       facts: ["Menjabat di bawah Presiden Harding, Coolidge, dan Hoover sampai 1932.", "Setelah Crash, Mellon dikenang menyarankan 'likuidasi' saja, walau kutipan itu berasal dari memoar Hoover."]
     },
     {
-      title: "DuPont menemukan nilon",
+      title: "DuPont menemukan nilon", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1935",
@@ -1771,7 +1771,7 @@ window.TIMELINE = {
       facts: ["Stoking nilon dijual mulai 1940 dan laku keras.", "DuPont kemudian bergabung dengan Dow tahun 2017 lalu dipecah tiga."]
     },
     {
-      title: "Morgan Stanley lahir dari pemisahan bank",
+      title: "Morgan Stanley lahir dari pemisahan bank", checked: true,
       region: "amerika",
       field: "ekonomi",
       date: "1935",
@@ -1781,7 +1781,7 @@ window.TIMELINE = {
       facts: ["J.P. Morgan & Co. kemudian bergabung dengan Chase Manhattan, bank yang lama dikaitkan dengan keluarga Rockefeller, menjadi JPMorgan Chase (2000).", "Glass–Steagall dicabut tahun 1999, beberapa tahun sebelum krisis 2008."]
     },
     {
-      title: "National Gallery of Art dibuka",
+      title: "National Gallery of Art dibuka", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "1941-03-17",
@@ -1791,7 +1791,7 @@ window.TIMELINE = {
       facts: ["Didirikan lewat resolusi Kongres tahun 1937, tahun Mellon wafat.", "Anak-anak Mellon, Paul dan Ailsa, ikut menyumbang koleksi."]
     },
     {
-      title: "Pengadilan Krupp di Nuremberg",
+      title: "Pengadilan Krupp di Nuremberg", checked: true,
       region: "eropa",
       field: "perang",
       date: "1948",
@@ -1801,7 +1801,7 @@ window.TIMELINE = {
       facts: ["Alfried divonis 12 tahun penjara dan harta disita, tapi dibebaskan tahun 1951 dan perusahaannya dikembalikan.", "Dinasti industri bisa bertahan dari kekalahan perang, tapi namanya tercemar."]
     },
     {
-      title: "Thyssen dan Krupp bergabung",
+      title: "Thyssen dan Krupp bergabung", checked: true,
       region: "eropa",
       field: "bisnis",
       date: "1999",
@@ -1810,7 +1810,7 @@ window.TIMELINE = {
       facts: ["Kantor pusat operasionalnya di Duisburg dan Essen."]
     },
     {
-      title: "Tata membeli Jaguar Land Rover",
+      title: "Tata membeli Jaguar Land Rover", checked: true,
       region: "asia",
       field: "bisnis",
       date: "2008",
@@ -1819,7 +1819,7 @@ window.TIMELINE = {
       facts: ["Pembelian dipimpin Ratan Tata, ketua Tata Sons 1991–2012.", "JLR kini salah satu pemberi kerja otomotif terbesar di Inggris."]
     },
     {
-      title: "Rockefeller Brothers Fund melepas saham energi fosil",
+      title: "Rockefeller Brothers Fund melepas saham energi fosil", checked: true,
       region: "amerika",
       field: "bisnis",
       date: "2014",
@@ -1829,7 +1829,7 @@ window.TIMELINE = {
       facts: ["ExxonMobil adalah pecahan terbesar Standard Oil, perusahaan yang membuat keluarga ini kaya."]
     },
     {
-      title: "Air India kembali ke Tata",
+      title: "Air India kembali ke Tata", checked: true,
       region: "asia",
       field: "bisnis",
       date: "2022-01-27",
@@ -1838,7 +1838,7 @@ window.TIMELINE = {
       facts: ["Kini dimiliki Grup Tata (74,9%) dan Singapore Airlines (25,1%)."]
     },
     {
-      title: "Achilles dan Perang Troya", region: "eropa", field: "perang",
+      title: "Achilles dan Perang Troya", checked: true, region: "eropa", field: "perang",
       sources: ["https://en.wikipedia.org/wiki/Trojan_War"],
       effects: [["Pertempuran Gaugamela", "Aleksander mengidolakan Achilles dan membawa Iliad ke medan perang; ia ingin menjadi Achilles yang baru."]],
       context: "Perang Troya berada di batas antara mitos dan sejarah. Arkeologi menunjukkan kota Troya memang pernah dihancurkan sekitar abad ke-12 SM, di masa runtuhnya peradaban Zaman Perunggu di Mediterania timur.",
@@ -1863,7 +1863,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Singapura merdeka", region: "asia", field: "politik",
+      title: "Singapura merdeka", checked: true, region: "asia", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Proclamation_of_Singapore"],
       effects: [["Temasek didirikan", "Negara kecil yang baru merdeka membangun perusahaan-perusahaan negara, lalu menyatukannya di Temasek."]],
       who: ["Lee Kuan Yew"],
@@ -2725,7 +2725,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Black Death melanda Eropa", region: "eropa", field: "ekonomi",
+      title: "Black Death melanda Eropa", checked: true, region: "eropa", field: "ekonomi",
       context: "Wabah pes terbawa kapal dagang dari Laut Hitam ke pelabuhan Sisilia, lalu menyebar ke seluruh Eropa mengikuti jalur perdagangan dalam beberapa tahun.",
       date: "1347-10", approx: true, sources: ["https://en.wikipedia.org/wiki/Black_Death"],
       facts: [
@@ -2735,7 +2735,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Kaum Luddite merusak mesin tenun", region: "eropa", field: "ekonomi",
+      title: "Kaum Luddite merusak mesin tenun", checked: true, region: "eropa", field: "ekonomi",
       context: "Penenun terampil di Inggris tengah dan utara kehilangan pekerjaan dan upah karena mesin yang bisa dijalankan pekerja murah. Di tengah harga pangan yang mahal akibat Perang Napoleon, mereka menghancurkan mesin di malam hari.",
       date: "1811-03", approx: true, sources: ["https://en.wikipedia.org/wiki/Luddite"],
       facts: [
@@ -2745,7 +2745,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tarif Smoot-Hawley disahkan", region: "amerika", field: "ekonomi",
+      title: "Tarif Smoot-Hawley disahkan", checked: true, region: "amerika", field: "ekonomi",
       context: "Awalnya dirancang untuk melindungi petani Amerika, daftar barangnya terus bertambah selama dibahas di Kongres. Undang-undang ini disahkan ketika ekonomi dunia baru mulai jatuh setelah crash 1929.",
       date: "1930-06-17", sources: ["https://en.wikipedia.org/wiki/Smoot%E2%80%93Hawley_Tariff_Act"],
       facts: [
@@ -2755,7 +2755,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "FDIC dibentuk untuk menjamin simpanan", region: "amerika", field: "ekonomi",
+      title: "FDIC dibentuk untuk menjamin simpanan", checked: true, region: "amerika", field: "ekonomi",
       context: "Ribuan bank Amerika bangkrut di awal Depresi Besar, dan setiap kebangkrutan memicu rush ke bank lain. Banking Act 1933 membentuk lembaga penjamin simpanan supaya nasabah tidak perlu berebut menarik uang.",
       date: "1933-06-16", sources: ["https://en.wikipedia.org/wiki/Federal_Deposit_Insurance_Corporation"],
       facts: [
@@ -2765,7 +2765,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tulip mania pecah di Belanda", region: "eropa", field: "ekonomi",
+      title: "Tulip mania pecah di Belanda", checked: true, region: "eropa", field: "ekonomi",
       context: "Belanda abad ke-17 adalah negara terkaya di Eropa berkat perdagangan, termasuk dari VOC. Uang yang melimpah dan pasar berjangka yang baru lahir membuat orang berspekulasi pada barang mewah seperti tulip.",
       date: "1637-02", approx: true, sources: ["https://en.wikipedia.org/wiki/Tulip_mania"],
       facts: [
@@ -2775,7 +2775,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "South Sea Bubble pecah", region: "eropa", field: "ekonomi",
+      title: "South Sea Bubble pecah", checked: true, region: "eropa", field: "ekonomi",
       who: ["Isaac Newton"],
       effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith mengkritik monopoli dagang dan perusahaan saham gabungan, termasuk South Sea Company."]],
       context: "Inggris ingin mengurangi utang perangnya dengan menukarnya menjadi saham perusahaan dagang. Janji keuntungan dari perdagangan dengan Amerika Selatan memicu demam saham yang melibatkan bangsawan sampai rakyat biasa.",
@@ -2783,11 +2783,11 @@ window.TIMELINE = {
       facts: [
         "Saham South Sea Company naik sekitar sepuluh kali lipat dalam setahun, lalu runtuh pada musim gugur 1720.",
         "Isaac Newton ikut rugi besar dan konon berkata ia bisa menghitung gerak benda langit, tapi tidak kegilaan manusia.",
-        "Parlemen Inggris lalu membuat Bubble Act yang membatasi pendirian perusahaan saham selama lebih dari seabad."
+        "Bubble Act, yang disahkan Juni 1720 atas dorongan South Sea Company sendiri, membatasi pendirian perusahaan saham sampai dicabut tahun 1825."
       ]
     },
     {
-      title: "Adam Smith menerbitkan The Wealth of Nations", "who": ["Adam Smith"], region: "eropa", field: "ekonomi",
+      title: "Adam Smith menerbitkan The Wealth of Nations", checked: true, "who": ["Adam Smith"], region: "eropa", field: "ekonomi",
       effects: [["Undang-Undang Agraria 1870", "Gagasan pasar bebas ala Smith menjadi pegangan kaum liberal Belanda yang mengakhiri monopoli negara."]],
       context: "Saat itu negara-negara Eropa percaya kekayaan berarti menumpuk emas dan membatasi impor (merkantilisme). Smith berargumen bahwa pasar bebas dan pembagian kerja yang membuat bangsa kaya, gagasan yang menjadi dasar ilmu ekonomi modern.",
       date: "1776-03-09", sources: ["https://en.wikipedia.org/wiki/The_Wealth_of_Nations"],
@@ -2798,7 +2798,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bank sentral Amerika (The Fed) dibentuk", region: "amerika", field: "ekonomi",
+      title: "Bank sentral Amerika (The Fed) dibentuk", checked: true, region: "amerika", field: "ekonomi",
       effects: [["Crash Wall Street dan awal Great Depression", "The Fed menaikkan bunga pada 1928–1929 lalu gagal menyelamatkan ribuan bank yang runtuh."]],
       context: "Amerika berkali-kali dilanda kepanikan bank karena tidak punya bank sentral yang bisa meminjamkan uang darurat. The Fed dibentuk sebagai 'penolong terakhir', dan kini keputusannya menggerakkan pasar seluruh dunia.",
       date: "1913-12-23", sources: ["https://en.wikipedia.org/wiki/Federal_Reserve_Act"],
@@ -2808,7 +2808,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Crash Wall Street dan awal Great Depression", region: "amerika", field: "ekonomi",
+      title: "Crash Wall Street dan awal Great Depression", checked: true, region: "amerika", field: "ekonomi",
       who: ["Jesse Livermore", "Benjamin Graham"],
       context: "Tahun 1920-an Amerika makmur, dan banyak orang membeli saham dengan uang pinjaman. Saat harga berbalik turun, penjualan paksa memicu kejatuhan beruntun, lalu kebijakan yang keliru mengubah crash menjadi depresi global.",
       date: "1929-10-29", sources: ["https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929", "https://en.wikipedia.org/wiki/Great_Depression"],
@@ -2841,7 +2841,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "New Deal Roosevelt", region: "amerika", field: "ekonomi",
+      title: "New Deal Roosevelt", checked: true, region: "amerika", field: "ekonomi",
       context: "Saat Roosevelt dilantik, sistem perbankan Amerika nyaris lumpuh dan seperempat pekerja menganggur. New Deal menandai pergeseran besar: negara ikut aktif mengatur dan menggerakkan ekonomi.",
       date: "1933-03-04", sources: ["https://en.wikipedia.org/wiki/New_Deal"],
       note: "Roosevelt dilantik",
@@ -2852,7 +2852,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Konferensi Bretton Woods", region: "dunia", field: "ekonomi",
+      title: "Konferensi Bretton Woods", checked: true, region: "dunia", field: "ekonomi",
       who: ["John Maynard Keynes"],
       context: "Perang Dunia II hampir usai, dan para pemenang ingin mencegah terulangnya perang dagang dan devaluasi tahun 1930-an. Amerika, yang memegang sebagian besar emas dunia, menjadi pusat sistem baru itu.",
       date: "1944-07-01", end: "1944-07-22", sources: ["https://en.wikipedia.org/wiki/Bretton_Woods_system"],
@@ -2870,7 +2870,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Marshall Plan", region: "eropa", field: "ekonomi",
+      title: "Marshall Plan", checked: true, region: "eropa", field: "ekonomi",
       effects: [["Konferensi Meja Bundar", "Amerika menghentikan bantuan Marshall untuk Hindia Belanda dan memakai ketergantungan Belanda pada dana itu sebagai alat tekan; sejarawan masih berdebat seberapa menentukan."]],
       context: "Eropa hancur setelah perang dan Amerika khawatir rakyat yang miskin beralih ke komunisme. Bantuan ini sekaligus menjadi alat Perang Dingin, dan Amerika memakainya untuk menekan Belanda soal Indonesia.",
       date: "1948-04-03", sources: ["https://en.wikipedia.org/wiki/Marshall_Plan"],
@@ -2959,7 +2959,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "OPEC didirikan", region: "asia", field: "ekonomi",
+      title: "OPEC didirikan", checked: true, region: "asia", field: "ekonomi",
       context: "Tahun 1950-an harga minyak ditentukan segelintir perusahaan Barat yang dijuluki 'Tujuh Saudari'. Negara produsen bersatu agar punya suara atas sumber daya mereka sendiri.",
       date: "1960-09-14", sources: ["https://en.wikipedia.org/wiki/OPEC"],
       facts: [
@@ -2971,7 +2971,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Nixon menghentikan konversi dolar ke emas", region: "amerika", field: "ekonomi",
+      title: "Nixon menghentikan konversi dolar ke emas", checked: true, region: "amerika", field: "ekonomi",
       context: "Biaya Perang Vietnam dan defisit membuat jumlah dolar di luar negeri jauh melebihi emas Amerika. Negara lain mulai menukar dolar ke emas, dan Nixon memilih menutup jendela itu.",
       date: "1971-08-15", sources: ["https://en.wikipedia.org/wiki/Nixon_shock"],
       note: "Nixon shock",
@@ -2988,7 +2988,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Embargo minyak 1973", region: "asia", field: "ekonomi",
+      title: "Embargo minyak 1973", checked: true, region: "asia", field: "ekonomi",
       context: "Negara Arab ingin menekan Barat yang mendukung Israel dalam Perang Yom Kippur. Embargo ini menunjukkan kekuatan OPEC dan mengakhiri era minyak murah.",
       date: "1973-10-17", sources: ["https://en.wikipedia.org/wiki/1973_oil_crisis"],
       facts: [
@@ -3016,13 +3016,13 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Deng Xiaoping membuka ekonomi Tiongkok", "who": ["Deng Xiaoping"], region: "asia", field: "ekonomi",
+      title: "Deng Xiaoping membuka ekonomi Tiongkok", checked: true, "who": ["Deng Xiaoping"], region: "asia", field: "ekonomi",
       context: "Setelah kekacauan Revolusi Kebudayaan dan wafatnya Mao, Tiongkok sangat miskin. Deng memilih jalan pragmatis: 'tidak penting kucing hitam atau putih, asal bisa menangkap tikus'.",
       date: "1978-12-18", sources: ["https://en.wikipedia.org/wiki/Chinese_economic_reform"],
       facts: [
         "Sidang Pleno Ketiga Komite Sentral Partai Komunis memulai era 'reformasi dan keterbukaan'.",
         "Zona ekonomi khusus Shenzhen dibuka 1980; kota nelayan itu kini berpenduduk lebih dari 17 juta jiwa.",
-        "Pengusaha Tionghoa perantauan, termasuk dari Indonesia seperti Liem Sioe Liong dan Mochtar Riady, termasuk investor awal di kampung halaman mereka."
+        "Pengusaha Tionghoa perantauan, termasuk dari Indonesia seperti Liem Sioe Liong dan Mochtar Riady, termasuk investor awal di kampung halaman leluhur mereka."
       ],
       effects: [
         ["Tiongkok masuk WTO", "Dua dekade reformasi membawa Tiongkok ke perdagangan dunia."]
@@ -3039,7 +3039,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Volcker menaikkan suku bunga", "who": ["Paul Volcker"], region: "amerika", field: "ekonomi",
+      title: "Volcker menaikkan suku bunga", checked: true, "who": ["Paul Volcker"], region: "amerika", field: "ekonomi",
       context: "Inflasi Amerika di akhir 1970-an mencapai dua digit akibat dua guncangan minyak. Volcker memilih obat pahit: bunga sangat tinggi yang memicu resesi tapi mematahkan inflasi.",
       date: "1979-10-06", sources: ["https://en.wikipedia.org/wiki/Paul_Volcker"],
       facts: [
@@ -3052,7 +3052,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Plaza Accord", region: "dunia", field: "ekonomi",
+      title: "Plaza Accord", checked: true, region: "dunia", field: "ekonomi",
       context: "Dolar terlalu kuat dan defisit dagang Amerika dengan Jepang membengkak, memicu tekanan proteksionisme. Negara-negara besar sepakat melemahkan dolar bersama-sama, dengan dampak besar ke Asia.",
       date: "1985-09-22", sources: ["https://en.wikipedia.org/wiki/Plaza_Accord"],
       facts: [
@@ -3067,7 +3067,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Harga minyak anjlok 1986", region: "dunia", field: "ekonomi",
+      title: "Harga minyak anjlok 1986", checked: true, region: "dunia", field: "ekonomi",
       context: "Harga tinggi tahun 1970-an mendorong produksi baru di Laut Utara dan Alaska serta penghematan energi. Arab Saudi berhenti menahan produksi untuk merebut kembali pangsa pasarnya, dan harga runtuh.",
       date: "1986", approx: true, sources: ["https://en.wikipedia.org/wiki/1980s_oil_glut"],
       facts: [
@@ -3082,7 +3082,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Black Monday", region: "amerika", field: "ekonomi",
+      title: "Black Monday", checked: true, region: "amerika", field: "ekonomi",
       effects: [["Buffett membeli saham Coca-Cola", "Harga saham yang jatuh setelah crash memberi Buffett kesempatan membeli merek terbaik dunia."], ["Bubble ekonomi Jepang pecah", "Khawatir mengulang kejatuhan pasar, Bank of Japan menunda menaikkan bunga; bubble saham dan tanah makin besar sebelum pecah."]],
       context: "Stock market naik tajam sejak 1982 di tengah kekhawatiran defisit dan bunga. Program perdagangan otomatis yang menjual saat harga turun mempercepat kejatuhan.",
       date: "1987-10-19", sources: ["https://en.wikipedia.org/wiki/Black_Monday_(1987)"],
@@ -3092,7 +3092,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bubble ekonomi Jepang pecah", region: "asia", field: "ekonomi",
+      title: "Bubble ekonomi Jepang pecah", checked: true, region: "asia", field: "ekonomi",
       context: "Setelah Plaza Accord, Bank of Japan menurunkan bunga untuk melawan yen kuat, dan kredit murah mengalir ke saham dan tanah. Ketika bunga dinaikkan, harga aset runtuh dan bank-bank Jepang tertimbun kredit macet.",
       date: "1989-12-29", sources: ["https://en.wikipedia.org/wiki/Japanese_asset_price_bubble"],
       note: "Nikkei di puncak",
@@ -3108,7 +3108,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Runtuhnya Uni Soviet", region: "eropa", field: "politik",
+      title: "Runtuhnya Uni Soviet", checked: true, region: "eropa", field: "politik",
       context: "Ekonomi komando Soviet sudah lama stagnan, dan jatuhnya harga minyak menghabiskan devisanya. Reformasi Gorbachev membuka kebebasan yang justru mempercepat bubarnya negara itu.",
       date: "1991-12-26", sources: ["https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union"],
       facts: [
@@ -3121,18 +3121,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Black Wednesday dan George Soros", region: "eropa", field: "ekonomi",
-      effects: [["Euro diluncurkan", "Inggris keluar dari mekanisme kurs Eropa dan tidak pernah memakai euro."]],
-      context: "Inggris mematok pound ke mark Jerman, sementara Jerman menaikkan bunga untuk membiayai reunifikasi. Spekulan bertaruh Inggris tak akan sanggup bertahan, dan mereka benar.",
-      date: "1992-09-16", sources: ["https://en.wikipedia.org/wiki/Black_Wednesday"],
-      facts: [
-        "Inggris terpaksa keluar dari mekanisme kurs Eropa setelah poundsterling diserang spekulan.",
-        "George Soros disebut meraup sekitar 1 miliar dolar dalam sehari dan dijuluki 'orang yang membangkrutkan Bank of England'.",
-        "Lima tahun kemudian Mahathir Mohamad menuding Soros ikut menjatuhkan mata uang Asia."
-      ]
-    },
-    {
-      title: "WTO berdiri", region: "dunia", field: "ekonomi",
+      title: "WTO berdiri", checked: true, region: "dunia", field: "ekonomi",
       context: "Setelah putaran perundingan Uruguay selama delapan tahun, negara-negara sepakat membuat lembaga perdagangan dengan mekanisme sengketa yang mengikat. Era globalisasi 1990-an mencapai puncaknya.",
       date: "1995-01-01", sources: ["https://en.wikipedia.org/wiki/World_Trade_Organization"],
       facts: [
@@ -3145,7 +3134,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Krisis Asia dimulai di Thailand", region: "asia", field: "ekonomi",
+      title: "Krisis Asia dimulai di Thailand", checked: true, region: "asia", field: "ekonomi",
       who: ["George Soros"],
       context: "Ekonomi Asia Tenggara tumbuh pesat dengan utang dolar jangka pendek, sementara kurs dipatok dan pengawasan bank lemah. Ketika investor ragu, uang mengalir keluar serentak dan patokan kurs runtuh satu per satu.",
       date: "1997-07-02", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis"],
@@ -3221,7 +3210,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Rusia gagal bayar utang", region: "eropa", field: "ekonomi",
+      title: "Rusia gagal bayar utang", checked: true, region: "eropa", field: "ekonomi",
       context: "Rusia pasca-Soviet membiayai defisitnya dengan obligasi berbunga sangat tinggi. Krisis Asia menurunkan harga minyak dan membuat investor menjauh, sehingga pemerintah tidak sanggup membayar.",
       effects: [["Argentina gagal bayar utang", "Krisis menjalar ke Brasil yang mendevaluasi real (1999), memukul ekspor Argentina yang peso-nya dipatok ke dolar."]],
       date: "1998-08-17", sources: ["https://en.wikipedia.org/wiki/1998_Russian_financial_crisis"],
@@ -3232,7 +3221,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "G20 dibentuk", region: "dunia", field: "ekonomi",
+      title: "G20 dibentuk", checked: true, region: "dunia", field: "ekonomi",
       context: "Krisis Asia dan Rusia menunjukkan bahwa masalah di negara berkembang bisa mengguncang dunia. Negara kaya G7 mengajak ekonomi besar lain, termasuk Indonesia, untuk berkoordinasi.",
       date: "1999-12-15", sources: ["https://en.wikipedia.org/wiki/G20"],
       facts: [
@@ -3242,7 +3231,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Euro diluncurkan", region: "eropa", field: "ekonomi",
+      title: "Euro diluncurkan", checked: true, region: "eropa", field: "ekonomi",
       context: "Setelah dua perang dunia, Eropa ingin mengikat negara-negaranya lewat ekonomi. Mata uang bersama adalah langkah paling ambisius, walau tanpa anggaran dan pengawasan fiskal bersama.",
       date: "1999-01-01", sources: ["https://en.wikipedia.org/wiki/Euro"],
       facts: [
@@ -3255,7 +3244,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Dot-com bubble pecah", region: "amerika", field: "ekonomi",
+      title: "Dot-com bubble pecah", checked: true, region: "amerika", field: "ekonomi",
       effects: [["Tiger Management ditutup", "Robertson menolak ikut membeli saham internet, investornya kabur, dan ia menutup Tiger saat bubble mulai pecah."], ["Lehman Brothers bangkrut", "The Fed memangkas bunga setelah dot-com pecah, ikut memicu bubble perumahan."]],
       context: "Internet baru menyebar dan investor membayar mahal saham perusahaan yang bahkan belum untung. Bunga yang naik dan laba yang tak kunjung datang memecahkan bubble itu.",
       date: "2000-03-10", sources: ["https://en.wikipedia.org/wiki/Dot-com_bubble"],
@@ -3267,7 +3256,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tiongkok masuk WTO", region: "asia", field: "ekonomi",
+      title: "Tiongkok masuk WTO", checked: true, region: "asia", field: "ekonomi",
       context: "Setelah 15 tahun negosiasi, Tiongkok setuju membuka pasarnya dengan imbalan akses ke pasar dunia. Buruh murah dan investasi asing menjadikannya pusat manufaktur global.",
       date: "2001-12-11", sources: ["https://en.wikipedia.org/wiki/China_and_the_World_Trade_Organization"],
       facts: [
@@ -3285,7 +3274,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Lehman Brothers bangkrut", region: "amerika", field: "ekonomi",
+      title: "Lehman Brothers bangkrut", checked: true, region: "amerika", field: "ekonomi",
       context: "Bank-bank Amerika menumpuk surat berharga dari kredit rumah berisiko tinggi. Ketika harga rumah turun, kerugian menyebar dan pemerintah memutuskan tidak menalangi Lehman, memicu kepanikan global.",
       date: "2008-09-15", sources: ["https://en.wikipedia.org/wiki/Bankruptcy_of_Lehman_Brothers"],
       facts: [
@@ -3305,7 +3294,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "G20 menjadi KTT kepala negara", region: "dunia", field: "ekonomi",
+      title: "G20 menjadi KTT kepala negara", checked: true, region: "dunia", field: "ekonomi",
       context: "Krisis 2008 terlalu besar untuk ditangani negara kaya sendirian, dan Tiongkok serta negara berkembang punya cadangan dana besar. G20 menggantikan G8 sebagai forum ekonomi utama dunia.",
       date: "2008-11-15", sources: ["https://en.wikipedia.org/wiki/2008_G20_Washington_summit"],
       facts: [
@@ -3317,7 +3306,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Krisis utang Yunani", region: "eropa", field: "ekonomi",
+      title: "Krisis utang Yunani", checked: true, region: "eropa", field: "ekonomi",
       effects: [["Draghi berjanji menyelamatkan euro", "Krisis yang menular dari Yunani ke Spanyol dan Italia membuat pasar bertaruh euro akan pecah."], ["Referendum Brexit", "Krisis zona euro memperbesar keraguan warga Inggris terhadap Uni Eropa."]],
       context: "Masuk euro membuat Yunani bisa meminjam semurah Jerman meski ekonominya lemah. Setelah krisis 2008, terungkap angka defisitnya dimanipulasi, dan pasar menolak meminjami lagi.",
       date: "2010-05-02", sources: ["https://en.wikipedia.org/wiki/Greek_government-debt_crisis"],
@@ -3328,7 +3317,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Taper tantrum", region: "amerika", field: "ekonomi",
+      title: "Taper tantrum", checked: true, region: "amerika", field: "ekonomi",
       effects: [["Krisis lira Turki", "Turki, seperti Indonesia, masuk kelompok 'Fragile Five' yang paling rentan saat dolar murah ditarik; kerentanannya meledak pada 2018."]],
       context: "Setelah 2008, The Fed membeli obligasi besar-besaran, dan dolar murah mengalir ke negara berkembang termasuk Indonesia. Sekadar isyarat akan berhenti sudah cukup membuat modal itu kabur.",
       date: "2013-05-22", sources: ["https://en.wikipedia.org/wiki/Taper_tantrum"],
@@ -3349,7 +3338,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang dagang Amerika–Tiongkok", region: "dunia", field: "ekonomi",
+      title: "Perang dagang Amerika–Tiongkok", checked: true, region: "dunia", field: "ekonomi",
       context: "Amerika menuding Tiongkok mencuri teknologi dan menikmati surplus dagang yang tidak adil. Tarif balas-membalas menandai berakhirnya era globalisasi yang mulus.",
       date: "2018-07-06", sources: ["https://en.wikipedia.org/wiki/China–United_States_trade_war"],
       facts: [
@@ -3373,7 +3362,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "WHO menyatakan pandemi COVID-19", region: "dunia", field: "ekonomi",
+      title: "WHO menyatakan pandemi COVID-19", checked: true, region: "dunia", field: "ekonomi",
       context: "Virus baru dari Wuhan menyebar ke seluruh dunia dalam hitungan minggu. Penutupan perbatasan dan pembatasan sosial menghentikan sebagian besar kegiatan ekonomi secara bersamaan.",
       date: "2020-03-11", sources: ["https://en.wikipedia.org/wiki/COVID-19_pandemic"],
       facts: [
@@ -3400,7 +3389,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Rusia menginvasi Ukraina", region: "eropa", field: "perang",
+      title: "Rusia menginvasi Ukraina", checked: true, region: "eropa", field: "perang",
       context: "Rusia dan Ukraina adalah pemasok besar energi, gandum, dan pupuk dunia. Perang ini memicu lonjakan harga yang menguntungkan eksportir komoditas seperti Indonesia, tapi memperparah inflasi global.",
       date: "2022-02-24", sources: ["https://en.wikipedia.org/wiki/Economic_impact_of_the_Russian_invasion_of_Ukraine"],
       facts: [
@@ -3416,7 +3405,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "The Fed menaikkan bunga tercepat dalam 40 tahun", region: "amerika", field: "ekonomi",
+      title: "The Fed menaikkan bunga tercepat dalam 40 tahun", checked: true, region: "amerika", field: "ekonomi",
       context: "Stimulus pandemi, rantai pasok yang macet, dan harga energi yang melonjak membuat inflasi Amerika tertinggi sejak 1981. The Fed, yang sempat menyebut inflasi 'sementara', harus mengejar ketertinggalan.",
       date: "2022-03-16", sources: ["https://en.wikipedia.org/wiki/2021–2023_inflation_surge"],
       facts: [
@@ -3438,7 +3427,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Silicon Valley Bank runtuh", region: "amerika", field: "ekonomi",
+      title: "Silicon Valley Bank runtuh", checked: true, region: "amerika", field: "ekonomi",
       effects: [["Credit Suisse diambil alih UBS", "Kepanikan bank Amerika menular ke bank Eropa yang sudah lemah."]],
       context: "SVB menampung dana startup yang melimpah saat bunga nol dan menanamkannya di obligasi jangka panjang. Saat bunga naik, nilai obligasi itu turun, nasabah panik, dan penarikan lewat aplikasi berlangsung sangat cepat.",
       date: "2023-03-10", sources: ["https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank"],
@@ -3458,7 +3447,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tarif 'Liberation Day' Trump", region: "amerika", field: "ekonomi",
+      title: "Tarif 'Liberation Day' Trump", checked: true, region: "amerika", field: "ekonomi",
       who: ["Scott Bessent"],
       effects: [["Harga emas menembus 4.000 dolar", "Perang tarif menambah ketidakpastian; investor dan bank sentral lari ke emas."]],
       context: "Trump menganggap defisit dagang Amerika sebagai kerugian dan ingin memindahkan pabrik kembali ke Amerika. Tarif dihitung dari besarnya defisit dengan tiap negara, sehingga Indonesia yang surplus dagang dengan Amerika ikut terkena tinggi.",
@@ -3470,7 +3459,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Hiperinflasi Jerman", region: "eropa", field: "ekonomi",
+      title: "Hiperinflasi Jerman", checked: true, region: "eropa", field: "ekonomi",
       who: ["Adolf Hitler"],
       context: "Jerman kalah perang dan dibebani pampasan besar oleh Perjanjian Versailles. Ketika Prancis menduduki Ruhr karena pembayaran tertunda, pemerintah membayar pekerja yang mogok dengan uang cetakan baru.",
       date: "1923-11-15", sources: ["https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic"],
@@ -3542,7 +3531,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Kudeta Park Chung-hee dan lahirnya chaebol", region: "asia", field: "politik",
+      title: "Kudeta Park Chung-hee dan lahirnya chaebol", checked: true, region: "asia", field: "politik",
       context: "Korea Selatan pascaperang sangat miskin dan bergantung bantuan Amerika. Park memilih jalan industrialisasi yang dipimpin negara bersama grup keluarga, model yang mirip dengan hubungan Orde Baru dan konglomerat.",
       date: "1961-05-16", sources: ["https://en.wikipedia.org/wiki/Park_Chung_Hee", "https://en.wikipedia.org/wiki/Chaebol"],
       facts: [
@@ -3556,7 +3545,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Temasek didirikan", region: "asia", field: "ekonomi",
+      title: "Temasek didirikan", checked: true, region: "asia", field: "ekonomi",
       who: ["Lee Kuan Yew"],
       context: "Singapura yang baru merdeka membangun banyak perusahaan negara. Pemerintah memisahkan kepemilikan dari pengelolaan lewat Temasek agar perusahaan-perusahaan itu dijalankan secara komersial.",
       date: "1974-06-25", sources: ["https://en.wikipedia.org/wiki/Temasek_Holdings"],
@@ -3571,7 +3560,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Revolusi Iran dan guncangan minyak kedua", region: "asia", field: "ekonomi",
+      title: "Revolusi Iran dan guncangan minyak kedua", checked: true, region: "asia", field: "ekonomi",
       context: "Pemogokan dan revolusi menggulingkan Shah Iran, sekutu Amerika. Iran adalah salah satu produsen minyak terbesar, dan kepanikan pasar melipatgandakan harga.",
       date: "1979-01-16", sources: ["https://en.wikipedia.org/wiki/1979_oil_crisis"],
       note: "Shah meninggalkan Iran",
@@ -3585,7 +3574,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "India membuka ekonominya", region: "asia", field: "ekonomi",
+      title: "India membuka ekonominya", checked: true, region: "asia", field: "ekonomi",
       context: "Selama empat dekade India menjalankan ekonomi tertutup yang diatur negara dengan pertumbuhan lambat. Perang Teluk yang menaikkan harga minyak dan runtuhnya Soviet membuat cadangan devisanya habis.",
       date: "1991-07-24", sources: ["https://en.wikipedia.org/wiki/Economic_liberalisation_in_India"],
       note: "Anggaran Manmohan Singh",
@@ -3596,7 +3585,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Krisis Tequila di Meksiko", region: "amerika", field: "ekonomi",
+      title: "Krisis Tequila di Meksiko", checked: true, region: "amerika", field: "ekonomi",
       effects: [["Krisis Asia dimulai di Thailand", "Dana talangan besar untuk Meksiko membuat investor yakin negara berkembang akan selalu ditolong, sehingga makin berani meminjamkan dolar jangka pendek ke Asia."]],
       context: "Meksiko baru masuk NAFTA dan menarik banyak modal asing lewat obligasi berbasis dolar. Pemberontakan Zapatista dan pembunuhan calon presiden membuat investor ragu dan menarik dananya.",
       date: "1994-12-20", sources: ["https://en.wikipedia.org/wiki/Mexican_peso_crisis"],
@@ -3607,7 +3596,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Korea Selatan meminta bantuan IMF", region: "asia", field: "ekonomi",
+      title: "Korea Selatan meminta bantuan IMF", checked: true, region: "asia", field: "ekonomi",
       context: "Korea Selatan baru saja masuk OECD, klub negara maju. Tapi chaebol berutang jauh melebihi modalnya, dan bank-banknya bergantung pinjaman jangka pendek dari luar negeri.",
       date: "1997-12-03", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis"],
       facts: [
@@ -3620,7 +3609,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Malaysia menolak IMF dan mematok ringgit", region: "asia", field: "ekonomi",
+      title: "Malaysia menolak IMF dan mematok ringgit", checked: true, region: "asia", field: "ekonomi",
       context: "Mahathir melihat syarat IMF di Indonesia dan Thailand memperparah krisis. Ia memilih menutup arus modal keluar, langkah yang dikecam pasar tapi kemudian dinilai sebagian ekonom ikut menstabilkan Malaysia.",
       date: "1998-09-01", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis", "https://en.wikipedia.org/wiki/Mahathir_Mohamad"],
       facts: [
@@ -3643,7 +3632,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Daewoo runtuh", region: "asia", field: "ekonomi",
+      title: "Daewoo runtuh", checked: true, region: "asia", field: "ekonomi",
       context: "Daewoo tumbuh dengan prinsip 'terlalu besar untuk gagal', berekspansi lewat utang sampai ke Eropa Timur. Krisis 1997 dan reformasi pascakrisis membuat pemerintah Korea membiarkannya runtuh.",
       date: "1999-08", approx: true, sources: ["https://en.wikipedia.org/wiki/Daewoo"],
       facts: [
@@ -3653,7 +3642,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Argentina gagal bayar utang", region: "amerika", field: "ekonomi",
+      title: "Argentina gagal bayar utang", checked: true, region: "amerika", field: "ekonomi",
       context: "Argentina mematok peso ke dolar untuk mematikan hiperinflasi 1980-an. Patokan itu membuat ekspornya mahal, utang menumpuk, dan setelah devaluasi Brasil, ekonominya terjun dalam resesi panjang.",
       date: "2001-12-23", sources: ["https://en.wikipedia.org/wiki/1998–2002_Argentine_great_depression"],
       facts: [
@@ -3666,7 +3655,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Hiperinflasi Zimbabwe", region: "dunia", field: "ekonomi",
+      title: "Hiperinflasi Zimbabwe", checked: true, region: "dunia", field: "ekonomi",
       effects: [["Zimbabwe meluncurkan ZiG", "Setelah hiperinflasi, Zimbabwe berkali-kali mencoba menghidupkan mata uang sendiri yang dipercaya."]],
       context: "Penyitaan lahan pertanian komersial meruntuhkan produksi pangan dan ekspor. Pemerintah Mugabe membiayai belanjanya dengan mencetak uang tanpa batas.",
       date: "2008-11", sources: ["https://en.wikipedia.org/wiki/Hyperinflation_in_Zimbabwe"],
@@ -3677,7 +3666,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bank-bank Islandia runtuh", region: "eropa", field: "ekonomi",
+      title: "Bank-bank Islandia runtuh", checked: true, region: "eropa", field: "ekonomi",
       context: "Setelah privatisasi, tiga bank Islandia berekspansi agresif ke Eropa dengan menarik tabungan online dan pinjaman murah. Negara berpenduduk sekitar 300 ribu jiwa itu tak sanggup menalangi bank yang asetnya berkali lipat ekonominya.",
       date: "2008-10-06", sources: ["https://en.wikipedia.org/wiki/2008–2011_Icelandic_financial_crisis"],
       facts: [
@@ -3687,7 +3676,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tiongkok menyalip Jepang", region: "asia", field: "ekonomi",
+      title: "Tiongkok menyalip Jepang", checked: true, region: "asia", field: "ekonomi",
       effects: [["Tiongkok menerapkan 'tiga garis merah'", "Pertumbuhan yang ditopang properti dan utang membuat Beijing mulai mengerem."]],
       context: "Tiga dekade pertumbuhan rata-rata sekitar 10 persen setahun mengubah Tiongkok dari negara miskin menjadi raksasa. Sementara itu Jepang terjebak dalam stagnasi sejak gelembungnya pecah.",
       date: "2010-08-16", sources: ["https://en.wikipedia.org/wiki/Economy_of_China"],
@@ -3697,7 +3686,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Evergrande gagal bayar", region: "asia", field: "ekonomi",
+      title: "Evergrande gagal bayar", checked: true, region: "asia", field: "ekonomi",
       context: "Properti menjadi mesin utama ekonomi Tiongkok, dan pengembang meminjam besar-besaran untuk membangun. Pemerintah Beijing membatasi utang pengembang pada 2020, dan Evergrande yang paling berutang jatuh lebih dulu.",
       date: "2021-12-09", sources: ["https://en.wikipedia.org/wiki/Evergrande_Group"],
       facts: [
@@ -3707,7 +3696,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Javier Milei menang pemilu Argentina", region: "amerika", field: "politik",
+      title: "Javier Milei menang pemilu Argentina", checked: true, region: "amerika", field: "politik",
       context: "Argentina sudah sembilan kali gagal bayar utang dan hampir selalu dilanda inflasi tinggi. Pemilih yang frustrasi memilih orang luar yang berjanji membongkar negara dan bahkan bank sentral.",
       date: "2023-11-19", sources: ["https://en.wikipedia.org/wiki/Javier_Milei"],
       facts: [
@@ -3788,7 +3777,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pertempuran Gaugamela", region: "asia", field: "perang",
+      title: "Pertempuran Gaugamela", checked: true, region: "asia", field: "perang",
       effects: [["Caesar menyeberangi Sungai Rubicon", "Caesar konon menangis di depan patung Aleksander karena di usia yang sama belum berbuat apa-apa; ia ingin menyamai sang penakluk."]],
       date: "-331-10-01", sources: ["https://en.wikipedia.org/wiki/Battle_of_Gaugamela"],
       who: ["Alexander Agung"],
@@ -3799,7 +3788,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Caesar menyeberangi Sungai Rubicon", region: "eropa", field: "politik",
+      title: "Caesar menyeberangi Sungai Rubicon", checked: true, region: "eropa", field: "politik",
       date: "-49-01-10", sources: ["https://en.wikipedia.org/wiki/Crossing_the_Rubicon"],
       who: ["Julius Caesar"],
       context: "Senat Roma memerintahkan Caesar membubarkan pasukannya setelah ia menaklukkan Galia. Membawa tentara melewati Sungai Rubicon ke Italia berarti melanggar hukum dan menyatakan perang saudara.",
@@ -3812,7 +3801,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Augustus menjadi kaisar pertama Romawi", region: "eropa", field: "politik",
+      title: "Augustus menjadi kaisar pertama Romawi", checked: true, region: "eropa", field: "politik",
       date: "-27-01-16", sources: ["https://en.wikipedia.org/wiki/Augustus"],
       context: "Setelah Caesar dibunuh, Roma kembali dilanda perang saudara. Pemenangnya, Oktavianus, mengakhiri republik tanpa pernah menyebut dirinya raja.",
       facts: [
@@ -3821,7 +3810,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Temujin dinobatkan menjadi Genghis Khan", region: "asia", field: "politik",
+      title: "Temujin dinobatkan menjadi Genghis Khan", checked: true, region: "asia", field: "politik",
       date: "1206", sources: ["https://en.wikipedia.org/wiki/Genghis_Khan"],
       who: ["Genghis Khan"],
       context: "Suku-suku stepa Mongolia selama berabad-abad saling berperang. Temujin menyatukan mereka lewat aliansi dan penaklukan, lalu memimpin mereka keluar dari stepa.",
@@ -3848,7 +3837,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Revolusi Prancis", region: "eropa", field: "politik",
+      title: "Revolusi Prancis", checked: true, region: "eropa", field: "politik",
       date: "1789-07-14", sources: ["https://en.wikipedia.org/wiki/French_Revolution"],
       context: "Prancis bangkrut setelah membiayai perang, termasuk membantu kemerdekaan Amerika, sementara rakyat kelaparan karena harga roti melambung. Kemarahan pada raja dan kaum bangsawan meledak di Paris.",
       facts: [
@@ -3885,7 +3874,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pertempuran Waterloo", region: "eropa", field: "perang",
+      title: "Pertempuran Waterloo", checked: true, region: "eropa", field: "perang",
       date: "1815-06-18", sources: ["https://en.wikipedia.org/wiki/Battle_of_Waterloo"],
       who: ["Napoleon Bonaparte"],
       context: "Napoleon kabur dari pengasingan di Elba dan kembali berkuasa selama 'Seratus Hari'. Negara-negara Eropa mengerahkan pasukan untuk menghentikannya untuk terakhir kali.",
@@ -3948,7 +3937,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Standard Oil didirikan", region: "amerika", field: "bisnis",
+      title: "Standard Oil didirikan", checked: true, region: "amerika", field: "bisnis",
       date: "1870-01-10", sources: ["https://en.wikipedia.org/wiki/Standard_Oil"],
       who: ["John D. Rockefeller Sr."],
       context: "Setelah minyak ditemukan di Pennsylvania (1859), ratusan kilang kecil bersaing liar dan harga naik-turun tajam. Rockefeller menggabungkan kilang-kilang dan menekan biaya serendah mungkin.",
@@ -4001,7 +3990,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Standard Oil dipecah", region: "amerika", field: "bisnis",
+      title: "Standard Oil dipecah", checked: true, region: "amerika", field: "bisnis",
       date: "1911-05-15", sources: ["https://en.wikipedia.org/wiki/Standard_Oil_Co._of_New_Jersey_v._United_States"],
       who: ["John D. Rockefeller Sr."],
       context: "Monopoli Standard Oil memicu kemarahan publik, terutama setelah liputan jurnalis Ida Tarbell. Pemerintah AS menggugatnya dengan Undang-Undang Antimonopoli Sherman.",
@@ -4011,7 +4000,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Dunia I pecah", region: "eropa", field: "perang",
+      title: "Perang Dunia I pecah", checked: true, region: "eropa", field: "perang",
       date: "1914-07-28", sources: ["https://en.wikipedia.org/wiki/World_War_I"],
       context: "Pembunuhan pewaris takhta Austria-Hongaria, Franz Ferdinand, di Sarajevo memicu rantai aliansi yang menyeret negara-negara besar Eropa ke dalam perang.",
       facts: [
@@ -4025,7 +4014,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tragedi Ludlow", region: "amerika", field: "bisnis",
+      title: "Tragedi Ludlow", checked: true, region: "amerika", field: "bisnis",
       effects: [["New Deal Roosevelt", "Kekerasan terhadap buruh tambang jadi latar perjuangan hak berserikat, yang baru dijamin undang-undang lewat Wagner Act 1935 di era New Deal."]],
       date: "1914-04-20", sources: ["https://en.wikipedia.org/wiki/Ludlow_massacre"],
       who: ["John D. Rockefeller Jr."],
@@ -4036,7 +4025,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Revolusi Bolshevik di Rusia", "who": ["Vladimir Lenin"], region: "eropa", field: "politik",
+      title: "Revolusi Bolshevik di Rusia", checked: true, "who": ["Vladimir Lenin"], region: "eropa", field: "politik",
       date: "1917-11-07", sources: ["https://en.wikipedia.org/wiki/October_Revolution"],
       context: "Rusia kalah dan kelaparan dalam Perang Dunia I, dan Tsar sudah turun takhta pada Februari 1917. Partai Bolshevik pimpinan Lenin merebut kekuasaan dari pemerintahan sementara.",
       facts: [
@@ -4049,7 +4038,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perjanjian Versailles", region: "eropa", field: "politik",
+      title: "Perjanjian Versailles", checked: true, region: "eropa", field: "politik",
       who: ["John Maynard Keynes"],
       date: "1919-06-28", sources: ["https://en.wikipedia.org/wiki/Treaty_of_Versailles"],
       context: "Pemenang perang ingin Jerman membayar seluruh kerugian. Ekonom John Maynard Keynes memperingatkan bahwa beban itu akan menghancurkan ekonomi Jerman dan memicu dendam.",
@@ -4076,7 +4065,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Hitler menjadi Kanselir Jerman", region: "eropa", field: "politik",
+      title: "Hitler menjadi Kanselir Jerman", checked: true, region: "eropa", field: "politik",
       date: "1933-01-30", sources: ["https://en.wikipedia.org/wiki/Adolf_Hitler%27s_rise_to_power"],
       who: ["Adolf Hitler"],
       context: "Great Depression membuat sekitar enam juta orang Jerman menganggur. Partai Nazi menjadi partai terbesar di parlemen, dan para politisi konservatif mengira bisa mengendalikan Hitler.",
@@ -4089,7 +4078,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Dunia II pecah di Eropa", region: "eropa", field: "perang",
+      title: "Perang Dunia II pecah di Eropa", checked: true, region: "eropa", field: "perang",
       date: "1939-09-01", sources: ["https://en.wikipedia.org/wiki/World_War_II"],
       who: ["Adolf Hitler"],
       context: "Jerman di bawah Hitler mencaplok Austria dan Cekoslowakia tanpa perlawanan berarti. Saat Jerman menyerbu Polandia, Inggris dan Prancis akhirnya menyatakan perang.",
@@ -4106,11 +4095,11 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Embargo minyak Amerika terhadap Jepang", region: "amerika", field: "ekonomi",
+      title: "Embargo minyak Amerika terhadap Jepang", checked: true, region: "amerika", field: "ekonomi",
       date: "1941-08-01", sources: ["https://en.wikipedia.org/wiki/Events_leading_to_the_attack_on_Pearl_Harbor"],
       context: "Jepang menduduki Indocina Prancis. Amerika membalas dengan membekukan aset Jepang dan menghentikan ekspor minyak, padahal sebagian besar minyak Jepang berasal dari Amerika.",
       facts: [
-        "Pemerintah Hindia Belanda di pengasingan ikut menolak memenuhi permintaan minyak Jepang.",
+        "Pemerintah Hindia Belanda, yang tunduk pada pemerintah Belanda di pengasingan di London, ikut menolak memenuhi permintaan minyak Jepang.",
         "Tanpa minyak, armada Jepang hanya bertahan sekitar dua tahun, sehingga Jepang memutuskan merebut ladang minyak Hindia Belanda."
       ],
       effects: [
@@ -4119,7 +4108,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Serangan Pearl Harbor", region: "amerika", field: "perang",
+      title: "Serangan Pearl Harbor", checked: true, region: "amerika", field: "perang",
       date: "1941-12-07", sources: ["https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor"],
       context: "Untuk merebut minyak dan sumber daya Asia Tenggara, Jepang perlu melumpuhkan armada Pasifik Amerika terlebih dahulu.",
       facts: [
@@ -4144,7 +4133,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bom atom Hiroshima dan Nagasaki", region: "asia", field: "perang",
+      title: "Bom atom Hiroshima dan Nagasaki", checked: true, region: "asia", field: "perang",
       date: "1945-08-06", sources: ["https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki"],
       context: "Amerika ingin mengakhiri perang tanpa menyerbu daratan Jepang, yang diperkirakan menelan banyak korban di kedua pihak.",
       facts: [
@@ -4189,7 +4178,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Republik Rakyat Tiongkok berdiri", region: "asia", field: "politik",
+      title: "Republik Rakyat Tiongkok berdiri", checked: true, region: "asia", field: "politik",
       date: "1949-10-01", sources: ["https://en.wikipedia.org/wiki/Proclamation_of_the_People%27s_Republic_of_China"],
       who: ["Mao Zedong"],
       context: "Partai Komunis Tiongkok memenangi perang saudara melawan Kuomintang pimpinan Chiang Kai-shek, yang mundur ke Taiwan.",
@@ -4203,7 +4192,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Korea", region: "asia", field: "perang",
+      title: "Perang Korea", checked: true, region: "asia", field: "perang",
       date: "1950-06-25", end: "1953-07-27", sources: ["https://en.wikipedia.org/wiki/Korean_War"],
       context: "Korea terbelah setelah Perang Dunia II: utara didukung Soviet dan Tiongkok, selatan didukung Amerika. Korea Utara menyerbu ke selatan.",
       facts: [
@@ -4227,7 +4216,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Lompatan Jauh ke Depan", region: "asia", field: "ekonomi",
+      title: "Lompatan Jauh ke Depan", checked: true, region: "asia", field: "ekonomi",
       date: "1958", end: "1962", sources: ["https://en.wikipedia.org/wiki/Great_Leap_Forward"],
       who: ["Mao Zedong"],
       context: "Mao ingin Tiongkok menyusul produksi baja Inggris dalam 15 tahun lewat mobilisasi massa. Petani dikumpulkan ke komune rakyat dan dikerahkan melebur besi di tungku halaman.",
@@ -4264,7 +4253,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Economic Development Board Singapura dibentuk", region: "asia", field: "ekonomi",
+      title: "Economic Development Board Singapura dibentuk", checked: true, region: "asia", field: "ekonomi",
       date: "1961-08-01", sources: ["https://en.wikipedia.org/wiki/Economic_Development_Board"],
       who: ["Lee Kuan Yew"],
       context: "Singapura punya pengangguran tinggi dan nyaris tanpa sumber daya alam. Pemerintah Lee Kuan Yew memutuskan menarik pabrik-pabrik asing.",
@@ -4304,7 +4293,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Revolusi Kebudayaan", region: "asia", field: "politik",
+      title: "Revolusi Kebudayaan", checked: true, region: "asia", field: "politik",
       date: "1966-05-16", end: "1976-10-06", sources: ["https://en.wikipedia.org/wiki/Cultural_Revolution"],
       who: ["Mao Zedong"],
       context: "Mao merasa tersisih setelah kegagalan Lompatan Jauh ke Depan. Ia menggerakkan kaum muda untuk menyerang 'unsur borjuis' di partai dan masyarakat.",
@@ -4407,7 +4396,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tembok Berlin runtuh", region: "eropa", field: "politik",
+      title: "Tembok Berlin runtuh", checked: true, region: "eropa", field: "politik",
       date: "1989-11-09", sources: ["https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"],
       context: "Ekonomi blok Timur macet dan Mikhail Gorbachev menolak mengirim tank untuk menyelamatkan rezim-rezim komunis Eropa Timur.",
       facts: [
@@ -4512,7 +4501,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Serangan 11 September", region: "amerika", field: "politik",
+      title: "Serangan 11 September", checked: true, region: "amerika", field: "politik",
       date: "2001-09-11", sources: ["https://en.wikipedia.org/wiki/September_11_attacks"],
       context: "Al-Qaeda pimpinan Osama bin Laden ingin memukul simbol kekuatan ekonomi dan militer Amerika.",
       facts: [
@@ -4571,7 +4560,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "iPhone diluncurkan", region: "amerika", field: "bisnis",
+      title: "iPhone diluncurkan", checked: true, region: "amerika", field: "bisnis",
       date: "2007-01-09", sources: ["https://en.wikipedia.org/wiki/IPhone_(1st_generation)"],
       context: "Ponsel masih didominasi Nokia dan BlackBerry dengan tombol fisik. Steve Jobs memperkenalkan ponsel layar sentuh penuh dengan internet sebagai pusatnya.",
       facts: [
@@ -4596,7 +4585,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bitcoin lahir", region: "dunia", field: "ekonomi",
+      title: "Bitcoin lahir", checked: true, region: "dunia", field: "ekonomi",
       effects: [["Bitcoin dipakai membeli pizza", "Setahun setelah lahir, bitcoin pertama kali dipakai membeli barang nyata."], ["ETF Bitcoin disetujui di Amerika", "Lima belas tahun setelah lahir, bitcoin masuk ke produk investasi Wall Street."], ["UU P2SK disahkan", "Aset kripto yang menjamur dipindahkan ke pengawasan OJK."]],
       date: "2009-01-03", sources: ["https://en.wikipedia.org/wiki/Bitcoin"],
       context: "Krisis 2008 menggerus kepercayaan pada bank dan bank sentral. Satoshi Nakamoto, yang identitasnya tak pernah diketahui, merancang uang digital tanpa perantara bank.",
@@ -4628,7 +4617,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tiongkok meluncurkan Belt and Road", region: "asia", field: "ekonomi",
+      title: "Tiongkok meluncurkan Belt and Road", checked: true, region: "asia", field: "ekonomi",
       date: "2013-09-07", sources: ["https://en.wikipedia.org/wiki/Belt_and_Road_Initiative"],
       context: "Tiongkok punya kelebihan kapasitas baja, semen, dan konstruksi, serta cadangan devisa terbesar dunia. Presiden Xi Jinping menawarkan pinjaman dan proyek infrastruktur ke banyak negara.",
       facts: [
@@ -4683,7 +4672,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Referendum Brexit", region: "eropa", field: "politik",
+      title: "Referendum Brexit", checked: true, region: "eropa", field: "politik",
       date: "2016-06-23", sources: ["https://en.wikipedia.org/wiki/2016_United_Kingdom_European_Union_membership_referendum"],
       context: "Krisis utang zona euro dan gelombang imigrasi memperbesar ketidakpuasan pada Uni Eropa. Perdana Menteri David Cameron menjanjikan referendum untuk meredam sayap kanan partainya.",
       facts: [
@@ -4722,7 +4711,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "ChatGPT dirilis", region: "amerika", field: "bisnis",
+      title: "ChatGPT dirilis", checked: true, region: "amerika", field: "bisnis",
       date: "2022-11-30", sources: ["https://en.wikipedia.org/wiki/ChatGPT"],
       context: "Model bahasa besar sudah dikembangkan bertahun-tahun, tapi baru menjadi fenomena saat OpenAI membukanya untuk umum dalam bentuk percakapan.",
       facts: [
@@ -4827,7 +4816,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Candu Pertama", region: "asia", field: "perang",
+      title: "Perang Candu Pertama", checked: true, region: "asia", field: "perang",
       date: "1839-09-04", end: "1842-08-29", sources: ["https://en.wikipedia.org/wiki/First_Opium_War"],
       context: "Inggris menjual opium dari India ke Tiongkok untuk menutup defisit dagang teh. Saat Dinasti Qing menyita dan memusnahkan opium di Kanton, Inggris mengirim kapal perang. Kekalahan ini membuka 'abad penghinaan' Tiongkok dan memiskinkan wilayah selatan.",
       facts: [
@@ -4840,7 +4829,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pemberontakan Taiping", region: "asia", field: "perang",
+      title: "Pemberontakan Taiping", checked: true, region: "asia", field: "perang",
       date: "1850-12", end: "1864-07", sources: ["https://en.wikipedia.org/wiki/Taiping_Rebellion", "https://en.wikipedia.org/wiki/Oei_Tjie_Sien"],
       context: "Hong Xiuquan, yang mengaku adik Yesus, memimpin pemberontakan melawan Dinasti Qing dari Tiongkok selatan. Perang saudara ini salah satu yang paling mematikan dalam sejarah, dan mendorong gelombang orang Tionghoa merantau ke Asia Tenggara, termasuk ke Jawa.",
       facts: [
@@ -4853,7 +4842,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Terusan Suez dibuka", region: "dunia", field: "ekonomi",
+      title: "Terusan Suez dibuka", checked: true, region: "dunia", field: "ekonomi",
       date: "1869-11-17", sources: ["https://en.wikipedia.org/wiki/Suez_Canal"],
       context: "Sebelum Suez, kapal dari Eropa ke Jawa harus memutari Afrika lewat Tanjung Harapan. Terusan ini memangkas jarak ribuan kilometer, dan bersama kapal uap membuat perjalanan Belanda–Batavia jauh lebih cepat dan murah.",
       facts: [
@@ -4954,7 +4943,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perjanjian New York", region: "dunia", field: "politik",
+      title: "Perjanjian New York", checked: true, region: "dunia", field: "politik",
       date: "1962-08-15", sources: ["https://en.wikipedia.org/wiki/New_York_Agreement"],
       context: "Ditengahi diplomat Amerika Ellsworth Bunker, Belanda setuju menyerahkan Papua Barat ke pemerintahan sementara PBB, lalu ke Indonesia, dengan syarat rakyat Papua diberi kesempatan menentukan pilihan.",
       facts: [
@@ -4977,7 +4966,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Vietnam", region: "asia", field: "perang",
+      title: "Perang Vietnam", checked: true, region: "asia", field: "perang",
       date: "1955-11-01", end: "1975-04-30", sources: ["https://en.wikipedia.org/wiki/Vietnam_War"],
       context: "Perang antara Vietnam Utara yang komunis dan Vietnam Selatan yang didukung Amerika. Washington takut 'efek domino': jika Vietnam jatuh ke komunis, negara Asia Tenggara lain menyusul, termasuk Indonesia.",
       facts: [
@@ -5080,7 +5069,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Yom Kippur", region: "asia", field: "perang",
+      title: "Perang Yom Kippur", checked: true, region: "asia", field: "perang",
       date: "1973-10-06", end: "1973-10-25", sources: ["https://en.wikipedia.org/wiki/Yom_Kippur_War"],
       context: "Mesir dan Suriah menyerang Israel di hari raya Yom Kippur untuk merebut kembali wilayah yang hilang tahun 1967. Amerika memasok senjata ke Israel lewat jembatan udara, dan negara-negara Arab membalas dengan senjata minyak.",
       facts: [
@@ -5093,7 +5082,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Teluk", region: "asia", field: "perang",
+      title: "Perang Teluk", checked: true, region: "asia", field: "perang",
       date: "1990-08-02", end: "1991-02-28", sources: ["https://en.wikipedia.org/wiki/Gulf_War"],
       context: "Irak di bawah Saddam Hussein mencaplok Kuwait, antara lain karena utang perang dengan Iran dan sengketa minyak. Koalisi pimpinan Amerika mengusir Irak lewat Operasi Badai Gurun.",
       facts: [
@@ -5147,7 +5136,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "WTO memutus sengketa mobil nasional", region: "dunia", field: "ekonomi",
+      title: "WTO memutus sengketa mobil nasional", checked: true, region: "dunia", field: "ekonomi",
       date: "1998-07-23", sources: ["https://en.wikipedia.org/wiki/Timor_Putra_Nasional"],
       context: "Jepang, Uni Eropa, dan Amerika menggugat Indonesia karena mobil Timor bebas bea masuk dan pajak barang mewah, sementara merek lain tidak. Panel WTO memutuskan Indonesia melanggar aturan perdagangan.",
       facts: [
@@ -5245,7 +5234,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Israel–Hamas pecah", region: "asia", field: "perang",
+      title: "Perang Israel–Hamas pecah", checked: true, region: "asia", field: "perang",
       date: "2023-10-07", sources: ["https://en.wikipedia.org/wiki/Gaza_war"],
       context: "Serangan Hamas ke Israel selatan menewaskan sekitar 1.200 orang dan lebih dari 250 orang disandera. Israel membalas dengan perang di Gaza yang menewaskan puluhan ribu warga Palestina dan menghancurkan sebagian besar wilayahnya.",
       facts: [
@@ -5268,7 +5257,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Kongo Kedua", region: "dunia", field: "perang",
+      title: "Perang Kongo Kedua", checked: true, region: "dunia", field: "perang",
       date: "1998-08-02", end: "2003-07-18", sources: ["https://en.wikipedia.org/wiki/Second_Congo_War"],
       context: "Perang yang melibatkan sembilan negara Afrika di Republik Demokratik Kongo, sering disebut 'perang dunia Afrika'. Zimbabwe mengirim ribuan tentara untuk membela pemerintah Kabila.",
       facts: [
@@ -5281,7 +5270,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Invasi Amerika ke Irak", region: "asia", field: "perang",
+      title: "Invasi Amerika ke Irak", checked: true, region: "asia", field: "perang",
       date: "2003-03-20", sources: ["https://en.wikipedia.org/wiki/2003_invasion_of_Iraq"],
       context: "Amerika dan Inggris menyerbu Irak dengan alasan senjata pemusnah massal yang tak pernah ditemukan. Ketidakpastian di Teluk, ditambah permintaan Tiongkok, membuat harga minyak naik terus sampai menembus 140 dolar per barel pada 2008.",
       facts: [
@@ -5307,7 +5296,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tiongkok menerapkan 'tiga garis merah'", region: "asia", field: "ekonomi",
+      title: "Tiongkok menerapkan 'tiga garis merah'", checked: true, region: "asia", field: "ekonomi",
       date: "2020-08", sources: ["https://en.wikipedia.org/wiki/Three_red_lines"],
       context: "Sektor properti, mesin pertumbuhan Tiongkok selama dua dekade, dibangun dengan utang. Beijing membatasi utang pengembang lewat tiga rasio keuangan; pengembang yang melanggar tidak boleh menambah pinjaman.",
       facts: [
@@ -5320,7 +5309,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Koin pertama dicetak di Lydia", region: "asia", field: "ekonomi",
+      title: "Koin pertama dicetak di Lydia", checked: true, region: "asia", field: "ekonomi",
       date: "-600", note: "sekitar 600 SM", sources: ["https://en.wikipedia.org/wiki/Coin", "https://en.wikipedia.org/wiki/Croesus"],
       context: "Sebelum ada koin, orang berdagang dengan barter atau menimbang potongan logam di setiap transaksi. Kerajaan Lydia di Anatolia (Turki sekarang) mencetak keping logam dengan cap kerajaan, sehingga nilainya dijamin raja dan tidak perlu ditimbang lagi.",
       facts: [
@@ -5333,7 +5322,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Uang kertas jiaozi di Tiongkok", region: "asia", field: "ekonomi",
+      title: "Uang kertas jiaozi di Tiongkok", checked: true, region: "asia", field: "ekonomi",
       date: "1024", sources: ["https://en.wikipedia.org/wiki/Jiaozi_(currency)"],
       context: "Di Sichuan orang memakai koin besi yang murah dan berat, sehingga belanja besar butuh berkilo-kilo koin. Para pedagang mulai menitipkan koin dan menerima nota tertulis sebagai gantinya. Dinasti Song lalu mengambil alih penerbitannya dan menjadi pemerintah pertama di dunia yang mengeluarkan uang kertas.",
       facts: [
@@ -5346,7 +5335,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Kubilai Khan menerbitkan uang kertas chao", region: "asia", field: "ekonomi",
+      title: "Kubilai Khan menerbitkan uang kertas chao", checked: true, region: "asia", field: "ekonomi",
       date: "1260", sources: ["https://en.wikipedia.org/wiki/Jiaochao", "https://en.wikipedia.org/wiki/Kublai_Khan"],
       who: ["Kubilai Khan"],
       context: "Kubilai, cucu Genghis Khan, menjadikan uang kertas sebagai alat bayar utama di seluruh kekaisarannya. Marco Polo terheran-heran melihat kertas dari kulit pohon murbei bisa dipakai membeli apa saja, dan menyebutnya 'alkimia' sang kaisar.",
@@ -5374,7 +5363,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Dinasti Ming berdiri", region: "asia", field: "politik",
+      title: "Dinasti Ming berdiri", checked: true, region: "asia", field: "politik",
       date: "1368-01-23", sources: ["https://en.wikipedia.org/wiki/Ming_dynasty", "https://en.wikipedia.org/wiki/Single_whip_law"],
       context: "Zhu Yuanzhang, anak petani miskin yang pernah menjadi biksu, mengusir Mongol dan mendirikan Ming. Ming mencoba uang kertas lagi, tapi mencetaknya tanpa batas sehingga nilainya runtuh, dan rakyat beralih ke perak.",
       facts: [
@@ -5388,7 +5377,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Ekspedisi Cheng Ho", region: "asia", field: "politik",
+      title: "Ekspedisi Cheng Ho", checked: true, region: "asia", field: "politik",
       date: "1405-07-11", end: "1433", sources: ["https://en.wikipedia.org/wiki/Zheng_He"],
       context: "Laksamana Muslim Cheng Ho memimpin tujuh pelayaran armada raksasa ke Asia Tenggara, India, Arab, sampai Afrika Timur. Ia singgah di Jawa, Sumatra, dan Malaka, dan namanya masih dikenang di Semarang dan Palembang.",
       facts: [
@@ -5398,7 +5387,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bank Medici didirikan", region: "eropa", field: "ekonomi",
+      title: "Bank Medici didirikan", checked: true, region: "eropa", field: "ekonomi",
       date: "1397", sources: ["https://en.wikipedia.org/wiki/Medici_Bank"],
       context: "Giovanni di Bicci de' Medici mendirikan bank di Firenze dengan cabang di Roma, Venesia, Jenewa, Bruges, dan London. Medici menjadi bankir Paus dan mempopulerkan surat wesel serta pembukuan berpasangan, sehingga uang bisa berpindah antarkota tanpa membawa koin.",
       facts: [
@@ -5411,7 +5400,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perak Potosí ditemukan", region: "amerika", field: "ekonomi",
+      title: "Perak Potosí ditemukan", checked: true, region: "amerika", field: "ekonomi",
       date: "1545-04", sources: ["https://en.wikipedia.org/wiki/Potosí", "https://en.wikipedia.org/wiki/Spanish_dollar"],
       context: "Spanyol menemukan gunung perak Cerro Rico di Bolivia sekarang. Selama dua abad perak dari sini dicetak menjadi 'dolar Spanyol' (real de a ocho), yang beredar dari Eropa sampai Tiongkok dan Nusantara; inilah mata uang global pertama.",
       facts: [
@@ -5426,7 +5415,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Galleon Manila mulai berlayar", region: "asia", field: "ekonomi",
+      title: "Galleon Manila mulai berlayar", checked: true, region: "asia", field: "ekonomi",
       date: "1565-10-08", sources: ["https://en.wikipedia.org/wiki/Manila_galleon", "https://en.wikipedia.org/wiki/Andrés_de_Urdaneta"],
       context: "Pelaut Andrés de Urdaneta menemukan rute pulang dari Filipina ke Meksiko lewat Pasifik utara. Sejak itu kapal galleon membawa perak Meksiko dan Peru ke Manila untuk ditukar dengan sutra, porselen, dan rempah dari pedagang Tionghoa.",
       facts: [
@@ -5439,7 +5428,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Wisselbank Amsterdam didirikan", region: "eropa", field: "ekonomi",
+      title: "Wisselbank Amsterdam didirikan", checked: true, region: "eropa", field: "ekonomi",
       date: "1609-01-31", sources: ["https://en.wikipedia.org/wiki/Bank_of_Amsterdam"],
       context: "Amsterdam kebanjiran ratusan jenis koin asing, banyak yang dikikis atau palsu. Kota mendirikan bank penukaran: pedagang menyetor koin, menerima saldo 'gulden bank' yang nilainya pasti, lalu saling membayar dengan memindahkan saldo.",
       facts: [
@@ -5452,7 +5441,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bank of England didirikan", region: "eropa", field: "ekonomi",
+      title: "Bank of England didirikan", checked: true, region: "eropa", field: "ekonomi",
       date: "1694-07-27", sources: ["https://en.wikipedia.org/wiki/Bank_of_England"],
       context: "Raja William III butuh uang untuk berperang melawan Prancis. Sekelompok pedagang meminjamkan £1,2 juta kepada pemerintah dan sebagai imbalannya boleh mendirikan bank yang menerbitkan uang kertas. Sejak itu utang negara dikelola permanen dan bisa diperdagangkan.",
       facts: [
@@ -5466,7 +5455,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Mississippi Bubble John Law pecah", region: "eropa", field: "ekonomi",
+      title: "Mississippi Bubble John Law pecah", checked: true, region: "eropa", field: "ekonomi",
       who: ["John Law"],
       date: "1720-05", sources: ["https://en.wikipedia.org/wiki/Mississippi_Company"],
       context: "Ekonom Skotlandia John Law meyakinkan Prancis yang bangkrut akibat perang Louis XIV untuk memakai uang kertas dan menukar utang negara dengan saham Perusahaan Mississippi. Harga saham melambung, Law mencetak uang untuk menopangnya, lalu semuanya runtuh.",
@@ -5494,7 +5483,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Kemerdekaan Amerika Serikat", region: "amerika", field: "politik",
+      title: "Kemerdekaan Amerika Serikat", checked: true, region: "amerika", field: "politik",
       date: "1776-07-04", sources: ["https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence", "https://en.wikipedia.org/wiki/Hessian_(soldier)"],
       context: "Tiga belas koloni Inggris menolak pajak dari London tanpa punya wakil di parlemen, lalu menyatakan merdeka. Perangnya dibiayai uang kertas 'Continental' yang nilainya runtuh, dan dengan bantuan Prancis.",
       facts: [
@@ -5508,7 +5497,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Dolar Amerika lahir lewat Coinage Act", region: "amerika", field: "ekonomi",
+      title: "Dolar Amerika lahir lewat Coinage Act", checked: true, region: "amerika", field: "ekonomi",
       date: "1792-04-02", sources: ["https://en.wikipedia.org/wiki/Coinage_Act_of_1792"],
       context: "Kongres menetapkan dolar sebagai mata uang Amerika Serikat, nilainya disamakan dengan dolar perak Spanyol yang sudah lama beredar, dan mendirikan percetakan uang negara di Philadelphia.",
       facts: [
@@ -5521,7 +5510,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Napoleon mendirikan Banque de France", region: "eropa", field: "ekonomi",
+      title: "Napoleon mendirikan Banque de France", checked: true, region: "eropa", field: "ekonomi",
       date: "1800-01-18", sources: ["https://en.wikipedia.org/wiki/Bank_of_France"],
       who: ["Napoleon Bonaparte"],
       context: "Setelah uang kertas revolusi (assignat) hancur oleh inflasi, Napoleon yang baru berkuasa mendirikan bank sentral untuk memulihkan kepercayaan dan membiayai negaranya.",
@@ -5532,7 +5521,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Mayer Amschel Rothschild menjadi agen istana Hesse", region: "eropa", field: "bisnis",
+      title: "Mayer Amschel Rothschild menjadi agen istana Hesse", checked: true, region: "eropa", field: "bisnis",
       date: "1769", sources: ["https://en.wikipedia.org/wiki/Mayer_Amschel_Rothschild", "https://en.wikipedia.org/wiki/Rothschild_family"],
       who: ["Mayer Amschel Rothschild"],
       context: "Mayer Amschel tumbuh di Judengasse, ghetto Yahudi Frankfurt yang sempit dan penuh larangan. Ia memulai dari jual-beli koin langka; salah satu pelanggannya Pangeran Wilhelm dari Hesse, yang lalu memberinya gelar agen istana.",
@@ -5546,7 +5535,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Nathan Rothschild membiayai pasukan Wellington", region: "eropa", field: "ekonomi",
+      title: "Nathan Rothschild membiayai pasukan Wellington", checked: true, region: "eropa", field: "ekonomi",
       date: "1814-01", sources: ["https://www.rothschildarchive.org/business/n_m_rothschild_and_sons_london/nathan_mayer_rothschild_and_the_waterloo_commission", "https://en.wikipedia.org/wiki/Nathan_Mayer_Rothschild"],
       who: ["Nathan Mayer Rothschild"],
       context: "Pasukan Wellington di Prancis selatan butuh koin emas untuk membayar tentara dan pemasok, padahal mengirim uang lewat jalur biasa lambat dan mahal. Pemerintah Inggris menunjuk Nathan, yang bersama saudara-saudaranya di Paris, Frankfurt, dan Amsterdam bisa mengumpulkan dan mengirim koin lintas negara.",
@@ -5561,7 +5550,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Inggris menerapkan standar emas", region: "eropa", field: "ekonomi",
+      title: "Inggris menerapkan standar emas", checked: true, region: "eropa", field: "ekonomi",
       date: "1821-05", sources: ["https://en.wikipedia.org/wiki/Gold_standard"],
       context: "Selama perang melawan Napoleon, Bank of England berhenti menukar uang kertas dengan emas (1797). Setelah perang, pound kembali bisa ditukar emas dengan harga tetap. Karena London pusat dagang dan keuangan dunia, standar emas pelan-pelan diikuti negara lain.",
       facts: [
@@ -5575,7 +5564,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Mitos Rothschild dan Waterloo lahir", region: "eropa", field: "politik",
+      title: "Mitos Rothschild dan Waterloo lahir", checked: true, region: "eropa", field: "politik",
       date: "1846", sources: ["https://en.wikipedia.org/wiki/Mathieu_Georges_Dairnvaell", "https://www.napoleon.org/enseignants/documents/le-coup-de-bourse-des-rothschild-a-waterloo-une-legende-tenace/", "https://www.rothschildarchive.org/business/n_m_rothschild_and_sons_london/nathan_mayer_rothschild_and_the_waterloo_commission"],
       context: "Penulis pamflet Prancis Georges Dairnvaell, dengan nama samaran 'Satan', mengarang kisah bahwa Nathan Rothschild menyaksikan Waterloo, kabur ke London lebih dulu, pura-pura panik menjual obligasi, lalu memborongnya murah dan meraup jutaan. Kisah ini tidak benar, tapi terus diulang dalam teori konspirasi antisemit tentang 'bankir Yahudi yang menguasai dunia'.",
       facts: [
@@ -5601,7 +5590,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Jardine Matheson didirikan", region: "asia", field: "bisnis",
+      title: "Jardine Matheson didirikan", checked: true, region: "asia", field: "bisnis",
       date: "1832-07-01", sources: ["https://en.wikipedia.org/wiki/Jardine_Matheson"],
       context: "Dua pedagang Skotlandia, William Jardine dan James Matheson, mendirikan firma dagang di Kanton yang bisnis utamanya membawa opium dari India ke Tiongkok. Saat Qing memberantas opium, Jardine sendiri yang melobi London untuk mengirim kapal perang.",
       facts: [
@@ -5616,7 +5605,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Greenback dicetak untuk Perang Saudara Amerika", region: "amerika", field: "ekonomi",
+      title: "Greenback dicetak untuk Perang Saudara Amerika", checked: true, region: "amerika", field: "ekonomi",
       effects: [["Pidato Salib Emas", "Perdebatan uang kertas dan logam sejak Perang Saudara memuncak dalam pertarungan emas melawan perak."]],
       date: "1862-02-25", sources: ["https://en.wikipedia.org/wiki/United_States_Note"],
       context: "Pemerintah Lincoln kehabisan uang untuk membiayai perang melawan negara-negara Selatan. Kongres mengesahkan uang kertas hijau yang tak bisa ditukar emas dan hanya dijamin pemerintah: 'greenback'.",
@@ -5627,7 +5616,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Prancis–Prusia", "who": ["Otto von Bismarck"], region: "eropa", field: "perang",
+      title: "Perang Prancis–Prusia", checked: true, "who": ["Otto von Bismarck"], region: "eropa", field: "perang",
       date: "1870-07-19", end: "1871-05-10", sources: ["https://en.wikipedia.org/wiki/Franco-Prussian_War"],
       context: "Bismarck memancing Prancis di bawah Napoleon III untuk berperang demi menyatukan negara-negara Jerman. Prusia menang telak, Kekaisaran Jerman diproklamasikan di Versailles, dan Prancis dipaksa membayar ganti rugi 5 miliar franc.",
       facts: [
@@ -5641,7 +5630,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Jerman beralih ke standar emas", region: "eropa", field: "ekonomi",
+      title: "Jerman beralih ke standar emas", checked: true, region: "eropa", field: "ekonomi",
       date: "1873-07-09", note: "Undang-undang koin 1871 dan 1873", sources: ["https://en.wikipedia.org/wiki/Gold_standard"],
       context: "Kekaisaran Jerman yang baru mengganti mata uang perak dengan mark emas dan menjual perak dalam jumlah besar. Harga perak dunia jatuh, dan negara-negara lain berbondong-bondong meninggalkan perak.",
       facts: [
@@ -5654,7 +5643,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Rio Tinto didirikan", region: "eropa", field: "bisnis",
+      title: "Rio Tinto didirikan", checked: true, region: "eropa", field: "bisnis",
       date: "1873-03-29", sources: ["https://en.wikipedia.org/wiki/Rio_Tinto_Group", "https://en.wikipedia.org/wiki/Hugh_Matheson_(industrialist)"],
       context: "Pemerintah Spanyol yang terlilit utang menjual tambang tembaga kuno Río Tinto di Andalusia. Konsorsium pimpinan Matheson & Co. membelinya dan mendirikan Rio Tinto Company di London.",
       facts: [
@@ -5680,7 +5669,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Inggris membeli saham Terusan Suez dengan pinjaman Rothschild", region: "eropa", field: "ekonomi",
+      title: "Inggris membeli saham Terusan Suez dengan pinjaman Rothschild", checked: true, region: "eropa", field: "ekonomi",
       date: "1875-11-25", sources: ["https://en.wikipedia.org/wiki/Lionel_de_Rothschild", "https://en.wikipedia.org/wiki/Suez_Canal"],
       context: "Penguasa Mesir, Khedive Ismail, terlilit utang dan menjual 44 persen saham Terusan Suez. Perdana Menteri Benjamin Disraeli harus bergerak cepat saat parlemen reses; ia meminjam £4 juta dari Lionel de Rothschild, dan Inggris ikut mengendalikan jalur ke India.",
       facts: [
@@ -5690,7 +5679,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Rothschild masuk ke minyak Baku (Bnito)", region: "asia", field: "bisnis",
+      title: "Rothschild masuk ke minyak Baku (Bnito)", checked: true, region: "asia", field: "bisnis",
       date: "1883", sources: ["https://en.wikipedia.org/wiki/Bnito", "https://en.wikipedia.org/wiki/Alphonse_James_de_Rothschild"],
       context: "Cabang Paris keluarga Rothschild membiayai rel kereta Baku–Batumi agar minyak Kaspia bisa diekspor lewat Laut Hitam, lalu mendirikan perusahaan minyak Bnito. Minyak tanah Rusia menjadi penantang serius Standard Oil.",
       facts: [
@@ -5717,7 +5706,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Kapal tanker Murex melewati Suez", region: "dunia", field: "bisnis",
+      title: "Kapal tanker Murex melewati Suez", checked: true, region: "dunia", field: "bisnis",
       date: "1892-08-24", sources: ["https://en.wikipedia.org/wiki/SS_Murex", "https://en.wikipedia.org/wiki/Marcus_Samuel,_1st_Viscount_Bearsted"],
       context: "Marcus Samuel, pedagang London yang ayahnya berjualan kerang hias, memesan kapal tanker yang memenuhi standar keamanan Terusan Suez. Murex membawa minyak tanah Bnito dari Batumi ke Singapura dan Bangkok, memangkas ongkos dan memukul Standard Oil di Asia.",
       facts: [
@@ -5730,7 +5719,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Royal Dutch dan Shell bergabung", region: "eropa", field: "bisnis",
+      title: "Royal Dutch dan Shell bergabung", checked: true, region: "eropa", field: "bisnis",
       date: "1907", sources: ["https://en.wikipedia.org/wiki/Shell_plc", "https://en.wikipedia.org/wiki/Bataafse_Petroleum_Maatschappij"],
       context: "Shell kalah bersaing dan kekurangan pasokan minyak murah, sementara Royal Dutch punya minyak Sumatra. Henri Deterding menyatukan keduanya: Royal Dutch 60 persen, Shell 40 persen, untuk melawan Standard Oil di seluruh dunia.",
       facts: [
@@ -5757,7 +5746,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Panik 1907 dan J. P. Morgan", region: "amerika", field: "ekonomi",
+      title: "Panik 1907 dan J. P. Morgan", checked: true, region: "amerika", field: "ekonomi",
       date: "1907-10", sources: ["https://en.wikipedia.org/wiki/Panic_of_1907"],
       who: ["J. P. Morgan", "Jesse Livermore"],
       context: "Spekulasi gagal atas saham tembaga memicu rush ke bank dan trust di New York. Amerika belum punya bank sentral, sehingga bankir J. P. Morgan mengumpulkan para bankir di perpustakaannya dan tak membiarkan mereka pulang sebelum sepakat menalangi lembaga yang goyah.",
@@ -5772,7 +5761,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Fixing harga emas London dimulai", region: "eropa", field: "ekonomi",
+      title: "Fixing harga emas London dimulai", checked: true, region: "eropa", field: "ekonomi",
       date: "1919-09-12", sources: ["https://en.wikipedia.org/wiki/Gold_fixing"],
       context: "Lima bank pedagang emas bertemu di kantor N M Rothschild & Sons di London untuk menetapkan satu harga acuan emas. Selama puluhan tahun, harga emas dunia 'ditetapkan' di ruangan itu setiap hari.",
       facts: [
@@ -5782,7 +5771,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Inggris keluar dari standar emas", region: "eropa", field: "ekonomi",
+      title: "Inggris keluar dari standar emas", checked: true, region: "eropa", field: "ekonomi",
       date: "1931-09-21", sources: ["https://en.wikipedia.org/wiki/Gold_standard"],
       context: "Great Depression dan krisis bank di Austria dan Jerman memicu pelarian modal dari London. Setelah cadangan emasnya terkuras, Inggris berhenti menukar pound dengan emas. Pound melemah sekitar seperempat, dan ekspornya pulih lebih cepat daripada negara yang bertahan di emas.",
       facts: [
@@ -5875,7 +5864,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Petrodolar: kesepakatan Amerika–Arab Saudi", region: "asia", field: "ekonomi",
+      title: "Petrodolar: kesepakatan Amerika–Arab Saudi", checked: true, region: "asia", field: "ekonomi",
       date: "1974-06-08", sources: ["https://en.wikipedia.org/wiki/Petrodollar_recycling"],
       context: "Setelah embargo minyak melambungkan harga, negara-negara Teluk kebanjiran dolar. Amerika dan Arab Saudi membentuk komisi kerja sama ekonomi; minyak tetap dijual dalam dolar dan surplus Saudi ditanam di surat utang pemerintah AS. Dolar tetap menjadi mata uang utama dunia walau tak lagi dijamin emas.",
       facts: [
@@ -5888,7 +5877,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Krisis utang Amerika Latin", region: "amerika", field: "ekonomi",
+      title: "Krisis utang Amerika Latin", checked: true, region: "amerika", field: "ekonomi",
       date: "1982-08-12", sources: ["https://en.wikipedia.org/wiki/Latin_American_debt_crisis"],
       context: "Meksiko mengumumkan tak sanggup membayar utang luar negerinya. Suku bunga Volcker yang melambung dan harga minyak yang turun membuat utang dolar murah dari tahun 1970-an menjadi beban; Brasil, Argentina, dan banyak negara lain menyusul.",
       facts: [
@@ -5963,7 +5952,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Aset bank sentral Rusia dibekukan", region: "eropa", field: "ekonomi",
+      title: "Aset bank sentral Rusia dibekukan", checked: true, region: "eropa", field: "ekonomi",
       date: "2022-02-28", sources: ["https://en.wikipedia.org/wiki/International_sanctions_during_the_Russo-Ukrainian_war", "https://en.wikipedia.org/wiki/Euroclear"],
       context: "Setelah invasi ke Ukraina, Amerika, Uni Eropa, Inggris, dan Jepang membekukan sekitar 300 miliar dolar cadangan devisa bank sentral Rusia yang disimpan di luar negeri. Bagi banyak negara, ini peringatan bahwa cadangan dalam dolar dan euro bisa dibekukan kapan saja.",
       facts: [
@@ -5978,7 +5967,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "ETF Bitcoin disetujui di Amerika", region: "amerika", field: "ekonomi",
+      title: "ETF Bitcoin disetujui di Amerika", checked: true, region: "amerika", field: "ekonomi",
       date: "2024-01-10", sources: ["https://www.sec.gov/news/statement/gensler-statement-spot-bitcoin-011023", "https://en.wikipedia.org/wiki/Bitcoin"],
       context: "Setelah bertahun-tahun menolak, regulator pasar modal Amerika (SEC) menyetujui sebelas ETF bitcoin, termasuk milik BlackRock dan Fidelity. Bitcoin, yang lahir sebagai uang 'tanpa bank', kini bisa dibeli lewat rekening saham biasa.",
       facts: [
@@ -6002,7 +5991,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "UU GENIUS mengatur stablecoin", region: "amerika", field: "ekonomi",
+      title: "UU GENIUS mengatur stablecoin", checked: true, region: "amerika", field: "ekonomi",
       date: "2025-07-18", sources: ["https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-signs-genius-act/", "https://en.wikipedia.org/wiki/GENIUS_Act"],
       context: "Trump meneken undang-undang pertama Amerika tentang stablecoin, token kripto yang nilainya dipatok ke dolar. Penerbitnya wajib menyimpan cadangan penuh dalam dolar tunai atau surat utang pemerintah AS jangka pendek.",
       facts: [
@@ -6049,17 +6038,17 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Harga emas menembus 4.000 dolar", region: "dunia", field: "ekonomi",
+      title: "Harga emas menembus 4.000 dolar", checked: true, region: "dunia", field: "ekonomi",
       date: "2025-10-08", sources: ["https://www.gold.org/goldhub/gold-focus/2025/10/gold-hits-us4000oz-trend-or-turning-point", "https://www.rte.ie/news/business/2025/1008/1537404-gold-breaks-4-000-milestone-for-first-time-in-record-run"],
       context: "Harga emas berlipat dua dalam dua tahun, didorong pembelian bank sentral, dolar yang melemah, harapan suku bunga turun, dan ketidakpastian perang dagang.",
       facts: [
         "Bank sentral Tiongkok menambah emas 11 bulan berturut-turut sampai September 2025.",
-        "Bank sentral dan dana negara diperkirakan membeli 400–500 ton emas setahun.",
+        "Bank sentral dunia membeli lebih dari 1.000 ton emas per tahun pada 2022–2024, sekitar dua kali rata-rata dekade sebelumnya.",
         "Di Indonesia, harga emas Antam ikut mencetak rekor."
       ]
     },
     {
-      title: "Kerang cowrie dipakai sebagai uang", region: "asia", field: "ekonomi",
+      title: "Kerang cowrie dipakai sebagai uang", checked: true, region: "asia", field: "ekonomi",
       date: "-1200", note: "zaman Dinasti Shang, sekitar 1200 SM", sources: ["https://en.wikipedia.org/wiki/Shell_money", "https://en.wikipedia.org/wiki/Cowrie"],
       context: "Jauh sebelum koin, kerang cowrie dari Samudra Hindia menjadi uang di Tiongkok, India, dan Afrika. Kerang ini cocok jadi uang: awet, sulit dipalsukan, mudah dihitung, dan langka di daerah pedalaman yang jauh dari laut.",
       facts: [
@@ -6072,7 +6061,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perak Laurion membiayai armada Athena", region: "eropa", field: "ekonomi",
+      title: "Perak Laurion membiayai armada Athena", checked: true, region: "eropa", field: "ekonomi",
       date: "-483", note: "483 SM", sources: ["https://en.wikipedia.org/wiki/Laurion", "https://en.wikipedia.org/wiki/Tetradrachm"],
       context: "Penambang menemukan urat perak kaya di Laurion, dekat Athena. Daripada membagi peraknya ke warga, Themistokles membujuk Athena membangun sekitar 200 kapal perang. Tiga tahun kemudian armada itu mengalahkan Persia di Salamis.",
       facts: [
@@ -6086,7 +6075,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Qin Shi Huang menyeragamkan koin", region: "asia", field: "politik",
+      title: "Qin Shi Huang menyeragamkan koin", checked: true, region: "asia", field: "politik",
       date: "-221", note: "221 SM", sources: ["https://en.wikipedia.org/wiki/Ban_Liang", "https://en.wikipedia.org/wiki/Cash_(Chinese_coin)"],
       context: "Setelah menyatukan Tiongkok, Qin Shi Huang menghapus uang tiap negara bagian, yang berbentuk pisau, sekop, atau kerang. Penggantinya satu koin perunggu bundar berlubang persegi bernama banliang. Satu kerajaan, satu uang.",
       facts: [
@@ -6099,7 +6088,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Denarius Romawi pertama dicetak", region: "eropa", field: "ekonomi",
+      title: "Denarius Romawi pertama dicetak", checked: true, region: "eropa", field: "ekonomi",
       date: "-211", note: "sekitar 211 SM", sources: ["https://en.wikipedia.org/wiki/Denarius"],
       context: "Di tengah Perang Punisia Kedua melawan Hannibal, Roma merombak uangnya dan mencetak denarius perak. Koin ini menjadi tulang punggung ekonomi Romawi selama hampir 500 tahun.",
       facts: [
@@ -6113,7 +6102,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Koin perak Romawi tinggal sepuhan", region: "eropa", field: "ekonomi",
+      title: "Koin perak Romawi tinggal sepuhan", checked: true, region: "eropa", field: "ekonomi",
       date: "268", note: "sekitar 268 M", sources: ["https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century", "https://en.wikipedia.org/wiki/Antoninianus"],
       context: "Di abad ke-3 Romawi dilanda perang saudara, wabah, dan serbuan dari luar. Para kaisar butuh uang untuk membayar tentara, jadi kadar perak koin dikurangi terus. Koin antoninianus yang awalnya sekitar separuh perak akhirnya hanya perunggu berlapis tipis perak.",
       facts: [
@@ -6126,7 +6115,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Dekret harga Diocletianus", region: "eropa", field: "politik",
+      title: "Dekret harga Diocletianus", checked: true, region: "eropa", field: "politik",
       date: "301", sources: ["https://en.wikipedia.org/wiki/Edict_on_Maximum_Prices"],
       context: "Kaisar Diocletianus menetapkan harga tertinggi untuk lebih dari seribu barang dan upah, dengan ancaman hukuman mati. Hasilnya bukan harga turun: pedagang menyembunyikan barang, pasar gelap tumbuh, dan aturan itu segera diabaikan.",
       facts: [
@@ -6139,7 +6128,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Solidus emas Konstantinus", region: "eropa", field: "ekonomi",
+      title: "Solidus emas Konstantinus", checked: true, region: "eropa", field: "ekonomi",
       date: "309", note: "sekitar 309 M", sources: ["https://en.wikipedia.org/wiki/Solidus_(coin)"],
       context: "Konstantinus Agung mencetak solidus, koin emas sekitar 4,5 gram, 72 keping per pon Romawi. Kekaisaran Bizantium menjaga kadarnya selama sekitar 700 tahun, sehingga solidus disebut 'dolar abad pertengahan'.",
       facts: [
@@ -6152,7 +6141,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Dinar emas Abdul Malik", region: "asia", field: "ekonomi",
+      title: "Dinar emas Abdul Malik", checked: true, region: "asia", field: "ekonomi",
       date: "697", note: "77 H (696–697 M)", sources: ["https://en.wikipedia.org/wiki/Gold_dinar", "https://en.wikipedia.org/wiki/Abd_al-Malik_ibn_Marwan"],
       context: "Khalifah Umayyah Abdul Malik mengganti koin tiruan Bizantium dan Persia dengan dinar emas dan dirham perak yang hanya bertuliskan huruf Arab. Uang menjadi tanda kedaulatan: kekhalifahan tidak lagi memakai gambar kaisar lain.",
       facts: [
@@ -6178,7 +6167,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Sistem pound, shilling, pence Karel Agung", region: "eropa", field: "ekonomi",
+      title: "Sistem pound, shilling, pence Karel Agung", checked: true, region: "eropa", field: "ekonomi",
       date: "793", note: "sekitar 793–794", sources: ["https://en.wikipedia.org/wiki/Carolingian_monetary_system"],
       context: "Karel Agung menyeragamkan uang perak di kerajaannya yang luas. Satu pon perak dibagi menjadi 20 solidi dan 240 denarii (penny). Pembagian aneh ini bertahan lebih dari seribu tahun.",
       facts: [
@@ -6191,7 +6180,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Florin emas Firenze", region: "eropa", field: "ekonomi",
+      title: "Florin emas Firenze", checked: true, region: "eropa", field: "ekonomi",
       date: "1252", sources: ["https://en.wikipedia.org/wiki/Florin"],
       context: "Republik Firenze mencetak florin, koin emas sekitar 3,5 gram yang kadarnya dijaga ketat. Karena bankir dan pedagang Firenze ada di mana-mana, florin menjadi alat bayar standar di seluruh Eropa.",
       facts: [
@@ -6205,7 +6194,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Mansa Musa naik haji", region: "global", field: "ekonomi",
+      title: "Mansa Musa naik haji", checked: true, region: "global", field: "ekonomi",
       date: "1324", sources: ["https://en.wikipedia.org/wiki/Mansa_Musa"],
       context: "Mansa Musa, penguasa Kekaisaran Mali yang menguasai sebagian besar emas Afrika Barat, melewati Kairo dalam perjalanan haji dengan kafilah raksasa. Ia membagikan begitu banyak emas sampai harga emas di Kairo jatuh selama bertahun-tahun.",
       facts: [
@@ -6244,7 +6233,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Real Spanyol jadi uang dunia", region: "amerika", field: "ekonomi",
+      title: "Real Spanyol jadi uang dunia", checked: true, region: "amerika", field: "ekonomi",
       date: "1535-05-11", sources: ["https://en.wikipedia.org/wiki/Spanish_dollar", "https://en.wikipedia.org/wiki/Mexican_Mint"],
       context: "Spanyol membuka percetakan uang di Kota Meksiko. Dari perak Meksiko dan kemudian Potosí, Spanyol mencetak real de a ocho (peso, 'piece of eight'), koin perak sekitar 27 gram. Koin ini menjadi mata uang global pertama: dipakai di Amerika, Eropa, Afrika, dan Asia.",
       facts: [
@@ -6259,7 +6248,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Joachimsthaler, cikal bakal nama dolar", region: "eropa", field: "ekonomi",
+      title: "Joachimsthaler, cikal bakal nama dolar", checked: true, region: "eropa", field: "ekonomi",
       date: "1520", note: "sekitar 1518–1520", sources: ["https://en.wikipedia.org/wiki/Joachimsthaler", "https://en.wikipedia.org/wiki/Thaler"],
       context: "Tambang perak besar ditemukan di lembah Joachimsthal, Bohemia (kini Ceko). Keluarga bangsawan Schlick mencetak koin perak besar bernama Joachimsthaler, yang disingkat thaler. Koin thaler menjadi standar koin perak besar di Eropa.",
       facts: [
@@ -6273,7 +6262,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Sher Shah Suri mencetak rupiya perak", region: "asia", field: "politik",
+      title: "Sher Shah Suri mencetak rupiya perak", checked: true, region: "asia", field: "politik",
       date: "1540", note: "masa pemerintahan 1540–1545", sources: ["https://en.wikipedia.org/wiki/Rupee", "https://en.wikipedia.org/wiki/Sher_Shah_Suri"],
       context: "Sher Shah Suri, penguasa Afghan yang sempat mengusir Kekaisaran Mughal dari India utara, menata ulang pemerintahan dan mencetak koin perak sekitar 11,5 gram bernama rupiya. Mughal yang kembali berkuasa meneruskan koin ini.",
       facts: [
@@ -6287,9 +6276,9 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Henry VIII mengurangi kadar perak koin", region: "eropa", field: "politik",
+      title: "Henry VIII mengurangi kadar perak koin", checked: true, region: "eropa", field: "politik",
       date: "1544", sources: ["https://en.wikipedia.org/wiki/Great_Debasement", "https://en.wikipedia.org/wiki/Gresham's_law"],
-      context: "Untuk membiayai perang melawan Prancis dan Skotlandia, Raja Henry VIII mengurangi kadar perak koin Inggris dari sekitar 92 persen sampai hanya sekitar sepertiga. Lapisan perak di hidung potret raja cepat aus sehingga ia dijuluki 'Old Coppernose' (si hidung tembaga).",
+      context: "Untuk membiayai perang melawan Prancis dan Skotlandia, Raja Henry VIII mengurangi kadar perak koin Inggris dari sekitar 92 persen hingga tinggal sepertiga, lalu seperempat. Lapisan perak di hidung potret raja cepat aus sehingga ia dijuluki 'Old Coppernose' (si hidung tembaga).",
       facts: [
         "Penurunan kadar ini, dikenal sebagai Great Debasement (1544–1551), memberi raja untung besar tapi membuat harga naik.",
         "Elizabeth I menarik koin buruk dan mencetak ulang koin bagus pada 1560–1561, atas nasihat pedagang Thomas Gresham.",
@@ -6300,7 +6289,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Stockholms Banco menerbitkan uang kertas pertama Eropa", region: "eropa", field: "ekonomi",
+      title: "Stockholms Banco menerbitkan uang kertas pertama Eropa", checked: true, region: "eropa", field: "ekonomi",
       date: "1661", sources: ["https://en.wikipedia.org/wiki/Stockholms_Banco", "https://en.wikipedia.org/wiki/Sveriges_Riksbank"],
       context: "Swedia memakai uang tembaga berbentuk pelat yang beratnya bisa belasan kilogram. Bank milik Johan Palmstruch menerbitkan nota kredit sebagai gantinya, uang kertas pertama di Eropa. Bank itu kemudian mencetak terlalu banyak, tak sanggup menukar notanya dengan logam, dan tutup pada 1664.",
       facts: [
@@ -6314,7 +6303,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Uang kertas Massachusetts", region: "amerika", field: "ekonomi",
+      title: "Uang kertas Massachusetts", checked: true, region: "amerika", field: "ekonomi",
       date: "1690-12-10", sources: ["https://en.wikipedia.org/wiki/Early_American_currency"],
       context: "Koloni Massachusetts harus membayar tentara yang pulang dari serangan gagal ke Quebec, tapi tidak punya koin. Ia menerbitkan surat utang yang bisa dipakai membayar pajak, uang kertas pemerintah pertama di dunia Barat.",
       facts: [
@@ -6328,7 +6317,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Newton menetapkan harga emas", region: "eropa", field: "ekonomi",
+      title: "Newton menetapkan harga emas", checked: true, region: "eropa", field: "ekonomi",
       date: "1717-12-22", sources: ["https://en.wikipedia.org/wiki/Isaac_Newton", "https://en.wikipedia.org/wiki/Gold_standard"],
       who: ["Isaac Newton"],
       context: "Isaac Newton, ilmuwan besar yang menjadi kepala percetakan uang kerajaan, menetapkan koin emas guinea setara 21 shilling. Harga itu membuat emas sedikit terlalu mahal dibanding perak, sehingga koin perak mengalir keluar dan Inggris tanpa sengaja beralih ke standar emas.",
@@ -6342,7 +6331,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Continental dollar dicetak untuk perang kemerdekaan", region: "amerika", field: "perang",
+      title: "Continental dollar dicetak untuk perang kemerdekaan", checked: true, region: "amerika", field: "perang",
       date: "1775-06-22", sources: ["https://en.wikipedia.org/wiki/Early_American_currency", "https://en.wikipedia.org/wiki/American_Revolutionary_War"],
       context: "Kongres Kontinental tidak punya hak memungut pajak, jadi ia membiayai perang melawan Inggris dengan mencetak uang kertas Continental. Jumlahnya membengkak dan Inggris sengaja memalsukannya, sehingga nilainya runtuh.",
       facts: [
@@ -6355,7 +6344,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Assignat, uang kertas Revolusi Prancis", region: "eropa", field: "ekonomi",
+      title: "Assignat, uang kertas Revolusi Prancis", checked: true, region: "eropa", field: "ekonomi",
       date: "1789-12-19", sources: ["https://en.wikipedia.org/wiki/Assignat"],
       context: "Pemerintah revolusi bangkrut, lalu menyita tanah Gereja dan menerbitkan assignat, surat berharga yang dijamin tanah itu. Assignat segera menjadi uang kertas, dicetak terus untuk membiayai perang, dan nilainya jatuh sekitar 99 persen.",
       facts: [
@@ -6369,8 +6358,8 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Franc germinal", region: "eropa", field: "ekonomi",
-      date: "1803-03-28", sources: ["https://en.wikipedia.org/wiki/French_franc"],
+      title: "Franc germinal", checked: true, region: "eropa", field: "ekonomi",
+      date: "1803-04-07", sources: ["https://en.wikipedia.org/wiki/French_franc"],
       who: ["Napoleon Bonaparte"],
       context: "Napoleon menetapkan franc setara 5 gram perak berkadar 90 persen, dengan rasio emas-perak tetap. Nilai franc ini bertahan lebih dari seabad, sampai Perang Dunia I.",
       facts: [
@@ -6384,7 +6373,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Demam emas California", region: "amerika", field: "ekonomi",
+      title: "Demam emas California", checked: true, region: "amerika", field: "ekonomi",
       date: "1848-01-24", sources: ["https://en.wikipedia.org/wiki/California_gold_rush"],
       context: "Emas ditemukan di Sutter's Mill, California. Sekitar 300 ribu orang dari seluruh dunia berdatangan. Bersama demam emas Australia (1851), pasokan emas dunia melonjak, cukup untuk membuat banyak negara berani mengikat uangnya ke emas.",
       facts: [
@@ -6398,7 +6387,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bank of England memonopoli uang kertas", region: "eropa", field: "ekonomi",
+      title: "Bank of England memonopoli uang kertas", checked: true, region: "eropa", field: "ekonomi",
       date: "1844-07-19", sources: ["https://en.wikipedia.org/wiki/Bank_Charter_Act_1844"],
       context: "Setelah beberapa kali krisis karena bank-bank daerah mencetak uang kertas berlebihan, Inggris mengesahkan Bank Charter Act. Hanya Bank of England yang boleh menerbitkan uang kertas baru, dan sebagian besar harus dijamin emas.",
       facts: [
@@ -6411,7 +6400,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Uni Moneter Latin", region: "eropa", field: "ekonomi",
+      title: "Uni Moneter Latin", checked: true, region: "eropa", field: "ekonomi",
       date: "1865-12-23", sources: ["https://en.wikipedia.org/wiki/Latin_Monetary_Union"],
       context: "Prancis, Belgia, Italia, dan Swiss sepakat mencetak koin emas dan perak dengan berat dan kadar yang sama, sehingga bisa saling dipakai. Yunani bergabung pada 1868. Uni ini sering disebut cikal bakal euro.",
       facts: [
@@ -6424,7 +6413,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Yen lahir", region: "asia", field: "ekonomi",
+      title: "Yen lahir", checked: true, region: "asia", field: "ekonomi",
       date: "1871-06-27", sources: ["https://en.wikipedia.org/wiki/Japanese_yen"],
       context: "Pemerintah Meiji mengganti uang-uang kertas milik tiap wilayah feodal dengan satu mata uang desimal bernama yen. Percetakan uang di Osaka dibangun dengan mesin Inggris.",
       facts: [
@@ -6437,7 +6426,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pidato Salib Emas", region: "amerika", field: "politik",
+      title: "Pidato Salib Emas", checked: true, region: "amerika", field: "politik",
       date: "1896-07-09", sources: ["https://en.wikipedia.org/wiki/Cross_of_Gold_speech"],
       context: "Petani Amerika yang terjerat utang menderita karena harga terus turun di bawah standar emas. Mereka ingin perak juga dicetak jadi uang agar uang lebih banyak. Calon presiden William Jennings Bryan berseru: 'Kalian tidak boleh menyalibkan umat manusia di atas salib emas.'",
       facts: [
@@ -6450,7 +6439,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Roosevelt melarang warga menyimpan emas", region: "amerika", field: "politik",
+      title: "Roosevelt melarang warga menyimpan emas", checked: true, region: "amerika", field: "politik",
       date: "1933-04-05", sources: ["https://en.wikipedia.org/wiki/Executive_Order_6102", "https://en.wikipedia.org/wiki/Gold_Reserve_Act"],
       context: "Di tengah Great Depression, bank-bank ambruk dan orang menimbun emas. Presiden Franklin Roosevelt memerintahkan warga menyerahkan emas ke pemerintah dengan harga 20,67 dolar per ons. Setahun kemudian harga emas dinaikkan menjadi 35 dolar, artinya dolar didevaluasi sekitar 41 persen.",
       facts: [
@@ -6463,7 +6452,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Franc CFA lahir", region: "global", field: "ekonomi",
+      title: "Franc CFA lahir", checked: true, region: "global", field: "ekonomi",
       date: "1945-12-26", sources: ["https://en.wikipedia.org/wiki/CFA_franc"],
       context: "Saat meratifikasi Bretton Woods, Prancis membuat franc khusus untuk koloni-koloninya di Afrika, franc CFA, yang dipatok ke franc Prancis. Setelah merdeka, belasan negara Afrika tetap memakainya.",
       facts: [
@@ -6476,12 +6465,12 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Hiperinflasi Hungaria", region: "eropa", field: "ekonomi",
+      title: "Hiperinflasi Hungaria", checked: true, region: "eropa", field: "ekonomi",
       date: "1946-07", note: "puncaknya Juli 1946", sources: ["https://en.wikipedia.org/wiki/Hungarian_pengő"],
       context: "Perang Dunia II menghancurkan sebagian besar industri dan jembatan Hongaria, dan negara itu harus membayar ganti rugi perang. Pemerintah mencetak uang pengő tanpa henti. Pada puncaknya harga naik dua kali lipat sekitar setiap 15 jam, hiperinflasi terparah yang pernah tercatat.",
       facts: [
         "Uang kertas terbesarnya bernilai 100 juta triliun (10 pangkat 20) pengő.",
-        "Forint diperkenalkan pada 1 Agustus 1946; satu forint setara 400 ribu kuadriliun kuadriliun pengő lama.",
+        "Forint diperkenalkan pada 1 Agustus 1946; satu forint setara 4 × 10 pangkat 29 pengő lama, yaitu angka 4 diikuti 29 nol.",
         "Uang kertas lama dibuang ke jalan dan disapu seperti sampah."
       ],
       effects: [
@@ -6515,7 +6504,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Mark Jerman lahir dan Blokade Berlin", region: "eropa", field: "ekonomi",
+      title: "Mark Jerman lahir dan Blokade Berlin", checked: true, region: "eropa", field: "ekonomi",
       date: "1948-06-20", sources: ["https://en.wikipedia.org/wiki/Deutsche_Mark", "https://en.wikipedia.org/wiki/Berlin_Blockade"],
       context: "Di Jerman Barat, uang Reichsmark sudah tak bernilai dan rokok menjadi alat tukar. Sekutu Barat menerbitkan Deutsche Mark, dan Ludwig Erhard sekaligus mencabut kontrol harga. Toko-toko yang kosong mendadak penuh barang. Uni Soviet membalas dengan memblokade Berlin Barat.",
       facts: [
@@ -6528,7 +6517,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Yuan emas Kuomintang runtuh", region: "asia", field: "ekonomi",
+      title: "Yuan emas Kuomintang runtuh", checked: true, region: "asia", field: "ekonomi",
       date: "1948-08-19", sources: ["https://en.wikipedia.org/wiki/Gold_yuan"],
       context: "Pemerintah Nasionalis (Kuomintang) mengganti uang lama dengan yuan emas, satu banding tiga juta, dan memaksa warga menyerahkan emas, perak, dan dolar. Uang baru itu dicetak jauh melebihi batasnya dan kehilangan hampir seluruh nilainya dalam kurang dari setahun.",
       facts: [
@@ -6542,7 +6531,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Renminbi diterbitkan", region: "asia", field: "ekonomi",
+      title: "Renminbi diterbitkan", checked: true, region: "asia", field: "ekonomi",
       date: "1948-12-01", sources: ["https://en.wikipedia.org/wiki/Renminbi"],
       who: ["Mao Zedong"],
       context: "Bank Rakyat Tiongkok didirikan dan menerbitkan renminbi ('uang rakyat') di wilayah yang dikuasai komunis. Setelah menang, renminbi menjadi mata uang nasional, dengan kontrol ketat atas keluar-masuknya uang.",
@@ -6569,7 +6558,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "SDR diciptakan IMF", region: "global", field: "ekonomi",
+      title: "SDR diciptakan IMF", checked: true, region: "global", field: "ekonomi",
       date: "1969-07-28", sources: ["https://en.wikipedia.org/wiki/Special_drawing_rights"],
       context: "Dunia butuh makin banyak dolar untuk berdagang, tapi makin banyak dolar beredar, makin kecil kemungkinan Amerika sanggup menukarnya dengan emas (dilema Triffin). IMF menciptakan SDR, aset cadangan berupa keranjang mata uang, sebagai tambahan.",
       facts: [
@@ -6583,7 +6572,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Inggris beralih ke mata uang desimal", region: "eropa", field: "ekonomi",
+      title: "Inggris beralih ke mata uang desimal", checked: true, region: "eropa", field: "ekonomi",
       date: "1971-02-15", sources: ["https://en.wikipedia.org/wiki/Decimal_Day"],
       context: "Pada Hari Desimal, Inggris meninggalkan sistem 240 penny per pound warisan Karel Agung. Sejak itu satu pound sama dengan 100 penny baru.",
       facts: [
@@ -6606,7 +6595,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Era kurs mengambang dimulai", region: "global", field: "ekonomi",
+      title: "Era kurs mengambang dimulai", checked: true, region: "global", field: "ekonomi",
       date: "1973-03", note: "Maret 1973", sources: ["https://en.wikipedia.org/wiki/Smithsonian_Agreement", "https://en.wikipedia.org/wiki/Floating_exchange_rate"],
       context: "Setelah Nixon menutup jendela emas, negara-negara kaya mencoba kurs tetap baru lewat Perjanjian Smithsonian (Desember 1971). Upaya itu gagal. Pada Maret 1973 mata uang utama dunia dibiarkan mengambang, ditentukan pasar.",
       facts: [
@@ -6620,7 +6609,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Hong Kong mematok dolarnya ke dolar Amerika", region: "asia", field: "ekonomi",
+      title: "Hong Kong mematok dolarnya ke dolar Amerika", checked: true, region: "asia", field: "ekonomi",
       date: "1983-10-17", sources: ["https://en.wikipedia.org/wiki/Hong_Kong_dollar"],
       context: "Perundingan Inggris dan Tiongkok soal masa depan Hong Kong membuat warga panik dan dolar Hong Kong anjlok. Pemerintah memasang currency board: dolar Hong Kong dipatok 7,80 per dolar Amerika dan setiap lembar uang dijamin cadangan dolar.",
       facts: [
@@ -6634,7 +6623,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Argentina mematok peso ke dolar", region: "amerika", field: "ekonomi",
+      title: "Argentina mematok peso ke dolar", checked: true, region: "amerika", field: "ekonomi",
       date: "1991-04-01", sources: ["https://en.wikipedia.org/wiki/Convertibility_plan"],
       context: "Setelah hiperinflasi 1989–1990, Menteri Ekonomi Domingo Cavallo mengikat peso satu banding satu dengan dolar, dijamin cadangan devisa. Inflasi turun dari ribuan persen ke satu digit dalam beberapa tahun.",
       facts: [
@@ -6671,7 +6660,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Ekuador memakai dolar Amerika", region: "amerika", field: "ekonomi",
+      title: "Ekuador memakai dolar Amerika", checked: true, region: "amerika", field: "ekonomi",
       date: "2000-01-09", sources: ["https://en.wikipedia.org/wiki/Dollarization", "https://en.wikipedia.org/wiki/Ecuadorian_sucre"],
       context: "Krisis bank 1998–1999 membuat mata uang sucre kehilangan sebagian besar nilainya. Presiden Jamil Mahuad mengumumkan Ekuador akan memakai dolar Amerika, 25.000 sucre per dolar. Ia digulingkan dua minggu kemudian, tapi penggantinya meneruskan dolarisasi.",
       facts: [
@@ -6684,7 +6673,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Uang kertas dan koin euro beredar", region: "eropa", field: "ekonomi",
+      title: "Uang kertas dan koin euro beredar", checked: true, region: "eropa", field: "ekonomi",
       date: "2002-01-01", sources: ["https://en.wikipedia.org/wiki/Euro_banknotes"],
       context: "Tiga tahun setelah euro lahir sebagai mata uang di atas kertas, uang kertas dan koinnya mulai beredar di 12 negara. Mark, franc, lira, gulden, dan drakhma hilang dari dompet dalam beberapa minggu, pergantian uang tunai terbesar dalam sejarah.",
       facts: [
@@ -6697,7 +6686,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bitcoin dipakai membeli pizza", region: "amerika", field: "ekonomi",
+      title: "Bitcoin dipakai membeli pizza", checked: true, region: "amerika", field: "ekonomi",
       date: "2010-05-22", sources: ["https://en.wikipedia.org/wiki/History_of_bitcoin"],
       context: "Programmer Laszlo Hanyecz membayar 10.000 bitcoin untuk dua pizza, pembelian barang nyata pertama yang tercatat dengan bitcoin. Saat itu nilainya sekitar 41 dolar.",
       facts: [
@@ -6723,7 +6712,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Draghi berjanji menyelamatkan euro", region: "eropa", field: "ekonomi",
+      title: "Draghi berjanji menyelamatkan euro", checked: true, region: "eropa", field: "ekonomi",
       date: "2012-07-26", sources: ["https://en.wikipedia.org/wiki/Mario_Draghi", "https://en.wikipedia.org/wiki/European_debt_crisis"],
       context: "Di puncak krisis utang zona euro, pasar bertaruh euro akan pecah dan bunga utang Spanyol serta Italia melonjak. Presiden Bank Sentral Eropa Mario Draghi berkata di London: 'ECB siap melakukan apa pun yang diperlukan untuk menyelamatkan euro. Percayalah, itu akan cukup.'",
       facts: [
@@ -6736,7 +6725,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tether (USDT) lahir", region: "global", field: "ekonomi",
+      title: "Tether (USDT) lahir", checked: true, region: "global", field: "ekonomi",
       date: "2014", note: "2014", sources: ["https://en.wikipedia.org/wiki/Tether_(cryptocurrency)"],
       context: "Tether meluncurkan token kripto yang diklaim dijamin satu banding satu oleh dolar, stablecoin besar pertama. Pedagang kripto bisa 'memarkir' uang dalam dolar digital tanpa lewat bank.",
       facts: [
@@ -6750,7 +6739,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Swiss melepas batas kurs franc", region: "eropa", field: "ekonomi",
+      title: "Swiss melepas batas kurs franc", checked: true, region: "eropa", field: "ekonomi",
       date: "2015-01-15", sources: ["https://en.wikipedia.org/wiki/Swiss_franc"],
       context: "Franc Swiss dianggap tempat berlindung saat krisis, sehingga terlalu kuat dan menyusahkan eksportir Swiss. Sejak 2011 bank sentral Swiss menahan franc di 1,20 per euro. Pada 15 Januari 2015 batas itu dicabut mendadak, dan franc melonjak sekitar 30 persen dalam hitungan menit.",
       facts: [
@@ -6760,7 +6749,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Yuan masuk keranjang SDR IMF", region: "asia", field: "ekonomi",
+      title: "Yuan masuk keranjang SDR IMF", checked: true, region: "asia", field: "ekonomi",
       date: "2016-10-01", sources: ["https://en.wikipedia.org/wiki/Renminbi", "https://en.wikipedia.org/wiki/Special_drawing_rights"],
       context: "Setelah Tiongkok mendevaluasi yuan secara mendadak pada Agustus 2015 dan membuat pasar dunia panik, IMF tetap memasukkan yuan ke keranjang SDR pada Oktober 2016, bersama dolar, euro, yen, dan pound.",
       facts: [
@@ -6774,7 +6763,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "India menarik 86 persen uang tunainya", region: "asia", field: "politik",
+      title: "India menarik 86 persen uang tunainya", checked: true, region: "asia", field: "politik",
       date: "2016-11-08", sources: ["https://en.wikipedia.org/wiki/2016_Indian_banknote_demonetisation"],
       context: "Perdana Menteri Narendra Modi mengumumkan bahwa uang kertas 500 dan 1.000 rupee tidak berlaku mulai tengah malam. Tujuannya memberantas uang hitam dan uang palsu. Antrean panjang di bank terjadi berminggu-minggu.",
       facts: [
@@ -6797,17 +6786,17 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Krisis lira Turki", region: "asia", field: "ekonomi",
+      title: "Krisis lira Turki", checked: true, region: "asia", field: "ekonomi",
       date: "2018-08-10", sources: ["https://en.wikipedia.org/wiki/Turkish_currency_and_debt_crisis,_2018"],
       context: "Presiden Erdoğan menekan bank sentral agar tidak menaikkan bunga, dengan keyakinan bunga tinggi justru menyebabkan inflasi. Perusahaan Turki punya banyak utang dolar. Saat Amerika menggandakan tarif baja Turki, lira jatuh tajam.",
       facts: [
-        "Lira kehilangan sekitar 40 persen nilainya terhadap dolar pada 2018.",
-        "Inflasi Turki mencapai sekitar 85 persen pada akhir 2022.",
+        "Lira sempat kehilangan sekitar 40 persen nilainya terhadap dolar sepanjang 2018.",
+        "Inflasi Turki mencapai sekitar 85 persen pada Oktober 2022.",
         "Turki baru menaikkan bunga besar-besaran setelah pemilu 2023."
       ]
     },
     {
-      title: "Venezuela mencoret lima nol", region: "amerika", field: "ekonomi",
+      title: "Venezuela mencoret lima nol", checked: true, region: "amerika", field: "ekonomi",
       date: "2018-08-20", sources: ["https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela"],
       context: "Harga minyak jatuh sejak 2014, padahal minyak hampir satu-satunya sumber devisa Venezuela. Ditambah kontrol harga dan pencetakan uang, terjadilah hiperinflasi. Pemerintah mencoret lima nol dari bolivar, dan pada 2021 mencoret enam nol lagi.",
       facts: [
@@ -6817,7 +6806,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Facebook mengumumkan Libra", region: "global", field: "ekonomi",
+      title: "Facebook mengumumkan Libra", checked: true, region: "global", field: "ekonomi",
       date: "2019-06-18", sources: ["https://en.wikipedia.org/wiki/Diem_(digital_currency)"],
       context: "Facebook mengumumkan rencana stablecoin global bernama Libra untuk miliaran penggunanya. Bank sentral dan regulator di seluruh dunia khawatir perusahaan swasta mengambil alih peran mencetak uang. Mitra-mitranya mundur, dan proyek itu dijual pada 2022.",
       facts: [
@@ -6831,7 +6820,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pound Lebanon runtuh", region: "asia", field: "ekonomi",
+      title: "Pound Lebanon runtuh", checked: true, region: "asia", field: "ekonomi",
       date: "2019-10-17", sources: ["https://en.wikipedia.org/wiki/Lebanese_liquidity_crisis"],
       context: "Selama lebih dari dua dekade pound Lebanon dipatok sekitar 1.500 per dolar. Bank sentral menjaganya dengan menarik simpanan dolar berbunga tinggi, skema yang dikritik mirip Ponzi. Saat dolar baru berhenti masuk, bank membekukan penarikan dolar dan pound runtuh lebih dari 90 persen.",
       facts: [
@@ -6841,7 +6830,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tiongkok menguji yuan digital", region: "asia", field: "ekonomi",
+      title: "Tiongkok menguji yuan digital", checked: true, region: "asia", field: "ekonomi",
       date: "2020-04", note: "April 2020", sources: ["https://en.wikipedia.org/wiki/Digital_renminbi"],
       context: "Bank sentral Tiongkok mulai menguji e-CNY, yuan digital yang diterbitkan langsung oleh bank sentral, di Shenzhen, Suzhou, Xiong'an, dan Chengdu. Pemerintah ingin menyaingi dominasi Alipay dan WeChat Pay serta mengantisipasi uang digital swasta.",
       facts: [
@@ -6854,7 +6843,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bahama meluncurkan Sand Dollar", region: "amerika", field: "ekonomi",
+      title: "Bahama meluncurkan Sand Dollar", checked: true, region: "amerika", field: "ekonomi",
       date: "2020-10-20", sources: ["https://en.wikipedia.org/wiki/Central_bank_digital_currency"],
       context: "Bahama menjadi negara pertama yang meluncurkan uang digital bank sentral (CBDC) untuk seluruh warganya, bernama Sand Dollar. Negara kepulauan ini ingin warga di pulau-pulau terpencil bisa bertransaksi tanpa kantor bank.",
       facts: [
@@ -6867,7 +6856,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "El Salvador menjadikan bitcoin alat bayar sah", region: "amerika", field: "politik",
+      title: "El Salvador menjadikan bitcoin alat bayar sah", checked: true, region: "amerika", field: "politik",
       date: "2021-09-07", sources: ["https://en.wikipedia.org/wiki/Bitcoin_in_El_Salvador"],
       context: "Presiden Nayib Bukele menjadikan El Salvador negara pertama yang mewajibkan bitcoin diterima sebagai alat bayar, di samping dolar. Pemerintah membagikan dompet digital Chivo berisi bonus 30 dolar.",
       facts: [
@@ -6877,7 +6866,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Terra-LUNA runtuh", region: "global", field: "ekonomi",
+      title: "Terra-LUNA runtuh", checked: true, region: "global", field: "ekonomi",
       date: "2022-05-09", sources: ["https://en.wikipedia.org/wiki/Terra_(blockchain)", "https://en.wikipedia.org/wiki/Do_Kwon"],
       context: "UST adalah stablecoin 'algoritmik': nilainya dijaga satu dolar bukan dengan cadangan dolar, tapi lewat pertukaran dengan token LUNA. Saat UST lepas dari satu dolar, penjualan panik menghancurkan keduanya dalam beberapa hari.",
       facts: [
@@ -6891,7 +6880,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Rusia meminta gas dibayar rubel", region: "eropa", field: "politik",
+      title: "Rusia meminta gas dibayar rubel", checked: true, region: "eropa", field: "politik",
       date: "2022-03-31", sources: ["https://en.wikipedia.org/wiki/Russian_ruble"],
       context: "Setelah cadangan devisanya dibekukan Barat, rubel anjlok. Rusia menaikkan bunga menjadi 20 persen, mewajibkan eksportir menjual sebagian besar dolarnya, dan menuntut pembeli gas dari negara 'tidak bersahabat' membayar dalam rubel. Dalam beberapa bulan rubel justru menguat tajam.",
       facts: [
@@ -6901,7 +6890,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "FTX bangkrut", region: "global", field: "ekonomi",
+      title: "FTX bangkrut", checked: true, region: "global", field: "ekonomi",
       date: "2022-11-11", sources: ["https://en.wikipedia.org/wiki/Bankruptcy_of_FTX", "https://en.wikipedia.org/wiki/Sam_Bankman-Fried"],
       context: "FTX, salah satu bursa kripto terbesar, ternyata memakai uang nasabah untuk perusahaan dagang saudaranya, Alameda Research. Setelah sebuah laporan membongkar keuangan Alameda, nasabah berebut menarik dana dan FTX ambruk dalam beberapa hari.",
       facts: [
@@ -6924,7 +6913,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Jepang mengakhiri suku bunga negatif", region: "asia", field: "ekonomi",
+      title: "Jepang mengakhiri suku bunga negatif", checked: true, region: "asia", field: "ekonomi",
       date: "2024-03-19", sources: ["https://en.wikipedia.org/wiki/Bank_of_Japan", "https://en.wikipedia.org/wiki/Japanese_yen"],
       context: "Setelah puluhan tahun melawan deflasi sejak gelembungnya pecah, Bank of Japan menaikkan bunga di atas nol untuk pertama kalinya sejak 2007. Selama bertahun-tahun investor meminjam yen murah untuk membeli aset di negara lain (carry trade).",
       facts: [
@@ -6934,7 +6923,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Zimbabwe meluncurkan ZiG", region: "global", field: "ekonomi",
+      title: "Zimbabwe meluncurkan ZiG", checked: true, region: "global", field: "ekonomi",
       date: "2024-04-05", sources: ["https://en.wikipedia.org/wiki/Zimbabwe_Gold"],
       context: "Setelah hiperinflasi 2008, Zimbabwe memakai dolar Amerika dan mata uang asing lain. Dolar Zimbabwe yang dihidupkan lagi pada 2019 kembali runtuh, sampai sekitar 30.000 per dolar Amerika. Pemerintah meluncurkan ZiG (Zimbabwe Gold) yang diklaim dijamin emas dan devisa.",
       facts: [
@@ -6976,7 +6965,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Harga minyak anjlok 2014", region: "global", field: "ekonomi",
+      title: "Harga minyak anjlok 2014", checked: true, region: "global", field: "ekonomi",
       date: "2014-11-27", sources: ["https://en.wikipedia.org/wiki/2010s_oil_glut"],
       context: "Produksi minyak serpih (shale) Amerika melonjak, sementara permintaan Tiongkok melambat. Pada 27 November 2014 OPEC yang dipimpin Arab Saudi memutuskan tidak memangkas produksi demi mempertahankan pangsa pasar. Harga minyak jatuh dari sekitar 115 dolar per barel pada pertengahan 2014 menjadi di bawah 30 dolar pada awal 2016.",
       facts: [
@@ -7018,7 +7007,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Jesse Livermore bertaruh turun saat Panik 1907", region: "amerika", field: "ekonomi",
+      title: "Jesse Livermore bertaruh turun saat Panik 1907", checked: true, region: "amerika", field: "ekonomi",
       date: "1907-10-24", sources: ["https://en.wikipedia.org/wiki/Jesse_Livermore", "https://en.wikipedia.org/wiki/Panic_of_1907"],
       who: ["Jesse Livermore"],
       context: "Saat bank-bank New York berguguran dan bunga pinjaman melonjak, spekulan berusia 30 tahun ini melakukan short selling pada saham dalam jumlah besar. Menurut kisahnya sendiri, J. P. Morgan mengirim utusan memintanya berhenti agar pasar tidak runtuh total.",
@@ -7029,7 +7018,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Keynes menulis The Economic Consequences of the Peace", region: "eropa", field: "ekonomi",
+      title: "Keynes menulis The Economic Consequences of the Peace", checked: true, region: "eropa", field: "ekonomi",
       date: "1919-12", sources: ["https://en.wikipedia.org/wiki/The_Economic_Consequences_of_the_Peace"],
       who: ["John Maynard Keynes"],
       context: "Keynes mundur dari delegasi Inggris di Versailles karena menganggap ganti rugi yang dibebankan kepada Jerman mustahil dibayar. Buku yang ia tulis dalam dua bulan memperingatkan bahwa perdamaian yang menghukum akan memiskinkan Eropa dan memicu bencana baru.",
@@ -7043,7 +7032,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Graham dan Dodd menerbitkan Security Analysis", region: "amerika", field: "ekonomi",
+      title: "Graham dan Dodd menerbitkan Security Analysis", checked: true, region: "amerika", field: "ekonomi",
       date: "1934", sources: ["https://en.wikipedia.org/wiki/Security_Analysis_(book)"],
       who: ["Benjamin Graham"],
       context: "Setelah Crash 1929 menghapus sebagian besar dana yang ia kelola, Benjamin Graham bersama koleganya di Columbia, David Dodd, menulis buku tentang cara menilai saham dan obligasi dari angka-angka perusahaan, bukan dari kabar dan suasana pasar.",
@@ -7057,7 +7046,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Keynes menerbitkan The General Theory", region: "eropa", field: "ekonomi",
+      title: "Keynes menerbitkan The General Theory", checked: true, region: "eropa", field: "ekonomi",
       date: "1936-02-04", sources: ["https://en.wikipedia.org/wiki/The_General_Theory_of_Employment,_Interest_and_Money"],
       who: ["John Maynard Keynes"],
       context: "Di tengah Great Depression, ekonom lama berkata pasar akan pulih sendiri. Keynes menjawab: saat semua orang berhenti belanja, pengangguran bisa bertahan lama, dan pemerintah harus menambal dengan belanja sendiri meski harus berutang.",
@@ -7071,7 +7060,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Templeton membeli semua saham di bawah 1 dolar", region: "amerika", field: "ekonomi",
+      title: "Templeton membeli semua saham di bawah 1 dolar", checked: true, region: "amerika", field: "ekonomi",
       date: "1939-09", sources: ["https://en.wikipedia.org/wiki/John_Templeton"],
       who: ["John Templeton"],
       context: "Saat Perang Dunia II pecah dan pasar ketakutan, John Templeton yang berusia 26 tahun meminjam 10.000 dolar dan membeli 100 lembar setiap saham di bursa New York yang harganya di bawah 1 dolar, sekitar 104 perusahaan, termasuk yang hampir bangkrut.",
@@ -7082,7 +7071,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "The Intelligent Investor terbit", region: "amerika", field: "ekonomi",
+      title: "The Intelligent Investor terbit", checked: true, region: "amerika", field: "ekonomi",
       date: "1949", sources: ["https://en.wikipedia.org/wiki/The_Intelligent_Investor"],
       who: ["Benjamin Graham"],
       context: "Graham menulis panduan investasi untuk orang biasa. Ia memperkenalkan Mr. Market, rekan bisnis khayalan yang setiap hari menawarkan harga berbeda tergantung suasana hatinya: kadang terlalu senang, kadang terlalu takut.",
@@ -7096,7 +7085,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Buffett belajar dari Graham di Columbia", region: "amerika", field: "ekonomi",
+      title: "Buffett belajar dari Graham di Columbia", checked: true, region: "amerika", field: "ekonomi",
       date: "1950-09", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett", "https://en.wikipedia.org/wiki/Benjamin_Graham"],
       who: ["Warren Buffett", "Benjamin Graham"],
       context: "Ditolak Harvard, Buffett muda mendaftar ke Columbia setelah tahu Graham dan Dodd mengajar di sana. Ia satu-satunya mahasiswa yang mendapat nilai A+ di kelas Graham, lalu menawarkan diri bekerja gratis di firma Graham. Graham menolak, sebelum akhirnya menerimanya pada 1954.",
@@ -7110,10 +7099,10 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Buffett mendirikan Buffett Partnership", region: "amerika", field: "ekonomi",
+      title: "Buffett mendirikan Buffett Partnership", checked: true, region: "amerika", field: "ekonomi",
       date: "1956-05-01", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett"],
       who: ["Warren Buffett"],
-      context: "Dengan modal 105.100 dolar dari keluarga dan kenalan, ditambah 100 dolar uangnya sendiri, Buffett yang berusia 25 tahun membuka kemitraan investasi di Omaha.",
+      context: "Dengan modal 105.000 dolar dari keluarga dan kenalan, ditambah 100 dolar uangnya sendiri, Buffett yang berusia 25 tahun membuka kemitraan investasi di Omaha.",
       facts: [
         "Selama 13 tahun, kemitraan ini tumbuh rata-rata hampir 30 persen setahun, tanpa satu tahun pun rugi.",
         "Ia mengambil bagian dari keuntungan di atas 6 persen, bukan biaya tetap.",
@@ -7124,7 +7113,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Fisher menerbitkan Common Stocks and Uncommon Profits", region: "amerika", field: "ekonomi",
+      title: "Fisher menerbitkan Common Stocks and Uncommon Profits", checked: true, region: "amerika", field: "ekonomi",
       date: "1958", sources: ["https://en.wikipedia.org/wiki/Common_Stocks_and_Uncommon_Profits"],
       who: ["Philip Fisher"],
       context: "Philip Fisher menulis cara menemukan perusahaan yang akan tumbuh lama: produk unggul, riset kuat, manajemen jujur. Ia menyarankan 'scuttlebutt', bertanya ke pelanggan, pemasok, dan pesaing, lalu menyimpan sahamnya bertahun-tahun.",
@@ -7138,7 +7127,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Buffett bertemu Charlie Munger", region: "amerika", field: "ekonomi",
+      title: "Buffett bertemu Charlie Munger", checked: true, region: "amerika", field: "ekonomi",
       date: "1959", note: "musim panas 1959", sources: ["https://en.wikipedia.org/wiki/Charlie_Munger"],
       who: ["Warren Buffett", "Charlie Munger"],
       context: "Dua anak Omaha yang sama-sama sedang menapak karier dipertemukan teman dalam makan malam. Mereka langsung cocok dan menjadi mitra selama lebih dari 60 tahun.",
@@ -7152,7 +7141,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Buffett mengambil alih Berkshire Hathaway", region: "amerika", field: "ekonomi",
+      title: "Buffett mengambil alih Berkshire Hathaway", checked: true, region: "amerika", field: "ekonomi",
       date: "1965-05-10", sources: ["https://en.wikipedia.org/wiki/Berkshire_Hathaway"],
       who: ["Warren Buffett"],
       context: "Buffett mulai membeli saham pabrik tekstil Berkshire Hathaway karena harganya murah. Setelah merasa dicurangi pemiliknya dalam tawaran pembelian kembali saham, ia membeli cukup banyak saham untuk mengambil alih dan memecat sang pemilik.",
@@ -7166,7 +7155,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Berkshire membeli See's Candies", region: "amerika", field: "ekonomi",
+      title: "Berkshire membeli See's Candies", checked: true, region: "amerika", field: "ekonomi",
       date: "1972-01-03", sources: ["https://en.wikipedia.org/wiki/See%27s_Candies"],
       who: ["Warren Buffett", "Charlie Munger"],
       context: "Berkshire membeli produsen cokelat California ini seharga 25 juta dolar, tiga kali nilai bukunya, harga yang 'mahal' menurut Graham. Munger yakin merek yang dicintai pelanggan bisa menaikkan harga tiap tahun tanpa kehilangan pembeli.",
@@ -7180,7 +7169,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Soros dan Rogers mendirikan Quantum Fund", region: "amerika", field: "ekonomi",
+      title: "Soros dan Rogers mendirikan Quantum Fund", checked: true, region: "amerika", field: "ekonomi",
       date: "1973", note: "berawal sebagai Double Eagle Fund (1969)", sources: ["https://en.wikipedia.org/wiki/Quantum_Group_of_Funds", "https://en.wikipedia.org/wiki/Soros_Fund_Management"],
       who: ["George Soros", "Jim Rogers"],
       context: "George Soros dan Jim Rogers membangun dana yang bertaruh pada apa saja: saham, mata uang, obligasi, dan komoditas di seluruh dunia. Runtuhnya Bretton Woods membuat kurs bebas bergerak, dan itulah lahan baru mereka.",
@@ -7194,7 +7183,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Ray Dalio mendirikan Bridgewater", region: "amerika", field: "ekonomi",
+      title: "Ray Dalio mendirikan Bridgewater", checked: true, region: "amerika", field: "ekonomi",
       date: "1975", sources: ["https://en.wikipedia.org/wiki/Bridgewater_Associates"],
       who: ["Ray Dalio"],
       context: "Setelah dipecat dari pekerjaan di Wall Street, Dalio yang berusia 26 tahun membuka usaha nasihat investasi dari apartemen dua kamar di New York. Bridgewater kemudian menjadi hedge fund terbesar dunia, mengelola dana pensiun dan dana negara.",
@@ -7208,13 +7197,13 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bogle meluncurkan index fund pertama", region: "amerika", field: "ekonomi",
+      title: "Bogle meluncurkan index fund pertama", checked: true, region: "amerika", field: "ekonomi",
       date: "1976-08-31", sources: ["https://en.wikipedia.org/wiki/Vanguard_500_Index_Fund", "https://en.wikipedia.org/wiki/John_C._Bogle"],
       who: ["John Bogle"],
       context: "Vanguard menawarkan reksa dana yang membeli seluruh saham dalam indeks S&P 500, tanpa memilih-milih, dengan biaya sangat rendah. Para pesaing mengejeknya sebagai 'kebodohan Bogle' dan 'tidak Amerika'.",
       facts: [
         "Penawaran pertamanya hanya mengumpulkan sekitar 11 juta dolar dari target 150 juta.",
-        "Kini index fund dan ETF mengelola puluhan triliun dolar dan menguasai lebih dari separuh dana saham di Amerika.",
+        "Kini index fund dan ETF mengelola lebih dari 10 triliun dolar dan menguasai lebih dari separuh dana saham di Amerika.",
         "Biaya rendah membuat jutaan penabung biasa menyimpan lebih banyak hasil investasinya."
       ],
       effects: [
@@ -7222,7 +7211,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Julian Robertson mendirikan Tiger Management", region: "amerika", field: "ekonomi",
+      title: "Julian Robertson mendirikan Tiger Management", checked: true, region: "amerika", field: "ekonomi",
       date: "1980-05", sources: ["https://en.wikipedia.org/wiki/Tiger_Management"],
       who: ["Julian Robertson"],
       context: "Dengan modal 8 juta dolar, Julian Robertson membuka hedge fund yang membeli saham perusahaan bagus dan melakukan short selling pada saham perusahaan buruk. Tiger tumbuh menjadi salah satu dana terbesar dunia di akhir 1990-an.",
@@ -7237,7 +7226,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Templeton merekrut Mark Mobius untuk emerging market", region: "asia", field: "ekonomi",
+      title: "Templeton merekrut Mark Mobius untuk emerging market", checked: true, region: "asia", field: "ekonomi",
       date: "1987-02", sources: ["https://en.wikipedia.org/wiki/Mark_Mobius"],
       who: ["John Templeton", "Mark Mobius"],
       context: "John Templeton menunjuk Mark Mobius untuk mengelola salah satu dana pertama yang khusus membeli saham di negara berkembang. Saat itu banyak bursa di Asia, termasuk Jakarta, baru mulai dibuka untuk investor asing.",
@@ -7251,10 +7240,10 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Buffett membeli saham Coca-Cola", region: "amerika", field: "ekonomi",
+      title: "Buffett membeli saham Coca-Cola", checked: true, region: "amerika", field: "ekonomi",
       date: "1988", note: "diumumkan Maret 1989", sources: ["https://en.wikipedia.org/wiki/Berkshire_Hathaway"],
       who: ["Warren Buffett"],
-      context: "Setelah Black Monday menurunkan harga saham, Berkshire diam-diam membeli sekitar 6 persen saham Coca-Cola senilai sekitar 1 miliar dolar. Buffett menilai merek ini akan terus dijual di seluruh dunia selama puluhan tahun.",
+      context: "Setelah Black Monday menurunkan harga saham, Berkshire diam-diam membeli sekitar 7 persen saham Coca-Cola senilai sekitar 1 miliar dolar dalam 1988–1989. Buffett menilai merek ini akan terus dijual di seluruh dunia selama puluhan tahun.",
       facts: [
         "Berkshire tidak menjual satu lembar pun sejak itu.",
         "Dividen tahunan dari Coca-Cola kini lebih dari separuh nilai pembelian awalnya.",
@@ -7262,7 +7251,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Druckenmiller bergabung dengan Soros", region: "amerika", field: "ekonomi",
+      title: "Druckenmiller bergabung dengan Soros", checked: true, region: "amerika", field: "ekonomi",
       date: "1988", sources: ["https://en.wikipedia.org/wiki/Stanley_Druckenmiller"],
       who: ["Stanley Druckenmiller", "George Soros"],
       context: "Soros merekrut Stanley Druckenmiller untuk mengelola Quantum Fund. Soros mengajarinya satu hal penting: kalau sangat yakin, jangan setengah hati, pasang taruhan besar.",
@@ -7276,7 +7265,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Black Wednesday: Soros mengalahkan Bank of England", region: "eropa", field: "ekonomi",
+      title: "Black Wednesday: Soros mengalahkan Bank of England", checked: true, region: "eropa", field: "ekonomi",
       date: "1992-09-16", sources: ["https://en.wikipedia.org/wiki/Black_Wednesday", "https://www.npr.org/2024/12/04/1216966368/george-soros-british-pound-bessent-johnson-druckenmiller"],
       who: ["George Soros", "Stanley Druckenmiller", "Scott Bessent"],
       context: "Inggris mematok pound ke mark Jerman dalam sistem kurs Eropa (ERM). Setelah reunifikasi, Jerman menaikkan bunga, sementara ekonomi Inggris lesu. Quantum Fund menjual pound sekitar 10 miliar dolar. Bank of England menaikkan bunga dua kali dalam sehari dan membakar cadangan, tapi menyerah malam itu.",
@@ -7292,7 +7281,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Mahathir menyalahkan Soros atas krisis", region: "asia", field: "politik",
+      title: "Mahathir menyalahkan Soros atas krisis", checked: true, region: "asia", field: "politik",
       date: "1997-09-20", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis", "https://en.wikipedia.org/wiki/Mahathir_Mohamad"],
       who: ["George Soros"],
       context: "Saat ringgit dan mata uang Asia lain anjlok, Perdana Menteri Malaysia Mahathir Mohamad menuduh spekulan, terutama Soros, sengaja menghancurkan ekonomi Asia. Di pertemuan IMF–Bank Dunia di Hong Kong ia menyebut perdagangan mata uang 'tidak bermoral'; Soros membalas dengan menyebut Mahathir 'ancaman bagi negaranya sendiri'.",
@@ -7317,7 +7306,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Howard Marks menulis memo bubble.com", region: "amerika", field: "ekonomi",
+      title: "Howard Marks menulis memo bubble.com", checked: true, region: "amerika", field: "ekonomi",
       date: "2000-01-02", sources: ["https://en.wikipedia.org/wiki/Howard_Marks_(investor)", "https://www.oaktreecapital.com/insights/memo/bubble-com"],
       who: ["Howard Marks"],
       context: "Di puncak demam saham internet, Howard Marks mengirim memo kepada nasabah Oaktree yang menyamakan keadaan itu dengan bubble-bubble dalam sejarah: semua orang yakin 'kali ini berbeda'.",
@@ -7331,7 +7320,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tiger Management ditutup", region: "amerika", field: "ekonomi",
+      title: "Tiger Management ditutup", checked: true, region: "amerika", field: "ekonomi",
       date: "2000-03-30", sources: ["https://en.wikipedia.org/wiki/Tiger_Management"],
       who: ["Julian Robertson"],
       context: "Robertson menolak membeli saham internet yang tak berlaba, dan Tiger tertinggal jauh dari pasar. Investor menarik uangnya, aset turun dari 22 miliar ke sekitar 6 miliar dolar, dan Robertson mengembalikan sisa dana ke investor.",
@@ -7342,7 +7331,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Michael Burry bertaruh melawan kredit perumahan", region: "amerika", field: "ekonomi",
+      title: "Michael Burry bertaruh melawan kredit perumahan", checked: true, region: "amerika", field: "ekonomi",
       date: "2005", sources: ["https://en.wikipedia.org/wiki/Michael_Burry", "https://en.wikipedia.org/wiki/The_Big_Short_(book)"],
       who: ["Michael Burry"],
       context: "Dengan membaca ribuan halaman dokumen kredit, Burry menyimpulkan bahwa pinjaman rumah untuk orang berisiko tinggi akan macet massal. Ia meminta bank membuatkan kontrak 'asuransi' (credit default swap) yang membayar jika kredit itu gagal.",
@@ -7356,7 +7345,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Buffett menanam 5 miliar dolar di Goldman Sachs", region: "amerika", field: "ekonomi",
+      title: "Buffett menanam 5 miliar dolar di Goldman Sachs", checked: true, region: "amerika", field: "ekonomi",
       date: "2008-09-23", sources: ["https://en.wikipedia.org/wiki/Goldman_Sachs"],
       who: ["Warren Buffett"],
       context: "Delapan hari setelah Lehman bangkrut, saat tak ada yang berani memberi pinjaman, Berkshire menanam 5 miliar dolar di Goldman Sachs dengan syarat sangat menguntungkan: saham istimewa berbunga 10 persen dan hak membeli saham biasa.",
@@ -7367,7 +7356,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Berkshire membeli saham BYD", region: "asia", field: "ekonomi",
+      title: "Berkshire membeli saham BYD", checked: true, region: "asia", field: "ekonomi",
       date: "2008-09-27", sources: ["https://en.wikipedia.org/wiki/BYD_Company", "https://en.wikipedia.org/wiki/Li_Lu"],
       who: ["Charlie Munger", "Li Lu", "Warren Buffett"],
       context: "Li Lu mengenalkan Munger pada BYD, pembuat baterai ponsel asal Shenzhen yang mulai membuat mobil. Munger menyebut pendirinya, Wang Chuanfu, gabungan Thomas Edison dan Jack Welch. Berkshire membeli sekitar 10 persen saham BYD seharga sekitar 230 juta dolar.",
@@ -7381,7 +7370,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Buffett memenangi taruhan melawan hedge fund", region: "amerika", field: "ekonomi",
+      title: "Buffett memenangi taruhan melawan hedge fund", checked: true, region: "amerika", field: "ekonomi",
       date: "2017-12-31", note: "taruhan berjalan 2008–2017", sources: ["https://en.wikipedia.org/wiki/Warren_Buffett"],
       who: ["Warren Buffett", "John Bogle"],
       context: "Pada 2008 Buffett bertaruh 1 juta dolar bahwa index fund S&P 500 berbiaya murah akan mengalahkan kumpulan hedge fund pilihan pengelola Protégé Partners selama 10 tahun. Indeks naik sekitar 126 persen; rata-rata hedge fund pilihan itu hanya sekitar 36 persen.",
@@ -7392,7 +7381,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Berkshire membeli saham lima perusahaan dagang Jepang", region: "asia", field: "ekonomi",
+      title: "Berkshire membeli saham lima perusahaan dagang Jepang", checked: true, region: "asia", field: "ekonomi",
       date: "2020-08-30", sources: ["https://en.wikipedia.org/wiki/Berkshire_Hathaway"],
       who: ["Warren Buffett"],
       context: "Tepat di ulang tahun ke-90, Buffett mengumumkan Berkshire membeli sekitar 5 persen saham Itochu, Marubeni, Mitsubishi, Mitsui, dan Sumitomo. Tiga puluh tahun setelah bubble Jepang pecah, saham-saham itu murah dan membayar dividen bagus.",
@@ -7403,7 +7392,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Archegos runtuh", region: "amerika", field: "ekonomi",
+      title: "Archegos runtuh", checked: true, region: "amerika", field: "ekonomi",
       date: "2021-03-26", sources: ["https://en.wikipedia.org/wiki/Archegos_Capital_Management"],
       context: "Bill Hwang, mantan anak didik Julian Robertson, memakai utang dari banyak bank untuk memegang saham dalam jumlah raksasa lewat kontrak derivatif yang tersembunyi. Saat harga salah satu sahamnya turun, bank menagih jaminan, Archegos tak sanggup membayar, dan bank menjual paksa saham-saham itu.",
       facts: [
@@ -7426,7 +7415,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Scott Bessent menjadi Menteri Keuangan Amerika", region: "amerika", field: "politik",
+      title: "Scott Bessent menjadi Menteri Keuangan Amerika", checked: true, region: "amerika", field: "politik",
       date: "2025-01-28", sources: ["https://home.treasury.gov/about/general-information/officials/scott-bessent", "https://en.wikipedia.org/wiki/Scott_Bessent"],
       who: ["Scott Bessent"],
       context: "Mantan kepala investasi Soros dilantik sebagai Menteri Keuangan Amerika di pemerintahan kedua Donald Trump. Seorang spekulan mata uang kini memegang kebijakan dolar dan utang negara.",
@@ -7451,7 +7440,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Buffett mengumumkan pensiun sebagai CEO", region: "amerika", field: "ekonomi",
+      title: "Buffett mengumumkan pensiun sebagai CEO", checked: true, region: "amerika", field: "ekonomi",
       date: "2025-05-03", sources: ["https://www.pbs.org/newshour/amp/nation/warren-buffett-will-remain-berkshire-hathaway-chairman-after-greg-abel-takes-over-as-ceo-in-2026", "https://en.wikipedia.org/wiki/Greg_Abel"],
       who: ["Warren Buffett"],
       context: "Di akhir rapat tahunan Berkshire di Omaha, Buffett yang berusia 94 tahun mengejutkan 40.000 pemegang saham: ia akan menyerahkan jabatan CEO kepada Greg Abel pada akhir tahun. Abel resmi memimpin sejak 1 Januari 2026.",
@@ -7465,7 +7454,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Buffett mundur sebagai ketua Berkshire", region: "amerika", field: "ekonomi",
+      title: "Buffett mundur sebagai ketua Berkshire", checked: true, region: "amerika", field: "ekonomi",
       date: "2026-09-18", sources: ["https://www.aljazeera.com/economy/2026/9/18/warren-buffett-steps-down-as-berkshire-hathaway-chairman", "https://www.npr.org/2026/09/18/nx-s1-5973852/warren-buffett-steps-down"],
       who: ["Warren Buffett"],
       context: "Pada usia 96 tahun, Buffett melepas kursi ketua Berkshire Hathaway yang ia pegang sejak 1970 dan menjadi ketua kehormatan. Putranya, Howard Buffett, menjadi ketua dewan, sementara Greg Abel tetap menjalankan perusahaan.",
@@ -7476,7 +7465,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Credit Suisse diambil alih UBS", region: "eropa", field: "ekonomi",
+      title: "Credit Suisse diambil alih UBS", checked: true, region: "eropa", field: "ekonomi",
       date: "2023-03-19", sources: ["https://en.wikipedia.org/wiki/Acquisition_of_Credit_Suisse_by_UBS"],
       context: "Bank berusia 167 tahun ini sudah goyah karena rentetan skandal dan kerugian, termasuk sekitar 5,5 miliar dolar dari Archegos. Setelah Silicon Valley Bank runtuh dan nasabah panik menarik dana, pemerintah Swiss memaksa UBS membelinya dalam satu akhir pekan.",
       facts: [
@@ -7486,7 +7475,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Konstantinopel jatuh ke Utsmaniyah", region: "eropa", field: "perang",
+      title: "Konstantinopel jatuh ke Utsmaniyah", checked: true, region: "eropa", field: "perang",
       date: "1453-05-29", sources: ["https://en.wikipedia.org/wiki/Fall_of_Constantinople"],
       context: "Sultan Mehmed II merebut Konstantinopel, ibu kota Bizantium, setelah mengepungnya 53 hari. Kesultanan Utsmaniyah kini menguasai simpul jalur darat dan laut antara Asia dan Eropa, termasuk jalur rempah yang lewat Laut Tengah bagian timur.",
       facts: [
@@ -7497,7 +7486,7 @@ window.TIMELINE = {
       effects: [["Vasco da Gama tiba di India lewat laut", "Rempah yang mahal karena berlapis-lapis perantara mendorong Portugis mencari jalur laut sendiri ke Asia."]]
     },
     {
-      title: "Kolumbus tiba di Amerika", region: "amerika", field: "bisnis",
+      title: "Kolumbus tiba di Amerika", checked: true, region: "amerika", field: "bisnis",
       date: "1492-10-12", sources: ["https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"],
       context: "Christopher Columbus, pelaut asal Genoa yang dibiayai Raja dan Ratu Spanyol, berlayar ke barat untuk mencari jalan pintas ke Asia dan pulau-pulau rempah. Ia malah mendarat di Kepulauan Bahama, benua yang belum dikenal orang Eropa.",
       facts: [
@@ -7508,7 +7497,7 @@ window.TIMELINE = {
       effects: [["Perak Potosí ditemukan", "Spanyol menguasai Amerika, lalu menemukan gunung perak yang mengubah uang dunia."]]
     },
     {
-      title: "Vasco da Gama tiba di India lewat laut", region: "asia", field: "bisnis",
+      title: "Vasco da Gama tiba di India lewat laut", checked: true, region: "asia", field: "bisnis",
       date: "1498-05-20", sources: ["https://en.wikipedia.org/wiki/Vasco_da_Gama"],
       context: "Armada Portugis pimpinan Vasco da Gama memutari Tanjung Harapan di ujung selatan Afrika, lalu menyeberangi Samudra Hindia sampai Kalikut (Kozhikode), India. Untuk pertama kalinya Eropa punya jalur laut langsung ke sumber lada dan rempah, tanpa perantara pedagang Arab dan Venesia.",
       facts: [
@@ -7519,7 +7508,7 @@ window.TIMELINE = {
       effects: [["Portugis merebut Malaka", "Setelah sampai di India, Portugis mengincar pelabuhan yang menguasai jalan ke pulau rempah."]]
     },
     {
-      title: "Portugis merebut Malaka", region: "asia", field: "perang",
+      title: "Portugis merebut Malaka", checked: true, region: "asia", field: "perang",
       date: "1511-08-15", sources: ["https://en.wikipedia.org/wiki/Capture_of_Malacca_(1511)"],
       context: "Afonso de Albuquerque menaklukkan Malaka, pelabuhan yang menguasai Selat Malaka, jalur wajib kapal dagang antara Tiongkok dan India. Dari sini Portugis bisa menjangkau Maluku, satu-satunya penghasil cengkih dan pala di dunia saat itu.",
       facts: [
@@ -7551,9 +7540,9 @@ window.TIMELINE = {
       effects: [["VOC didirikan", "Setelah ekspedisi ini banyak kongsi Belanda berlomba ke Asia sampai saling merugikan, lalu disatukan menjadi VOC."]]
     },
     {
-      title: "East India Company Inggris didirikan", region: "eropa", field: "bisnis",
+      title: "East India Company Inggris didirikan", checked: true, region: "eropa", field: "bisnis",
       date: "1600-12-31", sources: ["https://en.wikipedia.org/wiki/East_India_Company"],
-      context: "Ratu Elizabeth I memberi hak monopoli dagang ke Hindia Timur kepada sekelompok pedagang London. Kongsi ini kelak punya tentara sendiri, menguasai India, dan pada pertengahan 1700-an menangani sekitar separuh perdagangan dunia.",
+      context: "Ratu Elizabeth I memberi hak monopoli dagang ke Hindia Timur kepada sekelompok pedagang London. Kongsi ini kelak punya tentara sendiri, menguasai India, dan sering disebut pernah menangani sekitar separuh perdagangan dunia.",
       facts: [
         "Nama resminya 'Governor and Company of Merchants of London Trading into the East-Indies'.",
         "Pada puncaknya pasukannya sekitar 260.000 orang, dua kali lipat tentara Inggris sendiri.",
@@ -7584,7 +7573,7 @@ window.TIMELINE = {
       effects: [["Perjanjian Breda: Pulau Run ditukar Manhattan", "Monopoli pala begitu berharga sampai Belanda memilih Pulau Run daripada koloninya di Amerika."]]
     },
     {
-      title: "Perjanjian Breda: Pulau Run ditukar Manhattan", region: "eropa", field: "politik",
+      title: "Perjanjian Breda: Pulau Run ditukar Manhattan", checked: true, region: "eropa", field: "politik",
       date: "1667-07-31", sources: ["https://en.wikipedia.org/wiki/Treaty_of_Breda_(1667)"],
       context: "Perang Inggris–Belanda Kedua diakhiri di kota Breda. Masing-masing memegang wilayah yang direbutnya: Belanda menguasai Pulau Run di Banda, kebun pala terakhir di luar kendalinya, dan Suriname, sementara Inggris memegang New Amsterdam, yang kemudian bernama New York.",
       facts: [
@@ -7604,7 +7593,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pertempuran Plassey", region: "asia", field: "perang",
+      title: "Pertempuran Plassey", checked: true, region: "asia", field: "perang",
       date: "1757-06-23", sources: ["https://en.wikipedia.org/wiki/Battle_of_Plassey"],
       context: "Pasukan East India Company pimpinan Robert Clive mengalahkan Nawab Bengal, Siraj-ud-Daulah, berkat pengkhianatan panglimanya, Mir Jafar. Kongsi dagang Inggris mulai berubah menjadi penguasa wilayah, dan kekayaan Bengal mengalir ke perusahaan.",
       facts: [
@@ -7615,7 +7604,7 @@ window.TIMELINE = {
       effects: [["Krisis kredit 1772", "Saham EIC melonjak karena kekayaan Bengal, lalu jadi bahan spekulasi."], ["Perang Candu Pertama", "Candu dari Bengal yang dikuasai EIC dijual ke Tiongkok sampai Tiongkok melawan."]]
     },
     {
-      title: "James Watt mematenkan mesin uap baru", region: "eropa", field: "bisnis",
+      title: "James Watt mematenkan mesin uap baru", checked: true, region: "eropa", field: "bisnis",
       date: "1769-01-05", sources: ["https://en.wikipedia.org/wiki/Watt_steam_engine"],
       context: "Watt menambahkan ruang pengembun terpisah pada mesin uap sehingga batu bara yang dibutuhkan jauh lebih sedikit. Bersama pengusaha Matthew Boulton ia memproduksinya mulai 1775, dan mesin uap menjadi penggerak pabrik, tambang, kapal, dan kereta api: Revolusi Industri.",
       facts: [
@@ -7625,9 +7614,9 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Krisis kredit 1772", region: "eropa", field: "ekonomi",
+      title: "Krisis kredit 1772", checked: true, region: "eropa", field: "ekonomi",
       date: "1772-06", sources: ["https://en.wikipedia.org/wiki/British_credit_crisis_of_1772%E2%80%931773"],
-      context: "Bankir Alexander Fordyce rugi besar karena bertaruh harga saham East India Company akan turun, lalu kabur. Dalam dua minggu delapan bank di London tumbang, dan kepanikan menjalar ke Skotlandia dan Amsterdam.",
+      context: "Bankir Alexander Fordyce rugi besar karena bertaruh harga saham East India Company akan turun, lalu kabur. Dalam dua minggu sejumlah bank di London tumbang, dan kepanikan menjalar ke Skotlandia dan Amsterdam.",
       facts: [
         "Fordyce rugi sekitar 300.000 pound dari taruhan saham EIC.",
         "Bank Ayr di Skotlandia, yang meminjamkan dengan sangat longgar, ikut runtuh; Adam Smith kemudian membahasnya dalam The Wealth of Nations.",
@@ -7646,9 +7635,9 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Panik 1825 di London", region: "eropa", field: "ekonomi",
+      title: "Panik 1825 di London", checked: true, region: "eropa", field: "ekonomi",
       date: "1825-12", sources: ["https://en.wikipedia.org/wiki/Panic_of_1825"],
-      context: "Bubble investasi di tambang dan obligasi negara-negara baru Amerika Latin pecah. Dua belas bank di Inggris tutup, dan Bank of England nyaris kehabisan emas sampai Banque de France mengirim bantuan.",
+      context: "Bubble investasi di tambang dan obligasi negara-negara baru Amerika Latin pecah. Enam bank di London dan lebih dari 60 bank daerah di Inggris tutup, dan Bank of England nyaris kehabisan emas sampai Banque de France mengirim bantuan.",
       facts: [
         "Disebut krisis ekonomi modern pertama yang bukan akibat perang atau bencana.",
         "Salah satu negara yang obligasinya laku dijual, Poyais, ternyata fiktif, karangan penipu Gregor MacGregor.",
@@ -7656,7 +7645,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Panik 1837 di Amerika", region: "amerika", field: "ekonomi",
+      title: "Panik 1837 di Amerika", checked: true, region: "amerika", field: "ekonomi",
       date: "1837-05-10", sources: ["https://en.wikipedia.org/wiki/Panic_of_1837"],
       context: "Bank-bank di New York kehabisan emas dan perak, lalu berhenti menukar uang kertasnya. Spekulasi tanah, jatuhnya harga kapas, dan tidak adanya bank sentral, setelah Presiden Andrew Jackson menolak memperpanjang Second Bank of the United States, menyeret Amerika ke depresi sampai pertengahan 1840-an.",
       facts: [
@@ -7677,7 +7666,7 @@ window.TIMELINE = {
       effects: [["Undang-Undang Agraria 1870", "Kritik terhadap Tanam Paksa membuka jalan bagi perkebunan swasta."], ["Politik Etis", "Rasa bersalah yang dipupuk novel ini ikut melahirkan 'politik balas budi'."]]
     },
     {
-      title: "Bank Overend Gurney runtuh", region: "eropa", field: "ekonomi",
+      title: "Bank Overend Gurney runtuh", checked: true, region: "eropa", field: "ekonomi",
       date: "1866-05-10", sources: ["https://en.wikipedia.org/wiki/Overend,_Gurney_and_Company"],
       context: "Overend, Gurney and Company, dijuluki 'bank para bankir' London, berhenti membayar setelah Bank of England menolak menolongnya. Keesokan harinya rush terjadi di London, Liverpool, Manchester, dan kota-kota lain.",
       facts: [
@@ -7687,7 +7676,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Panik 1873", region: "eropa", field: "ekonomi",
+      title: "Panik 1873", checked: true, region: "eropa", field: "ekonomi",
       date: "1873-05-09", sources: ["https://en.wikipedia.org/wiki/Panic_of_1873"],
       context: "Bursa Wina ambruk pada Mei, lalu pada September bank Jay Cooke di Amerika bangkrut karena utang proyek rel kereta. Kepanikan menjalar ke Eropa dan Amerika dan membuka masa lesu panjang yang di Inggris disebut Long Depression.",
       facts: [
@@ -7697,7 +7686,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Krisis Baring 1890", region: "eropa", field: "ekonomi",
+      title: "Krisis Baring 1890", checked: true, region: "eropa", field: "ekonomi",
       date: "1890-11", sources: ["https://en.wikipedia.org/wiki/Baring_crisis"],
       context: "Bank Barings di London hampir bangkrut karena terlalu banyak memegang obligasi Argentina yang tak bisa dibayar. Gubernur Bank of England, William Lidderdale, mengumpulkan bank-bank lain untuk menanggung utangnya, sehingga kepanikan besar bisa dicegah.",
       facts: [
@@ -7707,7 +7696,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Xenophon menulis Oeconomicus", region: "eropa", field: "ekonomi",
+      title: "Xenophon menulis Oeconomicus", checked: true, region: "eropa", field: "ekonomi",
       date: "-370", approx: true, note: "Tahun penulisannya perkiraan.",
       sources: ["https://en.wikipedia.org/wiki/Oeconomicus", "https://en.wikipedia.org/wiki/Economy#Etymology"],
       context: "Xenophon, murid Sokrates, menulis dialog tentang cara mengurus rumah tangga dan pertanian: membagi kerja, menyimpan barang, dan mengatur harta supaya cukup. Judulnya berasal dari kata Yunani oikonomia, gabungan oikos (rumah tangga) dan nomos (aturan, pengelolaan). Dari kata inilah lahir kata 'ekonomi'.",
@@ -7719,7 +7708,7 @@ window.TIMELINE = {
       effects: [["Aristoteles memisahkan mengurus rumah tangga dari mengejar uang", "Aristoteles melanjutkan pembahasan oikonomia dan menarik batas antara memenuhi kebutuhan dan menumpuk uang."]]
     },
     {
-      title: "Aristoteles memisahkan mengurus rumah tangga dari mengejar uang", region: "eropa", field: "ekonomi",
+      title: "Aristoteles memisahkan mengurus rumah tangga dari mengejar uang", checked: true, region: "eropa", field: "ekonomi",
       date: "-350", approx: true, note: "Tahun penulisannya perkiraan.",
       sources: ["https://en.wikipedia.org/wiki/Chrematistics", "https://en.wikipedia.org/wiki/Politics_(Aristotle)"],
       context: "Dalam buku Politika, Aristoteles membedakan oikonomia, mengelola harta untuk memenuhi kebutuhan hidup, dari chrematistike, mencari uang demi uang itu sendiri. Yang pertama ia anggap wajar karena ada batasnya; yang kedua ia curigai karena tak pernah merasa cukup.",
@@ -7730,7 +7719,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Montchrestien memperkenalkan istilah ekonomi politik", region: "eropa", field: "ekonomi",
+      title: "Montchrestien memperkenalkan istilah ekonomi politik", checked: true, region: "eropa", field: "ekonomi",
       date: "1615", sources: ["https://en.wikipedia.org/wiki/Antoine_de_Montchrestien", "https://en.wikipedia.org/wiki/Political_economy"],
       context: "Antoine de Montchrestien, penulis Prancis, menerbitkan Traicté de l'œconomie politique dan memakai istilah 'ekonomi politik' untuk pertama kalinya. Yang diurus bukan lagi rumah tangga keluarga, tapi 'rumah tangga' sebuah negara: perdagangan, industri, dan kekayaan raja serta rakyatnya.",
       facts: [
@@ -7741,7 +7730,7 @@ window.TIMELINE = {
       effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith menulis dalam tradisi ekonomi politik, tapi menolak gagasan merkantilis bahwa negara kaya karena menumpuk emas."]]
     },
     {
-      title: "Alfred Marshall menerbitkan Principles of Economics", region: "eropa", field: "ekonomi",
+      title: "Alfred Marshall menerbitkan Principles of Economics", checked: true, region: "eropa", field: "ekonomi",
       date: "1890", sources: ["https://en.wikipedia.org/wiki/Principles_of_Economics_(Marshall_book)", "https://en.wikipedia.org/wiki/Alfred_Marshall"],
       context: "Profesor Cambridge Alfred Marshall menerbitkan buku teks yang menjadi pegangan ekonom selama puluhan tahun. Bukunya ikut mempopulerkan nama 'economics' menggantikan 'political economy', seiring ilmu ini mulai memakai matematika dan ingin tampil netral seperti physics.",
       facts: [
@@ -7752,7 +7741,7 @@ window.TIMELINE = {
       effects: [["Lionel Robbins mendefinisikan ekonomi sebagai ilmu kelangkaan", "Setelah ekonomi jadi ilmu tersendiri, ekonom mulai berdebat apa sebenarnya yang dipelajari ilmu ini."]]
     },
     {
-      title: "Lionel Robbins mendefinisikan ekonomi sebagai ilmu kelangkaan", region: "eropa", field: "ekonomi",
+      title: "Lionel Robbins mendefinisikan ekonomi sebagai ilmu kelangkaan", checked: true, region: "eropa", field: "ekonomi",
       date: "1932", sources: ["https://en.wikipedia.org/wiki/An_Essay_on_the_Nature_and_Significance_of_Economic_Science", "https://en.wikipedia.org/wiki/Scarcity"],
       context: "Ekonom London School of Economics Lionel Robbins menulis bahwa ekonomi adalah ilmu yang mempelajari perilaku manusia dalam menghadapi tujuan yang banyak dengan sarana yang langka dan bisa dipakai untuk berbagai keperluan. Definisi ini menjadikan kelangkaan dan pilihan sebagai inti ilmu ekonomi.",
       facts: [
@@ -7762,7 +7751,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Buku Thomas Mun, pegangan kaum merkantilis, terbit", region: "eropa", field: "ekonomi",
+      title: "Buku Thomas Mun, pegangan kaum merkantilis, terbit", checked: true, region: "eropa", field: "ekonomi",
       date: "1664", sources: ["https://en.wikipedia.org/wiki/Thomas_Mun", "https://en.wikipedia.org/wiki/Mercantilism"],
       context: "Di zaman VOC dan East India Company, raja dan pedagang Eropa percaya negara kaya kalau emas dan peraknya menumpuk. Thomas Mun, direktur East India Company Inggris, menulis aturannya: jual ke luar negeri lebih banyak daripada yang dibeli, supaya emas mengalir masuk.",
       facts: [
@@ -7773,7 +7762,7 @@ window.TIMELINE = {
       effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith menulis bukunya sebagian untuk membantah merkantilisme: kekayaan bangsa adalah barang yang diproduksi, bukan emas yang ditimbun."]]
     },
     {
-      title: "Quesnay menggambar Tableau économique", region: "eropa", field: "ekonomi",
+      title: "Quesnay menggambar Tableau économique", checked: true, region: "eropa", field: "ekonomi",
       date: "1759", sources: ["https://en.wikipedia.org/wiki/Tableau_%C3%A9conomique", "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Quesnay", "https://en.wikipedia.org/wiki/Physiocracy"],
       context: "François Quesnay, dokter raja di Istana Versailles, menggambar satu tabel yang menunjukkan bagaimana hasil panen mengalir di antara petani, pemilik tanah, dan pengrajin. Kelompoknya, kaum fisiokrat, percaya kekayaan sejati lahir dari tanah, bukan dari emas yang ditimbun.",
       facts: [
@@ -7784,7 +7773,7 @@ window.TIMELINE = {
       effects: [["Adam Smith menerbitkan The Wealth of Nations", "Smith menyerap gagasan fisiokrat bahwa ekonomi berjalan sendiri tanpa perlu banyak diatur."]]
     },
     {
-      title: "Ricardo menjelaskan keunggulan komparatif", "who": ["David Ricardo"], region: "eropa", field: "ekonomi",
+      title: "Ricardo menjelaskan keunggulan komparatif", checked: true, "who": ["David Ricardo"], region: "eropa", field: "ekonomi",
       date: "1817-04-19", sources: ["https://en.wikipedia.org/wiki/On_the_Principles_of_Political_Economy_and_Taxation", "https://en.wikipedia.org/wiki/Comparative_advantage"],
       context: "David Ricardo, stockbroker London yang jadi ekonom, menunjukkan sesuatu yang tidak terduga: dua negara tetap sama-sama untung berdagang walaupun salah satunya lebih jago membuat semua barang. Kuncinya, masing-masing fokus pada barang yang paling efisien ia buat dibanding barang lain.",
       facts: [
@@ -7794,7 +7783,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Marx menerbitkan Das Kapital", "who": ["Karl Marx"], region: "eropa", field: "ekonomi",
+      title: "Marx menerbitkan Das Kapital", checked: true, "who": ["Karl Marx"], region: "eropa", field: "ekonomi",
       date: "1867-09", sources: ["https://en.wikipedia.org/wiki/Das_Kapital", "https://en.wikipedia.org/wiki/Marxian_economics"],
       context: "Di masa pabrik-pabrik Inggris mempekerjakan buruh berjam-jam dengan upah kecil, Karl Marx menulis bahwa untung pemilik modal berasal dari kerja buruh yang tidak dibayar penuh. Menurutnya kapitalisme akan terus dilanda krisis dan akhirnya digantikan sistem lain.",
       facts: [
@@ -7804,7 +7793,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Revolusi marginal: Menger dan Jevons", region: "eropa", field: "ekonomi",
+      title: "Revolusi marginal: Menger dan Jevons", checked: true, region: "eropa", field: "ekonomi",
       date: "1871", sources: ["https://en.wikipedia.org/wiki/Marginalism", "https://en.wikipedia.org/wiki/Austrian_school_of_economics"],
       context: "Kenapa air yang kita butuhkan untuk hidup murah, sementara berlian yang tidak penting mahal? Tahun 1871 Carl Menger di Wina dan William Stanley Jevons di Inggris, tanpa saling kenal, memberi jawaban yang sama: harga ditentukan oleh guna satu unit tambahan (marginal), bukan guna totalnya.",
       facts: [
@@ -7815,7 +7804,7 @@ window.TIMELINE = {
       effects: [["Alfred Marshall menerbitkan Principles of Economics", "Marshall menggabungkan pikiran marginal dengan biaya produksi menjadi grafik permintaan dan penawaran."]]
     },
     {
-      title: "Hayek menerbitkan The Road to Serfdom", "who": ["Friedrich Hayek"], region: "eropa", field: "ekonomi",
+      title: "Hayek menerbitkan The Road to Serfdom", checked: true, "who": ["Friedrich Hayek"], region: "eropa", field: "ekonomi",
       date: "1944-03", sources: ["https://en.wikipedia.org/wiki/The_Road_to_Serfdom", "https://en.wikipedia.org/wiki/Austrian_school_of_economics"],
       context: "Di tengah Perang Dunia II, banyak negara mengatur ekonominya dari pusat. Friedrich Hayek, ekonom Austrian School, memperingatkan: perencanaan ekonomi oleh negara, sebaik apa pun niatnya, pelan-pelan mengikis kebebasan warganya.",
       facts: [
@@ -7825,7 +7814,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Friedman dan Schwartz menerbitkan A Monetary History", "who": ["Milton Friedman"], region: "amerika", field: "ekonomi",
+      title: "Friedman dan Schwartz menerbitkan A Monetary History", checked: true, "who": ["Milton Friedman"], region: "amerika", field: "ekonomi",
       date: "1963", sources: ["https://en.wikipedia.org/wiki/A_Monetary_History_of_the_United_States", "https://en.wikipedia.org/wiki/Monetarism"],
       context: "Milton Friedman dan Anna Schwartz meneliti data uang Amerika dari 1867 sampai 1960. Kesimpulan mereka: Great Depression jadi parah karena bank sentral membiarkan jumlah uang menyusut, dan inflasi selalu soal terlalu banyak uang yang dicetak.",
       facts: [
@@ -7836,7 +7825,7 @@ window.TIMELINE = {
       effects: [["Volcker menaikkan suku bunga", "Volcker memakai cara pandang monetaris: rem jumlah uang untuk mematikan inflasi, meski harus ada resesi."]]
     },
     {
-      title: "Kahneman dan Tversky menerbitkan teori prospek", "who": ["Daniel Kahneman", "Amos Tversky"], region: "amerika", field: "ekonomi",
+      title: "Kahneman dan Tversky menerbitkan teori prospek", checked: true, "who": ["Daniel Kahneman", "Amos Tversky"], region: "amerika", field: "ekonomi",
       date: "1979", sources: ["https://en.wikipedia.org/wiki/Prospect_theory", "https://en.wikipedia.org/wiki/Behavioral_economics"],
       context: "Ekonomi lama menganggap manusia selalu menghitung untung rugi dengan rasional. Dua psikolog, Daniel Kahneman dan Amos Tversky, menunjukkan lewat percobaan bahwa orang jauh lebih takut rugi daripada senang untung, dan keputusannya berubah tergantung cara pilihan disajikan.",
       facts: [
@@ -7846,7 +7835,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Reagan memangkas pajak besar-besaran", region: "amerika", field: "ekonomi",
+      title: "Reagan memangkas pajak besar-besaran", checked: true, region: "amerika", field: "ekonomi",
       date: "1981-08-13", sources: ["https://en.wikipedia.org/wiki/Economic_Recovery_Tax_Act_of_1981", "https://en.wikipedia.org/wiki/Supply-side_economics"],
       context: "Setelah satu dekade inflasi dan ekonomi lesu, Presiden Reagan mencoba resep supply-side economics: turunkan pajak supaya orang dan perusahaan lebih semangat bekerja dan berinvestasi. Pendukungnya berharap penerimaan pajak tidak turun karena ekonomi tumbuh lebih cepat.",
       facts: [
@@ -7856,7 +7845,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "McLean Industries melakukan leveraged buyout pertama", region: "amerika", field: "bisnis",
+      title: "McLean Industries melakukan leveraged buyout pertama", checked: true, region: "amerika", field: "bisnis",
       date: "1955-01", sources: ["https://en.wikipedia.org/wiki/Leveraged_buyout", "https://en.wikipedia.org/wiki/Malcom_McLean"],
       context: "Malcom McLean, pengusaha truk yang kelak menciptakan kontainer pengiriman modern, membeli perusahaan kapal Pan-Atlantic Steamship lewat McLean Industries. Uangnya sebagian besar pinjaman, dengan aset perusahaan yang dibeli sebagai jaminan. Ini dianggap leveraged buyout (LBO) pertama.",
       facts: [
@@ -7867,18 +7856,18 @@ window.TIMELINE = {
       effects: [["KKR didirikan", "Dua puluh tahun kemudian, LBO dijadikan bisnis tersendiri oleh firma khusus."]]
     },
     {
-      title: "KKR didirikan", region: "amerika", field: "bisnis",
+      title: "KKR didirikan", checked: true, region: "amerika", field: "bisnis",
       date: "1976", sources: ["https://en.wikipedia.org/wiki/KKR_%26_Co."],
       context: "Tiga bankir Bear Stearns, Jerome Kohlberg, Henry Kravis, dan George Roberts, keluar setelah kantornya menolak membentuk dana investasi sendiri. Mereka mendirikan firma khusus untuk membeli perusahaan dengan utang: model bisnis private equity modern.",
       facts: [
         "Sasaran awal mereka perusahaan keluarga yang didirikan setelah Perang Dunia II dan pendirinya bingung mencari penerus.",
-        "Per Maret 2026, KKR mengelola aset sekitar 758 miliar dolar.",
+        "Kini KKR mengelola aset ratusan miliar dolar.",
         "Sekarang KKR juga memberi pinjaman (private credit), membeli infrastruktur, properti, dan perusahaan asuransi."
       ],
       effects: [["KKR mengambil alih RJR Nabisco", "Dua belas tahun kemudian KKR memenangkan pengambilalihan terbesar di zamannya."]]
     },
     {
-      title: "Blackstone didirikan", region: "amerika", field: "bisnis",
+      title: "Blackstone didirikan", checked: true, region: "amerika", field: "bisnis",
       date: "1985", sources: ["https://en.wikipedia.org/wiki/Blackstone_Inc."],
       context: "Peter Peterson dan Stephen Schwarzman, dua mantan bankir Lehman Brothers, mendirikan Blackstone sebagai firma penasihat merger dan akuisisi. Sejak awal mereka ingin masuk private equity, tapi sulit mengumpulkan dana pertama karena belum pernah memimpin satu pun LBO.",
       facts: [
@@ -7889,7 +7878,7 @@ window.TIMELINE = {
       effects: [["Blackstone melantai di bursa", "Dua puluh dua tahun kemudian, firma yang tadinya privat ini menjual sahamnya ke publik."]]
     },
     {
-      title: "KKR mengambil alih RJR Nabisco", region: "amerika", field: "bisnis",
+      title: "KKR mengambil alih RJR Nabisco", checked: true, region: "amerika", field: "bisnis",
       date: "1988-11", sources: ["https://en.wikipedia.org/wiki/RJR_Nabisco", "https://en.wikipedia.org/wiki/Barbarians_at_the_Gate"],
       context: "Pimpinan RJR Nabisco, perusahaan rokok dan biskuit raksasa, mengumumkan ingin membeli sendiri perusahaannya dengan harga 75 dolar per saham. KKR ikut menawar, dan perang tawaran selama Oktober sampai November 1988 berakhir dengan LBO senilai 25 miliar dolar, terbesar saat itu.",
       facts: [
@@ -7899,7 +7888,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Blackstone melantai di bursa", region: "amerika", field: "bisnis",
+      title: "Blackstone melantai di bursa", checked: true, region: "amerika", field: "bisnis",
       date: "2007-06-21", sources: ["https://en.wikipedia.org/wiki/Blackstone_Inc."],
       context: "Di puncak demam buyout, Blackstone menjual 12,3 persen sahamnya ke publik senilai 4,13 miliar dolar, IPO terbesar di Amerika sejak 2002. Di tahun yang sama Blackstone membeli jaringan Hilton seharga 26 miliar dolar, transaksi terbesarnya.",
       facts: [
@@ -7909,17 +7898,17 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "IMF: private credit tembus 2 triliun dolar", region: "amerika", field: "ekonomi",
+      title: "IMF: private credit tembus 2 triliun dolar", checked: true, region: "amerika", field: "ekonomi",
       date: "2024-04", sources: ["https://en.wikipedia.org/wiki/Private_credit"],
       context: "Setelah krisis 2008, aturan bank diperketat dan bank mengurangi pinjaman berisiko. Celahnya diisi dana private credit: pinjaman langsung dari dana investasi ke perusahaan, tanpa lewat bank. IMF memperkirakan pasarnya sudah sedikit di atas 2 triliun dolar dan meminta pengawasan lebih ketat.",
       facts: [
         "Perkiraan ukurannya berbeda-beda: IMF menyebut sedikit di atas 2 triliun dolar, JPMorgan menyebut lebih besar.",
-        "Tahun 2024 dana utang privat membiayai 77 persen pinjaman leveraged buyout di dunia.",
+        "Dana private credit kini menjadi salah satu sumber utama pinjaman untuk leveraged buyout, menggeser bank.",
         "Pinjamannya tidak diperdagangkan di bursa, sehingga sulit diketahui berapa nilai sebenarnya saat krisis."
       ]
     },
     {
-      title: "Venesia menerbitkan prestiti, cikal bakal obligasi negara", region: "eropa", field: "ekonomi",
+      title: "Venesia menerbitkan prestiti, cikal bakal obligasi negara", checked: true, region: "eropa", field: "ekonomi",
       date: "1172", sources: ["https://en.wikipedia.org/wiki/Government_bond"],
       context: "Republik Venesia butuh uang untuk perang dan pertahanan. Daripada menaikkan pajak, negara mewajibkan warga kaya meminjamkan uang dan membayar mereka bunga. Pinjaman paksa yang disebut prestiti ini termasuk aset pertama yang mirip obligasi negara.",
       facts: [
@@ -7930,7 +7919,7 @@ window.TIMELINE = {
       effects: [["Inggris menerbitkan consol, obligasi tanpa jatuh tempo", "Ratusan tahun kemudian, utang negara berubah jadi surat berharga yang diperjualbelikan bebas."]]
     },
     {
-      title: "Statute of Uses: Henry VIII menertibkan cikal bakal trust", region: "eropa", field: "politik",
+      title: "Statute of Uses: Henry VIII menertibkan cikal bakal trust", checked: true, region: "eropa", field: "politik",
       date: "1536", sources: ["https://en.wikipedia.org/wiki/Statute_of_Uses", "https://en.wikipedia.org/wiki/Trust_law"],
       context: "Di Inggris, bangsawan biasa menitipkan tanahnya ke orang lain untuk dikelola bagi keluarganya (disebut use). Akibatnya tanah itu lolos dari pajak dan pungutan raja. Henry VIII yang sedang butuh uang memaksa parlemen membatasi cara ini. Pengacara lalu mencari celah baru, dan dari situlah trust modern berkembang.",
       facts: [
@@ -7940,7 +7929,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Inggris menerbitkan consol, obligasi tanpa jatuh tempo", region: "eropa", field: "ekonomi",
+      title: "Inggris menerbitkan consol, obligasi tanpa jatuh tempo", checked: true, region: "eropa", field: "ekonomi",
       date: "1751", sources: ["https://en.wikipedia.org/wiki/Consol_(bond)", "https://en.wikipedia.org/wiki/Bank_of_England"],
       context: "Pemerintah Inggris menyatukan banyak utang lamanya menjadi satu jenis surat utang lewat Bank of England: consol, singkatan dari consolidated annuities. Uniknya, consol tidak punya tanggal jatuh tempo. Pemegangnya menerima bunga selamanya, kecuali pemerintah memutuskan melunasinya.",
       facts: [
@@ -7950,7 +7939,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Van Ketwich membuat dana investasi pertama", region: "eropa", field: "ekonomi",
+      title: "Van Ketwich membuat dana investasi pertama", checked: true, region: "eropa", field: "ekonomi",
       date: "1774", approx: true, sources: ["https://en.wikipedia.org/wiki/Mutual_fund"],
       context: "Setelah krisis kredit 1772 sampai 1773 membuat banyak orang rugi, pengusaha Amsterdam Abraham van Ketwich membuat dana bernama Eendragt Maakt Magt, artinya persatuan menciptakan kekuatan. Uang banyak investor kecil dikumpulkan lalu disebar ke banyak investasi supaya risikonya terbagi.",
       facts: [
@@ -7961,7 +7950,7 @@ window.TIMELINE = {
       effects: [["Bogle meluncurkan index fund pertama", "Dua abad kemudian, ide patungan ini dibuat semurah mungkin: beli semua saham di indeks."]]
     },
     {
-      title: "Kesepakatan Buttonwood, cikal bakal Bursa New York", region: "amerika", field: "ekonomi",
+      title: "Kesepakatan Buttonwood, cikal bakal Bursa New York", checked: true, region: "amerika", field: "ekonomi",
       date: "1792-05-17", sources: ["https://en.wikipedia.org/wiki/Buttonwood_Agreement"],
       context: "Dua puluh empat broker terkemuka New York menandatangani kesepakatan di 68 Wall Street: mereka hanya berdagang di antara mereka sendiri, tanpa juru lelang, dengan komisi minimum yang sama. Kelompok inilah yang kemudian menjadi Bursa Saham New York (NYSE).",
       facts: [
@@ -7971,7 +7960,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Goldman Sachs didirikan", region: "amerika", field: "bisnis",
+      title: "Goldman Sachs didirikan", checked: true, region: "amerika", field: "bisnis",
       date: "1869", sources: ["https://en.wikipedia.org/wiki/Goldman_Sachs", "https://en.wikipedia.org/wiki/Commercial_paper"],
       context: "Marcus Goldman membuka kantor satu ruangan di basement di New York. Firmanya merintis pemakaian commercial paper: surat utang jangka pendek yang membantu pengusaha mendapat uang cepat. Commercial paper adalah salah satu isi utama money market.",
       facts: [
@@ -7981,7 +7970,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Standard Oil Trust dibentuk", region: "amerika", field: "bisnis",
+      title: "Standard Oil Trust dibentuk", checked: true, region: "amerika", field: "bisnis",
       date: "1882-01-02", sources: ["https://en.wikipedia.org/wiki/Standard_Oil"],
       who: ["John D. Rockefeller Sr."],
       context: "Rockefeller dan rekan-rekannya menyerahkan saham puluhan perusahaan minyak di berbagai negara bagian kepada satu kelompok trustee. Lewat trust ini, semuanya dikendalikan dari satu meja. Bentuk ini ditiru perusahaan raksasa lain, sampai kata trust di Amerika berarti monopoli.",
@@ -7993,7 +7982,7 @@ window.TIMELINE = {
       effects: [["Standard Oil dipecah", "Kekuasaan trust ini akhirnya dibongkar lewat undang-undang antitrust."]]
     },
     {
-      title: "Indeks Dow Jones pertama diterbitkan", region: "amerika", field: "ekonomi",
+      title: "Indeks Dow Jones pertama diterbitkan", checked: true, region: "amerika", field: "ekonomi",
       date: "1896-05-26", sources: ["https://en.wikipedia.org/wiki/Dow_Jones_Industrial_Average"],
       context: "Wartawan Charles Dow ingin satu angka yang menggambarkan naik-turunnya stock market. Ia merata-ratakan harga 12 saham perusahaan industri besar. Lahirlah indeks saham: satu angka untuk membaca suasana seluruh bursa.",
       facts: [
@@ -8003,7 +7992,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Amerika mulai melelang Treasury bills", region: "amerika", field: "ekonomi",
+      title: "Amerika mulai melelang Treasury bills", checked: true, region: "amerika", field: "ekonomi",
       date: "1929", sources: ["https://en.wikipedia.org/wiki/United_States_Treasury_security"],
       context: "Pemerintah Amerika meniru Inggris: surat utang jangka pendek negara (Treasury bills) dijual lewat lelang kepada penawar harga tertinggi. T-bill menjadi alat money market paling aman di dunia, tempat bank, perusahaan, dan dana money market menyimpan uang untuk beberapa minggu atau bulan.",
       facts: [
@@ -8013,9 +8002,9 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "ARD, firma venture capital pertama, berdiri", region: "amerika", field: "bisnis",
+      title: "ARD, firma venture capital pertama, berdiri", checked: true, region: "amerika", field: "bisnis",
       date: "1946", sources: ["https://en.wikipedia.org/wiki/American_Research_and_Development_Corporation", "https://en.wikipedia.org/wiki/Venture_capital"],
-      context: "Profesor Harvard Georges Doriot memimpin American Research and Development Corporation di Boston, firma yang sengaja menanam uang di perusahaan baru yang berisiko tinggi. Inilah lahirnya venture capital (venture capital) modern.",
+      context: "Profesor Harvard Georges Doriot memimpin American Research and Development Corporation di Boston, firma yang sengaja menanam uang di perusahaan baru yang berisiko tinggi. Inilah lahirnya venture capital modern.",
       facts: [
         "Tahun 1957 ARD menanam 70 ribu dolar di Digital Equipment Corporation (DEC). Nilainya kemudian melonjak berlipat-lipat dan menjadi kisah sukses venture capital pertama.",
         "Murid-murid Doriot ikut mendanai Fairchild Semiconductor dan Intel, cikal bakal Silicon Valley.",
@@ -8023,18 +8012,18 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Alfred Winslow Jones membuat hedge fund pertama", region: "amerika", field: "ekonomi",
+      title: "Alfred Winslow Jones membuat hedge fund pertama", checked: true, region: "amerika", field: "ekonomi",
       date: "1949", sources: ["https://en.wikipedia.org/wiki/Alfred_Winslow_Jones", "https://en.wikipedia.org/wiki/Hedge_fund"],
       context: "Wartawan dan sosiolog Alfred Winslow Jones membuat dana yang membeli saham yang ia anggap bagus sekaligus melakukan short selling pada saham yang ia anggap jelek. Kalau pasar jatuh, kerugian di satu sisi ditutup untung di sisi lain. Ia menyebutnya hedged fund, dana yang dilindungi.",
       facts: [
         "Strategi beli dan short selling sekaligus ini disebut long-short.",
-        "Jones memungut biaya kelola 2 persen dan 20 persen dari keuntungan. Skema 2 and 20 ini kemudian ditiru hampir semua hedge fund.",
+        "Jones mengambil 20 persen dari keuntungan, tanpa biaya kelola tetap. Belakangan hedge fund lain menambahkan biaya kelola sekitar 2 persen, sehingga lahir skema '2 and 20'.",
         "Hedge fund hanya boleh menerima investor kaya dan lembaga, sehingga aturannya lebih longgar daripada reksa dana."
       ],
       effects: [["Soros dan Rogers mendirikan Quantum Fund", "Generasi berikutnya membawa hedge fund ke taruhan besar di mata uang dan negara."]]
     },
     {
-      title: "Reserve Fund, reksa dana pasar uang pertama", region: "amerika", field: "ekonomi",
+      title: "Reserve Fund, reksa dana pasar uang pertama", checked: true, region: "amerika", field: "ekonomi",
       date: "1971", sources: ["https://en.wikipedia.org/wiki/Money_market_fund"],
       context: "Saat itu aturan Amerika (Regulation Q) membatasi bunga rekening bank, sementara bunga surat utang jangka pendek bisa lebih tinggi. Bruce Bent dan Henry Brown membuat Reserve Fund: uang banyak orang dikumpulkan lalu ditaruh di money market, sehingga orang biasa ikut menikmati bunganya.",
       facts: [
@@ -8045,7 +8034,7 @@ window.TIMELINE = {
       effects: [["Reserve Primary Fund jatuh di bawah 1 dolar", "Tiga puluh tujuh tahun kemudian, dana penerusnya menjadi korban krisis 2008."]]
     },
     {
-      title: "Istilah angel investor dipakai untuk pemodal startup", region: "amerika", field: "bisnis",
+      title: "Istilah angel investor dipakai untuk pemodal startup", checked: true, region: "amerika", field: "bisnis",
       date: "1978", sources: ["https://en.wikipedia.org/wiki/Angel_investor"],
       context: "Profesor William Wetzel dari University of New Hampshire meneliti dari mana pengusaha mendapat modal awal. Ia memakai kata angel, istilah dari dunia teater Broadway untuk orang kaya yang mendanai pertunjukan yang nyaris tutup, untuk orang kaya yang menanam uang pribadinya di usaha rintisan.",
       facts: [
@@ -8055,17 +8044,17 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Drexel Burnham Lambert bangkrut, akhir era junk bond", region: "amerika", field: "bisnis",
+      title: "Drexel Burnham Lambert bangkrut, akhir era junk bond", checked: true, region: "amerika", field: "bisnis",
       date: "1990-02", sources: ["https://en.wikipedia.org/wiki/Drexel_Burnham_Lambert", "https://en.wikipedia.org/wiki/High-yield_debt"],
       context: "Sepanjang 1980-an, Michael Milken di bank Drexel menjual obligasi berbunga tinggi dari perusahaan berisiko, dijuluki junk bond, untuk membiayai banyak leveraged buyout. Setelah terbongkar praktik ilegal di pasar junk bond, Drexel terpaksa bangkrut pada Februari 1990.",
       facts: [
-        "Milken pernah dibayar 295 juta dolar setahun, gaji karyawan tertinggi di zaman modern saat itu.",
+        "Milken pernah dibayar ratusan juta dolar dalam setahun, termasuk sekitar 550 juta dolar pada 1987.",
         "Junk bond adalah obligasi dengan peringkat kredit rendah: bunganya tinggi karena risiko gagal bayarnya juga tinggi.",
-        "Sekarang namanya lebih halus: obligasi high yield (high yield)."
+        "Sekarang namanya lebih halus: obligasi high yield."
       ]
     },
     {
-      title: "Bechtolsheim memberi cek 100 ribu dolar untuk Google", region: "amerika", field: "bisnis",
+      title: "Bechtolsheim memberi cek 100 ribu dolar untuk Google", checked: true, region: "amerika", field: "bisnis",
       date: "1998-09", sources: ["https://en.wikipedia.org/wiki/Andy_Bechtolsheim", "https://en.wikipedia.org/wiki/History_of_Google"],
       context: "Larry Page dan Sergey Brin masih mahasiswa Stanford dengan mesin pencari buatan sendiri. Andy Bechtolsheim, salah satu pendiri Sun Microsystems, menjadi salah satu investor pertama Google dengan 100 ribu dolar. David Cheriton menanam jumlah yang sama.",
       facts: [
@@ -8075,7 +8064,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "LTCM runtuh dan diselamatkan 14 bank", region: "amerika", field: "ekonomi",
+      title: "LTCM runtuh dan diselamatkan 14 bank", checked: true, region: "amerika", field: "ekonomi",
       date: "1998-09-23", sources: ["https://en.wikipedia.org/wiki/Long-Term_Capital_Management"],
       context: "Long-Term Capital Management adalah hedge fund berisi para jenius, termasuk peraih Nobel Myron Scholes dan Robert Merton. Mereka memakai utang sangat besar untuk taruhan kecil yang dianggap pasti. Krisis Asia 1997 dan krisis Rusia 1998 membuat taruhannya berbalik, dan LTCM rugi 4,6 miliar dolar dalam kurang dari empat bulan.",
       facts: [
@@ -8085,7 +8074,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Peter Thiel menjadi investor luar pertama Facebook", region: "amerika", field: "bisnis",
+      title: "Peter Thiel menjadi investor luar pertama Facebook", checked: true, region: "amerika", field: "bisnis",
       date: "2004-08", sources: ["https://en.wikipedia.org/wiki/Peter_Thiel"],
       context: "Facebook baru berumur beberapa bulan dan masih dijalankan mahasiswa. Peter Thiel, salah satu pendiri PayPal, menanam 500 ribu dolar untuk 10,2 persen saham. Ia menjadi investor luar pertama Facebook.",
       facts: [
@@ -8095,7 +8084,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Reserve Primary Fund jatuh di bawah 1 dolar", region: "amerika", field: "ekonomi",
+      title: "Reserve Primary Fund jatuh di bawah 1 dolar", checked: true, region: "amerika", field: "ekonomi",
       date: "2008-09-16", sources: ["https://en.wikipedia.org/wiki/Reserve_Primary_Fund", "https://en.wikipedia.org/wiki/Money_market_fund"],
       context: "Sehari setelah Lehman Brothers bangkrut, dana money market besar milik Reserve, perusahaan yang membuat dana money market pertama, harus mencoret commercial paper Lehman yang dipegangnya. Nilai unitnya turun ke 97 sen, di bawah 1 dolar. Peristiwa ini disebut breaking the buck, dan investor panik menarik uang dari dana money market lain.",
       facts: [
@@ -8105,7 +8094,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Lloyd's: asuransi kapal lahir di kedai kopi", region: "eropa", field: "bisnis",
+      title: "Lloyd's: asuransi kapal lahir di kedai kopi", checked: true, region: "eropa", field: "bisnis",
       date: "1688", sources: ["https://en.wikipedia.org/wiki/Lloyd%27s_of_London"],
       context: "Edward Lloyd membuka kedai kopi di London yang ramai didatangi pelaut, pedagang, dan pemilik kapal. Di sana orang kaya mulai menanggung risiko kapal karam dengan imbalan premi. Kedai kopi ini menjadi cikal bakal Lloyd's of London, pasar asuransi paling terkenal di dunia.",
       facts: [
@@ -8115,7 +8104,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pasar beras Dojima memperdagangkan beras masa depan", region: "asia", field: "ekonomi",
+      title: "Pasar beras Dojima memperdagangkan beras masa depan", checked: true, region: "asia", field: "ekonomi",
       date: "1710", sources: ["https://en.wikipedia.org/wiki/D%C5%8Djima_Rice_Exchange", "https://en.wikipedia.org/wiki/Futures_contract"],
       context: "Di Osaka, para samurai digaji dengan beras, dan pedagang menukarnya dengan uang di pasar Dojima. Sejak sekitar 1710, orang mulai memperdagangkan kupon beras untuk panen yang belum tiba. Inilah salah satu pasar berjangka (futures) pertama di dunia.",
       facts: [
@@ -8125,7 +8114,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Chicago Board of Trade didirikan", region: "amerika", field: "ekonomi",
+      title: "Chicago Board of Trade didirikan", checked: true, region: "amerika", field: "ekonomi",
       date: "1848-04-03", sources: ["https://en.wikipedia.org/wiki/Chicago_Board_of_Trade"],
       context: "Chicago jadi simpul gandum dari ladang-ladang di barat Amerika. Para pedagang mendirikan Chicago Board of Trade untuk merapikan jual beli hasil panen. Di sinilah futures distandarkan dan diperdagangkan besar-besaran.",
       facts: [
@@ -8135,7 +8124,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bismarck memperkenalkan pensiun negara", "who": ["Otto von Bismarck"], region: "eropa", field: "politik",
+      title: "Bismarck memperkenalkan pensiun negara", checked: true, "who": ["Otto von Bismarck"], region: "eropa", field: "politik",
       date: "1889", sources: ["https://en.wikipedia.org/wiki/Pension"],
       context: "Kanselir Jerman Otto von Bismarck ingin meredam gerakan buruh dan sosialis. Salah satu caranya: undang-undang asuransi hari tua dan cacat. Pekerja dan majikan membayar iuran, dan pekerja menerima uang setelah tua atau tidak bisa bekerja.",
       facts: [
@@ -8146,7 +8135,7 @@ window.TIMELINE = {
       effects: [["BPJS Ketenagakerjaan beroperasi penuh", "Seabad lebih kemudian, Indonesia menjalankan jaminan hari tua nasional untuk pekerja."]]
     },
     {
-      title: "Amerika melahirkan REIT, saham properti untuk semua", region: "amerika", field: "ekonomi",
+      title: "Amerika melahirkan REIT, saham properti untuk semua", checked: true, region: "amerika", field: "ekonomi",
       date: "1960", sources: ["https://en.wikipedia.org/wiki/Real_estate_investment_trust"],
       context: "Gedung perkantoran dan mal biasanya hanya bisa dimiliki orang yang sangat kaya. Kongres Amerika membuat aturan Real Estate Investment Trust (REIT): perusahaan yang memiliki banyak properti boleh menjual sahamnya ke publik dan bebas pajak perusahaan asalkan sebagian besar labanya dibagikan.",
       facts: [
@@ -8156,7 +8145,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Mit Ghamr, bank syariah modern pertama", region: "asia", field: "ekonomi",
+      title: "Mit Ghamr, bank syariah modern pertama", checked: true, region: "asia", field: "ekonomi",
       date: "1963", sources: ["https://en.wikipedia.org/wiki/Islamic_banking_and_finance"],
       context: "Di kota kecil Mit Ghamr di delta Sungai Nil, Mesir, ekonom Ahmad Elnaggar membuka bank tabungan yang tidak memakai bunga. Bank ini berbagi untung dengan penabungnya, untuk menarik warga desa yang tidak percaya pada bank negara.",
       facts: [
@@ -8167,7 +8156,7 @@ window.TIMELINE = {
       effects: [["Bank Muamalat, bank syariah pertama Indonesia, berdiri", "Gagasan perbankan tanpa bunga menyebar ke negara-negara Muslim, termasuk Indonesia."]]
     },
     {
-      title: "CBOE membuka perdagangan stock options", region: "amerika", field: "ekonomi",
+      title: "CBOE membuka perdagangan stock options", checked: true, region: "amerika", field: "ekonomi",
       date: "1973-04-26", sources: ["https://en.wikipedia.org/wiki/Cboe_Global_Markets", "https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model"],
       context: "Chicago Board Options Exchange menjadi bursa pertama yang memperdagangkan stock options yang seragam. Di tahun yang sama, Fischer Black dan Myron Scholes menerbitkan rumus untuk menghitung harga wajar sebuah option.",
       facts: [
@@ -8178,7 +8167,7 @@ window.TIMELINE = {
       effects: [["LTCM runtuh dan diselamatkan 14 bank", "Model harga option yang canggih tetap tidak bisa menyelamatkan dana yang memakai utang terlalu besar."]]
     },
     {
-      title: "401(k) lahir, pensiun yang ditabung sendiri", region: "amerika", field: "ekonomi",
+      title: "401(k) lahir, pensiun yang ditabung sendiri", checked: true, region: "amerika", field: "ekonomi",
       date: "1978", sources: ["https://en.wikipedia.org/wiki/401(k)"],
       context: "Sebuah pasal kecil dalam undang-undang pajak Amerika tahun 1978 memungkinkan pekerja menyisihkan gaji ke rekening pensiun tanpa dipajaki dulu. Lama-lama 401(k) menggantikan pensiun pasti dari perusahaan: besar pensiun kini tergantung berapa yang ditabung dan hasil investasinya.",
       facts: [
@@ -8199,7 +8188,7 @@ window.TIMELINE = {
       effects: [["Bank Syariah Indonesia lahir dari merger", "Tiga puluh tahun kemudian, bank-bank syariah milik negara digabung menjadi satu bank besar."]]
     },
     {
-      title: "Barings, bank tertua Inggris, runtuh karena satu pedagang", region: "asia", field: "ekonomi",
+      title: "Barings, bank tertua Inggris, runtuh karena satu pedagang", checked: true, region: "asia", field: "ekonomi",
       date: "1995-02-26", sources: ["https://en.wikipedia.org/wiki/Barings_Bank", "https://en.wikipedia.org/wiki/Nick_Leeson"],
       context: "Nick Leeson, pedagang muda Barings di Singapura, bertaruh besar-besaran lewat futures indeks saham Jepang dan menyembunyikan kerugiannya. Gempa Kobe membuat pasar Jepang anjlok, dan kerugiannya mencapai 827 juta pound. Barings, bank yang berumur lebih dari dua abad, dinyatakan bangkrut.",
       facts: [
@@ -8209,7 +8198,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Zopa, pinjaman P2P pertama", region: "eropa", field: "bisnis",
+      title: "Zopa, pinjaman P2P pertama", checked: true, region: "eropa", field: "bisnis",
       date: "2005-02", sources: ["https://en.wikipedia.org/wiki/Peer-to-peer_lending"],
       context: "Zopa di Inggris mempertemukan orang yang punya uang dengan orang yang butuh pinjaman lewat internet, tanpa bank di tengahnya. Model ini disebut peer-to-peer (P2P) lending: pemberi pinjaman mendapat bunga, peminjam mendapat dana lebih cepat.",
       facts: [
@@ -8220,9 +8209,9 @@ window.TIMELINE = {
       effects: [["OJK mulai mengatur pinjaman P2P", "Sebelas tahun kemudian, P2P lending tumbuh pesat di Indonesia dan mulai diatur."]]
     },
     {
-      title: "Kickstarter diluncurkan", region: "amerika", field: "bisnis",
+      title: "Kickstarter diluncurkan", checked: true, region: "amerika", field: "bisnis",
       date: "2009-04-28", sources: ["https://en.wikipedia.org/wiki/Kickstarter"],
-      context: "Kickstarter memungkinkan siapa saja mengumpulkan dana dari banyak orang untuk sebuah proyek: game, film, alat baru. Pendukung mendapat hadiah atau produknya nanti, bukan saham. Inilah crowdfunding (crowdfunding) berbasis hadiah.",
+      context: "Kickstarter memungkinkan siapa saja mengumpulkan dana dari banyak orang untuk sebuah proyek: game, film, alat baru. Pendukung mendapat hadiah atau produknya nanti, bukan saham. Inilah crowdfunding berbasis hadiah.",
       facts: [
         "Didirikan oleh Perry Chen, Yancey Strickler, dan Charles Adler.",
         "Crowdfunding berbasis hadiah berbeda dengan crowdfunding saham, yang memberi pendukung sebagian kepemilikan usaha.",
@@ -8230,7 +8219,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "JOBS Act membuka crowdfunding saham", region: "amerika", field: "politik",
+      title: "JOBS Act membuka crowdfunding saham", checked: true, region: "amerika", field: "politik",
       date: "2012-04-05", sources: ["https://en.wikipedia.org/wiki/Jumpstart_Our_Business_Startups_Act", "https://en.wikipedia.org/wiki/Equity_crowdfunding"],
       context: "Presiden Obama menandatangani undang-undang yang, antara lain, mengizinkan perusahaan kecil menjual saham ke banyak orang biasa lewat internet. Sebelumnya, menawarkan saham ke publik wajib lewat proses yang mahal seperti IPO.",
       facts: [
@@ -8282,7 +8271,7 @@ window.TIMELINE = {
       facts: ["Pasal 33 ayat 2: cabang-cabang produksi yang penting bagi negara dan menguasai hajat hidup orang banyak dikuasai oleh negara.", "Pasal 33 ayat 3: bumi, air, dan kekayaan alam yang terkandung di dalamnya dipergunakan untuk sebesar-besarnya kemakmuran rakyat.", "Mohammad Hatta, yang dikenal sebagai Bapak Koperasi, menafsirkan pasal ini dengan koperasi sebagai sokoguru ekonomi."]
     },
     {
-      title: "Manifesto Komunis terbit", "who": ["Karl Marx", "Friedrich Engels"],
+      title: "Manifesto Komunis terbit", checked: true, "who": ["Karl Marx", "Friedrich Engels"],
       region: "eropa",
       field: "politik",
       sources: ["https://en.wikipedia.org/wiki/The_Communist_Manifesto"],
@@ -8292,7 +8281,7 @@ window.TIMELINE = {
       facts: ["Dibuka dengan kalimat bahwa sejarah semua masyarakat adalah sejarah perjuangan kelas.", "Ditutup dengan seruan: kaum buruh sedunia, bersatulah!", "Isinya baru berpengaruh besar puluhan tahun kemudian, ketika partai-partai sosialis tumbuh di Eropa."]
     },
     {
-      title: "Lenin memperkenalkan NEP", "who": ["Vladimir Lenin"],
+      title: "Lenin memperkenalkan NEP", checked: true, "who": ["Vladimir Lenin"],
       region: "eropa",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/New_Economic_Policy"],
@@ -8302,7 +8291,7 @@ window.TIMELINE = {
       facts: ["Penyitaan hasil panen diganti pajak dalam bentuk barang; sisanya boleh dijual petani di pasar.", "Usaha kecil dan perdagangan swasta diizinkan, tapi industri besar, bank, dan perdagangan luar negeri tetap milik negara.", "Stalin menghentikannya mulai 1928 dan menggantinya dengan rencana lima tahun."]
     },
     {
-      title: "Rencana Lima Tahun pertama Uni Soviet",
+      title: "Rencana Lima Tahun pertama Uni Soviet", checked: true,
       region: "eropa",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/First_five-year_plan_(Soviet_Union)", "https://en.wikipedia.org/wiki/Planned_economy"],
@@ -8313,7 +8302,7 @@ window.TIMELINE = {
       facts: ["Inilah bentuk paling murni ekonomi komando: negara memutuskan apa yang diproduksi, berapa banyak, dan berapa harganya.", "Pertanian dipaksa menjadi pertanian kolektif; perlawanan petani dan penyitaan panen ikut memicu bencana kelaparan awal 1930-an.", "Stalin menyatakan rencananya selesai lebih cepat, dalam empat tahun lebih sedikit."]
     },
     {
-      title: "Yugoslavia memperkenalkan swakelola buruh",
+      title: "Yugoslavia memperkenalkan swakelola buruh", checked: true,
       region: "eropa",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/Socialist_self-management"],
@@ -8322,7 +8311,7 @@ window.TIMELINE = {
       facts: ["Swakelola buruh ditetapkan lewat undang-undang tahun 1950.", "Perusahaan bersaing di pasar, tapi tidak punya pemilik pribadi; pekerja ikut memutuskan dan berbagi hasil.", "Sering disebut sosialisme pasar, jalan tengah antara komando Soviet dan kapitalisme."]
     },
     {
-      title: "Model Rehn-Meidner di Swedia",
+      title: "Model Rehn-Meidner di Swedia", checked: true,
       region: "eropa",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/Rehn%E2%80%93Meidner_model", "https://en.wikipedia.org/wiki/Nordic_model"],
@@ -8331,7 +8320,7 @@ window.TIMELINE = {
       facts: ["Upah untuk pekerjaan yang sama disamakan antarperusahaan, sehingga perusahaan yang tidak efisien terdorong berbenah atau tutup.", "Negara membantu pekerja yang kehilangan pekerjaan untuk dilatih dan pindah ke perusahaan yang tumbuh.", "Pasarnya tetap bebas dan perusahaannya tetap swasta."]
     },
     {
-      title: "Chile menjalankan resep Chicago Boys",
+      title: "Chile menjalankan resep Chicago Boys", checked: true,
       region: "amerika",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/Chicago_Boys"],
@@ -8340,7 +8329,7 @@ window.TIMELINE = {
       facts: ["Menurut memoar Milton dan Rose Friedman, tahun 1975 Pinochet berpaling ke para Chicago Boys.", "Inflasi akhirnya turun dan ekspor tumbuh, tapi pengangguran sempat melonjak dan krisis bank menghantam tahun 1982.", "Chile sering disebut laboratorium pertama neoliberalisme."]
     },
     {
-      title: "Privatisasi British Telecom", "who": ["Margaret Thatcher"],
+      title: "Privatisasi British Telecom", checked: true, "who": ["Margaret Thatcher"],
       region: "eropa",
       field: "bisnis",
       sources: ["https://en.wikipedia.org/wiki/BT_Group"],
@@ -8349,7 +8338,7 @@ window.TIMELINE = {
       facts: ["Sekitar separuh saham ditawarkan kepada publik pada November 1984, dan sahamnya mulai diperdagangkan 3 Desember 1984.", "Jutaan warga biasa ikut membeli saham untuk pertama kalinya.", "Langkah ini menjadi contoh bagi gelombang privatisasi di banyak negara, termasuk penjualan saham BUMN Indonesia."]
     },
     {
-      title: "Doi Moi: Vietnam membuka ekonomi",
+      title: "Doi Moi: Vietnam membuka ekonomi", checked: true,
       region: "asia",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/%C4%90%E1%BB%95i_M%E1%BB%9Bi"],
@@ -8358,7 +8347,7 @@ window.TIMELINE = {
       facts: ["Kongres ke-6 berlangsung 15 sampai 18 Desember 1986.", "Petani dan usaha swasta boleh menjual hasilnya di pasar, dan investasi asing dibuka.", "Seperti Tiongkok, Vietnam tetap dipimpin partai komunis sambil memakai mesin pasar."]
     },
     {
-      title: "Boston Tea Party",
+      title: "Boston Tea Party", checked: true,
       region: "amerika",
       field: "politik",
       date: "1773-12-16",
@@ -8368,7 +8357,7 @@ window.TIMELINE = {
       effects: [["Kemerdekaan Amerika Serikat", "Perlawanan terhadap pajak Inggris menjadi salah satu pemicu perang kemerdekaan."]]
     },
     {
-      title: "Pitt memperkenalkan pajak penghasilan",
+      title: "Pitt memperkenalkan pajak penghasilan", checked: true,
       region: "eropa",
       field: "ekonomi",
       date: "1799",
@@ -8377,7 +8366,7 @@ window.TIMELINE = {
       facts: ["Pajak penghasilan mulai dipungut tahun 1799 untuk membiayai senjata dan perlengkapan perang.", "Pajak ini sempat dihapus dan dipungut lagi beberapa kali sebelum menjadi permanen.", "Inilah cikal bakal pajak penghasilan modern yang kini dipungut hampir semua negara."]
     },
     {
-      title: "Amandemen ke-16: Amerika memungut pajak penghasilan",
+      title: "Amandemen ke-16: Amerika memungut pajak penghasilan", checked: true,
       region: "amerika",
       field: "ekonomi",
       date: "1913-02-03",
@@ -8386,7 +8375,7 @@ window.TIMELINE = {
       facts: ["Amandemen ke-16 diratifikasi oleh cukup banyak negara bagian pada 3 Februari 1913.", "Amandemen ini mengizinkan Kongres memungut pajak atas penghasilan dari sumber apa pun.", "Pajak penghasilan kemudian menjadi sumber utama penerimaan pemerintah federal Amerika."]
     },
     {
-      title: "Frisch memperkenalkan istilah mikro dan makroekonomi",
+      title: "Frisch memperkenalkan istilah mikro dan makroekonomi", checked: true,
       region: "eropa",
       field: "ekonomi",
       date: "1933",
@@ -8395,7 +8384,7 @@ window.TIMELINE = {
       facts: ["Frisch memperkenalkan istilah mikroekonomi dan makroekonomi tahun 1933.", "Ia juga ikut mempopulerkan ekonometrika, penggabungan ekonomi, statistik, dan matematika.", "Tahun 1969 Frisch menjadi salah satu penerima pertama Hadiah Nobel Ekonomi."]
     },
     {
-      title: "Samuelson menerbitkan buku teks Economics",
+      title: "Samuelson menerbitkan buku teks Economics", checked: true,
       region: "amerika",
       field: "ekonomi",
       date: "1948",
@@ -8404,7 +8393,7 @@ window.TIMELINE = {
       facts: ["Buku Economics pertama kali terbit tahun 1948.", "Buku ini memadukan teori harga klasik untuk ekonomi mikro dengan gagasan Keynes untuk ekonomi makro.", "Selama puluhan tahun ia menjadi buku teks ekonomi terlaris di dunia dan diterjemahkan ke banyak bahasa."]
     },
     {
-      title: "Nash menerbitkan konsep keseimbangan Nash",
+      title: "Nash menerbitkan konsep keseimbangan Nash", checked: true,
       region: "amerika",
       field: "ekonomi",
       date: "1950",
@@ -8413,7 +8402,7 @@ window.TIMELINE = {
       facts: ["Makalah singkatnya, Equilibrium Points in n-Person Games, terbit tahun 1950.", "Ia membuktikan bahwa permainan semacam itu selalu punya titik keseimbangan: tidak ada pemain yang untung mengubah strateginya sendirian.", "Konsep ini dipakai untuk menganalisis perang harga, lelang, kartel, sampai negosiasi."]
     },
     {
-      title: "Solow menerbitkan model pertumbuhan",
+      title: "Solow menerbitkan model pertumbuhan", checked: true,
       region: "amerika",
       field: "ekonomi",
       date: "1956-02",
@@ -8422,7 +8411,7 @@ window.TIMELINE = {
       facts: ["Makalah Solow terbit di Quarterly Journal of Economics edisi Februari 1956. Trevor Swan dari Australia mengembangkan model serupa secara terpisah pada tahun yang sama.", "Model ini menunjukkan tambahan modal makin lama makin kecil hasilnya.", "Kesimpulannya: kenaikan pendapatan per orang dalam jangka panjang terutama datang dari kemajuan teknologi."]
     },
     {
-      title: "Kurva Phillips diterbitkan",
+      title: "Kurva Phillips diterbitkan", checked: true,
       region: "eropa",
       field: "ekonomi",
       date: "1958",
@@ -8432,7 +8421,7 @@ window.TIMELINE = {
       effects: [["Embargo minyak 1973", "Stagflasi setelah guncangan minyak menunjukkan inflasi dan pengangguran bisa tinggi bersamaan."]]
     },
     {
-      title: "Akerlof menerbitkan The Market for Lemons",
+      title: "Akerlof menerbitkan The Market for Lemons", checked: true,
       region: "amerika",
       field: "ekonomi",
       date: "1970",
@@ -8441,16 +8430,16 @@ window.TIMELINE = {
       facts: ["Makalahnya terbit di Quarterly Journal of Economics tahun 1970.", "Jawabannya informasi asimetris: penjual tahu mutu mobilnya, pembeli tidak, sehingga mobil bagus terdesak keluar dari pasar.", "Tulisan ini mengantar Akerlof meraih Hadiah Nobel Ekonomi tahun 2001."]
     },
     {
-      title: "Kesepakatan pajak minimum global 15 persen",
+      title: "Kesepakatan pajak minimum global 15 persen", checked: true,
       region: "global",
       field: "ekonomi",
       date: "2021-10-08",
       sources: ["https://en.wikipedia.org/wiki/Global_minimum_corporate_tax_rate"],
       context: "Perusahaan multinasional bisa memindahkan laba ke negara bertarif pajak rendah, dan banyak negara berlomba menurunkan tarif untuk menarik investasi.",
-      facts: ["Pada 8 Oktober 2021, 137 negara dalam Inclusive Framework OECD/G20 menyetujui pajak minimum global 15 persen.", "Aturan ini berlaku untuk grup multinasional besar. Kalau labanya dipajaki di bawah 15 persen, negara lain boleh memungut kekurangannya.", "Indonesia termasuk negara yang ikut menyetujui kesepakatan ini."]
+      facts: ["Pada 8 Oktober 2021, 136 negara dalam Inclusive Framework OECD/G20 menyetujui pajak minimum global 15 persen; jumlahnya kemudian bertambah.", "Aturan ini berlaku untuk grup multinasional besar. Kalau labanya dipajaki di bawah 15 persen, negara lain boleh memungut kekurangannya.", "Indonesia termasuk negara yang ikut menyetujui kesepakatan ini."]
     },
     {
-      title: "Kuznets menghitung pendapatan nasional Amerika", "who": ["Simon Kuznets"],
+      title: "Kuznets menghitung pendapatan nasional Amerika", checked: true, "who": ["Simon Kuznets"],
       region: "amerika",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/Simon_Kuznets", "https://en.wikipedia.org/wiki/Gross_domestic_product"],
@@ -8459,7 +8448,7 @@ window.TIMELINE = {
       facts: ["Laporannya diserahkan kepada Senat Amerika tahun 1934.", "Ini cikal bakal PDB, angka yang sekarang dipakai semua negara untuk mengukur ekonominya.", "Kuznets sendiri mengingatkan bahwa kesejahteraan sebuah bangsa sulit disimpulkan hanya dari pendapatan nasional."]
     },
     {
-      title: "Markowitz menerbitkan Portfolio Selection", "who": ["Harry Markowitz"],
+      title: "Markowitz menerbitkan Portfolio Selection", checked: true, "who": ["Harry Markowitz"],
       region: "amerika",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/Modern_portfolio_theory"],
@@ -8468,26 +8457,26 @@ window.TIMELINE = {
       facts: ["Gagasannya: yang penting bukan risiko tiap saham, tapi risiko seluruh portofolio bersama-sama.", "Aset yang naik-turunnya tidak searah saling meredam, sehingga risiko total turun tanpa harus mengorbankan banyak hasil.", "Teori ini jadi dasar diversifikasi dan alokasi aset modern."]
     },
     {
-      title: "BankAmericard, kartu kredit massal pertama",
+      title: "BankAmericard, kartu kredit massal pertama", checked: true,
       region: "amerika",
       field: "bisnis",
       sources: ["https://en.wikipedia.org/wiki/Visa_Inc."],
       context: "Bank of America mengirim kartu kredit tanpa diminta ke warga kota Fresno, California. Untuk pertama kalinya orang biasa bisa berutang di banyak toko dengan satu kartu.",
       date: "1958-09-18",
-      facts: ["Sekitar 65.000 kartu dikirim begitu saja lewat pos.", "Banyak pemegang kartu menunggak, dan bank merugi besar di tahun-tahun awal.", "BankAmericard kemudian berganti nama menjadi Visa."]
+      facts: ["Sekitar 60.000 kartu dikirim begitu saja lewat pos.", "Banyak pemegang kartu menunggak, dan bank merugi besar di tahun-tahun awal.", "BankAmericard kemudian berganti nama menjadi Visa."]
     },
     {
-      title: "The Fed memulai quantitative easing",
+      title: "The Fed memulai quantitative easing", checked: true,
       region: "amerika",
       field: "ekonomi",
       sources: ["https://en.wikipedia.org/wiki/Quantitative_easing"],
       effects: [["The Fed menaikkan bunga tercepat dalam 40 tahun", "Banjir uang dari QE ikut disalahkan atas lonjakan inflasi 2021 sampai 2022."]],
       context: "Suku bunga Amerika sudah hampir nol, tapi krisis belum reda. The Fed memakai senjata baru: mencetak uang untuk membeli surat utang dalam jumlah raksasa.",
       date: "2008-11",
-      facts: ["Akhir November 2008 The Fed mulai membeli 600 miliar dolar surat berharga berbasis KPR.", "Tujuannya menekan bunga jangka panjang dan mengalirkan uang ke sistem keuangan.", "Bank sentral lain menyusul, dan saat pandemi 2020 Bank Indonesia pun membeli SBN di pasar perdana lewat skema berbagi beban."]
+      facts: ["Akhir November 2008 The Fed mengumumkan pembelian sampai 600 miliar dolar surat utang lembaga KPR dan surat berharga berbasis KPR.", "Tujuannya menekan bunga jangka panjang dan mengalirkan uang ke sistem keuangan.", "Bank sentral lain menyusul, dan saat pandemi 2020 Bank Indonesia pun membeli SBN di pasar perdana lewat skema berbagi beban."]
     },
     {
-      title: "Perjanjian Paris disepakati",
+      title: "Perjanjian Paris disepakati", checked: true,
       region: "dunia",
       field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Paris_Agreement"],
@@ -8496,7 +8485,7 @@ window.TIMELINE = {
       facts: ["Disepakati secara konsensus 12 Desember 2015 dan mulai berlaku 4 November 2016.", "Tiap negara menetapkan sendiri target pengurangan emisinya.", "Bagi ekonomi, ini berarti batu bara dan minyak berisiko jadi aset terdampar, sementara nikel dan energi terbarukan diburu."]
     },
     {
-      title: "GameStop short squeeze",
+      title: "GameStop short squeeze", checked: true,
       region: "amerika",
       field: "bisnis",
       sources: ["https://en.wikipedia.org/wiki/GameStop_short_squeeze"],
@@ -8936,7 +8925,6 @@ window.TIMELINE = {
     "Volcker menaikkan suku bunga": [38.893, -77.045, "Washington, D.C."],
     "Plaza Accord": [40.764, -73.974, "Hotel Plaza, New York"],
     "Black Monday": [40.707, -74.011, "Wall Street, New York"],
-    "Black Wednesday dan George Soros": [51.514, -0.089, "Bank of England, London"],
     "WTO berdiri": [46.224, 6.141, "Jenewa"],
     "Rupiah dilepas mengambang": [-6.183, 106.822, "Bank Indonesia, Jakarta"],
     "Soeharto menandatangani kesepakatan IMF": [-6.17, 106.824, "Istana Merdeka, Jakarta"],
@@ -9134,7 +9122,7 @@ window.TIMELINE = {
     { title: "World Reserve Currencies", desc: "Drakhma, denarius, dinar, florin, real Spanyol, pound, dan dolar: kenapa satu mata uang bisa menguasai dunia, lalu digantikan.",
       events: ["Perak Laurion membiayai armada Athena", "Denarius Romawi pertama dicetak", "Solidus emas Konstantinus", "Dinar emas Abdul Malik", "Florin emas Firenze", "Real Spanyol jadi uang dunia", "Joachimsthaler, cikal bakal nama dolar", "Perak Potosí ditemukan", "Galleon Manila mulai berlayar", "Wisselbank Amsterdam didirikan", "Bank of England didirikan", "Newton menetapkan harga emas", "Inggris menerapkan standar emas", "Dolar Amerika lahir lewat Coinage Act", "Franc germinal", "Uni Moneter Latin", "Yen lahir", "Inggris keluar dari standar emas", "Roosevelt melarang warga menyimpan emas", "Konferensi Bretton Woods", "Mark Jerman lahir dan Blokade Berlin", "Renminbi diterbitkan", "SDR diciptakan IMF", "Nixon menghentikan konversi dolar ke emas", "Era kurs mengambang dimulai", "Petrodolar: kesepakatan Amerika–Arab Saudi", "Plaza Accord", "Euro diluncurkan", "Uang kertas dan koin euro beredar", "Yuan masuk keranjang SDR IMF", "Aset bank sentral Rusia dibekukan", "Rusia meminta gas dibayar rubel", "Indonesia bergabung dengan BRICS", "Harga emas menembus 4.000 dolar"] },
     { title: "Hyperinflation & Currency Crises", desc: "Dari koin Romawi yang tinggal sepuhan sampai lira, bolivar, dan rupiah: resep yang sama, korban yang sama.",
-      events: ["Black Wednesday: Soros mengalahkan Bank of England", "Mahathir menyalahkan Soros atas krisis", "Harga minyak anjlok 2014", "Koin perak Romawi tinggal sepuhan", "Dekret harga Diocletianus", "Dinasti Ming berdiri", "Henry VIII mengurangi kadar perak koin", "Continental dollar dicetak untuk perang kemerdekaan", "Assignat, uang kertas Revolusi Prancis", "Hiperinflasi Jerman", "Hiperinflasi Hungaria", "Yuan emas Kuomintang runtuh", "Sanering uang 1959", "Redenominasi rupiah 1965", "Black Wednesday dan George Soros", "Krisis Tequila di Meksiko", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Rusia gagal bayar utang", "Argentina mematok peso ke dolar", "Argentina gagal bayar utang", "Hiperinflasi Zimbabwe", "Ekuador memakai dolar Amerika", "Swiss melepas batas kurs franc", "Krisis lira Turki", "Venezuela mencoret lima nol", "Pound Lebanon runtuh", "Zimbabwe meluncurkan ZiG", "Jepang mengakhiri suku bunga negatif", "Javier Milei menang pemilu Argentina", "Rupiah tembus Rp18.000"] },
+      events: ["Black Wednesday: Soros mengalahkan Bank of England", "Mahathir menyalahkan Soros atas krisis", "Harga minyak anjlok 2014", "Koin perak Romawi tinggal sepuhan", "Dekret harga Diocletianus", "Dinasti Ming berdiri", "Henry VIII mengurangi kadar perak koin", "Continental dollar dicetak untuk perang kemerdekaan", "Assignat, uang kertas Revolusi Prancis", "Hiperinflasi Jerman", "Hiperinflasi Hungaria", "Yuan emas Kuomintang runtuh", "Sanering uang 1959", "Redenominasi rupiah 1965", "Krisis Tequila di Meksiko", "Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Rusia gagal bayar utang", "Argentina mematok peso ke dolar", "Argentina gagal bayar utang", "Hiperinflasi Zimbabwe", "Ekuador memakai dolar Amerika", "Swiss melepas batas kurs franc", "Krisis lira Turki", "Venezuela mencoret lima nol", "Pound Lebanon runtuh", "Zimbabwe meluncurkan ZiG", "Jepang mengakhiri suku bunga negatif", "Javier Milei menang pemilu Argentina", "Rupiah tembus Rp18.000"] },
     { title: "Digital Money & Crypto", desc: "Bitcoin, stablecoin, Libra, yuan digital, dan rupiah digital: siapa yang berhak mencetak uang di era internet.",
       events: ["Bitcoin lahir", "Bitcoin dipakai membeli pizza", "Tether (USDT) lahir", "India menarik 86 persen uang tunainya", "Facebook mengumumkan Libra", "QRIS diluncurkan", "Tiongkok menguji yuan digital", "Bahama meluncurkan Sand Dollar", "El Salvador menjadikan bitcoin alat bayar sah", "Terra-LUNA runtuh", "FTX bangkrut", "Proyek Garuda: rupiah digital", "ETF Bitcoin disetujui di Amerika", "UU GENIUS mengatur stablecoin"] },
     { title: "History of Money", desc: "Dari koin pertama di Lydia, uang kertas Tiongkok, perak dunia, bank sentral, standar emas, sampai bitcoin, QRIS, dan emas 4.000 dolar.",

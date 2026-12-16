@@ -546,7 +546,7 @@ window.IMAGES = {
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Map_of_USSR_with_SSR_names.svg"
  },
- "Black Wednesday dan George Soros": {
+ "Black Wednesday: Soros mengalahkan Bank of England": {
   "src": "images/black-wednesday-dan-george-soros.jpg",
   "artist": "Aris Oikonomou / European Commission",
   "license": "CC BY 4.0",
