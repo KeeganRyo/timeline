@@ -1851,7 +1851,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Berdirinya Majapahit", region: "indonesia", field: "politik",
+      title: "Berdirinya Majapahit", checked: true, region: "indonesia", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Majapahit"],
       context: "Majapahit lahir dari kekacauan setelah Singhasari runtuh dan Mongol menyerbu Jawa. Kerajaan ini kemudian menguasai jalur dagang rempah Nusantara dan sering dijadikan rujukan wilayah 'Indonesia' sebelum kolonialisme.",
       date: "1293-11-10",
@@ -1875,7 +1875,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Gerakan 30 September (G30S/PKI)", region: "indonesia", field: "politik",
+      title: "Gerakan 30 September (G30S/PKI)", checked: true, region: "indonesia", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/30_September_Movement"],
       who: ["Soeharto", "Sukarno"],
       effects: [["Supersemar", "Kekacauan setelah G30S melemahkan Sukarno dan menaikkan posisi Soeharto."]],
@@ -1888,7 +1888,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Supersemar", region: "indonesia", field: "politik",
+      title: "Supersemar", checked: true, region: "indonesia", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Supersemar"],
       who: ["Soeharto", "Sukarno"],
       effects: [["IGGI dibentuk", "Pemerintahan baru yang antikomunis cepat mendapat kepercayaan dan pinjaman negara Barat."], ["Soeharto dilantik sebagai Pejabat Presiden", "Wewenang dari Supersemar dipakai Soeharto untuk menyingkirkan lawan-lawan politiknya."], ["UU Penanaman Modal Asing 1967", "Pemerintahan baru berbalik membuka diri bagi modal Barat."]],
@@ -1901,7 +1901,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Soeharto dilantik sebagai Pejabat Presiden", region: "indonesia", field: "politik",
+      title: "Soeharto dilantik sebagai Pejabat Presiden", checked: true, region: "indonesia", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Transition_to_the_New_Order"],
       who: ["Soeharto"],
       effects: [["Soeharto dilantik sebagai Presiden penuh", "Setahun menjabat, MPRS mengukuhkannya sebagai presiden."]],
@@ -1912,7 +1912,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Soeharto dilantik sebagai Presiden penuh", region: "indonesia", field: "politik",
+      title: "Soeharto dilantik sebagai Presiden penuh", checked: true, region: "indonesia", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Suharto", "https://en.wikipedia.org/wiki/Transition_to_the_New_Order"],
       who: ["Soeharto"],
       effects: [["Pelita I dimulai", "Soeharto mulai menjalankan pembangunan terencana."]],
@@ -1923,7 +1923,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Soeharto lengser", region: "indonesia", field: "politik",
+      title: "Soeharto lengser", checked: true, region: "indonesia", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Fall_of_Suharto"],
       who: ["Soeharto", "B. J. Habibie"],
       effects: [["Referendum Timor Timur", "Habibie, pengganti Soeharto, membuka opsi yang tak terbayangkan di era sebelumnya."], ["Bob Hasan divonis korupsi", "Setelah Soeharto jatuh, kroni-kroninya mulai diadili."], ["Pemilu 1999", "Penggantinya, Habibie, mempercepat pemilu dan membebaskan pendirian partai."], ["Bank Indonesia menjadi independen", "Pemerintahan Habibie mengesahkan UU BI yang baru."]],
@@ -2829,7 +2829,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Malaise melanda Hindia Belanda", region: "indonesia", field: "ekonomi",
+      title: "Malaise melanda Hindia Belanda", checked: true, region: "indonesia", field: "ekonomi",
       effects: [["Belanda keluar dari standar emas", "Malaise yang berlarut akhirnya memaksa Belanda melepas emas."]],
       context: "Ekonomi Hindia Belanda bergantung pada ekspor komoditas ke Eropa dan Amerika. Saat permintaan dunia runtuh, perkebunan memecat pekerja, upah turun, dan pajak tetap ditagih, memperdalam kemiskinan rakyat dan menyuburkan pergerakan nasional.",
       date: "1930", approx: true, sources: ["https://en.wikipedia.org/wiki/Great_Depression"],
@@ -2882,7 +2882,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Nasionalisasi perusahaan Belanda", region: "indonesia", field: "ekonomi",
+      title: "Nasionalisasi perusahaan Belanda", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Sukarno"],
       context: "Delapan tahun setelah pengakuan kedaulatan, perusahaan Belanda masih menguasai perkebunan, bank, dan perdagangan Indonesia. Gagalnya PBB membahas Irian Barat memicu pengambilalihan besar-besaran, yang menjadi awal BUMN modern.",
       date: "1957-12", approx: true, sources: ["https://en.wikipedia.org/wiki/Guided_Democracy_in_Indonesia"],
@@ -2898,7 +2898,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Sanering uang 1959", region: "indonesia", field: "ekonomi",
+      title: "Sanering uang 1959", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Sukarno"],
       context: "Pemerintah membiayai defisit dengan mencetak uang, sehingga harga terus naik. Pemotongan nilai uang mendadak ini ingin menghapus kelebihan uang beredar, tapi tanpa memperbaiki anggaran, inflasi kembali lagi.",
       date: "1959-08-25", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
@@ -2912,7 +2912,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Redenominasi rupiah 1965", region: "indonesia", field: "ekonomi",
+      title: "Redenominasi rupiah 1965", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Sukarno"],
       context: "Di akhir era Demokrasi Terpimpin, belanja proyek mercusuar dan konfrontasi dengan Malaysia dibiayai dengan mencetak uang. Inflasi menjadi ratusan persen dan rupiah kehilangan kepercayaan.",
       date: "1965-12-13", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
@@ -2928,7 +2928,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "UU Penanaman Modal Asing 1967", region: "indonesia", field: "ekonomi",
+      title: "UU Penanaman Modal Asing 1967", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Widjojo Nitisastro", "Soeharto"],
       context: "Orde Baru mewarisi ekonomi yang bangkrut: inflasi ratusan persen dan utang luar negeri menumpuk. Para ekonom teknokrat memilih membuka diri pada modal Barat, berbalik total dari kebijakan Sukarno.",
       date: "1967-01-10", sources: ["https://en.wikipedia.org/wiki/Widjojo_Nitisastro"],
@@ -2944,7 +2944,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Kontrak Karya Freeport", region: "indonesia", field: "ekonomi",
+      title: "Kontrak Karya Freeport", checked: true, region: "indonesia", field: "ekonomi",
       context: "Freeport sudah mengincar gunung tembaga di Papua sejak 1960, sebelum wilayah itu resmi bergabung dengan Indonesia. Kontrak ini diteken dua tahun sebelum Pepera 1969, dan menjadi simbol perdebatan panjang soal kekayaan alam Papua.",
       date: "1967-04-07", sources: ["https://en.wikipedia.org/wiki/Freeport-McMoRan", "https://en.wikipedia.org/wiki/Grasberg_mine"],
       facts: [
@@ -3006,7 +3006,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Peristiwa Malari", region: "indonesia", field: "politik",
+      title: "Peristiwa Malari", checked: true, region: "indonesia", field: "politik",
       context: "Awal 1970-an modal Jepang membanjiri Indonesia, sementara pengusaha lokal dan mahasiswa merasa tersisih. Kerusuhan ini juga dipengaruhi persaingan di kalangan jenderal, dan menjadi akhir kebebasan pers di awal Orde Baru.",
       date: "1974-01-15", sources: ["https://en.wikipedia.org/wiki/Malari_incident"],
       facts: [
@@ -3029,7 +3029,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Devaluasi Kenop 15", region: "indonesia", field: "ekonomi",
+      title: "Devaluasi Kenop 15", checked: true, region: "indonesia", field: "ekonomi",
       context: "Uang minyak membuat rupiah terlalu kuat, sehingga ekspor lain seperti karet dan kopi tidak laku dan impor membanjir. Pemerintah mendevaluasi untuk menyeimbangkan, langkah yang mengejutkan pasar karena dilakukan saat cadangan devisa masih kuat.",
       date: "1978-11-15", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
       facts: [
@@ -3165,7 +3165,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Rupiah dilepas mengambang", region: "indonesia", field: "ekonomi",
+      title: "Rupiah dilepas mengambang", checked: true, region: "indonesia", field: "ekonomi",
       context: "Bank Indonesia sebelumnya menjaga rupiah dalam rentang tertentu. Setelah baht jatuh, menahan rupiah menguras cadangan devisa, sehingga rupiah dilepas dan jatuh jauh lebih dalam dari perkiraan siapa pun.",
       date: "1997-08-14", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis"],
       facts: [
@@ -3182,7 +3182,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Soeharto menandatangani kesepakatan IMF", region: "indonesia", field: "ekonomi",
+      title: "Soeharto menandatangani kesepakatan IMF", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Soeharto"],
       context: "Kesepakatan pertama dengan IMF (Oktober 1997) gagal karena tidak dijalankan sungguh-sungguh. Kali ini IMF menuntut pembongkaran monopoli bisnis keluarga dan kroni, menyentuh langsung jantung kekuasaan Orde Baru.",
       date: "1998-01-15", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis", "https://en.wikipedia.org/wiki/Michel_Camdessus"],
@@ -3202,7 +3202,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "BPPN dibentuk", region: "indonesia", field: "ekonomi",
+      title: "BPPN dibentuk", checked: true, region: "indonesia", field: "ekonomi",
       context: "Krisis membuat hampir seluruh sistem perbankan bangkrut. Negara harus mengambil alih bank, menyuntik modal ratusan triliun, dan menyita aset pemilik bank sebagai jaminan utang BLBI.",
       date: "1998-01-26", sources: ["https://en.wikipedia.org/wiki/Indonesian_Bank_Restructuring_Agency"],
       facts: [
@@ -3339,12 +3339,12 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tax amnesty Indonesia", region: "indonesia", field: "ekonomi",
+      title: "Tax amnesty Indonesia", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Joko Widodo"],
       context: "Rasio pajak Indonesia rendah dan banyak harta warga kaya disimpan di luar negeri, terutama Singapura. Menjelang pertukaran data pajak otomatis antarnegara, pemerintah menawarkan pengampunan dengan tebusan kecil.",
       date: "2016-07-01", end: "2017-03-31", sources: ["https://en.wikipedia.org/wiki/Tax_amnesty"],
       facts: [
-        "Program pengampunan pajak menjaring deklarasi harta sekitar Rp4.800 triliun, salah satu yang terbesar di dunia.",
+        "Program pengampunan pajak menjaring deklarasi harta sekitar Rp4.850 triliun, salah satu yang terbesar di dunia.",
         "Banyak konglomerat ikut, sebagian memulangkan dana dari Singapura."
       ]
     },
@@ -3361,14 +3361,14 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Larangan ekspor bijih nikel", region: "indonesia", field: "ekonomi",
+      title: "Larangan ekspor bijih nikel", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Joko Widodo"],
       effects: [["Insentif PPN mobil listrik", "Nikel yang ditahan di dalam negeri perlu pasar: baterai dan mobil listrik buatan Indonesia."], ["Pabrik sel baterai Hyundai–LG diresmikan", "Kewajiban mengolah nikel di dalam negeri menarik pabrikan baterai kendaraan listrik."]],
       context: "Nikel adalah bahan penting baja tahan karat dan baterai kendaraan listrik. Indonesia ingin naik kelas dari penjual bahan mentah menjadi pengolah, kebijakan yang disebut hilirisasi, walau sebagian besar smelternya dibangun investor Tiongkok.",
       date: "2020-01-01", sources: ["https://en.wikipedia.org/wiki/Nickel_mining_in_Indonesia"],
       facts: [
         "Indonesia, pemilik cadangan nikel terbesar dunia, melarang ekspor bijih mentah agar diolah di smelter dalam negeri.",
-        "Nilai ekspor produk nikel olahan melonjak dari sekitar 3 miliar dolar (2019) menjadi lebih dari 30 miliar dolar per tahun.",
+        "Menurut pemerintah, nilai ekspor produk nikel olahan melonjak dari sekitar 3 miliar dolar (2019) menjadi lebih dari 30 miliar dolar per tahun.",
         "Uni Eropa menggugat ke WTO dan menang di tingkat panel (2022); Indonesia banding."
       ]
     },
@@ -3390,7 +3390,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Indonesia resmi resesi", region: "indonesia", field: "ekonomi",
+      title: "Indonesia resmi resesi", checked: true, region: "indonesia", field: "ekonomi",
       context: "Pembatasan sosial berskala besar menekan konsumsi rumah tangga, mesin utama ekonomi Indonesia. Pemerintah melebarkan defisit di atas 3 persen dan Bank Indonesia ikut membeli surat utang negara.",
       date: "2020-11-05", sources: ["https://en.wikipedia.org/wiki/COVID-19_recession"],
       facts: [
@@ -3429,7 +3429,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "KTT G20 Bali", region: "indonesia", field: "politik",
+      title: "KTT G20 Bali", checked: true, region: "indonesia", field: "politik",
       context: "Indonesia memimpin G20 di tengah perang Rusia–Ukraina yang membelah anggota. KTT berhasil menghasilkan deklarasi bersama, yang saat itu dianggap capaian diplomasi Indonesia.",
       date: "2022-11-15", end: "2022-11-16", sources: ["https://en.wikipedia.org/wiki/2022_G20_Bali_summit"],
       facts: [
@@ -3448,7 +3448,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Indonesia bergabung dengan BRICS", region: "indonesia", field: "ekonomi",
+      title: "Indonesia bergabung dengan BRICS", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Prabowo Subianto"],
       context: "BRICS ingin menjadi penyeimbang dominasi Barat dan dolar dalam ekonomi dunia. Indonesia, yang menganut politik bebas aktif, memilih masuk sambil tetap menjalin hubungan dengan Barat.",
       date: "2025-01-06", sources: ["https://en.wikipedia.org/wiki/BRICS"],
@@ -3486,7 +3486,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Oeang Republik Indonesia (ORI) diterbitkan", region: "indonesia", field: "ekonomi",
+      title: "Oeang Republik Indonesia (ORI) diterbitkan", checked: true, region: "indonesia", field: "ekonomi",
       context: "Setahun setelah proklamasi, Indonesia masih memakai uang Jepang dan uang Belanda (NICA). Mencetak uang sendiri adalah pernyataan kedaulatan sekaligus cara membiayai perjuangan.",
       date: "1946-10-30", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
       note: "Kini diperingati sebagai Hari Oeang",
@@ -3501,7 +3501,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Gunting Sjafruddin", region: "indonesia", field: "ekonomi",
+      title: "Gunting Sjafruddin", checked: true, region: "indonesia", field: "ekonomi",
       effects: [["Bank Indonesia berdiri", "Sjafruddin, yang menertibkan uang lewat pengguntingan, kemudian menjadi gubernur pertama Bank Indonesia."]],
       who: ["Mohammad Hatta", "Sjafruddin Prawiranegara"],
       context: "Setelah pengakuan kedaulatan, berbagai jenis uang beredar dan pemerintah kekurangan dana. Memotong uang secara harfiah adalah cara cepat mengurangi uang beredar sekaligus meminjam dari rakyat.",
@@ -3513,7 +3513,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Program Benteng", region: "indonesia", field: "ekonomi",
+      title: "Program Benteng", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Sumitro Djojohadikusumo"],
       context: "Ekonomi awal kemerdekaan masih dikuasai perusahaan Belanda dan pedagang Tionghoa. Pemerintah ingin melahirkan kelas pengusaha pribumi lewat perlakuan istimewa, tapi justru melahirkan budaya bisnis yang bergantung pada izin.",
       date: "1950-04", approx: true, sources: ["https://en.wikipedia.org/wiki/Benteng_program"],
@@ -3528,7 +3528,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bank Indonesia berdiri", region: "indonesia", field: "ekonomi",
+      title: "Bank Indonesia berdiri", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Sjafruddin Prawiranegara"],
       context: "Republik yang merdeka butuh bank sentral sendiri untuk mengatur uang dan kredit. De Javasche Bank, warisan kolonial, dinasionalisasi dan diubah menjadi Bank Indonesia.",
       date: "1953-07-01", sources: ["https://en.wikipedia.org/wiki/Bank_Indonesia"],
@@ -3630,7 +3630,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bank Indonesia menjadi independen", region: "indonesia", field: "ekonomi",
+      title: "Bank Indonesia menjadi independen", checked: true, region: "indonesia", field: "ekonomi",
       effects: [["Perry Warjiyo mundur dari Bank Indonesia", "Independensi yang dijamin undang-undang sejak 1999 dipertanyakan lagi setelah revisi UU Bank Indonesia 2026."]],
       who: ["B. J. Habibie"],
       context: "Selama Orde Baru, Bank Indonesia sering dipakai pemerintah untuk menyalurkan kredit murah ke proyek dan kroni. Krisis dan BLBI menunjukkan bahayanya bank sentral yang tunduk pada penguasa.",
@@ -3716,7 +3716,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "LPS mulai menjamin simpanan", region: "indonesia", field: "ekonomi",
+      title: "LPS mulai menjamin simpanan", checked: true, region: "indonesia", field: "ekonomi",
       date: "2005-09-22", sources: ["https://en.wikipedia.org/wiki/Indonesia_Deposit_Insurance_Corporation"],
       context: "Saat krisis 1998 Indonesia tidak punya penjaminan simpanan, sehingga penutupan bank memicu rush. Pemerintah sempat menjamin semua simpanan tanpa batas (blanket guarantee), lalu menggantinya dengan lembaga penjamin yang dibatasi.",
       facts: [
@@ -3729,7 +3729,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Indonesia melunasi utang IMF", region: "indonesia", field: "ekonomi",
+      title: "Indonesia melunasi utang IMF", checked: true, region: "indonesia", field: "ekonomi",
       date: "2006-10", sources: ["https://en.wikipedia.org/wiki/International_Monetary_Fund"],
       context: "Program IMF sejak 1997 meninggalkan trauma politik dan utang. Pemerintah SBY memutuskan melunasi lebih cepat agar kebijakan ekonomi tidak lagi didikte IMF.",
       facts: [
@@ -3738,7 +3738,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "BEJ dan BES bergabung menjadi BEI", region: "indonesia", field: "ekonomi",
+      title: "BEJ dan BES bergabung menjadi BEI", checked: true, region: "indonesia", field: "ekonomi",
       date: "2007-12-01", sources: ["https://en.wikipedia.org/wiki/Indonesia_Stock_Exchange"],
       context: "Indonesia punya dua bursa: Bursa Efek Jakarta untuk saham dan Bursa Efek Surabaya untuk obligasi dan derivatif. Penggabungan dilakukan agar pasar modal lebih efisien dan menarik investor.",
       facts: [
@@ -3747,7 +3747,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "OJK dibentuk", region: "indonesia", field: "ekonomi",
+      title: "OJK dibentuk", checked: true, region: "indonesia", field: "ekonomi",
       effects: [["Jiwasraya gagal bayar polis", "OJK yang mengawasi asuransi sejak 2013 tidak menghentikan produk bermasalah ini; BPK menilai seharusnya dicabut sejak 2016."]],
       date: "2011-11-22", sources: ["https://en.wikipedia.org/wiki/Financial_Services_Authority_(Indonesia)"],
       note: "UU No. 21 Tahun 2011",
@@ -3758,7 +3758,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Larangan ekspor batu bara sebulan", region: "indonesia", field: "ekonomi",
+      title: "Larangan ekspor batu bara sebulan", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Joko Widodo"],
       date: "2022-01-01", sources: ["https://en.wikipedia.org/wiki/Coal_in_Indonesia"],
       context: "Harga batu bara dunia melonjak, dan penambang lebih suka mengekspor daripada memasok PLN dengan harga patokan. Stok pembangkit listrik menipis dan jutaan pelanggan terancam padam.",
@@ -3768,7 +3768,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Harga BBM subsidi naik 2022", region: "indonesia", field: "ekonomi",
+      title: "Harga BBM subsidi naik 2022", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Joko Widodo"],
       date: "2022-09-03", sources: ["https://en.wikipedia.org/wiki/Economy_of_Indonesia"],
       context: "Harga minyak dunia melonjak setelah perang Ukraina, dan subsidi energi membengkak lebih dari Rp500 triliun. Pemerintah memilih menaikkan harga sambil memberi bantuan tunai.",
@@ -3778,13 +3778,13 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "PPN 12 persen untuk barang mewah", region: "indonesia", field: "ekonomi",
+      title: "PPN 12 persen untuk barang mewah", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Prabowo Subianto"],
       date: "2025-01-01", sources: ["https://en.wikipedia.org/wiki/Taxation_in_Indonesia"],
       context: "UU Harmonisasi Perpajakan 2021 menjadwalkan kenaikan PPN dari 11 ke 12 persen. Setelah protes luas, pemerintah Prabowo membatasinya hanya untuk barang mewah di malam pergantian tahun.",
       facts: [
         "Pengumuman pembatasan disampaikan Presiden Prabowo pada 31 Desember 2024, beberapa jam sebelum berlaku.",
-        "PPN pernah 10 persen sejak 1984, naik ke 11 persen pada April 2022."
+        "PPN berlaku 10 persen sejak 1985, naik ke 11 persen pada April 2022."
       ]
     },
     {
@@ -3835,7 +3835,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pasukan Mongol menyerbu Jawa", region: "indonesia", field: "perang",
+      title: "Pasukan Mongol menyerbu Jawa", checked: true, region: "indonesia", field: "perang",
       who: ["Kubilai Khan"],
       date: "1293", sources: ["https://en.wikipedia.org/wiki/Mongol_invasion_of_Java"],
       context: "Kubilai Khan marah karena utusannya dilukai Raja Kertanegara dari Singasari. Ia mengirim armada besar ke Jawa, tapi ketika armada tiba, Kertanegara sudah tewas dibunuh Jayakatwang dari Kediri.",
@@ -3863,7 +3863,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Daendels menjadi Gubernur Jenderal Hindia Belanda", region: "indonesia", field: "politik",
+      title: "Daendels menjadi Gubernur Jenderal Hindia Belanda", checked: true, region: "indonesia", field: "politik",
       date: "1808-01", sources: ["https://en.wikipedia.org/wiki/Herman_Willem_Daendels"],
       context: "Belanda saat itu diperintah Louis Bonaparte, adik Napoleon. Jawa harus dipertahankan dari serangan Inggris, dan Herman Willem Daendels dikirim untuk memerintah dengan tangan besi.",
       facts: [
@@ -3876,7 +3876,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Inggris merebut Jawa", region: "indonesia", field: "perang",
+      title: "Inggris merebut Jawa", checked: true, region: "indonesia", field: "perang",
       date: "1811-09-18", sources: ["https://en.wikipedia.org/wiki/Invasion_of_Java_(1811)"],
       context: "Setelah Belanda dicaplok Prancis, Inggris menyerang koloni-koloni Belanda agar tidak dijadikan pangkalan Napoleon di Asia.",
       facts: [
@@ -3899,7 +3899,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Hindia Belanda dikembalikan ke Belanda", region: "indonesia", field: "politik",
+      title: "Hindia Belanda dikembalikan ke Belanda", checked: true, region: "indonesia", field: "politik",
       date: "1816-08-19", sources: ["https://en.wikipedia.org/wiki/Anglo-Dutch_Treaty_of_1814"],
       context: "Setelah Napoleon kalah, Inggris ingin Belanda kuat sebagai penyangga di Eropa, sehingga koloni-koloninya dikembalikan sesuai Konvensi London 1814.",
       facts: [
@@ -3911,7 +3911,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Diponegoro", region: "indonesia", field: "perang",
+      title: "Perang Diponegoro", checked: true, region: "indonesia", field: "perang",
       date: "1825-07-20", end: "1830-03-28", sources: ["https://en.wikipedia.org/wiki/Java_War"],
       context: "Pangeran Diponegoro dari Yogyakarta marah pada campur tangan Belanda di keraton, beban pajak yang mencekik petani, dan pembangunan jalan yang melewati makam leluhurnya di Tegalrejo.",
       facts: [
@@ -3923,7 +3923,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tanam Paksa (Cultuurstelsel) dimulai", region: "indonesia", field: "ekonomi",
+      title: "Tanam Paksa (Cultuurstelsel) dimulai", checked: true, region: "indonesia", field: "ekonomi",
       date: "1830", sources: ["https://en.wikipedia.org/wiki/Cultivation_System"],
       context: "Belanda nyaris bangkrut akibat Perang Diponegoro dan lepasnya Belgia. Gubernur Jenderal Van den Bosch mewajibkan desa-desa di Jawa menanam tanaman ekspor untuk pemerintah.",
       facts: [
@@ -3935,7 +3935,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Undang-Undang Agraria 1870", region: "indonesia", field: "ekonomi",
+      title: "Undang-Undang Agraria 1870", checked: true, region: "indonesia", field: "ekonomi",
       date: "1870", sources: ["https://en.wikipedia.org/wiki/Liberal_Period_(Dutch_East_Indies)"],
       context: "Kaum liberal di parlemen Belanda ingin mengakhiri monopoli negara dan membuka Hindia bagi pengusaha swasta.",
       facts: [
@@ -3977,7 +3977,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Politik Etis", region: "indonesia", field: "politik",
+      title: "Politik Etis", checked: true, region: "indonesia", field: "politik",
       date: "1901-09-17", sources: ["https://en.wikipedia.org/wiki/Dutch_Ethical_Policy"],
       context: "Kritik bahwa Belanda berutang budi kepada Hindia, dipopulerkan Conrad van Deventer, diterima pemerintah. Ratu Wilhelmina mengumumkan kebijakan 'balas budi' dalam pidato tahunannya.",
       facts: [
@@ -3989,7 +3989,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Budi Utomo didirikan", region: "indonesia", field: "politik",
+      title: "Budi Utomo didirikan", checked: true, region: "indonesia", field: "politik",
       date: "1908-05-20", sources: ["https://en.wikipedia.org/wiki/Budi_Utomo"],
       context: "Pelajar sekolah dokter STOVIA ingin memajukan bangsanya lewat pendidikan dan kebudayaan. Tanggal berdirinya kini diperingati sebagai Hari Kebangkitan Nasional.",
       facts: [
@@ -4064,7 +4064,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Sumpah Pemuda", region: "indonesia", field: "politik",
+      title: "Sumpah Pemuda", checked: true, region: "indonesia", field: "politik",
       date: "1928-10-28", sources: ["https://en.wikipedia.org/wiki/Youth_Pledge"],
       context: "Organisasi pemuda masih terpecah menurut daerah, seperti Jong Java dan Jong Sumatranen Bond. Kongres Pemuda II menyatukan cita-cita satu tanah air, satu bangsa, dan satu bahasa: Indonesia.",
       facts: [
@@ -4131,7 +4131,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Jepang menduduki Hindia Belanda", region: "indonesia", field: "perang",
+      title: "Jepang menduduki Hindia Belanda", checked: true, region: "indonesia", field: "perang",
       date: "1942-03-08", sources: ["https://en.wikipedia.org/wiki/Japanese_occupation_of_the_Dutch_East_Indies"],
       context: "Jepang membutuhkan minyak Sumatra dan Kalimantan untuk perangnya. Pertahanan Sekutu di Asia Tenggara runtuh dalam beberapa minggu.",
       facts: [
@@ -4156,7 +4156,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Proklamasi Kemerdekaan Indonesia", region: "indonesia", field: "politik",
+      title: "Proklamasi Kemerdekaan Indonesia", checked: true, region: "indonesia", field: "politik",
       who: ["Sukarno", "Mohammad Hatta"],
       date: "1945-08-17", sources: ["https://en.wikipedia.org/wiki/Proclamation_of_Indonesian_Independence"],
       context: "Jepang menyerah dua hari sebelumnya dan pasukan Sekutu belum tiba. Para pemuda membawa Sukarno dan Hatta ke Rengasdengklok agar proklamasi segera dilakukan tanpa menunggu restu Jepang.",
@@ -4172,7 +4172,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Konferensi Meja Bundar", region: "indonesia", field: "politik",
+      title: "Konferensi Meja Bundar", checked: true, region: "indonesia", field: "politik",
       who: ["Mohammad Hatta"],
       date: "1949-11-02", sources: ["https://en.wikipedia.org/wiki/Dutch%E2%80%93Indonesian_Round_Table_Conference"],
       context: "Setelah dua agresi militer Belanda serta tekanan PBB dan Amerika, Belanda bersedia berunding di Den Haag.",
@@ -4216,7 +4216,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Konferensi Asia-Afrika di Bandung", region: "indonesia", field: "politik",
+      title: "Konferensi Asia-Afrika di Bandung", checked: true, region: "indonesia", field: "politik",
       who: ["Sukarno"],
       effects: [["PP 10/1959 melarang pedagang asing di desa", "Di sela KAA, Indonesia dan RRT meneken perjanjian dwikewarganegaraan; status warga keturunan Tionghoa yang belum jelas inilah yang kemudian disasar PP 10/1959."], ["Indonesia bergabung dengan BRICS", "Solidaritas negara-negara Selatan yang dirintis di Bandung kembali dijadikan rujukan saat Indonesia masuk BRICS."]],
       date: "1955-04-18", sources: ["https://en.wikipedia.org/wiki/Asian%E2%80%93African_Conference"],
@@ -4240,7 +4240,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Dekret Presiden 5 Juli 1959", region: "indonesia", field: "politik",
+      title: "Dekret Presiden 5 Juli 1959", checked: true, region: "indonesia", field: "politik",
       who: ["Sukarno"],
       date: "1959-07-05", sources: ["https://en.wikipedia.org/wiki/Guided_Democracy_in_Indonesia"],
       context: "Konstituante gagal menyepakati UUD baru setelah bertahun-tahun bersidang, sementara pemberontakan daerah PRRI/Permesta mengguncang negara.",
@@ -4254,7 +4254,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "PP 10/1959 melarang pedagang asing di desa", region: "indonesia", field: "ekonomi",
+      title: "PP 10/1959 melarang pedagang asing di desa", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Sukarno"],
       date: "1959-11-16", sources: ["https://en.wikipedia.org/wiki/Chinese_Indonesians"],
       context: "Pemerintah ingin perdagangan eceran di pedesaan dikuasai pribumi. Aturan ini terutama mengenai pedagang Tionghoa yang berkewarganegaraan asing.",
@@ -4290,7 +4290,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Konfrontasi Indonesia–Malaysia", region: "indonesia", field: "politik",
+      title: "Konfrontasi Indonesia–Malaysia", checked: true, region: "indonesia", field: "politik",
       who: ["Sukarno"],
       date: "1963-01-20", end: "1966-08-11", sources: ["https://en.wikipedia.org/wiki/Indonesia%E2%80%93Malaysia_confrontation"],
       context: "Sukarno menentang pembentukan Federasi Malaysia, yang dianggapnya proyek kolonial Inggris.",
@@ -4317,7 +4317,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pelita I dimulai", region: "indonesia", field: "ekonomi",
+      title: "Pelita I dimulai", checked: true, region: "indonesia", field: "ekonomi",
       date: "1969-04-01", sources: ["https://en.wikipedia.org/wiki/New_Order_(Indonesia)"],
       who: ["Soeharto", "Widjojo Nitisastro"],
       context: "Setelah inflasi 1966 yang di atas 600 persen berhasil ditekan, Orde Baru mulai membangun secara terencana. Rancangannya disusun para ekonom UI yang dijuluki 'Mafia Berkeley', dipimpin Widjojo Nitisastro.",
@@ -4351,7 +4351,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Devaluasi rupiah 1983", region: "indonesia", field: "ekonomi",
+      title: "Devaluasi rupiah 1983", checked: true, region: "indonesia", field: "ekonomi",
       date: "1983-03-30", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
       context: "Harga minyak mulai turun dan neraca pembayaran memburuk. Pemerintah melemahkan rupiah agar ekspor nonmigas lebih bersaing.",
       facts: [
@@ -4363,7 +4363,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Paket Juni 1983 (Pakjun 83)", region: "indonesia", field: "ekonomi",
+      title: "Paket Juni 1983 (Pakjun 83)", checked: true, region: "indonesia", field: "ekonomi",
       date: "1983-06-01", sources: ["https://en.wikipedia.org/wiki/Economy_of_Indonesia"],
       context: "Bank-bank negara bergantung pada kredit likuiditas Bank Indonesia dengan bunga dan pagu yang diatur. Saat uang minyak menyusut, bank perlu menghimpun dana masyarakat sendiri.",
       facts: [
@@ -4375,7 +4375,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Indonesia swasembada beras", region: "indonesia", field: "ekonomi",
+      title: "Indonesia swasembada beras", checked: true, region: "indonesia", field: "ekonomi",
       date: "1984", sources: ["https://en.wikipedia.org/wiki/Agriculture_in_Indonesia"],
       who: ["Soeharto"],
       context: "Indonesia pernah menjadi importir beras terbesar dunia pada 1970-an. Uang minyak dipakai untuk irigasi, pupuk bersubsidi, bibit unggul, dan penyuluhan lewat program Bimas.",
@@ -4385,7 +4385,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Devaluasi rupiah 1986", region: "indonesia", field: "ekonomi",
+      title: "Devaluasi rupiah 1986", checked: true, region: "indonesia", field: "ekonomi",
       date: "1986-09-12", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
       context: "Harga minyak anjlok ke sekitar 10 dolar per barel, padahal minyak dan gas menyumbang sebagian besar ekspor dan penerimaan negara.",
       facts: [
@@ -4443,7 +4443,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tragedi Trisakti", region: "indonesia", field: "politik",
+      title: "Tragedi Trisakti", checked: true, region: "indonesia", field: "politik",
       date: "1998-05-12", sources: ["https://en.wikipedia.org/wiki/Trisakti_shootings"],
       context: "Harga-harga melonjak, termasuk BBM yang dinaikkan awal Mei 1998 sesuai program IMF. Mahasiswa di seluruh Indonesia berdemonstrasi menuntut Soeharto mundur.",
       facts: [
@@ -4456,7 +4456,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pemilu 1999", region: "indonesia", field: "politik",
+      title: "Pemilu 1999", checked: true, region: "indonesia", field: "politik",
       who: ["B. J. Habibie"],
       date: "1999-06-07", sources: ["https://en.wikipedia.org/wiki/1999_Indonesian_legislative_election"],
       context: "Pemilu bebas pertama sejak 1955, setelah pembatasan partai era Orde Baru dicabut.",
@@ -4479,7 +4479,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Otonomi daerah berlaku", region: "indonesia", field: "politik",
+      title: "Otonomi daerah berlaku", checked: true, region: "indonesia", field: "politik",
       date: "2001-01-01", sources: ["https://en.wikipedia.org/wiki/Regency_(Indonesia)"],
       context: "Setelah sentralisasi Orde Baru, daerah menuntut kewenangan lebih besar dan bagian lebih adil dari kekayaan alamnya.",
       facts: [
@@ -4525,7 +4525,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bom Bali", region: "indonesia", field: "politik",
+      title: "Bom Bali", checked: true, region: "indonesia", field: "politik",
       date: "2002-10-12", sources: ["https://en.wikipedia.org/wiki/2002_Bali_bombings"],
       context: "Jaringan Jemaah Islamiyah, yang terhubung dengan al-Qaeda, menyasar turis asing di kawasan hiburan Kuta.",
       facts: [
@@ -4534,7 +4534,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "KPK dibentuk", region: "indonesia", field: "politik",
+      title: "KPK dibentuk", checked: true, region: "indonesia", field: "politik",
       date: "2002-12-27", sources: ["https://en.wikipedia.org/wiki/Corruption_Eradication_Commission"],
       context: "Kejaksaan dan kepolisian dinilai gagal memberantas korupsi warisan Orde Baru. Lembaga baru dibentuk dengan kewenangan menyadap dan menuntut sendiri.",
       facts: [
@@ -4548,7 +4548,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "SBY dilantik, presiden pilihan langsung pertama", region: "indonesia", field: "politik",
+      title: "SBY dilantik, presiden pilihan langsung pertama", checked: true, region: "indonesia", field: "politik",
       date: "2004-10-20", sources: ["https://en.wikipedia.org/wiki/2004_Indonesian_presidential_election"],
       context: "Amandemen UUD memungkinkan rakyat memilih presiden secara langsung. Susilo Bambang Yudhoyono, mantan menteri koordinator politik dan keamanan, mengalahkan petahana Megawati.",
       facts: [
@@ -4561,7 +4561,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tsunami Aceh", region: "indonesia", field: "politik",
+      title: "Tsunami Aceh", checked: true, region: "indonesia", field: "politik",
       effects: [["Perjanjian damai Helsinki", "Tsunami menewaskan lebih dari 160 ribu orang di Aceh dan memaksa kedua pihak berunding."]],
       date: "2004-12-26", sources: ["https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami"],
       context: "Gempa bermagnitudo 9,1 di lepas pantai barat Sumatra memicu tsunami di seluruh Samudra Hindia.",
@@ -4641,7 +4641,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Larangan ekspor mineral mentah 2014", region: "indonesia", field: "ekonomi",
+      title: "Larangan ekspor mineral mentah 2014", checked: true, region: "indonesia", field: "ekonomi",
       date: "2014-01-12", sources: ["https://en.wikipedia.org/wiki/Mining_in_Indonesia"],
       context: "UU Minerba 2009 mewajibkan mineral diolah di dalam negeri dalam lima tahun. Saat tenggatnya tiba, banyak perusahaan belum membangun smelter.",
       facts: [
@@ -4654,7 +4654,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Jokowi dilantik menjadi presiden", region: "indonesia", field: "politik",
+      title: "Jokowi dilantik menjadi presiden", checked: true, region: "indonesia", field: "politik",
       who: ["Joko Widodo"],
       date: "2014-10-20", sources: ["https://en.wikipedia.org/wiki/Joko_Widodo"],
       context: "Mantan Wali Kota Solo dan Gubernur DKI ini menjadi presiden pertama yang bukan berasal dari elite militer atau partai lama. Ia mengalahkan Prabowo Subianto dalam Pemilu 2014.",
@@ -4692,7 +4692,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "UU Cipta Kerja disahkan", region: "indonesia", field: "politik",
+      title: "UU Cipta Kerja disahkan", checked: true, region: "indonesia", field: "politik",
       who: ["Joko Widodo"],
       date: "2020-10-05", sources: ["https://en.wikipedia.org/wiki/Omnibus_Law_on_Job_Creation"],
       context: "Pemerintah ingin menarik investasi dengan merombak puluhan undang-undang yang dianggap menghambat izin usaha dan aturan ketenagakerjaan.",
@@ -4702,7 +4702,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "UU Ibu Kota Negara disahkan", region: "indonesia", field: "politik",
+      title: "UU Ibu Kota Negara disahkan", checked: true, region: "indonesia", field: "politik",
       who: ["Joko Widodo"],
       date: "2022-01-18", sources: ["https://en.wikipedia.org/wiki/Nusantara_(city)"],
       context: "Jakarta tenggelam, macet, dan terlalu padat, sementara pembangunan terpusat di Jawa. Pemerintah Jokowi memutuskan memindahkan ibu kota ke Kalimantan Timur.",
@@ -4712,9 +4712,9 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Larangan ekspor minyak goreng dan CPO", region: "indonesia", field: "ekonomi",
+      title: "Larangan ekspor minyak goreng dan CPO", checked: true, region: "indonesia", field: "ekonomi",
       who: ["Joko Widodo"],
-      date: "2022-04-28", end: "2022-05-23", sources: ["https://en.wikipedia.org/wiki/Palm_oil_production_in_Indonesia", "https://www.thejakartapost.com/indonesia/2025/09/27/supreme-court-annuls-palm-oil-giants-corruption-acquittal.html"],
+      date: "2022-04-28", end: "2022-05-23", sources: ["https://en.wikipedia.org/wiki/Palm_oil_production_in_Indonesia", "https://www.thejakartapost.com/indonesia/2025/09/27/supreme-court-annuls-palm-oil-giants-corruption-acquittal.html", "https://www.hukumonline.com/berita/a/ini-perbedaan-putusan-ma-hukum-wilmar-cs-di-kasus-cpo-lt68d76d7260760", "https://www.cnbcindonesia.com/news/20251021083921-4-677749/wilmar-bayar-negara-rp11-t-2-produsen-ini-nyicil-wajib-serahkan-kebun"],
       context: "Harga minyak sawit dunia melonjak setelah perang Ukraina, dan minyak goreng langka di dalam negeri meski Indonesia produsen sawit terbesar dunia.",
       facts: [
         "Presiden Jokowi melarang ekspor CPO dan minyak goreng selama hampir sebulan.",
@@ -4757,7 +4757,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Prabowo dilantik menjadi presiden", region: "indonesia", field: "politik",
+      title: "Prabowo dilantik menjadi presiden", checked: true, region: "indonesia", field: "politik",
       date: "2024-10-20", sources: ["https://en.wikipedia.org/wiki/Prabowo_Subianto"],
       who: ["Prabowo Subianto"],
       context: "Setelah dua kali kalah dari Jokowi (2014, 2019), Prabowo menjadi menteri pertahanannya, lalu menang Pemilu 2024 berpasangan dengan Gibran Rakabuming Raka, putra Jokowi.",
@@ -4773,7 +4773,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Program Makan Bergizi Gratis dimulai", region: "indonesia", field: "ekonomi",
+      title: "Program Makan Bergizi Gratis dimulai", checked: true, region: "indonesia", field: "ekonomi",
       effects: [["Rupiah tembus Rp18.000", "Ekonom mengaitkan tekanan rupiah dengan beban belanja program besar seperti makan gratis, di samping guncangan harga energi."]],
       date: "2025-01-06", sources: ["https://en.wikipedia.org/wiki/Free_Nutritious_Meals"],
       who: ["Prabowo Subianto"],
@@ -4869,7 +4869,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perang Aceh", region: "indonesia", field: "perang",
+      title: "Perang Aceh", checked: true, region: "indonesia", field: "perang",
       date: "1873-03-26", end: "1904", sources: ["https://en.wikipedia.org/wiki/Aceh_War"],
       context: "Aceh adalah kesultanan merdeka yang kaya lada dan berdagang langsung dengan Penang dan Timur Tengah. Belanda menyerbu dengan alasan pembajakan, tapi perang berlangsung puluhan tahun dan menjadi perang kolonial termahal Belanda.",
       facts: [
@@ -4883,7 +4883,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Koeli Ordonnantie dan poenale sanctie", region: "indonesia", field: "ekonomi",
+      title: "Koeli Ordonnantie dan poenale sanctie", checked: true, region: "indonesia", field: "ekonomi",
       date: "1880", sources: ["https://en.wikipedia.org/wiki/Poenale_sanctie", "https://en.wikipedia.org/wiki/Deli_Company"],
       context: "Perkebunan tembakau Deli di Sumatra Timur butuh buruh dalam jumlah besar, didatangkan dari Tiongkok dan Jawa. Peraturan kuli 1880 mengikat mereka dengan kontrak, dan poenale sanctie membolehkan kuli yang kabur dihukum penjara atau kerja paksa.",
       facts: [
@@ -4896,7 +4896,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Agresi Militer Belanda I", region: "indonesia", field: "perang",
+      title: "Agresi Militer Belanda I", checked: true, region: "indonesia", field: "perang",
       date: "1947-07-21", end: "1947-08-05", sources: ["https://en.wikipedia.org/wiki/Operation_Product"],
       context: "Belanda menyebutnya 'aksi polisionil'. Sasarannya ekonomi: perkebunan, tambang, dan pelabuhan di Jawa dan Sumatra yang dikuasai Republik, karena Belanda yang hancur oleh Perang Dunia II butuh devisa dari ekspor Hindia.",
       facts: [
@@ -4909,7 +4909,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Agresi Militer Belanda II", region: "indonesia", field: "perang",
+      title: "Agresi Militer Belanda II", checked: true, region: "indonesia", field: "perang",
       date: "1948-12-19", end: "1949-01-05", sources: ["https://en.wikipedia.org/wiki/Operation_Kraai"],
       who: ["Sukarno", "Mohammad Hatta", "Soeharto", "Sjafruddin Prawiranegara"],
       context: "Belanda menyerbu Yogyakarta dan menawan Sukarno, Hatta, dan para menteri. Tapi tentara Republik terus bergerilya, dan serangan ini membuat Belanda dikecam dunia, terutama Amerika.",
@@ -4923,7 +4923,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pemberontakan PRRI/Permesta", region: "indonesia", field: "perang",
+      title: "Pemberontakan PRRI/Permesta", checked: true, region: "indonesia", field: "perang",
       date: "1958-02-15", end: "1961", sources: ["https://en.wikipedia.org/wiki/Revolutionary_Government_of_the_Republic_of_Indonesia", "https://en.wikipedia.org/wiki/Permesta"],
       who: ["Sumitro Djojohadikusumo", "Sjafruddin Prawiranegara"],
       context: "Daerah penghasil ekspor seperti Sumatra dan Sulawesi merasa devisanya disedot Jakarta lewat kurs resmi yang dipatok terlalu tinggi, sementara pembangunan menumpuk di Jawa. Para panglima daerah mulai menyelundupkan karet dan kopra, lalu memproklamasikan pemerintahan tandingan.",
@@ -4938,7 +4938,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Operasi Trikora", region: "indonesia", field: "perang",
+      title: "Operasi Trikora", checked: true, region: "indonesia", field: "perang",
       date: "1961-12-19", end: "1962-08-15", sources: ["https://en.wikipedia.org/wiki/Operation_Trikora"],
       who: ["Sukarno", "Soeharto"],
       context: "KMB menunda status Papua Barat, dan Belanda malah menyiapkannya merdeka sendiri. Sukarno mengumumkan Trikora di Yogyakarta dan membeli senjata besar-besaran dari Uni Soviet dengan utang, menjadikan Indonesia salah satu kekuatan militer terbesar di Asia.",
@@ -4967,7 +4967,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pepera di Papua", region: "indonesia", field: "politik",
+      title: "Pepera di Papua", checked: true, region: "indonesia", field: "politik",
       date: "1969-07-14", end: "1969-08-02", sources: ["https://en.wikipedia.org/wiki/Act_of_Free_Choice"],
       context: "Alih-alih satu orang satu suara, Indonesia memilih 1.025 wakil yang lalu bermusyawarah dan sepakat bergabung dengan Indonesia. Hasilnya diterima PBB, tapi sampai sekarang dikritik tidak bebas dan menjadi akar konflik Papua.",
       facts: [
@@ -4992,7 +4992,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "IGGI dibentuk", region: "indonesia", field: "ekonomi",
+      title: "IGGI dibentuk", checked: true, region: "indonesia", field: "ekonomi",
       date: "1967-02", sources: ["https://en.wikipedia.org/wiki/Inter-Governmental_Group_on_Indonesia"],
       who: ["Soeharto", "Widjojo Nitisastro"],
       context: "Orde Baru mewarisi utang dan hiperinflasi. Negara-negara Barat dan Jepang membentuk konsorsium donor yang dipimpin Belanda; tiap tahun IGGI menyepakati pinjaman lunak untuk anggaran pembangunan, dan utang lama era Sukarno dijadwal ulang.",
@@ -5007,7 +5007,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Soeharto membubarkan IGGI", region: "indonesia", field: "ekonomi",
+      title: "Soeharto membubarkan IGGI", checked: true, region: "indonesia", field: "ekonomi",
       date: "1992-03-25", sources: ["https://en.wikipedia.org/wiki/Inter-Governmental_Group_on_Indonesia", "https://en.wikipedia.org/wiki/Consultative_Group_on_Indonesia"],
       who: ["Soeharto"],
       context: "Setelah pembantaian Santa Cruz di Dili (November 1991), Belanda sebagai ketua IGGI mengaitkan bantuan dengan hak asasi manusia. Soeharto menolak bantuan Belanda dan membubarkan IGGI; Bank Dunia lalu memimpin forum pengganti, CGI.",
@@ -5018,7 +5018,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Operasi Seroja (invasi Timor Timur)", region: "indonesia", field: "perang",
+      title: "Operasi Seroja (invasi Timor Timur)", checked: true, region: "indonesia", field: "perang",
       date: "1975-12-07", sources: ["https://en.wikipedia.org/wiki/Indonesian_invasion_of_East_Timor", "https://en.wikipedia.org/wiki/Santa_Cruz_massacre"],
       who: ["Soeharto"],
       context: "Portugal meninggalkan Timor Timur setelah Revolusi Anyelir 1974, dan Fretilin yang berhaluan kiri memproklamasikan kemerdekaan. Indonesia menyerbu sembilan hari kemudian dan menjadikannya provinsi ke-27 pada 1976.",
@@ -5033,7 +5033,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Referendum Timor Timur", region: "indonesia", field: "politik",
+      title: "Referendum Timor Timur", checked: true, region: "indonesia", field: "politik",
       date: "1999-08-30", sources: ["https://en.wikipedia.org/wiki/1999_East_Timorese_independence_referendum"],
       who: ["B. J. Habibie"],
       context: "Di tengah krisis dan tekanan dunia, Presiden Habibie menawarkan dua pilihan: otonomi khusus atau merdeka. Sebanyak 78,5 persen pemilih memilih merdeka, disusul kekerasan milisi pro-integrasi yang membakar Dili.",
@@ -5044,7 +5044,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Gas Arun ditemukan", region: "indonesia", field: "ekonomi",
+      title: "Gas Arun ditemukan", checked: true, region: "indonesia", field: "ekonomi",
       date: "1971-11", note: "akhir 1971", sources: ["https://en.wikipedia.org/wiki/Arun_gas_field"],
       context: "Mobil Oil menemukan ladang gas raksasa di Aceh Utara. Kilang LNG Arun di Lhokseumawe mulai mengekspor ke Jepang tahun 1978 dan menjadikan Indonesia salah satu pengekspor LNG terbesar dunia, tapi sebagian besar hasilnya mengalir ke Jakarta.",
       facts: [
@@ -5057,7 +5057,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "GAM dideklarasikan", region: "indonesia", field: "perang",
+      title: "GAM dideklarasikan", checked: true, region: "indonesia", field: "perang",
       date: "1976-12-04", sources: ["https://en.wikipedia.org/wiki/Free_Aceh_Movement", "https://en.wikipedia.org/wiki/Hasan_Tiro"],
       context: "Hasan di Tiro, keturunan pahlawan Perang Aceh yang lama tinggal di Amerika, memproklamasikan Aceh merdeka di perbukitan Pidie. Konflik bersenjata dengan TNI berlangsung hampir 30 tahun.",
       facts: [
@@ -5070,7 +5070,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Perjanjian damai Helsinki", region: "indonesia", field: "politik",
+      title: "Perjanjian damai Helsinki", checked: true, region: "indonesia", field: "politik",
       date: "2005-08-15", sources: ["https://en.wikipedia.org/wiki/Insurgency_in_Aceh"],
       context: "Tsunami menghancurkan Aceh dan membuka provinsi itu bagi dunia. Dengan mediasi mantan presiden Finlandia Martti Ahtisaari, GAM menyerahkan senjata dan melepas tuntutan merdeka; pemerintah menarik pasukan non-organik dan memberi Aceh otonomi khusus.",
       facts: [
@@ -5106,7 +5106,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Gebrakan Sumarlin: uang ketat 1991", region: "indonesia", field: "ekonomi",
+      title: "Gebrakan Sumarlin: uang ketat 1991", checked: true, region: "indonesia", field: "ekonomi",
       date: "1991-03", sources: ["https://en.wikipedia.org/wiki/J._B._Sumarlin", "https://news.ddtc.co.id/deregulasi-ini-untuk-menstimulus-ekonomi-18831"],
       context: "Setelah Pakto 88, kredit tumbuh terlalu cepat dan ekonomi kepanasan; inflasi naik dan dolar mulai dilarikan ke luar negeri. Menteri Keuangan J.B. Sumarlin memerintahkan BUMN memindahkan deposito triliunan rupiah dari bank ke Sertifikat Bank Indonesia, sehingga uang di perbankan tiba-tiba kering.",
       facts: [
@@ -5119,7 +5119,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bank Indonesia mengucurkan BLBI", region: "indonesia", field: "ekonomi",
+      title: "Bank Indonesia mengucurkan BLBI", checked: true, region: "indonesia", field: "ekonomi",
       date: "1997-12", end: "1999", sources: ["https://en.wikipedia.org/wiki/Indonesian_Bank_Restructuring_Agency", "https://www.hukumonline.com/berita/a/bpk-serahkan-audit-blbi-kepada-kejaksaan-agung-hol302/"],
       context: "Setelah 16 bank ditutup tanpa jaminan simpanan, nasabah menyerbu bank-bank lain. Agar sistem tidak runtuh, Bank Indonesia menyuntikkan pinjaman likuiditas ke puluhan bank. Banyak pemilik bank memakai dana itu untuk membayar utang grupnya sendiri atau membeli dolar.",
       facts: [
@@ -5134,7 +5134,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Obligasi rekap perbankan diterbitkan", region: "indonesia", field: "ekonomi",
+      title: "Obligasi rekap perbankan diterbitkan", checked: true, region: "indonesia", field: "ekonomi",
       date: "1999", sources: ["https://en.wikipedia.org/wiki/1997_Asian_financial_crisis", "https://kabar24.bisnis.com/read/20210830/16/1435547/beban-menggunung-skandal-blbi-bebani-negara-hingga-2033"],
       context: "Modal bank-bank besar habis dimakan kredit macet. Pemerintah menyuntik bank dengan obligasi negara senilai sekitar Rp430 triliun; bunganya dibayar APBN selama bertahun-tahun, bahkan setelah bank-bank itu dijual ke swasta.",
       facts: [
@@ -5157,7 +5157,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Insentif PPN mobil listrik", region: "indonesia", field: "ekonomi",
+      title: "Insentif PPN mobil listrik", checked: true, region: "indonesia", field: "ekonomi",
       date: "2023-04-01", sources: ["https://fiskal.kemenkeu.go.id/publikasi/siaran-pers-detil/478"],
       who: ["Joko Widodo"],
       context: "Supaya nikel yang ditahan di dalam negeri berakhir di baterai dan mobil buatan Indonesia, pemerintah memberi potongan pajak bagi mobil listrik yang komponen lokalnya cukup tinggi.",
@@ -5182,7 +5182,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "UU Minerba 2009", region: "indonesia", field: "ekonomi",
+      title: "UU Minerba 2009", checked: true, region: "indonesia", field: "ekonomi",
       date: "2009-01-12", sources: ["https://en.wikipedia.org/wiki/Mining_in_Indonesia"],
       context: "Undang-undang pertambangan baru mengganti sistem kontrak karya era 1967 dengan izin usaha pertambangan, dan mewajibkan mineral diolah serta dimurnikan di dalam negeri paling lambat lima tahun.",
       facts: [
@@ -5195,7 +5195,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Mandatori biodiesel B30", region: "indonesia", field: "ekonomi",
+      title: "Mandatori biodiesel B30", checked: true, region: "indonesia", field: "ekonomi",
       date: "2019-12-23", sources: ["https://en.tempo.co/read/1286895/jokowi-launches-30-biodiesel-program"],
       who: ["Joko Widodo"],
       context: "Solar dicampur 30 persen bahan bakar dari minyak sawit. Tujuannya menghemat impor solar dan menyerap CPO yang ekspornya dihambat Eropa. Selisih harga biodiesel ditutup dana pungutan ekspor sawit yang dikelola BPDPKS.",
@@ -5224,7 +5224,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "UU P2SK disahkan", region: "indonesia", field: "ekonomi",
+      title: "UU P2SK disahkan", checked: true, region: "indonesia", field: "ekonomi",
       effects: [["Bank emas Pegadaian dan BSI diresmikan", "UU ini membuka izin kegiatan usaha bulion."]],
       date: "2023-01-12", sources: ["https://en.wikipedia.org/wiki/Financial_Services_Authority_(Indonesia)"],
       context: "UU omnibus sektor keuangan yang mengubah belasan undang-undang sekaligus, menjawab rentetan kasus asuransi, koperasi simpan pinjam, dan investasi bodong.",
@@ -5294,13 +5294,13 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Harga BBM naik 2005 dan BLT", region: "indonesia", field: "ekonomi",
+      title: "Harga BBM naik 2005 dan BLT", checked: true, region: "indonesia", field: "ekonomi",
       date: "2005-10-01", sources: ["https://finance.detik.com/berita-ekonomi-bisnis/d-439824/harga-bbm-dinaikkan-jelang-puasa"],
       context: "Untuk kedua kalinya dalam setahun, pemerintah SBY menaikkan harga BBM karena subsidinya menghabiskan anggaran. Untuk meredam dampaknya, keluarga miskin diberi Bantuan Langsung Tunai, pola yang kemudian dipakai setiap kali harga BBM naik.",
       facts: [
-        "Kenaikan sebelumnya terjadi 1 Maret 2005; kali ini harga naik hingga sekitar dua kali lipat.",
-        "BLT Rp100 ribu per bulan untuk keluarga berpenghasilan di bawah Rp700 ribu.",
-        "Konsumsi BBM turun sekitar 27 persen setelah kenaikan."
+        "Kenaikan sebelumnya terjadi 1 Maret 2005; kali ini bensin premium naik dari Rp2.400 ke Rp4.500 per liter dan minyak tanah dari Rp700 ke Rp2.000.",
+        "BLT Rp100 ribu per bulan, dibayar per tiga bulan, untuk sekitar 15,5 juta rumah tangga miskin.",
+        "Inflasi 2005 melonjak menjadi sekitar 17 persen."
       ],
       effects: [
         ["Harga BBM subsidi naik 2022", "Resep yang sama, harga naik plus bantuan tunai, dipakai lagi tujuh belas tahun kemudian."]
@@ -5361,7 +5361,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Marco Polo singgah di Sumatra", region: "indonesia", field: "ekonomi",
+      title: "Marco Polo singgah di Sumatra", checked: true, region: "indonesia", field: "ekonomi",
       date: "1292", sources: ["https://en.wikipedia.org/wiki/Marco_Polo"],
       context: "Dalam perjalanan pulang mengantar seorang putri Mongol ke Persia, armada Marco Polo tertahan sekitar lima bulan di Sumatra menunggu angin muson. Catatannya termasuk kesaksian Eropa tertua tentang Nusantara dan rempah-rempahnya.",
       facts: [
@@ -5481,7 +5481,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Duit tembaga VOC beredar di Hindia", region: "indonesia", field: "ekonomi",
+      title: "Duit tembaga VOC beredar di Hindia", checked: true, region: "indonesia", field: "ekonomi",
       date: "1726", sources: ["https://en.wikipedia.org/wiki/Duit", "https://en.wikipedia.org/wiki/Dutch_East_India_Company_coinage"],
       context: "VOC kekurangan uang receh untuk transaksi sehari-hari di Jawa. Mereka mendatangkan jutaan koin tembaga duit bercap VOC dari Belanda, yang di Hindia dihargai dua kali lipat dibanding di negeri asalnya. Kata 'duit' pun masuk ke bahasa Melayu sebagai sebutan untuk uang.",
       facts: [
@@ -5588,7 +5588,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Javasche Bank didirikan", region: "indonesia", field: "ekonomi",
+      title: "Javasche Bank didirikan", checked: true, region: "indonesia", field: "ekonomi",
       date: "1828-01-24", sources: ["https://en.wikipedia.org/wiki/Bank_of_Java", "https://www.bi.go.id/en/tentang-bi/sejarah-bi/default.aspx"],
       context: "Keuangan Hindia kacau setelah VOC bangkrut dan masa pendudukan Inggris. Pemerintah kolonial mendirikan De Javasche Bank di Batavia sebagai bank sirkulasi yang menerbitkan uang kertas gulden Hindia dan memberi kredit dagang.",
       facts: [
@@ -5667,7 +5667,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Belanda dan Hindia beralih ke standar emas", region: "indonesia", field: "ekonomi",
+      title: "Belanda dan Hindia beralih ke standar emas", checked: true, region: "indonesia", field: "ekonomi",
       date: "1875", sources: ["https://en.wikipedia.org/wiki/Netherlands_Indies_guilder", "https://en.wikipedia.org/wiki/Gold_standard"],
       context: "Gulden Belanda dipatok ke emas lewat undang-undang koin 1875, dan Hindia Belanda menyusul pada 1877. Sejak itu gulden Hindia ikut naik-turun bersama sistem emas dunia, termasuk saat Great Depression.",
       facts: [
@@ -5744,13 +5744,13 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Cikal bakal BRI berdiri di Purwokerto", region: "indonesia", field: "ekonomi",
+      title: "Cikal bakal BRI berdiri di Purwokerto", checked: true, region: "indonesia", field: "ekonomi",
       date: "1895-12-16", sources: ["https://en.wikipedia.org/wiki/Bank_Rakyat_Indonesia", "https://www.cnnindonesia.com/ekonomi/20251215132927-625-1306907/130-tahun-bri-mengenang-warisan-visioner-raden-bei-aria-wirjaatmadja"],
       context: "Patih Purwokerto, Raden Bei Aria Wirjaatmadja, melihat pegawai dan warga pribumi terjerat rentenir. Ia mendirikan bank simpan pinjam, awalnya memakai uang kas masjid, yang menjadi cikal bakal BRI.",
       facts: [
         "Nama awalnya De Poerwokertosche Hulp- en Spaarbank der Inlandsche Hoofden.",
         "Pejabat Belanda De Wolff van Westerrode memperluasnya menjadi bank kredit untuk petani.",
-        "Tahun 1946 diubah menjadi Bank Rakyat Indonesia, bank pertama milik pemerintah RI."
+        "Tahun 1946 resmi menjadi Bank Rakyat Indonesia lewat PP No. 1 Tahun 1946."
       ],
       effects: [
         ["Politik Etis", "Model kredit rakyat dari Purwokerto diperluas pemerintah kolonial menjadi jaringan bank desa dan lumbung di era Politik Etis."]
@@ -5796,7 +5796,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Belanda keluar dari standar emas", region: "indonesia", field: "ekonomi",
+      title: "Belanda keluar dari standar emas", checked: true, region: "indonesia", field: "ekonomi",
       date: "1936-09-27", sources: ["https://en.wikipedia.org/wiki/Gold_bloc"],
       context: "Belanda di bawah Perdana Menteri Hendrikus Colijn bertahan di emas paling lama demi 'gulden yang sehat'. Akibatnya ekspor Belanda dan Hindia kalah bersaing dan pengangguran tinggi. Setelah Prancis mendevaluasi franc, Belanda akhirnya melepas emas pada malam 26–27 September 1936.",
       facts: [
@@ -5806,7 +5806,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Uang pendudukan Jepang beredar", region: "indonesia", field: "ekonomi",
+      title: "Uang pendudukan Jepang beredar", checked: true, region: "indonesia", field: "ekonomi",
       date: "1942-03-08", note: "Mulai diedarkan sejak awal pendudukan, Maret 1942", sources: ["https://en.wikipedia.org/wiki/Japanese_government–issued_currency_in_the_Dutch_East_Indies", "https://en.wikipedia.org/wiki/Japanese_invasion_money"],
       context: "Setelah menduduki Hindia, Jepang menerbitkan uang kertas 'gulden', lalu 'roepiah' (1944), untuk membiayai perang dan membeli hasil bumi. Uang dicetak tanpa batas sementara beras dan barang disita untuk perang, sehingga harga melonjak dan banyak rakyat kelaparan.",
       facts: [
@@ -5820,7 +5820,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "BNI didirikan sebagai bank sentral Republik", region: "indonesia", field: "ekonomi",
+      title: "BNI didirikan sebagai bank sentral Republik", checked: true, region: "indonesia", field: "ekonomi",
       date: "1946-07-05", sources: ["https://en.wikipedia.org/wiki/Bank_Negara_Indonesia", "https://bni.co.id/en-us/company/about-bni/history"],
       context: "Republik yang baru merdeka belum punya bank, sementara De Javasche Bank kembali ke tangan Belanda. Margono Djojohadikusumo, ayah Sumitro dan kakek Prabowo, mendirikan Bank Negara Indonesia yang dirancang menjadi bank sentral dan bertugas mengedarkan ORI.",
       facts: [
@@ -5834,7 +5834,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Nasionalisasi De Javasche Bank", region: "indonesia", field: "ekonomi",
+      title: "Nasionalisasi De Javasche Bank", checked: true, region: "indonesia", field: "ekonomi",
       date: "1951", note: "Panitia nasionalisasi dibentuk 2 Juli 1951", sources: ["https://www.bi.go.id/id/publikasi/ruang-media/cerita-bi/Pages/Indonesia-Beli-Saham-DJB.aspx", "https://en.wikipedia.org/wiki/Bank_of_Java"],
       context: "Lewat KMB, De Javasche Bank yang sahamnya dimiliki orang Belanda tetap menjadi bank sentral Indonesia. Kabinet Sukiman membentuk panitia nasionalisasi dan membeli hampir seluruh sahamnya; Sjafruddin Prawiranegara menjadi presiden DJB pertama dari Indonesia.",
       facts: [
@@ -5913,7 +5913,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bank Mandiri didirikan", region: "indonesia", field: "ekonomi",
+      title: "Bank Mandiri didirikan", checked: true, region: "indonesia", field: "ekonomi",
       date: "1998-10-02", sources: ["https://en.wikipedia.org/wiki/Bank_Mandiri", "https://katadata.co.id/amp/ekonopedia/sejarah-ekonomi/6161924f73857/bank-mandiri-lahir-dari-krisis-1998-dibidani-soeharto-habibie"],
       context: "Empat bank BUMN, yaitu Bank Bumi Daya, Bank Dagang Negara, Bank Exim, dan Bapindo, bangkrut dimakan kredit macet, banyak di antaranya ke grup yang dekat dengan kekuasaan. Pemerintah menggabungkan keempatnya menjadi Bank Mandiri dan menambal modalnya dengan obligasi negara.",
       facts: [
@@ -5937,7 +5937,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "QRIS diluncurkan", region: "indonesia", field: "ekonomi",
+      title: "QRIS diluncurkan", checked: true, region: "indonesia", field: "ekonomi",
       date: "2019-08-17", sources: ["https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/SP_216219.aspx", "https://en.wikipedia.org/wiki/QRIS"],
       context: "Pembayaran digital terpecah-pecah: tiap dompet digital dan bank punya kode QR sendiri. Bank Indonesia menyatukannya dalam satu standar, sehingga satu kode di warung bisa dibayar dari aplikasi apa pun.",
       facts: [
@@ -5991,7 +5991,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bank emas Pegadaian dan BSI diresmikan", region: "indonesia", field: "ekonomi",
+      title: "Bank emas Pegadaian dan BSI diresmikan", checked: true, region: "indonesia", field: "ekonomi",
       date: "2025-02-26", sources: ["https://www.thejakartapost.com/business/2025/02/26/prabowo-inaugurates-indonesias-first-bullion-bank.html"],
       who: ["Prabowo Subianto"],
       context: "Indonesia menambang banyak emas, tapi sebagian besar disimpan dan diperdagangkan di luar negeri, terutama Singapura. Prabowo meresmikan layanan bank emas Pegadaian dan BSI: masyarakat dan perusahaan bisa menabung, menitipkan, dan meminjam dalam emas di dalam negeri.",
@@ -6012,7 +6012,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Demo Agustus 2025", region: "indonesia", field: "politik",
+      title: "Demo Agustus 2025", checked: true, region: "indonesia", field: "politik",
       date: "2025-08-25", end: "2025-09-01", sources: ["https://www.detik.com/jabar/berita/d-8088075/lini-masa-demo-agustus-2025-dari-joget-dpr-hingga-rumah-sahroni-dijarah", "https://kabar24.bisnis.com/read/20250910/15/1910010/menagih-janji-prabowo-dan-dpr-penuhi-178-tuntutan-rakyat-bakal-dikabulkan"],
       context: "Kemarahan atas tunjangan perumahan anggota DPR sekitar Rp50 juta per bulan, di tengah PHK dan kenaikan pajak bumi di sejumlah daerah, meledak menjadi demonstrasi besar. Pengemudi ojek daring Affan Kurniawan tewas dilindas kendaraan taktis polisi pada 28 Agustus, dan kerusuhan menyebar ke banyak kota.",
       facts: [
@@ -6025,7 +6025,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Purbaya menggantikan Sri Mulyani", region: "indonesia", field: "politik",
+      title: "Purbaya menggantikan Sri Mulyani", checked: true, region: "indonesia", field: "politik",
       date: "2025-09-08", sources: ["https://en.wikipedia.org/wiki/Purbaya_Yudhi_Sadewa", "https://en.wikipedia.org/wiki/Sri_Mulyani"],
       who: ["Prabowo Subianto"],
       context: "Sri Mulyani, menteri keuangan di era SBY, Jokowi, dan Prabowo, dicopot setelah demo Agustus. Penggantinya, ekonom Purbaya Yudhi Sadewa yang sebelumnya memimpin LPS, menjanjikan pertumbuhan lebih cepat lewat belanja dan likuiditas.",
@@ -6039,7 +6039,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Penempatan dana Rp200 triliun di bank Himbara", region: "indonesia", field: "ekonomi",
+      title: "Penempatan dana Rp200 triliun di bank Himbara", checked: true, region: "indonesia", field: "ekonomi",
       date: "2025-09-12", sources: ["https://finance.detik.com/moneter/d-8113222/purbaya-guyur-bank-rp-200-t-tak-ada-perang-bunga", "https://ekonomi.bisnis.com/read/20250917/9/1912288/penempatan-dana-negara-ke-himbara-kebijakan-baru-rasa-lama"],
       context: "Purbaya menilai uang negara terlalu banyak mengendap di Bank Indonesia sementara kredit seret. Rp200 triliun dari Saldo Anggaran Lebih dipindahkan ke lima bank BUMN dengan harapan disalurkan sebagai kredit ke sektor riil.",
       facts: [
@@ -6161,11 +6161,11 @@ window.TIMELINE = {
         "Pedagang Muslim membawa kebiasaan koin dinar dan dirham ke pelabuhan Nusantara."
       ],
       effects: [
-        ["Dirham emas Samudra Pasai", "Kesultanan Islam pertama di Nusantara mencetak dirham emasnya sendiri mengikuti tradisi uang dunia Islam."]
+        ["Dirham emas Samudra Pasai", "Salah satu kesultanan Islam pertama di Nusantara mencetak dirham emasnya sendiri mengikuti tradisi uang dunia Islam."]
       ]
     },
     {
-      title: "Koin emas dan perak Mataram Kuno", region: "indonesia", field: "ekonomi",
+      title: "Koin emas dan perak Mataram Kuno", checked: true, region: "indonesia", field: "ekonomi",
       date: "850", note: "sekitar abad ke-9", sources: ["https://en.wikipedia.org/wiki/History_of_the_Indonesian_rupiah", "https://en.wikipedia.org/wiki/Sailendra_dynasty"],
       context: "Koin pertama di Nusantara muncul di Jawa pada masa Wangsa Syailendra. Keping emas dan perak kecil bernama masa, tahil, dan kupang dicap huruf 'ma' atau gambar bunga cendana. Prasasti zaman itu mencatat pajak dan denda dalam satuan masa.",
       facts: [
@@ -6218,7 +6218,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Kepeng Tiongkok jadi uang Jawa", region: "indonesia", field: "ekonomi",
+      title: "Kepeng Tiongkok jadi uang Jawa", checked: true, region: "indonesia", field: "ekonomi",
       date: "1300", note: "sekitar abad ke-13 sampai ke-15", sources: ["https://en.wikipedia.org/wiki/Chinese_cash_(currency_unit)", "https://en.wikipedia.org/wiki/Majapahit"],
       context: "Pada masa Singasari dan Majapahit, koin tembaga Tiongkok yang disebut kepeng atau picis didatangkan dalam jumlah sangat besar dan menjadi uang sehari-hari di Jawa. Uang negara lain dipakai karena jumlahnya banyak dan dipercaya.",
       facts: [
@@ -6231,9 +6231,9 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Dirham emas Samudra Pasai", region: "indonesia", field: "ekonomi",
+      title: "Dirham emas Samudra Pasai", checked: true, region: "indonesia", field: "ekonomi",
       date: "1300", note: "masa Sultan Muhammad Malik az-Zahir (1297–1326)", sources: ["https://en.wikipedia.org/wiki/Samudera_Pasai_Sultanate"],
-      context: "Samudra Pasai di pesisir utara Aceh, kesultanan Islam pertama di Nusantara, mencetak koin emas kecil bernama dirham (deureuham). Koin bertuliskan nama sultan dalam huruf Arab ini dipakai pedagang di Selat Malaka yang sibuk.",
+      context: "Samudra Pasai di pesisir utara Aceh, salah satu kesultanan Islam pertama di Nusantara, mencetak koin emas kecil bernama dirham (deureuham). Koin bertuliskan nama sultan dalam huruf Arab ini dipakai pedagang di Selat Malaka yang sibuk.",
       facts: [
         "Pasai ramai karena lada dan letaknya di jalur pelayaran India–Tiongkok.",
         "Ibnu Batutah singgah di Pasai pada 1345 dan mencatat sultannya.",
@@ -6489,7 +6489,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Uang NICA beredar di Jawa", region: "indonesia", field: "ekonomi",
+      title: "Uang NICA beredar di Jawa", checked: true, region: "indonesia", field: "ekonomi",
       date: "1946-03-06", sources: ["https://en.wikipedia.org/wiki/History_of_the_Indonesian_rupiah", "https://en.wikipedia.org/wiki/Netherlands_Indies_Civil_Administration"],
       context: "Setelah Jepang kalah, Sekutu dan Belanda membawa uang NICA (gulden bertanggal 1943) ke wilayah yang mereka kuasai. Sukarno menyatakan uang NICA tidak sah sejak 2 Oktober 1945. Uang menjadi senjata: memakai uang NICA berarti mengakui kekuasaan Belanda.",
       facts: [
@@ -6502,7 +6502,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "ORIDA, uang daerah Republik", region: "indonesia", field: "politik",
+      title: "ORIDA, uang daerah Republik", checked: true, region: "indonesia", field: "politik",
       date: "1947-08-26", sources: ["https://en.wikipedia.org/wiki/History_of_the_Indonesian_rupiah"],
       context: "Blokade Belanda memutus hubungan antardaerah, sehingga ORI dari Yogyakarta sulit sampai ke Sumatra dan daerah lain. Pemerintah mengizinkan daerah mencetak uang sendiri, disebut ORIDA (Oeang Republik Indonesia Daerah), untuk menggantikan uang Jepang dan menolak uang NICA.",
       facts: [
@@ -6556,7 +6556,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Rupiah khusus Riau dan Irian Barat", region: "indonesia", field: "ekonomi",
+      title: "Rupiah khusus Riau dan Irian Barat", checked: true, region: "indonesia", field: "ekonomi",
       date: "1963-10-15", sources: ["https://en.wikipedia.org/wiki/Riau_rupiah", "https://en.wikipedia.org/wiki/West_Irian_rupiah"],
       context: "Kepulauan Riau secara ekonomi lebih dekat ke Singapura dan memakai dolar Malaya. Di tengah Konfrontasi, Indonesia menggantinya dengan rupiah Riau. Irian Barat yang baru diserahkan Belanda juga diberi rupiah sendiri menggantikan gulden Belanda.",
       facts: [
@@ -6593,7 +6593,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Devaluasi rupiah 1971", region: "indonesia", field: "ekonomi",
+      title: "Devaluasi rupiah 1971", checked: true, region: "indonesia", field: "ekonomi",
       date: "1971-08-23", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
       context: "Delapan hari setelah Nixon memutus dolar dari emas, Indonesia menurunkan nilai rupiah dari Rp378 menjadi Rp415 per dolar. Kurs itu dipertahankan tujuh tahun.",
       facts: [
@@ -6647,7 +6647,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Soeharto melirik currency board", region: "indonesia", field: "politik",
+      title: "Soeharto melirik currency board", checked: true, region: "indonesia", field: "politik",
       date: "1998-02-10", note: "Februari 1998", sources: ["https://en.wikipedia.org/wiki/Steve_Hanke", "https://en.wikipedia.org/wiki/Currency_board"],
       who: ["Soeharto"],
       context: "Saat rupiah sudah di atas Rp10.000 per dolar, Soeharto mengundang ekonom Amerika Steve Hanke dan mempertimbangkan currency board yang mematok rupiah di kisaran Rp5.000-an. IMF, Amerika, dan negara donor menentang keras dan mengancam menahan bantuan.",
@@ -6661,7 +6661,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pecahan Rp100.000 pertama diterbitkan", region: "indonesia", field: "ekonomi",
+      title: "Pecahan Rp100.000 pertama diterbitkan", checked: true, region: "indonesia", field: "ekonomi",
       date: "1999", sources: ["https://en.wikipedia.org/wiki/Banknotes_of_the_Indonesian_rupiah"],
       context: "Inflasi 1998 mencapai 77,6 persen, sehingga harga barang naik berlipat dan pecahan terbesar Rp50.000 tak lagi cukup. Bank Indonesia menerbitkan uang Rp100.000 bergambar Sukarno dan Hatta, pertama kali dari bahan plastik (polimer) untuk peredaran umum.",
       facts: [
@@ -6710,7 +6710,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "UU Mata Uang 2011", region: "indonesia", field: "politik",
+      title: "UU Mata Uang 2011", checked: true, region: "indonesia", field: "politik",
       date: "2011-06-28", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
       context: "Banyak transaksi di dalam negeri, seperti sewa kantor, tarif pelabuhan, dan hotel, memakai dolar. UU Mata Uang mewajibkan rupiah untuk transaksi di wilayah Indonesia, dengan sejumlah pengecualian seperti perdagangan internasional. Bank Indonesia mempertegasnya pada 2015.",
       facts: [
@@ -6784,7 +6784,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Indonesia memulai transaksi mata uang lokal", region: "indonesia", field: "ekonomi",
+      title: "Indonesia memulai transaksi mata uang lokal", checked: true, region: "indonesia", field: "ekonomi",
       date: "2018-01-02", sources: ["https://www.bi.go.id/id/fungsi-utama/moneter/local-currency-transaction/default.aspx"],
       context: "Bank Indonesia bersama bank sentral Thailand dan Malaysia memungkinkan perdagangan dibayar langsung dalam rupiah, baht, atau ringgit tanpa lewat dolar. Kerja sama ini kemudian diperluas ke Jepang, Tiongkok, dan Korea Selatan.",
       facts: [
@@ -6914,7 +6914,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Proyek Garuda: rupiah digital", region: "indonesia", field: "ekonomi",
+      title: "Proyek Garuda: rupiah digital", checked: true, region: "indonesia", field: "ekonomi",
       date: "2022-11-30", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah"],
       context: "Bank Indonesia menerbitkan buku putih Proyek Garuda tentang rupiah digital, uang digital yang diterbitkan langsung oleh bank sentral. Rencananya dimulai untuk transaksi antarbank, baru kemudian untuk masyarakat umum.",
       facts: [
@@ -6944,7 +6944,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Redenominasi rupiah masuk rencana pemerintah", region: "indonesia", field: "politik",
+      title: "Redenominasi rupiah masuk rencana pemerintah", checked: true, region: "indonesia", field: "politik",
       date: "2025-11-10", note: "November 2025", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah", "https://en.tempo.co/read/2064420/why-the-rupiah-redenomination-proposal-is-being-pushed-by-bank-indonesia"],
       context: "RUU redenominasi, yang akan mencoret tiga nol dari rupiah tanpa mengurangi daya beli, masuk Program Legislasi Nasional 2025–2029. Rencana strategis Kementerian Keuangan menargetkan undang-undangnya rampung pada 2027.",
       facts: [
@@ -6954,25 +6954,24 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Rupiah tembus Rp18.000", region: "indonesia", field: "ekonomi",
-      date: "2026-06-04", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah", "https://www.aljazeera.com/economy/2026/6/4/indonesias-rupiah-falls-to-record-low-against-us-dollar", "https://www.malaymail.com/amp/news/money/2026/06/04/indonesian-rupiah-falls-to-record-low-above-18000-per-us-dollar-as-investors-fret-over-economy-and-central-bank-oversight/222489"],
+      title: "Rupiah tembus Rp18.000", checked: true, region: "indonesia", field: "ekonomi",
+      date: "2026-06-04", sources: ["https://en.wikipedia.org/wiki/Indonesian_rupiah", "https://www.aljazeera.com/economy/2026/6/4/indonesias-rupiah-falls-to-record-low-against-us-dollar", "https://www.malaymail.com/amp/news/money/2026/06/04/indonesian-rupiah-falls-to-record-low-above-18000-per-us-dollar-as-investors-fret-over-economy-and-central-bank-oversight/222489", "https://ekonomi.republika.co.id/berita/tg35xl423/rupiah-tembus-rp-18-000-per-dolar-as-terlemah-sepanjang-sejarah", "https://finansial.bisnis.com/read/20260605/11/1978586/utak-atik-mandat-bank-indonesia-yang-kian-diperluas-dari-amanat-reformasi", "https://www.cnnindonesia.com/ekonomi/20260618143411-78-1370442/bi-rate-naik-25-bps-lagi-jadi-575-persen-per-18-juni"],
       context: "Setelah melewati Rp17.000 pada April, rupiah menembus Rp18.000 per dolar, rekor terlemah sepanjang sejarah. Pemicunya lonjakan harga energi akibat perang di Timur Tengah yang melibatkan Iran, surplus dagang yang menyusut, kekhawatiran soal belanja negara, dan pada hari yang sama DPR mengesahkan revisi undang-undang yang memperluas pengawasan DPR atas Bank Indonesia.",
       facts: [
-        "Surplus dagang April 2026 tinggal sekitar 89 juta dolar, dari 3,3 miliar dolar sebulan sebelumnya.",
-        "Bank Indonesia menaikkan bunga beberapa kali (Mei, rapat mendadak 9 Juni, dan 18 Juni) sampai 5,75 persen, serta membatasi pembelian dolar tunai tanpa keperluan jelas 25 ribu dolar per bulan.",
-        "Cadangan devisa turun sekitar 12 miliar dolar dari awal 2026 sampai awal Juni."
+        "Bank Indonesia menaikkan bunga tiga kali dalam sebulan (Mei, rapat tambahan 9 Juni, dan 18 Juni) sampai 5,75 persen.",
+        "Sejak 2 Juni 2026, pembelian dolar tunai tanpa keperluan jelas dibatasi 25 ribu dolar per orang per bulan."
       ],
       effects: [
         ["Perry Warjiyo mundur dari Bank Indonesia", "Tekanan rupiah dan revisi UU Bank Indonesia menjadi latar mundurnya gubernur bank sentral beberapa minggu kemudian."]
       ]
     },
     {
-      title: "Perry Warjiyo mundur dari Bank Indonesia", region: "indonesia", field: "politik",
-      date: "2026-07-27", sources: ["https://en.antaranews.com/news/424103/bank-indonesia-governor-perry-warjiyo-resigns", "https://setkab.go.id/940t"],
+      title: "Perry Warjiyo mundur dari Bank Indonesia", checked: true, region: "indonesia", field: "politik",
+      date: "2026-07-27", sources: ["https://en.antaranews.com/news/424103/bank-indonesia-governor-perry-warjiyo-resigns", "https://setkab.go.id/940t", "https://ekonomi.bisnis.com/read/20260727/9/1991240/destry-damayanti-jadi-pejabat-sementara-gubernur-bi", "https://cnnindonesia.com/ekonomi/20260727083256-78-1385179/kronologi-gubernur-bi-perry-warjiyo-mundur"],
       context: "Gubernur Bank Indonesia sejak 2018, Perry Warjiyo, mengundurkan diri dengan alasan pribadi. Pengunduran diri ini terjadi tujuh minggu setelah DPR mengesahkan revisi undang-undang yang memungkinkan DPR memberi rekomendasi mengikat kepada Bank Indonesia dan memuat ketentuan baru soal pemberhentian anggota dewan gubernur.",
       facts: [
         "Deputi Gubernur Senior Destry Damayanti menjadi pelaksana tugas gubernur.",
-        "Pasar mengkhawatirkan independensi bank sentral, dan rupiah kembali menyentuh Rp18.000.",
+        "Pengunduran dirinya berlaku 25 Juli 2026 dan diumumkan Istana dua hari kemudian; pasar mengkhawatirkan independensi bank sentral.",
         "Gubernur baru diusulkan presiden dan harus disetujui DPR."
       ]
     },
@@ -6991,7 +6990,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tjokroaminoto memimpin Sarekat Islam", region: "indonesia", field: "politik",
+      title: "Tjokroaminoto memimpin Sarekat Islam", checked: true, region: "indonesia", field: "politik",
       date: "1912", sources: ["https://en.wikipedia.org/wiki/Sarekat_Islam", "https://en.wikipedia.org/wiki/Oemar_Said_Tjokroaminoto"],
       who: ["H.O.S. Tjokroaminoto"],
       context: "Sarekat Dagang Islam lahir untuk melindungi pedagang batik pribumi dari saingan pedagang Tionghoa dan tekanan Belanda. Setelah Tjokroaminoto masuk dan memimpinnya, organisasi ini berubah menjadi gerakan massa politik pertama di Hindia, dengan ratusan ribu anggota.",
@@ -7005,7 +7004,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Sukarno indekos di rumah Tjokroaminoto", region: "indonesia", field: "politik",
+      title: "Sukarno indekos di rumah Tjokroaminoto", checked: true, region: "indonesia", field: "politik",
       date: "1916", note: "sekitar 1916–1921", sources: ["https://en.wikipedia.org/wiki/Oemar_Said_Tjokroaminoto", "https://en.wikipedia.org/wiki/Sukarno"],
       who: ["H.O.S. Tjokroaminoto", "Sukarno"],
       context: "Saat bersekolah di HBS Surabaya, Sukarno yang berusia 15 tahun dititipkan di rumah Tjokroaminoto di Gang Peneleh. Di rumah yang sama tinggal pemuda lain yang kelak memilih jalan berbeda: Semaoen dan Musso ke komunisme, Kartosoewirjo ke negara Islam.",
@@ -7417,7 +7416,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "BYD masuk pasar Indonesia", region: "indonesia", field: "ekonomi",
+      title: "BYD masuk pasar Indonesia", checked: true, region: "indonesia", field: "ekonomi",
       date: "2024-01-18", sources: ["https://en.wikipedia.org/wiki/BYD_Auto"],
       context: "Produsen mobil listrik Tiongkok ini resmi berjualan di Indonesia dan mengumumkan pabrik di Subang, Jawa Barat, senilai sekitar 1,3 miliar dolar. Kehadirannya menekan harga mobil listrik dan menantang dominasi merek Jepang.",
       facts: [
@@ -7441,7 +7440,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Ray Dalio diumumkan sebagai penasihat Danantara", region: "indonesia", field: "ekonomi",
+      title: "Ray Dalio diumumkan sebagai penasihat Danantara", checked: true, region: "indonesia", field: "ekonomi",
       date: "2025-03-24", sources: ["https://fortune.com/2025/03/24/ray-dalio-indonesia-sovereign-wealth-fund-danantara/", "https://www.bloomberg.com/news/articles/2025-06-04/indonesian-wealth-fund-says-ray-dalio-to-be-informal-adviser"],
       who: ["Ray Dalio"],
       context: "Danantara, pengelola aset BUMN raksasa yang baru dibentuk, mengumumkan dewan penasihat berisi Ray Dalio, ekonom Jeffrey Sachs, dan mantan perdana menteri Thailand Thaksin Shinawatra. Nama-nama besar itu dipakai untuk menenangkan investor yang khawatir soal tata kelola.",
@@ -7563,7 +7562,7 @@ window.TIMELINE = {
       effects: [["Pertempuran Plassey", "Dari kongsi dagang, EIC berubah menjadi penguasa wilayah setelah menang di Bengal."]]
     },
     {
-      title: "Batavia didirikan di atas Jayakarta", region: "indonesia", field: "politik",
+      title: "Batavia didirikan di atas Jayakarta", checked: true, region: "indonesia", field: "politik",
       date: "1619-05-30", sources: ["https://en.wikipedia.org/wiki/Batavia,_Dutch_East_Indies", "https://en.wikipedia.org/wiki/Jan_Pieterszoon_Coen"],
       context: "Jan Pieterszoon Coen merebut Jayakarta dan membakar sebagian besar kotanya, lalu membangun kota dan benteng baru bernama Batavia. Batavia menjadi pusat jaringan dagang VOC di Asia, kemudian ibu kota Hindia Belanda, dan kini Jakarta.",
       facts: [
@@ -7574,7 +7573,7 @@ window.TIMELINE = {
       effects: [["Pembantaian Banda dan monopoli pala", "Dari Batavia, Coen melancarkan serangan untuk menguasai pala seutuhnya."]]
     },
     {
-      title: "Pembantaian Banda dan monopoli pala", region: "indonesia", field: "perang",
+      title: "Pembantaian Banda dan monopoli pala", checked: true, region: "indonesia", field: "perang",
       date: "1621", sources: ["https://en.wikipedia.org/wiki/Dutch_conquest_of_the_Banda_Islands"],
       context: "Pala dan bunga pala saat itu hanya tumbuh di Kepulauan Banda. Karena orang Banda tetap berdagang dengan pihak lain, VOC di bawah Coen menyerbu. Penduduknya dibunuh, diusir, atau mati kelaparan, lalu kebun pala dikerjakan budak untuk pemilik kebun Belanda.",
       facts: [
@@ -7595,7 +7594,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Geger Pacinan di Batavia", region: "indonesia", field: "politik",
+      title: "Geger Pacinan di Batavia", checked: true, region: "indonesia", field: "politik",
       date: "1740-10-09", end: "1740-10-22", sources: ["https://en.wikipedia.org/wiki/1740_Batavia_massacre"],
       context: "VOC dan sekutunya membantai warga Tionghoa Batavia selama hampir dua minggu; sedikitnya 10.000 orang tewas. Ketegangan memuncak karena penindasan, rencana deportasi, dan anjloknya harga gula yang membuat banyak buruh pabrik gula Tionghoa menganggur.",
       facts: [
@@ -7667,7 +7666,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Max Havelaar terbit", region: "indonesia", field: "politik",
+      title: "Max Havelaar terbit", checked: true, region: "indonesia", field: "politik",
       date: "1860", sources: ["https://en.wikipedia.org/wiki/Max_Havelaar"],
       context: "Eduard Douwes Dekker, mantan pejabat Belanda di Lebak, Banten, menulis novel dengan nama pena Multatuli tentang pemerasan rakyat Jawa oleh bupati dan pejabat kolonial di masa Tanam Paksa. Novel ini mengguncang Belanda dan menguatkan kritik terhadap sistem kolonial.",
       facts: [
@@ -8241,7 +8240,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "BPJS Ketenagakerjaan beroperasi penuh", region: "indonesia", field: "ekonomi",
+      title: "BPJS Ketenagakerjaan beroperasi penuh", checked: true, region: "indonesia", field: "ekonomi",
       date: "2015-07-01", sources: ["https://en.wikipedia.org/wiki/BPJS_Ketenagakerjaan", "https://id.wikipedia.org/wiki/BPJS_Ketenagakerjaan"],
       context: "PT Jamsostek, yang mengurus jaminan sosial pekerja sejak 1977, berubah menjadi BPJS Ketenagakerjaan pada 1 Januari 2014, lalu beroperasi penuh mulai 1 Juli 2015. Pekerja dan pemberi kerja membayar iuran untuk jaminan hari tua, pensiun, kecelakaan kerja, dan kematian.",
       facts: [
@@ -8251,7 +8250,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "OJK mulai mengatur pinjaman P2P", region: "indonesia", field: "ekonomi",
+      title: "OJK mulai mengatur pinjaman P2P", checked: true, region: "indonesia", field: "ekonomi",
       date: "2016", sources: ["https://id.wikipedia.org/wiki/Pinjaman_daring", "https://en.wikipedia.org/wiki/Peer-to-peer_lending"],
       context: "Pinjaman online tumbuh sangat cepat di Indonesia. Otoritas Jasa Keuangan mulai mengatur layanan pinjam-meminjam uang berbasis teknologi, sehingga platform wajib terdaftar dan berizin. Di luar itu, pinjol ilegal tetap marak dengan bunga mencekik dan penagihan kasar.",
       facts: [
@@ -8273,7 +8272,7 @@ window.TIMELINE = {
       effects: [["Bank emas Pegadaian dan BSI diresmikan", "Bank syariah hasil merger ini kemudian ikut menjalankan layanan bank emas."]]
     },
     {
-      title: "UUD 1945 disahkan dengan Pasal 33",
+      title: "UUD 1945 disahkan dengan Pasal 33", checked: true,
       region: "indonesia",
       field: "ekonomi",
       sources: ["https://id.wikipedia.org/wiki/Undang-Undang_Dasar_Negara_Republik_Indonesia_Tahun_1945", "https://id.wikipedia.org/wiki/Sistem_ekonomi_Pancasila"],
