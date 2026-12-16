@@ -150,19 +150,21 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Sudono Salim", photo: "images/own/sudono-salim.jpg", aka: "Liem Sioe Liong", region: "indonesia", field: "bisnis",
+      name: "Sudono Salim", checked: true, photo: "images/own/sudono-salim.jpg", aka: "Liem Sioe Liong", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Sudono_Salim", "https://www.thejakartapost.com/news/2012/06/11/obituary-liem-sioe-liong-new-order-tycoon-soeharto-crony-dies.html"],
       context: "Merantau dari Fujian ke Jawa di masa kolonial, seperti banyak imigran Tionghoa lain. Kedekatannya dengan Soeharto sejak masa revolusi menjadikannya konglomerat terbesar era Orde Baru.",
       born: "1916-07-16", died: "2012-06-10",
       note: "Sumber berbeda-beda soal tanggal lahirnya.",
       facts: [
-        "Lahir di Fuqing, Fujian, lalu merantau ke Kudus, Jawa Tengah, sekitar tahun 1938.",
+        "Lahir di Fuqing, Fujian, lalu merantau ke Kudus, Jawa Tengah, tahun 1936.",
         "Mendirikan Salim Group: Indofood, Bogasari, Indocement, dan dulu juga pemilik BCA.",
         "Dekat dengan Soeharto sejak masa revolusi, saat ia memasok kebutuhan Divisi Diponegoro."
       ],
       death: ["Wafat di Singapura."]
     },
     {
-      name: "Eka Tjipta Widjaja", photo: "images/own/eka-tjipta-widjaja.jpg", aka: "Oei Ek Tjhong", region: "indonesia", field: "bisnis",
+      name: "Eka Tjipta Widjaja", checked: true, photo: "images/own/eka-tjipta-widjaja.jpg", aka: "Oei Ek Tjhong", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Eka_Tjipta_Widjaja", "https://id.wikipedia.org/wiki/Eka_Tjipta_Widjaja"],
       context: "Datang dari Tiongkok ke Makassar sebagai anak pedagang miskin. Ia membangun Sinar Mas dari dagang kopra dan minyak goreng sampai menjadi raksasa kertas, sawit, properti, dan keuangan.",
       born: "1921-02-27", died: "2019-01-26",
       note: "Sumber berbeda-beda soal tanggal lahirnya.",
@@ -195,7 +197,7 @@ window.TIMELINE = {
       death: ["Wafat beberapa bulan sebelum Singapura merayakan 50 tahun kemerdekaan (SG50)."]
     },
     {
-      name: "Michael Hartono", photo: "images/own/michael-hartono.jpg", aka: "Oei Hwie Siang", region: "indonesia", field: "bisnis",
+      name: "Michael Hartono", checked: true, photo: "images/own/michael-hartono.jpg", aka: "Oei Hwie Siang", region: "indonesia", field: "bisnis",
       context: "Bersama adiknya mewarisi pabrik kretek kecil di Kudus setelah kebakaran dan wafatnya sang ayah. Ia ikut membesarkan Djarum dan BCA hingga keluarganya menjadi yang terkaya di Indonesia.",
       born: "1939-10-02", died: "2026-03-19",
       facts: [
@@ -205,20 +207,22 @@ window.TIMELINE = {
         "Lewat SENT Entertainment, Djarum ikut memiliki klub Italia Como 1907 sejak 2019."
       ],
       death: ["Wafat di Singapura pada usia 86 tahun; Bloomberg dan The Jakarta Post menyebutnya pemilik mayoritas bank terbesar Indonesia."],
-      sources: ["https://www.thejakartapost.com/business/2026/03/19/djarum-owner-michael-hartono-dies-at-86", "https://www.bloomberg.com/news/articles/2026-03-19/michael-hartono-billionaire-indonesian-bank-owner-has-died"]
+      sources: ["https://www.thejakartapost.com/business/2026/03/19/djarum-owner-michael-hartono-dies-at-86", "https://www.bloomberg.com/news/articles/2026-03-19/michael-hartono-billionaire-indonesian-bank-owner-has-died", "https://en.wikipedia.org/wiki/Michael_Bambang_Hartono", "https://www.thejakartapost.com/news/2019/10/18/djarum-buys-italys-third-tier-soccer-club.html", "https://www.tatlerasia.com/people/michael-bambang-hartono"]
     },
     {
-      name: "Budi Hartono", aka: "Oei Hwie Tjhong", region: "indonesia", field: "bisnis",
+      name: "Budi Hartono", checked: true, aka: "Oei Hwie Tjhong", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Robert_Budi_Hartono", "https://en.wikipedia.org/wiki/Polytron_(electronics_company)"],
       context: "Adik Michael Hartono yang menjadi motor bisnis keluarga, dari Djarum sampai pembelian BCA. Dikenal sangat tertutup dan jarang tampil di depan umum.",
       born: "1941-04-28",
       facts: [
-        "Djarum didirikan ayahnya, Oei Wie Gwan, di Kudus tahun 1951; setelah pabriknya terbakar dan sang ayah wafat (1963), Budi dan Michael membangunnya kembali.",
+        "Tahun 1951 ayahnya, Oei Wie Gwan, membeli pabrik kecil Djarum Gramophon di Kudus dan menamainya Djarum; setelah pabriknya terbakar dan sang ayah wafat (1963), Budi dan Michael membangunnya kembali.",
         "Grup Djarum juga memiliki Polytron dan klub bulu tangkis PB Djarum."
       ]
     },
     {
-      name: "Prajogo Pangestu", photo: "images/own/prajogo-pangestu.jpg", aka: "Phang Djoen Phen", region: "indonesia", field: "bisnis",
-      context: "Anak penyadap karet di Sambas, Kalimantan Barat, yang sempat menjadi sopir angkot. Ia belajar bisnis kayu sebagai karyawan Djajanti Group milik Burhan Uray, lalu membangun Barito dan Chandra Asri.",
+      name: "Prajogo Pangestu", checked: true, photo: "images/own/prajogo-pangestu.jpg", aka: "Phang Djoen Phen", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Prajogo_Pangestu", "https://katadata.co.id/syahrizalsidik/finansial/6551a4f8a77be/profil-prajogo-pangestu-orang-terkaya-ri-pernah-jadi-sopir-angkot"],
+      context: "Anak pedagang getah karet di Kalimantan Barat yang sempat menjadi sopir angkot. Ia belajar bisnis kayu sebagai karyawan Djajanti Group milik Burhan Uray, lalu membangun Barito dan Chandra Asri.",
       born: "1944-05-13",
       facts: [
         "Lahir di Kalimantan Barat dan pernah menjadi sopir angkot sebelum terjun ke bisnis kayu.",
@@ -235,17 +239,19 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Low Tuck Kwong", photo: "images/own/low-tuck-kwong.jpg", region: "indonesia", field: "bisnis",
+      name: "Low Tuck Kwong", checked: true, photo: "images/own/low-tuck-kwong.jpg", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Low_Tuck_Kwong", "https://id.wikipedia.org/wiki/Low_Tuck_Kwong", "https://katadata.co.id/syahrizalsidik/ekonopedia/63a863dec5ae9/low-tuck-kwong-jadi-orang-terkaya-di-ri-kalahkan-pemilik-djarum", "https://investortrust.id/market/123486/haji-isam-overhauls-bayan-resources-board-as-low-tuck-kwong-steps-aside"],
       context: "Lahir di Singapura dan pindah ke Indonesia sebagai kontraktor pekerjaan tanah. Boom batu bara Asia menjadikan Bayan Resources miliknya salah satu tambang paling menguntungkan di dunia.",
       born: "1948-04-17",
       facts: [
         "Lahir di Singapura dan menjadi WNI tahun 1992.",
         "Pendiri Bayan Resources, perusahaan batu bara di Kalimantan Timur; sempat menjadi orang terkaya di Indonesia pada 2023.",
-        "Tahun 2026 menjual 30,25% saham Bayan ke Haji Isam dan mundur dari kursi direktur utama (23 November 2026)."
+        "Tahun 2026 menjual 30,25% saham Bayan ke PT Jhonlin Baratama milik Haji Isam; RUPSLB 23 November 2026 lalu menunjuk Ary Bastari menggantikannya sebagai direktur utama."
       ]
     },
     {
-      name: "Anthony Salim", photo: "images/own/anthony-salim.jpg", region: "indonesia", field: "bisnis",
+      name: "Anthony Salim", checked: true, photo: "images/own/anthony-salim.jpg", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Anthoni_Salim", "https://id.wikipedia.org/wiki/Anthoni_Salim"],
       context: "Putra bungsu Sudono Salim yang mengambil alih kemudi grup tepat sebelum krisis 1998. Ia harus menyerahkan BCA dan banyak aset ke negara, lalu membangun ulang grup lewat Indofood dan First Pacific.",
       born: "1949-10-25",
       facts: [
@@ -254,7 +260,8 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Aguan", photo: "images/own/aguan.jpg", aka: "Sugianto Kusuma", region: "indonesia", field: "bisnis",
+      name: "Aguan", checked: true, photo: "images/own/aguan.jpg", aka: "Sugianto Kusuma", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Sugianto_Kusuma", "https://market.bisnis.com/read/20240326/192/1752766/pertalian-aguan-salim-di-psn-pik-2-seluas-1755-ha"],
       context: "Pengusaha properti yang besar bersama Grup Agung Sedayu di Jakarta. Namanya mencuat lewat proyek reklamasi dan Pantai Indah Kapuk 2.",
       born: "1951-01-10",
       note: "Tanggal lahir dari catatan Notion.",
@@ -274,8 +281,9 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Hashim Djojohadikusumo", region: "indonesia", field: "bisnis",
-      context: "Adik Prabowo yang membangun bisnis energi dan tambang, sebagian di luar negeri. Ia menjadi penyandang dana utama Gerindra dan kampanye kakaknya.",
+      name: "Hashim Djojohadikusumo", checked: true, region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Hashim_Djojohadikusumo", "https://id.wikipedia.org/wiki/Hashim_Djojohadikusumo"],
+      context: "Adik Prabowo yang membangun bisnis energi dan tambang, sebagian di luar negeri. Ia dikenal sebagai penyokong dana politik kakaknya sejak Gerindra berdiri, dan mengaku hartanya banyak terkuras untuk kampanye Prabowo.",
       born: "1954-06-05",
       facts: [
         "Adik Prabowo dan pemilik Arsari Group.",
@@ -283,7 +291,8 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Tomy Winata", aka: "Oe Suat Hong", region: "indonesia", field: "bisnis",
+      name: "Tomy Winata", checked: true, aka: "Oe Suat Hong", region: "indonesia", field: "bisnis",
+      sources: ["https://en.wikipedia.org/wiki/Tomy_Winata", "https://www.viva.co.id/tokoh/776199-tomy-winata"],
       context: "Tumbuh dari keluarga sederhana di Pontianak dan memulai bisnis dari proyek-proyek untuk militer. Grup Artha Graha miliknya kemudian merambah bank, properti, dan hotel.",
       born: "1958-07-23",
       facts: [
@@ -292,23 +301,23 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Oei Tiong Ham", region: "indonesia", field: "bisnis",
+      name: "Oei Tiong Ham", checked: true, region: "indonesia", field: "bisnis",
       context: "Lahir di Semarang dari ayah pendiri Kian Gwan. Ia memegang monopoli candu dan membangun kerajaan gula, menjadi orang terkaya di Asia Tenggara pada awal abad ke-20.",
       born: "1866-11-19", died: "1924-06-06",
-      sources: ["https://en.wikipedia.org/wiki/Oei_Tiong_Ham", "https://eresources.nlb.gov.sg/infopedia/articles/SIP_1410_2009-01-06.html"],
+      sources: ["https://en.wikipedia.org/wiki/Oei_Tiong_Ham", "https://eresources.nlb.gov.sg/infopedia/articles/SIP_1410_2009-01-06.html", "https://www.cnbcindonesia.com/entrepreneur/20250803114016-25-654567/kisah-raja-gula-dunia-dari-ri-kejayaannya-runtuh-semalam"],
       facts: [
         "Lahir di Semarang; dijuluki raja gula dari Asia, dan sering disebut orang terkaya di Asia Tenggara pada masanya.",
-        "Tahun 1893 mengambil alih Kian Gwan, usaha dagang ayahnya, lalu membesarkannya menjadi Oei Tiong Ham Concern (OTHC), konglomerat pertama di Asia Tenggara.",
-        "Pada 1911–1912 OTHC mengekspor sekitar 200 ribu ton gula, mengalahkan perusahaan-perusahaan Barat."
+        "Tahun 1893 mengambil alih Kian Gwan, usaha dagang ayahnya, lalu membesarkannya menjadi Oei Tiong Ham Concern (OTHC), yang disebut ekonom Yoshihara Kunio sebagai konglomerat modern pertama di Asia Tenggara.",
+        "Menurut sejarawan Onghokham, pada 1911–1912 OTHC mengekspor sekitar 200 ribu ton gula, mengalahkan perusahaan-perusahaan Barat."
       ],
       death: ["Wafat mendadak di Singapura, tempat ia pindah untuk menghindari pajak warisan Hindia Belanda."]
     },
     {
-      name: "Achmad Bakrie", photo: "images/own/achmad-bakrie.jpg", region: "indonesia", field: "bisnis",
+      name: "Achmad Bakrie", checked: true, photo: "images/own/achmad-bakrie.jpg", region: "indonesia", field: "bisnis",
       context: "Pedagang dari Lampung yang memulai usaha di masa Jepang dan revolusi. Ia membangun Bakrie & Brothers, salah satu grup usaha pribumi tertua.",
       born: "1916", died: "1988",
       note: "Tanggal pasti lahir dan wafatnya belum dicek.",
-      sources: ["https://bakrie-brothers.com/?p=3380"],
+      sources: ["https://bakrie-brothers.com/?p=3380", "https://en.wikipedia.org/wiki/Bakrie_Group"],
       facts: [
         "Mendirikan Bakrie & Brothers tahun 1942 di Telukbetung, Lampung, berawal dari dagang hasil bumi seperti kopi, lada, dan karet.",
         "Usaha keluarganya berkembang menjadi Grup Bakrie: tambang, energi, perkebunan, telekomunikasi, dan media."
@@ -316,22 +325,22 @@ window.TIMELINE = {
       death: ["Grup Bakrie lalu diteruskan anak-anaknya: Aburizal, Nirwan, dan Indra Bakrie."]
     },
     {
-      name: "William Soeryadjaya", photo: "images/own/william-soeryadjaya.jpg", aka: "Tjia Kian Liong", region: "indonesia", field: "bisnis",
-      context: "Yatim piatu dari Majalengka yang merintis usaha dagang setelah kemerdekaan. Ia membesarkan Astra lewat keagenan Toyota dan Honda, tapi kehilangan Astra karena krisis Bank Summa milik anaknya.",
+      name: "William Soeryadjaya", checked: true, photo: "images/own/william-soeryadjaya.jpg", aka: "Tjia Kian Liong", region: "indonesia", field: "bisnis",
+      context: "Anak Majalengka yang merintis usaha dagang setelah kemerdekaan. Ia membesarkan Astra lewat keagenan Toyota dan Honda, tapi kehilangan Astra karena krisis Bank Summa milik anaknya.",
       born: "1922-12-20", died: "2010-04-02",
-      sources: ["https://en.wikipedia.org/wiki/William_Soeryadjaya", "https://www.thejakartapost.com/news/2010/04/04/william-soeryadjaya-a-modest-businessman-dies-87.html"],
+      sources: ["https://en.wikipedia.org/wiki/William_Soeryadjaya", "https://www.thejakartapost.com/news/2010/04/04/william-soeryadjaya-a-modest-businessman-dies-87.html", "https://id.wikipedia.org/wiki/William_Soeryadjaya"],
       facts: [
         "Lahir di Majalengka, Jawa Barat; dikenal dengan panggilan Om William.",
         "Mendirikan Astra pada 1957 bersama adiknya, Tjia Kian Tie, berawal dari dagang hasil bumi di Jakarta.",
         "Kehilangan Astra tahun 1992 setelah melepas sahamnya untuk menutup utang Bank Summa milik putra sulungnya, Edward."
       ],
-      death: ["Wafat di Jakarta di usia 87 tahun, setelah 10 hari dirawat di rumah sakit."]
+      death: ["Wafat di RS Medistra, Jakarta, di usia 87 tahun dan dimakamkan di San Diego Hills."]
     },
     {
-      name: "Surya Wonowidjojo", photo: "images/own/surya-wonowidjojo.jpg", aka: "Tjoa Ing Hwie", region: "indonesia", field: "bisnis",
+      name: "Surya Wonowidjojo", checked: true, photo: "images/own/surya-wonowidjojo.jpg", aka: "Tjoa Ing Hwie", region: "indonesia", field: "bisnis",
       context: "Lahir di Fujian dan dibawa ke Madura sejak kecil. Ia belajar bisnis kretek di pabrik pamannya, lalu mendirikan Gudang Garam di Kediri.",
       born: "1923", died: "1985-08-28",
-      sources: ["https://en.wikipedia.org/wiki/Surya_Wonowidjojo"],
+      sources: ["https://en.wikipedia.org/wiki/Surya_Wonowidjojo", "https://id.wikipedia.org/wiki/Surya_Wonowidjojo"],
       facts: [
         "Lahir di Fujian, Tiongkok, lalu merantau ke Jawa Timur saat masih kecil.",
         "Pernah bekerja di pabrik rokok milik pamannya sebelum mendirikan Gudang Garam di Kediri tahun 1958.",
@@ -340,22 +349,22 @@ window.TIMELINE = {
       death: ["Wafat di Auckland, Selandia Baru."]
     },
     {
-      name: "Mochtar Riady", aka: "Lie Mo Tie", region: "indonesia", field: "bisnis",
+      name: "Mochtar Riady", checked: true, aka: "Lie Mo Tie", region: "indonesia", field: "bisnis",
       context: "Lahir di Malang dari orang tua imigran Fujian. Ia memulai dari toko kecil dan menjadi bankir legendaris lewat Panin, BCA, lalu Lippo.",
       born: "1929-05-12",
       note: "Ada sumber yang menyebut 9 Mei 1929.",
-      sources: ["https://en.wikipedia.org/wiki/Mochtar_Riady"],
+      sources: ["https://en.wikipedia.org/wiki/Mochtar_Riady", "https://id.wikipedia.org/wiki/Mochtar_Riady"],
       facts: [
-        "Lahir di Malang, Jawa Timur; awalnya berjualan sepeda sebelum masuk dunia perbankan.",
+        "Lahir di Malang, Jawa Timur; awalnya mengurus toko kecil milik mertuanya di Jember sebelum masuk dunia perbankan.",
         "Pernah menjadi bankir di BCA milik Salim, lalu membangun Lippo Group: bank, properti, rumah sakit Siloam, dan ritel.",
         "Ayah James Riady, dan mertua Dato Sri Tahir."
       ]
     },
     {
-      name: "Bob Hasan", aka: "The Kian Seng", region: "indonesia", field: "bisnis",
+      name: "Bob Hasan", checked: true, aka: "The Kiang Seng", region: "indonesia", field: "bisnis",
       context: "Anak angkat Jenderal Gatot Subroto yang dekat dengan Soeharto sejak muda. Ia menguasai bisnis kayu, ketua PASI, dan sempat menjadi menteri sebelum dipenjara karena korupsi.",
       born: "1931-02-24", died: "2020-03-31",
-      sources: ["https://en.wikipedia.org/wiki/Bob_Hasan", "https://tirto.id/bob-hasan-si-raja-hutan-kepercayaan-soeharto-sejak-dulu-kala-eJXk"],
+      sources: ["https://en.wikipedia.org/wiki/Bob_Hasan", "https://tirto.id/bob-hasan-si-raja-hutan-kepercayaan-soeharto-sejak-dulu-kala-eJXk", "https://id.wikipedia.org/wiki/Bob_Hasan"],
       facts: [
         "Lahir di Semarang; dijuluki raja hutan karena menguasai hak pengusahaan hutan (HPH) yang sangat luas di era Soeharto.",
         "Sahabat dekat Soeharto sejak lama, dan sempat menjadi Menteri Perindustrian dan Perdagangan di kabinet terakhir Soeharto (1998).",
@@ -364,7 +373,7 @@ window.TIMELINE = {
       death: ["Wafat karena kanker paru di RSPAD Gatot Soebroto, Jakarta, di usia 89 tahun."]
     },
     {
-      name: "Ciputra", aka: "Tjie Tjin Hoan", region: "indonesia", field: "bisnis",
+      name: "Ciputra", checked: true, aka: "Tjie Tjin Hoan", region: "indonesia", field: "bisnis",
       context: "Lahir di Parigi, Sulawesi Tengah, dan kehilangan ayahnya saat pendudukan Jepang. Lulusan arsitektur ITB ini membangun Ancol, Pondok Indah, lalu Ciputra Group.",
       born: "1931-08-24", died: "2019-11-27",
       sources: ["https://en.wikipedia.org/wiki/Ciputra", "https://www.thejakartapost.com/news/2019/11/27/property-maestro-ciputra-passes-away-at-88.html"],
@@ -376,10 +385,10 @@ window.TIMELINE = {
       death: ["Wafat di RS Gleneagles, Singapura, di usia 88 tahun; dimakamkan di Jonggol, Jawa Barat."]
     },
     {
-      name: "Aburizal Bakrie", aka: "Ical", region: "indonesia", field: "bisnis",
+      name: "Aburizal Bakrie", checked: true, aka: "Ical", region: "indonesia", field: "bisnis",
       context: "Putra sulung Achmad Bakrie yang membesarkan grup lewat batu bara dan telekomunikasi. Ia juga menteri dan ketua umum Golkar, dan namanya lekat dengan lumpur Lapindo.",
       born: "1946-11-15",
-      sources: ["https://en.wikipedia.org/wiki/Aburizal_Bakrie"],
+      sources: ["https://en.wikipedia.org/wiki/Aburizal_Bakrie", "https://id.wikipedia.org/wiki/Aburizal_Bakrie"],
       facts: [
         "Putra sulung Achmad Bakrie yang membesarkan Grup Bakrie.",
         "Pernah menjadi Menko Perekonomian, Menko Kesra, dan Ketua Umum Partai Golkar (2009–2014).",
@@ -387,10 +396,10 @@ window.TIMELINE = {
       ]
     },
     {
-      name: "Rachman Halim", photo: "images/own/rachman-halim.jpg", aka: "Tjoa To Hing", region: "indonesia", field: "bisnis",
-      context: "Putra sulung Surya Wonowidjojo yang memimpin Gudang Garam setelah ayahnya wafat. Di tangannya Gudang Garam menjadi produsen kretek terbesar.",
+      name: "Rachman Halim", checked: true, photo: "images/own/rachman-halim.jpg", aka: "Tjoa To Hing", region: "indonesia", field: "bisnis",
+      context: "Putra sulung Surya Wonowidjojo yang memimpin Gudang Garam sejak 1984. Di tangannya Gudang Garam menjadi salah satu produsen kretek terbesar.",
       born: "1947-07-30", died: "2008-07-27",
-      sources: ["https://en.wikipedia.org/wiki/Rachman_Halim"],
+      sources: ["https://en.wikipedia.org/wiki/Rachman_Halim", "https://id.wikipedia.org/wiki/Rachman_Halim"],
       facts: [
         "Putra Surya Wonowidjojo; memimpin Gudang Garam sejak 1984.",
         "Pernah tercatat sebagai orang terkaya di Indonesia."
@@ -398,12 +407,12 @@ window.TIMELINE = {
       death: ["Wafat di Singapura karena penyakit jantung; kepemimpinan beralih ke adiknya, Susilo Wonowidjojo."]
     },
     {
-      name: "Edwin Soeryadjaya", region: "indonesia", field: "bisnis",
+      name: "Edwin Soeryadjaya", checked: true, region: "indonesia", field: "bisnis",
       context: "Putra William Soeryadjaya yang ikut kehilangan Astra pada 1992. Ia bangkit lewat Saratoga dan Adaro, menjadi salah satu orang terkaya Indonesia.",
       born: "1949-07-17",
       sources: ["https://en.wikipedia.org/wiki/Edwin_Soeryadjaya"],
       facts: [
-        "Putra William Soeryadjaya, lahir di Jakarta.",
+        "Putra William Soeryadjaya, pendiri Astra.",
         "Mendirikan Saratoga Investama tahun 1998 bersama Sandiaga Uno, dan ikut membesarkan Adaro Energy."
       ]
     },
@@ -9196,7 +9205,7 @@ window.TIMELINE = {
     },
     {
       name: "Djojohadikusumo Family",
-      role: {"era": "1950-an–kini", "base": "Jakarta", "sector": "Kebijakan ekonomi, lalu energi dan sumber daya alam", "summary": "Sumitro Djojohadikusumo adalah ekonom perintis FE UI dan menteri di era Sukarno dan Soeharto. Anak-anaknya memilih jalan berbeda: Prabowo ke militer dan politik hingga menjadi presiden (2024), Hashim ke bisnis energi lewat Arsari Group.", "how": ["Modal awal keluarga ini adalah ilmu dan jaringan: Sumitro mendidik ekonom Orde Baru seperti Widjojo Nitisastro.", "Hashim membangun bisnis energi dan tambang, sebagian di luar negeri.", "Bisnis dan politik berjalan beriringan: Hashim menjadi penyandang dana utama Partai Gerindra sejak 2008."], "end": "Masih berjalan. Sejak Oktober 2024 keluarga ini memegang kursi presiden.", "lesson": "Pengaruh bisa diwariskan lewat pendidikan dan jaringan, bukan hanya harta. Tapi kedekatan bisnis dengan kekuasaan selalu mengundang pertanyaan soal konflik kepentingan."},
+      role: {"era": "1950-an–kini", "base": "Jakarta", "sector": "Kebijakan ekonomi, lalu energi dan sumber daya alam", "summary": "Sumitro Djojohadikusumo adalah ekonom perintis FE UI dan menteri di era Sukarno dan Soeharto. Anak-anaknya memilih jalan berbeda: Prabowo ke militer dan politik hingga menjadi presiden (2024), Hashim ke bisnis energi lewat Arsari Group.", "how": ["Modal awal keluarga ini adalah ilmu dan jaringan: Sumitro mendidik ekonom Orde Baru seperti Widjojo Nitisastro.", "Hashim membangun bisnis energi dan tambang, sebagian di luar negeri.", "Bisnis dan politik berjalan beriringan: Hashim ikut mendirikan Partai Gerindra tahun 2008 dan dikenal sebagai penyokong dana politik kakaknya."], "end": "Masih berjalan. Sejak Oktober 2024 keluarga ini memegang kursi presiden.", "lesson": "Pengaruh bisa diwariskan lewat pendidikan dan jaringan, bukan hanya harta. Tapi kedekatan bisnis dengan kekuasaan selalu mengundang pertanyaan soal konflik kepentingan."},
       tree: { ref: "Sumitro Djojohadikusumo", info: "Ekonom, menteri di era Sukarno dan Soeharto", spouse: { name: "Dora Marie Sigar" },
         children: [
           { name: "Biantiningsih Djiwandono", info: "Bianti", spouse: { name: "J. Soedradjad Djiwandono", info: "Gubernur BI 1993–1998" } },
@@ -9309,7 +9318,7 @@ window.TIMELINE = {
     },
     {
       name: "Soeryadjaya Family (Astra)",
-      role: {"era": "1957–kini", "base": "Jakarta", "sector": "Otomotif (dulu), lalu investasi dan batu bara", "summary": "William Soeryadjaya, yatim piatu dari Majalengka, mendirikan Astra tahun 1957 bersama adiknya. Astra tumbuh menjadi grup otomotif terbesar lewat keagenan Toyota dan Honda, sampai Bank Summa milik putranya, Edward, terlilit kredit macet.", "how": ["Keagenan merek asing yang tepat di saat pasar mobil dan motor Indonesia baru tumbuh.", "Membesarkan profesional, seperti TP Rachmat, yang kelak mendirikan grup sendiri.", "Generasi berikutnya bangkit lewat investasi: Edwin mendirikan Saratoga (1998) dan ikut membesarkan Adaro."], "end": "Keluarga kehilangan Astra tahun 1992 karena menjual saham untuk menanggung utang Bank Summa; Astra kini dikendalikan Jardine. Edwin membangun kembali kekayaan lewat Saratoga dan Adaro.", "lesson": "Satu bisnis yang bermasalah bisa menyeret seluruh grup kalau pemiliknya memberi jaminan pribadi. William memilih membayar utang anaknya dan kehilangan Astra."},
+      role: {"era": "1957–kini", "base": "Jakarta", "sector": "Otomotif (dulu), lalu investasi dan batu bara", "summary": "William Soeryadjaya, anak Majalengka, mendirikan Astra tahun 1957 bersama adiknya. Astra tumbuh menjadi grup otomotif terbesar lewat keagenan Toyota dan Honda, sampai Bank Summa milik putranya, Edward, terlilit kredit macet.", "how": ["Keagenan merek asing yang tepat di saat pasar mobil dan motor Indonesia baru tumbuh.", "Membesarkan profesional, seperti TP Rachmat, yang kelak mendirikan grup sendiri.", "Generasi berikutnya bangkit lewat investasi: Edwin mendirikan Saratoga (1998) dan ikut membesarkan Adaro."], "end": "Keluarga kehilangan Astra tahun 1992 karena menjual saham untuk menanggung utang Bank Summa; Astra kini dikendalikan Jardine. Edwin membangun kembali kekayaan lewat Saratoga dan Adaro.", "lesson": "Satu bisnis yang bermasalah bisa menyeret seluruh grup kalau pemiliknya memberi jaminan pribadi. William memilih membayar utang anaknya dan kehilangan Astra."},
       tree: { ref: "William Soeryadjaya", spouse: { name: "Lily Anwar" }, children: [
         { name: "Edward Soeryadjaya", info: "putra sulung; pemilik Bank Summa", spouse: { name: "Atilah Soeryadjaya", info: "menikah 1998; sutradara teater, pernikahan keduanya" } }, { ref: "Edwin Soeryadjaya", spouse: { name: "Julie Hendarto", info: "menikah 1985" }, children: [ { name: "Michael Soeryadjaya", years: "l. 1986", info: "Saratoga, direksi Adaro" }, { name: "Marissa Lily Soeryadjaya" }, { name: "Michele Julianne Soeryadjaya", info: "William & Lily Foundation" } ] }, { name: "Joyce Soeryadjaya" }, { name: "Judith Soeryadjaya" } ] },
       biz: { group: "Astra lalu Saratoga", companies: [
@@ -9353,7 +9362,7 @@ window.TIMELINE = {
     },
     {
       name: "Pangestu Family (Barito)",
-      role: {"era": "1979–kini", "base": "Kalimantan Barat, lalu Jakarta", "sector": "Kayu, petrokimia, energi terbarukan", "summary": "Prajogo Pangestu, anak penyadap karet dari Sambas yang sempat menjadi sopir angkot, belajar bisnis kayu sebagai karyawan Djajanti Group, lalu mendirikan Barito Pacific (1979). Barito beralih ke petrokimia lewat Chandra Asri dan panas bumi lewat Barito Renewables.", "how": ["Belajar di perusahaan orang lain sebelum mendirikan sendiri.", "Berpindah sektor saat zamannya berubah: dari kayu ke petrokimia, lalu energi terbarukan.", "Melantaikan anak usaha di bursa; saham BREN naik berkali lipat setelah IPO (2023)."], "end": "Masih berjalan. November 2023 Prajogo menjadi orang terkaya Indonesia, menggeser keluarga Hartono.", "lesson": "Bisnis yang bergantung pada sumber daya yang habis (hutan) harus bertransformasi. Barito bertahan karena berpindah sektor."},
+      role: {"era": "1979–kini", "base": "Kalimantan Barat, lalu Jakarta", "sector": "Kayu, petrokimia, energi terbarukan", "summary": "Prajogo Pangestu, anak pedagang getah karet dari Kalimantan Barat yang sempat menjadi sopir angkot, belajar bisnis kayu sebagai karyawan Djajanti Group, lalu mendirikan Barito Pacific (1979). Barito beralih ke petrokimia lewat Chandra Asri dan panas bumi lewat Barito Renewables.", "how": ["Belajar di perusahaan orang lain sebelum mendirikan sendiri.", "Berpindah sektor saat zamannya berubah: dari kayu ke petrokimia, lalu energi terbarukan.", "Melantaikan anak usaha di bursa; saham BREN naik berkali lipat setelah IPO (2023)."], "end": "Masih berjalan. November 2023 Prajogo menjadi orang terkaya Indonesia, menggeser keluarga Hartono.", "lesson": "Bisnis yang bergantung pada sumber daya yang habis (hutan) harus bertransformasi. Barito bertahan karena berpindah sektor."},
       tree: { ref: "Prajogo Pangestu", spouse: { name: "Herlina Tjandinegara" }, children: [ { name: "Agus Salim Pangestu", info: "putra sulung; Presdir Barito Pacific sejak 2013" }, { name: "Nancy Pangestu Tabardel", info: "family office dan Green Era, Singapura" }, { name: "Baritono Pangestu", info: "Wapresdir Chandra Asri" } ] },
       biz: { group: "Barito Pacific", companies: [
         { pt: "PT Barito Pacific Tbk", code: "BRPT", info: "induk; berawal dari kayu, 1979" },
@@ -9419,7 +9428,7 @@ window.TIMELINE = {
     },
     {
       name: "Low Tuck Kwong Family (Bayan)",
-      role: {"era": "Akhir abad ke-20–kini", "base": "Kalimantan Timur", "sector": "Batu bara", "summary": "Low Tuck Kwong lahir di Singapura, pindah ke Indonesia sebagai kontraktor pekerjaan tanah, dan menjadi WNI tahun 1992. Bayan Resources menjadi salah satu penambang batu bara paling menguntungkan di dunia dan sempat membuatnya orang terkaya Indonesia (2023).", "how": ["Dari kontraktor tambang menjadi pemilik tambang.", "Melantai di bursa saat harga batu bara mencapai rekor (2008).", "Memusatkan kepemilikan sehingga keuntungan besar mengalir ke keluarga."], "end": "Tahun 2026 ia menjual 30,25% saham Bayan ke Haji Isam dan mundur dari kursi direktur utama.", "lesson": "Kekayaan dari komoditas naik turun bersama harganya. Menjual sebagian di saat yang tepat adalah cara mengunci hasil."},
+      role: {"era": "Akhir abad ke-20–kini", "base": "Kalimantan Timur", "sector": "Batu bara", "summary": "Low Tuck Kwong lahir di Singapura, pindah ke Indonesia sebagai kontraktor pekerjaan tanah, dan menjadi WNI tahun 1992. Bayan Resources menjadi salah satu penambang batu bara paling menguntungkan di dunia dan sempat membuatnya orang terkaya Indonesia (2023).", "how": ["Dari kontraktor tambang menjadi pemilik tambang.", "Melantai di bursa saat harga batu bara mencapai rekor (2008).", "Memusatkan kepemilikan sehingga keuntungan besar mengalir ke keluarga."], "end": "Tahun 2026 ia menjual 30,25% saham Bayan ke perusahaan milik Haji Isam, lalu digantikan sebagai direktur utama pada November 2026. Ia tetap pemegang saham.", "lesson": "Kekayaan dari komoditas naik turun bersama harganya. Menjual sebagian di saat yang tepat adalah cara mengunci hasil."},
       tree: { ref: "Low Tuck Kwong", spouse: { name: "Dewi Kam" }, children: [ { name: "David Low Yi Ngo", info: "direksi Bayan (satu sumber)" }, { name: "Elaine Low", info: "menerima saham Bayan senilai sekitar 6,6 miliar dolar AS dari ayahnya (Agustus 2024); ikut menjual total 30,25% saham Bayan ke Jhonlin Baratama milik Haji Isam (2026)" } ] },
       biz: { group: "Bayan", companies: [
         { pt: "PT Bayan Resources Tbk", code: "BYAN", info: "batu bara, Kalimantan Timur; 30,25% dijual ke Haji Isam 2026" } ] }
