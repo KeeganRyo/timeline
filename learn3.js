@@ -78,6 +78,19 @@ window.LEARN3 = [
           { t: "pick", q: "Kenapa Panik 1907 justru melemahkan kekuasaan J. P. Morgan dalam jangka panjang?", opts: ["Publik sadar sistem butuh bank sentral, bukan satu bankir swasta", "Morgan bangkrut setelah menalangi bank", "Morgan dipenjara"], why: "Ketergantungan pada satu orang dianggap terlalu berbahaya, jadi lahir lembaga yang menggantikan perannya." },
           { t: "tf", q: "Setelah Standard Oil dipecah, kekayaan Rockefeller menyusut drastis.", a: false, why: "Saham perusahaan-perusahaan pecahannya justru naik, dan Rockefeller memegang saham di semuanya." },
           { t: "blank", q: "Undang-undang yang memisahkan bank simpanan dan investment banking di Amerika tahun 1933 disebut Glass–___.", opts: ["Steagall", "Sherman", "Dodd"], why: "Karena aturan ini J.P. Morgan & Co. dipecah dan lahirlah Morgan Stanley tahun 1935." }
+        ] },
+      { id: "u33l4", title: "Bisnis mal", icon: "store",
+        goal: "Menjelaskan dari mana pengembang mal mendapat uang, dan kenapa konglomerat properti suka membangun superblok.",
+        recap: ["Pengembang mal mendapat uang terutama dari sewa toko, jadi pemasukannya berulang setiap bulan selama mal ramai.", "Penyewa jangkar seperti department store dan bioskop mendatangkan pengunjung untuk toko-toko kecil.", "Proyek mal butuh utang besar dan waktu lama, sehingga krisis bisa menghentikannya bertahun-tahun; pengembang yang kuat membeli proyek macet itu."],
+        steps: [
+          { t: "card", title: "Menjual ramai, bukan barang", text: ["Pemilik mal jarang menjual barang sendiri. Mereka menyewakan ruang kepada toko, restoran, dan bioskop, lalu menerima sewa setiap bulan.", "Toko mau membayar mahal karena mal ramai. Karena itu mal butuh penyewa jangkar: Metro Department Store membuka toko pertamanya di Pondok Indah Mall tahun 1991, dan Lippo Supermal dibuka dengan Walmart, JC Penney, Matahari, dan Cinema 21."], see: "Pondok Indah Mall dibuka" },
+          { t: "pick", q: "Dari mana sumber utama pemasukan pemilik mal?", opts: ["Sewa dari toko, restoran, dan bioskop", "Menjual barang di semua toko sendiri", "Tiket masuk pengunjung"], why: "Pemilik mal menjual ruang dan keramaian. Toko membayar sewa, dan pengunjung datang gratis." },
+          { t: "card", title: "Superblok", text: ["Pakuwon membangun Tunjungan Plaza di Surabaya sejak 1986 dan terus menambah gedung sampai TP6 tahun 2017, dikelilingi hotel, kantor, dan apartemen.", "Summarecon memakai pola mirip: bangun perumahan di Kelapa Gading, lalu mal di tengahnya. Penghuni menjadi pengunjung mal, dan mal menaikkan harga rumah di sekitarnya."], see: "Tunjungan Plaza dibuka" },
+          { t: "order", q: "Urutkan dari yang paling lama", items: ["Sarinah, toserba pertama Indonesia, dibuka", "Plaza Indonesia dibuka", "Mal Taman Anggrek dibuka", "Grand Indonesia dibuka"] },
+          { t: "card", title: "Krisis dan proyek macet", text: ["Krisis 1997 menghentikan banyak proyek. Perluasan Plaza Indonesia terhenti sembilan tahun, dan proyek yang kini menjadi Kota Kasablanka terbengkalai hampir sepuluh tahun sampai diambil alih Pakuwon.", "Lippo Supermal, mal terbesar di Indonesia saat dibuka tahun 1995, dijarah dan dibakar pada Mei 1998."], see: "Kota Kasablanka dibuka" },
+          { t: "tf", q: "Pengembang mal selalu menyimpan malnya selamanya supaya terus dapat sewa.", a: false, why: "Kadang pengembang menjual mal untuk mendapat uang tunai. Agung Podomoro menjual 85% Central Park senilai Rp4,53 triliun tahun 2022." },
+          { t: "match", q: "Pasangkan mal dengan grup di baliknya", pairs: [["Grand Indonesia", "Djarum"], ["Mal Taman Anggrek", "Grup Mulia"], ["Senayan City", "Agung Podomoro"], ["Mal Kelapa Gading", "Summarecon"]] },
+          { t: "blank", q: "Toko besar yang mendatangkan pengunjung ke mal disebut penyewa ___.", opts: ["jangkar", "utama", "tetap"], why: "Penyewa jangkar (anchor tenant) seperti department store, supermarket, atau bioskop membuat orang datang, lalu ikut mampir ke toko kecil." }
         ] }
     ]
   },
@@ -128,6 +141,7 @@ window.LEARN3_WHY = {
   u32l3: "Aturan kantor, sekolah, dan pemerintah sering memberi hasil yang aneh. Melihat insentifnya membuatmu bisa menebak hasil itu lebih dulu.",
   u33l1: "Bank, koperasi, dan dirimu sendiri bisa rugi karena satu peminjam besar gagal bayar. Medici dan Fugger mengalaminya lebih dulu.",
   u33l2: "Membangun kekayaan itu sulit, menjaganya lintas generasi lebih sulit lagi. Pelajaran ini menunjukkan apa yang membedakan keluarga yang bertahan.",
+  u33l4: "Hampir semua orang Indonesia di kota besar pernah ke mal. Pelajaran ini menunjukkan siapa yang mendapat uang dari kunjunganmu, dan kenapa konglomerat berlomba membangunnya.",
   u33l3: "Perusahaan raksasa hari ini, dari platform digital sampai bank, menghadapi pertanyaan yang sama dengan Standard Oil seabad lalu.",
   u34l1: "Kebiasaan kecil yang konsisten, di uang maupun ilmu, menentukan posisimu 20 tahun lagi lebih dari satu keputusan besar.",
   u34l2: "Harga saham, kripto, dan properti akan naik turun sepanjang hidupmu. Perumpamaan ini membantumu tidak menjual di saat paling buruk.",

@@ -1157,6 +1157,295 @@ window.TIMELINE = {
 
   events: [
     {
+      title: "Sarinah, toserba pertama Indonesia, dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1966-08-15",
+      note: "perusahaan didirikan 17 Agustus 1962",
+      who: ["Sukarno"],
+      sources: ["https://id.wikipedia.org/wiki/Sarinah"],
+      context: "PT Departemen Store Indonesia \"Sarinah\" didirikan 17 Agustus 1962 atas gagasan Presiden Sukarno setelah melihat toko serba ada di luar negeri. Toserba pertamanya mulai beroperasi di Gedung Sarinah, Jakarta Pusat, yang dibangun Obayashi Corporation dan Adhi Karya dengan dana pampasan perang dari Jepang.",
+      facts: ["Nama Sarinah diambil dari pengasuh Sukarno semasa kecil.", "Gedung Sarinah disebut gedung toserba pertama di Indonesia sekaligus pencakar langit pertama di Jakarta.", "Sukarno ingin Sarinah menjadi penstabil harga: \"jika Sarinah menjual blus 10 rupiah, peritel lain tidak akan berani menjual 20 rupiah\". Satu gerai ternyata tak cukup, dan awal 1970-an Sarinah beralih fokus ke kerajinan lokal seperti batik.", "Sejak 1979 namanya PT Sarinah (Persero); kini anak usaha Aviasi Pariwisata Indonesia."]
+    },
+    {
+      title: "Ratu Plaza dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1980-12-12",
+      sources: ["https://en.wikipedia.org/wiki/Ratu_Plaza"],
+      context: "Ratu Plaza di Jalan Sudirman, Jakarta, dibuka 12 Desember 1980 oleh PT Ratu Sayang Internasional. Tahun 1980-an mal ini menjadi tempat showroom Nike pertama untuk pasar Indonesia, lalu belakangan dikenal sebagai pusat barang teknologi informasi.",
+      facts: ["Department store mewah Prancis Printemps sempat berencana membuka toko pertamanya di Indonesia di sini; rencana itu batal karena krisis 1997.", "Mal lima lantai ini kini juga disebut e-Mall Ratu Plaza."]
+    },
+    {
+      title: "Gajah Mada Plaza dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1982-08-15",
+      sources: ["https://id.wikipedia.org/wiki/Lippo_Icon_Gajah_Mada"],
+      context: "Gajah Mada Plaza di Jalan Gajah Mada, Jakarta Pusat, dikembangkan Grup Harapan lewat Arta Buana Sakti Real Estate. Pusat belanjanya selesai tahun 1982, kantornya menyusul 1984.",
+      facts: ["Pada 8 Agustus 1982, sepekan sebelum mal dibuka, kebakaran menghanguskan lantai 6 dan 7 gedung.", "Ekonomi sedang tumbuh: tahun 1991 majalah SWA mencatat 98% ruangnya sudah tersewa.", "Sejak 2007 kawasan ini milik Lippo Group dan dikelola Lippo Malls; namanya kini Lippo Icon Gajah Mada."]
+    },
+    {
+      title: "Pakuwon Jati didirikan",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1982-09-20",
+      sources: ["https://id.wikipedia.org/wiki/Pakuwon_Jati", "https://id.wikipedia.org/wiki/Alexander_Tedja", "https://en.wikipedia.org/wiki/Pakuwon_Jati"],
+      context: "Alexander Tedja, yang sejak 1972 berbisnis film dan bioskop, mendirikan PT Pakuwon Jati di Surabaya untuk membangun Tunjungan City, kawasan serbaguna pertama di kota itu. Pakuwon kemudian menjadi salah satu pengembang mal terbesar di Indonesia.",
+      facts: ["Saham Pakuwon tercatat di Bursa Efek Jakarta dan Surabaya pada 9 Oktober 1989 (kode PWON).", "Pakuwon dikenal dengan konsep superblok: mal, kantor, apartemen, dan hotel dalam satu kawasan.", "Tahun 2020 Pakuwon membeli Hartono Mall Yogyakarta dan Hartono Mall Solo."]
+    },
+    {
+      title: "Tunjungan Plaza dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1986-12-15",
+      sources: ["https://en.wikipedia.org/wiki/Tunjungan_Plaza", "https://id.wikipedia.org/wiki/Alexander_Tedja"],
+      context: "Mal pertama Pakuwon berdiri di Jalan Basuki Rahmat, Surabaya. Pembangunannya mulai 1985 dan Tunjungan Plaza 1 dibuka 15 Desember 1986. Mal ini terus ditambah sampai enam gedung.",
+      facts: ["TP2 dibuka Desember 1991, TP3 tahun 1996, TP4 11 November 2001, TP5 September 2015, dan TP6 23 September 2017.", "Setelah TP6 dibuka, Tunjungan Plaza menjadi mal terbesar kedua di Indonesia.", "Bersama Hotel Sheraton dan kondominium di sekitarnya, kawasan ini menjadi superblok Tunjungan City."]
+    },
+    {
+      title: "Plaza Indonesia dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1990-03-01",
+      who: ["Soeharto"],
+      sources: ["https://en.wikipedia.org/wiki/Plaza_Indonesia"],
+      context: "Mal mewah pertama Jakarta berdiri di bekas Hotel Asoka, di pojok Bundaran HI, dekat Monumen Selamat Datang. Lahannya dibeli tahun 1984 seharga 1.000 dolar AS per meter persegi oleh PT Bimantara Eka Sentosa. Pembangunan mulai 4 Maret 1987.",
+      facts: ["Diresmikan Ibu Tien Soeharto 24 November 1990; Grand Hyatt dan seluruh kompleks diresmikan Presiden Soeharto 23 Juli 1991.", "Hotel Asoka semula dibangun tahun 1962 sebagai Wisma Warta untuk wartawan Asian Games IV.", "Perluasan yang mulai dibangun 1997 terhenti sembilan tahun karena krisis, baru dilanjutkan 2006 dan selesai 2009.", "Pemiliknya kini PT Plaza Indonesia Realty Tbk (PLIN), dulu bernama Bimantara Eka Sentosa; konsorsiumnya antara lain Sinar Mas Land dan Hankyu Hanshin Holdings dari Jepang."]
+    },
+    {
+      title: "Mal Kelapa Gading dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1990-03-24",
+      sources: ["https://id.wikipedia.org/wiki/Summarecon_Mall_Kelapa_Gading", "https://id.wikipedia.org/wiki/Summarecon_Agung"],
+      context: "Summarecon Agung membuka Plaza Kelapa Gading seluas 32.000 m² di kawasan bekas rawa yang dikembangkannya sejak 1976. Dua bulan kemudian, 7 Mei 1990, saham Summarecon tercatat di Bursa Efek Jakarta dan Surabaya.",
+      facts: ["Mal Kelapa Gading III dibuka 10 April 2003 dan memperluas mal menjadi 130.000 m², yang menurut Wikipedia Indonesia melampaui Mal Taman Anggrek sebagai mal terbesar di Indonesia saat itu.", "Mal Kelapa Gading 5 diresmikan 12 Mei 2010; luas totalnya sekitar 150.000 m².", "Kini bernama Summarecon Mall Kelapa Gading."]
+    },
+    {
+      title: "Blok M Plaza dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1990-12-12",
+      sources: ["https://id.wikipedia.org/wiki/Blok_M_Plaza", "https://id.wikipedia.org/wiki/Pakuwon_Jati", "https://id.wikipedia.org/wiki/Alexander_Tedja"],
+      context: "Blok M Plaza di Kebayoran Baru menjadi properti Pakuwon pertama di Jakarta. Proyek ini usaha patungan Pakuwon Jati dengan Sudwikatmono lewat Grup Subentra.",
+      facts: ["Diresmikan Ibu Tien Soeharto pada 30 Mei 1991.", "Kini dikelola anak usaha Pakuwon, PT Pakuwon Permai."]
+    },
+    {
+      title: "Pondok Indah Mall dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1991",
+      who: ["Murdaya Poo"],
+      sources: ["https://en.wikipedia.org/wiki/Pondok_Indah_Mall"],
+      context: "Mal Pondok Indah (PIM 1) dibangun di kawasan Pondok Indah, Jakarta Selatan, dengan atap kaca dan rangka baja yang meniru gudang besar zaman Belanda. Pengembang dan pemiliknya PT Metropolitan Kentjana Tbk (MKPI), perusahaan keluarga Murdaya.",
+      facts: ["Metro Department Store membuka toko pertamanya di PIM 1, bersama Hero Supermarket dan Cinema XXI.", "PIM 2 sempat tertunda karena krisis 1997 dan baru terwujud setelah pergantian kepemilikan.", "PIM 3 dibuka 8 April 2021; kawasan ini kini menjadi Pondok Indah City Center."]
+    },
+    {
+      title: "Lippo Supermal diresmikan",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1995-11-29",
+      sources: ["https://id.wikipedia.org/wiki/Supermal_Karawaci", "https://en.wikipedia.org/wiki/Lippo_Karawaci"],
+      context: "Di kota mandiri Lippo Village, Tangerang, Lippo Group meresmikan Lippo Supermal seluas 210.000 m², mal terbesar di Indonesia saat itu. Belanda Rodamco dan GIC Singapura masing-masing memegang 25% saham.",
+      facts: ["Penyewa jangkarnya Walmart, JC Penney, ACE Hardware, Galleria (Matahari), Mega-M, Toys \"R\" Us, dan Cinema 21. Hari peresmian dikunjungi sekitar 400.000 orang.", "Pada 17 Mei 1998 mal ini dijarah dan dibakar perusuh. Dibuka lagi 29 September 1999 dengan nama Supermal Karawaci.", "Sejak 1999 mal ini tidak lagi dimiliki Lippo Group."]
+    },
+    {
+      title: "Galaxy Mall Surabaya dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1996-01",
+      sources: ["https://en.wikipedia.org/wiki/Galaxy_Mall"],
+      context: "Galaxy Mall di Surabaya timur dibuka Januari 1996 oleh PT Sinar Galaxy. Mal ini kemudian diperluas dua kali.",
+      facts: ["Galaxy Mall 2 dibuka 2006 dan Galaxy Mall 3 pada 19 April 2019."]
+    },
+    {
+      title: "Plaza Senayan dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1996-04-26",
+      sources: ["https://en.wikipedia.org/wiki/Plaza_Senayan"],
+      context: "Plaza Senayan di Jalan Asia Afrika, Jakarta, dikembangkan perusahaan konstruksi Jepang Kajima Corporation dan dimiliki PT Senayan Trikarya Sempana.",
+      facts: ["Di sini ada Books Kinokuniya, toko buku asing terbesar kedua di Indonesia; tutup 2021 dan buka lagi 2024 dalam ukuran lebih kecil."]
+    },
+    {
+      title: "Pluit Village dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1996-06-08",
+      sources: ["https://en.wikipedia.org/wiki/Pluit_Village"],
+      context: "Mal di Pluit, Jakarta Utara, ini dibuka dengan nama Megamall Pluit dan kemudian berganti nama menjadi Pluit Village. Pemiliknya Lippo Karawaci, bagian dari Lippo Group.",
+      facts: ["Nama awalnya Megamall Pluit."]
+    },
+    {
+      title: "Mal Taman Anggrek dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1996-08-28",
+      sources: ["https://en.wikipedia.org/wiki/Mal_Taman_Anggrek", "https://id.wikipedia.org/wiki/Mal_Taman_Anggrek"],
+      context: "Grup Mulia membuka Mal Taman Anggrek di Jalan S. Parman, Jakarta Barat, seluas 360.000 m², mal terbesar di Asia Tenggara saat dibuka. Proyeknya usaha patungan tahun 1994 antara Mulialand, PT Sinar Estetika milik Peter Gontha, dan PT Maharani Paramitra milik Siti Hediati (Titiek) Soeharto.",
+      facts: ["Gelar terbesar di Asia Tenggara bertahan sampai Berjaya Times Square di Kuala Lumpur dibuka tahun 2003.", "Gelanggang es di dalamnya disebut arena es indoor tertua yang masih beroperasi di Asia Tenggara.", "IKEA membuka toko format kota di sini tahun 2022."]
+    },
+    {
+      title: "Mangga Dua Square dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2005-06-18",
+      sources: ["https://id.wikipedia.org/wiki/Mangga_Dua_Square"],
+      context: "Agung Podomoro membuka Mangga Dua Square di Jalan Gunung Sahari, Jakarta Utara. Gubernur Sutiyoso meresmikannya bersamaan dengan pembukaan Jakarta Great Sale.",
+      facts: ["Mal ini dikembangkan Trade Mall Agung Podomoro.", "Ruang serbaguna JITEC di dalamnya ditutup tahun 2013."]
+    },
+    {
+      title: "Ambarrukmo Plaza dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2006-03-05",
+      sources: ["https://en.wikipedia.org/wiki/Ambarrukmo_Plaza"],
+      context: "Mal tujuh lantai ini berdiri di atas Sultan Ground, bagian dari Pesanggrahan Ambarrukmo, tempat peristirahatan Kesultanan Yogyakarta di Sleman. Keraton mengumumkan rencananya awal 2004; pengembangnya PT Putera Mataram Mitra Sejahtera, dan lahannya tetap milik keraton.",
+      facts: ["Rencana ini ditentang guru dan murid SD Ambarrukmo yang berdiri di lokasi itu, WALHI, dan warga sekitar; pembangunan tetap jalan.", "Dua bangunan pesanggrahan abad ke-19, Bale Kambang dan Gandhok Tengen, masih berdiri di dalam kompleks mal."]
+    },
+    {
+      title: "Margo City dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2006-03",
+      who: ["Budi Hartono", "Michael Hartono"],
+      sources: ["https://id.wikipedia.org/wiki/Margo_City"],
+      context: "Margo City di Jalan Margonda Raya, Depok, diresmikan Maret 2006. Pemiliknya PT Djarum milik keluarga Hartono, lewat pengembang PT Puri Dibya Property.",
+      facts: ["Perluasan mal mulai dibuka untuk umum tahun 2021."]
+    },
+    {
+      title: "Senayan City dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2006-06-23",
+      sources: ["https://en.wikipedia.org/wiki/Senayan_City"],
+      context: "Agung Podomoro Land membangun Senayan City di lahan 48.000 m² milik Pusat Pengelolaan Kompleks Gelora Bung Karno (PPKGBK) lewat anak usahanya, PT Manggala Gelora Perkasa, dengan skema bangun-guna-serah (BOT) 50 tahun sejak 2005. Soft opening 23 Juni, grand opening 21 September 2006.",
+      facts: ["Arsiteknya DP Architects dari Singapura. Salah satu menara kantornya menjadi kantor pusat SCTV.", "Dengan BOT, pengembang membangun dan mengelola gedung, lalu menyerahkannya kembali ke negara setelah masa kontrak habis."]
+    },
+    {
+      title: "Grand Indonesia dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2006-09",
+      note: "soft opening September 2006",
+      who: ["Budi Hartono", "Michael Hartono"],
+      sources: ["https://en.wikipedia.org/wiki/Grand_Indonesia", "https://id.wikipedia.org/wiki/Grand_Indonesia"],
+      context: "Kompleks Grand Indonesia di Jalan Thamrin, dekat Bundaran HI, mulai soft opening September 2006. Pemiliknya PT Djarum milik keluarga Hartono, dikelola PT Grand Indonesia. Wikipedia Indonesia mencatat kawasan ini dibuka Presiden Susilo Bambang Yudhoyono tahun 2007.",
+      facts: ["Sampai 2013 bernama Grand Indonesia Shopping Town; terdiri dari West Mall dan East Mall yang dihubungkan jembatan bertingkat.", "Menjadi mal terbesar keempat di Indonesia; di dalamnya ada Galeri Indonesia Kaya.", "Studio ScreenX di bioskop CGV-nya disebut terbesar kedua di dunia."]
+    },
+    {
+      title: "Pacific Place Jakarta dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2007-11-26",
+      sources: ["https://en.wikipedia.org/wiki/Pacific_Place_Jakarta", "https://id.wikipedia.org/wiki/Pacific_Place"],
+      context: "Pacific Place di kawasan SCBD, Jakarta, dibangun mulai 2005 dalam proyek senilai 250 juta dolar AS. Pemiliknya PT Artharaya Bintang Semesta, PT Mutiara Mulia Permata, dan PT Panin Investment.",
+      facts: ["Saat dibuka, kokpit pesawat Fokker F-28 dipasang di pintu masuk KidZania.", "Department store Prancis Galeries Lafayette membuka toko di sini tahun 2013."]
+    },
+    {
+      title: "Mall of Indonesia dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2008-08-08",
+      who: ["Aguan"],
+      sources: ["https://en.wikipedia.org/wiki/Mall_of_Indonesia"],
+      context: "Agung Sedayu Group membuka Mall of Indonesia di Kelapa Gading, Jakarta Utara.",
+      facts: ["Agung Sedayu milik keluarga Sugianto Kusuma (Aguan), pengembang Pantai Indah Kapuk."]
+    },
+    {
+      title: "Emporium Pluit Mall dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2009-01-10",
+      sources: ["https://id.wikipedia.org/wiki/Emporium_Pluit_Mall"],
+      context: "Agung Podomoro Land membuka Emporium Pluit Mall di Jalan Pluit Selatan Raya, Jakarta Utara.",
+      facts: ["Pemiliknya Agung Podomoro Group."]
+    },
+    {
+      title: "Central Park Jakarta dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2009-09-09",
+      sources: ["https://id.wikipedia.org/wiki/Central_Park_Jakarta"],
+      context: "Presiden Susilo Bambang Yudhoyono membuka Central Park di superblok Podomoro City, Jalan S. Parman, Jakarta Barat. Pengembangnya Agung Podomoro Land.",
+      facts: ["H&M dibuka di sini 5 Juni 2016; perluasannya, Neo SOHO, dibuka 8 September 2016.", "September 2022 Agung Podomoro menjual 85% saham mal ini senilai Rp4,53 triliun. Pembelinya CPM Assets Indonesia, terkait Hankyu Hanshin Holdings dari Jepang.", "Menjual mal yang sudah jadi adalah cara pengembang mendapat uang tunai untuk membayar utang atau membangun proyek baru."]
+    },
+    {
+      title: "Gandaria City dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2010-08-05",
+      sources: ["https://en.wikipedia.org/wiki/Gandaria_City", "https://id.wikipedia.org/wiki/Gandaria_City", "https://id.wikipedia.org/wiki/Alexander_Tedja"],
+      context: "Pakuwon masuk Jakarta Selatan: tahun 2007 Alexander Tedja mengakuisisi 83,3% saham PT Artisan Wahyu, pengembang superblok Gandaria City. Mal, kondominium, dan kantornya selesai 2010.",
+      facts: ["Sheraton Grand Jakarta Gandaria City dibuka tahun 2015.", "Gandaria City dikelola PT Pakuwon Permai."]
+    },
+    {
+      title: "Thamrin City dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2010",
+      sources: ["https://id.wikipedia.org/wiki/Thamrin_City"],
+      context: "Agung Podomoro Land membuka Thamrin City di Kebon Melati, Tanah Abang, Jakarta Pusat, dikembangkan Trade Mall Agung Podomoro.",
+      facts: ["Pemiliknya Agung Podomoro Land."]
+    },
+    {
+      title: "Living World Alam Sutera dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2011-02-18",
+      sources: ["https://id.wikipedia.org/wiki/Living_World_Alam_Sutera"],
+      context: "Kawan Lama Group membuka mal Living World di kawasan Alam Sutera, Serpong Utara, Tangerang Selatan.",
+      facts: ["Pemilik mal ini Kawan Lama Group, bukan pengembang kawasan Alam Sutera."]
+    },
+    {
+      title: "Trans Studio Bandung dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2011-06-18",
+      who: ["Chairul Tanjung"],
+      sources: ["https://id.wikipedia.org/wiki/Trans_Studio_Bandung"],
+      context: "CT Corp milik Chairul Tanjung membuka Trans Studio, taman hiburan indoor, di sebelah mal yang dibuka 25 Oktober 2001 sebagai Bandung Supermall (BSM). Mal itu kemudian berganti nama menjadi Trans Studio Mall.",
+      facts: ["Kawasannya juga berisi The Trans Luxury Hotel, Ibis, dan menara Bank Mega.", "Pengembangnya Trans Property; pengelolanya Trans Shopping Mall Group."]
+    },
+    {
+      title: "Ciputra World Surabaya diresmikan",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2011-07-22",
+      who: ["Ciputra"],
+      sources: ["https://id.wikipedia.org/wiki/Ciputra_World_Surabaya"],
+      context: "Ciputra Development meresmikan Ciputra World Surabaya, kawasan mal, apartemen, dan hotel di Surabaya.",
+      facts: ["Perluasan mal dibuka 30 Maret 2021."]
+    },
+    {
+      title: "Kota Kasablanka dibuka",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2012-07-28",
+      sources: ["https://en.wikipedia.org/wiki/Kota_Kasablanka", "https://id.wikipedia.org/wiki/Kota_Kasablanka"],
+      context: "Proyek ini dimulai tahun 1996 oleh Anggana Group, anak usaha Bank Danamon, dan direncanakan selesai akhir 1998. Krisis 1997 menghentikannya dan Anggana bangkrut. Setelah terbengkalai hampir sepuluh tahun, proyek diambil alih Pakuwon Group dan dilanjutkan dengan desain dan nama baru.",
+      facts: ["Mal mulai beroperasi 28 Juli 2012 dan diresmikan 31 Agustus 2012.", "Dua menara kantor EightyEight@Kasablanka dan empat menara apartemen Casa Grande selesai 2013."]
+    },
+    {
+      title: "Summarecon Agung didirikan",
+      region: "indonesia",
+      field: "bisnis",
+      date: "1975-11-26",
+      sources: ["https://id.wikipedia.org/wiki/Summarecon_Agung", "https://id.wikipedia.org/wiki/Soetjipto_Nagaria"],
+      context: "Soetjipto Nagaria, lulusan Teknik Kimia ITB, bersama dua keluarga lain mengembangkan rawa-rawa di Kelapa Gading, Jakarta Utara. Nama Summarecon berasal dari summa (puncak) dan recon (real estate corporation).",
+      facts: ["September 1976 Summarecon mulai membangun perumahan di lahan 10 hektare di Kelapa Gading Permai.", "Maret 1991 Summarecon bersama Grup Batik Keris membentuk usaha patungan untuk mengembangkan Gading Serpong seluas 1.500 hektare.", "Pola bisnisnya: bangun kota mandiri dulu, lalu mal di tengahnya (Mal Kelapa Gading, Summarecon Mal Serpong, Summarecon Mal Bekasi)."]
+    },
+    {
+      title: "Agung Podomoro Land didirikan",
+      region: "indonesia",
+      field: "bisnis",
+      date: "2004-07-30",
+      sources: ["https://id.wikipedia.org/wiki/Agung_Podomoro_Land"],
+      context: "Akarnya PT Indofica Housing, yang didirikan Anton Haliman dan memulai proyek perumahan pertama di Simprug tahun 1969, lalu kawasan Sunter seluas 500 hektare. Tahun 1986 kepemimpinan beralih ke Trihatma Kusuma Haliman. Pada 30 Juli 2004 Indofica mendirikan PT Tiara Metropolitan Jaya, yang tahun 2010 berganti nama menjadi Agung Podomoro Land.",
+      facts: ["Saham Agung Podomoro Land tercatat di Bursa Efek Indonesia November 2010.", "Proyeknya antara lain Senayan City, Central Park, Thamrin City, Kalibata City, Mangga Dua Square, dan Emporium Pluit."]
+    },
+    {
       title: "Cosimo de' Medici kembali dari pengasingan",
       region: "eropa",
       field: "politik",
@@ -8188,6 +8477,30 @@ window.TIMELINE = {
   ],
 
   places: {
+    "Ratu Plaza dibuka": [-6.2264834, 106.8009711, "Ratu Plaza, Jl. Jend. Sudirman, Jakarta"],
+    "Gajah Mada Plaza dibuka": [-6.16074, 106.81862, "Gajah Mada Plaza, Jakarta Pusat"],
+    "Tunjungan Plaza dibuka": [-7.26277778, 112.73916667, "Tunjungan Plaza, Surabaya"],
+    "Plaza Indonesia dibuka": [-6.193067, 106.821731, "Plaza Indonesia, Jl. M.H. Thamrin, Jakarta"],
+    "Mal Kelapa Gading dibuka": [-6.157284, 106.908447, "Mal Kelapa Gading, Jakarta Utara"],
+    "Blok M Plaza dibuka": [-6.24419, 106.79756, "Blok M Plaza, Kebayoran Baru, Jakarta"],
+    "Pondok Indah Mall dibuka": [-6.26570833, 106.78429722, "Pondok Indah Mall, Jakarta Selatan"],
+    "Lippo Supermal diresmikan": [-6.22672, 106.6075, "Supermal Karawaci, Tangerang"],
+    "Plaza Senayan dibuka": [-6.22600556, 106.79912222, "Plaza Senayan, Jakarta"],
+    "Pluit Village dibuka": [-6.126335, 106.791283, "Pluit Village, Jakarta Utara"],
+    "Mal Taman Anggrek dibuka": [-6.17837, 106.792, "Mal Taman Anggrek, Jakarta Barat"],
+    "Mangga Dua Square dibuka": [-6.1378391, 106.8314563, "Mangga Dua Square, Jakarta Utara"],
+    "Ambarrukmo Plaza dibuka": [-7.7819, 110.4011, "Ambarrukmo Plaza, Sleman, Yogyakarta"],
+    "Margo City dibuka": [-6.37297, 106.83481, "Margo City, Depok"],
+    "Senayan City dibuka": [-6.22738889, 106.79711111, "Senayan City, Jakarta"],
+    "Grand Indonesia dibuka": [-6.19562778, 106.821875, "Grand Indonesia, Jl. M.H. Thamrin, Jakarta"],
+    "Pacific Place Jakarta dibuka": [-6.224452, 106.809645, "Pacific Place, SCBD, Jakarta"],
+    "Mall of Indonesia dibuka": [-6.1511, 106.8922, "Mall of Indonesia, Kelapa Gading, Jakarta"],
+    "Central Park Jakarta dibuka": [-6.17713, 106.79098, "Central Park, Podomoro City, Jakarta Barat"],
+    "Gandaria City dibuka": [-6.245237, 106.783602, "Gandaria City, Jakarta Selatan"],
+    "Thamrin City dibuka": [-6.19406, 106.81639, "Thamrin City, Tanah Abang, Jakarta"],
+    "Trans Studio Bandung dibuka": [-6.926722, 107.63579, "Trans Studio Bandung"],
+    "Ciputra World Surabaya diresmikan": [-7.29263, 112.719723, "Ciputra World Surabaya"],
+    "Kota Kasablanka dibuka": [-6.223576, 106.842685, "Kota Kasablanka, Jakarta Selatan"],
     "Konspirasi Pazzi": [43.7731, 11.256, "Katedral Santa Maria del Fiore, Firenze"],
     "Fuggerei, perumahan sosial tertua, didirikan": [48.3691, 10.9056, "Fuggerei, Augsburg"],
     "Fugger membiayai pemilihan Karel V": [50.1109, 8.6821, "Frankfurt am Main"],
@@ -8823,6 +9136,7 @@ window.TIMELINE = {
     { title: "The New Order (Orde Baru)", desc: "Dari malam 30 September sampai lengsernya Soeharto, dan orang-orang di sekitarnya.",
       people: ["Soeharto", "Prabowo Subianto", "Sudono Salim"],
       events: ["Shell menjual aset Indonesia ke Permina", "Pertamina dibentuk", "Skandal valas Bank Duta", "IGGI dibentuk", "Operasi Seroja (invasi Timor Timur)", "Gebrakan Sumarlin: uang ketat 1991", "Soeharto membubarkan IGGI", "Gerakan 30 September (G30S/PKI)", "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden", "UU Penanaman Modal Asing 1967", "Soeharto dilantik sebagai Presiden penuh", "Pelita I dimulai", "Peristiwa Malari", "Indonesia swasembada beras", "Bob Hasan menjadi menteri", "Tragedi Trisakti", "Soeharto lengser"] },
+    {"title": "Indonesian Malls", "desc": "Dari Sarinah gagasan Sukarno sampai superblok Pakuwon dan Agung Podomoro: kapan mal-mal besar Indonesia dibuka, siapa pengembangnya, dan konglomerat mana di baliknya.", "events": ["Sarinah, toserba pertama Indonesia, dibuka", "Summarecon Agung didirikan", "Ratu Plaza dibuka", "Gajah Mada Plaza dibuka", "Pakuwon Jati didirikan", "Tunjungan Plaza dibuka", "Plaza Indonesia dibuka", "Mal Kelapa Gading dibuka", "Blok M Plaza dibuka", "Pondok Indah Mall dibuka", "Lippo Supermal diresmikan", "Galaxy Mall Surabaya dibuka", "Plaza Senayan dibuka", "Pluit Village dibuka", "Mal Taman Anggrek dibuka", "Agung Podomoro Land didirikan", "Mangga Dua Square dibuka", "Margo City dibuka", "Ambarrukmo Plaza dibuka", "Senayan City dibuka", "Grand Indonesia dibuka", "Pacific Place Jakarta dibuka", "Mall of Indonesia dibuka", "Emporium Pluit Mall dibuka", "Central Park Jakarta dibuka", "Thamrin City dibuka", "Gandaria City dibuka", "Living World Alam Sutera dibuka", "Trans Studio Bandung dibuka", "Ciputra World Surabaya diresmikan", "Kota Kasablanka dibuka", "Kerusuhan Mei 1998 dan BCA diambil alih negara"], "people": ["Sukarno", "Murdaya Poo", "Budi Hartono", "Michael Hartono", "Aguan", "Chairul Tanjung", "Ciputra", "Mochtar Riady"]},
     { title: "Indonesian Tycoons", desc: "Dari VOC dan raja gula sampai unicorn: para pendiri dan pewaris kerajaan bisnis terbesar di Indonesia.",
       match: { field: "bisnis", region: "indonesia" } },
     { title: "World Conquerors", desc: "Empat orang yang membangun kekaisaran raksasa lewat perang.",
@@ -8904,7 +9218,8 @@ window.TIMELINE = {
         { pt: "PT Global Digital Niaga Tbk", code: "BELI", info: "e-commerce", products: ["Blibli", "tiket.com", "Ranch Market"] },
         { pt: "PT Sarana Menara Nusantara Tbk", code: "TOWR", info: "menara telekomunikasi", products: ["Protelindo"] },
         { pt: "GDP Venture", info: "venture capital Martin Hartono", products: ["Kaskus", "kumparan"] },
-        { pt: "PT Grand Indonesia", info: "properti", products: ["Grand Indonesia", "Hotel Indonesia Kempinski"] },
+        { pt: "PT Grand Indonesia", info: "properti; mal di Jalan Thamrin mulai dibuka September 2006", products: ["Grand Indonesia", "Hotel Indonesia Kempinski"] },
+        { pt: "PT Puri Dibya Property", info: "properti, Depok; mal diresmikan Maret 2006", products: ["Margo City"] },
         { pt: "Como 1907", info: "klub sepak bola Italia, lewat SENT Entertainment" } ] }
     },
     {
@@ -8944,7 +9259,8 @@ window.TIMELINE = {
         { pt: "PT Indah Kiat Pulp & Paper Tbk", code: "INKP", info: "pulp dan kertas (Asia Pulp & Paper)" },
         { pt: "PT Pabrik Kertas Tjiwi Kimia Tbk", code: "TKIM", info: "kertas dan alat tulis", products: ["Sinar Dunia (SiDU)", "Paseo"] },
         { pt: "PT Sinar Mas Agro Resources and Technology Tbk", code: "SMAR", info: "sawit (Golden Agri-Resources)", products: ["Filma", "Kunci Mas", "Palmvita"] },
-        { pt: "PT Bumi Serpong Damai Tbk", code: "BSDE", info: "properti (Sinar Mas Land)", products: ["BSD City", "ITC"] },
+        { pt: "PT Bumi Serpong Damai Tbk", code: "BSDE", info: "properti (Sinar Mas Land)", products: ["BSD City", "ITC", "ITC Mangga Dua (1989)"] },
+        { pt: "PT Plaza Indonesia Realty Tbk", code: "PLIN", info: "konsorsium Sinar Mas Land, Hankyu Hanshin, dan lainnya; dulu PT Bimantara Eka Sentosa", products: ["Plaza Indonesia", "Grand Hyatt Jakarta"] },
         { pt: "PT Smartfren Telecom Tbk", code: "FREN", info: "telekomunikasi; merger dengan XL jadi XLSmart 2025", products: ["Smartfren"] },
         { pt: "PT Sinar Mas Multiartha Tbk", code: "SMMA", info: "keuangan", products: ["Bank Sinarmas", "Asuransi Sinar Mas", "Simas"] },
         { pt: "PT Dian Swastatika Sentosa Tbk", code: "DSSA", info: "energi, batu bara, dan TV kabel" } ] }
@@ -8962,7 +9278,8 @@ window.TIMELINE = {
       tree: { name: "Liapi", years: "1887–1959", info: "Li A Pi, pedagang batik asal Fujian", spouse: { name: "Sibelau", years: "1889–1937" }, children: [ { ref: "Mochtar Riady", spouse: { name: "Suryawati Lidya" }, info: "enam anak", children: [ { ref: "James Riady", spouse: { name: "Aileen Hambali", info: "menikah 1982" }, children: [ { name: "John Riady", info: "putra tertua; CEO Lippo Karawaci", spouse: { name: "Chew Xuan Wei", info: "menikah 2015; empat anak" } }, { name: "Stephanie Riady" }, { name: "Caroline Riady", info: "memimpin Siloam Hospitals" }, { name: "Henry Riady", info: "BeritaSatu, First Media", spouse: { name: "Alexandra Yasa", info: "keponakan bos Orang Tua Group" } } ] }, { name: "Andrew Riady" }, { name: "Liliane Riady" }, { name: "Stephen Riady", info: "Executive Chairman OUE Singapura", spouse: { name: "Shincee Leonardi" }, children: [ { name: "Brian Riady" }, { name: "Jennifer Riady" }, { name: "Jessica Riady" } ] }, { name: "Minny Riady" },
         { name: "Rosy Riady", info: "putri sulung; menikah 23 Maret 1974", spouse: { ref: "Dato Sri Tahir" } } ] } ] },
       biz: { group: "Lippo Group", companies: [
-        { pt: "PT Lippo Karawaci Tbk", code: "LPKR", info: "properti", products: ["Lippo Village", "Lippo Mall"] },
+        { pt: "PT Lippo Karawaci Tbk", code: "LPKR", info: "properti", products: ["Lippo Village", "Lippo Mall", "Pluit Village", "Lippo Icon Gajah Mada (sejak 2007)"] },
+        { pt: "Lippo Supermal", info: "dibuka 1995 bersama Rodamco dan GIC, dibakar perusuh 17 Mei 1998, lepas dari Lippo sejak 1999", past: true, products: ["Supermal Karawaci"] },
         { pt: "PT Lippo Cikarang Tbk", code: "LPCK", info: "kota mandiri", products: ["Meikarta"] },
         { pt: "PT Siloam International Hospitals Tbk", code: "SILO", info: "rumah sakit", products: ["Siloam Hospitals"] },
         { pt: "PT Matahari Department Store Tbk", code: "LPPF", info: "ritel", products: ["Matahari"] },
@@ -9007,7 +9324,7 @@ window.TIMELINE = {
       name: "Ciputra Family",
       tree: { ref: "Ciputra", info: "saat wafat (2019) meninggalkan 4 anak, 4 menantu, 10 cucu, 4 cucu menantu, 7 cicit", spouse: { name: "Dian Sumeler" }, children: [ { name: "Rina Ciputra Sastrawinata", info: "putri sulung", spouse: { name: "Budiarsa Sastrawinata", info: "CEO Ciputra Development" }, children: [ { name: "Anindya Ciputra Sastrawinata" }, { name: "Lalitya Ciputra Sastrawinata" }, { name: "Nararya Ciputra Sastrawinata", info: "generasi ketiga paling aktif" }, { name: "Aditya Ciputra Sastrawinata" } ] }, { name: "Junita Ciputra", spouse: { name: "Harun Hajadi" }, children: [ { name: "Cipta Ciputra Harun", info: "putra sulung; aktif di Ciputra Group" }, { name: "Pitra Ciputra Harun" }, { name: "Tri Ciputra Harun" } ] }, { name: "Candra Ciputra", info: "Presiden Direktur Ciputra Development", spouse: { name: "Sandra Hendharto", info: "komisaris CTRA" }, children: [ { name: "Isabella Alexandra Ciputra" }, { name: "William Hendharto Ciputra" } ] }, { name: "Cakra Ciputra" } ] },
       biz: { group: "Ciputra Group, Jaya, Metropolitan", companies: [
-        { pt: "PT Ciputra Development Tbk", code: "CTRA", info: "properti", products: ["CitraLand", "CitraRaya", "Ciputra World", "Ciputra Hospital"] },
+        { pt: "PT Ciputra Development Tbk", code: "CTRA", info: "properti", products: ["CitraLand", "CitraRaya", "Ciputra World Jakarta", "Ciputra World Surabaya", "Ciputra Hospital"] },
         { pt: "PT Pembangunan Jaya Ancol Tbk", code: "PJAA", info: "kongsi dengan Pemprov DKI", products: ["Dufan", "Ancol", "Sea World"] },
         { pt: "PT Metropolitan Development", info: "dengan Salim dan Sudwikatmono", products: ["Pondok Indah"] },
         { pt: "Universitas Ciputra", info: "pendidikan kewirausahaan" } ] }
@@ -9062,7 +9379,7 @@ window.TIMELINE = {
         { pt: "PT Allo Bank Indonesia Tbk", code: "BBHI", info: "bank digital", products: ["Allo Bank"] },
         { pt: "PT Trans Media Corpora", info: "media", products: ["Trans TV", "Trans7", "CNN Indonesia", "CNBC Indonesia", "detikcom", "Haibunda"] },
         { pt: "PT Trans Retail Indonesia", info: "ritel", products: ["Transmart (dulu Carrefour)"] },
-        { pt: "Trans Studio", info: "taman hiburan", products: ["Trans Studio Bandung", "Trans Studio Makassar"] } ] }
+        { pt: "Trans Studio", info: "taman hiburan dan mal", products: ["Trans Studio Bandung", "Trans Studio Mall Bandung (dulu Bandung Supermall)", "Trans Studio Makassar"] } ] }
     },
     {
       name: "Panigoro Family (Medco)",
@@ -9092,7 +9409,7 @@ window.TIMELINE = {
       tree: { ref: "Aguan", spouse: { name: "Rebecca Halim", info: "Li Ping" }, children: [ { name: "Alexander Halim Kusuma", info: "putra sulung; Komut Erajaya" }, { name: "Richard Halim Kusuma", info: "direktur Agung Sedayu, komisaris PANI" }, { name: "Lareina Halim Kusuma" }, { name: "Luvena Katherine Halim" } ] },
       biz: { group: "Agung Sedayu Group", companies: [
         { pt: "PT Pantai Indah Kapuk Dua Tbk", code: "PANI", info: "properti", products: ["PIK 2"] },
-        { pt: "Agung Sedayu Group", info: "properti", products: ["Pantai Indah Kapuk"] } ] }
+        { pt: "Agung Sedayu Group", info: "properti", products: ["Pantai Indah Kapuk", "Mall of Indonesia"] } ] }
     },
     {
       name: "Tomy Winata (Artha Graha)",
@@ -9171,9 +9488,13 @@ window.TIMELINE = {
       tree: { ref: "Murdaya Poo", spouse: { name: "Siti Hartati Murdaya", info: "menikah 1971" }, children: [ { name: "Prajna Murdaya" }, { name: "Metta Murdaya" }, { name: "Upekkha Murdaya" }, { name: "Karuna Murdaya" } ] },
       biz: { group: "Central Cipta Murdaya", companies: [
         { pt: "PT Jakarta International Expo", info: "pameran", products: ["JIExpo Kemayoran", "Jakarta Fair"] },
-        { pt: "PT Metropolitan Kentjana Tbk", code: "MKPI", info: "properti", products: ["Pondok Indah Mall"] },
+        { pt: "PT Metropolitan Kentjana Tbk", code: "MKPI", info: "properti; PIM 1 dibuka 1991, PIM 3 tahun 2021", products: ["Pondok Indah Mall", "Street Gallery", "Pondok Indah City Center"] },
         { pt: "PT Hardaya Inti Plantations", info: "sawit, Sulawesi Tengah" } ] }
     },
+    {"name": "Tedja Family (Pakuwon)", "role": {"era": "1982–kini", "base": "Surabaya, lalu Jakarta", "sector": "Mal dan superblok", "summary": "Alexander Tedja memulai bisnisnya di film dan bioskop sejak 1972, lalu tahun 1982 mendirikan Pakuwon Jati untuk membangun Tunjungan Plaza di Surabaya. Pakuwon kemudian masuk Jakarta lewat Gandaria City dan Kota Kasablanka.", "how": ["Membangun superblok: mal di tengah, dikelilingi kantor, apartemen, dan hotel yang saling mendatangkan pengunjung.", "Menambah gedung secara bertahap di lokasi yang sama: Tunjungan Plaza tumbuh dari TP1 (1986) sampai TP6 (2017).", "Membeli proyek orang lain yang macet atau sudah jadi: Gandaria City (2007), Kota Kasablanka yang terbengkalai sejak krisis 1997, dan Hartono Mall Yogyakarta dan Solo (2020)."], "end": "Masih berjalan. Pakuwon Jati tercatat di bursa sejak 1989 dengan keluarga Tedja sebagai pemegang saham mayoritas.", "lesson": "Mal yang disewakan memberi pemasukan berulang tiap bulan, jadi pengembang yang sabar bisa terus menambah gedung dari arus kas sewa. Saat krisis, proyek orang lain yang macet bisa dibeli murah."}, "tree": {"name": "Alexander Tedja", "years": "l. 1945", "info": "pengusaha film dan bioskop sejak 1972 (PT ISAE Film, PT Menara Mitra Cinema), masuk properti 1982"}, "biz": {"group": "Pakuwon Group", "companies": [{"pt": "PT Pakuwon Jati Tbk", "code": "PWON", "info": "properti, didirikan 20 September 1982 di Surabaya", "products": ["Tunjungan Plaza", "Pakuwon Mall", "Gandaria City", "Kota Kasablanka", "Pakuwon City"]}, {"pt": "PT Pakuwon Permai", "info": "anak usaha pengelola mal", "products": ["Blok M Plaza", "Royal Plaza Surabaya", "Supermal Pakuwon Indah"]}]}},
+    {"name": "Haliman Family (Agung Podomoro)", "role": {"era": "1969–kini", "base": "Jakarta", "sector": "Perumahan, apartemen, mal, superblok", "summary": "Anton Haliman mendirikan PT Indofica Housing, yang membangun perumahan Simprug mulai 1969 dan kawasan Sunter. Tahun 1986 kepemimpinan beralih ke Trihatma Kusuma Haliman, yang tahun 2004 mendirikan cikal bakal Agung Podomoro Land.", "how": ["Membangun superblok di tengah kota: Podomoro City (Central Park), Kalibata City, dan Thamrin City.", "Memakai lahan milik negara lewat kontrak bangun-guna-serah, seperti Senayan City di lahan Gelora Bung Karno.", "Menjual mal yang sudah jadi untuk mendapat uang tunai: 85% Central Park dijual Rp4,53 triliun tahun 2022."], "end": "Masih berjalan; Agung Podomoro Land tercatat di Bursa Efek Indonesia sejak November 2010.", "lesson": "Pengembang bisa memilih menyimpan mal untuk sewa jangka panjang atau menjualnya untuk modal proyek berikutnya. Menjual memberi uang sekarang, tapi melepas pemasukan sewa di masa depan."}, "tree": {"name": "Trihatma Kusuma Haliman", "info": "pendiri Agung Podomoro Land (2004); memimpin Indofica Housing sejak 1986, perusahaan yang didirikan Anton Haliman dan mulai membangun tahun 1969"}, "biz": {"group": "Agung Podomoro Group", "companies": [{"pt": "PT Agung Podomoro Land Tbk", "code": "APLN", "info": "properti; didirikan 30 Juli 2004 sebagai PT Tiara Metropolitan Jaya", "products": ["Senayan City", "Central Park", "Thamrin City", "Kalibata City", "Mangga Dua Square", "Emporium Pluit Mall"]}, {"pt": "PT Manggala Gelora Perkasa", "info": "pengelola Senayan City, kontrak BOT 50 tahun sejak 2005", "products": ["Senayan City"]}]}},
+    {"name": "Nagaria Family (Summarecon)", "role": {"era": "1975–kini", "base": "Jakarta, lalu Serpong, Bekasi, Bandung", "sector": "Kota mandiri dan mal", "summary": "Soetjipto Nagaria, lulusan Teknik Kimia ITB 1964, bersama dua keluarga lain mengubah rawa-rawa di Kelapa Gading menjadi kawasan hunian mulai 1975, lalu membangun Mal Kelapa Gading di tengahnya.", "how": ["Membangun kota mandiri dulu, lalu mal di tengahnya sebagai pusat keramaian.", "Memperluas mal sedikit demi sedikit: Mal Kelapa Gading tumbuh dari 32.000 m² (1990) menjadi sekitar 150.000 m² (2010).", "Mengulang pola yang sama di lokasi baru: Serpong (bersama Grup Batik Keris, 1991), Bekasi, Bandung, Bogor, dan Makassar."], "end": "Masih berjalan; Summarecon Agung tercatat di Bursa Efek Jakarta dan Surabaya sejak 7 Mei 1990.", "lesson": "Mal menaikkan nilai rumah di sekitarnya, dan rumah di sekitarnya mendatangkan pengunjung ke mal. Pengembang yang memiliki keduanya menikmati kedua sisi."}, "tree": {"name": "Soetjipto Nagaria", "years": "l. 1940", "info": "Liong Sie Tjien; alumnus SMA Pa Hoa dan Teknik Kimia ITB; pendiri Summarecon 1975", "spouse": {"name": "Liliawati Rahardjo", "info": "aktif di Yayasan Buddha Tzu Chi"}}, "biz": {"group": "Summarecon", "companies": [{"pt": "PT Summarecon Agung Tbk", "code": "SMRA", "info": "kota mandiri dan mal, didirikan 26 November 1975", "products": ["Summarecon Kelapa Gading", "Mal Kelapa Gading", "Summarecon Mal Serpong", "Summarecon Mal Bekasi"]}]}},
+    {"name": "Tjandra Family (Mulia)", "role": {"era": "1970-an–kini", "base": "Jakarta", "sector": "Konstruksi, properti, kaca dan keramik", "summary": "Tjandra Kusuma (Tjan Boen Hwa) mendirikan Mulialand awal 1970-an bersama tiga anaknya. Grup Mulia membangun gedung kantor, Hotel Mulia Senayan, dan Mal Taman Anggrek, mal terbesar di Asia Tenggara saat dibuka tahun 1996.", "how": ["Mulai dari konstruksi, lalu memiliki gedung yang dibangunnya sendiri untuk disewakan: Wisma Mulia, Wisma GKBI, Plaza 89.", "Menggandeng mitra yang dekat dengan kekuasaan: Mal Taman Anggrek adalah usaha patungan dengan perusahaan Peter Gontha dan Titiek Soeharto.", "Masuk manufaktur bahan bangunan lewat Mulia Industrindo (1986): kaca dan keramik."], "end": "Masih berjalan; menurut Wikipedia Indonesia grup ini memiliki 41 anak perusahaan di dalam dan luar negeri.", "lesson": "Pembangun yang juga memiliki gedungnya mendapat dua kali: untung konstruksi sekali di awal, lalu sewa bertahun-tahun."}, "tree": {"name": "Tjandra Kusuma", "info": "Tjan Boen Hwa; mendirikan Mulialand awal 1970-an bersama tiga anaknya", "children": [{"name": "Eka Tjandranegara"}, {"name": "Gunawan Tjandra"}, {"name": "Djoko Soegiarto Tjandra"}]}, "biz": {"group": "Grup Mulia", "companies": [{"pt": "PT Mulialand", "info": "konstruksi dan properti", "products": ["Hotel Mulia Senayan", "Mulia Resort Nusa Dua", "Wisma Mulia", "Wisma GKBI"]}, {"pt": "PT Mulia Intipelangi", "info": "pengembang dan pengelola mal", "products": ["Mal Taman Anggrek"]}, {"pt": "PT Mulia Industrindo Tbk", "info": "manufaktur, berdiri 5 November 1986", "products": ["Muliaglass", "Mulia Keramik"]}]}},
     {
       name: "Sondakh Family (Rajawali)",
       tree: { ref: "Peter Sondakh", info: "empat anak" },
