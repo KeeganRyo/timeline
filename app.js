@@ -544,6 +544,8 @@
   $("#reset").addEventListener("click", () => { state.q = ""; $("#q").value = ""; resetFilters(); renderList(); });
   for (const g of GROUPS) state.f[g.key] = allOf(g);
   const personalBox = $("#personal");
+  // situs publik: kalau tidak ada catatan pribadi, sakelarnya tidak perlu tampil
+  if (!items.some(it => it.personal)) { personalBox.closest("label").hidden = true; state.personal = false; }
   personalBox.checked = state.personal;
   personalBox.addEventListener("change", () => {
     state.personal = personalBox.checked; store.set("personal", state.personal);

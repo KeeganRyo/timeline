@@ -39,6 +39,8 @@ async function query(id) {
   return rows;
 }
 
+const PRIVATE = /^(mum|mom|mama|ibu|nyokap|bokap|papa|dad|ayah)\b/i;
+
 export function toRow(page, ancient) {
   const p = page.properties;
   const title = text(p.Event);
@@ -69,7 +71,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const out = [];
   for (const db of DBS) for (const page of await query(db.id)) {
     const row = toRow(page, db.ancient);
-    if (row) out.push(row);
+    // situs ini publik: baris pribadi (centang Pribadi, bidang Pribadi, atau keluarga sendiri) tidak ikut diunggah
+    if (row && !row.personal && row.field !== "Pribadi" && !PRIVATE.test(row.title)) out.push(row);
   }
   out.sort((a, b) => a.id.localeCompare(b.id));
   writeFileSync(new URL("../notion-data.js", import.meta.url),
