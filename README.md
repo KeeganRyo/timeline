@@ -1,6 +1,8 @@
-# Random Timeline
+# Rhyme
 
-Webapp linimasa pribadi: kejadian dan tokoh sejarah diurutkan sesuai waktu, lengkap dengan fakta menarik dan grafik rentang hidup.
+Sebelumnya bernama Random Timeline. Janjinya: bikin pemula ngerti gambaran besar ekonomi tanpa pusing, lewat tujuh ide inti (`ideas.js`) dan contoh nyata dari sejarah.
+
+Isinya: pelajaran tiga menit per ide, linimasa kejadian dan tokoh, History Rhymes (pola yang berulang), dan alat hitung seperti dulu vs sekarang.
 
 Sumber awal datanya catatan Notion *Random Timeline*. Sekarang `data.js` yang jadi sumber utamanya.
 

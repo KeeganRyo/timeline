@@ -1031,7 +1031,7 @@
     try { navigator.clipboard.writeText(t).then(() => { sfx("copy"); toast(ok); }, fall); } catch { fall(); }
   };
   const shareItem = it => {
-    const url = evUrl(it), title = it.title + " · Random Timeline";
+    const url = evUrl(it), title = it.title + " · Rhyme";
     if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share({ title, text: it.simple || it.title, url }).catch(() => {});
     else copyText(url, "Link kejadian disalin");
   };
@@ -1277,7 +1277,7 @@
         if (!confirm(`Pulihkan ${keys.length} data dari cadangan ${String(j.at || "").slice(0, 10)}? Progres di perangkat ini akan ditimpa.`)) return;
         keys.forEach(k => localStorage.setItem(k, j.data[k]));
         sfx("done"); toast("Cadangan dipulihkan, memuat ulang…"); setTimeout(() => location.reload(), 700);
-      } catch { sfx("bad"); toast("File ini bukan cadangan Random Timeline"); }
+      } catch { sfx("bad"); toast("File ini bukan cadangan dari app ini"); }
       ev.target.value = "";
     };
     rd.readAsText(f);

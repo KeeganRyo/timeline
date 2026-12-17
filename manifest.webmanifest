@@ -1,7 +1,7 @@
 {
-  "name": "Random Timeline",
-  "short_name": "Timeline",
-  "description": "Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.",
+  "name": "Rhyme",
+  "short_name": "Rhyme",
+  "description": "Gambaran besar ekonomi tanpa pusing: tujuh ide sederhana, pelajaran tiga menit, dan contoh nyata dari sejarah uang dan bisnis.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
