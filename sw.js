@@ -1,7 +1,7 @@
 // Network first, so a new version shows as soon as it is online; the cache is only a fallback when offline.
-const CACHE = "timeline-v82";
-const SHELL = ["./", "index.html", "styles.css?v=83", "app.js?v=83",
-  "games.js?v=83", "icons.js?v=83", "sound.js?v=83", "learn.js?v=83", "learn2.js?v=83", "learn3.js?v=83", "ideas.js?v=83", "data.js?v=83", "explain.js?v=83", "names.js?v=83", "quotes.js?v=83", "images/manifest.js?v=83", "images/own/index.js", "notion-data.js?v=83", "series.js?v=83", "charts.js?v=83", "schools.js?v=83", "markets.js?v=83", "systems.js?v=83", "buyout.js?v=83", "savings.js?v=83", "loans.js?v=83", "tax.js?v=83", "rhymes.js?v=83", "sw-register.js?v=83", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.svg", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+const CACHE = "timeline-v83";
+const SHELL = ["./", "index.html", "styles.css?v=84", "app.js?v=84",
+  "games.js?v=84", "icons.js?v=84", "sound.js?v=84", "learn.js?v=84", "learn2.js?v=84", "learn3.js?v=84", "ideas.js?v=84", "data.js?v=84", "explain.js?v=84", "names.js?v=84", "quotes.js?v=84", "images/manifest.js?v=84", "images/own/index.js", "notion-data.js?v=84", "series.js?v=84", "charts.js?v=84", "schools.js?v=84", "markets.js?v=84", "systems.js?v=84", "buyout.js?v=84", "savings.js?v=84", "loans.js?v=84", "tax.js?v=84", "rhymes.js?v=84", "sw-register.js?v=84", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.svg", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 // hanya file milik situs ini dan font Google yang disimpan untuk offline
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
