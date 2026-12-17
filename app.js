@@ -1839,11 +1839,12 @@
       .filter(n => NM[n.term])
       .map(n => ({ ...n, len: Math.max(...n.words.map(w => w.length)), re: new RegExp("(?<![\\p{L}\\d])(" + n.words.map(reEsc).join("|") + ")(?![\\p{L}\\d])", "iu") }))
       .sort((x, y) => y.len - x.len);
+    const cardText = s => [...s.text, ...(s.list || []).flatMap(x => x.slice(1)), ...(s.flow ? s.flow.s.map(x => x[1]) : []), ...(s.vs ? [s.vs.a, s.vs.b].flatMap(x => x.slice(1)) : []), ...(s.post || []), s.tip || "", s.ex || ""].join(" ");
     const findName = (title, text, seen) =>
       (NMK.find(n => !seen.has(n.term) && n.re.test(title)) || NMK.find(n => !n.basic && !seen.has(n.term) && n.re.test(text)) || {}).term || null;
     const lessonTerms = l => {
       const seen = new Set();
-      for (const s of l.steps) if (s.t === "card") { for (let k = 0; k < 2; k++) { const t = findName(s.title, s.text.join(" ") + " " + (s.ex || ""), seen); if (t) seen.add(t); } }
+      for (const s of l.steps) if (s.t === "card") { for (let k = 0; k < 2; k++) { const t = findName(s.title, cardText(s), seen); if (t) seen.add(t); } }
       return [...seen].slice(0, 6).map(t => GL.findIndex(g => g.term === t)).filter(i => i >= 0);
     };
 
@@ -2033,23 +2034,57 @@
     // layar pembuka: tujuan pelajaran dan kata kunci (bisa diketuk untuk melihat arti dan asal namanya)
     const drawIntro = () => {
       const l = S.node.l, terms = lessonTerms(l), qn = l.steps.filter(s => s.t !== "card").length;
-      shell(`<p class="le-kind">${IC(S.node.u.icon)}${esc(S.node.u.title)} · Pelajaran ${S.node.li + 1}</p><h2 class="le-h">${esc(S.title)}</h2>
+      shell(`<div class="le-khead"><span class="le-art" aria-hidden="true">${IC(l.icon || S.node.u.icon)}</span><div><p class="le-kind">${esc(S.node.u.title)} · Pelajaran ${S.node.li + 1}</p><h2 class="le-h">${esc(S.title)}</h2></div></div>
         ${S.meta.why ? `<div class="le-why"><p class="le-gh">${IC("lightbulb")}<b>Kenapa ini penting buat kamu</b></p><p>${gloss(S.meta.why)}</p></div>` : ""}
         <div class="le-goal"><p class="le-gh">${IC("target")}<b>Setelah pelajaran ini, kamu bisa</b></p><p>${gloss(S.meta.goal)}</p></div>
         ${terms.length ? `<div class="le-kw"><p class="le-gh">${IC("book-marked")}<b>Kata kunci</b><span>Ketuk untuk melihat arti dan asal namanya</span></p><div class="le-kwl">${terms.map(i => `<button type="button" class="term le-kwb" data-term="${i}" aria-expanded="false">${esc(GL[i].term)}</button>`).join("")}</div></div>` : ""}
         <p class="le-meta">${IC("clock")}${l.steps.filter(s => s.t === "card").length} konsep, ${qn} soal, sekitar 3 menit</p>`,
         `<div class="le-foot"><div class="le-fin"><span></span><button type="button" class="pill dark le-go" data-le="go">${IC("play")}Mulai</button></div></div>`);
     };
+    // ---- kartu konsep: ilustrasi, angka ditebalkan, dan blok terstruktur (daftar, alur, hitungan, perbandingan)
+    // Ilustrasi kartu: s.art kalau ada; kalau tidak, ditebak dari kata kunci judul; terakhir ikon pelajaran atau unit.
+    const ART = [
+      [/cabai|panen|beras|petani|sawah|pangan|gandum/i, "wheat"], [/minyak goreng|sawit|cpo/i, "droplets"], [/bbm|bensin|premium|solar|pertalite/i, "fuel"],
+      [/\bai\b|chatgpt|komputer|\bchip|internet/i, "cpu"], [/mesin|pabrik|ban berjalan|ford|luddite|tenun|\buap\b/i, "factory"], [/traktor|cangkul|\balat\b/i, "tractor"],
+      [/rush|panik|antre|nasabah/i, "users-round"], [/bank|lps|fdic|bank sentral|the fed|\bbi\b/i, "landmark"],
+      [/rumah|kpr|properti/i, "house"], [/utang|pinjam|kredit|leverage/i, "hand-coins"], [/bunga berbunga|compounding/i, "sprout"],
+      [/bunga|suku bunga|imbal hasil|deposito/i, "percent"], [/bodong|ponzi|terlalu bagus|\bluna\b|terra-/i, "triangle-alert"],
+      [/inflasi|harga naik|mahal/i, "trending-up"], [/cetak|mencetak/i, "printer"], [/barter|tukar/i, "arrow-left-right"],
+      [/kurs|dolar|rupiah|devisa|baht/i, "circle-dollar-sign"], [/ekspor|impor|tarif|dagang|berdagang/i, "ship"],
+      [/pajak|ppn|apbn|anggaran/i, "receipt"], [/blt|bantuan|subsidi/i, "hand-helping"], [/perang|romawi|kaisar/i, "swords"],
+      [/krisis|runtuh|hancur|anjlok/i, "trending-down"], [/kertas|\buang\b/i, "banknote"], [/negara|pemerintah/i, "building-2"],
+      [/pertanyaan|siapa yang kena/i, "circle-help"], [/\bpeta\b|\bide\b/i, "map"]
+    ];
+    const artOf = s => s.art || (ART.find(([re]) => re.test(s.title)) || [])[1] || (S.node ? S.node.l.icon || S.node.u.icon : "lightbulb");
+    // Angka penting (rupiah, dolar, persen) ditebalkan supaya mata langsung menangkapnya; hanya di teks, tidak di dalam tag.
+    const NUMRE = /(Rp\s?\d(?:[.,]?\d)*(?:\s(?:ribu|juta|miliar|triliun))?|\d(?:[.,]?\d)*(?:–\d(?:[.,]?\d)*)?\s?(?:persen|%)|\d(?:[.,]?\d)*\s(?:juta|miliar|triliun)\s(?:dolar|rupiah))/g;
+    const emph = html => html.split(/(<[^>]+>)/).map(x => x.startsWith("<") ? x : x.replace(NUMRE, '<span class="le-num">$1</span>')).join("");
+    const rich = (str, used) => emph(gloss(str, used));
+    const blocksHtml = (s, used) => {
+      let h = "";
+      if (s.list) h += `<ul class="le-list${s.list.every(x => !x[2]) ? " mini" : s.list.length > 5 ? " tight" : ""}">${s.list.map(([ic, b, t], n) => `<li><span class="le-lic" aria-hidden="true">${IC(ic)}${s.num ? `<i>${n + 1}</i>` : ""}</span><div><b>${esc(b)}</b>${t ? `<span>${rich(t, used)}</span>` : ""}</div></li>`).join("")}</ul>`;
+      if (s.flow) h += `<div class="le-blk le-flow">${s.flow.h ? `<p class="le-bh">${esc(s.flow.h)}</p>` : ""}<ol>${s.flow.s.map(([ic, t, tone]) => `<li class="${tone || ""}"><span class="le-fic" aria-hidden="true">${IC(ic)}</span><p>${rich(t, used)}</p></li>`).join("")}</ol></div>`;
+      if (s.calc) h += `<div class="le-blk le-calc">${s.calc.h ? `<p class="le-bh">${IC("calculator")}${esc(s.calc.h)}</p>` : ""}<dl>${s.calc.rows.map(([k, v, kind, sub]) => `<div class="${kind || ""}"><dt>${esc(k)}${sub ? `<small>${esc(sub)}</small>` : ""}</dt><dd>${/\bup\b/.test(kind) ? IC("trending-up") : /\bdown\b/.test(kind) ? IC("trending-down") : ""}${esc(v)}</dd></div>`).join("")}</dl>${s.calc.note ? `<p class="le-cn">${rich(s.calc.note, used)}</p>` : ""}</div>`;
+      if (s.vs) h += `<div class="le-vs">${[s.vs.a, s.vs.b].map(([ic, b, t], n) => `<div class="${n ? "b" : "a"}"><span class="le-vic" aria-hidden="true">${IC(ic)}</span><b>${esc(b)}</b><p>${rich(t, used)}</p></div>`).join(`<span class="le-vsx" aria-hidden="true">vs</span>`)}</div>`;
+      if (s.post) h += s.post.map(p => `<p class="le-post">${rich(p, used)}</p>`).join("");
+      if (s.tip) h += `<div class="le-tip"><span class="le-tic" aria-hidden="true">${IC("smile")}</span><div><b>Intinya</b><p>${rich(s.tip, used)}</p></div></div>`;
+      return h;
+    };
+    const cardPos = s => {
+      if (S.kind !== "lesson") return "";
+      const cs = S.node.l.steps.filter(x => x.t === "card"), n = cs.findIndex(x => x.title === s.title);
+      return n < 0 ? "" : `Konsep ${n + 1} dari ${cs.length}`;
+    };
     const drawStep = () => {
       const s = S.queue[S.i];
       const unitIc = S.node ? S.node.u.icon : "brain";
       let body = "", ready = false;
       if (s.t === "card") {
-        const it = s.see ? evT(s.see) : null;
-        body = `<p class="le-kind">${IC("lightbulb")}Konsep baru</p><h2 class="le-h">${esc(s.title)}</h2>
-          <div class="le-card">${s.text.map(p => `<p>${gloss(p)}</p>`).join("")}
-          ${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${gloss(s.ex)}</p></div>` : ""}</div>
-          ${(() => { if (S.kind !== "lesson") return ""; const t = s.nm !== undefined ? s.nm : (s.nm = findName(s.title, s.text.join(" ") + " " + (s.ex || ""), S.names)); if (!t) return ""; S.names.add(t); return nameBox([t], "le-nm"); })()}
+        const it = s.see ? evT(s.see) : null, used = new Set();
+        body = `<div class="le-khead"><span class="le-art" aria-hidden="true">${IC(artOf(s))}</span><div><p class="le-kind">${cardPos(s) || "Konsep baru"}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>
+          <div class="le-card">${s.text.map(p => `<p>${rich(p, used)}</p>`).join("")}${blocksHtml(s, used)}
+          ${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${rich(s.ex, used)}</p></div>` : ""}</div>
+          ${(() => { if (S.kind !== "lesson") return ""; const t = s.nm !== undefined ? s.nm : (s.nm = findName(s.title, cardText(s), S.names)); if (!t) return ""; S.names.add(t); return nameBox([t], "le-nm"); })()}
           ${it ? `<figure class="le-fig">${avatar(it, "lefig")}<figcaption><span>${esc(fmtWhen(it))}</span><b>${esc(it.title)}</b></figcaption></figure>` : ""}`;
         ready = true;
       } else if (s.t === "pick" || s.t === "when") {

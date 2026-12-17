@@ -84,6 +84,9 @@ for (const f of T.families || []) {
 
 // ---- kurikulum belajar
 const L = W.LEARN;
+// nama ikon yang tersedia (icons.js), untuk memeriksa ikon di kartu pelajaran
+const ICONSET = new Set([...read("icons.js").matchAll(/"([a-z0-9-]+)":\s*"/g)].map(m => m[1]));
+const icOk = (ic, at) => { if (!ICONSET.has(ic)) err("learn", `${at}: ikon "${ic}" tidak ada di icons.js`); };
 if (L) {
   const ids = new Set();
   for (const u of L.units) for (const l of u.lessons) {
@@ -91,6 +94,14 @@ if (L) {
     l.steps.forEach((s, i) => {
       const at = `${l.id}#${i}`;
       if (s.see && !events.has(s.see)) err("learn", `${at}: see "${s.see}" tidak ada`);
+      if (s.t === "card") {
+        if (!Array.isArray(s.text) || !(s.text.length || s.list || s.flow || s.calc || s.vs)) err("learn", `${at}: kartu tanpa isi`);
+        if (s.art) icOk(s.art, at);
+        for (const x of s.list || []) { icOk(x[0], at); if (!x[1]) err("learn", `${at}: item daftar tanpa judul`); }
+        for (const x of (s.flow || {}).s || []) { icOk(x[0], at); if (x[2] && !["good", "bad", "key"].includes(x[2])) err("learn", `${at}: nada alur "${x[2]}" tidak dikenal`); }
+        if (s.vs) for (const x of [s.vs.a, s.vs.b]) { if (!x) err("learn", `${at}: perbandingan kurang satu sisi`); else icOk(x[0], at); }
+        for (const r of (s.calc || {}).rows || []) if (r.length < 2) err("learn", `${at}: baris hitungan tidak lengkap`);
+      }
       for (const t of s.items || []) if (!events.has(t)) err("learn", `${at}: urutan "${t}" tidak ada`);
       if ((s.t === "pick" || s.t === "blank") && !(s.opts || s.options || []).length) err("learn", `${at}: soal tanpa pilihan`);
       if (s.t === "order" && (s.items || []).length < 2) err("learn", `${at}: soal urutan kurang dari 2 item`);
