@@ -2001,7 +2001,7 @@
       if (s.t === "when") return makeWhen(s);
       if (s.t === "pick" || s.t === "blank") return { ...s, opts: shuffle(s.opts.map((o, i) => ({ label: o, ok: i === 0 }))) };
       if (s.t === "tf") return { ...s, opts: [{ label: "Benar", ok: s.a === true, ic: "check" }, { label: "Salah", ok: s.a === false, ic: "x" }] };
-      if (s.t === "match") return { ...s, left: shuffle(s.pairs.map((p, i) => ({ i, label: p[0] }))), right: shuffle(s.pairs.map((p, i) => ({ i, label: p[1] }))), got: new Set(), mis: 0 };
+      if (s.t === "match") return { ...s, left: shuffle(s.pairs.map((p, i) => ({ i, label: p[0] }))), right: shuffle(s.pairs.map((p, i) => ({ i, label: p[1], sub: p[2] }))), gotL: [], gotR: [], mis: 0 };
       if (s.t === "order") { const its = s.items.map(evT).filter(Boolean); return { ...s, its, pool: shuffle([...its]), seq: [] }; }
       return { ...s };
     };
@@ -2097,25 +2097,27 @@
           ${it ? `<figure class="le-fig">${avatar(it, "lefig")}<figcaption><span>${esc(fmtWhen(it))}</span><b>${esc(it.title)}</b></figcaption></figure>` : ""}`;
         ready = true;
       } else if (s.t === "pick" || s.t === "when") {
-        body = `<p class="le-kind">${IC(s.t === "when" ? "calendar" : "circle-help")}${s.t === "when" ? "Kapan terjadi?" : "Pilih jawaban yang tepat"}</p><h2 class="le-h">${esc(s.q)}</h2>
+        body = `<p class="le-kind">${IC(s.t === "when" ? "calendar" : "circle-help")}${s.t === "when" ? "Kapan terjadi?" : "Pilih jawaban yang tepat"}</p><h2 class="le-h">${gloss(s.q)}</h2>
           ${s.it ? `<div class="le-face">${avatar(s.it, "leface")}</div>` : ""}
           <div class="le-opts">${s.opts.map((o, i) => optBtn(o, i)).join("")}</div>`;
         ready = S.pick != null;
       } else if (s.t === "tf") {
-        body = `<p class="le-kind">${IC("scale")}Benar atau salah?</p><blockquote class="le-quote">${esc(s.q)}</blockquote>
+        body = `<p class="le-kind">${IC("scale")}Benar atau salah?</p><blockquote class="le-quote">${gloss(s.q)}</blockquote>
           <div class="le-opts two">${s.opts.map((o, i) => optBtn(o, i, " big")).join("")}</div>`;
         ready = S.pick != null;
       } else if (s.t === "blank") {
-        const [a, b] = s.q.split("___");
+        const [a, b] = s.q.split("___"), gu = new Set();
         const fill = S.pick != null ? `<span class="le-slot on${S.phase === "ask" ? "" : s.opts[S.pick].ok ? " right" : " wrong"}">${esc(s.opts[S.pick].label)}</span>` : `<span class="le-slot">&nbsp;</span>`;
-        body = `<p class="le-kind">${IC("puzzle")}Lengkapi kalimatnya</p><h2 class="le-h le-sent">${esc(a)}${fill}${esc(b || "")}</h2>
+        body = `<p class="le-kind">${IC("puzzle")}Lengkapi kalimatnya</p><h2 class="le-h le-sent">${gloss(a, gu)}${fill}${gloss(b || "", gu)}</h2>
           <div class="le-chips">${s.opts.map((o, i) => `<button type="button" class="le-chip${S.pick === i ? " used" : ""}${S.phase !== "ask" && o.ok ? " right" : ""}" data-opt="${i}" ${S.phase === "ask" ? "" : "disabled"}><kbd>${i + 1}</kbd>${esc(o.label)}</button>`).join("")}</div>`;
         ready = S.pick != null;
       } else if (s.t === "match") {
-        const col = (arr, side) => arr.map(x => `<button type="button" class="le-m${s.got.has(x.i) ? " got" : ""}${s.sel && s.sel.side === side && s.sel.i === x.i ? " sel" : ""}${s.flash && s.flash[side] === x.i ? " bad" : ""}" data-m="${side}:${x.i}" ${s.got.has(x.i) ? "disabled" : ""}>${esc(x.label)}</button>`).join("");
-        body = `<p class="le-kind">${IC("link")}${esc(s.q || "Pasangkan")}</p><h2 class="le-h">Ketuk satu di kiri, lalu pasangannya di kanan</h2>
+        const gotOf = side => side === "L" ? s.gotL : s.gotR;
+        // Pasangan yang sudah benar diberi nomor yang sama di kiri dan kanan, supaya terlihat mana berpasangan dengan mana.
+        const col = (arr, side) => arr.map(x => { const k = gotOf(side).indexOf(x.i); return `<button type="button" class="le-m${k >= 0 ? " got" : ""}${s.sel && s.sel.side === side && s.sel.i === x.i ? " sel" : ""}${s.flash && s.flash[side] === x.i ? " bad" : ""}${x.sub ? " has-sub" : ""}" data-m="${side}:${x.i}" ${k >= 0 ? "disabled" : ""}>${k >= 0 ? `<span class="le-mk" aria-label="pasangan ${k + 1}">${k + 1}</span>` : ""}<span class="le-mt"><span>${esc(x.label)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span></button>`; }).join("");
+        body = `<p class="le-kind">${IC("link")}Cari pasangannya</p><h2 class="le-h le-mh">${gloss(s.q || "Pasangkan yang cocok")}</h2><p class="le-hint">${IC("info")}Ketuk satu di kiri, lalu pasangannya di kanan.</p>
           <div class="le-match"><div>${col(s.left, "L")}</div><div>${col(s.right, "R")}</div></div>`;
-        ready = s.got.size === s.pairs.length;
+        ready = s.gotL.length === s.pairs.length;
       } else if (s.t === "order") {
         const tile = (it, where) => `<button type="button" class="le-ev" data-ord="${where}:${it.id}" ${S.phase === "ask" ? "" : "disabled"}>${avatar(it, "leev")}<span class="le-evt"><span>${esc(it.title)}</span>${S.phase !== "ask" ? `<em>${esc(fmtWhen(it))}</em>` : ""}</span></button>`;
         body = `<p class="le-kind">${IC("list-ordered")}Urutkan</p><h2 class="le-h">${esc(s.q || "Urutkan dari yang paling lama")}</h2>
@@ -2125,11 +2127,11 @@
       }
       let fb = "", label = "Periksa";
       if (s.t === "card") label = "Lanjut";
-      if (S.phase === "ok") { label = "Lanjut"; fb = `<div class="le-fb">${IC("circle-check")}<div><b>${rand(["Bagus!", "Tepat!", "Mantap!", "Benar!"])}</b>${s.why ? `<p>${esc(s.why)}</p>` : ""}</div></div>`; }
+      if (S.phase === "ok") { label = "Lanjut"; fb = `<div class="le-fb">${IC("circle-check")}<div><b>${rand(["Bagus!", "Tepat!", "Mantap!", "Benar!"])}</b>${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`; }
       if (S.phase === "bad") {
         label = "Mengerti";
         const right = s.opts ? s.opts.find(o => o.ok)?.label : s.t === "order" ? [...s.its].sort((a, b) => a.t - b.t).map(it => it.title).join(" → ") : "";
-        fb = `<div class="le-fb">${IC("circle-x")}<div><b>Kurang tepat</b>${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.why ? `<p>${esc(s.why)}</p>` : ""}</div></div>`;
+        fb = `<div class="le-fb">${IC("circle-x")}<div><b>Kurang tepat</b>${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.t === "match" ? `<p>Ada pasangan yang sempat tertukar. Perhatikan nomornya: angka yang sama berarti satu pasangan.</p>` : ""}${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`;
       }
       if (s.t === "match" && S.phase === "ask") label = "Lanjut";
       shell(body, footHtml(label, S.phase !== "ask" || ready || s.t === "card", fb));
@@ -2226,12 +2228,14 @@
         s.flash = null;
         if (!s.sel || s.sel.side === side) s.sel = { side, i: n };
         else {
-          if (s.sel.i === n) { s.got.add(n); if (s.got.size < s.pairs.length) sfx("pair"); }
+          const li = side === "L" ? n : s.sel.i, ri = side === "R" ? n : s.sel.i;
+          // Bandingkan label, bukan nomor: soal klasifikasi punya beberapa jawaban kanan yang sama (mis. dua kali "Mikro").
+          if (li === ri || s.pairs[li][1] === s.pairs[ri][1]) { s.gotL.push(li); s.gotR.push(ri); if (s.gotL.length < s.pairs.length) sfx("pair"); }
           else { sfx("miss"); s.mis++; s.flash = { [s.sel.side]: s.sel.i, [side]: n }; if (s.mis === 1) { S.hearts--; S.mistakes++; if (!L.miss.includes(s.key)) L.miss.push(s.key); saveL(); } }
           s.sel = null;
         }
         drawStep();
-        if (s.got.size === s.pairs.length) { grade(s.key, !s.mis); S.asked++; S.prog++; S.phase = s.mis ? "bad" : "ok"; sfx(s.mis ? "done" : "ok"); if (!s.mis) L.miss = L.miss.filter(k => k !== s.key); saveL(); if (S.hearts <= 0) S.phase = "bad"; drawStep(); ov.querySelector(".le-go")?.focus(); }
+        if (s.gotL.length === s.pairs.length) { grade(s.key, !s.mis); S.asked++; S.prog++; S.phase = s.mis ? "bad" : "ok"; sfx(s.mis ? "done" : "ok"); if (!s.mis) L.miss = L.miss.filter(k => k !== s.key); saveL(); if (S.hearts <= 0) S.phase = "bad"; drawStep(); ov.querySelector(".le-go")?.focus(); }
         else if (S.hearts <= 0) finish(false);
         else ov.querySelector(`[data-m="${side}:${n}"]:not([disabled])`)?.focus();
         return;
