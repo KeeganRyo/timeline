@@ -2069,6 +2069,7 @@
     const NUMRE = /(Rp\s?\d(?:[.,]?\d)*(?:\s(?:ribu|juta|miliar|triliun))?|\d(?:[.,]?\d)*(?:–\d(?:[.,]?\d)*)?\s?(?:persen|%)|\d(?:[.,]?\d)*\s(?:juta|miliar|triliun)\s(?:dolar|rupiah))/g;
     const emph = html => html.split(/(<[^>]+>)/).map(x => x.startsWith("<") ? x : x.replace(NUMRE, '<span class="le-num">$1</span>')).join("");
     const rich = (str, used) => emph(gloss(str, used));
+    const tipHtml = (s, used) => s.tip ? `<div class="le-tip"><span class="le-tic" aria-hidden="true">${IC("smile")}</span><div><b>Intinya</b><p>${rich(s.tip, used)}</p></div></div>` : "";
     const blocksHtml = (s, used) => {
       let h = "";
       if (s.list) h += `<ul class="le-list${s.list.every(x => !x[2]) ? " mini" : s.list.length > 5 ? " tight" : ""}">${s.list.map(([ic, b, t], n) => `<li><span class="le-lic" aria-hidden="true">${IC(ic)}${s.num ? `<i>${n + 1}</i>` : ""}</span><div><b>${esc(b)}</b>${t ? `<span>${rich(t, used)}</span>` : ""}</div></li>`).join("")}</ul>`;
@@ -2076,7 +2077,6 @@
       if (s.vs) h += `<div class="le-vs">${[s.vs.a, s.vs.b].map(([ic, b, t], n) => `<div class="${n ? "b" : "a"}"><span class="le-vic" aria-hidden="true">${IC(ic)}</span><b>${esc(b)}</b><p>${rich(t, used)}</p></div>`).join(`<span class="le-vsx" aria-hidden="true">vs</span>`)}</div>`;
       if (s.calc) h += `<div class="le-blk le-calc">${s.calc.h ? `<p class="le-bh">${IC("calculator")}${esc(s.calc.h)}</p>` : ""}<dl>${s.calc.rows.map(([k, v, kind, sub]) => `<div class="${kind || ""}"><dt>${esc(k)}${sub ? `<small>${esc(sub)}</small>` : ""}</dt><dd>${/\bup\b/.test(kind) ? IC("trending-up") : /\bdown\b/.test(kind) ? IC("trending-down") : ""}${esc(v)}</dd></div>`).join("")}</dl>${s.calc.note ? `<p class="le-cn">${rich(s.calc.note, used)}</p>` : ""}</div>`;
       if (s.post) h += s.post.map(p => `<p class="le-post">${rich(p, used)}</p>`).join("");
-      if (s.tip) h += `<div class="le-tip"><span class="le-tic" aria-hidden="true">${IC("smile")}</span><div><b>Intinya</b><p>${rich(s.tip, used)}</p></div></div>`;
       return h;
     };
     const cardPos = s => {
@@ -2092,7 +2092,7 @@
         const it = s.see ? evT(s.see) : null, used = new Set();
         body = `<div class="le-khead"><span class="le-art" aria-hidden="true">${IC(artOf(s))}</span><div><p class="le-kind">${cardPos(s) || "Konsep baru"}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>
           <div class="le-card">${s.text.map(p => `<p>${rich(p, used)}</p>`).join("")}${blocksHtml(s, used)}
-          ${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${rich(s.ex, used)}</p></div>` : ""}</div>
+          ${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${rich(s.ex, used)}</p></div>` : ""}${tipHtml(s, used)}</div>
           ${(() => { if (S.kind !== "lesson") return ""; const t = s.nm !== undefined ? s.nm : (s.nm = findName(s.title, cardText(s), S.names)); if (!t) return ""; S.names.add(t); return nameBox([t], "le-nm"); })()}
           ${it ? `<figure class="le-fig">${avatar(it, "lefig")}<figcaption><span>${esc(fmtWhen(it))}</span><b>${esc(it.title)}</b></figcaption></figure>` : ""}`;
         ready = true;
