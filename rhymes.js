@@ -10,7 +10,7 @@ window.RHYMES = {
   },
   patterns: [
     {
-      id: "bubble", title: "Speculative Bubbles", icon: "trending-up",
+      id: "bubble", idea: 3, title: "Speculative Bubbles", icon: "trending-up",
       line: "Cerita baru, uang mudah, semua orang ikut beli, lalu harga runtuh.",
       cause: "Ada hal baru yang membuat orang yakin harga akan naik terus: bunga langka, perusahaan dagang, internet, kripto. Uang murah dan pinjaman membuat makin banyak orang ikut, sampai harga lepas jauh dari nilai sebenarnya.",
       stages: ["Cerita 'kali ini beda'", "Bahan bakarnya", "Yang memecahkan", "Sesudahnya"],
@@ -48,10 +48,10 @@ window.RHYMES = {
       ],
       verdict: "Rimanya kuat di urutan kejadiannya: cerita baru, uang mudah, lalu runtuh cepat. Besarnya kerusakan ditentukan oleh utang dan bank. Tulip dan dot-com relatif tidak menyeret bank, sedangkan 1929 dan Jepang menyeret bank lalu seluruh ekonomi.",
       watch: "Kalau semua orang di sekitarmu membicarakan satu aset dan yang belum ikut merasa ketinggalan, itu tanda yang sama dengan Amsterdam 1637.",
-      units: ["u5", "u21"]
+      units: ["u43", "u5", "u21"]
     },
     {
-      id: "print", title: "Printing Money to Pay the Bills", icon: "printer",
+      id: "print", idea: 2, title: "Printing Money to Pay the Bills", icon: "printer",
       line: "Pemerintah tak sanggup bayar, mesin cetak uang dinyalakan, harga meledak.",
       cause: "Negara punya belanja besar, entah perang, pampasan, atau proyek, tapi pajak dan pinjamannya tidak cukup. Jalan pintasnya mencetak uang. Uang bertambah jauh lebih cepat dari barang, jadi harga naik, orang buru-buru membelanjakan uangnya, dan harga naik makin cepat.",
       stages: ["Kenapa butuh uang", "Cara menutupnya", "Seberapa parah", "Cara keluarnya"],
@@ -86,14 +86,14 @@ window.RHYMES = {
       diff: [
         "Jerman dan Hungaria berhasil menghentikannya dengan mata uang baru sekaligus anggaran yang dibereskan; sanering 1959 gagal karena defisit jalan terus.",
         "Zimbabwe akhirnya meninggalkan mata uangnya sendiri dan memakai dolar Amerika.",
-        "Indonesia mengunci pelajarannya dalam undang-undang: sejak 1999 Bank Indonesia tidak boleh membiayai defisit pemerintah."
+        "Indonesia mengunci pelajarannya dalam undang-undang: sejak 1999 Bank Indonesia dibuat independen dan dibatasi membiayai pemerintah. Pengecualian sementara dibuat saat pandemi 2020, ketika BI ikut membeli surat utang negara lewat skema berbagi beban."
       ],
       verdict: "Salah satu rima paling setia dalam sejarah ekonomi: tiga tahap pertama hampir selalu sama. Bedanya ada di tahap terakhir. Yang berhasil keluar selalu membereskan anggarannya, bukan sekadar mengganti uang atau mencoret nol.",
       watch: "Tanda awalnya: bank sentral ditekan untuk membiayai pemerintah, dan inflasi dijawab dengan mematok harga, bukan memperbaiki anggaran.",
-      units: ["u3", "u22"]
+      units: ["u42", "u3", "u22"]
     },
     {
-      id: "dollar", title: "Borrowed in Dollars", icon: "banknote",
+      id: "dollar", idea: 6, title: "Borrowed in Dollars", icon: "banknote",
       line: "Utang dolar terasa murah, kurs dipatok, lalu modal kabur serentak.",
       cause: "Saat bunga dunia rendah, negara dan perusahaan di negara berkembang meminjam dolar karena lebih murah. Kurs dipatok supaya terasa aman. Begitu bunga Amerika naik atau investor ragu, uang keluar serentak, patokan jebol, dan utang dolar mendadak membengkak dalam mata uang sendiri.",
       stages: ["Siapa yang berutang", "Rasa aman yang palsu", "Pemicu", "Akibatnya"],
@@ -137,10 +137,10 @@ window.RHYMES = {
       ],
       verdict: "Rimanya kuat dan terus kembali: 1982, 1994, 1997, 1998, 2001, 2018. Yang berbeda dari satu krisis ke krisis lain adalah siapa yang berutang, pemerintah atau swasta, dan seberapa kaku kursnya dipatok.",
       watch: "Waspadai saat bunga The Fed naik cepat sementara banyak perusahaan punya utang dolar tanpa lindung nilai.",
-      units: ["u4", "u7"]
+      units: ["u46", "u4", "u7"]
     },
     {
-      id: "run", title: "Bank Runs and New Guardians", icon: "landmark",
+      id: "run", idea: 4, title: "Bank Runs and New Guardians", icon: "landmark",
       line: "Bank goyah, nasabah berebut, lalu lahir penjaga baru.",
       cause: "Bank hanya menyimpan sebagian kecil uang nasabah; sisanya dipinjamkan. Selama orang percaya, itu aman. Begitu ada rumor, menarik uang lebih dulu jadi langkah paling masuk akal bagi tiap nasabah, dan bank yang sehat pun bisa tumbang.",
       stages: ["Bank goyah karena", "Pemicu rush", "Siapa yang menolong", "Penjaga yang lahir"],
@@ -181,10 +181,10 @@ window.RHYMES = {
       ],
       verdict: "Rimanya hampir pasti: setiap rush besar diikuti lembaga penjaga yang baru, dan penjaganya selalu datang terlambat. Yang berubah adalah kecepatan rush dan tempatnya, sekarang bisa lewat aplikasi atau di kripto yang belum punya penjaga.",
       watch: "Simpanan bank dijamin LPS sampai Rp2 miliar per nasabah per bank, selama bunganya tidak melebihi bunga penjaminan. Kripto dan investasi bodong tidak punya penjaga seperti itu.",
-      units: ["u2", "u22"]
+      units: ["u44", "u2", "u22"]
     },
     {
-      id: "cap", title: "Price Controls", icon: "tag",
+      id: "cap", idea: 1, title: "Price Controls", icon: "tag",
       line: "Harga dipatok, barangnya menghilang.",
       cause: "Saat harga naik, menetapkan harga tertinggi terasa adil dan cepat. Tapi kalau harga yang dipatok di bawah biaya atau di bawah harga di tempat lain, penjual memilih menahan barang, menjualnya ke luar, atau ke pasar gelap.",
       stages: ["Harga naik karena", "Yang dipatok", "Yang terjadi", "Akhirnya"],
@@ -215,10 +215,10 @@ window.RHYMES = {
       ],
       verdict: "Rimanya sangat setia: begitu harga dipatok di bawah harga pasar, barangnya hilang atau anggarannya bocor. Yang berbeda hanya cara keluarnya: aturannya dicabut, dilonggarkan, atau diganti bantuan langsung.",
       watch: "Saat ada harga eceran tertinggi baru, lihat rak toko beberapa minggu kemudian.",
-      units: ["u15"]
+      units: ["u41", "u15"]
     },
     {
-      id: "tariff", title: "Tariff Wars", icon: "ship",
+      id: "tariff", idea: 6, title: "Tariff Wars", icon: "ship",
       line: "Tarif dipasang untuk melindungi, dibalas, perdagangan menyusut.",
       cause: "Defisit dagang dan pabrik yang tutup membuat tarif impor terdengar seperti cara melindungi pekerja dalam negeri. Negara lain jarang diam: mereka membalas, dan eksportir di kedua sisi ikut terpukul.",
       stages: ["Alasannya", "Tarifnya", "Balasannya", "Akibatnya"],
@@ -243,10 +243,10 @@ window.RHYMES = {
       ],
       verdict: "Rimanya kuat di awal: alasannya mirip dan balasan hampir selalu datang. Akhirnya bisa berbeda: tahun 1930 semua negara saling membalas, sementara pada 2025 banyak negara memilih bernegosiasi.",
       watch: "Indonesia bisa diuntungkan saat pabrik pindah, tapi juga terkena saat tarif dipukul rata ke semua negara.",
-      units: ["u18"]
+      units: ["u46", "u18"]
     },
     {
-      id: "boom", title: "Commodity Booms", icon: "fuel",
+      id: "boom", idea: 6, title: "Commodity Booms", icon: "fuel",
       line: "Harga komoditas tinggi bikin boros, harga jatuh memaksa berbenah.",
       cause: "Saat harga minyak, batu bara, atau sawit melonjak, uang mengalir deras ke negara pengekspor. Belanja dan utang ikut membesar seolah harga tinggi selamanya. Begitu harga turun, penerimaan negara terpukul dan reformasi yang tertunda tiba-tiba jadi keharusan.",
       stages: ["Pemicunya", "Dampak ke negara", "Responsnya", "Pelajarannya"],
@@ -279,10 +279,10 @@ window.RHYMES = {
       ],
       verdict: "Indonesia mengalami rima ini berkali-kali: minyak 1970-an, batu bara 2022, nikel sekarang. Bedanya dengan negara seperti Venezuela, setelah 1986 Indonesia punya sandaran lain berupa manufaktur dan ekspor non-migas.",
       watch: "Saat harga batu bara atau nikel sedang tinggi, tanyakan: uangnya dipakai untuk apa, dan apa rencananya kalau harga turun?",
-      units: ["u9", "u6"]
+      units: ["u46", "u9", "u6"]
     },
     {
-      id: "machine", title: "Machines and Jobs", icon: "cpu",
+      id: "machine", idea: 7, title: "Machines and Jobs", icon: "cpu",
       line: "Mesin baru datang, pekerjaan lama hilang, pekerjaan baru muncul belakangan.",
       cause: "Teknologi baru membuat satu pekerjaan bisa dilakukan lebih cepat dan murah. Untuk ekonomi secara keseluruhan itu kabar baik, tapi bagi orang yang keahliannya digantikan, rasanya seperti kehilangan segalanya.",
       stages: ["Teknologinya", "Yang tergeser", "Reaksinya", "Sesudahnya"],
@@ -311,10 +311,10 @@ window.RHYMES = {
       ],
       verdict: "Rimanya ada di reaksi manusia: takut, menolak, lalu menyesuaikan diri. Bedanya, perubahan sekarang jauh lebih cepat, sehingga waktu untuk belajar keahlian baru makin pendek. Untuk AI, babak terakhirnya belum tertulis.",
       watch: "Keahlian yang paling tahan lama biasanya yang memakai teknologi baru, bukan yang bersaing dengannya.",
-      units: ["u28"]
+      units: ["u47", "u28"]
     },
     {
-      id: "plague", title: "Plagues and Workers", icon: "biohazard",
+      id: "plague", idea: 1, title: "Plagues and Workers", icon: "biohazard",
       line: "Wabah membuat pekerja dan barang langka, harga dan upah naik, pemerintah mencoba menahannya.",
       cause: "Wabah memukul dua sisi sekaligus: orang tidak bisa bekerja dan barang tidak bisa diproduksi atau dikirim. Saat permintaan pulih lebih cepat dari pasokan, upah dan harga naik.",
       stages: ["Guncangannya", "Ke pekerja dan barang", "Respons penguasa", "Jangka panjangnya"],
@@ -340,10 +340,10 @@ window.RHYMES = {
       ],
       verdict: "Rimanya terasa di efek sesudahnya: harga dan upah naik, lalu penguasa mencoba menahannya. Penyebabnya berbeda. Setelah Black Death pekerja benar-benar langka, sementara inflasi setelah Covid lebih banyak datang dari stimulus dan rantai pasok yang macet.",
       watch: "Setelah guncangan besar, perhatikan inflasi satu sampai dua tahun sesudahnya, bukan hanya saat guncangannya terjadi.",
-      units: ["u3", "u30"]
+      units: ["u41", "u3", "u30"]
     },
     {
-      id: "war", title: "Wars and Taxes That Stay", icon: "swords",
+      id: "war", idea: 5, title: "Wars and Taxes That Stay", icon: "swords",
       line: "Perang butuh uang, pajak 'sementara' lahir, lalu menetap.",
       cause: "Perang menghabiskan uang dalam jumlah besar dan cepat. Negara memungut pajak baru, berutang, dan kalau masih kurang, mencetak uang. Setelah perang selesai, pajak dan utangnya jarang ikut pergi.",
       stages: ["Perangnya", "Cara membiayai", "Yang tertinggal"],
@@ -373,10 +373,10 @@ window.RHYMES = {
       ],
       verdict: "Rimanya kuat di tahap kedua dan ketiga: perang hampir selalu meninggalkan pajak atau utang yang menetap. Bedanya ada pada kepercayaan. Negara yang dipercaya bisa meminjam, sedangkan yang tidak dipercaya akhirnya mencetak uang.",
       watch: "Saat sebuah negara memperbesar belanja perang atau pertahanan, tanyakan dari mana uangnya: pajak, utang, atau bank sentral.",
-      units: ["u6", "u31"]
+      units: ["u45", "u6", "u31"]
     },
     {
-      id: "leverage", title: "Too Much Leverage", icon: "scale",
+      id: "leverage", idea: 4, title: "Too Much Leverage", icon: "scale",
       line: "Utang membuat untung kecil jadi besar, dan rugi kecil jadi bencana.",
       cause: "Dengan uang pinjaman, kenaikan harga 10 persen bisa jadi untung berlipat. Tapi penurunan kecil juga bisa menghapus seluruh modal, memaksa penjualan, dan menyeret pemberi pinjaman ikut jatuh.",
       stages: ["Siapa yang berutang", "Untuk apa", "Yang memicu", "Siapa yang ikut menanggung"],
@@ -413,7 +413,7 @@ window.RHYMES = {
       ],
       verdict: "Rimanya sama dari 1772 sampai 2021: utang besar, satu guncangan kecil, lalu penjualan paksa. Yang berubah adalah alatnya, dari taruhan saham sampai derivatif yang tersembunyi, dan siapa yang akhirnya menanggung: bank lain, penabung, atau pembayar pajak.",
       watch: "Pinjaman untuk membeli saham, kripto dengan leverage, atau paylater untuk investasi: polanya sama, hanya ukurannya kecil.",
-      units: ["u8", "u20"]
+      units: ["u44", "u8", "u20"]
     }
   ]
 };

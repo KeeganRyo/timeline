@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=78">
+<link rel="stylesheet" href="styles.css?v=79">
 </head>
 <body>
 
@@ -60,12 +60,12 @@
   <div class="wrap">
     <div class="hcard">
       <div class="hl">
-        <p class="eyebrow">Your economics &amp; wisdom tutor</p>
-        <h1 id="hero-h">Learn money from history.<br>Five minutes a day.</h1>
-        <p class="lede" id="lede">Kejadian, tokoh, dan fakta menarik, diurutkan sesuai waktu.</p>
+        <p class="eyebrow">Seven ideas · five minutes a day</p>
+        <h1 id="hero-h">The big picture of economics.<br>Without the headache.</h1>
+        <p class="lede" id="lede">Tujuh ide sederhana menjelaskan sebagian besar berita ekonomi, dari harga cabai sampai krisis 1998.</p>
         <div class="hcta">
           <a class="pill light" href="#belajar" id="hstart">Mulai belajar <span class="arr" aria-hidden="true"><i data-ic="arrow-up-right"></i></span></a>
-          <a class="pill ghost" href="#linimasa">Buka Timeline</a>
+          <a class="pill ghost" href="#ide">Lihat tujuh idenya</a>
         </div>
       </div>
       <div class="hr">
@@ -73,6 +73,18 @@
       </div>
       <dl class="hstats" id="stats"></dl>
     </div>
+  </div>
+</section>
+
+<section class="band ideas" id="ide" aria-labelledby="ide-h">
+  <div class="wrap">
+    <div class="dhead">
+      <h2 class="sec" id="ide-h"><span class="sic"><i data-ic="map"></i></span>The Big Picture</h2>
+      <p class="dsub" id="idecount"></p>
+    </div>
+    <p class="intro">Ini peta seluruh app. Setiap ide punya tiga pelajaran inti, masing-masing sekitar tiga menit. Pelajaran lain, kejadian di Timeline, dan History Rhymes adalah contoh dari tujuh ide yang sama.</p>
+    <ol class="idegrid" id="idegrid"></ol>
+    <div class="idelens" id="idelens"></div>
   </div>
 </section>
 
@@ -93,8 +105,8 @@
 <section class="band learn" id="belajar" aria-labelledby="learn-h">
   <div class="wrap">
     <h2 class="sec" id="learn-h"><span class="sic"><i data-ic="graduation-cap"></i></span>Learn</h2>
-    <p class="intro">Pelajaran tiga menit tentang uang, bank, inflasi, sampai saham. Dijelaskan dari nol, lalu langsung dicoba dengan soal. Materinya dibagi enam bab per topik. Di dalam bab, pelajaran terbuka satu per satu; bab mana pun boleh dimulai kapan saja. Kemajuanmu tersimpan di perangkat ini.</p>
-    <p class="intro">Baru mulai? Selesaikan <b>Foundations</b> dulu, lalu <b>Your Money</b>, karena dua bab itu dipakai di semua bab lain. Setelah itu pilih bab yang paling kamu butuhkan; tiap bab memberi tahu bab apa yang sebaiknya selesai sebelumnya. Setiap pelajaran dibuka dengan alasan kenapa topiknya penting buat kamu, dan kata yang bergaris bawah bisa diketuk untuk melihat arti dan asal katanya.</p>
+    <p class="intro">Satu bab untuk setiap ide. Setiap bab dibuka dengan tiga pelajaran inti: satu dari kehidupan sehari-hari, satu dari sejarah, dan satu latihan bertanya <i>siapa yang kena, dan apa yang terjadi sesudahnya?</i> Selesaikan intinya dulu; unit lanjutan di bawahnya terbuka setelah itu.</p>
+    <p class="intro">Baru mulai? Mulai dari <b>Start Here</b>, peta tujuh ide yang hanya tiga menit. Bab mana pun boleh dimulai kapan saja, dan kata yang bergaris bawah bisa diketuk untuk melihat arti dan asal katanya. Kemajuanmu tersimpan di perangkat ini.</p>
     <div class="le-grid">
       <div class="le-path" id="lpath"></div>
       <aside class="le-side" id="lside" aria-label="Kemajuan belajar"></aside>
@@ -118,6 +130,14 @@
       <div class="qchips gcat" id="gcat" role="group" aria-label="Kategori istilah"></div>
       <dl class="glist" id="glist"></dl>
     </div>
+  </div>
+</section>
+
+<section class="band hub" id="jelajah" aria-labelledby="hub-h">
+  <div class="wrap">
+    <h2 class="sec" id="hub-h"><span class="sic"><i data-ic="compass"></i></span>Explore</h2>
+    <p class="intro">Bahan untuk setelah tujuh ide inti, atau untuk yang penasaran. Setiap kartu menunjukkan ide yang paling berkaitan, jadi kamu tahu letaknya di peta besar.</p>
+    <div id="hubgrid"></div>
   </div>
 </section>
 
@@ -476,30 +496,31 @@
   </div>
 </footer>
 
-<script src="icons.js?v=78"></script>
-<script src="sound.js?v=78"></script>
-<script src="data.js?v=78"></script>
-<script src="learn.js?v=78"></script>
-<script src="learn2.js?v=78"></script>
-<script src="learn3.js?v=78"></script>
-<script src="explain.js?v=78"></script>
-<script src="names.js?v=78"></script>
-<script src="quotes.js?v=78"></script>
-<script src="images/manifest.js?v=78"></script>
+<script src="icons.js?v=79"></script>
+<script src="sound.js?v=79"></script>
+<script src="data.js?v=79"></script>
+<script src="learn.js?v=79"></script>
+<script src="learn2.js?v=79"></script>
+<script src="learn3.js?v=79"></script>
+<script src="ideas.js?v=79"></script>
+<script src="explain.js?v=79"></script>
+<script src="names.js?v=79"></script>
+<script src="quotes.js?v=79"></script>
+<script src="images/manifest.js?v=79"></script>
 <script src="images/own/index.js"></script>
-<script src="notion-data.js?v=78"></script>
-<script src="series.js?v=78"></script>
-<script src="rhymes.js?v=78"></script>
-<script src="app.js?v=78"></script>
-<script src="games.js?v=78"></script>
-<script src="charts.js?v=78"></script>
-<script src="schools.js?v=78"></script>
-<script src="markets.js?v=78"></script>
-<script src="systems.js?v=78"></script>
-<script src="buyout.js?v=78"></script>
-<script src="savings.js?v=78"></script>
-<script src="loans.js?v=78"></script>
-<script src="tax.js?v=78"></script>
-<script src="sw-register.js?v=78"></script>
+<script src="notion-data.js?v=79"></script>
+<script src="series.js?v=79"></script>
+<script src="rhymes.js?v=79"></script>
+<script src="app.js?v=79"></script>
+<script src="games.js?v=79"></script>
+<script src="charts.js?v=79"></script>
+<script src="schools.js?v=79"></script>
+<script src="markets.js?v=79"></script>
+<script src="systems.js?v=79"></script>
+<script src="buyout.js?v=79"></script>
+<script src="savings.js?v=79"></script>
+<script src="loans.js?v=79"></script>
+<script src="tax.js?v=79"></script>
+<script src="sw-register.js?v=79"></script>
 </body>
 </html>

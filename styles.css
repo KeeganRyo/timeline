@@ -2694,3 +2694,91 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .avcam .ic{width:60%;height:60%;stroke-width:2.4}
 .av.nop:hover .avcam{transform:scale(1.12)}
 .av.port.nop .avcam,.av.day.nop .avcam,.av.fam.nop .avcam{right:-4px;bottom:-4px}
+
+/* ---- tujuh ide: peta beranda, bab per ide, Explore ---- */
+.idegrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.idec a{display:flex;flex-direction:column;height:100%;padding:18px 18px 16px;border-radius:20px;text-decoration:none;color:var(--ink);
+  background:var(--gl-sheen),var(--gl);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);
+  box-shadow:inset 0 1px 0 var(--gl-edge),inset 0 0 0 1px var(--gl-line),0 0 0 1px var(--gl-ring);transition:transform .15s}
+.idec a:hover{transform:translateY(-2px)}
+.idec a:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
+.idec.nx a{box-shadow:inset 0 1px 0 var(--gl-edge),inset 0 0 0 1.5px color-mix(in srgb,var(--acc-ink) 70%,transparent),0 0 0 1px var(--gl-ring),0 16px 34px -24px rgba(13,148,136,.7)}
+.idetop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.ideic{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:color-mix(in srgb,var(--acc-ink) 13%,transparent);color:var(--acc-ink)}
+.ideic .ic{width:21px;height:21px}
+.idec.done .ideic,.idec.start .ideic{background:var(--grad);color:#000}
+.idec.start b{font-size:19px}
+.iden{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.idec b{font-size:19px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.idec em{margin:3px 0 0;font-style:normal;font-size:13px;color:var(--muted)}
+.idec p{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ink2,var(--ink))}
+.ideq{display:flex;gap:7px;margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.ideq .ic{flex:none;width:15px;height:15px;margin-top:2px;color:var(--acc-ink)}
+.idep{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}
+.idedots{display:flex;gap:5px}
+.idedots i{width:22px;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.idedots i.on{background:var(--grad)}
+.idep small{font:500 11px/1 var(--mono);color:var(--muted)}
+.idec.nx .idep small{color:var(--acc-ink);font-weight:600}
+.idelens{display:flex;gap:16px;align-items:flex-start;margin:16px 0 0;padding:20px 22px;border-radius:20px;background:var(--hero);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.idelens::before{content:"";position:absolute;z-index:-1;right:-20%;top:-90%;width:60%;height:260%;background:radial-gradient(closest-side,rgba(94,234,212,.35),transparent);pointer-events:none}
+.idelens .sic{flex:none;margin:0;background:var(--flame);color:#000}
+.idelens b{display:block;font-size:clamp(18px,2.2vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.idelens p{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.72);max-width:70ch}
+.idelens .idelk{margin:0 0 6px;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.idechip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 10px 4px 8px;border-radius:99px;font-size:11.5px;font-weight:600;line-height:1.25;font-style:normal;text-decoration:none;color:var(--acc-ink);background:color-mix(in srgb,var(--flame) 16%,transparent)}
+.idechip .ic{width:13px;height:13px}
+/* bab per ide */
+.le-chid{font-size:.55em;font-weight:500;letter-spacing:-.01em;color:var(--muted);vertical-align:middle}
+.le-chq{display:flex;gap:8px;margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.le-chq .ic{flex:none;width:16px;height:16px;margin-top:2px;color:var(--acc-ink)}
+.le-core{display:inline-flex;align-items:center;gap:5px;color:var(--flame)}
+.le-core .ic{width:13px;height:13px}
+.le-more{margin:34px 0 0}
+.le-more>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;cursor:pointer;color:var(--ink);
+  background:var(--gl-sheen),var(--gl);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);
+  box-shadow:inset 0 1px 0 var(--gl-edge),inset 0 0 0 1px var(--gl-line),0 0 0 1px var(--gl-ring)}
+.le-more>summary::-webkit-details-marker{display:none}
+.le-more>summary>.ic:first-child{flex:none;width:34px;height:34px;padding:8px;border-radius:11px;background:color-mix(in srgb,var(--acc-ink) 13%,transparent);color:var(--acc-ink)}
+.le-more>summary span{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.le-more>summary b{font-size:15px;font-weight:650}
+.le-more>summary em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.le-more>summary>.ic:last-child{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .2s}
+.le-more[open]>summary>.ic:last-child{transform:rotate(180deg)}
+.le-more[open]>summary{margin-bottom:28px}
+.le-more>summary:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
+.le-corebox .le-boxh .ic{color:var(--acc-ink)}
+/* Explore */
+.hubgrp+.hubgrp{margin-top:36px}
+.hubh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 14px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.hubh span{font-size:13.5px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.hubcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.hubc{display:flex;align-items:center;gap:14px;height:100%;padding:16px;border-radius:18px;text-decoration:none;color:var(--ink);
+  background:var(--gl-sheen),var(--gl);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);
+  box-shadow:inset 0 1px 0 var(--gl-edge),inset 0 0 0 1px var(--gl-line),0 0 0 1px var(--gl-ring);transition:transform .15s}
+.hubc:hover{transform:translateY(-1px)}
+.hubc:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
+.hubic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--acc-ink) 13%,transparent);color:var(--acc-ink)}
+.hubic .ic{width:21px;height:21px}
+.hubt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:1;min-width:0}
+.hubt b{font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+.hubt>span{font-size:13px;line-height:1.45;color:var(--muted)}
+.hubt .idechip{margin-top:4px}
+.hubc>.ic:last-child{flex:none;width:17px;height:17px;color:var(--muted)}
+/* History Rhymes per ide */
+.rgrp{display:flex;align-items:center;gap:7px;margin:14px 2px 2px;font:500 11px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.rgrp:first-child{margin-top:0}
+.rgrp .ic{width:14px;height:14px;color:var(--acc-ink)}
+.ridea{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.srcrep{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.srcrep .ic{width:13px;height:13px}
+@media (max-width:900px){
+  .rgrp{display:none}
+  .idec a{padding:16px}
+  .idelens{flex-direction:column;gap:12px;padding:18px}
+  .le-more{margin-top:28px}
+}
+.le-ch{scroll-margin-top:calc(var(--navh,64px) + 16px)}
+.rhead .ridea{color:rgba(255,255,255,.7)}
+.rhead .idechip{color:#fff;background:rgba(255,255,255,.14)}
+.rhead .idechip .ic{color:var(--flame)}

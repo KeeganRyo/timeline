@@ -1,0 +1,390 @@
+// Tujuh ide inti: peta "gambaran besar" yang dipakai di seluruh app.
+// Janji app: bikin pemula ngerti gambaran besar ekonomi tanpa pusing.
+// Kriteria satu ide inti: menjelaskan banyak kejadian, terasa di hidup sehari-hari, bisa dijelaskan dalam
+// satu kalimat tanpa jargon, disepakati hampir semua ekonom, dan tidak tumpang tindih dengan ide lain.
+// Setiap ide punya satu unit inti (tiga pelajaran pendek: sehari-hari, sejarah, lalu "siapa yang kena").
+// Unit lama menjadi bahan "lebih dalam" di bab ide yang paling cocok.
+// Dimuat setelah learn3.js dan sebelum app.js.
+window.IDEAS = {
+  lens: "Siapa yang kena, dan apa yang terjadi sesudahnya?",
+  lensNote: "Pertanyaan ini mengikuti semangat Henry Hazlitt dalam Economics in One Lesson (1946): kebijakan ekonomi dinilai dari efek jangka panjangnya dan dampaknya pada semua kelompok, bukan hanya efek langsungnya pada satu kelompok.",
+  list: [
+    { n: 1, id: "i1", title: "Prices", name: "Harga", icon: "shopping-cart", unit: "u41",
+      line: "Harga adalah tarik-menarik antara yang mau beli dan yang mau jual.",
+      ask: "Kenapa cabai bisa tiba-tiba mahal?" },
+    { n: 2, id: "i2", title: "Money", name: "Uang", icon: "coins", unit: "u42",
+      line: "Uang bernilai karena dipercaya dan jumlahnya dijaga.",
+      ask: "Kenapa harga naik terus tiap tahun?" },
+    { n: 3, id: "i3", title: "Interest & Risk", name: "Bunga dan risiko", icon: "percent", unit: "u43",
+      line: "Imbal hasil adalah bayaran untuk menunggu dan menanggung risiko.",
+      ask: "Kenapa janji untung besar itu mencurigakan?" },
+    { n: 4, id: "i4", title: "Debt & Trust", name: "Utang dan kepercayaan", icon: "landmark", unit: "u44",
+      line: "Utang memperbesar untung dan rugi; bank berdiri di atas kepercayaan.",
+      ask: "Kenapa bank bisa runtuh dalam sehari?" },
+    { n: 5, id: "i5", title: "Government", name: "Negara", icon: "building-2", unit: "u45",
+      line: "Negara memungut pajak, belanja, dan membuat aturan: bisa menolong, bisa juga keliru.",
+      ask: "Kenapa harga BBM diatur pemerintah?" },
+    { n: 6, id: "i6", title: "A Connected World", name: "Dunia terhubung", icon: "ship", unit: "u46",
+      line: "Barang dan uang keluar-masuk antarnegara; keputusan di negara lain terasa sampai warung.",
+      ask: "Kenapa rupiah bisa melemah?" },
+    { n: 7, id: "i7", title: "Productivity", name: "Produktivitas", icon: "factory", unit: "u47",
+      line: "Kemakmuran jangka panjang datang dari menghasilkan lebih banyak dengan usaha yang sama.",
+      ask: "Kenapa ada negara kaya dan negara miskin?" }
+  ]
+};
+
+window.LEARN_IDEAS = [
+  // ---------------------------------------------------------------- prolog
+  { id: "u40", title: "The Big Picture", icon: "map",
+    desc: "Peta tujuh ide yang menjelaskan sebagian besar berita ekonomi, dan satu pertanyaan yang selalu dibawa.",
+    lessons: [
+      { id: "u40l1", title: "Tujuh ide, satu peta", icon: "map",
+        goal: "Mengenal tujuh ide yang dipakai di seluruh app, dan satu pertanyaan yang selalu diajukan.",
+        recap: ["Sebagian besar kejadian ekonomi bisa dijelaskan dengan tujuh ide: harga, uang, bunga dan risiko, utang dan kepercayaan, negara, dunia terhubung, dan produktivitas.", "Kejadian sejarah adalah contoh dari ide-ide itu, bukan hafalan yang berdiri sendiri.", "Setiap membaca berita ekonomi, tanyakan: siapa yang kena, dan apa yang terjadi sesudahnya?"],
+        steps: [
+          { t: "card", title: "Tidak serumit kelihatannya", text: ["Berita ekonomi penuh istilah: inflasi, suku bunga, kurs, defisit. Kedengarannya rumit.", "Padahal sebagian besar kejadian, dari harga cabai sampai krisis 1998, bisa dijelaskan dengan tujuh ide sederhana. Di app ini, tujuh ide itu adalah petamu."] },
+          { t: "card", title: "Tujuh ide", text: ["1. Harga: tarik-menarik pembeli dan penjual. 2. Uang: bernilai karena dipercaya. 3. Bunga dan risiko: bayaran untuk menunggu dan menanggung risiko. 4. Utang dan kepercayaan: utang memperbesar untung dan rugi.", "5. Negara: pajak, belanja, dan aturan. 6. Dunia terhubung: keputusan di negara lain terasa sampai warung. 7. Produktivitas: sumber kemakmuran jangka panjang."] },
+          { t: "match", q: "Pasangkan pertanyaan dengan idenya", pairs: [["Kenapa cabai mahal saat gagal panen?", "Harga"], ["Kenapa harga naik tiap tahun?", "Uang"], ["Kenapa deposito aman tapi hasilnya kecil?", "Bunga dan risiko"], ["Kenapa rupiah melemah saat bunga Amerika naik?", "Dunia terhubung"]] },
+          { t: "card", title: "Satu pertanyaan sakti", text: ["Ekonom Henry Hazlitt menulis bahwa kesalahan paling umum dalam ekonomi adalah hanya melihat efek langsung pada satu kelompok.", "Karena itu, di setiap bab kita akan bertanya: siapa yang kena, dan apa yang terjadi sesudahnya?"], ex: "Harga BBM dibuat murah. Efek langsung: pengendara senang. Sesudahnya: anggaran negara tersedot untuk subsidi, sehingga uang untuk sekolah atau jalan berkurang." },
+          { t: "pick", q: "Pemerintah mematok harga beras jauh di bawah harga pasar. Pertanyaan apa yang paling penting diajukan?", opts: ["Siapa yang kena, dan apa yang terjadi sesudahnya?", "Berapa banyak orang yang senang hari ini?", "Apakah harganya mudah diingat?"], why: "Pembeli senang hari ini, tapi petani dan pedagang bisa rugi lalu berhenti menjual. Efek sesudahnya sering lebih besar dari efek pertamanya." },
+          { t: "tf", q: "Kejadian sejarah di Timeline adalah contoh dari ide-ide yang sama, bukan hafalan yang berdiri sendiri.", a: true, why: "Krisis 1998, hiperinflasi Jerman, dan runtuhnya Silicon Valley Bank terlihat berbeda, tapi bisa dijelaskan dengan ide yang sama. Itu yang membuat sejarah ekonomi terasa berima." }
+        ] }
+    ] },
+
+  // ---------------------------------------------------------------- 1. Harga
+  { id: "u41", title: "Prices", icon: "shopping-cart",
+    desc: "Kenapa harga naik dan turun, dan apa yang terjadi kalau harga dipaksa.",
+    lessons: [
+      { id: "u41l1", title: "Kenapa cabai bisa mahal", icon: "shopping-cart",
+        goal: "Menjelaskan harga sebagai tarik-menarik antara pembeli dan penjual.",
+        recap: ["Barang yang langka dibanding peminatnya jadi mahal.", "Kalau barangnya berkurang atau peminatnya bertambah, harga naik.", "Harga tinggi mengundang penjual baru, sehingga lonjakan harga biasanya tidak bertahan selamanya."],
+        steps: [
+          { t: "card", title: "Tarik-menarik", text: ["Harga terbentuk dari tarik-menarik dua pihak: yang mau membeli dan yang mau menjual.", "Kalau banyak yang mau membeli tapi barangnya sedikit, pembeli berebut dan harga naik. Kalau barangnya melimpah tapi peminatnya sedikit, penjual berebut pembeli dan harga turun."], ex: "Musim hujan merusak banyak tanaman cabai. Cabai di pasar berkurang, padahal orang tetap butuh sambal. Harganya melonjak." },
+          { t: "pick", q: "Menjelang Lebaran harga daging naik. Penyebab utamanya?", opts: ["Lebih banyak orang ingin membeli, sementara dagingnya tidak bertambah secepat itu", "Pedagang sepakat menaikkan harga setiap tahun", "Uang dicetak khusus untuk Lebaran"], why: "Peminat melonjak sementara pasokan terbatas. Pembeli berebut, harga naik." },
+          { t: "card", title: "Harga tinggi memanggil penjual", text: ["Harga tinggi adalah sinyal: barang ini sedang dicari. Petani tergoda menanam lebih banyak, pedagang mendatangkan barang dari daerah lain.", "Karena itu lonjakan harga cabai biasanya turun lagi beberapa bulan kemudian. Tidak ada yang memerintah, tapi harga mengatur sendiri."] },
+          { t: "tf", q: "Kalau harga suatu barang naik tinggi, biasanya akan ada lebih banyak orang yang mencoba menjualnya.", a: true, why: "Untungnya lebih besar, jadi lebih banyak yang tertarik memproduksi atau menjual. Itu yang pelan-pelan menurunkan harga lagi." },
+          { t: "match", q: "Pasangkan kejadian dengan arah harganya", pairs: [["Gagal panen karena kemarau", "Barang berkurang, harga naik"], ["Panen raya", "Barang melimpah, harga turun"], ["Minuman baru sedang viral", "Peminat naik, harga naik"], ["Trennya sudah lewat", "Peminat turun, harga turun"]] },
+          { t: "blank", q: "Barang yang ___ dibanding peminatnya cenderung mahal.", opts: ["langka", "berlimpah", "baru"], why: "Kelangkaan adalah inti harga. Udara melimpah, jadi gratis. Air bersih di daerah kering bisa mahal." }
+        ] },
+      { id: "u41l2", title: "Kalau harga dipaksa", icon: "lock",
+        goal: "Memahami kenapa harga yang dipatok terlalu rendah bisa membuat barang hilang.",
+        recap: ["Harga yang dipatok di bawah harga pasar membuat penjual enggan menjual, sementara pembeli bertambah.", "Akibatnya barang langka, antrean panjang, dan muncul pasar gelap.", "Cara yang lebih aman biasanya menambah pasokan atau membantu pembeli secara langsung."],
+        steps: [
+          { t: "card", title: "Niatnya baik", text: ["Saat harga naik, pemerintah sering tergoda menetapkan harga tertinggi supaya rakyat tetap mampu membeli. Niatnya baik.", "Masalahnya, kalau harga yang ditetapkan di bawah harga pasar, penjual rugi. Mereka menahan barang, menjualnya ke tempat lain, atau berhenti memproduksi."] },
+          { t: "card", title: "Minyak goreng 2022", text: ["Awal 2022 harga sawit dunia melonjak. Pemerintah menetapkan harga eceran tertinggi minyak goreng, dan minyak goreng justru langka di rak toko.", "Pemerintah sampai melarang ekspor minyak goreng dan bahan bakunya selama hampir sebulan, dan kejaksaan kemudian membongkar korupsi izin ekspornya."], see: "Larangan ekspor minyak goreng dan CPO" },
+          { t: "pick", q: "Kenapa minyak goreng bisa langka padahal Indonesia produsen sawit terbesar dunia?", opts: ["Harga di luar negeri jauh lebih menarik, jadi minyaknya lebih untung dijual ke luar", "Semua pabrik sawit tutup", "Orang berhenti memakai minyak goreng"], why: "Penjual mengikuti harga terbaik. Kalau harga dalam negeri dipaksa rendah sementara harga dunia tinggi, barang mengalir ke luar." },
+          { t: "card", title: "Pelajaran sejak Romawi", text: ["Tahun 301 Kaisar Diocletianus menetapkan harga maksimum untuk lebih dari seribu barang dan upah, dengan ancaman hukuman mati.", "Hasilnya sama: barang disembunyikan, pasar gelap tumbuh, dan aturannya akhirnya diabaikan. Hukuman berat pun tidak bisa menggantikan barang yang tidak ada."], see: "Dekret harga Diocletianus" },
+          { t: "tf", q: "Mematok harga jauh di bawah harga pasar biasanya membuat barang lebih mudah didapat.", a: false, why: "Justru sebaliknya: penjual enggan menjual sementara pembeli bertambah, jadi barang makin sulit didapat." },
+          { t: "pick", q: "Cara mana yang biasanya lebih aman untuk menolong warga saat harga pangan naik?", opts: ["Menambah pasokan atau memberi bantuan langsung ke warga yang membutuhkan", "Mengancam pedagang yang menjual di atas harga tertentu", "Melarang orang membeli lebih dari kebutuhannya"], why: "Menambah pasokan menurunkan harga secara alami. Bantuan langsung menolong yang butuh tanpa membuat penjual berhenti menjual." }
+        ] },
+      { id: "u41l3", title: "Siapa yang kena?", icon: "users",
+        goal: "Melatih pertanyaan inti: siapa yang kena, dan apa yang terjadi sesudahnya.",
+        recap: ["Setiap perubahan harga punya pihak yang untung dan pihak yang rugi.", "Efek sesudahnya sering lebih besar dari efek langsungnya.", "Harga yang naik juga punya fungsi: memberi tahu semua orang bahwa barang sedang langka."],
+        steps: [
+          { t: "card", title: "Dua sisi harga", text: ["Harga cabai naik: ibu rumah tangga dan warung makan kesal. Tapi petani cabai yang panennya selamat justru untung besar.", "Hampir setiap perubahan harga begitu: ada yang rugi, ada yang untung. Melihat kedua sisi adalah langkah pertama berpikir seperti ekonom."] },
+          { t: "match", q: "Harga beras naik. Pasangkan pihak dengan dampaknya", pairs: [["Keluarga di kota", "Pengeluaran makan naik"], ["Petani yang punya gabah", "Pendapatan naik"], ["Warung makan", "Untungnya tergerus"], ["Pemerintah", "Didesak menstabilkan harga"]] },
+          { t: "card", title: "Efek sesudahnya", text: ["Efek pertama mudah dilihat. Efek sesudahnya sering tersembunyi.", "Harga minyak goreng dipatok. Efek pertama: pembeli lega. Sesudahnya: minyak menghilang dari rak, antrean panjang, dan pedagang kecil yang tidak kebagian barang kehilangan penghasilan."] },
+          { t: "pick", q: "Misalkan tarif ojek online dipaksa sangat rendah oleh aturan. Efek sesudahnya yang paling mungkin?", opts: ["Sebagian pengemudi berhenti atau hanya narik di jam tertentu, sehingga penumpang lebih lama menunggu", "Lebih banyak pengemudi bergabung", "Tidak ada efek apa pun"], why: "Penghasilan yang terlalu kecil membuat sebagian pengemudi mundur. Penumpang mendapat harga murah, tapi tumpangannya jadi lebih sulit didapat." },
+          { t: "tf", q: "Harga yang naik selalu buruk bagi semua orang.", a: false, why: "Harga naik merugikan pembeli, tapi menguntungkan penjual dan memberi sinyal agar pasokan ditambah. Tanpa sinyal itu, kelangkaan bisa berlangsung lebih lama." },
+          { t: "blank", q: "Pertanyaan inti ekonomi: siapa yang kena, dan apa yang terjadi ___?", opts: ["sesudahnya", "kemarin", "di luar negeri"], why: "Kebijakan dinilai dari seluruh akibatnya, bukan hanya dari efek pertamanya." }
+        ] }
+    ] },
+
+  // ---------------------------------------------------------------- 2. Uang
+  { id: "u42", title: "Money", icon: "coins",
+    desc: "Kenapa selembar kertas bisa membeli makanan, dan kenapa harga naik tiap tahun.",
+    lessons: [
+      { id: "u42l1", title: "Uang itu kesepakatan", icon: "handshake",
+        goal: "Memahami bahwa uang bernilai karena dipercaya.",
+        recap: ["Uang memudahkan tukar-menukar: tidak perlu mencari orang yang butuh barangmu.", "Rupiah bernilai karena semua orang mau menerimanya dan pajak dibayar dengannya.", "Bentuk uang berubah, dari koin sampai QRIS, tapi intinya tetap kepercayaan."],
+        steps: [
+          { t: "card", title: "Kenapa kertas bisa membeli nasi", text: ["Selembar uang Rp50.000 sebenarnya hanya kertas. Tapi penjual nasi mau menukarnya dengan makanan, karena ia yakin orang lain juga mau menerimanya.", "Itulah inti uang: kesepakatan bersama. Selama semua orang percaya, uang bekerja."] },
+          { t: "card", title: "Lebih praktis dari barter", text: ["Tanpa uang, kamu harus barter: punya beras, butuh ikan, lalu mencari nelayan yang kebetulan butuh beras.", "Uang memotong kerepotan itu. Semua barang diberi harga dalam satu satuan yang sama, dan nilainya bisa disimpan untuk dipakai nanti."] },
+          { t: "pick", q: "Apa yang membuat rupiah bernilai?", opts: ["Orang percaya rupiah diterima di mana-mana, dan pajak dibayar dengannya", "Setiap lembar rupiah dijamin satu gram emas", "Kertasnya sangat mahal"], why: "Uang modern tidak lagi dijamin emas. Nilainya berasal dari kepercayaan dan dari kewajiban membayar pajak dalam rupiah." },
+          { t: "tf", q: "Saldo di aplikasi bank juga uang, walaupun tidak berbentuk kertas.", a: true, why: "Sebagian besar uang sekarang hanyalah angka di catatan bank. Transfer dan QRIS hanya mengubah angka itu." },
+          { t: "card", title: "Saat kepercayaan hilang", text: ["Kalau orang berhenti percaya pada uang, mereka buru-buru menukarnya dengan barang, emas, atau mata uang asing.", "Itu terjadi di Indonesia tahun 1960-an dan di Zimbabwe tahun 2008. Uangnya masih ada, tapi hampir tidak ada yang mau menyimpannya."], see: "Hiperinflasi Zimbabwe" },
+          { t: "blank", q: "Inti dari uang adalah ___.", opts: ["kepercayaan", "emas", "kertas"], why: "Bentuknya bisa koin, kertas, atau angka di aplikasi. Yang membuatnya bekerja tetap kepercayaan." }
+        ] },
+      { id: "u42l2", title: "Kalau uang dicetak kebanyakan", icon: "trending-up",
+        goal: "Menjelaskan kenapa terlalu banyak uang membuat harga naik.",
+        recap: ["Inflasi adalah kenaikan harga secara umum, sehingga uang yang sama membeli lebih sedikit.", "Kalau uang bertambah jauh lebih cepat dari barang, harga naik.", "Indonesia pernah mengalaminya parah: tahun 1965 Rp1.000 lama ditukar Rp1 baru, dan harga tetap melonjak."],
+        steps: [
+          { t: "card", title: "Inflasi", text: ["Inflasi adalah kenaikan harga barang secara umum dari waktu ke waktu. Uang yang dulu cukup untuk sepiring nasi lengkap, sekarang mungkin hanya cukup untuk nasi dan satu lauk.", "Inflasi kecil itu normal. Yang berbahaya adalah inflasi tinggi yang tak terkendali."] },
+          { t: "card", title: "Uang bertambah, barang tetap", text: ["Bayangkan sebuah pulau dengan 100 karung beras dan uang Rp1 juta. Lalu uang dicetak sampai Rp2 juta, tapi berasnya tetap 100 karung.", "Orang punya uang lebih banyak, tapi berasnya tidak bertambah. Hasilnya: harga beras naik, kira-kira dua kali lipat."] },
+          { t: "pick", q: "Pemerintah mencetak uang dua kali lipat tanpa menambah barang. Apa yang paling mungkin terjadi?", opts: ["Harga-harga naik", "Semua orang jadi dua kali lebih kaya", "Barang jadi dua kali lebih banyak"], why: "Jumlah barang tetap. Uang tambahan hanya membuat orang berebut barang yang sama, sehingga harga naik." },
+          { t: "card", title: "Rupiah 1965", text: ["Di awal 1960-an, proyek mercusuar dan konfrontasi dengan Malaysia dibiayai dengan mencetak uang. Inflasi melonjak.", "Desember 1965 uang Rp1.000 lama ditukar Rp1 rupiah baru. Tapi harga tetap melonjak; inflasi 1966 diperkirakan sekitar 600 persen. Mencoret nol tidak menolong kalau mesin cetaknya tetap jalan."], see: "Redenominasi rupiah 1965" },
+          { t: "order", q: "Urutkan dari yang paling lama", items: ["Hiperinflasi Jerman", "Redenominasi rupiah 1965", "Hiperinflasi Zimbabwe"] },
+          { t: "tf", q: "Mencoret nol dari uang, tanpa berhenti mencetak uang, cukup untuk menghentikan inflasi.", a: false, why: "Indonesia 1965 dan Venezuela menunjukkan sebaliknya. Inflasi baru berhenti kalau penyebabnya, defisit yang ditutup dengan mencetak uang, dihentikan." }
+        ] },
+      { id: "u42l3", title: "Siapa yang kena inflasi?", icon: "users",
+        goal: "Melihat siapa yang dirugikan dan diuntungkan inflasi, dan siapa yang menjaganya.",
+        recap: ["Inflasi merugikan yang menyimpan uang tunai dan yang gajinya tetap.", "Yang berutang dengan bunga tetap justru diuntungkan, karena utangnya terasa makin kecil.", "Di Indonesia, menjaga nilai rupiah, termasuk menjaga inflasi tetap rendah, adalah tugas Bank Indonesia."],
+        steps: [
+          { t: "card", title: "Penabung vs peminjam", text: ["Kamu menyimpan Rp10 juta di bawah kasur. Kalau inflasi 5 persen setahun, tahun depan uang itu hanya bisa membeli barang senilai sekitar Rp9,5 juta hari ini.", "Sebaliknya, orang yang berutang Rp10 juta dengan bunga tetap diuntungkan: nilai utangnya menyusut, sementara gajinya biasanya ikut naik."] },
+          { t: "match", q: "Inflasi tinggi. Pasangkan pihak dengan dampaknya", pairs: [["Penabung uang tunai", "Daya beli tabungannya turun"], ["Peminjam dengan bunga tetap", "Utangnya terasa lebih ringan"], ["Pekerja bergaji tetap", "Gajinya membeli lebih sedikit"], ["Pemilik rumah atau emas", "Nilai asetnya ikut naik"]] },
+          { t: "card", title: "Penjaga rupiah", text: ["Di Indonesia, tugas menjaga nilai rupiah, termasuk menjaga inflasi tetap rendah, dipegang Bank Indonesia.", "Alat utamanya suku bunga. Kalau inflasi naik terlalu cepat, BI menaikkan bunga supaya orang mengerem belanja dan pinjaman. Ide ini muncul lagi di bab bunga dan risiko."] },
+          { t: "pick", q: "Siapa yang paling dirugikan inflasi tinggi?", opts: ["Orang yang menyimpan seluruh tabungannya dalam bentuk uang tunai", "Orang yang punya utang dengan bunga tetap", "Pemilik tanah"], why: "Uang tunai tidak bertambah, sementara harga naik. Daya belinya terus menyusut." },
+          { t: "tf", q: "Inflasi yang rendah dan stabil memudahkan keluarga dan usaha membuat rencana.", a: true, why: "Dengan inflasi yang stabil, orang bisa merencanakan gaji, harga jual, dan tabungan tanpa takut nilai uangnya tiba-tiba anjlok." },
+          { t: "blank", q: "Lembaga yang bertugas menjaga nilai rupiah adalah Bank ___.", opts: ["Indonesia", "Dunia", "swasta"], why: "Bank Indonesia adalah bank sentral. Ia bukan tempat orang biasa menabung, tapi penjaga nilai rupiah dan sistem pembayaran." }
+        ] }
+    ] },
+
+  // ---------------------------------------------------------------- 3. Bunga dan risiko
+  { id: "u43", title: "Interest & Risk", icon: "percent",
+    desc: "Kenapa uang hari ini lebih berharga dari uang besok, dan kenapa untung besar selalu berisiko.",
+    lessons: [
+      { id: "u43l1", title: "Bunga: harga menunggu", icon: "hourglass",
+        goal: "Memahami bunga sebagai bayaran untuk menunggu, dan kekuatan bunga berbunga.",
+        recap: ["Bunga adalah bayaran untuk meminjamkan uang atau menunggu.", "Peminjam membayar bunga; penabung menerima bunga.", "Bunga berbunga membuat uang tumbuh makin cepat seiring waktu, begitu juga utang yang dibiarkan."],
+        steps: [
+          { t: "card", title: "Sekarang atau nanti", text: ["Pilih: Rp1 juta hari ini, atau Rp1 juta tahun depan? Hampir semua orang memilih hari ini. Uang hari ini bisa langsung dipakai, dan harga bisa naik.", "Karena itu orang yang meminjamkan uang, atau rela menunggu, meminta bayaran. Bayaran itu disebut bunga."] },
+          { t: "pick", q: "Kenapa bank membayar bunga untuk tabunganmu?", opts: ["Bank meminjamkan uangmu ke orang lain dan membagi sebagian bayarannya", "Bunga adalah hadiah dari pemerintah", "Supaya uangmu tidak hilang"], why: "Bank meminjamkan uang penabung kepada peminjam dengan bunga lebih tinggi. Selisihnya menjadi keuntungan bank." },
+          { t: "card", title: "Bunga berbunga", text: ["Kalau bunga tidak diambil dan ikut dibungakan, uang tumbuh makin cepat. Ini disebut bunga berbunga atau compounding.", "Rp10 juta yang tumbuh 6 persen setahun menjadi sekitar Rp20 juta dalam 12 tahun, lalu sekitar Rp40 juta dalam 24 tahun. Yang paling menentukan adalah waktu."], ex: "Cara cepat: 72 dibagi persen bunga per tahun kira-kira sama dengan jumlah tahun sampai uang menjadi dua kali lipat. 72 : 6 = 12 tahun." },
+          { t: "tf", q: "Bunga berbunga juga berlaku pada utang yang tidak dibayar, sehingga utang bisa membengkak cepat.", a: true, why: "Itulah kenapa tunggakan kartu kredit dan pinjol bisa membengkak jauh melebihi pinjaman awalnya." },
+          { t: "pick", q: "Dengan bunga 8 persen setahun, kira-kira berapa tahun sampai uang menjadi dua kali lipat?", opts: ["Sekitar 9 tahun", "Sekitar 2 tahun", "Sekitar 30 tahun"], why: "72 dibagi 8 sama dengan 9. Aturan 72 hanya perkiraan kasar, tapi cukup dekat untuk bunga yang wajar." },
+          { t: "blank", q: "Bunga adalah bayaran untuk ___.", opts: ["menunggu", "berbelanja", "lembur"], why: "Penabung menunggu untuk memakai uangnya; peminjam membayar supaya bisa memakai uang lebih awal." }
+        ] },
+      { id: "u43l2", title: "Untung besar, risiko besar", icon: "triangle-alert",
+        goal: "Memahami bahwa imbal hasil tinggi selalu datang bersama risiko, dan mengenali janji yang terlalu bagus.",
+        recap: ["Imbal hasil adalah bayaran untuk menunggu ditambah bayaran untuk menanggung risiko.", "Deposito yang dijamin LPS memberi hasil kecil tapi aman; saham bisa memberi hasil besar tapi bisa juga rugi.", "Janji untung besar yang 'pasti' adalah tanda bahaya."],
+        steps: [
+          { t: "card", title: "Dua bayaran", text: ["Saat menaruh uang, kamu meminta bayaran untuk dua hal: menunggu, dan menanggung kemungkinan rugi.", "Deposito yang dijamin LPS hampir tidak berisiko, jadi bayarannya kecil. Saham bisa naik tinggi tapi bisa juga turun jauh, jadi orang hanya mau membelinya kalau peluang untungnya lebih besar."] },
+          { t: "pick", q: "Mana yang biasanya punya risiko paling tinggi?", opts: ["Saham perusahaan rintisan", "Deposito di bank yang dijamin LPS", "Surat utang pemerintah"], why: "Perusahaan rintisan bisa tumbuh berlipat, tapi juga bisa bangkrut dan sahamnya menjadi nol." },
+          { t: "card", title: "Kalau terlalu bagus", text: ["Kalau ada yang menjanjikan untung tinggi dan pasti, misalnya 10 persen sebulan tanpa risiko, tanyakan: kalau semudah itu, kenapa ia butuh uangmu?", "Banyak investasi bodong membayar 'untung' anggota lama dari uang anggota baru. Begitu anggota baru berhenti datang, semuanya runtuh."] },
+          { t: "card", title: "Terra-LUNA", text: ["Tahun 2022 stablecoin UST menawarkan imbal hasil sekitar 20 persen lewat platform Anchor, dan nilainya dijaga lewat token buatan sendiri, bukan cadangan dolar.", "Saat kepercayaan goyah, UST dan LUNA hancur dalam beberapa hari. Puluhan miliar dolar nilai pasar lenyap dalam sekitar seminggu."], see: "Terra-LUNA runtuh" },
+          { t: "tf", q: "Investasi yang menjanjikan untung tinggi dan pasti tanpa risiko patut dicurigai.", a: true, why: "Untung tinggi selalu berarti risiko tinggi. Yang menjanjikan keduanya sekaligus biasanya menyembunyikan risikonya, atau menipu." },
+          { t: "match", q: "Pasangkan dengan sifatnya", pairs: [["Deposito yang dijamin LPS", "Hasil kecil, sangat aman"], ["Saham", "Bisa naik tinggi, bisa turun jauh"], ["Janji untung 10 persen sebulan, pasti", "Tanda bahaya"], ["Surat utang pemerintah", "Hasil sedang, risiko rendah"]] }
+        ] },
+      { id: "u43l3", title: "Saat bunga naik", icon: "users",
+        goal: "Melihat siapa yang kena saat suku bunga naik, dan apa yang terjadi sesudahnya.",
+        recap: ["Bunga naik: penabung senang, peminjam terbebani.", "Harga saham dan aset lain cenderung turun karena menyimpan uang jadi lebih menarik.", "Bank sentral menaikkan bunga untuk mengerem inflasi, dengan risiko ekonomi melambat."],
+        steps: [
+          { t: "card", title: "Rem ekonomi", text: ["Bank sentral memakai suku bunga seperti rem. Kalau inflasi terlalu tinggi, bunga dinaikkan: meminjam jadi mahal, orang mengurangi belanja, dan kenaikan harga melambat.", "Remnya ampuh, tapi ada efek sampingnya: usaha yang hidup dari pinjaman ikut tertekan."] },
+          { t: "card", title: "Obat pahit Volcker", text: ["Akhir 1970-an inflasi Amerika mencapai dua digit. Ketua The Fed Paul Volcker menaikkan bunga sampai suku bunga acuan sempat mendekati 20 persen pada 1981.", "Inflasi patah, tapi Amerika masuk resesi, dan negara berkembang yang berutang dolar ikut terjepit."], see: "Volcker menaikkan suku bunga" },
+          { t: "match", q: "Bunga naik tajam. Pasangkan pihak dengan dampaknya", pairs: [["Penabung deposito", "Bunga simpanan naik"], ["Pemilik KPR berbunga mengambang", "Cicilan naik"], ["Startup yang hidup dari dana investor", "Lebih sulit mendapat dana"], ["Pemilik saham", "Harga saham cenderung turun"]] },
+          { t: "card", title: "2022: terasa sampai Jakarta", text: ["Tahun 2022 The Fed menaikkan bunga tercepat dalam 40 tahun, dari hampir nol ke 5,25–5,5 persen dalam 16 bulan.", "Dolar menguat, rupiah melemah, Bank Indonesia ikut menaikkan bunga, dan saham GoTo dan Bukalapak jatuh jauh di bawah harga IPO."], see: "The Fed menaikkan bunga tercepat dalam 40 tahun" },
+          { t: "pick", q: "Kenapa harga saham cenderung turun saat bunga naik?", opts: ["Menyimpan uang di bank jadi lebih menarik, dan perusahaan membayar bunga utang lebih mahal", "Perusahaan dilarang berjualan", "Bursa saham ditutup"], why: "Saat deposito memberi hasil lebih tinggi, sebagian orang memindahkan uangnya dari saham. Laba perusahaan juga tertekan biaya bunga." },
+          { t: "tf", q: "Menaikkan suku bunga bisa menurunkan inflasi tanpa efek samping apa pun.", a: false, why: "Efek sampingnya nyata: pinjaman mahal, usaha melambat, kadang sampai resesi. Bank sentral selalu menimbang keduanya." }
+        ] }
+    ] },
+
+  // ---------------------------------------------------------------- 4. Utang dan kepercayaan
+  { id: "u44", title: "Debt & Trust", icon: "landmark",
+    desc: "Kenapa utang bisa membuat kaya atau bangkrut, dan kenapa bank bisa runtuh dalam sehari.",
+    lessons: [
+      { id: "u44l1", title: "Utang itu kaca pembesar", icon: "scale",
+        goal: "Memahami bagaimana utang memperbesar untung dan rugi.",
+        recap: ["Membeli dengan uang pinjaman membuat kenaikan harga kecil menjadi untung besar bagi modalmu.", "Tapi penurunan harga kecil juga bisa menghapus seluruh modalmu.", "Makin besar utang dibanding modal, makin rapuh posisimu."],
+        steps: [
+          { t: "card", title: "Rumah dengan uang muka", text: ["Kamu membeli rumah Rp500 juta dengan uang muka Rp100 juta dan KPR Rp400 juta. Modalmu sendiri Rp100 juta.", "Kalau harga rumah naik 10 persen menjadi Rp550 juta, modalmu menjadi Rp150 juta. Rumahnya hanya naik 10 persen, tapi modalmu naik 50 persen."] },
+          { t: "card", title: "Sisi sebaliknya", text: ["Kalau harga rumah turun 20 persen menjadi Rp400 juta, nilainya sama dengan utangmu. Modal Rp100 juta lenyap, padahal harga hanya turun seperlima.", "Utang bekerja seperti kaca pembesar: untung dan rugi sama-sama diperbesar. Di dunia keuangan ini disebut leverage."] },
+          { t: "pick", q: "Kamu membeli aset Rp100 juta: Rp20 juta modal sendiri, Rp80 juta pinjaman. Harga aset turun 20 persen. Berapa sisa modalmu?", opts: ["Nol", "Rp16 juta", "Rp20 juta"], why: "Aset tinggal Rp80 juta, persis sama dengan utangmu. Modal Rp20 juta habis." },
+          { t: "tf", q: "Utang bisa memperbesar untung, tapi juga memperbesar rugi.", a: true, why: "Itu sifat dasar leverage. Selama harga naik, utang terlihat cerdas. Saat harga turun, utang yang sama bisa membuat bangkrut." },
+          { t: "card", title: "Pintar pun tidak kebal", text: ["Tahun 1998 hedge fund LTCM, dengan dua peraih Nobel ekonomi di dalamnya, memakai utang raksasa untuk taruhan yang dianggap hampir pasti. Krisis Rusia membuatnya rugi 4,6 miliar dolar dalam kurang dari empat bulan.", "Kepintaran tidak melindungi dari utang yang terlalu besar."], see: "LTCM runtuh dan diselamatkan 14 bank" },
+          { t: "blank", q: "Memakai utang untuk memperbesar hasil investasi disebut ___.", opts: ["leverage", "diversifikasi", "inflasi"], why: "Lever artinya tuas: tenaga kecil, efek besar. Ke dua arah." }
+        ] },
+      { id: "u44l2", title: "Bank hidup dari kepercayaan", icon: "landmark",
+        goal: "Memahami kenapa bank yang sehat pun bisa runtuh kalau nasabah panik.",
+        recap: ["Bank hanya menyimpan sebagian kecil uang nasabah; sisanya dipinjamkan.", "Kalau semua nasabah menarik uang bersamaan, bank mana pun kehabisan uang tunai. Ini disebut rush.", "Penjamin simpanan seperti LPS dibuat supaya nasabah tidak perlu berebut."],
+        steps: [
+          { t: "card", title: "Uangmu tidak diam di brankas", text: ["Saat kamu menabung, bank tidak menyimpan uangmu utuh di brankas. Sebagian besar dipinjamkan ke orang lain, misalnya untuk KPR atau modal usaha.", "Sistem ini aman selama nasabah tidak menarik uangnya bersamaan. Mochtar Riady, bankir yang membesarkan BCA dan mendirikan Lippo, menyebut bisnis bank pada dasarnya bisnis kepercayaan."] },
+          { t: "pick", q: "Kenapa bank tidak bisa membayar semua nasabah sekaligus?", opts: ["Sebagian besar uang nasabah sedang dipinjamkan ke orang lain", "Bank menyembunyikan uangnya", "Uang nasabah sudah dibelanjakan pegawai bank"], why: "Pinjaman kembali bertahap. Uang tunai di bank cukup untuk penarikan sehari-hari, bukan untuk semua nasabah sekaligus." },
+          { t: "card", title: "Rush BCA 1998", text: ["Mei 1998, di tengah kerusuhan, nasabah ramai-ramai menarik dana dari BCA, bank swasta terbesar saat itu, karena bank itu dianggap milik keluarga Cendana dan Salim.", "Negara akhirnya mengambil alih BCA. Bank terbesar pun goyah begitu kepercayaan hilang."], see: "Kerusuhan Mei 1998 dan BCA diambil alih negara" },
+          { t: "tf", q: "Rush bisa menumbangkan bank yang sebenarnya sehat.", a: true, why: "Saat panik, menarik uang lebih dulu terasa paling aman bagi tiap nasabah. Kalau semua melakukannya, bank sehat pun kehabisan uang tunai." },
+          { t: "card", title: "Penjaga baru", text: ["Setiap rush besar melahirkan penjaga baru. Amerika membentuk FDIC tahun 1933, Indonesia mendirikan LPS tahun 2005.", "Sekarang simpananmu di bank dijamin LPS sampai Rp2 miliar per nasabah per bank, selama bunganya tidak melebihi bunga penjaminan LPS."], see: "LPS mulai menjamin simpanan" },
+          { t: "blank", q: "Kepanikan saat banyak nasabah menarik uang bersamaan disebut ___.", opts: ["rush", "resesi", "inflasi"], why: "Bank run atau rush. Tahun 2023 rush terjadi lewat aplikasi: nasabah Silicon Valley Bank menarik 42 miliar dolar dalam sehari." }
+        ] },
+      { id: "u44l3", title: "Saat kepercayaan runtuh", icon: "users",
+        goal: "Melihat bagaimana utang dan kepanikan berantai menjadi krisis, dan siapa yang menanggungnya.",
+        recap: ["Krisis besar biasanya dimulai dari utang yang menumpuk saat semua terlihat baik.", "Saat kepercayaan runtuh, kepanikan menjalar dari satu lembaga ke lembaga lain.", "Tagihannya sering ditanggung orang yang tidak ikut berutang: penabung dan pembayar pajak."],
+        steps: [
+          { t: "card", title: "Irama yang berulang", text: ["Saat ekonomi bagus, orang dan perusahaan berani berutang lebih banyak, dan bank berani meminjamkan lebih longgar. Harga aset naik dan semua terlihat cerdas.", "Lalu datang guncangan kecil. Yang berutang terlalu banyak terpaksa menjual, harga turun, yang lain ikut panik. Hampir semua krisis besar mengikuti irama ini."] },
+          { t: "card", title: "November 1997", text: ["Di tengah krisis, pemerintah menutup 16 bank sebagai bagian dari program IMF. Saat itu belum ada penjaminan simpanan.", "Nasabah bank lain ikut panik dan menarik uang. Bank Indonesia mengucurkan BLBI sekitar Rp144,5 triliun ke 48 bank, dan banyak yang disalahgunakan pemilik bank."], see: "16 bank dilikuidasi" },
+          { t: "order", q: "Urutkan dari yang paling lama", items: ["Bank Overend Gurney runtuh", "16 bank dilikuidasi", "Lehman Brothers bangkrut", "Silicon Valley Bank runtuh"] },
+          { t: "match", q: "Krisis bank. Pasangkan pihak dengan yang ditanggungnya", pairs: [["Nasabah tanpa jaminan simpanan", "Tabungan terancam hilang"], ["Pembayar pajak", "Menanggung biaya penyelamatan"], ["Pemilik bank", "Kehilangan banknya"], ["Usaha kecil", "Sulit mendapat kredit"]] },
+          { t: "pick", q: "Kenapa menutup 16 bank tahun 1997 justru memperparah kepanikan?", opts: ["Simpanan tidak dijamin, jadi nasabah bank lain takut mengalami nasib yang sama", "Bank yang ditutup langsung dibuka lagi", "Nasabah senang banknya ditutup"], why: "Tanpa jaminan, langkah paling masuk akal bagi tiap nasabah adalah menarik uang lebih dulu. Itu yang menyebarkan rush." },
+          { t: "tf", q: "Biaya krisis bank hanya ditanggung oleh bank yang bermasalah.", a: false, why: "Biaya penyelamatan sering ditanggung negara, artinya pembayar pajak, dan ekonomi yang melambat memukul banyak orang yang tidak ikut berutang." }
+        ] }
+    ] },
+
+  // ---------------------------------------------------------------- 5. Negara
+  { id: "u45", title: "Government", icon: "building-2",
+    desc: "Dari mana uang negara, ke mana perginya, dan kapan negara malah membuat masalah baru.",
+    lessons: [
+      { id: "u45l1", title: "Dari mana uang negara", icon: "receipt",
+        goal: "Mengenal sumber dan kegunaan uang negara.",
+        recap: ["Sumber terbesar uang negara adalah pajak, ditambah hasil sumber daya alam, laba BUMN, dan utang.", "Uang itu dipakai untuk gaji, sekolah, jalan, kesehatan, bantuan sosial, subsidi, dan bunga utang.", "Rencananya dicatat dalam APBN setiap tahun."],
+        steps: [
+          { t: "card", title: "Kamu ikut membayar", text: ["Saat membeli barang di toko modern, harga yang kamu bayar umumnya sudah termasuk PPN. Saat menerima gaji, sebagian dipotong pajak penghasilan.", "Pajak adalah sumber terbesar pendapatan negara Indonesia. Sisanya dari hasil sumber daya alam, laba BUMN, dan pinjaman."] },
+          { t: "card", title: "Ke mana perginya", text: ["Uang itu dipakai untuk gaji guru dan tentara, sekolah, jalan, rumah sakit, bantuan sosial, subsidi energi, dan bunga utang.", "Rencananya dicatat dalam APBN, Anggaran Pendapatan dan Belanja Negara, yang disusun pemerintah dan disetujui DPR setiap tahun."] },
+          { t: "pick", q: "Apa sumber terbesar pendapatan negara Indonesia?", opts: ["Pajak", "Mencetak uang", "Hadiah dari negara lain"], why: "Pajak menyumbang bagian terbesar. Negara yang membiayai belanjanya dengan mencetak uang biasanya berakhir dengan inflasi tinggi." },
+          { t: "match", q: "Pasangkan istilah dengan artinya", pairs: [["APBN", "Rencana pendapatan dan belanja negara setahun"], ["PPN", "Pajak yang ikut dibayar saat belanja"], ["Defisit", "Belanja lebih besar dari pendapatan"], ["Subsidi", "Negara menanggung sebagian harga"]] },
+          { t: "tf", q: "Kalau belanja negara lebih besar dari pendapatannya, selisihnya biasanya ditutup dengan utang.", a: true, why: "Selisih itu disebut defisit. Di Indonesia, undang-undang membatasi defisit paling tinggi 3 persen PDB; batas ini sempat dilonggarkan saat pandemi." },
+          { t: "blank", q: "Rencana pendapatan dan belanja negara setiap tahun disebut ___.", opts: ["APBN", "IHSG", "BI rate"], why: "APBN disusun pemerintah dan disetujui DPR. Di sana terlihat prioritas negara: apa yang dibiayai dan dari mana uangnya." }
+        ] },
+      { id: "u45l2", title: "Negara bisa menolong", icon: "shield-check",
+        goal: "Melihat kapan campur tangan negara membantu.",
+        recap: ["Negara mengurus hal yang sulit diurus pasar sendirian: jalan umum, keamanan, aturan main, dan jaminan simpanan.", "Bantuan langsung ke keluarga yang membutuhkan bisa menolong tanpa merusak harga.", "Pengawas mencegah penipuan dan monopoli."],
+        steps: [
+          { t: "card", title: "Yang sulit diurus sendiri", text: ["Ada hal yang sulit diurus pasar sendirian: jalan umum, keamanan, aturan main, dan penjaminan simpanan bank.", "Di sini negara punya peran besar. Contohnya LPS, yang dibuat setelah krisis 1998 supaya nasabah tidak perlu berebut menarik uang."] },
+          { t: "card", title: "BLT 2005", text: ["Tahun 2005 subsidi BBM menghabiskan anggaran. Pemerintah menaikkan harga bensin premium dari Rp2.400 ke Rp4.500 per liter.", "Untuk meredam dampaknya, sekitar 15,5 juta rumah tangga miskin diberi Bantuan Langsung Tunai Rp100 ribu per bulan. Pola ini dipakai lagi setiap kali harga BBM naik."], see: "Harga BBM naik 2005 dan BLT" },
+          { t: "pick", q: "Kenapa bantuan tunai langsung sering dianggap lebih tepat sasaran daripada subsidi harga BBM?", opts: ["Subsidi BBM paling banyak dinikmati yang memakai banyak bensin, termasuk orang mampu", "Bantuan tunai tidak memakai anggaran", "Subsidi BBM dilarang undang-undang"], why: "Makin banyak bensin yang dipakai, makin besar subsidi yang dinikmati. Bantuan langsung bisa diarahkan ke keluarga yang paling membutuhkan." },
+          { t: "tf", q: "Pengawas seperti OJK dan KPPU ada untuk melindungi konsumen dari penipuan dan monopoli.", a: true, why: "OJK mengawasi lembaga keuangan; KPPU mengawasi persaingan usaha. Pasar bekerja lebih baik kalau aturan mainnya ditegakkan." },
+          { t: "match", q: "Pasangkan lembaga dengan tugasnya", pairs: [["LPS", "Menjamin simpanan di bank"], ["Bank Indonesia", "Menjaga nilai rupiah"], ["OJK", "Mengawasi bank, asuransi, dan investasi"], ["KPPU", "Mengawasi persaingan usaha"]] },
+          { t: "blank", q: "Bantuan uang langsung untuk keluarga miskin saat harga BBM naik tahun 2005 disebut ___.", opts: ["BLT", "KPR", "IPO"], why: "Bantuan Langsung Tunai. Polanya kemudian dipakai lagi dalam berbagai bentuk bantuan sosial." }
+        ] },
+      { id: "u45l3", title: "Tapi bisa juga keliru", icon: "triangle-alert",
+        goal: "Melihat kapan campur tangan negara menimbulkan masalah baru, dan siapa yang menanggungnya.",
+        recap: ["Negara bisa keliru: mencetak uang untuk menutup defisit, mematok harga, atau memberi subsidi yang tidak tepat sasaran.", "Pajak dan utang 'sementara' sering menetap lama.", "Pertanyaannya tetap sama: siapa yang kena, dan apa yang terjadi sesudahnya?"],
+        steps: [
+          { t: "card", title: "Godaan jalan pintas", text: ["Menaikkan pajak tidak populer, memotong belanja juga tidak. Jalan pintas yang menggoda adalah mencetak uang, mematok harga, atau berutang tanpa batas.", "Indonesia pernah merasakannya tahun 1960-an: belanja dibiayai mesin cetak, inflasi ratusan persen, dan rupiah kehilangan kepercayaan."] },
+          { t: "card", title: "Pajak yang menetap", text: ["Tahun 1799 Inggris memungut pajak penghasilan untuk membiayai perang melawan Prancis. Pajak itu dihapus tahun 1816, dipungut lagi tahun 1842, dan bertahan sampai sekarang.", "Banyak pajak dan utang lahir untuk keadaan darurat, lalu menetap jauh setelah daruratnya selesai."], see: "Pitt memperkenalkan pajak penghasilan" },
+          { t: "pick", q: "Pemerintah menutup defisit dengan menyuruh bank sentral mencetak uang. Efek sesudahnya yang paling mungkin?", opts: ["Inflasi naik dan tabungan warga menyusut nilainya", "Semua utang negara lunas tanpa akibat", "Harga barang turun"], why: "Uang bertambah tanpa barang bertambah. Yang menanggung adalah pemegang rupiah, lewat harga yang naik. Karena itu undang-undang membatasi Bank Indonesia membiayai pemerintah." },
+          { t: "match", q: "Pasangkan kebijakan dengan efek sesudahnya", pairs: [["Mematok harga di bawah pasar", "Barang langka dan pasar gelap"], ["Mencetak uang untuk menutup defisit", "Inflasi tinggi"], ["Subsidi BBM yang membengkak", "Anggaran lain terpotong"], ["Pajak darurat perang", "Sering menetap setelah perang"]] },
+          { t: "tf", q: "Campur tangan negara selalu buruk bagi ekonomi.", a: false, why: "Tidak selalu. Penjaminan simpanan dan bantuan langsung terbukti menolong. Yang penting menilai setiap kebijakan dari seluruh akibatnya." },
+          { t: "blank", q: "Saat menilai kebijakan pemerintah, tanyakan: siapa yang kena, dan apa yang terjadi ___?", opts: ["sesudahnya", "hari ini saja", "di ibu kota"], why: "Kebijakan yang menyenangkan hari ini bisa mahal sesudahnya, dan sebaliknya." }
+        ] }
+    ] },
+
+  // ---------------------------------------------------------------- 6. Dunia terhubung
+  { id: "u46", title: "A Connected World", icon: "ship",
+    desc: "Kenapa rupiah naik-turun, dan bagaimana keputusan di negara lain terasa sampai warung.",
+    lessons: [
+      { id: "u46l1", title: "Kurs: harga rupiah", icon: "banknote",
+        goal: "Memahami kurs sebagai harga satu mata uang dalam mata uang lain.",
+        recap: ["Kurs adalah harga rupiah dalam mata uang lain, misalnya dolar.", "Kurs naik-turun mengikuti tarik-menarik permintaan dan penawaran dolar.", "Rupiah melemah membuat barang impor mahal, tapi membantu eksportir."],
+        steps: [
+          { t: "card", title: "Rupiah juga punya harga", text: ["Kurs adalah harga satu mata uang dalam mata uang lain. Kalau satu dolar setara Rp16.000, kamu perlu Rp16.000 untuk membeli satu dolar.", "Sama seperti cabai, harga dolar naik kalau banyak yang mencarinya, dan turun kalau dolar melimpah."] },
+          { t: "card", title: "Siapa yang mencari dolar", text: ["Importir butuh dolar untuk membeli gandum, kedelai, minyak, dan HP dari luar negeri. Perusahaan yang punya utang dolar juga butuh dolar untuk membayarnya.", "Sebaliknya, eksportir batu bara, sawit, dan nikel menerima dolar lalu menukarnya ke rupiah. Wisatawan dan investor asing yang datang juga membawa dolar."] },
+          { t: "pick", q: "Kalau rupiah melemah terhadap dolar, siapa yang diuntungkan?", opts: ["Eksportir yang menjual barangnya dalam dolar", "Importir HP", "Mahasiswa yang kuliah di Amerika"], why: "Eksportir menerima dolar yang kini bernilai lebih banyak rupiah. Importir dan yang membayar dalam dolar justru terbebani." },
+          { t: "match", q: "Pasangkan kejadian dengan efeknya pada rupiah", pairs: [["Ekspor batu bara melonjak", "Dolar masuk, rupiah cenderung menguat"], ["Investor asing menjual saham dan keluar", "Dolar keluar, rupiah cenderung melemah"], ["Impor minyak naik", "Butuh lebih banyak dolar, rupiah tertekan"], ["Wisatawan asing ramai datang", "Dolar masuk, rupiah terbantu"]] },
+          { t: "tf", q: "Rupiah yang melemah bisa membuat harga mi instan ikut naik, walaupun pabriknya ada di Indonesia.", a: true, why: "Indonesia mengimpor hampir semua gandumnya. Kalau dolar mahal, bahan baku mi instan ikut mahal." },
+          { t: "blank", q: "Harga satu mata uang dalam mata uang lain disebut ___.", opts: ["kurs", "inflasi", "bunga"], why: "Kurs rupiah dipantau setiap hari karena memengaruhi harga barang impor, utang dolar, dan bahan bakar." }
+        ] },
+      { id: "u46l2", title: "Satu keputusan, terasa di warung", icon: "network",
+        goal: "Melihat bagaimana kejadian di negara lain menjalar ke Indonesia.",
+        recap: ["Saat bunga Amerika naik, uang cenderung keluar dari negara berkembang dan rupiah tertekan.", "Krisis di satu negara bisa menular ke tetangganya dalam hitungan bulan.", "Harga komoditas dunia ikut menentukan penerimaan ekspor dan anggaran Indonesia."],
+        steps: [
+          { t: "card", title: "Uang mencari tempat terbaik", text: ["Investor dunia memindahkan uang ke tempat yang memberi hasil terbaik dengan risiko yang bisa diterima.", "Kalau bunga Amerika naik, menyimpan uang dalam dolar jadi lebih menarik. Sebagian uang keluar dari Indonesia, dolar dicari, dan rupiah melemah."] },
+          { t: "card", title: "Dari Bangkok ke Jakarta", text: ["Juli 1997 Thailand kehabisan cadangan devisa dan melepas patokan baht. Investor yang panik menarik uang dari negara tetangga yang terlihat mirip.", "Dalam hitungan bulan krisis menjalar ke Indonesia, Malaysia, Filipina, dan Korea Selatan. Banyak perusahaan Indonesia berutang dolar, sehingga rupiah yang jatuh membuat utangnya membengkak."], see: "Krisis Asia dimulai di Thailand" },
+          { t: "pick", q: "Kenapa rupiah yang anjlok tahun 1998 menghancurkan banyak perusahaan Indonesia?", opts: ["Mereka berutang dalam dolar tapi berpenghasilan rupiah", "Mereka dilarang berjualan", "Harga barang di dalam negeri turun"], why: "Utang dolar yang sama bisa membengkak berkali lipat saat dihitung dalam rupiah, sementara pendapatannya tetap dalam rupiah." },
+          { t: "order", q: "Urutkan dari yang paling lama", items: ["Krisis utang Amerika Latin", "Krisis Asia dimulai di Thailand", "Krisis lira Turki"] },
+          { t: "tf", q: "Indonesia ikut terkena dampak ketika harga batu bara atau sawit dunia naik-turun.", a: true, why: "Keduanya ekspor andalan Indonesia. Harga tinggi menambah dolar dan penerimaan negara; harga jatuh mengurangi keduanya." },
+          { t: "blank", q: "Saat bunga Amerika naik tajam, rupiah biasanya ___.", opts: ["tertekan", "menguat tajam", "tidak berubah"], why: "Dolar jadi lebih menarik, uang keluar, dan permintaan dolar naik. Itu yang terjadi tahun 2022." }
+        ] },
+      { id: "u46l3", title: "Dagang: saling untung, ada yang kalah", icon: "ship",
+        goal: "Memahami kenapa negara berdagang, dan siapa yang kena saat tarif dipasang.",
+        recap: ["Negara berdagang karena masing-masing lebih efisien membuat barang tertentu.", "Perdagangan membuat barang lebih murah secara keseluruhan, tapi ada industri yang kalah bersaing.", "Biaya tarif sebagian besar biasanya ditanggung importir dan konsumen di negara yang memasangnya, dan tarif sering dibalas negara lain."],
+        steps: [
+          { t: "card", title: "Kenapa berdagang", text: ["Indonesia punya sawit, batu bara, dan nikel dalam jumlah besar. Negara lain lebih efisien membuat pesawat atau chip.", "Kalau masing-masing fokus pada yang paling efisien lalu saling bertukar, semua pihak bisa mendapat lebih banyak barang dengan biaya lebih murah."] },
+          { t: "card", title: "Tapi ada yang kalah", text: ["Perdagangan menguntungkan secara keseluruhan, tapi tidak untuk semua orang. Pabrik yang kalah bersaing dengan barang impor bisa tutup, dan pekerjanya harus mencari pekerjaan baru.", "Karena itu tarif impor selalu menggoda: terlihat melindungi pekerja dalam negeri."] },
+          { t: "card", title: "Liberation Day 2025", text: ["April 2025 Presiden Trump mengumumkan tarif impor untuk hampir semua negara. Indonesia awalnya dikenai 32 persen, lalu lewat negosiasi turun menjadi 19 persen pada Juli 2025.", "Bursa dunia anjlok dua hari berturut-turut, dan IHSG sempat dihentikan perdagangannya saat dibuka setelah libur Lebaran."], see: "Tarif 'Liberation Day' Trump" },
+          { t: "match", q: "Amerika memasang tarif tinggi untuk barang impor. Pasangkan pihak dengan dampaknya", pairs: [["Konsumen Amerika", "Harga barang naik"], ["Pabrik Amerika yang bersaing dengan impor", "Terlindungi"], ["Eksportir Indonesia", "Pesanan bisa turun"], ["Negara yang membalas", "Memasang tarif balasan"]] },
+          { t: "pick", q: "Siapa yang biasanya menanggung sebagian besar biaya tarif impor?", opts: ["Importir dan konsumen di negara yang memasang tarif", "Pemerintah negara pengekspor", "Tidak ada, tarif itu gratis"], why: "Tarif dibayar importir saat barang masuk, lalu sebagian besar diteruskan ke harga jual." },
+          { t: "tf", q: "Tahun 1930 Amerika memasang tarif tinggi lewat Smoot-Hawley, negara lain membalas, dan perdagangan dunia merosot tajam.", a: true, why: "Saling membalas tarif di tengah Depresi Besar memperparah keadaan. Setelah Perang Dunia II dunia membuat aturan dagang bersama: GATT, lalu WTO." }
+        ] }
+    ] },
+
+  // ---------------------------------------------------------------- 7. Produktivitas
+  { id: "u47", title: "Productivity", icon: "factory",
+    desc: "Dari mana kemakmuran jangka panjang datang, dan bagaimana teknologi menggeser pekerjaan.",
+    lessons: [
+      { id: "u47l1", title: "Kenapa ada negara kaya", icon: "sprout",
+        goal: "Memahami produktivitas sebagai sumber kemakmuran jangka panjang.",
+        recap: ["Produktivitas adalah seberapa banyak yang dihasilkan dari satu jam kerja.", "Alat, infrastruktur, keterampilan, dan aturan main yang baik membuat produktivitas naik.", "Dalam jangka panjang, gaji dan kemakmuran mengikuti produktivitas."],
+        steps: [
+          { t: "card", title: "Satu jam kerja", text: ["Petani dengan cangkul mungkin menggarap sepetak sawah sehari. Petani dengan traktor bisa menggarap berkali lipat. Keduanya sama-sama bekerja keras; alatnya yang berbeda.", "Seberapa banyak yang dihasilkan dari satu jam kerja disebut produktivitas. Inilah yang paling menentukan kenapa ada negara kaya dan negara miskin."] },
+          { t: "card", title: "Bahan bakar produktivitas", text: ["Bahan bakarnya: alat dan mesin, infrastruktur seperti jalan dan internet, keterampilan dan pendidikan, serta aturan main yang baik, misalnya hukum yang adil dan kontrak yang ditepati.", "Korea Selatan tahun 1960-an termasuk negara miskin. Dengan pendidikan, pabrik, dan ekspor, puluhan tahun kemudian ia menjadi negara maju."] },
+          { t: "pick", q: "Mana yang paling menentukan kemakmuran sebuah negara dalam jangka panjang?", opts: ["Produktivitas pekerjanya", "Jumlah uang yang dicetak", "Tingginya harga barang"], why: "Mencetak uang tidak menambah barang. Kemakmuran datang dari kemampuan menghasilkan lebih banyak barang dan jasa." },
+          { t: "tf", q: "Dalam jangka panjang, gaji cenderung naik kalau produktivitas naik.", a: true, why: "Pekerja yang menghasilkan lebih banyak per jam lebih berharga bagi pemberi kerja. Dalam jangka panjang, gaji mengikuti." },
+          { t: "match", q: "Pasangkan dengan bahan bakar produktivitasnya", pairs: [["Traktor dan mesin pabrik", "Alat"], ["Jalan tol dan internet", "Infrastruktur"], ["Sekolah dan pelatihan", "Keterampilan"], ["Hukum yang adil dan kontrak yang ditepati", "Aturan main"]] },
+          { t: "blank", q: "Seberapa banyak yang dihasilkan dari satu jam kerja disebut ___.", opts: ["produktivitas", "inflasi", "defisit"], why: "Produktivitas naik saat orang bekerja dengan cara atau alat yang lebih baik, bukan semata bekerja lebih lama." }
+        ] },
+      { id: "u47l2", title: "Mesin menggeser pekerjaan", icon: "factory",
+        goal: "Memahami bagaimana teknologi menghapus sebagian pekerjaan dan menciptakan yang baru.",
+        recap: ["Teknologi baru membuat barang lebih murah, tapi menggeser pekerja yang keahliannya digantikan.", "Kerugiannya cepat dan terkumpul pada kelompok tertentu; manfaatnya lambat dan tersebar.", "AI mulai menyentuh pekerjaan berpikir, dan menyebar jauh lebih cepat dari mesin uap."],
+        steps: [
+          { t: "card", title: "Luddite", text: ["Awal 1800-an mesin tenun membuat penenun terampil di Inggris kehilangan pekerjaan dan upah. Sebagian dari mereka, dikenal sebagai Luddite, menghancurkan mesin di malam hari.", "Pabrik tetap tumbuh dan kain menjadi jauh lebih murah. Tapi penenun lama tidak ikut menikmatinya."], see: "Kaum Luddite merusak mesin tenun" },
+          { t: "card", title: "Ford: berbagi hasil", text: ["Tahun 1913 Ford memasang ban berjalan, dan waktu merakit satu mobil turun drastis. Pekerjaannya membosankan dan banyak buruh keluar.", "Awal 1914 Ford menggandakan upah menjadi lima dolar sehari. Buruh bertahan, produktivitas naik, dan mereka sanggup membeli mobil buatan mereka sendiri."], see: "Ford menggaji lima dolar sehari" },
+          { t: "tf", q: "Dalam sejarah, teknologi baru lebih sering menggeser pekerjaan daripada menghapus pekerjaan sama sekali.", a: true, why: "Pekerjaan lama hilang, tapi pekerjaan baru muncul: di pabrik, kereta api, lalu kantor dan internet. Masalahnya, yang kehilangan pekerjaan belum tentu yang mendapat pekerjaan baru." },
+          { t: "card", title: "Giliran AI", text: ["ChatGPT mencapai sekitar 100 juta pengguna dalam dua bulan setelah dirilis akhir 2022. Mesin uap butuh puluhan tahun untuk menyebar.", "Bedanya lagi, AI menyentuh pekerjaan berpikir: menulis, menganalisis, membuat kode. Babak akhirnya belum tertulis."], see: "ChatGPT dirilis" },
+          { t: "order", q: "Urutkan dari yang paling lama", items: ["James Watt mematenkan mesin uap baru", "Kaum Luddite merusak mesin tenun", "Ban berjalan pertama di pabrik Ford", "ChatGPT dirilis"] },
+          { t: "pick", q: "Keahlian mana yang biasanya paling tahan lama saat teknologi baru datang?", opts: ["Memakai teknologi baru itu untuk pekerjaan yang lebih bernilai", "Mengerjakan persis hal yang sekarang dikerjakan mesin", "Menolak memakai teknologi baru"], why: "Dari mesin uap sampai AI, pekerja yang paling diuntungkan biasanya yang memakai alat baru, bukan yang bersaing langsung dengannya." }
+        ] },
+      { id: "u47l3", title: "Menyatukan tujuh ide", icon: "map",
+        goal: "Menyatukan tujuh ide menjadi satu gambaran besar.",
+        recap: ["Produktivitas menentukan arah jangka panjang; enam ide lain menjelaskan naik-turunnya di sepanjang jalan.", "Kejadian besar hampir selalu melibatkan beberapa ide sekaligus.", "Setiap berita ekonomi bisa dibaca dengan satu pertanyaan: siapa yang kena, dan apa yang terjadi sesudahnya?"],
+        steps: [
+          { t: "card", title: "Jalan dan guncangannya", text: ["Bayangkan ekonomi sebagai jalan menanjak. Kemiringannya ditentukan produktivitas: makin produktif, makin cepat naik.", "Enam ide lainnya menjelaskan guncangan di sepanjang jalan: harga yang melonjak, uang yang dicetak, bunga yang naik, utang dan kepanikan, kebijakan negara, dan kejadian di negara lain."] },
+          { t: "card", title: "Krisis 1998, dibaca dengan tujuh ide", text: ["Perusahaan berutang dolar karena bunganya lebih murah (bunga dan risiko). Rupiah dilepas saat modal kabur (dunia terhubung). Utang membengkak dan nasabah panik menarik uang (utang dan kepercayaan).", "Pemerintah menutup bank dan mengucurkan BLBI (negara). Harga barang melonjak (uang dan harga). Butuh bertahun-tahun sampai ekonomi pulih dan tumbuh lagi (produktivitas)."] },
+          { t: "match", q: "Pasangkan kejadian dengan ide utamanya", pairs: [["Minyak goreng langka 2022", "Harga"], ["Rp1.000 menjadi Rp1 tahun 1965", "Uang"], ["Rush BCA 1998", "Utang dan kepercayaan"], ["Tarif Liberation Day 2025", "Dunia terhubung"]] },
+          { t: "pick", q: "Berita: 'Harga BBM subsidi naik, pemerintah menyiapkan bantuan sosial.' Pertanyaan pertama yang paling berguna?", opts: ["Siapa yang kena kenaikan ini, dan apa yang terjadi sesudahnya?", "Berapa harga BBM tahun 1970?", "Siapa nama menterinya?"], why: "Pertanyaan ini membawamu ke inti: pengendara dan usaha angkutan terbebani, harga barang bisa ikut naik, anggaran negara lebih longgar, dan bantuan sosial menolong sebagian keluarga." },
+          { t: "tf", q: "Kejadian ekonomi besar biasanya cukup dijelaskan dengan satu ide saja.", a: false, why: "Hampir selalu beberapa ide bekerja bersama. Itulah gunanya peta tujuh ide: kamu bisa melihat bagian mana yang sedang bergerak." },
+          { t: "card", title: "Langkah berikutnya", text: ["Kamu sudah memegang peta gambaran besarnya. Setiap bab punya unit lanjutan kalau ingin lebih dalam, dan History Rhymes menunjukkan ide yang sama berulang sepanjang sejarah.", "Tidak perlu menghafal semuanya. Cukup bawa pertanyaannya ke setiap berita yang kamu baca."] }
+        ] }
+    ] }
+];
+
+// alasan "kenapa ini penting buatmu", tampil di beranda dan jalur belajar
+window.LEARN_IDEAS_WHY = {
+  u40l1: "Tiga menit untuk melihat peta lengkapnya dulu. Setelah itu setiap pelajaran, berita, dan kejadian sejarah punya tempatnya sendiri.",
+  u41l1: "Harga cabai, tiket konser, dan kos-kosan naik turun setiap saat. Kalau paham tarik-menariknya, kamu bisa menebak kenapa.",
+  u41l2: "Pemerintah sering mematok harga barang pokok. Pelajaran ini menjelaskan kenapa niat baik itu kadang malah membuat barang hilang dari rak.",
+  u41l3: "Ini latihan pertama pertanyaan yang akan kamu pakai seumur hidup: siapa yang kena, dan apa yang terjadi sesudahnya?",
+  u42l1: "Kamu memakai uang setiap hari. Tahu dari mana nilainya membuatmu paham kenapa uang bisa kehilangan nilai.",
+  u42l2: "Gajimu terasa makin kecil dari tahun ke tahun. Pelajaran ini menjelaskan penyebab terbesarnya.",
+  u42l3: "Inflasi tidak merugikan semua orang secara sama. Tahu posisimu membantumu memutuskan cara menyimpan uang.",
+  u43l1: "Tabungan, cicilan, dan pinjol semuanya soal bunga. Waktu adalah teman terbaik penabung dan musuh terbesar penunggak utang.",
+  u43l2: "Investasi bodong terus muncul dengan nama baru. Satu prinsip ini cukup untuk menghindari sebagian besar di antaranya.",
+  u43l3: "Setiap kali BI atau The Fed mengubah bunga, cicilan, tabungan, dan harga saham ikut bergerak. Kamu akan tahu kenapa.",
+  u44l1: "KPR, paylater, dan trading dengan pinjaman memakai prinsip yang sama. Ini yang membuat orang cepat kaya, dan cepat bangkrut.",
+  u44l2: "Uangmu ada di bank. Pelajaran ini menjelaskan kenapa bank bisa goyah, dan apa yang melindungi tabunganmu.",
+  u44l3: "Krisis berikutnya pasti datang. Kalau kenal iramanya, kamu tidak ikut panik di saat yang salah.",
+  u45l1: "Kamu membayar pajak setiap kali belanja. Wajar kalau ingin tahu ke mana uangnya pergi.",
+  u45l2: "Bantuan sosial, LPS, dan pengawas keuangan menyentuh hidupmu, walau jarang terasa.",
+  u45l3: "Kebijakan yang terdengar baik bisa berakibat buruk, dan sebaliknya. Pelajaran ini melatih cara menilainya.",
+  u46l1: "Kurs rupiah menentukan harga HP, BBM, sampai mi instan. Ini cara membacanya.",
+  u46l2: "Berita dari Washington atau Bangkok bisa terasa sampai dompetmu. Pelajaran ini menunjukkan jalurnya.",
+  u46l3: "Perang dagang dan tarif sering masuk berita. Kamu akan tahu siapa yang sebenarnya membayar.",
+  u47l1: "Kenapa gaji di satu negara bisa berkali lipat negara lain? Jawabannya bukan uang, tapi produktivitas.",
+  u47l2: "AI sedang mengubah pekerjaan kantor. Sejarah mesin uap dan pabrik Ford memberi petunjuk apa yang mungkin terjadi.",
+  u47l3: "Penutup gambaran besar: tujuh ide disatukan, lalu dipakai membaca krisis 1998 dan berita hari ini."
+};
+
+// ---------------------------------------------------------------- gabungkan ke LEARN dan susun bab per ide
+(function () {
+  const L = window.LEARN; if (!L) return;
+  L.meta = L.meta || {};
+  for (const u of window.LEARN_IDEAS) {
+    for (const l of u.lessons) {
+      if (l.goal || l.recap) L.meta[l.id] = { ...(L.meta[l.id] || {}), goal: l.goal, recap: l.recap };
+      delete l.goal; delete l.recap;
+    }
+    u.core = true; u.level = 1;
+    if (!L.units.some(x => x.id === u.id)) L.units.push(u);
+  }
+  for (const [id, w] of Object.entries(window.LEARN_IDEAS_WHY)) (L.meta[id] = L.meta[id] || {}).why = w;
+  // unit lama dikelompokkan ke ide yang paling cocok; urutannya dari yang paling ramah pemula
+  const DEEP = {
+    i1: ["u0", "u15", "u29"],
+    i2: ["u1", "u3", "u26", "u22"],
+    i3: ["u10", "u20", "u5", "u13", "u21", "u19", "u14", "u12"],
+    i4: ["u2", "u25", "u8", "u7"],
+    i5: ["u6", "u23", "u31", "u16"],
+    i6: ["u4", "u18", "u9"],
+    i7: ["u17", "u28", "u27", "u24"]
+  };
+  const I = window.IDEAS.list;
+  L.chapters = [
+    { id: "i0", title: "Start Here", icon: "map", after: [], start: true,
+      desc: "Peta tujuh ide yang dipakai di seluruh app. Sekitar tiga menit.", units: ["u40"] },
+    ...I.map(d => ({ id: d.id, idea: d.n, title: d.title, icon: d.icon, after: [], core: d.unit,
+      desc: d.line, units: [d.unit, ...DEEP[d.id]] })),
+    { id: "ix", title: "Beyond the Basics", icon: "library", after: [], beyond: true,
+      desc: "Setelah gambaran besarnya terbentuk: makroekonomi yang menyatukan semuanya, prinsip yang tak lekang waktu, mental models, mazhab pemikiran, dan dinasti bisnis.",
+      units: ["u30", "u34", "u32", "u11", "u33"] }
+  ];
+  const ord = L.chapters.flatMap(c => c.units);
+  const by = Object.fromEntries(L.units.map(u => [u.id, u]));
+  L.units = ord.filter(id => by[id]).map(id => by[id]).concat(L.units.filter(u => !ord.includes(u.id)));
+})();

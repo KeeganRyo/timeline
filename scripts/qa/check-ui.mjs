@@ -56,7 +56,7 @@ function detect() {
   return out;
 }
 
-const PANES = "beranda,rencana,belajar,kamus,investasi,mazhab,sistem,kuis,main,linimasa,rima,koleksi,peta,hitung,analisis,nabung,pinjam,pajak,buyout,kutipan,guru,silsilah,rentang,simpan".split(",");
+const PANES = "beranda,ide,rencana,belajar,kamus,kuis,main,linimasa,rima,koleksi,peta,jelajah,investasi,mazhab,sistem,hitung,analisis,nabung,pinjam,pajak,buyout,kutipan,kutipan-hari-ini,guru,silsilah,rentang,simpan".split(",");
 const MODES = [{ w: 360, h: 780, theme: "dark" }, { w: 1280, h: 860, theme: "light" }];
 const problems = new Map(); // pesan -> tempat pertama
 const browser = await chromium.launch();

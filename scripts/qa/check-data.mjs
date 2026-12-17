@@ -14,7 +14,7 @@ const warn = (area, msg) => warns.push(`[${area}] ${msg}`);
 
 // muat semua skrip data seperti di browser, dengan urutan yang sama dengan index.html
 const html = read("index.html");
-const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|explain|names|quotes|notion-data|series|rhymes)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
+const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|explain|names|quotes|notion-data|series|rhymes|ideas)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
 const ctx = { window: {}, console };
 ctx.window.window = ctx.window; vm.createContext(ctx);
 for (const f of scripts) {
@@ -99,6 +99,23 @@ if (L) {
   }
   const unitIds = new Set(L.units.map(u => u.id));
   for (const c of L.chapters || []) for (const u of c.units) if (!unitIds.has(u)) err("learn", `bab ${c.id}: unit "${u}" tidak ada`);
+  // setiap unit tepat di satu bab, setiap ide punya unit inti di awal babnya
+  const seen = new Map();
+  for (const c of L.chapters || []) for (const u of c.units) { if (seen.has(u)) err("learn", `unit ${u} ada di bab ${seen.get(u)} dan ${c.id}`); seen.set(u, c.id); }
+  for (const u of L.units) if (!seen.has(u.id)) err("learn", `unit ${u.id} tidak masuk bab mana pun`);
+  const IDS = W.IDEAS;
+  if (IDS) {
+    if (IDS.list.length !== 7) err("ideas", `jumlah ide ${IDS.list.length}, harusnya 7`);
+    for (const d of IDS.list) {
+      const c = (L.chapters || []).find(x => x.id === d.id);
+      if (!c) err("ideas", `ide ${d.id} tidak punya bab`);
+      else if (c.units[0] !== d.unit) err("ideas", `bab ${d.id}: unit pertama harus unit inti ${d.unit}`);
+      const u = L.units.find(x => x.id === d.unit);
+      if (!u || !u.core) err("ideas", `unit inti ${d.unit} hilang atau tidak ditandai core`);
+      for (const l of (u ? u.lessons : [])) { const m = (L.meta || {})[l.id] || {}; if (!m.goal || !m.recap || !m.why) err("ideas", `${l.id}: goal/recap/why belum lengkap`); }
+    }
+    for (const p of (W.RHYMES || {}).patterns || []) if (!IDS.list.some(d => d.n === p.idea)) err("rhymes", `pola ${p.id}: idea ${p.idea} tidak dikenal`);
+  }
 }
 
 // ---- foto
