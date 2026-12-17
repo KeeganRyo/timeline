@@ -2873,3 +2873,54 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .le-nk .ic{flex:none;width:16px;height:16px;color:var(--flame)}
 .le-nextbox b{display:block;margin:8px 0 0;font:700 21px/1.2 var(--serif);letter-spacing:-.025em}
 .le-nextbox .pill{width:100%;justify-content:center;margin-top:16px}
+
+/* ---- ilustrasi bergerak (anim.js): adegan SVG kecil di kartu dan umpan balik soal */
+.sc-fig{margin:0 0 20px;padding:12px 12px 10px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
+.sc{--sca:#0d9488;display:block;width:100%;height:auto;max-height:220px;overflow:hidden;color:var(--ink)}
+:root[data-theme=dark] .sc{--sca:#5eead4}
+.sc [data-a]{transform-box:fill-box;transform-origin:center}
+.sc text{font:600 11px var(--serif);fill:var(--muted)}
+.sc .tb{font-weight:700;font-size:12.5px;fill:var(--ink)}
+.sc .tu{fill:var(--ok)}.sc .td{fill:var(--bad)}.sc text.dark{fill:#05201c}.sc .si.dark,.sc .dark .si{color:#05201c}
+.sc .si{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc .ca{color:var(--sca)}.sc .cu{color:var(--ok)}.sc .cd{color:var(--bad)}
+.sc .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc .lm{fill:none;stroke:var(--line3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc .lacc{fill:none;stroke:var(--sca);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sc .lbad{fill:none;stroke:var(--bad);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sc .lmuted{stroke:var(--muted)}
+.sc .thick{stroke-width:5}
+.sc .dash{stroke-dasharray:4 5}
+.sc .fc{fill:var(--card);stroke:var(--line3);stroke-width:2}
+.sc .fa{fill:var(--flame)}.sc .fm,.sc .fm2{fill:var(--line3)}.sc .fu{fill:var(--ok)}.sc .fd{fill:var(--bad)}
+.sc .tagb{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.sc .coin{fill:#fbbf24;stroke:#b45309;stroke-width:1.5}.sc text.ct{font-weight:800;fill:#78350f}
+.sc .bill{fill:#bbf7d0;stroke:#15803d;stroke-width:1.5}.sc .billc{fill:none;stroke:#15803d;stroke-width:1.5}
+.sc .dot{fill:var(--ink)}
+.sc .ring{fill:none;stroke:var(--sca);stroke-width:2}
+.sc .ghost{fill:none;stroke:var(--faint);stroke-width:1.5;stroke-dasharray:3 3}
+.sc .bub{fill:color-mix(in srgb,var(--sca) 16%,transparent);stroke:var(--sca);stroke-width:2}
+.sc .lwater{fill:none;stroke:#60a5fa;stroke-width:2.5;stroke-linecap:round}
+.sc .lrain{stroke:#60a5fa;stroke-width:2.5;stroke-linecap:round}
+.sc .smoke{fill:var(--faint)}
+.sc text.big{font:800 34px var(--serif);fill:var(--ink);letter-spacing:-.02em}
+.sc .rec{fill:color-mix(in srgb,var(--bad) 13%,transparent)}
+.sc .road{fill:none;stroke:var(--line3);stroke-width:18;stroke-linecap:round}
+.sc .lroad{fill:none;stroke:var(--card);stroke-width:2;stroke-dasharray:8 8}
+.sc-fig figcaption{display:flex;align-items:center;gap:12px;margin-top:6px;padding:0 2px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.sc-fig figcaption span{flex:1;min-width:0}
+.sc-fig>b{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:99px;background:var(--ink);color:var(--bg);font:700 11px/1.5 var(--serif);letter-spacing:.02em}
+.sc-btn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);color:var(--ink);cursor:pointer}
+.sc-btn:hover{background:var(--hover)}
+.sc-btn .ic{width:16px;height:16px}
+.sc-fig.still .sc-btn{display:none}
+.le-qsc{margin-top:22px}
+.le-qsc .sc-fig{margin:0}
+/* gerak masuk blok kartu: muncul berurutan sekali saat kartu dibuka */
+@keyframes le-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes le-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes le-popin{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.le-card .le-list li,.le-card .le-flow li,.le-card .le-calc dl>div,.le-card .le-vs>div{animation:le-rise .45s cubic-bezier(.3,.7,.4,1) both;animation-delay:calc(var(--i,0) * 110ms + 150ms)}
+.le-card .le-flow li:not(:last-child)::before{transform-origin:top;animation:le-grow .4s ease-out both;animation-delay:calc(var(--i,0) * 110ms + 380ms)}
+.le-card .le-vsx{animation:le-popin .4s cubic-bezier(.3,1.5,.5,1) both;animation-delay:.42s}
+@media (prefers-reduced-motion:reduce){.le-card .le-list li,.le-card .le-flow li,.le-card .le-calc dl>div,.le-card .le-vs>div,.le-card .le-flow li::before,.le-card .le-vsx{animation:none}}

@@ -1815,7 +1815,7 @@
     const findStep = k => {
       if (k.startsWith("when:")) return { t: "when", event: k.slice(5), key: k };
       const [lid, i] = k.split(":"); const l = nodes.find(n => n.id === lid)?.l;
-      return l && l.steps[+i] ? { ...l.steps[+i], key: k } : null;
+      return l && l.steps[+i] ? { ...l.steps[+i], key: k, _src: l.steps[+i] } : null;
     };
     const dueKeys = () => Object.keys(L.srs).filter(k => isObj(L.srs[k]) && String(L.srs[k].due || "") <= dayKey() && findStep(k));
     // titik lemah: unit dengan persentase salah tertinggi (minimal 4 jawaban)
@@ -1999,6 +1999,7 @@
     };
     const prep = s => {
       if (s.t === "when") return makeWhen(s);
+      s = { ...s, _src: s._src || s };
       if (s.t === "pick" || s.t === "blank") return { ...s, opts: shuffle(s.opts.map((o, i) => ({ label: o, ok: i === 0 }))) };
       if (s.t === "tf") return { ...s, opts: [{ label: "Benar", ok: s.a === true, ic: "check" }, { label: "Salah", ok: s.a === false, ic: "x" }] };
       if (s.t === "match") return { ...s, left: shuffle(s.pairs.map((p, i) => ({ i, label: p[0] }))), right: shuffle(s.pairs.map((p, i) => ({ i, label: p[1], sub: p[2] }))), gotL: [], gotR: [], mis: 0 };
@@ -2007,7 +2008,7 @@
     };
     const start = (kind, id) => {
       let steps = [], title = "", xp = 10, node = null;
-      if (kind === "lesson") { node = nodes.find(n => n.id === id); title = node.title; steps = node.l.steps.map((s, i) => ({ ...s, key: stepKey(node.l, i) })); xp = L.done[id] ? 5 : 10; }
+      if (kind === "lesson") { node = nodes.find(n => n.id === id); title = node.title; steps = node.l.steps.map((s, i) => ({ ...s, key: stepKey(node.l, i), _src: s })); xp = L.done[id] ? 5 : 10; }
       if (kind === "review") { node = nodes.find(n => n.id === id); title = node.title; steps = shuffle([...shuffle(qsOf(node.u.lessons)).slice(0, 8), ...shuffle(whenOf(node.u)).slice(0, 2)]); xp = L.done[id] ? 5 : 20; }
       if (kind === "practice") {
         title = "Review";
@@ -2034,6 +2035,7 @@
       ov.innerHTML = `<div class="le-top"><button type="button" class="ibtn le-x" data-le="close" aria-label="Keluar dari pelajaran">${IC("x")}</button>
         <div class="le-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(S.prog / S.base * 100)}" aria-label="Kemajuan pelajaran"><i style="width:${Math.min(100, S.prog / S.base * 100)}%"></i></div>${heartsHtml()}</div>
         <div class="le-stage"><div class="le-in">${body}</div></div>${foot}`;
+      if (window.SCENE) window.SCENE.mount(ov);
     };
     const footHtml = (label, enabled, fb = "") => `<div class="le-foot ${S.phase === "ok" ? "ok" : S.phase === "bad" ? "bad" : ""}"><div class="le-fin">${fb}<button type="button" class="pill ${S.phase === "bad" ? "red" : S.phase === "ok" ? "green" : "dark"} le-go" data-le="go" ${enabled ? "" : "disabled"}>${label}</button></div></div>`;
     const optBtn = (o, i, extra = "") => {
@@ -2072,10 +2074,10 @@
     const tipHtml = (s, used) => s.tip ? `<div class="le-tip"><span class="le-tic" aria-hidden="true">${IC("smile")}</span><div><b>Intinya</b><p>${rich(s.tip, used)}</p></div></div>` : "";
     const blocksHtml = (s, used) => {
       let h = "";
-      if (s.list) h += `<ul class="le-list${s.list.every(x => !x[2]) ? " mini" : s.list.length > 5 ? " tight" : ""}">${s.list.map(([ic, b, t], n) => `<li><span class="le-lic" aria-hidden="true">${IC(ic)}${s.num ? `<i>${n + 1}</i>` : ""}</span><div><b>${esc(b)}</b>${t ? `<span>${rich(t, used)}</span>` : ""}</div></li>`).join("")}</ul>`;
-      if (s.flow) h += `<div class="le-blk le-flow">${s.flow.h ? `<p class="le-bh">${esc(s.flow.h)}</p>` : ""}<ol>${s.flow.s.map(([ic, t, tone]) => `<li class="${tone || ""}"><span class="le-fic" aria-hidden="true">${IC(ic)}</span><p>${rich(t, used)}</p></li>`).join("")}</ol></div>`;
-      if (s.vs) h += `<div class="le-vs">${[s.vs.a, s.vs.b].map(([ic, b, t], n) => `<div class="${n ? "b" : "a"}"><span class="le-vic" aria-hidden="true">${IC(ic)}</span><b>${esc(b)}</b><p>${rich(t, used)}</p></div>`).join(`<span class="le-vsx" aria-hidden="true">vs</span>`)}</div>`;
-      if (s.calc) h += `<div class="le-blk le-calc">${s.calc.h ? `<p class="le-bh">${IC("calculator")}${esc(s.calc.h)}</p>` : ""}<dl>${s.calc.rows.map(([k, v, kind, sub]) => `<div class="${kind || ""}"><dt>${esc(k)}${sub ? `<small>${esc(sub)}</small>` : ""}</dt><dd>${/\bup\b/.test(kind) ? IC("trending-up") : /\bdown\b/.test(kind) ? IC("trending-down") : ""}${esc(v)}</dd></div>`).join("")}</dl>${s.calc.note ? `<p class="le-cn">${rich(s.calc.note, used)}</p>` : ""}</div>`;
+      if (s.list) h += `<ul class="le-list${s.list.every(x => !x[2]) ? " mini" : s.list.length > 5 ? " tight" : ""}">${s.list.map(([ic, b, t], n) => `<li style="--i:${n}"><span class="le-lic" aria-hidden="true">${IC(ic)}${s.num ? `<i>${n + 1}</i>` : ""}</span><div><b>${esc(b)}</b>${t ? `<span>${rich(t, used)}</span>` : ""}</div></li>`).join("")}</ul>`;
+      if (s.flow) h += `<div class="le-blk le-flow">${s.flow.h ? `<p class="le-bh">${esc(s.flow.h)}</p>` : ""}<ol>${s.flow.s.map(([ic, t, tone], n) => `<li class="${tone || ""}" style="--i:${n}"><span class="le-fic" aria-hidden="true">${IC(ic)}</span><p>${rich(t, used)}</p></li>`).join("")}</ol></div>`;
+      if (s.vs) h += `<div class="le-vs">${[s.vs.a, s.vs.b].map(([ic, b, t], n) => `<div class="${n ? "b" : "a"}" style="--i:${n}"><span class="le-vic" aria-hidden="true">${IC(ic)}</span><b>${esc(b)}</b><p>${rich(t, used)}</p></div>`).join(`<span class="le-vsx" aria-hidden="true">vs</span>`)}</div>`;
+      if (s.calc) h += `<div class="le-blk le-calc">${s.calc.h ? `<p class="le-bh">${IC("calculator")}${esc(s.calc.h)}</p>` : ""}<dl>${s.calc.rows.map(([k, v, kind, sub], n) => `<div class="${kind || ""}" style="--i:${n}"><dt>${esc(k)}${sub ? `<small>${esc(sub)}</small>` : ""}</dt><dd>${/\bup\b/.test(kind) ? IC("trending-up") : /\bdown\b/.test(kind) ? IC("trending-down") : ""}${esc(v)}</dd></div>`).join("")}</dl>${s.calc.note ? `<p class="le-cn">${rich(s.calc.note, used)}</p>` : ""}</div>`;
       if (s.post) h += s.post.map(p => `<p class="le-post">${rich(p, used)}</p>`).join("");
       return h;
     };
@@ -2084,6 +2086,21 @@
       const cs = S.node.l.steps.filter(x => x.t === "card"), n = cs.findIndex(x => x.title === s.title);
       return n < 0 ? "" : `Konsep ${n + 1} dari ${cs.length}`;
     };
+    // ilustrasi bergerak (anim.js): kartu memakai adegannya sendiri, kecuali sudah tampil di kartu sebelumnya dalam pelajaran yang sama;
+    // soal memakai adegan dari kartu konsep terdekat sebelumnya, ditampilkan setelah dijawab.
+    const lessonOf = src => { for (const n of nodes) if (n.l && n.l.steps.includes(src)) return n.l; return null; };
+    const sceneCard = s => {
+      if (!window.SCENE) return "";
+      const src = s._src || s, l = lessonOf(src);
+      let k = SCENE.keyFor(src);
+      if (k && l) { const i = l.steps.indexOf(src); if (l.steps.slice(0, i).some(x => x.t === "card" && SCENE.keyFor(x) === k)) k = null; }
+      return k ? SCENE.html(k) : "";
+    };
+    const sceneQ = s => {
+      if (!window.SCENE || S.phase === "ask") return "";
+      const src = s._src || s, l = lessonOf(src), k = SCENE.keyForQ(src, l ? l.steps : null);
+      return k ? `<div class="le-qsc">${SCENE.html(k, S.phase === "bad" ? "Ingat lagi" : "Gambarannya")}</div>` : "";
+    };
     const drawStep = () => {
       const s = S.queue[S.i];
       const unitIc = S.node ? S.node.u.icon : "brain";
@@ -2091,7 +2108,7 @@
       if (s.t === "card") {
         const it = s.see ? evT(s.see) : null, used = new Set();
         body = `<div class="le-khead"><span class="le-art" aria-hidden="true">${IC(artOf(s))}</span><div><p class="le-kind">${cardPos(s) || "Konsep baru"}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>
-          <div class="le-card">${s.text.map(p => `<p>${rich(p, used)}</p>`).join("")}${blocksHtml(s, used)}
+          ${sceneCard(s)}<div class="le-card">${s.text.map(p => `<p>${rich(p, used)}</p>`).join("")}${blocksHtml(s, used)}
           ${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${rich(s.ex, used)}</p></div>` : ""}${tipHtml(s, used)}</div>
           ${(() => { if (S.kind !== "lesson") return ""; const t = s.nm !== undefined ? s.nm : (s.nm = findName(s.title, cardText(s), S.names)); if (!t) return ""; S.names.add(t); return nameBox([t], "le-nm"); })()}
           ${it ? `<figure class="le-fig">${avatar(it, "lefig")}<figcaption><span>${esc(fmtWhen(it))}</span><b>${esc(it.title)}</b></figcaption></figure>` : ""}`;
@@ -2134,7 +2151,9 @@
         fb = `<div class="le-fb">${IC("circle-x")}<div><b>Kurang tepat</b>${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.t === "match" ? `<p>Ada pasangan yang sempat tertukar. Perhatikan nomornya: angka yang sama berarti satu pasangan.</p>` : ""}${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`;
       }
       if (s.t === "match" && S.phase === "ask") label = "Lanjut";
+      if (s.t !== "card") body += sceneQ(s);
       shell(body, footHtml(label, S.phase !== "ask" || ready || s.t === "card", fb));
+      if (s.t !== "card" && S.phase !== "ask") { const q = ov.querySelector(".le-qsc"); if (q) setTimeout(() => q.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 250); }
       if (s.t === "match" && S.phase === "ask" && !ready) ov.querySelector(".le-go").disabled = true;
     };
     const judge = () => {
