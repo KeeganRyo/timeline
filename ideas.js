@@ -52,7 +52,7 @@ window.LEARN_IDEAS = [
     ] },
 
   // ---------------------------------------------------------------- 1. Harga
-  { id: "u41", title: "Prices", icon: "shopping-cart",
+  { id: "u41", title: "Prices: The Essentials", icon: "shopping-cart",
     desc: "Kenapa harga naik dan turun, dan apa yang terjadi kalau harga dipaksa.",
     lessons: [
       { id: "u41l1", title: "Kenapa cabai bisa mahal", icon: "shopping-cart",
@@ -91,7 +91,7 @@ window.LEARN_IDEAS = [
     ] },
 
   // ---------------------------------------------------------------- 2. Uang
-  { id: "u42", title: "Money", icon: "coins",
+  { id: "u42", title: "Money: The Essentials", icon: "coins",
     desc: "Kenapa selembar kertas bisa membeli makanan, dan kenapa harga naik tiap tahun.",
     lessons: [
       { id: "u42l1", title: "Uang itu kesepakatan", icon: "handshake",
@@ -130,7 +130,7 @@ window.LEARN_IDEAS = [
     ] },
 
   // ---------------------------------------------------------------- 3. Bunga dan risiko
-  { id: "u43", title: "Interest & Risk", icon: "percent",
+  { id: "u43", title: "Interest & Risk: The Essentials", icon: "percent",
     desc: "Kenapa uang hari ini lebih berharga dari uang besok, dan kenapa untung besar selalu berisiko.",
     lessons: [
       { id: "u43l1", title: "Bunga: harga menunggu", icon: "hourglass",
@@ -169,7 +169,7 @@ window.LEARN_IDEAS = [
     ] },
 
   // ---------------------------------------------------------------- 4. Utang dan kepercayaan
-  { id: "u44", title: "Debt & Trust", icon: "landmark",
+  { id: "u44", title: "Debt & Trust: The Essentials", icon: "landmark",
     desc: "Kenapa utang bisa membuat kaya atau bangkrut, dan kenapa bank bisa runtuh dalam sehari.",
     lessons: [
       { id: "u44l1", title: "Utang itu kaca pembesar", icon: "scale",
@@ -208,7 +208,7 @@ window.LEARN_IDEAS = [
     ] },
 
   // ---------------------------------------------------------------- 5. Negara
-  { id: "u45", title: "Government", icon: "building-2",
+  { id: "u45", title: "Government: The Essentials", icon: "building-2",
     desc: "Dari mana uang negara, ke mana perginya, dan kapan negara malah membuat masalah baru.",
     lessons: [
       { id: "u45l1", title: "Dari mana uang negara", icon: "receipt",
@@ -247,7 +247,7 @@ window.LEARN_IDEAS = [
     ] },
 
   // ---------------------------------------------------------------- 6. Dunia terhubung
-  { id: "u46", title: "A Connected World", icon: "ship",
+  { id: "u46", title: "A Connected World: The Essentials", icon: "ship",
     desc: "Kenapa rupiah naik-turun, dan bagaimana keputusan di negara lain terasa sampai warung.",
     lessons: [
       { id: "u46l1", title: "Kurs: harga rupiah", icon: "banknote",
@@ -286,7 +286,7 @@ window.LEARN_IDEAS = [
     ] },
 
   // ---------------------------------------------------------------- 7. Produktivitas
-  { id: "u47", title: "Productivity", icon: "factory",
+  { id: "u47", title: "Productivity: The Essentials", icon: "factory",
     desc: "Dari mana kemakmuran jangka panjang datang, dan bagaimana teknologi menggeser pekerjaan.",
     lessons: [
       { id: "u47l1", title: "Kenapa ada negara kaya", icon: "sprout",

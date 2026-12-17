@@ -91,7 +91,23 @@ for (const m of MODES) {
   const fresh = async hash => { await p.goto("about:blank"); await p.goto(`${BASE}#${hash}`); await p.waitForTimeout(700); };
 
   await fresh("beranda");
-  for (const pane of PANES) { await p.evaluate(h => { location.hash = h; }, pane); await p.waitForTimeout(450); await check(`halaman #${pane}`); }
+  // bar tab: tombol harus mengisi seluruh lebar bar (jumlah kolom ikut jumlah tab), dan setiap halaman punya judul yang sama dengan label menunya
+  const bar = await p.evaluate(() => {
+    const t = document.getElementById("tabbar"), as = [...t.querySelectorAll("a")].filter(a => a.offsetParent);
+    if (!as.length) return null;
+    const r = t.getBoundingClientRect(), cs = getComputedStyle(t), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    const used = as[as.length - 1].getBoundingClientRect().right - as[0].getBoundingClientRect().left;
+    return { gap: Math.round(r.width - pad - used) };
+  });
+  if (bar && bar.gap > 8) add(`bar tab menyisakan ruang kosong ${bar.gap}px`, "bar tab");
+  for (const pane of PANES) { await p.evaluate(h => { location.hash = h; }, pane); await p.waitForTimeout(450); await check(`halaman #${pane}`);
+    const mis = await p.evaluate(id => {
+      const cur = document.querySelector("#subnav a[aria-current]"), el = document.getElementById(id);
+      if (!cur || !el || el.hidden || cur.getAttribute("href") !== "#" + id) return "";
+      const h = el.querySelector("h2.sec"); const ht = h ? h.textContent.trim() : "";
+      return h && ht !== cur.textContent.trim() ? `label menu "${cur.textContent.trim()}" beda dengan judul halaman "${ht}"` : "";
+    }, pane);
+    if (mis) add(mis, `halaman #${pane}`); }
 
   // tutor: isi pengaturan lalu lihat rencana
   // sambutan pertama kali: dari kartu tutor di beranda, tiga pertanyaan, lalu rencana siap

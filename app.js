@@ -293,13 +293,13 @@
   const TABS = [
     { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["ide"], ["rencana"]] },
     { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["kuis", "Quiz"], ["main", "Games"]] },
-    { id: "sejarah", label: "History", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["rima", "Rhymes"], ["koleksi", "Collections"], ["peta", "Map"]] },
+    { id: "sejarah", label: "History", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["rima", "History Rhymes"], ["koleksi", "Collections"], ["peta", "Map"]] },
     { id: "jelajah", label: "Explore", ic: "compass", panes: [["jelajah", "Explore"],
-      ["investasi", "Investments"], ["mazhab", "Schools"], ["sistem", "Systems"],
+      ["investasi", "Investments"], ["mazhab", "Schools of Thought"], ["sistem", "Economic Systems"],
       ["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["pinjam", "Loans"], ["pajak", "Tax"], ["buyout", "Buyout"],
       ["kutipan", "Quotes"], ["kutipan-hari-ini", "On This Day"], ["guru", "Mentors"], ["silsilah", "Family Trees"], ["rentang", "Lifespans"]],
       groups: [
-        ["Go Deeper", "Materi lanjutan setelah tujuh ide inti.", ["investasi", "mazhab", "sistem"]],
+        ["Topics", "Materi lanjutan setelah tujuh ide inti.", ["investasi", "mazhab", "sistem"]],
         ["Tools", "Coba angkanya sendiri.", ["hitung", "analisis", "nabung", "pinjam", "pajak", "buyout"]],
         ["People", "Orang-orang di balik kejadian.", ["kutipan", "kutipan-hari-ini", "guru", "silsilah", "rentang"]]
       ] },
@@ -1889,7 +1889,7 @@
         const uNodes = nodes.filter(n => n.ui === ui);
         const uDone = uNodes.filter(n => L.done[n.id]).length;
         const open0 = unitOpen(ui);
-        const tag = u.core ? `<span class="le-core">${IC("sparkles")}Core</span>` : `Deep dive ${deepNo}`;
+        const tag = u.core ? `<span class="le-core">${IC("sparkles")}Core</span>` : `Deep Dive ${deepNo}`;
         return `<section class="le-unit${u.core ? " core" : ""}" aria-labelledby="leu-${ui}">
           <header class="le-uhead">
             <div><p class="le-uno">${tag} · ${uDone}/${uNodes.length}${u.level && !u.core ? `<span class="le-lvl lv${u.level}">${LVL[u.level]}</span>` : ""}</p><h3 id="leu-${ui}">${esc(u.title)}</h3><p class="le-udesc">${esc(u.desc)}</p></div>
@@ -1936,7 +1936,7 @@
           </header>
           ${core.map(ui => unit(LE.units[ui], ui, 0)).join("")}
           ${deep.length ? (core.length ? `<details class="le-more"${openDeep ? " open" : ""}>
-            <summary>${IC("layers")}<span><b>Go deeper</b><em>${deep.length} unit lanjutan${cf ? "" : " · terbuka setelah inti selesai"}</em></span>${IC("chevron-down")}</summary>
+            <summary>${IC("layers")}<span><b>Go Deeper</b><em>${deep.length} unit lanjutan${cf ? "" : " · terbuka setelah inti selesai"}</em></span>${IC("chevron-down")}</summary>
             ${deep.map((ui, j) => unit(LE.units[ui], ui, j + 1)).join("")}
           </details>` : deep.map((ui, j) => unit(LE.units[ui], ui, j + 1)).join("")) : ""}
         </section>`;

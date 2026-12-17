@@ -447,7 +447,7 @@ window.LEARN = {
       ]
     },
     {
-      id: "u11", title: "Schools of Economic Thought", icon: "library",
+      id: "u11", title: "Schools of Thought", icon: "library",
       desc: "Ratusan tahun perdebatan: dari mana kekayaan, kenapa harga naik, dan apa yang harus dilakukan saat krisis.",
       lessons: [
         {
@@ -504,7 +504,7 @@ window.LEARN = {
           id: "u12l2", title: "Membeli pakai utang", icon: "landmark",
           steps: [
             { t: "card", title: "Leveraged buyout", text: ["Dalam leveraged buyout (LBO), sebagian besar harga beli dibayar dengan pinjaman.", "Utangnya dibebankan ke perusahaan yang dibeli, dan cicilannya dibayar dari laba perusahaan itu sendiri."], see: "McLean Industries melakukan leveraged buyout pertama" },
-            { t: "card", title: "Kenapa utang melipatgandakan hasil", text: ["Perusahaan dibeli Rp800 miliar: Rp320 miliar equity (uang pemilik sendiri), Rp480 miliar utang. Beberapa tahun kemudian dijual Rp1.000 miliar dan utangnya tinggal Rp400 miliar.", "Equity Rp320 miliar jadi Rp600 miliar, hampir dua kali lipat, padahal nilai perusahaannya hanya naik 25 persen."], ex: "Coba sendiri di menu Data, Simulasi LBO." },
+            { t: "card", title: "Kenapa utang melipatgandakan hasil", text: ["Perusahaan dibeli Rp800 miliar: Rp320 miliar equity (uang pemilik sendiri), Rp480 miliar utang. Beberapa tahun kemudian dijual Rp1.000 miliar dan utangnya tinggal Rp400 miliar.", "Equity Rp320 miliar jadi Rp600 miliar, hampir dua kali lipat, padahal nilai perusahaannya hanya naik 25 persen."], ex: "Coba sendiri di Explore › Buyout." },
             { t: "tf", q: "Utang hanya memperbesar untung, tidak pernah memperbesar rugi.", a: false, why: "Kalau nilai perusahaan jatuh di bawah utangnya, seluruh equity habis. Pemberi pinjaman dibayar lebih dulu." },
             { t: "card", title: "Barbarians at the Gate", text: ["Tahun 1988 KKR memenangkan perang tawaran untuk RJR Nabisco, perusahaan rokok dan biskuit raksasa, senilai 25 miliar dolar.", "Itu LBO terbesar di zamannya, dan kisahnya jadi buku serta film tentang keserakahan Wall Street."], see: "KKR mengambil alih RJR Nabisco" },
             { t: "pick", q: "Dalam LBO, utang untuk membeli perusahaan biasanya dibayar dari...", opts: ["Laba perusahaan yang dibeli", "Pajak negara", "Tabungan karyawan"], why: "Itu sebabnya perusahaan hasil LBO sering memangkas biaya: labanya harus cukup untuk membayar bunga." },
