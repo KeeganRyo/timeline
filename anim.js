@@ -1642,6 +1642,77 @@
     ${I("trending-down", 268, 70, 22, { id: "dn", c: "cd" })}`,
     a: [...VB.map((_, n) => K("b" + n, "transform", [[.06 + n * .14, "scaleY(0)"], [.18 + n * .14, "scaleY(1)"]])), ...pop("dn", .74, .84)] };
 
+  // ---------- Go Deeper: 8 kartu terakhir ----------
+  const KD = [[60, "shopping-cart", "bahan", "−Rp40 jt"], [160, "users", "gaji, sewa", "−Rp45 jt"], [260, "landmark", "bunga, pajak", "−Rp5 jt"]];
+  const kdTo = n => n < 8 ? 0 : n < 17 ? 1 : n < 18 ? 2 : -1;
+  const kdT = n => n < 8 ? .08 + n * .025 : n < 17 ? .32 + (n - 8) * .025 : .58;
+  S.kedai = { d: 7, cap: "Kedai kopi setahun: penjualan Rp100 juta. Bahan Rp40 juta, gaji dan sewa Rp45 juta, bunga dan pajak Rp5 juta. Sisa laba bersih Rp10 juta, margin 10 persen.", svg: () => `
+    ${T(20, 16, "Penjualan Rp100 juta · 1 koin = Rp5 juta", { a: "start", c: "tb" })}
+    ${Array.from({ length: 20 }, (_, n) => coin(30 + (n % 10) * 20, 34 + Math.floor(n / 10) * 18, 7, { id: "c" + n, st: kdTo(n) < 0 ? "" : "opacity:0" })).join("")}
+    <g data-a="lb">${T(236, 38, "laba bersih", { a: "start", c: "tu tb" })}${T(236, 54, "Rp10 jt = 10%", { a: "start", c: "tu tb" })}</g>
+    ${KD.map(([x, ic, l, v]) => `${I(ic, x - 12, 82, 24)}${T(x, 124, l, { c: "tb" })}${T(x, 139, v, { c: "td" })}`).join("")}`,
+    a: [...Array.from({ length: 20 }, (_, n) => n).filter(n => kdTo(n) >= 0).flatMap(n => { const t = kdT(n), x0 = 30 + (n % 10) * 20, y0 = 34 + Math.floor(n / 10) * 18, [x] = KD[kdTo(n)]; return [K("c" + n, "transform", [[t, "translate(0px,0px)"], [t + .1, `translate(${x - x0}px,${94 - y0}px)`]]), K("c" + n, "opacity", [[t + .07, 1], [t + .11, 0]])]; }), ...pop("lb", .74, .84)] };
+
+  S.statuta = tline("Bangsawan menitipkan tanah ke orang lain supaya lolos dari pungutan raja. 1536 Henry VIII membatasinya lewat Statute of Uses, para pengacara mencari celah, dan dari situ trust modern berkembang.", [
+    ["castle", "Zaman feodal", "tanah dititipkan", "lolos pungutan"], ["crown", "1536", "Henry VIII", "Statute of Uses"], ["scroll-text", "Sesudahnya", "celah dicari", "trust modern"]]);
+
+  S.reagan = { d: 6, cap: "1981 Reagan memangkas tarif pajak penghasilan tertinggi Amerika dari 70 jadi 50 persen. Ekonomi memang tumbuh, tapi defisit anggaran ikut membengkak: perdebatannya belum selesai.", svg: () => `
+    ${T(84, 18, "Tarif pajak tertinggi", { c: "tb" })}
+    <rect x="34" y="40" width="40" height="84" rx="4" class="fm"/>${T(54, 34, "70%", { c: "tb" })}${T(54, 140, "sebelum")}
+    <g data-a="b2" style="transform-origin:bottom"><rect x="96" y="64" width="40" height="60" rx="4" class="fa"/></g>${T(116, 58, "50%", { c: "tb", id: "p2" })}${T(116, 140, "1981", { c: "tb" })}<path class="ln" d="M22 124H150"/>
+    <g data-a="g1">${I("trending-up", 166, 34, 24, { c: "cu" })}${T(196, 51, "ekonomi tumbuh", { a: "start", c: "tu tb" })}</g>
+    <g data-a="g2">${I("trending-down", 166, 74, 24, { c: "cd" })}${T(196, 85, "defisit", { a: "start", c: "td tb" })}${T(196, 99, "ikut membengkak", { a: "start" })}</g>
+    ${T(236, 134, "siapa bayar berapa?", { id: "q", c: "tb" })}`,
+    a: [K("b2", "transform", [[.1, "scaleY(1.4)"], [.36, "scaleY(1)"]]), ...fadeIn("p2", .3, .38), ...pop("g1", .46, .56), ...pop("g2", .6, .7), ...fadeIn("q", .76, .86)] };
+
+  S.coretax = { d: 6, cap: "Sejak pertengahan 2024 NIK di KTP dipakai sebagai NPWP. Karyawan yang sudah dipotong PPh 21 oleh kantor tetap lapor SPT tahunan, mulai 2025 lewat Coretax.", svg: () => `
+    <rect x="22" y="26" width="64" height="42" rx="6" class="fc"/>${I("user", 28, 35, 22)}<path class="lm" d="M56 40H78M56 50H74M56 60H70"/>
+    ${T(54, 92, "NIK", { c: "tb", id: "n1", st: "opacity:0" })}${T(54, 92, "NIK = NPWP", { c: "tb", id: "n2" })}${T(54, 108, "sejak 2024")}
+    <g data-a="dc">${I("file-text", 144, 26, 32)}</g>${T(160, 92, "SPT tahunan", { c: "tb" })}${T(160, 108, "tetap lapor")}
+    <rect x="248" y="18" width="36" height="58" rx="7" class="fc"/>${I("smartphone", 254, 30, 24, { c: "ca" })}${T(266, 92, "Coretax", { c: "tb" })}${T(266, 108, "mulai 2025")}
+    <path class="lm dash" d="M96 47H134M186 47H240"/>${I("circle-check", 278, 8, 20, { id: "ok", c: "cu" })}
+    ${T(160, 136, "Aturan bisa berubah: cek pajak.go.id")}`,
+    a: [...fadeOut("n1", .2, .28), ...fadeIn("n2", .26, .34), K("dc", "transform", [[.42, "translate(0px,0px)"], [.6, "translate(106px,0px)"], [.61, "translate(0px,0px)"]]), K("dc", "opacity", [[.56, 1], [.6, 0], [.64, 0], [.7, 1]]), ...pop("ok", .62, .72)] };
+
+  S.umkmmasuk = { d: 6, cap: "UMKM menyerap sebagian besar tenaga kerja Indonesia. Pajak yang ringan dan sederhana mengajak mereka masuk sistem, lalu pintu kredit bank dan pengadaan ikut terbuka.", svg: () => `
+    ${T(16, 26, "aturan ringan", { a: "start", c: "tb" })}${T(16, 40, "dan sederhana", { a: "start" })}
+    <rect x="140" y="20" width="168" height="110" rx="14" class="ghost"/>${T(224, 38, "sistem pajak", { c: "tb" })}
+    <g data-a="st">${I("store", 152, 54, 36, { c: "ca" })}${T(170, 106, "UMKM", { c: "tb" })}</g>
+    <g data-a="b1">${I("landmark", 194, 52, 20, { c: "cu" })}${T(218, 66, "kredit bank", { a: "start" })}</g>
+    <g data-a="b2">${I("handshake", 194, 84, 20, { c: "cu" })}${T(218, 98, "ikut pengadaan", { a: "start" })}</g>`,
+    a: [K("st", "transform", [[.1, "translate(-132px,0px)"], [.42, "translate(0px,0px)"]]), ...pop("b1", .5, .6), ...pop("b2", .64, .74)] };
+
+  S.samuelson = { d: 6, cap: "1948 Paul Samuelson menerbitkan buku teks Economics: ilmunya dibagi jadi mikro dan makro, dengan gagasan Keynes soal permintaan agregat. Hampir semua buku pengantar sesudahnya mengikuti susunan ini.", svg: () => `
+    ${I("book-open", 136, 18, 48, { c: "ca" })}${T(160, 84, "Economics, 1948", { c: "tb" })}
+    <g data-a="mi"><rect x="22" y="30" width="86" height="30" rx="15" class="fc"/>${T(65, 50, "Mikro", { c: "tb" })}</g>
+    <g data-a="ma"><rect x="212" y="30" width="86" height="30" rx="15" class="fc"/>${T(255, 50, "Makro", { c: "tb" })}</g>
+    <path class="lm dash" d="M110 45H130M190 45H210"/>
+    ${[0, 1, 2, 3, 4, 5, 6].map(n => I(n % 2 ? "notebook-text" : "book-marked", 77 + n * 24, 96, 18, { id: "k" + n })).join("")}
+    ${T(160, 136, "hampir semua buku pengantar ikut susunannya")}`,
+    a: [K("mi", "transform", [[.12, "translateX(70px)"], [.34, "translateX(0px)"]]), ...fadeIn("mi", .2, .3), K("ma", "transform", [[.12, "translateX(-70px)"], [.34, "translateX(0px)"]]), ...fadeIn("ma", .2, .3), ...[0, 1, 2, 3, 4, 5, 6].flatMap(n => pop("k" + n, .44 + n * .05, .52 + n * .05))] };
+
+  S.graham = { d: 6, cap: "Perkirakan nilai perusahaan, lalu beli hanya jauh di bawahnya. Kalau perkiraanmu terlalu optimis, selisih itu masih melindungi: margin of safety. (Angka contoh.)", svg: () => `
+    <path class="ln" d="M24 80H296"/>
+    <g data-a="bd" style="transform-origin:left"><rect x="150" y="74" width="40" height="12" rx="3" class="fu"/></g>
+    <circle cx="230" cy="80" r="6" class="ghost" data-a="gh"/>
+    <circle cx="150" cy="80" r="6" class="fa"/>${I("tag", 140, 92, 20)}${T(150, 128, "harga beli Rp60", { c: "tb" })}
+    <g data-a="es"><path class="lm" d="M190 52V80"/><circle cx="190" cy="80" r="6" class="dot"/>
+      ${T(190, 44, "perkiraan Rp100", { c: "tb", id: "e1", st: "opacity:0" })}${T(190, 44, "ternyata Rp80", { c: "tb", id: "e2" })}</g>
+    ${I("calculator", 22, 26, 22)}${T(50, 42, "contoh", { a: "start" })}
+    <g data-a="sh">${I("shield-check", 240, 94, 24, { c: "cu" })}${T(252, 136, "masih aman", { c: "tu tb" })}</g>`,
+    a: [K("es", "transform", [[.36, "translate(40px,0px)"], [.56, "translate(0px,0px)"]]), ...fadeOut("e1", .34, .42), ...fadeIn("e2", .48, .56), K("bd", "transform", [[.36, "scaleX(2)"], [.56, "scaleX(1)"]]), ...fadeIn("gh", .4, .5), ...pop("sh", .64, .74)] };
+
+  S.rajagagal = { d: 7, cap: "Raja tidak bisa digugat. Medici merugi 51.533 florin di London karena pinjaman ke Edward IV, lalu tamat 1494. Philip II dari Spanyol gagal bayar ke Fugger tahun 1557, 1560, dan 1575.", svg: () => `
+    ${I("landmark", 18, 20, 30)}${T(33, 66, "Medici", { c: "tb" })}${I("crown", 104, 20, 30, { c: "ca" })}${T(119, 66, "Edward IV")}
+    <path class="lm dash" d="M54 35H98"/>${coin(88, 35, 7, { id: "m0", st: "opacity:0" })}
+    <g data-a="ml">${T(74, 92, "rugi 51.533 florin", { c: "td tb" })}${T(74, 108, "1494: bank tamat", { c: "td" })}</g>
+    <path class="lm" d="M160 14V136"/>
+    ${I("coins", 178, 20, 30)}${T(193, 66, "Fugger", { c: "tb" })}${I("crown", 268, 20, 30, { c: "ca" })}${T(283, 66, "Philip II")}
+    <path class="lm dash" d="M214 35H262"/>${coin(250, 35, 7, { id: "f0", st: "opacity:0" })}
+    ${["1557", "1560", "1575"].map((y, n) => `<g data-a="f${n + 1}">${I("circle-x", 182 + n * 40, 82, 18, { c: "cd" })}${T(191 + n * 40, 116, y, { c: "td tb" })}</g>`).join("")}${T(238, 134, "gagal bayar")}`,
+    a: [K("m0", "transform", [[.06, "translateX(-30px)"], [.24, "translateX(0px)"]]), K("m0", "opacity", [[.06, 1], [.22, 1], [.26, 0]]), ...pop("ml", .28, .38),
+      K("f0", "transform", [[.4, "translateX(-32px)"], [.54, "translateX(0px)"]]), K("f0", "opacity", [[.4, 1], [.52, 1], [.56, 0]]), ...[1, 2, 3].flatMap(n => pop("f" + n, .56 + (n - 1) * .1, .64 + (n - 1) * .1))] };
+
   // ======================= PEMETAAN =======================
   // Kartu inti: dipilih manual per judul. Kartu Go Deeper: dicocokkan dari kata kunci judul, lalu isi kartu.
   const BY_TITLE = {
@@ -1699,6 +1770,7 @@
     "Jembatan yang terlalu kuat": "aman", "Tikus di Hanoi, 1902": "tikus",
     "Uang membeli kekuasaan": "raja", "Pepatah yang sama di mana-mana": "generasi", "Terlalu besar untuk dibiarkan": "monopoli", "Satu orang menyelamatkan sistem": "rush", "Menjual ramai, bukan barang": "mall",
     "Bola salju": "bunga", "Empat kata paling mahal": "bubble", "Irama yang sama": "siklus",
+    "Contoh kedai kopi": "kedai", "Lahir dari menghindari pungutan": "statuta", "Pajak dan politik": "reagan", "NPWP, SPT, Coretax": "coretax", "Kenapa UMKM penting dipajaki dengan ringan": "umkmmasuk", "Buku yang mengajari dunia": "samuelson", "Versi investasi Graham": "graham", "Nasabah yang tak bisa digugat": "rajagagal",
     "Kenapa utang melipatgandakan hasil": "lbo", "Vanderbilt: dari terkaya ke biasa": "vanderbilt",
     "No taxation without representation": "teh", "Dua kasir negara": "duakas", "Menghindar vs menggelapkan": "hindar", "Kenapa ada kasus pajak": "pindahlaba", "Laba yang berpindah": "pindahlaba", "Balapan ke bawah": "balapan", "Empat jawaban besar": "empat", "Masalah informasi": "informasi", "Dari Manifesto ke Uni Soviet": "manifesto", "Sosialis lewat kotak suara": "kotaksuara", "Komunis tapi pakai pasar": "dengxiao", "Pasal 33": "pasal33", "Satu pasal, banyak tafsir": "tafsir", "Melemah atau menguat": "jungkatkurs", "Devaluasi": "devaluasi", "Perang dagang": "perangdagang", "Satu barang, banyak negara": "rantai", "Pabrik dunia": "pabrikdunia", "Produsen terbesar dunia": "sawit", "Sawit jadi solar": "biodiesel", "Menghitung dari belanja": "cigx", "Per kapita": "kapita", "Riil, bukan nominal": "riil", "Siapa yang disebut menganggur": "nganggur", "Bekerja tapi rentan": "informal", "Giliran pekerjaan kantor": "kantor", "Halusinasi": "halusinasi", "Belajar seumur hidup": "seumur", "Garis kemiskinan": "garis", "Empat puluh tahun yang mengubah hidup": "turun", "Kurva Kuznets": "kuznets", "Institusi": "institusi", "Kutukan sumber daya": "kutukan", "Bonus demografi": "demografi", "Jebakan pendapatan menengah": "jebakan", "Pencemar membayar": "pigou", "Paris 2015": "paris", "Dilema batu bara": "batubara", "E, S, G": "esg", "Output gap": "gap", "Stabilisator otomatis dan crowding out": "stabil", "Kurva yang terkenal": "phillips", "Menu yang ternyata palsu": "stagflasi", "Hasil yang makin menyusut": "menyusut", "Mengejar ketertinggalan": "kejar", "Buku kas sebuah negara": "neracabayar", "Trilema": "trilema", "Kutipan palsu, pelajaran asli": "kutipan", "Rekan bisnis yang moody": "mrmarket", "Lingkaran yang kamu pahami": "lingkaran", "Balik masalahnya": "balik", "Lalu apa?": "patok", "Merkantilisme": "merkantil", "Fisiokrat: kekayaan dari tanah": "fisiokrat", "Adam Smith: kekayaan dari kerja": "pin", "Marx dan surplus value": "surplus", "Keynes: pemerintah harus turun tangan": "keynes", "Yang bertahan": "bertahan", "Superblok": "superblok", "Pajak final investasi": "final",
     "Seumur hampir 900 tahun": "venesia", "Money market untuk orang biasa": "pasaruang", "Anchoring": "jangkar", "Terlalu percaya diri": "pede", "FOMO": "fomo", "Takut saat orang lain serakah": "kontra", "Aturan sebelum membeli": "checklist", "Neraca: foto satu hari": "neraca", "Untung tapi kehabisan uang": "kas", "EPS dan P/E": "pe", "Dana yang dilindungi": "hedge", "Siapa yang boleh ikut": "gerbang", "Angel: uang pribadi, paling awal": "angel", "Tahap-tahap pendanaan": "tahap", "Wadah, bukan jenis investasi": "trust", "GP dan LP": "gplp", "Skema 2 and 20": "duapuluh", "Barbarians at the Gate": "lelang", "Siapa pemilik uangnya": "pemilik", "Pelajaran dari 1992 dan 1997": "panikmenyebar", "OJK mengawasi": "awas", "Jebakan bayar minimum": "minimum", "Paylater: kecil tapi banyak": "numpuk", "Flat dan efektif": "flat", "Legal dan ilegal": "legal", "Negara juga bisa tak sanggup bayar": "default", "Evergrande": "evergrande", "Melunasi lebih cepat": "lunas", "Indonesia ikut terguncang": "guncang", "Ekonomi direm mendadak": "lockdown", "Resesi 2020": "lockdown", "Subsidi": "subsidi", "Saat utang jadi masalah": "talangan", "Bonanza minyak": "bonanza", "Naik-turun bersama harga": "komoditas", "PTKP: bagian yang dibebaskan": "ptkp", "Rp500 juta pertama bebas": "umkm500",
