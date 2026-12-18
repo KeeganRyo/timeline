@@ -631,7 +631,7 @@
   const RN = [["Yunani kuno", "rumah"], ["1615", "negara"], ["1890", "economics"], ["1932", "memilih"]];
   S.rumahnegara = { d: 6, cap: "Dari mengurus rumah tangga, ilmu ini meluas jadi mengurus negara, lalu jadi ilmu tentang memilih di tengah kelangkaan.", svg: () => `
     ${I("house", 28, 14, 36)}${T(46, 66, "Rumah tangga", { c: "tb" })}${I("landmark", 256, 14, 36, { id: "lm" })}${T(274, 66, "Negara", { c: "tb" })}
-    <path data-a="ar" class="lm dash" ${DR} d="M76 32H246"/>
+    <path data-a="ar" class="lm" ${DR} d="M76 32H246"/>
     <path class="lm" d="M40 104H280"/>
     ${RN.map(([y, l], n) => `<g data-a="d${n}"><circle cx="${40 + n * 80}" cy="104" r="5" class="${n === 3 ? "fa" : "dot"}"/>${T(40 + n * 80, 124, y, { c: "tb" })}${T(40 + n * 80, 138, l)}</g>`).join("")}`,
     a: [...draw("ar", .08, .5), ...pop("lm", .46, .56), ...RN.flatMap((_, n) => pop("d" + n, .1 + n * .16, .2 + n * .16))] };
@@ -1713,6 +1713,166 @@
     a: [K("m0", "transform", [[.06, "translateX(-30px)"], [.24, "translateX(0px)"]]), K("m0", "opacity", [[.06, 1], [.22, 1], [.26, 0]]), ...pop("ml", .28, .38),
       K("f0", "transform", [[.4, "translateX(-32px)"], [.54, "translateX(0px)"]]), K("f0", "opacity", [[.4, 1], [.52, 1], [.56, 0]]), ...[1, 2, 3].flatMap(n => pop("f" + n, .56 + (n - 1) * .1, .64 + (n - 1) * .1))] };
 
+  // ---------- Soal: price floor dan DCA ----------
+  S.lantai = { d: 6, cap: "Harga minimum ditahan di atas harga pasar: penjual ingin menjual lebih banyak daripada yang ingin dibeli, jadi barang menumpuk. Karena itu negara biasanya ikut membeli, misalnya lewat Bulog.", svg: () => `
+    ${[0, 1, 2, 3, 4, 5].map(n => I("package", 30, 104 - n * 18, 18, { id: "s" + n, c: n > 2 ? "cd" : "" })).join("")}${T(39, 140, "ingin dijual")}
+    ${[0, 1, 2].map(n => I("package", 100, 104 - n * 18, 18, { id: "d" + n })).join("")}${T(109, 140, "ingin dibeli")}
+    <g data-a="sp"><path class="lm" d="M54 16H60V66H54"/>${T(100, 44, "menumpuk", { c: "td tb" })}</g>
+    ${T(176, 26, "harga minimum gabah", { a: "start", c: "tb" })}${T(176, 41, "di atas harga pasar", { a: "start" })}
+    <path data-a="ar" class="lm" ${DR} d="M138 56C168 60 186 70 200 84"/>
+    <g data-a="wh">${I("warehouse", 204, 68, 36, { c: "ca" })}${T(176, 124, "dibeli negara,", { a: "start", c: "tb" })}${T(176, 139, "misalnya Bulog", { a: "start" })}</g>`,
+    a: [...[0, 1, 2, 3, 4, 5].flatMap(n => pop("s" + n, .04 + n * .07, .1 + n * .07)), ...[0, 1, 2].flatMap(n => pop("d" + n, .06 + n * .07, .12 + n * .07)), ...fadeIn("sp", .48, .56), ...draw("ar", .58, .7), ...pop("wh", .68, .78)] };
+
+  const DC = [[100, 5], [50, 10], [125, 4], [100, 5]];
+  S.dca = { d: 7, cap: "DCA: Rp500 ribu tiap bulan, apa pun kondisi pasar. Saat harga per unit turun ke Rp50 ribu, uang yang sama dapat 10 unit; saat naik ke Rp125 ribu, hanya 4. (Angka contoh.)", svg: () => `
+    ${T(16, 16, "Rp500 ribu tiap bulan", { a: "start", c: "tb" })}
+    <path data-a="ln" class="lm" ${DR} d="${DC.map(([p], n) => `${n ? "L" : "M"}${66 + n * 66} ${70 - p * .3}`).join(" ")}"/>
+    ${DC.map(([p, u], n) => { const x = 66 + n * 66, y = 70 - p * .3; return `<g data-a="p${n}"><circle cx="${x}" cy="${y}" r="4" class="dot"/>${T(x, y - 8, "Rp" + p + "rb", { c: p < 100 ? "tu tb" : "" })}</g>
+      ${Array.from({ length: u }, (_, j) => `<rect data-a="u${n}_${j}" x="${x - 8 + (j % 2) * 9}" y="${112 - Math.floor(j / 2) * 9}" width="7" height="7" rx="1.5" class="${p < 100 ? "fu" : "fa"}"/>`).join("")}
+      ${T(x, 136, u + " unit", { c: p < 100 ? "tu tb" : "tb", id: "l" + n })}`; }).join("")}`,
+    a: [...draw("ln", .04, .76), ...DC.flatMap(([, u], n) => [...pop("p" + n, .04 + n * .22, .1 + n * .22), ...Array.from({ length: u }, (_, j) => fadeIn(`u${n}_${j}`, .08 + n * .22 + j * .012, .1 + n * .22 + j * .012)).flat(), ...fadeIn("l" + n, .16 + n * .22, .2 + n * .22)])] };
+
+  S.karbon = { d: 6, cap: "Dua cara memberi harga pada karbon. Pajak karbon: tarif tetap per ton emisi. Cap and trade: total emisi dibatasi, dan pabrik yang bisa memangkas dengan murah menjual izinnya ke yang kesulitan.", svg: () => `
+    ${T(56, 18, "Pajak karbon", { c: "tb" })}${I("factory", 38, 36, 36)}
+    <g data-a="rc">${I("receipt", 45, 84, 22, { c: "ca" })}</g>${T(56, 126, "tarif tetap", { c: "tb", id: "l1" })}${T(56, 140, "per ton emisi", { id: "l2" })}
+    <path class="lm" d="M112 10V142"/>
+    ${T(126, 18, "Cap and trade", { a: "start", c: "tb" })}${T(308, 18, "batas total", { a: "end", c: "td" })}
+    <path data-a="cp" class="lbad" ${DR} d="M124 28H308"/>
+    ${I("factory", 151, 40, 34, { c: "cu" })}${I("factory", 251, 40, 34)}${T(168, 92, "A: mudah pangkas")}${T(268, 92, "B: sulit pangkas")}
+    <g data-a="iz"><rect x="251" y="100" width="34" height="18" rx="4" class="fa"/>${T(268, 113, "izin", { c: "dark" })}</g>
+    ${coin(168, 109, 7, { id: "cn" })}
+    ${T(214, 140, "izin emisi bisa dijual-beli", { c: "tb", id: "l3" })}`,
+    a: [...pop("rc", .08, .18), ...fadeIn("l1", .14, .22), ...fadeIn("l2", .18, .26), ...draw("cp", .26, .4), K("iz", "transform", [[.44, "translate(-100px,0px)"], [.62, "translate(0px,0px)"]]), K("cn", "transform", [[.5, "translate(100px,0px)"], [.68, "translate(0px,0px)"]]), ...fadeIn("cn", .5, .54), ...fadeIn("l3", .7, .8)] };
+
+  // ---------- Kartu yang sebelumnya hanya kena tebakan aturan ----------
+  S.ricardo = { d: 6, cap: "Ricardo, 1817: walau satu pihak lebih jago membuat segalanya, keduanya tetap untung kalau masing-masing fokus pada yang relatif paling efisien. Dokter yang juga jago mengetik lebih untung fokus memeriksa pasien.", svg: () => `
+    ${I("user", 40, 26, 36, { c: "ca" })}${T(58, 80, "Dokter", { c: "tb" })}
+    <rect x="12" y="92" width="92" height="20" rx="10" class="fc"/>${T(58, 106, "periksa pasien")}
+    ${I("user", 232, 26, 36)}${T(250, 80, "Asisten", { c: "tb" })}
+    <g data-a="tp"><rect x="204" y="92" width="92" height="20" rx="10" class="fc"/>${T(250, 106, "mengetik")}</g>
+    ${[0, 1, 2].map(n => I("users", 100 + n * 26, 36, 20, { id: "p" + n, c: "cu" })).join("")}${T(146, 72, "lebih banyak pasien", { c: "tu", id: "pl" })}
+    ${T(160, 146, "padahal dokternya juga lebih cepat mengetik")}`,
+    a: [K("tp", "transform", [[.12, "translate(-192px,24px)"], [.42, "translate(0px,0px)"]]), ...[0, 1, 2].flatMap(n => pop("p" + n, .48 + n * .08, .56 + n * .08)), ...fadeIn("pl", .7, .8)] };
+
+  S.ekspim = { d: 5, cap: "Neraca dagang = ekspor − impor. Ekspor lebih besar: surplus. Impor lebih besar: defisit. Indonesia beberapa tahun terakhir surplus, terutama berkat batu bara, CPO, dan nikel.", svg: () => `
+    ${I("ship", 75, 4, 20)}<g data-a="e" style="transform-origin:bottom"><rect x="60" y="30" width="50" height="94" rx="4" class="fu"/></g>${T(85, 140, "ekspor", { c: "tb" })}
+    ${I("ship", 165, 30, 20)}<g data-a="i" style="transform-origin:bottom"><rect x="150" y="56" width="50" height="68" rx="4" class="fm"/></g>${T(175, 140, "impor", { c: "tb" })}
+    <path class="ln" d="M40 124H228"/>
+    <g data-a="br"><path class="lm" d="M206 30H214V56H206"/>${T(222, 42, "surplus", { a: "start", c: "tu tb" })}${T(222, 58, "= ekspor − impor", { a: "start" })}</g>
+    ${T(236, 96, "kalau impor", { a: "start", id: "d1" })}${T(236, 110, "lebih besar:", { a: "start", id: "d2" })}${T(236, 124, "defisit", { a: "start", c: "td tb", id: "d3" })}`,
+    a: [K("e", "transform", [[.06, "scaleY(0)"], [.3, "scaleY(1)"]]), K("i", "transform", [[.2, "scaleY(0)"], [.44, "scaleY(1)"]]), ...fadeIn("br", .5, .6), ...fadeIn("d1", .66, .74), ...fadeIn("d2", .68, .76), ...fadeIn("d3", .72, .8)] };
+
+  S.nikel = { d: 6, cap: "Indonesia punya cadangan nikel terbesar dunia. Ekspor bijih dilarang penuh mulai 2020, smelter dibangun investor (kebanyakan dari Tiongkok), dan ekspor nikel olahan naik dari ≈3 miliar dolar (2019) ke lebih dari 30 miliar dolar per tahun.", svg: () => `
+    ${I("pickaxe", 18, 20, 28)}${T(32, 62, "bijih", { c: "tb" })}<path data-a="ar" class="lm" ${DR} d="M52 34H76"/>
+    <g data-a="sm">${I("factory", 80, 16, 32, { c: "ca" })}${T(96, 62, "smelter", { c: "tb" })}</g>
+    <g data-a="bl">${I("circle-x", 18, 76, 16, { c: "cd" })}${T(40, 88, "ekspor bijih", { a: "start" })}${T(40, 102, "dilarang 2020", { a: "start", c: "td" })}</g>
+    ${T(18, 128, "smelter dibangun investor,", { a: "start" })}${T(18, 142, "kebanyakan dari Tiongkok", { a: "start" })}
+    ${T(170, 16, "ekspor nikel olahan", { a: "start", c: "tb" })}${T(170, 30, "miliar dolar per tahun", { a: "start" })}
+    <rect x="184" y="115" width="40" height="9" rx="2" class="fm"/>${T(204, 108, "≈3", { c: "tb" })}
+    <g data-a="b2" style="transform-origin:bottom"><rect x="254" y="38" width="40" height="86" rx="4" class="fu"/></g>${T(274, 60, "> 30", { c: "tb dark", id: "v2" })}
+    <path class="ln" d="M170 124H306"/>${T(204, 140, "2019")}${T(274, 140, "sesudah smelter")}`,
+    a: [...draw("ar", .06, .18), ...pop("sm", .16, .26), ...pop("bl", .3, .4), K("b2", "transform", [[.46, "scaleY(.1)"], [.76, "scaleY(1)"]]), ...fadeIn("v2", .74, .82)] };
+
+  const VCX = n => 160 + (n % 4) * 38, VCY = n => 16 + Math.floor(n / 4) * 42;
+  S.vc = { d: 6, cap: "Venture capital mengelola uang dana pensiun dan orang kaya, lalu menyebarnya ke banyak startup: banyak taruhan, hanya sedikit yang melonjak. 1957: ARD menanam 70 ribu dolar di Digital Equipment Corporation.", svg: () => `
+    ${I("landmark", 16, 22, 22)}${I("users", 44, 22, 22)}${T(44, 62, "pemilik dana")}
+    <path class="lm dash" d="M74 33H98"/>${I("briefcase", 102, 18, 30, { c: "ca" })}${T(117, 62, "VC", { c: "tb" })}
+    <path data-a="fn" class="lm" ${DR} d="${[0, 1, 2, 3, 4, 5, 6, 7].map(n => `M136 33L${VCX(n)} ${VCY(n) + 10}`).join("")}"/>
+    <g data-a="dm" style="opacity:.35">${[0, 1, 2, 3, 4, 6, 7].map(n => I("rocket", VCX(n), VCY(n), 20, { id: "r" + n })).join("")}</g>
+    <g data-a="w">${I("rocket", VCX(5) - 4, VCY(5) - 4, 28, { c: "cu" })}</g>
+    ${T(160, 118, "banyak taruhan, hanya sedikit yang melonjak", { c: "tb", id: "t1" })}${T(160, 138, "1957: ARD menanam 70 ribu dolar di DEC", { id: "t2" })}`,
+    a: [...draw("fn", .1, .3), ...[0, 1, 2, 3, 4, 6, 7].flatMap((n, j) => pop("r" + n, .2 + j * .03, .28 + j * .03)), ...fadeIn("w", .36, .42), K("dm", "opacity", [[.5, 1], [.6, .35]]), K("w", "transform", [[.36, "scale(0)"], [.46, "scale(1)"], [.56, "scale(1)"], [.66, "scale(1.25)"], [.72, "scale(1)"]]), ...fadeIn("t1", .6, .7), ...fadeIn("t2", .7, .8)] };
+
+  S.privcredit = { d: 6, cap: "Saat bank mundur, dana private credit meminjami perusahaan langsung. IMF memperkirakan pasarnya sedikit di atas 2 triliun dolar pada 2024. Karena tidak diperdagangkan di bursa, nilainya sulit diketahui saat krisis.", svg: () => `
+    ${I("landmark", 16, 22, 30, { id: "bk", st: "opacity:.4" })}${T(31, 70, "bank")}
+    ${I("briefcase", 84, 22, 30, { c: "ca" })}${T(99, 70, "dana kredit", { c: "tb" })}<path class="lm dash" d="M120 37H150"/>
+    ${coin(140, 37, 6, { id: "cn", st: "opacity:0" })}${I("building-2", 156, 22, 30)}${T(171, 70, "perusahaan")}
+    <g data-a="sz">${T(264, 34, "> 2 triliun", { c: "tb" })}${T(264, 50, "dolar (2024)")}${T(264, 66, "perkiraan IMF")}</g>
+    <g data-a="q">${I("circle-help", 18, 92, 22, { c: "cd" })}${T(50, 106, "tidak diperdagangkan di bursa:", { a: "start" })}${T(50, 122, "nilainya sulit diketahui saat krisis", { a: "start", c: "td" })}</g>`,
+    a: [K("bk", "opacity", [[.06, 1], [.22, .4]]), K("cn", "transform", [[.26, "translateX(-22px)"], [.42, "translateX(0px)"]]), K("cn", "opacity", [[.26, 1], [.4, 1], [.44, 0]]), ...pop("sz", .48, .58), ...pop("q", .66, .76)] };
+
+  S.amnesti = { d: 6, cap: "Tax amnesty 2016: harta yang selama ini disembunyikan boleh dilaporkan dengan uang tebusan ringan, dan sanksinya dihapus. Pendukung: basis pajak cepat meluas. Pengkritik: orang jadi menunggu amnesti berikutnya.", svg: () => `
+    ${I("eye-off", 41, 18, 30, { id: "h1", st: "opacity:0" })}${I("eye", 41, 18, 30, { id: "h2", c: "ca" })}${T(56, 66, "harta dilaporkan")}
+    <path class="lm dash" d="M80 33H218"/>${T(150, 24, "tebusan ringan")}${coin(208, 33, 7, { id: "cn" })}
+    ${I("landmark", 226, 18, 30)}${T(241, 66, "sanksi dihapus")}
+    <g data-a="s1">${I("smile", 16, 84, 22, { c: "cu" })}${T(44, 92, "pendukung: basis", { a: "start" })}${T(44, 106, "pajak cepat meluas", { a: "start" })}</g>
+    <g data-a="s2">${I("frown", 168, 84, 22, { c: "cd" })}${T(196, 92, "pengkritik: orang", { a: "start" })}${T(196, 106, "menunggu amnesti", { a: "start" })}</g>
+    ${T(160, 138, "Tax amnesty Indonesia, 2016", { c: "tb" })}`,
+    a: [...fadeOut("h1", .1, .18), ...fadeIn("h2", .14, .22), K("cn", "transform", [[.24, "translateX(-118px)"], [.46, "translateX(0px)"]]), ...pop("s1", .56, .66), ...pop("s2", .7, .8)] };
+
+  const MT = [25, 9, 20, 5, 12];
+  S.min15 = { d: 6, cap: "8 Oktober 2021: 137 negara sepakat pajak minimum global 15 persen untuk multinasional besar. Kalau laba dipajaki di bawah 15 persen di suatu negara, negara lain boleh memungut kekurangannya. (Tarif per negara contoh.)", svg: () => `
+    ${T(160, 16, "137 negara sepakat, 8 Oktober 2021", { c: "tb" })}
+    ${MT.map((r, n) => `<g data-a="b${n}" style="transform-origin:bottom"><rect x="${40 + n * 44}" y="${124 - r * 3.2}" width="30" height="${r * 3.2}" rx="3" class="fm"/></g>${r < 15 ? `<g data-a="u${n}" style="transform-origin:bottom"><rect x="${40 + n * 44}" y="76" width="30" height="${(15 - r) * 3.2}" class="fu"/></g>` : ""}`).join("")}
+    <path class="ln" d="M30 124H262"/><path data-a="fl" class="lbad" ${DR} d="M30 76H262"/>${T(268, 80, "15%", { a: "start", c: "tb", id: "fp" })}
+    ${T(160, 142, "selisih ke 15% boleh dipungut negara lain", { id: "tx" })}`,
+    a: [...MT.map((_, n) => K("b" + n, "transform", [[.04 + n * .05, "scaleY(0)"], [.16 + n * .05, "scaleY(1)"]])), ...draw("fl", .36, .48), ...fadeIn("fp", .44, .5), ...MT.map((r, n) => r < 15 ? K("u" + n, "transform", [[.56 + n * .03, "scaleY(0)"], [.68 + n * .03, "scaleY(1)"]]) : null).filter(Boolean), ...fadeIn("tx", .74, .84)] };
+
+  S.gorengan = { d: 6, cap: "Saham gorengan (pump and dump): saham kecil yang sepi diborong sampai melonjak, diramaikan di media sosial, pembeli baru berdatangan, lalu semuanya dijual. Pembeli yang terlambat menanggung kejatuhannya.", svg: () => `
+    <path data-a="ln" class="lacc thick" ${DR} d="M20 110 70 108 110 104 150 60 190 30 210 28 240 96 300 112"/>
+    ${T(118, 128, "pump: diborong", { c: "tu tb", id: "pu" })}
+    <g data-a="mg">${I("megaphone", 20, 14, 20)}${T(46, 28, "diramaikan di medsos", { a: "start" })}</g>
+    ${I("users", 156, 70, 20, { id: "us", c: "cu" })}
+    <g data-a="du">${T(270, 56, "dump", { c: "td tb" })}${T(270, 70, "dijual semua", { c: "td" })}</g>
+    ${T(262, 140, "pembeli telat rugi", { c: "td", id: "lt" })}`,
+    a: [...draw("ln", .04, .7), ...fadeIn("pu", .2, .3), ...pop("mg", .3, .4), ...pop("us", .4, .5), ...pop("du", .6, .7), ...fadeIn("lt", .74, .84)] };
+
+  const RS = [[56, "book-open", "PBV", "harga saham", "nilai buku", "mahal atau murah", "dibanding asetnya"], [160, "gauge", "ROE", "laba bersih", "ekuitas", "seberapa pintar", "memutar modal"], [264, "coins", "Dividend yield", "dividen", "harga saham", "mirip bunga", "tahunan saham"]];
+  S.rasio = { d: 6, cap: "Tiga rasio lain: PBV = harga saham ÷ nilai buku per lembar. ROE = laba bersih ÷ ekuitas. Dividend yield = dividen per lembar ÷ harga saham, mirip bunga tahunan dari saham.", svg: () => RS.map(([x, ic, t, a, b, m1, m2], n) => `<g data-a="c${n}">
+    ${I(ic, x - 10, 6, 20, { c: "ca" })}${T(x, 40, t, { c: "tb" })}${T(x, 62, a)}<path class="ln" d="M${x - 40} 70H${x + 40}"/>${T(x, 86, b)}
+    ${T(x, 116, m1)}${T(x, 130, m2)}</g>`).join(""),
+    a: RS.flatMap((_, n) => pop("c" + n, .08 + n * .22, .2 + n * .22)) };
+
+  S.bungkus = { d: 7, cap: "Krisis 2008: kredit rumah untuk orang yang sulit membayar (subprime) dikemas jadi surat berharga dan dijual ke seluruh dunia. Harga rumah turun, nilainya tak jelas, dan September 2008 Lehman Brothers bangkrut.", svg: () => `
+    ${[0, 1, 2, 3].map(n => I("house", 16 + (n % 2) * 26, 20 + Math.floor(n / 2) * 28, 22)).join("")}${T(40, 86, "kredit rumah")}${T(40, 100, "subprime", { c: "td" })}
+    <path data-a="ar" class="lm" ${DR} d="M72 45H110"/>
+    <g data-a="pt">${I("package", 196, 30, 26, { id: "pp", c: "ca" })}</g>${I("circle-help", 218, 22, 14, { id: "qm", c: "cd" })}
+    ${I("earth", 236, 24, 36)}${T(254, 74, "dijual ke dunia")}
+    <g data-a="dn">${I("trending-down", 16, 112, 18, { c: "cd" })}${T(40, 125, "harga rumah turun", { a: "start", c: "td" })}</g>
+    <g data-a="lb">${I("landmark", 176, 104, 24)}${I("circle-x", 192, 98, 14, { c: "cd" })}${T(208, 116, "Lehman bangkrut", { a: "start", c: "td tb" })}${T(208, 130, "September 2008", { a: "start" })}</g>`,
+    a: [...draw("ar", .04, .16), ...pop("pp", .12, .22), K("pt", "transform", [[.26, "translateX(-80px)"], [.46, "translateX(0px)"]]), ...pop("dn", .54, .62), ...pop("qm", .6, .68), ...pop("lb", .74, .84)] };
+
+  S.qrisbtc = { d: 6, cap: "QRIS (2019) diluncurkan Bank Indonesia: satu kode QR untuk aplikasi apa pun, dibayar dalam rupiah. Bitcoin (2009) dicatat ribuan komputer tanpa bank, jumlahnya dibatasi 21 juta keping, harganya naik-turun tajam. Di Indonesia bitcoin aset, bukan alat bayar.", svg: () => `
+    ${I("qr-code", 38, 22, 40, { c: "ca" })}${I("circle-check", 76, 16, 16, { id: "ok", c: "cu" })}
+    ${T(58, 82, "QRIS (2019)", { c: "tb" })}${T(58, 98, "bayar dalam rupiah")}${T(58, 114, "dari Bank Indonesia")}
+    <path class="lm" d="M118 12V138"/>
+    ${I("bitcoin", 132, 16, 24)}${T(162, 32, "Bitcoin (2009)", { a: "start", c: "tb" })}
+    <path data-a="pl" class="lacc" ${DR} d="M134 88 154 70 172 82 192 52 210 74 228 46 246 92 264 64 284 98 306 72"/>
+    ${T(220, 122, "aset, bukan alat bayar", { c: "tb", id: "t1" })}${T(220, 138, "di Indonesia", { id: "t2" })}`,
+    a: [...pop("ok", .1, .2), ...draw("pl", .26, .7), ...fadeIn("t1", .72, .8), ...fadeIn("t2", .76, .84)] };
+
+  const AV = [["Rp5 jt", "bunga 24%"], ["Rp1 jt", "bunga 12%"], ["Rp3 jt", "bunga 18%"]];
+  S.avalanche = { d: 6, cap: "Bayar minimum semua utang dulu, lalu uang lebihnya ke satu utang. Avalanche: bunga tertinggi dulu, paling hemat. Snowball: saldo terkecil dulu, kemenangan cepat bikin tetap semangat. (Angka contoh.)", svg: () => `
+    ${AV.map(([s, b], n) => `<g data-a="c${n}"><rect x="${14 + n * 102}" y="22" width="88" height="56" rx="10" class="fc"/>${T(58 + n * 102, 46, s, { c: "tb" })}${T(58 + n * 102, 64, b)}</g>`).join("")}
+    <g data-a="av"><rect x="10" y="18" width="96" height="64" rx="13" class="ring"/>${I("mountain", 18, 90, 18, { c: "ca" })}${T(40, 104, "avalanche", { a: "start", c: "tb" })}</g>
+    <g data-a="sb"><rect x="112" y="18" width="96" height="64" rx="13" class="ring"/>${I("snowflake", 122, 90, 18, { c: "ca" })}${T(144, 104, "snowball", { a: "start", c: "tb" })}</g>
+    ${T(160, 138, "bayar minimum semua dulu, sisanya ke satu utang", { id: "bt" })}`,
+    a: [...AV.flatMap((_, n) => pop("c" + n, .04 + n * .08, .12 + n * .08)), ...pop("av", .36, .46), ...pop("sb", .56, .66), ...fadeIn("bt", .72, .82)] };
+
+  S.barengan = { d: 6, cap: "Krisis datang bersamaan: saat orang kehilangan pekerjaan, harga saham biasanya juga sedang jatuh, seperti 2020. Karena itu dana darurat disimpan di tempat aman dan mudah dicairkan, seperti tabungan atau deposito yang dijamin LPS.", svg: () => `
+    ${T(16, 18, "2020", { a: "start", c: "tb" })}
+    <g data-a="r1">${I("briefcase", 16, 28, 22, { c: "cd" })}${T(46, 44, "pekerjaan hilang", { a: "start", c: "td" })}</g>
+    <g data-a="r2">${I("chart-line", 16, 62, 22, { c: "cd" })}${T(46, 78, "IHSG anjlok", { a: "start", c: "td" })}</g>
+    <g data-a="br"><path class="lm" d="M146 32H152V78H146"/>${T(158, 60, "bersamaan", { a: "start", c: "tb" })}</g>
+    <g data-a="um">${I("umbrella", 256, 26, 36, { c: "ca" })}${T(274, 80, "dana darurat", { c: "tb" })}</g>
+    ${T(160, 112, "simpan di tempat aman dan mudah dicairkan", { id: "b1" })}${T(160, 130, "tabungan atau deposito dijamin LPS", { c: "tb", id: "b2" })}`,
+    a: [...pop("r1", .06, .16), ...pop("r2", .16, .26), ...fadeIn("br", .3, .4), ...pop("um", .48, .58), ...fadeIn("b1", .62, .7), ...fadeIn("b2", .68, .76)] };
+
+  S.dmo = { d: 7, cap: "Akhir 2021 harga batu bara dunia melambung. Penambang lebih suka mengekspor daripada menjual ke PLN dengan harga patokan, dan stok pembangkit menipis. Januari 2022 ekspor dilarang sebulan sampai pasokan dalam negeri dipenuhi.", svg: () => `
+    ${T(16, 16, "Akhir 2021: harga batu bara dunia melambung", { a: "start", c: "tb" })}
+    ${I("pickaxe", 20, 56, 30)}${T(35, 104, "penambang")}
+    <path class="lm dash" d="M50 64L196 45M50 78L196 100"/>
+    ${I("ship", 200, 30, 30)}${T(238, 40, "ekspor", { a: "start", c: "tb" })}${T(238, 54, "harga dunia", { a: "start" })}
+    ${I("zap", 200, 86, 28, { c: "ca" })}${T(238, 96, "PLN", { a: "start", c: "tb" })}${T(238, 110, "harga patokan", { a: "start" })}
+    <rect x="238" y="118" width="60" height="8" rx="4" class="fm"/><g data-a="sk" style="transform-origin:left;transform:scaleX(.9)"><rect x="238" y="118" width="60" height="8" rx="4" class="fa"/></g>
+    ${T(238, 140, "stok menipis", { a: "start", c: "td", id: "s1", st: "opacity:0" })}${T(238, 140, "stok pulih", { a: "start", c: "tu", id: "s2" })}
+    ${[0, 1, 2, 3].map(n => `<circle data-a="t${n}" cx="52" cy="64" r="4" class="dot" style="opacity:0"/>`).join("")}${[0, 1, 2, 3].map(n => `<circle data-a="b${n}" cx="52" cy="78" r="4" class="dot" style="opacity:0"/>`).join("")}
+    <g data-a="lk">${I("lock", 112, 42, 20, { c: "cd" })}${T(116, 142, "Januari 2022: ekspor dilarang sebulan", { c: "td" })}</g>`,
+    a: [...[0, 1, 2, 3].flatMap(n => { const t = .08 + n * .07; return [K("t" + n, "transform", [[t, "translate(0px,0px)"], [t + .14, "translate(142px,-19px)"]], "linear"), K("t" + n, "opacity", [[t, 1], [t + .12, 1], [t + .15, 0]])]; }),
+      ...[0, 1, 2].flatMap(n => { const t = .66 + n * .06; return [K("b" + (n + 1), "transform", [[t, "translate(0px,0px)"], [t + .14, "translate(142px,22px)"]], "linear"), K("b" + (n + 1), "opacity", [[t, 1], [t + .12, 1], [t + .15, 0]])]; }),
+      K("b0", "transform", [[.2, "translate(0px,0px)"], [.34, "translate(142px,22px)"]], "linear"), K("b0", "opacity", [[.2, 1], [.32, 1], [.35, 0]]),
+      K("sk", "transform", [[.1, "scaleX(.9)"], [.44, "scaleX(.2)"], [.7, "scaleX(.2)"], [.92, "scaleX(.9)"]]), ...fadeIn("s1", .3, .38), ...fadeOut("s1", .8, .86), ...fadeIn("s2", .84, .9), ...pop("lk", .52, .62)] };
+
   // ======================= PEMETAAN =======================
   // Kartu inti: dipilih manual per judul. Kartu Go Deeper: dicocokkan dari kata kunci judul, lalu isi kartu.
   const BY_TITLE = {
@@ -1770,6 +1930,9 @@
     "Jembatan yang terlalu kuat": "aman", "Tikus di Hanoi, 1902": "tikus",
     "Uang membeli kekuasaan": "raja", "Pepatah yang sama di mana-mana": "generasi", "Terlalu besar untuk dibiarkan": "monopoli", "Satu orang menyelamatkan sistem": "rush", "Menjual ramai, bukan barang": "mall",
     "Bola salju": "bunga", "Empat kata paling mahal": "bubble", "Irama yang sama": "siklus",
+    "Keunggulan komparatif": "ricardo", "Surplus dan defisit": "ekspim", "Larangan ekspor dan smelter": "nikel", "Venture capital: uang orang lain, banyak taruhan": "vc", "Dua triliun dolar": "privcredit", "Pengampunan pajak": "amnesti", "Lantai pajak global": "min15", "Saham gorengan": "gorengan", "PBV, ROE, dan dividend yield": "rasio", "Kredit rumah yang dibungkus": "bungkus", "QRIS dan bitcoin": "qrisbtc", "Avalanche dan snowball": "avalanche", "Kenapa tidak di saham?": "barengan", "Supply-side": "reagan", "Bank sentral pertama": "raja", "Ekspor dulu atau PLN dulu?": "dmo", "Defisit yang perlu ditambal": "modal", "Silicon Valley Bank": "rush", "Di luar saham": "darurat",
+    "Pajak atau perdagangan": "karbon",
+    "DCA": "dca",
     "Contoh kedai kopi": "kedai", "Lahir dari menghindari pungutan": "statuta", "Pajak dan politik": "reagan", "NPWP, SPT, Coretax": "coretax", "Kenapa UMKM penting dipajaki dengan ringan": "umkmmasuk", "Buku yang mengajari dunia": "samuelson", "Versi investasi Graham": "graham", "Nasabah yang tak bisa digugat": "rajagagal",
     "Kenapa utang melipatgandakan hasil": "lbo", "Vanderbilt: dari terkaya ke biasa": "vanderbilt",
     "No taxation without representation": "teh", "Dua kasir negara": "duakas", "Menghindar vs menggelapkan": "hindar", "Kenapa ada kasus pajak": "pindahlaba", "Laba yang berpindah": "pindahlaba", "Balapan ke bawah": "balapan", "Empat jawaban besar": "empat", "Masalah informasi": "informasi", "Dari Manifesto ke Uni Soviet": "manifesto", "Sosialis lewat kotak suara": "kotaksuara", "Komunis tapi pakai pasar": "dengxiao", "Pasal 33": "pasal33", "Satu pasal, banyak tafsir": "tafsir", "Melemah atau menguat": "jungkatkurs", "Devaluasi": "devaluasi", "Perang dagang": "perangdagang", "Satu barang, banyak negara": "rantai", "Pabrik dunia": "pabrikdunia", "Produsen terbesar dunia": "sawit", "Sawit jadi solar": "biodiesel", "Menghitung dari belanja": "cigx", "Per kapita": "kapita", "Riil, bukan nominal": "riil", "Siapa yang disebut menganggur": "nganggur", "Bekerja tapi rentan": "informal", "Giliran pekerjaan kantor": "kantor", "Halusinasi": "halusinasi", "Belajar seumur hidup": "seumur", "Garis kemiskinan": "garis", "Empat puluh tahun yang mengubah hidup": "turun", "Kurva Kuznets": "kuznets", "Institusi": "institusi", "Kutukan sumber daya": "kutukan", "Bonus demografi": "demografi", "Jebakan pendapatan menengah": "jebakan", "Pencemar membayar": "pigou", "Paris 2015": "paris", "Dilema batu bara": "batubara", "E, S, G": "esg", "Output gap": "gap", "Stabilisator otomatis dan crowding out": "stabil", "Kurva yang terkenal": "phillips", "Menu yang ternyata palsu": "stagflasi", "Hasil yang makin menyusut": "menyusut", "Mengejar ketertinggalan": "kejar", "Buku kas sebuah negara": "neracabayar", "Trilema": "trilema", "Kutipan palsu, pelajaran asli": "kutipan", "Rekan bisnis yang moody": "mrmarket", "Lingkaran yang kamu pahami": "lingkaran", "Balik masalahnya": "balik", "Lalu apa?": "patok", "Merkantilisme": "merkantil", "Fisiokrat: kekayaan dari tanah": "fisiokrat", "Adam Smith: kekayaan dari kerja": "pin", "Marx dan surplus value": "surplus", "Keynes: pemerintah harus turun tangan": "keynes", "Yang bertahan": "bertahan", "Superblok": "superblok", "Pajak final investasi": "final",
@@ -1822,8 +1985,144 @@
     return null;
   };
   // adegan untuk soal: dari soalnya sendiri, atau dari kartu konsep terdekat sebelumnya dalam pelajaran
+  // soal yang lebih cocok dengan adegan lain daripada kartu tepat sebelumnya
+  const QK = {
+    "Kejadian sejarah di tab History adalah contoh dari ide-ide yang sama, bukan hafalan yang berdiri sendiri.": "koran",
+    "Pasangkan kejadian dengan arah harganya | Gagal panen karena kemarau": "tarik",
+    "Mana yang BUKAN sumber daya yang terbatas?": "pilihan",
+    "Ilmu ekonomi lahir dari masalah ___: keinginan banyak, sumber daya sedikit.": "pilihan",
+    "Mencetak uang lebih banyak tanpa menambah barang biasanya membuat...": "cetak",
+    "Price floor, misalnya harga minimum gabah, bisa membuat barang menumpuk karena penjual ingin menjual lebih banyak dari yang ingin dibeli.": "lantai",
+    "Penjual monopoli cenderung menawarkan harga lebih murah daripada pasar yang bersaing.": "monopoli",
+    "Di pasar persaingan sempurna, satu petani bisa menaikkan harga cabai sesukanya.": "monopoli",
+    "Pajak karbon adalah cara memasukkan biaya polusi ke dalam harga.": "polusi",
+    "Dalam keseimbangan Nash, hasilnya selalu yang terbaik untuk semua pemain.": "saling",
+    "Dari harga marginal sampai teori permainan. Urutkan dari yang paling lama": "saling",
+    "Apa yang membuat rupiah bernilai?": "percaya",
+    "Saldo di aplikasi bank juga uang, walaupun tidak berbentuk kertas.": "digital",
+    "Inti dari uang adalah ___.": "percaya",
+    "Siapa yang paling dirugikan inflasi tinggi?": "penabung",
+    "Inflasi yang rendah dan stabil memudahkan keluarga dan usaha membuat rencana.": "penabung",
+    "Kalau pemerintah mencetak uang kertas terlalu banyak, nilainya bisa jatuh.": "cetak",
+    "Dari koin ke uang kertas. Urutkan dari yang paling lama": "percaya",
+    "Inflasi menurunkan ___ uang.": "inflasi",
+    "Pasangkan negara dengan ceritanya | Jerman 1923": "lari",
+    "Para penjaga nilai uang. Urutkan dari yang paling lama": "rem",
+    "Apa manfaat utama QRIS bagi pedagang kecil?": "digital",
+    "Dari uang kertas sampai uang digital. Urutkan dari yang paling lama": "digital",
+    "Lahirnya bank sentral. Urutkan dari yang paling lama": "rem",
+    "Begitu suku bunga dinaikkan, inflasi langsung turun keesokan harinya.": "rem",
+    "Pasangkan keputusan dengan efek yang diharapkan | Bunga naik": "rem",
+    "Bank sentral yang mudah disuruh mencetak uang untuk pemerintah cenderung memicu inflasi tinggi.": "cetak",
+    "Bunga adalah bayaran untuk ___.": "tunggu",
+    "Investasi yang menjanjikan untung tinggi dan pasti tanpa risiko patut dicurigai.": "ponzi",
+    "Pasangkan dengan sifatnya | Deposito yang dijamin LPS": "risiko",
+    "Kenapa harga saham cenderung turun saat bunga naik?": "rem",
+    "Menaikkan suku bunga bisa menurunkan inflasi tanpa efek samping apa pun.": "rem",
+    "Menurut aturan 72, inflasi 9 persen membuat harga jadi dua kali lipat dalam sekitar ___ tahun.": "r72",
+    "Pasangkan kasus dengan pelajarannya | Terra-LUNA": "ponzi",
+    "Penurunan dari titik tertinggi ke titik terendah disebut ___.": "drawdown",
+    "Membeli sepuluh saham yang semuanya perusahaan batu bara sudah merupakan diversifikasi yang baik.": "diversif",
+    "Pasangkan istilah dengan artinya | Saham": "saham",
+    "Membeli saham artinya kamu...": "saham",
+    "Saham di Bursa Efek Indonesia bisa dijual di hari bursa mana pun.": "bursa",
+    "Lahirnya pasar saham. Urutkan dari yang paling lama": "bursa",
+    "Bunga rutin yang dibayarkan obligasi disebut ___.": "obligasi",
+    "Reksa dana pasar uang tidak mungkin rugi sama sekali.": "pasaruang",
+    "Untuk dana darurat, mana yang paling cocok?": "pasaruang",
+    "Pasangkan bias dengan contohnya | Loss aversion": "jangkar",
+    "Harga beli sebuah saham ikut menentukan nilai wajar saham itu hari ini.": "jangkar",
+    "Ikut-ikutan dari masa ke masa. Urutkan dari yang paling lama": "bubble",
+    "Investor yang sengaja melawan arus pasar disebut ___.": "kontra",
+    "Pendapatan Rp200 juta, biaya pokok Rp120 juta. Berapa laba kotornya?": "laba",
+    "Pasangkan baris laporan dengan artinya | Revenue": "laba",
+    "Hedge fund bisa dibeli siapa saja lewat aplikasi seperti reksa dana.": "gerbang",
+    "Pasangkan pemodal dengan cirinya | Angel investor": "tahap",
+    "Angel investor menanam uang ___, biasanya saat usahanya baru mulai.": "angel",
+    "Kenapa keluarga kaya memakai trust fund?": "trust",
+    "Hukum Indonesia mengenal trust persis seperti di Inggris dan Amerika.": "statuta",
+    "Dalam LBO, utang untuk membeli perusahaan biasanya dibayar dari...": "lbo",
+    "Investasi di private markets bisa dicairkan kapan saja seperti saham di bursa.": "gplp",
+    "Empat krisis bank, iramanya sama. Urutkan dari yang paling lama": "siklus",
+    "Biaya krisis bank hanya ditanggung oleh bank yang bermasalah.": "talangan",
+    "Kalau bunga tabunganmu melebihi bunga penjaminan LPS, simpananmu bisa ___ .": "jamin",
+    "Pasangkan istilah dengan artinya | Bank": "jamin",
+    "Bunga yang dihitung dari utang plus bunga sebelumnya disebut bunga ___.": "bunga",
+    "Cicilan yang kecil sudah cukup untuk menilai sebuah pinjaman murah.": "flat",
+    "Kenapa utang dolar berbahaya bagi perusahaan yang pendapatannya rupiah?": "utangdolar",
+    "Perusahaan yang untung di atas kertas tetap bisa bangkrut kalau tak punya uang tunai untuk membayar utang yang jatuh tempo.": "kas",
+    "Obligasi pemerintah Amerika aman dari gagal bayar, jadi harganya tidak mungkin turun.": "jungkat",
+    "Apa sumber terbesar pendapatan negara Indonesia?": "pajak",
+    "Pengawas seperti OJK dan KPPU ada untuk melindungi konsumen dari penipuan dan monopoli.": "publik",
+    "Pasangkan lembaga dengan tugasnya | LPS": "publik",
+    "Pemerintah menutup defisit dengan menyuruh bank sentral mencetak uang. Efek sesudahnya yang paling mungkin?": "cetak",
+    "Orang yang tidak punya gaji tetap tidak membayar pajak sama sekali.": "pajak",
+    "Bagian penghasilan yang tidak kena pajak disebut ___.": "ptkp",
+    "Prinsip 'no taxation without representation' berarti pajak harus disetujui wakil rakyat.": "teh",
+    "Pajak yang mengubah sejarah. Urutkan dari yang paling lama": "menetap",
+    "Pajak pusat atau pajak daerah? | PPh dari gaji": "duakas",
+    "Pajak kendaraan bermotor masuk ke APBN pemerintah pusat.": "duakas",
+    "PPh final UMKM dihitung dari ___, bukan dari laba.": "umkm500",
+    "Memindahkan laba ke negara bertarif rendah lewat celah aturan disebut penggelapan pajak.": "hindar",
+    "Kenapa perusahaan multinasional menaruh hak paten di anak usaha di negara bertarif pajak rendah?": "pindahlaba",
+    "Pasangkan sistem dengan pemilik alat produksinya | Kapitalisme": "sistem",
+    "Apa yang membuat sebuah sistem disebut komunis dalam praktik abad ke-20?": "manifesto",
+    "Perjalanan komunisme Soviet. Urutkan dari yang paling lama": "manifesto",
+    "Menurut Pasal 33, bumi, air, dan kekayaan alam dikuasai negara untuk sebesar-besarnya kemakmuran rakyat.": "pasal33",
+    "Negara memilih sistem ekonominya. Urutkan dari yang paling lama": "dengxiao",
+    "Harga satu mata uang dalam mata uang lain disebut ___.": "kurs",
+    "Tiga krisis saat uang asing kabur. Urutkan dari yang paling lama": "modal",
+    "Saat bunga Amerika naik tajam, rupiah biasanya ___.": "modal",
+    "Kenapa krisis 1998 menghancurkan banyak perusahaan Indonesia?": "utangdolar",
+    "Apa kelemahan rantai pasok global?": "rantai",
+    "Jalan menuju hilirisasi. Urutkan dari yang paling lama": "hilir",
+    "Dalam sejarah, teknologi baru lebih sering menggeser pekerjaan daripada menghapus pekerjaan sama sekali.": "luddite",
+    "Mana yang TIDAK dihitung langsung sebagai PDB?": "pdb",
+    "PDB nominal naik 6 persen dan inflasi 6 persen berarti ekonomi tumbuh riil 6 persen.": "riil",
+    "Pasangkan fase dengan cirinya | Ekspansi": "siklus",
+    "Pasangkan orangnya dengan statusnya | Melamar kerja tiap minggu": "nganggur",
+    "Pasangkan teknologi dengan pekerjaan yang paling disentuhnya | Mesin tenun abad ke-19": "kantor",
+    "Negara yang penduduknya rata-rata kaya (pendapatan per orangnya tinggi) pasti punya rasio Gini rendah.": "timpang",
+    "Korea Selatan pernah lebih miskin dari banyak negara berkembang lain sebelum menjadi negara maju.": "bahan",
+    "Bonus demografi otomatis membuat negara kaya tanpa perlu kebijakan apa pun.": "demografi",
+    "Pasangkan istilah dengan artinya | Bonus demografi": "demografi",
+    "Kalau biaya polusi tidak masuk ke harga, barang yang mencemari cenderung diproduksi terlalu banyak.": "polusi",
+    "Biaya yang ditanggung orang lain, bukan pembuatnya, disebut ___.": "polusi",
+    "Pajak karbon membuat barang yang emisinya tinggi jadi lebih mahal dibanding alternatif yang lebih bersih.": "pigou",
+    "Pasangkan kebijakan dengan caranya | Pajak karbon": "karbon",
+    "Pasangkan dengan komponen permintaan agregat | Keluarga membeli motor baru": "cigx",
+    "Inflasi Amerika menembus belasan persen di akhir 1970-an. Pedal apa yang diinjak Paul Volcker?": "rem",
+    "Menurunkan suku bunga adalah contoh kebijakan fiskal.": "rem",
+    "Inflasi tinggi yang terjadi bersamaan dengan ekonomi lesu disebut ___.": "stagflasi",
+    "Menambah mesin terus-menerus tanpa teknologi baru akan membuat pertumbuhan naik tanpa batas.": "menyusut",
+    "Hasil per pekerja atau per jam kerja disebut ___.": "produktif",
+    "Compounding juga bekerja ke arah sebaliknya, misalnya utang kartu kredit yang bunganya terus berbunga.": "bunga",
+    "Pasangkan hal yang tumbuh secara majemuk dengan contohnya | Uang": "bunga",
+    "Bahan terpenting compounding adalah ___.": "bunga",
+    "Harga saham hari ini selalu sama dengan nilai sebenarnya perusahaan.": "mrmarket",
+    "Perumpamaan pasar yang moody dari Benjamin Graham disebut Mr. ___.": "mrmarket",
+    "Pasangkan situasi dengan margin of safety-nya | Investasi saham": "aman",
+    "Graham menyebut ___ sebagai konsep paling penting dalam investasi.": "graham",
+    "Aturan yang niatnya baik selalu memberi hasil baik.": "riak",
+    "Pasangkan mazhab dengan sumber kekayaannya | Merkantilisme": "fisiokrat",
+    "Dari merkantilis ke ekonomi klasik. Urutkan dari yang paling lama": "fisiokrat",
+    "Pasangkan mazhab dengan resepnya saat ekonomi bermasalah | Keynesian": "cetak",
+    "Mazhab yang bergantian berpengaruh. Urutkan dari yang paling lama": "keynes",
+    "Bankir para raja. Urutkan dari yang paling lama": "rajagagal",
+    "Setelah Standard Oil dipecah, kekayaan Rockefeller menyusut drastis.": "monopoli",
+    "Pengembang mal selalu menyimpan malnya selamanya supaya terus dapat sewa.": "mall",
+    "Pasangkan mal dengan grup di baliknya | Grand Indonesia": "superblok",
+    "Toko besar yang mendatangkan pengunjung ke mal disebut penyewa ___.": "mall",
+    "\"Takutlah saat orang lain ___, dan serakahlah saat orang lain takut.\"": "kontra",
+    "Para pemikir makro. Urutkan dari yang paling lama": "samuelson",
+    "Campur tangan negara selalu buruk bagi ekonomi.": "publik",
+    "Saat menilai kebijakan pemerintah, tanyakan: siapa yang kena, dan apa yang terjadi ___?": "riak",
+    "Kenapa cukai rokok dibuat tinggi?": "pigou"
+  };
+  const qid = q => q.q + (q.pairs ? " | " + q.pairs[0][0] : "");
   const keyForQ = (q, steps) => {
     if (q.anim && S[q.anim]) return q.anim;
+    const qk = QK[qid(q)]; if (qk && S[qk]) return qk;
     if (steps) { const i = steps.indexOf(q); for (let j = i - 1; j >= 0; j--) if (steps[j].t === "card") { const k = keyFor(steps[j]); if (k) return k; } }
     const t = [q.q, q.why, ...(q.pairs || []).flat()].join(" ");
     for (const [re, k] of RULES) if (re.test(t)) return k;
