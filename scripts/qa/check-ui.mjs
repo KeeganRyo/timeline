@@ -52,12 +52,44 @@ function detect() {
     if (Math.min(L, R) < -1.5 || Math.min(T, B) < -2) out.push(`teks keluar dari ${name(a)}: ${txt}`);
     else if (L < Math.min(8, parseFloat(c.borderTopLeftRadius) / 2) || R < 6 || T < 3 || B < 3) out.push(`teks menempel tepi ${name(a)}: ${txt} (kiri ${L | 0}, kanan ${R | 0}, atas ${T | 0}, bawah ${B | 0})`);
   }
+  // teks yang tertutup elemen lain (misalnya lencana "vs" yang tertimpa kartu di sebelahnya).
+  // Diuji dengan elementFromPoint di tengah baris pertama setiap teks yang terlihat di layar.
+  const fixedish = e => { for (let a = e; a && a !== document.body; a = a.parentElement) { const q = getComputedStyle(a).position; if (q === "fixed" || q === "sticky") return a; } return null; };
+  for (const el of seen) {
+    if (el.closest("script,style,svg,option,select,textarea,input,.leaflet-container,.av,[hidden]") || hidden(el)) continue;
+    const t = [...el.childNodes].find(n => n.nodeType === 3 && n.data.trim()); if (!t) continue;
+    let srOnly = false; for (let a = el; a && a !== document.body; a = a.parentElement) { const q = getComputedStyle(a); if (q.clip !== "auto" || q.clipPath !== "none") { srOnly = true; break; } }
+    if (srOnly) continue; // teks khusus pembaca layar memang disembunyikan
+    rg.selectNodeContents(t); const r = rg.getClientRects()[0]; if (!r || r.width < 4 || r.height < 4) continue;
+    const x = r.left + Math.min(r.width / 2, 12), y = r.top + r.height / 2;
+    if (x < 1 || y < 1 || x > innerWidth - 1 || y > innerHeight - 1) continue;
+    let inView = true; for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const q = getComputedStyle(a); if (/auto|scroll|hidden|clip/.test(q.overflowX + q.overflowY)) { const ar = a.getBoundingClientRect(); if (x < ar.left || x > ar.right || y < ar.top || y > ar.bottom) { inView = false; break; } } }
+    if (!inView) continue;
+    const h = document.elementFromPoint(x, y); if (!h || h === el || el.contains(h) || h.contains(el)) continue;
+    const fx = fixedish(h); if (fx && !fx.contains(el)) continue;
+    // teks yang sedang tergulir di bawah bilah tetap (misalnya footer pelajaran) bukan tabrakan tata letak
+    let sc = el.parentElement; while (sc && sc !== document.body && !/auto|scroll/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+    if (sc && sc !== document.body && !sc.contains(h)) continue;
+    if (fixedish(el) && !fx) continue;
+    out.push(`teks tertutup ${name(h)}: "${t.data.trim().slice(0, 40)}"`);
+  }
+  // elemen melayang (position:absolute) tanpa z-index yang menumpuk saudara sesudahnya: di Safari saudara yang
+  // sedang/selesai beranimasi (transform) digambar di atasnya, jadi lencana seperti "vs" bisa hilang.
+  for (const a of document.querySelectorAll("body *")) {
+    const c = getComputedStyle(a); if (c.position !== "absolute" || c.zIndex !== "auto" || hidden(a) || a.closest("svg,.leaflet-container")) continue;
+    const r = a.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue;
+    for (let n = a.nextElementSibling; n; n = n.nextElementSibling) {
+      const q = getComputedStyle(n); if (q.position === "absolute" || q.position === "fixed" || hidden(n)) continue;
+      const nr = n.getBoundingClientRect(); const ix = Math.min(r.right, nr.right) - Math.max(r.left, nr.left), iy = Math.min(r.bottom, nr.bottom) - Math.max(r.top, nr.top);
+      if (ix > 2 && iy > 2) { out.push(`elemen melayang ${name(a)} menumpuk ${name(n)} tanpa z-index`); break; }
+    }
+  }
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`halaman melebar ${document.documentElement.scrollWidth}px > ${innerWidth}px`);
   return out;
 }
 
 const PANES = "beranda,ide,rencana,belajar,kamus,kuis,main,linimasa,rima,koleksi,peta,jelajah,investasi,mazhab,sistem,hitung,analisis,nabung,pinjam,pajak,buyout,kutipan,kutipan-hari-ini,guru,silsilah,rentang,simpan".split(",");
-const MODES = [{ w: 360, h: 780, theme: "dark" }, { w: 1280, h: 860, theme: "light" }];
+const MODES = [{ w: 360, h: 780, theme: "dark" }, { w: 1280, h: 860, theme: "light" }].filter(m => !process.env.QA_WIDTH || m.w === +process.env.QA_WIDTH);
 const problems = new Map(); // pesan -> tempat pertama
 const browser = await chromium.launch();
 
@@ -90,6 +122,7 @@ for (const m of MODES) {
   const check = async at => { where = at; for (const msg of await p.evaluate(detect)) add(msg, at); };
   const fresh = async hash => { await p.goto("about:blank"); await p.goto(`${BASE}#${hash}`); await p.waitForTimeout(700); };
 
+  if (process.env.QA_ONLY !== "lessons") {
   await fresh("beranda");
   // bar tab: tombol harus mengisi seluruh lebar bar (jumlah kolom ikut jumlah tab), dan setiap halaman punya judul yang sama dengan label menunya
   const bar = await p.evaluate(() => {
@@ -147,21 +180,24 @@ for (const m of MODES) {
     }
   }
 
+  }
   // pelajaran: mainkan beberapa pelajaran pertama dan satu dari bab terakhir, termasuk satu jawaban salah
   await fresh("belajar");
-  const nodes = await p.evaluate(() => { const n = window.__learn.nodes; return [...n.slice(0, 3), n[n.length - 2]].filter(Boolean).map(x => [x.kind, x.id]); });
+  // QA_LESSONS=all memainkan SEMUA pelajaran (lama), QA_LESSONS=u20l1,u12l1 hanya pelajaran itu; bawaan hanya beberapa contoh plus pelajaran yang punya kartu vs dan soal pasangkan.
+  const nodes = await p.evaluate(all => { const n = window.__learn.nodes; if (all === "all") return n.map(x => [x.kind, x.id]); if (all) return n.filter(x => all.split(",").includes(x.id)).map(x => [x.kind, x.id]); const pick = [...n.slice(0, 3), n[n.length - 2]]; for (const want of ["u43l1", "u40l1"]) { const x = n.find(y => y.id === want); if (x) pick.push(x); } return [...new Set(pick.filter(Boolean))].map(x => [x.kind, x.id]); }, process.env.QA_LESSONS || "");
   for (const [kind, id] of nodes) {
     await p.evaluate(([k, i]) => window.__learn.start(k, i), [kind, id]); await p.waitForTimeout(100);
     let wrong = true;
     for (let g = 0; g < 40; g++) {
       if (await p.$(".le-end")) { await check(`pelajaran ${id}: selesai`); break; }
       const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
+      if (s.t === "card") await p.waitForTimeout(900); // tunggu animasi masuk blok selesai
       await check(`pelajaran ${id}: ${s.t} (${s.ph})`);
       if (s.ph !== "ask" || s.t === "card") { await p.click(".le-go"); continue; }
-      if (s.t === "match") { for (let q = 0; q < s.pairs; q++) { await p.click(`[data-m="L:${q}"]`); await p.click(`[data-m="R:${q}"]`); } await p.click(".le-go"); continue; }
-      if (s.t === "order") { for (const i of s.its.sort((a, b) => a[1] - b[1]).map(x => x[0])) await p.click(`[data-ord="P:${i}"]`); await p.click(".le-go"); continue; }
+      if (s.t === "match") { for (let q = 0; q < s.pairs; q++) { await p.click(`[data-m="L:${q}"]`); await p.click(`[data-m="R:${q}"]`); if (q === 1) await check(`pelajaran ${id}: match sebagian`); } await p.waitForTimeout(300); await check(`pelajaran ${id}: match dipasangkan`); await p.click(".le-go"); continue; }
+      if (s.t === "order") { for (const i of s.its.sort((a, b) => a[1] - b[1]).map(x => x[0])) await p.click(`[data-ord="P:${i}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: order dijawab`); await p.click(".le-go"); continue; }
       let pick = s.ok; if (wrong && s.n > 1) { pick = (s.ok + 1) % s.n; wrong = false; }
-      await p.click(`[data-opt="${pick}"]`); await check(`pelajaran ${id}: ${s.t} dijawab`); await p.click(".le-go");
+      await p.click(`[data-opt="${pick}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: ${s.t} dijawab`); await p.click(".le-go");
     }
     await p.click(".le-go").catch(() => {}); await p.waitForTimeout(100);
   }

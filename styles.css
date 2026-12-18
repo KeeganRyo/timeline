@@ -940,9 +940,12 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.03em}
 .le-m.sel{border-color:var(--acc-ink);background:color-mix(in srgb,var(--flame) 8%,var(--card))}
 .le-m.got{border-color:color-mix(in srgb,var(--ok) 35%,var(--card));background:color-mix(in srgb,var(--ok) 7%,var(--card));color:color-mix(in srgb,var(--ok) 55%,var(--muted));cursor:default}
 .le-m.bad{border-color:var(--bad);background:var(--badbg);animation:shake .35s}
-.le-m{display:flex;align-items:center;gap:10px}
-.le-mt{display:grid;gap:3px;min-width:0}
-.le-mt small{font-size:12.5px;line-height:1.35;font-weight:400;color:var(--muted)}
+/* Tombol tetap blok; isinya dibungkus span flex. Safari salah menghitung tinggi tombol flex yang teksnya ikut menyempit saat nomor pasangan muncul. */
+.le-m{display:block;width:100%}
+.le-mi{display:flex;align-items:center;gap:10px;min-width:0}
+.le-mt{display:block;flex:1 1 0;min-width:0;overflow-wrap:break-word}
+.le-mt>span{display:block}
+.le-mt small{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;font-weight:400;color:var(--muted)}
 .le-m.got .le-mt small{color:inherit;opacity:.8}
 .le-mk{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--okink);font:700 12.5px/1 Inter,system-ui,sans-serif}
 .le-h.le-mh{margin-bottom:8px}
@@ -1700,6 +1703,7 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--acc-ink);box-shadow:0 
 .le-recap li{margin:0 0 6px;font-size:15px;line-height:1.55}
 .le-recap li:last-child{margin-bottom:0}
 .tnw{white-space:nowrap}
+.tnw .term{white-space:normal} /* istilah panjang tetap boleh patah; yang dilem hanya tanda bacanya */
 /* tombol efek suara */
 .tbsound .ic{width:20px;height:20px}
 .tbsound .i-voff{display:none}
@@ -2155,7 +2159,7 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 @media(max-width:700px){.person .fn{font-size:13px}}
 /* urutkan: tanggal di bawah judul, tidak pernah keluar kartu; posisi yang salah ditandai satu per satu */
 .le-ev{min-width:0}
-.le-evt{display:flex;flex-direction:column;gap:3px;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.le-evt{display:flex;flex-direction:column;gap:3px;flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 .le-evt em{margin:0;padding:0;font-style:normal;font:500 12.5px/1.3 var(--mono);color:var(--muted);white-space:normal}
 .le-seq li{min-width:0}
 .le-seq.wrong li.pos-ok .le-ev{border-color:var(--ok);background:var(--okbg)}
@@ -2832,7 +2836,7 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .le-calc .sum dd{font-size:19px}
 .le-cn{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
 /* dua sisi */
-.le-vs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.le-vs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
 .le-vs>div{padding:14px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
 .le-vs>div.b{background:var(--card);border-style:dashed;border-color:var(--line3)}
 .le-vic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--acc-ink);box-shadow:inset 0 0 0 1px var(--line2);margin-bottom:10px}
@@ -2840,7 +2844,7 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .le-vic .ic{width:19px;height:19px}
 .le-vs b{display:block;font:700 15.5px/1.3 var(--serif)}
 .le-vs p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
-.le-vsx{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 11px var(--serif);letter-spacing:.02em}
+.le-vsx{position:absolute;z-index:2;left:50%;top:22px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 11px var(--serif);letter-spacing:.02em}
 /* bahasa gampangnya */
 .le-tip{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--flame) 14%,var(--bg))}
 .le-tic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--flame);color:#000}
@@ -2924,3 +2928,9 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .le-card .le-flow li:not(:last-child)::before{transform-origin:top;animation:le-grow .4s ease-out both;animation-delay:calc(var(--i,0) * 110ms + 380ms)}
 .le-card .le-vsx{animation:le-popin .4s cubic-bezier(.3,1.5,.5,1) both;animation-delay:.42s}
 @media (prefers-reduced-motion:reduce){.le-card .le-list li,.le-card .le-flow li,.le-card .le-calc dl>div,.le-card .le-vs>div,.le-card .le-flow li::before,.le-card .le-vsx{animation:none}}
+/* petunjuk zaman di soal Urutkan untuk kejadian yang belum dibahas di kartu */
+.le-evt em.le-hintera{display:inline-flex;align-items:center;gap:4px;color:var(--acc-ink)}
+.le-evt em.le-hintera .ic{width:12px;height:12px;flex:none}
+/* daftar mini dua kolom di layar sempit: ikon di atas teks, supaya kata panjang ("Berkomunikasi") muat di kolomnya */
+.le-list b{overflow-wrap:break-word;hyphens:auto}
+@media (max-width:420px){.le-list.mini li{flex-direction:column;align-items:flex-start;gap:8px}}

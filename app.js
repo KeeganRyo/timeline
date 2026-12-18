@@ -1444,13 +1444,16 @@
   const CATq = new Map((window.GLOSS_CAT || []).flatMap(([c, ts]) => ts.map(t => [t, c])));
   const LSq = ((window.LEARN || {}).units || []).flatMap(u => u.lessons.flatMap(l => l.steps
     .filter(st => (st.t === "pick" || st.t === "blank") && Array.isArray(st.opts) && st.opts.length > 1 || st.t === "tf")
-    .map(st => ({ ...st, unit: u.title, lesson: l.title }))));
+    .map(st => ({ ...st, unit: u.title, lesson: l.title, lid: l.id }))));
+  // hanya soal dari pelajaran yang sudah diselesaikan: soal dari pelajaran yang belum dibuka menanyakan hal yang belum diajarkan
+  const doneLSq = () => { const d = (store.get("learn", {}) || {}).done || {}; return LSq.filter(st => d[st.lid]); };
   const firstSent = t => (t.match(/^.+?[.!?](?=\s|$)/) || [t])[0].trim();
   const maskTerm = (txt, g) => [g.term, ...(g.alias || [])].filter(w => w.length > 2).sort((a, b) => b.length - a.length)
     .reduce((out, w) => out.replace(new RegExp("(?<![\\p{L}\\d])" + reEsc(w) + "(?![\\p{L}\\d])", "giu"), "___"), txt);
   const makeConcept = () => {
-    if (LSq.length && (Math.random() < .55 || GLq.length < 4)) {
-      const st = rand(LSq), tail = ` (Pelajaran: ${st.lesson}.)`;
+    const pool = doneLSq();
+    if (pool.length >= 4 && (Math.random() < .55 || GLq.length < 4)) {
+      const st = rand(pool), tail = ` (Pelajaran: ${st.lesson}.)`;
       if (st.t === "tf") return { text: st.q, tag: st.unit, opts: [{ label: "Benar", ok: st.a === true }, { label: "Salah", ok: st.a === false }], explain: (st.why || "") + tail };
       return { text: st.q, tag: st.unit, opts: shuffle(st.opts.map((o, i) => ({ label: o, ok: i === 0 }))), explain: (st.why || "") + tail };
     }
@@ -2003,7 +2006,7 @@
       if (s.t === "pick" || s.t === "blank") return { ...s, opts: shuffle(s.opts.map((o, i) => ({ label: o, ok: i === 0 }))) };
       if (s.t === "tf") return { ...s, opts: [{ label: "Benar", ok: s.a === true, ic: "check" }, { label: "Salah", ok: s.a === false, ic: "x" }] };
       if (s.t === "match") return { ...s, left: shuffle(s.pairs.map((p, i) => ({ i, label: p[0] }))), right: shuffle(s.pairs.map((p, i) => ({ i, label: p[1], sub: p[2] }))), gotL: [], gotR: [], mis: 0 };
-      if (s.t === "order") { const its = s.items.map(evT).filter(Boolean); return { ...s, its, pool: shuffle([...its]), seq: [] }; }
+      if (s.t === "order") { const its = eraHints(s._src, s.items.map(evT).filter(Boolean)); return { ...s, its, pool: shuffle([...its]), seq: [] }; }
       return { ...s };
     };
     const start = (kind, id) => {
@@ -2088,6 +2091,22 @@
     };
     // ilustrasi bergerak (anim.js): kartu memakai adegannya sendiri, kecuali sudah tampil di kartu sebelumnya dalam pelajaran yang sama;
     // soal memakai adegan dari kartu konsep terdekat sebelumnya, ditampilkan setelah dijawab.
+    // Soal Urutkan: kejadian yang belum dibahas di kartu pelajarannya (tahun dan namanya tidak disebut) diberi perkiraan zaman,
+    // supaya pemula tidak dipaksa menebak hal yang belum pernah diajarkan.
+    const ORD_STOP = new Set("pertama setelah sampai dengan untuk dalam menjadi tahun negara dunia besar".split(" "));
+    const eraOf = y => y < 0 ? "sebelum Masehi" : y < 1800 ? `abad ke-${Math.floor((y - 1) / 100) + 1}` : `${Math.floor(y / 10) * 10}-an`;
+    const eraHints = (src, its) => {
+      const l = lessonOf(src); if (!l) return its;
+      const txt = l.steps.filter(x => x.t === "card").map(x => JSON.stringify({ ...x, see: undefined })).join(" ").toLowerCase();
+      const known = it => { if (txt.includes(String(it.date.y))) return true;
+        const w = it.title.toLowerCase().split(/[^\p{L}\d]+/u).filter(x => x.length >= 4 && !ORD_STOP.has(x));
+        return w.length > 0 && w.filter(x => txt.includes(x.length > 6 ? x.slice(0, -2) : x)).length / w.length >= .6; };
+      const out = its.map(it => known(it) ? it : { ...it, hint: eraOf(it.date.y) });
+      // dua petunjuk yang sama tidak membantu mengurutkan: pakai tahunnya
+      const dup = new Set(out.filter(it => it.hint && out.some(o => o !== it && o.hint === it.hint)));
+      for (const it of dup) it.hint = `tahun ${yr(it.date.y)}`;
+      return out;
+    };
     const lessonOf = src => { for (const n of nodes) if (n.l && n.l.steps.includes(src)) return n.l; return null; };
     const sceneCard = s => {
       if (!window.SCENE) return "";
@@ -2131,13 +2150,13 @@
       } else if (s.t === "match") {
         const gotOf = side => side === "L" ? s.gotL : s.gotR;
         // Pasangan yang sudah benar diberi nomor yang sama di kiri dan kanan, supaya terlihat mana berpasangan dengan mana.
-        const col = (arr, side) => arr.map(x => { const k = gotOf(side).indexOf(x.i); return `<button type="button" class="le-m${k >= 0 ? " got" : ""}${s.sel && s.sel.side === side && s.sel.i === x.i ? " sel" : ""}${s.flash && s.flash[side] === x.i ? " bad" : ""}${x.sub ? " has-sub" : ""}" data-m="${side}:${x.i}" ${k >= 0 ? "disabled" : ""}>${k >= 0 ? `<span class="le-mk" aria-label="pasangan ${k + 1}">${k + 1}</span>` : ""}<span class="le-mt"><span>${esc(x.label)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span></button>`; }).join("");
+        const col = (arr, side) => arr.map(x => { const k = gotOf(side).indexOf(x.i); return `<button type="button" class="le-m${k >= 0 ? " got" : ""}${s.sel && s.sel.side === side && s.sel.i === x.i ? " sel" : ""}${s.flash && s.flash[side] === x.i ? " bad" : ""}${x.sub ? " has-sub" : ""}" data-m="${side}:${x.i}" ${k >= 0 ? "disabled" : ""}><span class="le-mi">${k >= 0 ? `<span class="le-mk" aria-label="pasangan ${k + 1}">${k + 1}</span>` : ""}<span class="le-mt"><span>${esc(x.label)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span></span></button>`; }).join("");
         body = `<p class="le-kind">${IC("link")}Cari pasangannya</p><h2 class="le-h le-mh">${gloss(s.q || "Pasangkan yang cocok")}</h2><p class="le-hint">${IC("info")}Ketuk satu di kiri, lalu pasangannya di kanan.</p>
           <div class="le-match"><div>${col(s.left, "L")}</div><div>${col(s.right, "R")}</div></div>`;
         ready = s.gotL.length === s.pairs.length;
       } else if (s.t === "order") {
-        const tile = (it, where) => `<button type="button" class="le-ev" data-ord="${where}:${it.id}" ${S.phase === "ask" ? "" : "disabled"}>${avatar(it, "leev")}<span class="le-evt"><span>${esc(it.title)}</span>${S.phase !== "ask" ? `<em>${esc(fmtWhen(it))}</em>` : ""}</span></button>`;
-        body = `<p class="le-kind">${IC("list-ordered")}Urutkan</p><h2 class="le-h">${esc(s.q || "Urutkan dari yang paling lama")}</h2>
+        const tile = (it, where) => `<button type="button" class="le-ev" data-ord="${where}:${it.id}" ${S.phase === "ask" ? "" : "disabled"}>${avatar(it, "leev")}<span class="le-evt"><span>${esc(it.title)}</span>${S.phase !== "ask" ? `<em>${esc(fmtWhen(it))}</em>` : it.hint ? `<em class="le-hintera">${IC("lightbulb")}${esc(it.hint)}</em>` : ""}</span></button>`;
+        body = `<p class="le-kind">${IC("list-ordered")}Urutkan</p><h2 class="le-h">${esc(s.q || "Urutkan dari yang paling lama")}</h2>${S.phase === "ask" && s.its.some(it => it.hint) ? `<p class="le-hint">${IC("lightbulb")}Kejadian yang belum dibahas diberi perkiraan zamannya.</p>` : ""}
           <ol class="le-seq${S.phase === "ok" ? " right" : S.phase === "bad" ? " wrong" : ""}">${s.seq.map((it, n) => `<li${S.phase === "bad" ? ` class="${[...s.its].sort((a, b) => a.t - b.t)[n] === it ? "pos-ok" : "pos-bad"}"` : ""}><span class="le-n">${n + 1}</span>${tile(it, "S")}</li>`).join("")}${s.seq.length < s.its.length ? `<li class="le-hole"><span class="le-n">${s.seq.length + 1}</span><span>Ketuk kejadian di bawah</span></li>` : ""}</ol>
           <div class="le-pool">${s.pool.map(it => tile(it, "P")).join("")}</div>`;
         ready = s.seq.length === s.its.length;

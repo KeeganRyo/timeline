@@ -101,6 +101,17 @@
     <rect x="34" y="8" width="10" height="10" rx="2" class="fm"/>${T(50, 17, "pokok", { a: "start" })}<rect x="96" y="8" width="10" height="10" rx="2" class="fa"/>${T(112, 17, "bunga", { a: "start" })}`,
     a: [...BH.flatMap((h, n) => [K("b" + n, "transform", [[.04 + n * .075, "scaleY(0)"], [.12 + n * .075, "scaleY(1)"]])]), ...pop("sp", .7, .8)] };
 
+  S.r72 = { d: 6, cap: "Aturan 72: 72 dibagi persen bunga per tahun = kira-kira berapa tahun sampai uang jadi dua kali lipat.", svg: () => `
+    ${T(58, 50, "72", { c: "big", id: "e1" })}${T(98, 50, ":", { c: "big", id: "e2" })}${T(140, 50, "6", { c: "big", id: "e3" })}${T(178, 50, "=", { c: "big", id: "e4" })}${T(236, 50, "12", { c: "big", id: "e5" })}
+    ${T(58, 68, "angka tetap")}${T(140, 68, "% bunga")}${T(236, 68, "tahun", { id: "e6" })}
+    <path class="lm" d="M44 118H276"/>
+    <g data-a="dt"><circle cx="44" cy="118" r="4" class="fa"/></g>
+    ${coin(44, 103, 11)}${T(44, 142, "Rp10 jt")}
+    ${coin(276, 103, 11, { id: "c1" })}${coin(276, 80, 11, { id: "c2" })}${T(276, 142, "Rp20 jt", { id: "l2", c: "tb tu" })}${T(160, 142, "12 tahun kemudian", { id: "ly" })}`,
+    a: [...pop("e1", .02, .1), ...fadeIn("e2", .1, .15), ...pop("e3", .14, .22), ...fadeIn("e4", .22, .27), ...pop("e5", .27, .36), ...fadeIn("e6", .3, .36),
+      K("dt", "transform", [[.4, "translateX(0px)"], [.7, "translateX(232px)"]]), ...fadeIn("ly", .45, .6),
+      ...pop("c1", .7, .78), ...pop("c2", .76, .84), ...pop("l2", .8, .9)] };
+
   S.risiko = { d: 5, cap: "Imbal hasil lebih tinggi hampir selalu datang bersama naik-turun yang lebih liar.", svg: () => `
     <path class="lm" d="M28 18V126H240"/>
     <path data-a="la" class="ln lmuted" ${DR} d="M28 100C100 96 170 90 236 84"/>
@@ -600,7 +611,7 @@
     "Dua sisi harga": "duasisi", "Efek sesudahnya": "riak",
     "Kenapa kertas bisa membeli nasi": "percaya", "Lebih praktis dari barter": "barter", "Saat kepercayaan hilang": "lari",
     "Inflasi": "inflasi", "Uang bertambah, barang tetap": "cetak", "Rupiah 1965": "nol", "Penabung vs peminjam": "penabung", "Penjaga rupiah": "rem",
-    "Sekarang atau nanti": "tunggu", "Bunga berbunga": "bunga", "Dua bayaran": "risiko", "Kalau terlalu bagus": "ponzi", "Terra-LUNA": "bubble",
+    "Sekarang atau nanti": "tunggu", "Bunga berbunga": "bunga", "Aturan 72": "r72", "Dua bayaran": "risiko", "Kalau terlalu bagus": "ponzi", "Terra-LUNA": "bubble",
     "Rem ekonomi": "rem", "Obat pahit Volcker": "obat", "2022: terasa sampai Jakarta": "modal",
     "Rumah dengan uang muka": "kaca", "Sisi sebaliknya": "kaca", "Pintar pun tidak kebal": "ltcm",
     "Uangmu tidak diam di brankas": "bank", "Rush BCA 1998": "rush", "Penjaga baru": "jamin",
