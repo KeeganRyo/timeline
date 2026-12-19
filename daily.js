@@ -169,8 +169,9 @@ window.DAILY = [
     const chips = d.ideas.map(n => IDL.find(x => x.n === n)).filter(Boolean)
       .map(x => `<a class="idechip dl-idea" href="#belajar" data-didea="${x.id}">${IC(x.icon)}Idea ${x.n} · ${esc(x.title)}</a>`).join("");
     root.querySelector("#dlbody").innerHTML = `
-      <article class="dl-card" aria-labelledby="dl-t">
+      <article class="dl-card${open ? " open" : ""}${d.photo ? " has-ph" : ""}" aria-labelledby="dl-t">
         ${d.photo ? `<figure class="dl-ph"><img src="${esc(d.photo.src)}" alt="${esc(d.photo.alt)}" loading="lazy"><figcaption>Foto: <a href="${esc(d.photo.page)}" target="_blank" rel="noopener noreferrer">${esc(d.photo.artist)}</a>, ${esc(d.photo.license)}, Wikimedia Commons, dipotong</figcaption></figure>` : ""}
+        <div class="dl-body">
         <p class="dl-meta"><span>${IC("newspaper")}${esc(fmt(d.date))}</span><span>${IC("clock")}${d.min} menit</span>${dn[d.id] ? `<span class="dl-read">${IC("circle-check")}Sudah dibaca</span>` : ""}</p>
         <h3 id="dl-t">${esc(d.title)}</h3>
         <p class="dl-lead">${esc(d.lead)}</p>
@@ -199,16 +200,20 @@ window.DAILY = [
           <p class="dl-src">${IC("badge-check")}<span>Sumber: ${d.src.map(([lab, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(host(u))}">${esc(lab)}</a>`).join(" · ")}</span></p>
           <p class="dl-demo">${IC("sparkles")}<span>Demo. Berita ini ditulis dan dicek manual dari sumber di atas. Nanti drafnya dibantu AI setiap pagi, lalu dicek manusia sebelum tayang.</span></p>
         </footer>
+        </div>
       </article>`;
     root.querySelectorAll("[data-dday]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.dday === cur)));
+    const nRead = D.filter(x => dn[x.id]).length;
+    root.querySelector("#dlcount").textContent = `${nRead} dari ${D.length} sudah dibaca`;
     if (window.SCENE) window.SCENE.mount(root);
   };
 
   root.innerHTML = `<div class="wrap">
       <div class="dhead">
         <h2 class="sec" id="dl-h"><span class="sic"><i data-ic="newspaper"></i></span>Today's Read</h2>
-        <p class="dsub">Satu berita, dua menit, dibedah pakai tujuh ide.</p>
+        <p class="dsub" id="dlcount"></p>
       </div>
+      <p class="intro">Satu berita ekonomi, dibaca sekitar dua menit, lalu dibedah pakai tujuh ide yang sama: apa yang terjadi, siapa yang kena, dan apa sesudahnya.</p>
       <div class="dl-days" role="group" aria-label="Pilih berita">${D.map((d, i) => `<button type="button" class="chip" data-dday="${i}" aria-pressed="${i === cur}">${i ? esc(fmt(d.date)) : "Terbaru"}<span>${esc(d.title.length > 34 ? d.title.slice(0, 32) + "…" : d.title)}</span></button>`).join("")}</div>
       <div id="dlbody"></div>
     </div>`;

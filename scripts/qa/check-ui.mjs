@@ -133,6 +133,7 @@ for (const m of MODES) {
     return { gap: Math.round(r.width - pad - used) };
   });
   if (bar && bar.gap > 8) add(`bar tab menyisakan ruang kosong ${bar.gap}px`, "bar tab");
+  const rhythm = [];
   for (const pane of PANES) { await p.evaluate(h => { location.hash = h; }, pane); await p.waitForTimeout(450); await check(`halaman #${pane}`);
     const mis = await p.evaluate(id => {
       const cur = document.querySelector("#subnav a[aria-current]"), el = document.getElementById(id);
@@ -140,7 +141,36 @@ for (const m of MODES) {
       const h = el.querySelector("h2.sec"); const ht = h ? h.textContent.trim() : "";
       return h && ht !== cur.textContent.trim() ? `label menu "${cur.textContent.trim()}" beda dengan judul halaman "${ht}"` : "";
     }, pane);
-    if (mis) add(mis, `halaman #${pane}`); }
+    if (mis) add(mis, `halaman #${pane}`);
+    // irama jarak: catat jarak bar sub-menu ke isi pertama, dan isi terakhir ke kotak Tentang
+    const gap = await p.evaluate(id => {
+      const el = document.getElementById(id), sub = document.getElementById("subnav"), ab = document.querySelector(".fabout");
+      if (!el || el.hidden || !sub || !sub.offsetParent || document.querySelector("#subnav a[aria-current]")?.getAttribute("href") !== "#" + id) return null;
+      const wrap = el.querySelector(":scope > .wrap") || el; const first = [...wrap.children].find(c => c.offsetParent);
+      if (!first) return null;
+      document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 0); // bar sub-menu menempel, jadi ukur dari posisi paling atas
+      return { top: Math.round(first.getBoundingClientRect().top - sub.getBoundingClientRect().bottom), end: ab && ab.offsetParent ? Math.round(ab.getBoundingClientRect().top - wrap.getBoundingClientRect().bottom) : null };
+    }, pane);
+    if (gap) rhythm.push([pane, gap]); }
+  // semua halaman harus punya jarak atas dan bawah yang sama (selisih maksimal 2px dari yang paling umum)
+  const modeOf = xs => { const c = new Map(); xs.forEach(x => c.set(x, (c.get(x) || 0) + 1)); return [...c].sort((x, y) => y[1] - x[1])[0]?.[0]; };
+  for (const k of ["top", "end"]) {
+    const m0 = modeOf(rhythm.map(([, g]) => g[k]).filter(v => v != null));
+    for (const [pane, g] of rhythm) if (g[k] != null && Math.abs(g[k] - m0) > 2) add(`jarak ${k === "top" ? "atas" : "ke kotak Tentang"} ${g[k]}px, halaman lain ${m0}px`, `halaman #${pane}`);
+  }
+  // Beranda: jarak antar-section harus sama
+  await fresh("beranda");
+  const hg = await p.evaluate(() => {
+    const ids = ["top", "harian", "ide", "rencana"].map(i => document.getElementById(i)).filter(e => e && !e.hidden && e.offsetParent);
+    const box = e => (e.querySelector(":scope > .wrap") || e).getBoundingClientRect();
+    const out = []; for (let i = 1; i < ids.length; i++) out.push([ids[i].id, Math.round(box(ids[i]).top - box(ids[i - 1]).bottom)]);
+    const ab = document.querySelector(".fabout"); if (ab && ids.length) out.push(["tentang", Math.round(ab.getBoundingClientRect().top - box(ids[ids.length - 1]).bottom)]);
+    return out;
+  });
+  const between = hg.filter(([k]) => k !== "tentang").map(([, v]) => v);
+  for (const [id, v] of hg) if (id !== "tentang" && Math.abs(v - Math.max(...between)) > 2) add(`jarak sebelum #${id} ${v}px, section lain ${Math.max(...between)}px`, "Beranda");
+  const endH = hg.find(([k]) => k === "tentang"), endO = modeOf(rhythm.map(([, g]) => g.end).filter(v => v != null));
+  if (endH && endO != null && Math.abs(endH[1] - endO) > 2) add(`jarak ke kotak Tentang ${endH[1]}px, halaman lain ${endO}px`, "Beranda");
 
   // tutor: isi pengaturan lalu lihat rencana
   // sambutan pertama kali: dari kartu tutor di beranda, tiga pertanyaan, lalu rencana siap
