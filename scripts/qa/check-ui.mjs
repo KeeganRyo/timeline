@@ -84,6 +84,15 @@ function detect() {
       if (ix > 2 && iy > 2) { out.push(`elemen melayang ${name(a)} menumpuk ${name(n)} tanpa z-index`); break; }
     }
   }
+  // tombol berbentuk pil: isi harus di tengah (jarak kiri dan kanan seimbang), kecuali tombol dengan bulatan panah .arr
+  for (const el of document.querySelectorAll("a,button")) {
+    if (hidden(el) || el.querySelector(".arr")) continue;
+    const r = el.getBoundingClientRect(); if (r.height < 28 || r.width < r.height + 12 || r.width > innerWidth * .9) continue;
+    const c = getComputedStyle(el); if ((parseFloat(c.borderTopLeftRadius) || 0) < r.height / 2 - 1 || !surf(el)) continue;
+    const rg = document.createRange(); rg.selectNodeContents(el); const cr = rg.getBoundingClientRect(); if (!cr.width) continue;
+    const L = cr.left - r.left, R = r.right - cr.right;
+    if (Math.abs(L - R) > 8 && Math.min(L, R) < 12) out.push(`isi tombol ${name(el)} tidak seimbang (kiri ${Math.round(L)}px, kanan ${Math.round(R)}px)`);
+  }
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`halaman melebar ${document.documentElement.scrollWidth}px > ${innerWidth}px`);
   return out;
 }

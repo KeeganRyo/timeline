@@ -631,7 +631,8 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.03em}
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;font:500 15px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .pill.flame{min-height:38px;padding:0 18px;font-size:14px;background:var(--flame);color:#000}
 .pill.flame:hover{background:var(--flame2)}
-.pill.light{background:#fff;color:#000;padding-right:5px}
+.pill.light{background:#fff;color:#000}
+.pill.light:has(>.arr){padding-right:5px} /* ruang sempit kanan hanya untuk bulatan panah */
 .pill.light .arr{width:38px;height:38px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;transition:transform .2s}
 .pill.light:hover .arr{transform:rotate(45deg)}
 .pill.ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.3)}
