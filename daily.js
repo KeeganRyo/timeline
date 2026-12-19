@@ -6,6 +6,7 @@
 window.DAILY = [
   {
     id: "d20261216-birate", date: "2026-12-16", min: 2,
+    photo: { src: "images/daily-bi-rate.jpg", alt: "Gedung Bank Indonesia di Jalan M.H. Thamrin, Jakarta", artist: "Medelam", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Gedung_Bank_Indonesia_di_Jakarta_(2026)_01.jpg" },
     title: "BI menaikkan suku bunga acuan jadi 6,25%",
     lead: "Bunga kredit dan tabungan bisa ikut naik dalam beberapa bulan ke depan.",
     ideas: [3, 6],
@@ -49,6 +50,7 @@ window.DAILY = [
   },
   {
     id: "d20261216-qris", date: "2026-12-16", min: 2,
+    photo: { src: "images/daily-qris.jpg", alt: "Gerobak makanan dengan kode QRIS di jendelanya", artist: "VulcanSphere", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Food_cart_with_QRIS_on_window.jpg" },
     title: "QRIS mulai bisa dipakai untuk bayar di Hong Kong",
     lead: "Bayar pakai aplikasi di luar negeri, tanpa harus menukar uang tunai dulu.",
     ideas: [6, 2],
@@ -84,6 +86,7 @@ window.DAILY = [
   },
   {
     id: "d20261201-inflasi", date: "2026-12-01", min: 2,
+    photo: { src: "images/daily-sambal.jpg", alt: "Sambal dan lauk dijual di lapak pasar", artist: "Goosmurf", license: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Sambal_on_Indonesian_Market.jpeg" },
     title: "Inflasi November 3,01%, tapi bulan ini harga sedikit turun",
     lead: "Dua angka, dua pertanyaan: dibanding tahun lalu, dan dibanding bulan lalu.",
     ideas: [2, 1],
@@ -143,7 +146,8 @@ window.DAILY = [
 
   const evBtn = (title, lab) => {
     const it = evByTitle.get(title); if (!it) return "";
-    return `<button type="button" class="dl-ev" data-goto="${esc(it.id)}"><span>${esc(lab)}</span><b>${esc(it.title)}</b><em>${esc(String(it.date.y))}</em>${IC("arrow-right")}</button>`;
+    const ph = it.photo ? `<img class="dl-evph" src="${esc(it.photo.src)}" alt="" loading="lazy">` : "";
+    return `<button type="button" class="dl-ev${ph ? " ph" : ""}" data-goto="${esc(it.id)}">${ph}<span>${esc(lab)}</span><b>${esc(it.title)}</b><em>${esc(String(it.date.y))}</em>${IC("arrow-right")}</button>`;
   };
   const sceneHtml = k => (window.SCENE && k ? window.SCENE.html(k) : "");
   const who = (list, cls, lab, ic) => `<div class="dl-wcol ${cls}"><p class="dl-wh">${IC(ic)}${lab}</p><ul>${list.map(([i, b, t]) =>
@@ -166,6 +170,7 @@ window.DAILY = [
       .map(x => `<a class="idechip dl-idea" href="#belajar" data-didea="${x.id}">${IC(x.icon)}Idea ${x.n} · ${esc(x.title)}</a>`).join("");
     root.querySelector("#dlbody").innerHTML = `
       <article class="dl-card" aria-labelledby="dl-t">
+        ${d.photo ? `<figure class="dl-ph"><img src="${esc(d.photo.src)}" alt="${esc(d.photo.alt)}" loading="lazy"><figcaption>Foto: <a href="${esc(d.photo.page)}" target="_blank" rel="noopener noreferrer">${esc(d.photo.artist)}</a>, ${esc(d.photo.license)}, Wikimedia Commons, dipotong</figcaption></figure>` : ""}
         <p class="dl-meta"><span>${IC("newspaper")}${esc(fmt(d.date))}</span><span>${IC("clock")}${d.min} menit</span>${dn[d.id] ? `<span class="dl-read">${IC("circle-check")}Sudah dibaca</span>` : ""}</p>
         <h3 id="dl-t">${esc(d.title)}</h3>
         <p class="dl-lead">${esc(d.lead)}</p>
