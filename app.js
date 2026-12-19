@@ -292,7 +292,7 @@
   // ---- kerangka app: 4 tab utama. Learn adalah jalur utama (tujuh ide), History berisi kejadian,
   // Explore mengumpulkan materi lanjutan, alat hitung, dan tokoh dalam satu halaman pembuka.
   const TABS = [
-    { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["ide"], ["rencana"]] },
+    { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["harian"], ["ide"], ["rencana"]] },
     { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["kuis", "Quiz"], ["main", "Games"]] },
     { id: "sejarah", label: "History", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["rima", "History Rhymes"], ["koleksi", "Collections"], ["peta", "Map"]] },
     { id: "jelajah", label: "Explore", ic: "compass", panes: [["jelajah", "Explore"],
