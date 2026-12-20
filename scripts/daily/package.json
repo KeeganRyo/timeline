@@ -1,0 +1,9 @@
+{
+  "name": "rhyme-daily-draft",
+  "private": true,
+  "type": "module",
+  "description": "Draf harian Today's Read dengan Claude API, untuk dicek manusia lewat pull request.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.23.0"
+  }
+}

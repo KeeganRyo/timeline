@@ -1,0 +1,65 @@
+name: Draf Today's Read
+
+# Tiap pagi Claude menyiapkan satu draf berita untuk Today's Read, lalu membukanya sebagai pull request.
+# Tidak ada yang tayang otomatis: draf baru muncul di app setelah pull request dicek dan di-merge.
+# Butuh secret ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions). Tanpa secret, workflow ini dilewati.
+on:
+  schedule:
+    - cron: "13 22 * * *" # 05.13 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - name: Lewati kalau belum ada kunci API
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::Secret ANTHROPIC_API_KEY belum diisi, draf harian dilewati."
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          node-version: 20
+      - name: Pasang SDK Claude
+        if: env.HAS_KEY == 'true'
+        run: npm ci --prefix scripts/daily --no-audit --no-fund
+      - name: Buat draf
+        if: env.HAS_KEY == 'true'
+        run: node scripts/daily/draft.mjs --report "$RUNNER_TEMP/pr.md"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Cek data
+        if: env.HAS_KEY == 'true'
+        run: node scripts/qa/check-data.mjs
+      - name: Buka pull request
+        if: env.HAS_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet -- daily.js; then echo "Tidak ada draf baru"; exit 0; fi
+          DAY=$(TZ=Asia/Jakarta date +%F)
+          BRANCH="daily/$DAY-${{ github.run_id }}"
+          TITLE="Today's Read $DAY: $(head -1 "$RUNNER_TEMP/pr.md" | sed 's/^## //')"
+          git config user.name "daily-draft"
+          git config user.email "daily-draft@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add daily.js
+          git commit -m "$TITLE" -m "Draf otomatis, belum dicek manusia."
+          git push origin "$BRANCH"
+          if ! gh api "repos/${{ github.repository }}/pulls" -f title="$TITLE" -f head="$BRANCH" -f base="$BASE" -F body=@"$RUNNER_TEMP/pr.md" --jq .html_url; then
+            echo "::warning::Pull request tidak bisa dibuat otomatis. Aktifkan 'Allow GitHub Actions to create and approve pull requests' di Settings → Actions → General, atau buka manual dari branch $BRANCH."
+            exit 1
+          fi

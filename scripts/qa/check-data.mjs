@@ -5,6 +5,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { loadApp, appContext, checkEntry } from "../daily/lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = f => readFileSync(join(ROOT, f), "utf8");
@@ -149,6 +150,20 @@ for (const [k, v] of Object.entries(W.IMAGES || {})) {
   const listed = new Set(Object.values(own).map(f => decodeURIComponent(f).split("/").pop()));
   const stale = files.filter(f => !listed.has(f) && !own[fslug(f.replace(/\.[^.]+$/, ""))]);
   if (stale.length) err("images", `images/own/index.js belum memuat ${stale.join(", ")}: jalankan node scripts/build_own_images.mjs`);
+}
+
+// ---- Today's Read (daily.js): ikon, adegan, kejadian Timeline, sumber, dan isi kuis harus valid
+{
+  const A = loadApp();
+  for (const e of A.errors) err("daily", `gagal memuat: ${e}`);
+  const DC = appContext(A.W), D = A.W.DAILY || [];
+  if (!D.length) err("daily", "window.DAILY kosong atau tidak termuat");
+  const ids = new Set();
+  for (const d of D) {
+    if (ids.has(d.id)) err("daily", `id dobel: ${d.id}`); ids.add(d.id);
+    for (const m of checkEntry(d, DC)) err("daily", m);
+    if (d.photo && !existsSync(join(ROOT, d.photo.src))) err("daily", `${d.id}: foto hilang ${d.photo.src}`);
+  }
 }
 
 // ---- cache & service worker
