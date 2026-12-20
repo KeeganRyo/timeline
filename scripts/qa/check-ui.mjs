@@ -151,15 +151,26 @@ for (const m of MODES) {
       return h && ht !== cur.textContent.trim() ? `label menu "${cur.textContent.trim()}" beda dengan judul halaman "${ht}"` : "";
     }, pane);
     if (mis) add(mis, `halaman #${pane}`);
+    // pola judul yang sama di semua halaman: judul, (penghitung bergaya .dsub), lalu satu paragraf pengantar
+    const head = await p.evaluate(id => {
+      const el = document.getElementById(id); if (!el || el.hidden || ["beranda", "top", "rencana"].includes(id)) return ""; // rencana: kartu tutor + streak, bukan halaman berjudul
+      const h = el.querySelector("h2.sec"); if (!h) return "halaman tanpa judul h2.sec";
+      if (!el.querySelector(".intro")) return "halaman tanpa paragraf pengantar (.intro)";
+      const c = h.closest(".dhead")?.querySelector(":scope > :not(h2):not(.dsub):not(.btn)");
+      return c ? `penghitung di samping judul pakai .${c.className || c.tagName}, seharusnya .dsub` : "";
+    }, pane);
+    if (head) add(head, `halaman #${pane}`);
     // irama jarak: catat jarak bar sub-menu ke isi pertama, dan isi terakhir ke kotak Tentang
     const gap = await p.evaluate(id => {
       const el = document.getElementById(id), sub = document.getElementById("subnav"), ab = document.querySelector(".fabout");
       if (!el || el.hidden || !sub || !sub.offsetParent || document.querySelector("#subnav a[aria-current]")?.getAttribute("href") !== "#" + id) return null;
       const wrap = el.querySelector(":scope > .wrap") || el; const first = [...wrap.children].find(c => c.offsetParent);
       if (!first) return null;
+      const shift = Math.round(scrollY); // kunjungan pertama harus mulai dari paling atas (tanpa lompatan anchor bawaan browser)
       document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 0); // bar sub-menu menempel, jadi ukur dari posisi paling atas
-      return { top: Math.round(first.getBoundingClientRect().top - sub.getBoundingClientRect().bottom), end: ab && ab.offsetParent ? Math.round(ab.getBoundingClientRect().top - wrap.getBoundingClientRect().bottom) : null };
+      return { shift, top: Math.round(first.getBoundingClientRect().top - sub.getBoundingClientRect().bottom), end: ab && ab.offsetParent ? Math.round(ab.getBoundingClientRect().top - wrap.getBoundingClientRect().bottom) : null };
     }, pane);
+    if (gap && gap.shift > 2) add(`halaman terbuka sudah tergulir ${gap.shift}px, judulnya tertutup bar sub-menu`, `halaman #${pane}`);
     if (gap) rhythm.push([pane, gap]); }
   // semua halaman harus punya jarak atas dan bawah yang sama (selisih maksimal 2px dari yang paling umum)
   const modeOf = xs => { const c = new Map(); xs.forEach(x => c.set(x, (c.get(x) || 0) + 1)); return [...c].sort((x, y) => y[1] - x[1])[0]?.[0]; };

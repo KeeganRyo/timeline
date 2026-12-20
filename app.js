@@ -343,8 +343,12 @@
     const after = viewKey();
     if (opt.scroll !== false) {
       if (t.stack && pid !== t.panes[0][0]) document.getElementById(pid)?.scrollIntoView({ block: "start" });
-      else if (after !== before) scrollTo(0, scrollMem.get(after) || 0);
-      else scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
+      else {
+        const y = after !== before ? scrollMem.get(after) || 0 : 0;
+        if (after !== before) scrollTo(0, y); else scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
+        // lompatan anchor bawaan browser (#kamus dll.) datang sesudah ini; kembalikan ke posisi yang dimaksud
+        if (after !== before) requestAnimationFrame(() => { if (viewKey() === after && Math.abs(scrollY - y) > 1) scrollTo(0, y); });
+      }
     }
     dispatchEvent(new CustomEvent("tl:pane", { detail: curPane }));
     return true;

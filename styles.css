@@ -3043,3 +3043,17 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .le-chno{flex-wrap:wrap;row-gap:6px}
 .le-chno .le-rec{font-family:Inter,system-ui,sans-serif;white-space:nowrap;margin-left:2px}
 .le-chno .le-rec .ic{width:13px;height:13px}
+
+/* ---- header seragam: judul, penghitung, intro (audit v99) */
+.dhead{align-items:baseline}
+.dhead .dsub{margin:0 0 10px}
+@media (max-width:700px){.dhead{row-gap:0}}
+.otdh .otdt{margin:0;font-size:clamp(18px,1.8vw,21px);font-weight:700;letter-spacing:-.02em}
+.life-eras{margin-bottom:18px}
+/* kartu kutipan di ponsel: tombol "Kutipan lain" selebar isinya, tombol salin tetap di samping nama (hero dan kartu Quotes) */
+@media(max-width:560px){
+  .qhtop .qnext{width:auto;margin-left:0;min-height:40px}
+  .qfoot:has(>.qcopy){flex-direction:row;flex-wrap:nowrap;align-items:center}
+  .qfoot:has(>.qcopy) .qwho{min-width:0}
+  .qfoot>.qcopy{flex:none}
+}

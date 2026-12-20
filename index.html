@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=98">
+<link rel="stylesheet" href="styles.css?v=99">
 </head>
 <body>
 
@@ -93,12 +93,16 @@
   <div class="wrap tpgrid"><section class="swidget" id="swidget" aria-label="Streak"></section><div class="tplan" id="tplan"></div></div>
 </section>
 
-<section class="band qday" id="kutipan-hari-ini" aria-label="Today">
-  <div class="wrap tdgrid">
-    <figure class="qhero" id="qhero" aria-live="polite"></figure>
-    <div class="otd" id="hari-ini">
-      <div class="otdh"><h2 class="sec sm"><span class="sic"><i data-ic="calendar-days"></i></span>On This Day</h2><p class="dday" id="dday"></p></div>
-      <div id="today"></div>
+<section class="band qday" id="kutipan-hari-ini" aria-labelledby="otd-h">
+  <div class="wrap">
+    <h2 class="sec" id="otd-h"><span class="sic"><i data-ic="calendar-days"></i></span>On This Day</h2>
+    <p class="intro">Satu kutipan pilihan untuk hari ini, dan kejadian ekonomi yang pernah terjadi pada tanggal yang sama di tahun-tahun lain.</p>
+    <div class="tdgrid">
+      <figure class="qhero" id="qhero" aria-live="polite"></figure>
+      <div class="otd" id="hari-ini">
+        <div class="otdh"><h3 class="otdt">Pernah terjadi hari ini</h3><p class="dday" id="dday"></p></div>
+        <div id="today"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -119,8 +123,9 @@
     <div>
       <div class="dhead">
         <h2 class="sec" id="kamus-h"><span class="sic"><i data-ic="notebook-text"></i></span>Glossary</h2>
-        <span class="dday" id="gcount"></span>
+        <p class="dsub" id="gcount"></p>
       </div>
+      <p class="intro">Arti kata ekonomi dalam bahasa sehari-hari, lengkap dengan contohnya. Ketik di kotak cari atau pilih kategori.</p>
       <label class="gsearch"><span class="sr">Cari istilah</span><input id="gq" type="search" placeholder="Cari istilah, misalnya inflasi" autocomplete="off"></label>
       <div class="qchips gcat" id="gcat" role="group" aria-label="Kategori istilah"></div>
       <dl class="glist" id="glist"></dl>
@@ -360,10 +365,9 @@
 
 <section class="band life" id="rentang" aria-labelledby="life-h">
   <div class="wrap">
-    <div class="life-head">
-      <h2 class="sec" id="life-h"><span class="sic"><i data-ic="hourglass"></i></span>Lifespans</h2>
-      <div class="tabs" id="eras" role="tablist" aria-label="Pilih era"></div>
-    </div>
+    <h2 class="sec" id="life-h"><span class="sic"><i data-ic="hourglass"></i></span>Lifespans</h2>
+    <p class="intro">Siapa hidup sezaman dengan siapa? Garis hidup para tokoh dijajarkan dalam satu skala waktu, jadi kelihatan siapa yang bisa saling bertemu dan siapa yang hanya membaca karya pendahulunya.</p>
+    <div class="tabs life-eras" id="eras" role="tablist" aria-label="Pilih era"></div>
     <div class="readout" id="readout" aria-live="polite"></div>
     <div class="chart" id="chart" tabindex="0" aria-label="Grafik rentang hidup. Geser kursor atau pakai tombol panah untuk memilih tahun."></div>
     <p class="hint">Geser kursor di grafik untuk melihat siapa yang hidup di tahun itu. Klik nama tokoh untuk melompat ke kisahnya.</p>
@@ -425,7 +429,7 @@
   <div class="wrap">
     <div class="dhead">
       <h2 class="sec" id="guru-h"><span class="sic"><i data-ic="users"></i></span>Mentors</h2>
-      <span class="dday" id="lcount"></span>
+      <p class="dsub" id="lcount"></p>
     </div>
     <p class="intro">Siapa belajar dari siapa. Ilmu, cara berpikir, dan jaringan diwariskan seperti silsilah keluarga: dari ruang kelas Benjamin Graham, rumah kos Tjokroaminoto, sampai meja Soros. Nama bergaris bawah membuka profilnya.</p>
     <div class="lgrid" id="lineages"></div>
@@ -497,33 +501,33 @@
   </div>
 </footer>
 
-<script src="icons.js?v=98"></script>
-<script src="anim.js?v=98"></script>
-<script src="sound.js?v=98"></script>
-<script src="data.js?v=98"></script>
-<script src="learn.js?v=98"></script>
-<script src="learn2.js?v=98"></script>
-<script src="learn3.js?v=98"></script>
-<script src="ideas.js?v=98"></script>
-<script src="explain.js?v=98"></script>
-<script src="names.js?v=98"></script>
-<script src="quotes.js?v=98"></script>
-<script src="images/manifest.js?v=98"></script>
+<script src="icons.js?v=99"></script>
+<script src="anim.js?v=99"></script>
+<script src="sound.js?v=99"></script>
+<script src="data.js?v=99"></script>
+<script src="learn.js?v=99"></script>
+<script src="learn2.js?v=99"></script>
+<script src="learn3.js?v=99"></script>
+<script src="ideas.js?v=99"></script>
+<script src="explain.js?v=99"></script>
+<script src="names.js?v=99"></script>
+<script src="quotes.js?v=99"></script>
+<script src="images/manifest.js?v=99"></script>
 <script src="images/own/index.js"></script>
-<script src="notion-data.js?v=98"></script>
-<script src="series.js?v=98"></script>
-<script src="rhymes.js?v=98"></script>
-<script src="app.js?v=98"></script>
-<script src="daily.js?v=98"></script>
-<script src="games.js?v=98"></script>
-<script src="charts.js?v=98"></script>
-<script src="schools.js?v=98"></script>
-<script src="markets.js?v=98"></script>
-<script src="systems.js?v=98"></script>
-<script src="buyout.js?v=98"></script>
-<script src="savings.js?v=98"></script>
-<script src="loans.js?v=98"></script>
-<script src="tax.js?v=98"></script>
-<script src="sw-register.js?v=98"></script>
+<script src="notion-data.js?v=99"></script>
+<script src="series.js?v=99"></script>
+<script src="rhymes.js?v=99"></script>
+<script src="app.js?v=99"></script>
+<script src="daily.js?v=99"></script>
+<script src="games.js?v=99"></script>
+<script src="charts.js?v=99"></script>
+<script src="schools.js?v=99"></script>
+<script src="markets.js?v=99"></script>
+<script src="systems.js?v=99"></script>
+<script src="buyout.js?v=99"></script>
+<script src="savings.js?v=99"></script>
+<script src="loans.js?v=99"></script>
+<script src="tax.js?v=99"></script>
+<script src="sw-register.js?v=99"></script>
 </body>
 </html>
