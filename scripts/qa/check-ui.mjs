@@ -197,6 +197,13 @@ for (const m of MODES) {
     if (await p.$("[data-tpg]")) { await p.click("[data-tpg]"); await check("tutor: ubah rencana"); await p.click("[data-tp=save]"); await p.waitForTimeout(300); }
   }
 
+  // urutan tujuh ide harus 1 sampai 7 di menu bab Learn dan di peta Home, apa pun tujuan tutornya
+  for (const [hash, sel] of [["belajar", ".le-chnav b"], ["beranda", "#idegrid .iden"]]) {
+    await fresh(hash);
+    const nums = await p.$$eval(sel, els => els.map(e => (e.textContent.match(/(\d+)/) || [])[1]).filter(Boolean).map(Number));
+    if (nums.join() !== [...nums].sort((x, y) => x - y).join()) add(`urutan ide tidak berurutan: ${nums.join(", ")}`, `#${hash} (dengan profil tutor)`);
+  }
+
   // overlay: cari, simpanan, cerita
   for (const id of ["tbsearch", "tbsaved", "tbstory"]) {
     await fresh("linimasa"); const b = p.locator(`#${id}:visible`);

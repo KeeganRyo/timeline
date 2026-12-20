@@ -1530,7 +1530,7 @@
     })();
     const MINS = { 5: 10, 10: 20, 20: 40 };
     let GOAL = (L.prof && MINS[L.prof.mins]) || LE.goal || 20;
-    // tujuan belajar menentukan urutan tujuh ide; peta pembuka (i0) selalu pertama, "Beyond" selalu terakhir
+    // tujuan belajar: dua ide pertama di daftar ditandai Fokus; sisa urutan dipakai untuk mendahulukan unit lanjutan
     const GOALS = {
       invest: ["Investasi lebih cerdas", "trending-up", ["i3", "i4", "i2", "i1", "i6", "i5", "i7"]],
       money: ["Atur uang pribadi", "wallet", ["i3", "i2", "i4", "i5", "i1", "i6", "i7"]],
@@ -1558,14 +1558,18 @@
     const loose = LE.units.filter(u => !CH.some(c => c.units.includes(u.id))).map(u => u.id);
     if (loose.length || !CH.length) CH.push({ id: "bx", title: "More", icon: "book-open", after: [], desc: "", units: loose });
     const chOf = Object.fromEntries(CH.flatMap((c, i) => c.units.map(id => [id, i])));
-    // urutan bab yang disarankan untuk profil ini (indeks ke CH)
+    // Tujuh ide inti selalu berurutan 1 sampai 7: ide berikutnya memakai konsep ide sebelumnya
+    // (misalnya inflasi diajarkan di Ide 2 dan dipakai di Ide 3 sampai 7). Tujuan belajar menentukan
+    // ide mana yang ditandai Fokus dan unit lanjutan mana yang didahulukan setelah inti selesai.
+    const canonOrder = () => CH.map((c, i) => i);
     const recOrder = () => {
-      const base = CH.map((c, i) => i);
+      const base = canonOrder();
       if (!L.prof || !GOALS[L.prof.goal]) return base;
       const ids = ["i0", ...GOALS[L.prof.goal][2]];
       const ord = ids.map(id => CH.findIndex(c => c.id === id)).filter(i => i >= 0);
       return ord.concat(base.filter(i => !ord.includes(i)));
     };
+    const isFocus = id => !!(L.prof && GOALS[L.prof.goal] && GOALS[L.prof.goal][2].slice(0, 2).includes(id));
     const chLabel = c => (c.idea ? `Idea ${c.idea} · ${c.title}` : c.title);
     // semua titik di jalur, berurutan: pelajaran lalu ulangan unit
     const nodes = [];
@@ -1591,7 +1595,7 @@
       // lanjutkan unit lanjutan yang sedang dikerjakan, tapi hanya kalau masih ada pelajarannya; ulangan unit tidak menyalip inti
       if (last && !last.u.core && unitHead(last.ui) && unitHead(last.ui).kind === "lesson") return unitHead(last.ui);
       const RO = recOrder();
-      for (const ci of RO) { const ui = coreUi(ci); if (ui >= 0 && unitHead(ui)) return unitHead(ui); }
+      for (const ci of canonOrder()) { const ui = coreUi(ci); if (ui >= 0 && unitHead(ui)) return unitHead(ui); }
       if (last && chHead(last.ch)) return chHead(last.ch);
       for (const ci of RO) { const h = chHead(ci); if (h) return h; }
       return null;
@@ -1625,7 +1629,7 @@
         el.innerHTML = `<div class="tp-setup tp-intro">
           <p class="tp-k">${IC("compass")}Your Tutor</p>
           <h2 id="plan-h">Belum tahu mulai dari mana?</h2>
-          <p class="tp-sub">Jawab tiga pertanyaan singkat (30 detik). Tutor menyusun urutan tujuh ide dan rencana harian sesuai tujuanmu, lalu kamu langsung masuk pelajaran pertama.</p>
+          <p class="tp-sub">Jawab tiga pertanyaan singkat (30 detik). Tutor menandai ide yang paling penting untuk tujuanmu dan menyusun rencana harian, lalu kamu langsung masuk pelajaran pertama.</p>
           <div class="tp-act"><button type="button" class="pill flame" data-tp="ob">${IC("sparkles")}Atur tutorku</button><button type="button" class="pill outline" data-tp="lesson">${IC("play")}Langsung belajar</button></div>
         </div>`;
         return;
@@ -1636,7 +1640,7 @@
         el.innerHTML = `<div class="tp-setup">
           <p class="tp-k">${IC("compass")}Your Tutor</p>
           <h2 id="plan-h">${L.prof ? "Ubah rencana belajarmu" : "Atur tutor pribadimu"}</h2>
-          <p class="tp-sub">Tiga pertanyaan singkat. Jawabanmu menentukan urutan tujuh ide, target harian, dan rencana belajar setiap hari.</p>
+          <p class="tp-sub">Tiga pertanyaan singkat. Jawabanmu menentukan ide yang jadi fokus, target harian, dan rencana belajar setiap hari.</p>
           <fieldset><legend>1. Kamu belajar untuk apa?</legend><div class="tp-opts">${Object.entries(GOALS).map(([k, [lab, ic]]) => tpOpt("g", k, d.goal, lab, "", ic)).join("")}</div></fieldset>
           <fieldset><legend>2. Seberapa paham ekonomi sekarang?</legend><div class="tp-opts">${Object.entries(LEVELS).map(([k, lab]) => tpOpt("l", k, d.level, lab, k === "new" ? "mulai dari peta tujuh ide" : k === "some" ? "inti dulu, urut sesuai tujuanmu" : "unit lanjutan langsung terbuka", "")).join("")}</div></fieldset>
           <fieldset><legend>3. Berapa menit sehari?</legend><div class="tp-opts">${[[5, "santai"], [10, "rutin"], [20, "serius"]].map(([m, t]) => tpOpt("m", String(m), String(d.mins), `${m} menit`, `${t} · target ${MINS[m]} XP`, "clock")).join("")}</div></fieldset>
@@ -1770,7 +1774,7 @@
         const n = nextNode();
         body = `<p class="ob-k">${IC("calendar-check")}Rencanamu siap</p>
           <h2 id="ob-h">${esc(GOALS[ans.goal][0])}, ${ans.mins} menit sehari.</h2>
-          <p class="ob-sub">Mulai dari peta tujuh ide, lalu satu ide demi satu ide, diurutkan sesuai tujuanmu. Setiap hari beranda menampilkan satu rencana singkat: pelajaran berikutnya, review, dan tantangan harian.</p>
+          <p class="ob-sub">Mulai dari peta tujuh ide, lalu Ide 1 sampai 7 berurutan, karena tiap ide memakai ide sebelumnya. Ide yang paling penting untuk tujuanmu ditandai Fokus. Setiap hari beranda menampilkan satu rencana singkat: pelajaran berikutnya, review, dan tantangan harian.</p>
           ${n ? `<div class="ob-next">${IC(n.u.icon)}<span><em>Pelajaran pertamamu</em><b>${esc(n.title)}</b><small>${esc(chLabel(CH[n.ch]))} · sekitar 3 menit</small></span></div>` : ""}
           <div class="ob-act">${n ? `<button type="button" class="pill flame" data-ob="go">${IC("play")}Mulai pelajaran</button>` : ""}<button type="button" class="pill outline" data-ob="done">Nanti saja</button></div>`;
       }
@@ -1888,7 +1892,7 @@
         </div>`}
         <div class="le-box le-tutor">
           <div class="le-boxh">${IC(L.prof ? GOALS[L.prof.goal][1] : "compass")}<b>Your Tutor</b></div>
-          <p>${L.prof ? `Tujuan: <b>${esc(GOALS[L.prof.goal][0])}</b> · ${esc(LEVELS[L.prof.level] || "")} · ${L.prof.mins} menit sehari. Urutan tujuh ide di bawah disusun untuk tujuan ini.` : "Atur tujuan belajarmu supaya urutan tujuh ide dan target harian disesuaikan untukmu."}</p>
+          <p>${L.prof ? `Tujuan: <b>${esc(GOALS[L.prof.goal][0])}</b> · ${esc(LEVELS[L.prof.level] || "")} · ${L.prof.mins} menit sehari. Tujuh ide dipelajari berurutan karena saling menyambung. Dua yang paling penting untuk tujuanmu ditandai <b>Fokus</b>, dan materi lanjutannya didahulukan setelah inti selesai.` : "Atur tujuan belajarmu supaya ide yang paling penting untukmu ditandai dan target harian disesuaikan."}</p>
           <a class="pill light sm" href="#rencana">${IC("sliders-horizontal")}${L.prof ? "Lihat rencana hari ini" : "Atur tutor"}</a>
         </div>
 `;
@@ -1925,10 +1929,10 @@
           }).join("")}</ol>
         </section>`;
       };
-      const RO = recOrder();
+      const RO = canonOrder();
       const nav = CH.length > 1 ? `<nav class="le-chnav" aria-label="Bab">${RO.map(i => [CH[i], i]).map(([c, i]) => {
         const [d, t] = chDone(i), cf = coreFinished(i);
-        return `<a href="#bab-${c.id}" class="le-chip${d === t ? " fin" : ""}${nx && nx.ch === i ? " on" : ""}" data-ch="${c.id}">${IC(cf && c.idea ? "check" : c.icon)}<span><b>${c.idea ? `${c.idea}. ` : ""}${esc(c.title)}</b><em>${c.idea ? (cf ? "inti selesai" : `inti ${nodes.filter(n => n.ui === coreUi(i) && n.kind === "lesson" && L.done[n.id]).length}/3`) : `${d}/${t}`}</em></span></a>`;
+        return `<a href="#bab-${c.id}" class="le-chip${d === t ? " fin" : ""}${nx && nx.ch === i ? " on" : ""}" data-ch="${c.id}">${IC(cf && c.idea ? "check" : c.icon)}<span><b>${c.idea ? `${c.idea}. ` : ""}${esc(c.title)}</b><em>${c.idea ? (cf ? "inti selesai" : `inti ${nodes.filter(n => n.ui === coreUi(i) && n.kind === "lesson" && L.done[n.id]).length}/3`) : `${d}/${t}`}${isFocus(c.id) ? `<i class="le-foc">Fokus</i>` : ""}</em></span></a>`;
       }).join("")}</nav>` : "";
       $("#lpath").innerHTML = nav + RO.map(ci => [CH[ci], ci]).map(([c, ci]) => {
         const [d, t] = chDone(ci);
@@ -1941,7 +1945,7 @@
         const kicker = c.idea ? `Idea ${c.idea} of 7` : c.start ? "Start Here" : c.beyond ? "Beyond the Basics" : "Chapter";
         return `<section class="le-ch${c.idea ? " idea" : ""}" id="bab-${c.id}" aria-labelledby="lch-${c.id}">
           <header class="le-chead">
-            <p class="le-chno">${IC(c.icon)}${kicker} · ${d}/${t} pelajaran${L.prof && nx && nx.ch === ci ? `<span class="le-rec">${IC("compass")}Berikutnya untukmu</span>` : ""}</p>
+            <p class="le-chno">${IC(c.icon)}${kicker} · ${d}/${t} pelajaran${L.prof && nx && nx.ch === ci ? `<span class="le-rec">${IC("compass")}Berikutnya untukmu</span>` : isFocus(c.id) ? `<span class="le-rec foc">${IC("target")}Fokus tujuanmu</span>` : ""}</p>
             <h3 class="le-cht" id="lch-${c.id}" tabindex="-1">${esc(c.title)}${idea ? ` <span class="le-chid">${esc(idea.name)}</span>` : ""}</h3>
             ${c.desc ? `<p class="le-chd">${esc(c.desc)}</p>` : ""}
             ${idea ? `<p class="le-chq">${IC("circle-help")}<span>${esc(idea.ask)}</span></p>` : ""}
@@ -1973,7 +1977,7 @@
         const ls = nodes.filter(n => n.ui === ui && n.kind === "lesson"), dn = ls.filter(n => L.done[n.id]).length;
         const isNx = nx && nx.ch === ci && dn < ls.length;
         return `<li class="idec${dn === ls.length && ls.length ? " done" : dn ? " part" : ""}${isNx ? " nx" : ""}"><a href="#bab-${d.id}" data-idea="${d.id}">
-          <span class="idetop"><span class="ideic">${IC(d.icon)}</span><span class="iden">Idea ${d.n}</span></span>
+          <span class="idetop"><span class="ideic">${IC(d.icon)}</span><span class="iden">${isFocus(d.id) ? `<i class="le-foc">Fokus</i>` : ""}Idea ${d.n}</span></span>
           <b>${esc(d.title)}</b><em>${esc(d.name)}</em>
           <p>${esc(d.line)}</p>
           <span class="ideq">${IC("circle-help")}${esc(d.ask)}</span>
