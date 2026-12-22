@@ -2168,12 +2168,19 @@
       const unitIc = S.node ? S.node.u.icon : "brain";
       let body = "", ready = false;
       if (s.t === "card") {
+        // Satu kartu = dua halaman: (1) penjelasan singkat lalu ilustrasinya, (2) rinciannya (alur, daftar, contoh, intinya, asal nama).
+        // Pemula membaca idenya dulu, baru melihat gambarnya, dan tidak disodori semua tulisan sekaligus.
         const it = s.see ? evT(s.see) : null, used = new Set();
-        body = `<div class="le-khead"><span class="le-art" aria-hidden="true">${IC(artOf(s))}</span><div><p class="le-kind">${cardPos(s) || "Konsep baru"}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>
-          ${sceneCard(s)}<div class="le-card">${s.text.map(p => `<p>${rich(p, used)}</p>`).join("")}${blocksHtml(s, used)}
-          ${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${rich(s.ex, used)}</p></div>` : ""}${tipHtml(s, used)}</div>
-          ${(() => { if (S.kind !== "lesson") return ""; const t = s.nm !== undefined ? s.nm : (s.nm = findName(s.title, cardText(s), S.names)); if (!t) return ""; S.names.add(t); return nameBox([t], "le-nm"); })()}
-          ${it ? `<figure class="le-fig">${avatar(it, "lefig")}<figcaption><span>${esc(fmtWhen(it))}</span><b>${esc(it.title)}</b></figcaption></figure>` : ""}`;
+        const main = s.text.map(p => `<p>${rich(p, used)}</p>`).join("");
+        const more = `${blocksHtml(s, used)}${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${rich(s.ex, used)}</p></div>` : ""}${tipHtml(s, used)}`;
+        const nm = (() => { if (S.kind !== "lesson") return ""; const t = s.nm !== undefined ? s.nm : (s.nm = findName(s.title, cardText(s), S.names)); if (!t) return ""; S.names.add(t); return nameBox([t], "le-nm"); })();
+        const fig = it ? `<figure class="le-fig">${avatar(it, "lefig")}<figcaption><span>${esc(fmtWhen(it))}</span><b>${esc(it.title)}</b></figcaption></figure>` : "";
+        S.more = !!(more || nm || fig);
+        const pos = cardPos(s) || "Konsep baru";
+        const head = sub => `<div class="le-khead${sub ? " sub" : ""}"><span class="le-art" aria-hidden="true">${IC(artOf(s))}</span><div><p class="le-kind">${sub ? `${pos} · Rinciannya` : pos}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>`;
+        body = S.sub && S.more
+          ? `${head(true)}<div class="le-card">${more}</div>${nm}${fig}`
+          : `${head(false)}<div class="le-card le-main">${main}</div><div class="le-sc1">${sceneCard(s)}</div>`;
         ready = true;
       } else if (s.t === "pick" || s.t === "when") {
         body = `<p class="le-kind">${IC(s.t === "when" ? "calendar" : "circle-help")}${s.t === "when" ? "Kapan terjadi?" : "Pilih jawaban yang tepat"}</p><h2 class="le-h">${gloss(s.q)}</h2>
@@ -2245,9 +2252,10 @@
     };
     const next = () => {
       const s = S.queue[S.i];
+      if (s.t === "card" && S.more && !S.sub) { S.sub = 1; drawStep(); ov.querySelector(".le-stage")?.scrollTo(0, 0); ov.querySelector(".le-go")?.focus(); return; }
       if (s.t === "card") S.prog++;
       if (S.hearts <= 0) return finish(false);
-      S.i++; S.phase = "ask"; S.pick = null;
+      S.i++; S.phase = "ask"; S.pick = null; S.sub = 0; S.more = false;
       if (S.i >= S.queue.length) return finish(true);
       drawStep();
       ov.querySelector(".le-opt,.le-chip,.le-m:not([disabled]),.le-ev,.le-go:not([disabled])")?.focus();

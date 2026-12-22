@@ -3223,3 +3223,16 @@ html,body{background:var(--canvas)}
 .wzempty{display:flex;align-items:center;gap:14px;font-style:normal;list-style:none}
 .wzempty .wz{flex:none;width:72px}
 .svempty .wz{width:80px}
+
+/* ==== Kartu konsep dua halaman: penjelasan dulu, ilustrasi sesudahnya, rincian di halaman berikutnya ==== */
+.le-card.le-main{font-size:19px;line-height:1.6;letter-spacing:-.005em;margin:0 0 20px}
+.le-card.le-main>p{margin:0 0 12px}
+.le-card.le-main>p:last-child{margin-bottom:0}
+.le-sc1:empty{display:none}
+/* di kartu konsep, keterangan gambar cukup judul singkatnya; kalimat penjelasnya sudah ada di atas */
+.le-sc1 .sc-txt strong+span{display:none}
+.le-khead.sub .le-h{font-size:clamp(22px,5.6vw,26px)}
+.le-khead.sub .le-art{width:48px;height:48px;border-radius:15px}
+/* tombol gelap tetap ungu saat disentuh (di HP, hover menempel setelah ketuk) */
+:root[data-theme] .pill.dark:hover{background:color-mix(in srgb,var(--hero) 86%,#fff)}
+:root[data-theme] .pill.dark:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
