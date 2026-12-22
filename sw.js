@@ -1,7 +1,7 @@
 // Network first, so a new version shows as soon as it is online; the cache is only a fallback when offline.
-const CACHE = "timeline-v104";
-const SHELL = ["./", "index.html", "styles.css?v=105", "app.js?v=105", "daily.js?v=105",
-  "games.js?v=105", "icons.js?v=105", "anim.js?v=105", "sound.js?v=105", "learn.js?v=105", "learn2.js?v=105", "learn3.js?v=105", "ideas.js?v=105", "data.js?v=105", "explain.js?v=105", "names.js?v=105", "quotes.js?v=105", "images/manifest.js?v=105", "images/own/index.js", "notion-data.js?v=105", "series.js?v=105", "charts.js?v=105", "schools.js?v=105", "markets.js?v=105", "systems.js?v=105", "buyout.js?v=105", "savings.js?v=105", "loans.js?v=105", "tax.js?v=105", "rhymes.js?v=105", "sw-register.js?v=105", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.svg", "icons/wizi-hi.svg", "icons/wizi-yay.svg", "icons/wizi-hmm.svg", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+const CACHE = "timeline-v105";
+const SHELL = ["./", "index.html", "styles.css?v=106", "app.js?v=106", "daily.js?v=106",
+  "games.js?v=106", "icons.js?v=106", "anim.js?v=106", "sound.js?v=106", "learn.js?v=106", "learn2.js?v=106", "learn3.js?v=106", "ideas.js?v=106", "data.js?v=106", "explain.js?v=106", "names.js?v=106", "quotes.js?v=106", "images/manifest.js?v=106", "images/own/index.js", "notion-data.js?v=106", "series.js?v=106", "charts.js?v=106", "schools.js?v=106", "markets.js?v=106", "systems.js?v=106", "buyout.js?v=106", "savings.js?v=106", "loans.js?v=106", "tax.js?v=106", "rhymes.js?v=106", "sw-register.js?v=106", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.svg", "icons/wizi-hi.svg", "icons/wizi-yay.svg", "icons/wizi-hmm.svg", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 // hanya file milik situs ini dan font Google yang disimpan untuk offline
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 

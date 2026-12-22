@@ -443,7 +443,7 @@
     if (el) el.innerHTML = t.groups.map(([g, sub, ps]) => `<section class="hubgrp" aria-label="${esc(g)}">
         <h3 class="hubh">${esc(g)}<span>${esc(sub)}</span></h3>
         <ul class="hubcards">${ps.map(p => { const [ic, line, n] = HUB[p] || ["compass", "", 0]; const d = IDL.find(x => x.n === n);
-          return `<li><a class="hubc" href="#${p}"><span class="hubic">${IC(ic)}</span><span class="hubt"><b>${esc(lab[p])}</b><span>${esc(line)}</span>${d ? `<em class="idechip">${IC(d.icon)}Idea ${d.n} · ${esc(d.title)}</em>` : ""}</span>${IC("arrow-right")}</a></li>`; }).join("")}</ul>
+          return `<li><a class="hubc" href="#${p}"><span class="hubic">${IC(ic)}</span><span class="hubt"><b>${esc(lab[p])}</b><span>${esc(line)}</span>${d ? `<em class="idechip ia${d.n}">${IC(d.icon)}Idea ${d.n} · ${esc(d.title)}</em>` : ""}</span>${IC("arrow-right")}</a></li>`; }).join("")}</ul>
       </section>`).join("");
   }
 
@@ -813,7 +813,7 @@
     io.disconnect();
     if (!shown.length) {
       tl.classList.remove("live");
-      tl.innerHTML = `<li class="none">Tidak ada kejadian yang cocok dengan filter ini. Coba kata kunci lain atau pilih "Semua".</li>`;
+      tl.innerHTML = `<li class="none wzempty"><img class="wz" src="icons/wizi-hmm.svg" alt="" width="72" height="72"><span>Tidak ada kejadian yang cocok dengan filter ini. Coba kata kunci lain atau pilih "Semua".</span></li>`;
       state.active = null; renderPanel(null);
       return;
     }
@@ -1281,7 +1281,7 @@
           <button type="button" class="iact" data-share="${it.id}">${IC("share-2")}<span>Bagikan</span></button>
         </div>
       </li>`).join("")}</ul>`
-      : `<div class="svempty">${IC("star")}<p><b>Belum ada yang disimpan.</b> Buka kejadian di Timeline, lalu ketuk <b>Simpan</b> atau <b>Catatan</b>. Semuanya muncul di sini.</p><a class="pill sm dark" href="#linimasa">Buka Timeline</a></div>`;
+      : `<div class="svempty"><img class="wz" src="icons/wizi-hi.svg" alt="" width="80" height="80"><p><b>Belum ada yang disimpan.</b> Buka kejadian di Timeline, lalu ketuk <b>Simpan</b> atau <b>Catatan</b>. Semuanya muncul di sini.</p><a class="pill sm dark" href="#linimasa">Buka Timeline</a></div>`;
   }
   svList && svList.addEventListener("click", ev => { const g = ev.target.closest("[data-goto]"); if (g) jumpTo(g.dataset.goto); });
   $("#svexport")?.addEventListener("click", () => {
@@ -1932,7 +1932,7 @@
         <div class="le-box le-tutor">
           <div class="le-boxh">${IC(L.prof ? GOALS[L.prof.goal][1] : "compass")}<b>Your Tutor</b></div>
           <p>${L.prof ? `Tujuan: <b>${esc(GOALS[L.prof.goal][0])}</b> · ${esc(LEVELS[L.prof.level] || "")} · ${L.prof.mins} menit sehari. Tujuh ide dipelajari berurutan karena saling menyambung. Dua yang paling penting untuk tujuanmu ditandai <b>Fokus</b>, dan materi lanjutannya didahulukan setelah inti selesai.` : "Atur tujuan belajarmu supaya ide yang paling penting untukmu ditandai dan target harian disesuaikan."}</p>
-          <a class="pill light sm" href="#rencana">${IC("sliders-horizontal")}${L.prof ? "Lihat rencana hari ini" : "Atur tutor"}</a>
+          <a class="pill light sm" href="#rencana"${L.prof ? "" : ' data-le="ob"'}>${IC("sliders-horizontal")}${L.prof ? "Lihat rencana hari ini" : "Atur tutor"}</a>
         </div>
 `;
     };
@@ -1982,7 +1982,7 @@
         const deepD = deep.reduce((a, ui) => a + nodes.filter(n => n.ui === ui && L.done[n.id]).length, 0);
         const openDeep = c.beyond || !core.length || cf || deepD > 0 || (nx && deep.includes(nx.ui)) || deep.some(ui => nodes.some(n => n.ui === ui && n.id === sel));
         const kicker = c.idea ? `Idea ${c.idea} of 7` : c.start ? "Start Here" : c.beyond ? "Beyond the Basics" : "Chapter";
-        return `<section class="le-ch${c.idea ? " idea" : ""}" id="bab-${c.id}" aria-labelledby="lch-${c.id}">
+        return `<section class="le-ch${c.idea ? ` idea ia${c.idea}` : ""}" id="bab-${c.id}" aria-labelledby="lch-${c.id}">
           <header class="le-chead">
             <p class="le-chno">${IC(c.icon)}${kicker} · ${d}/${t} pelajaran${L.prof && nx && nx.ch === ci ? `<span class="le-rec">${IC("compass")}Berikutnya untukmu</span>` : isFocus(c.id) ? `<span class="le-rec foc">${IC("target")}Fokus tujuanmu</span>` : ""}</p>
             <h3 class="le-cht" id="lch-${c.id}" tabindex="-1">${esc(c.title)}${idea ? ` <span class="le-chid">${esc(idea.name)}</span>` : ""}</h3>
@@ -2015,16 +2015,16 @@
         const ci = CH.findIndex(c => c.id === d.id), ui = coreUi(ci);
         const ls = nodes.filter(n => n.ui === ui && n.kind === "lesson"), dn = ls.filter(n => L.done[n.id]).length;
         const isNx = nx && nx.ch === ci && dn < ls.length;
-        return `<li class="idec${dn === ls.length && ls.length ? " done" : dn ? " part" : ""}${isNx ? " nx" : ""}"><a href="#bab-${d.id}" data-idea="${d.id}">
+        return `<li class="idec ia${d.n}${dn === ls.length && ls.length ? " done" : dn ? " part" : ""}${isNx ? " nx" : ""}"><a href="#bab-${d.id}" data-idea="${d.id}">
           <span class="idetop"><span class="ideic">${IC(d.icon)}</span><span class="iden">${isFocus(d.id) ? `<i class="le-foc">Fokus</i>` : ""}Idea ${d.n}</span></span>
           <b>${esc(d.title)}</b><em>${esc(d.name)}</em>
           <p>${esc(d.line)}</p>
           <span class="ideq">${IC("circle-help")}${esc(d.ask)}</span>
-          <span class="idep"><span class="idedots" aria-hidden="true">${ls.map(n => `<i${L.done[n.id] ? ' class="on"' : ""}></i>`).join("")}</span><small>${dn === ls.length && ls.length ? "Inti selesai" : isNx ? "Berikutnya" : `${dn} dari ${ls.length} inti`}</small></span>
+          <span class="idep"><span class="idedots" aria-hidden="true">${ls.map(n => `<i${L.done[n.id] ? ' class="on"' : ""}></i>`).join("")}</span><small>${dn === ls.length && ls.length ? "Inti selesai" : isNx ? "Berikutnya" : `${dn}/${ls.length}`}</small></span>
         </a></li>`;
       }).join("");
       const lens = $("#idelens");
-      if (lens) lens.innerHTML = `<span class="sic">${IC("users")}</span><div><p class="idelk">Pertanyaan sakti</p><b>${esc(IDEAS.lens)}</b><p>${esc(IDEAS.lensNote || "")}</p></div>`;
+      if (lens) lens.innerHTML = `<img class="wz wz-lens" src="icons/wizi-hmm.svg" alt="" width="84" height="84"><div class="idebub"><p class="idelk">Pertanyaan sakti</p><b>${esc(IDEAS.lens)}</b><p>Tanyakan ini setiap membaca berita ekonomi. Jawabannya hampir selalu lebih dari satu kelompok.</p></div>`;
     };
     $("#idegrid")?.addEventListener("click", ev => {
       const a = ev.target.closest("[data-idea]"); if (!a) return;
@@ -2341,6 +2341,7 @@
       const a = ev.target.closest("[data-le]");
       if (a && a.dataset.le === "start") { const n = nodes.find(x => x.id === a.dataset.id); sel = null; return start(n.kind, n.id); }
       if (a && a.dataset.le === "practice") return start("practice");
+      if (a && a.dataset.le === "ob") { ev.preventDefault(); return openOb(); }
       const c = ev.target.closest("[data-ch]");
       if (c) { ev.preventDefault(); const t = document.getElementById("bab-" + c.dataset.ch); if (t) { t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); t.querySelector(".le-cht")?.focus({ preventScroll: true }); } return; }
       const b = ev.target.closest("[data-node]");
@@ -2522,7 +2523,7 @@
           <p class="reyb">${IC(p.icon)}Pattern ${cur + 1} of ${pats.length} · ${esc(span(p))}</p>
           <h3 id="rdet-h" tabindex="-1">${esc(p.title)}</h3>
           <p class="rline">${esc(p.line)}</p>
-          ${ideaOf(p.idea) ? `<p class="ridea"><a class="idechip" href="#bab-${ideaOf(p.idea).id}" data-ridea="${ideaOf(p.idea).id}">${IC(ideaOf(p.idea).icon)}Idea ${p.idea} · ${esc(ideaOf(p.idea).title)}</a><span>${esc(ideaOf(p.idea).line)}</span></p>` : ""}
+          ${ideaOf(p.idea) ? `<p class="ridea"><a class="idechip ia${p.idea}" href="#bab-${ideaOf(p.idea).id}" data-ridea="${ideaOf(p.idea).id}">${IC(ideaOf(p.idea).icon)}Idea ${p.idea} · ${esc(ideaOf(p.idea).title)}</a><span>${esc(ideaOf(p.idea).line)}</span></p>` : ""}
           <div class="ract"><button type="button" class="btn dark" data-rstory>${IC("play")}Putar sebagai cerita</button></div>
         </header>
         <section class="rsec"><h4>${IC("search")}The Recurring Cause</h4><p>${gloss(p.cause, used)}</p></section>
@@ -2690,7 +2691,7 @@
       $("#glist").innerHTML = hit.map(i => {
         const g = GL[i];
         return `<div class="gitem" id="istilah-${i}"><dt>${esc(g.term)}${catOf.has(g.term) && !gcat ? `<small>${esc(catOf.get(g.term))}</small>` : ""}</dt><dd><p>${gloss(g.plain, new Set([i]))}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>Asal nama:</b> ${esc(NM[g.term])}</span></p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">Cari di Timeline</button>` : ""}</dd></div>`;
-      }).join("") || `<p class="empty">Istilah tidak ditemukan.</p>`;
+      }).join("") || `<p class="empty wzempty"><img class="wz" src="icons/wizi-hmm.svg" alt="" width="72" height="72"><span>Istilah tidak ditemukan. Coba kata yang lebih umum, misalnya "inflasi" atau "bunga".</span></p>`;
       $("#gcount").textContent = `${hit.length} istilah`;
     };
     renderCats();

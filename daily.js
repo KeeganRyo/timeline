@@ -265,7 +265,7 @@ window.DAILY = [
   const render = () => {
     const d = D[cur], dn = done();
     const chips = d.ideas.map(n => IDL.find(x => x.n === n)).filter(Boolean)
-      .map(x => `<a class="idechip dl-idea" href="#belajar" data-didea="${x.id}">${IC(x.icon)}Idea ${x.n} · ${esc(x.title)}</a>`).join("");
+      .map(x => `<a class="idechip dl-idea ia${x.n}" href="#belajar" data-didea="${x.id}">${IC(x.icon)}Idea ${x.n} · ${esc(x.title)}</a>`).join("");
     root.querySelector("#dlbody").innerHTML = `
       <article class="dl-card${open ? " open" : ""}${d.photo ? " has-ph" : ""}" aria-labelledby="dl-t">
         ${d.photo ? `<figure class="dl-ph"><img src="${esc(d.photo.src)}" alt="${esc(d.photo.alt)}" loading="lazy"><figcaption>Foto: <a href="${esc(d.photo.page)}" target="_blank" rel="noopener noreferrer">${esc(d.photo.artist)}</a>, ${esc(d.photo.license)}, Wikimedia Commons, dipotong</figcaption></figure>` : ""}

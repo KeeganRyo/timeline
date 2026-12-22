@@ -193,16 +193,17 @@ for (const m of MODES) {
   if (endH && endO != null && Math.abs(endH[1] - endO) > 2) add(`jarak ke kotak Tentang ${endH[1]}px, halaman lain ${endO}px`, "Beranda");
 
   // tutor: isi pengaturan lalu lihat rencana
-  // sambutan pertama kali: dari kartu tutor di beranda, tiga pertanyaan, lalu rencana siap
-  await fresh("rencana");
-  if (!(await p.$("[data-tp=ob]"))) add("kartu tutor untuk pengguna baru tidak muncul", "tutor");
+  // sambutan pertama kali: dari tombol Atur tutor di Learn, tiga pertanyaan, lalu rencana siap
+  await fresh("belajar");
+  if (!(await p.$("[data-le=ob]"))) add("tombol Atur tutor untuk pengguna baru tidak muncul", "tutor");
   else {
-    await p.click("[data-tp=ob]"); await p.waitForTimeout(300); await check("sambutan: layar 1");
+    await p.click("[data-le=ob]"); await p.waitForTimeout(300); await check("sambutan: layar 1");
     await p.click("[data-ob=next]"); await p.waitForTimeout(200); await check("sambutan: pertanyaan");
     for (const k of ["goal", "level", "mins"]) { await p.click(`[data-obv^="${k}:"]`); await p.waitForTimeout(350); }
     await check("sambutan: rencana siap");
     await p.click("[data-ob=done]"); await p.waitForTimeout(300);
     if (await p.$(".obdlg")) add("sambutan tidak tertutup", "tutor");
+    await p.evaluate(() => { location.hash = "#rencana"; }); await p.waitForTimeout(500);
     await check("tutor: rencana");
     await p.click("[data-tp=edit]"); await p.waitForTimeout(200);
     if (await p.$("[data-tpg]")) { await p.click("[data-tpg]"); await check("tutor: ubah rencana"); await p.click("[data-tp=save]"); await p.waitForTimeout(300); }
