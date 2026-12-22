@@ -162,13 +162,15 @@ const stopCheck = (m, step) => {
 };
 const call = params => client.beta.messages.stream({
   model: MODEL, max_tokens: 32000, betas: BETAS, fallbacks: "default",
-  thinking: { type: "adaptive" }, system: SYSTEM, ...params,
+  thinking: { type: "adaptive" }, system: SYSTEM,
+  // cache otomatis: tiap putaran pencarian membaca ulang percakapan, jadi bagian yang sama dibaca dari cache (jauh lebih murah)
+  cache_control: { type: "ephemeral" }, ...params,
 }).finalMessage();
 
 async function research() {
   const tools = [
     { type: "web_search_20260318", name: "web_search", max_uses: 8, allowed_domains: DOMAINS },
-    { type: "web_fetch_20260318", name: "web_fetch", max_uses: 8, allowed_domains: DOMAINS },
+    { type: "web_fetch_20260318", name: "web_fetch", max_uses: 8, max_content_tokens: 10000, allowed_domains: DOMAINS },
   ];
   const messages = [{ role: "user", content: RESEARCH }];
   const blocks = [];
@@ -247,7 +249,7 @@ function report(e, o, R) {
     "### Sumber di berita", ...e.src.map(([n, u]) => `- ${n}: ${u}`), "",
     "<details><summary>Hasil riset lengkap</summary>", "", R.brief, "", "</details>", "",
     "### Halaman yang dibuka saat riset", ...(fetched.length ? fetched.map(u => `- ${u}`) : ["- (tidak ada)"]), "",
-    `Model ${MODEL}${usage.fallback ? " (sebagian dijawab model cadangan)" : ""} · ${usage.calls} panggilan · ${usage.input + usage.cacheRead + usage.cacheWrite} token masuk, ${usage.output} token keluar · ${usage.search} pencarian, ${usage.fetch} halaman dibuka · perkiraan biaya US$${c.usd.toFixed(2)} (sekitar Rp${c.idr.toLocaleString("id-ID")})`,
+    `Model ${MODEL}${usage.fallback ? " (sebagian dijawab model cadangan)" : ""} · ${usage.calls} panggilan · ${usage.input + usage.cacheRead + usage.cacheWrite} token masuk (${usage.cacheRead} dari cache), ${usage.output} token keluar · ${usage.search} pencarian, ${usage.fetch} halaman dibuka · perkiraan biaya US$${c.usd.toFixed(2)} (sekitar Rp${c.idr.toLocaleString("id-ID")})`,
   ];
   return lines.join("\n");
 }
