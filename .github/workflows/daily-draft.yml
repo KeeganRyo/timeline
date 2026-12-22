@@ -1,11 +1,12 @@
 name: Draf Today's Read
 
-# Tiap pagi Claude menyiapkan satu draf berita untuk Today's Read, lalu membukanya sebagai pull request.
+# Tiap Senin, Rabu, dan Jumat pagi Claude menyiapkan satu draf berita untuk Today's Read, lalu membukanya sebagai pull request.
 # Tidak ada yang tayang otomatis: draf baru muncul di app setelah pull request dicek dan di-merge.
 # Butuh secret ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions). Tanpa secret, workflow ini dilewati.
 on:
   schedule:
-    - cron: "13 22 * * *" # 05.13 WIB
+    # 22.13 UTC Minggu, Selasa, Kamis = 05.13 WIB Senin, Rabu, Jumat
+    - cron: "13 22 * * 0,2,4"
   workflow_dispatch:
 
 permissions:
