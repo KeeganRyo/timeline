@@ -2942,7 +2942,7 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 /* Home: satu irama jarak antar-section */
 #top{padding-bottom:0}
 #harian,#ide,#rencana{padding-top:clamp(40px,5.6vw,72px);padding-bottom:0}
-#rencana{padding-bottom:clamp(24px,3.6vw,48px)}
+#ide{padding-bottom:clamp(24px,3.6vw,48px)}
 .dl-days{display:flex;gap:8px;margin:0 0 16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .dl-days::-webkit-scrollbar{display:none}
 .dl-days .chip{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:52px;padding:6px 14px;border-radius:16px;text-align:left;font-weight:600;font-size:12.5px}

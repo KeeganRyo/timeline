@@ -292,14 +292,15 @@
   // ---- kerangka app: 4 tab utama. Learn adalah jalur utama (tujuh ide), History berisi kejadian,
   // Explore mengumpulkan materi lanjutan, alat hitung, dan tokoh dalam satu halaman pembuka.
   const TABS = [
-    { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["harian"], ["ide"], ["rencana"]] },
+    { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["rencana"], ["ide"]] },
     { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["kuis", "Quiz"], ["main", "Games"]] },
     { id: "sejarah", label: "History", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["rima", "History Rhymes"], ["koleksi", "Collections"], ["peta", "Map"]] },
-    { id: "jelajah", label: "Explore", ic: "compass", panes: [["jelajah", "Explore"],
+    { id: "jelajah", label: "Explore", ic: "compass", panes: [["jelajah", "Explore"], ["harian", "Today's Read"],
       ["investasi", "Investments"], ["mazhab", "Schools of Thought"], ["sistem", "Economic Systems"],
       ["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["pinjam", "Loans"], ["pajak", "Tax"], ["buyout", "Buyout"],
       ["kutipan", "Quotes"], ["kutipan-hari-ini", "On This Day"], ["guru", "Mentors"], ["silsilah", "Family Trees"], ["rentang", "Lifespans"]],
       groups: [
+        ["News", "Berita terbaru, dibedah pelan.", ["harian"]],
         ["Topics", "Materi lanjutan setelah tujuh ide inti.", ["investasi", "mazhab", "sistem"]],
         ["Tools", "Coba angkanya sendiri.", ["hitung", "analisis", "nabung", "pinjam", "pajak", "buyout"]],
         ["People", "Orang-orang di balik kejadian.", ["kutipan", "kutipan-hari-ini", "guru", "silsilah", "rentang"]]
@@ -429,6 +430,7 @@
       analisis: ["chart-line", "Grafik inflasi, BI rate, IHSG, PDB, kemiskinan, dan lainnya.", 0],
       nabung: ["piggy-bank", "Simulasi menabung rutin dan bunga berbunga.", 3],
       pinjam: ["credit-card", "Hitung cicilan dan total bunga sebelum meminjam.", 4],
+      harian: ["newspaper", "Berita ekonomi terbaru, dibaca dua menit.", 0],
       pajak: ["receipt", "Hitung PPh 21 dari gajimu.", 5],
       buyout: ["briefcase", "Simulasi membeli perusahaan dengan uang pinjaman.", 4],
       kutipan: ["quote", "Kutipan tokoh ekonomi dan bisnis, dengan konteksnya.", 0],

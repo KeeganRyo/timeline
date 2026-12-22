@@ -181,7 +181,7 @@ for (const m of MODES) {
   // Beranda: jarak antar-section harus sama
   await fresh("beranda");
   const hg = await p.evaluate(() => {
-    const ids = ["top", "harian", "ide", "rencana"].map(i => document.getElementById(i)).filter(e => e && !e.hidden && e.offsetParent);
+    const ids = ["top", "rencana", "ide"].map(i => document.getElementById(i)).filter(e => e && !e.hidden && e.offsetParent);
     const box = e => (e.querySelector(":scope > .wrap") || e).getBoundingClientRect();
     const out = []; for (let i = 1; i < ids.length; i++) out.push([ids[i].id, Math.round(box(ids[i]).top - box(ids[i - 1]).bottom)]);
     const ab = document.querySelector(".fabout"); if (ab && ids.length) out.push(["tentang", Math.round(ab.getBoundingClientRect().top - box(ids[ids.length - 1]).bottom)]);
