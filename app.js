@@ -2171,16 +2171,22 @@
         // Satu kartu = dua halaman: (1) penjelasan singkat lalu ilustrasinya, (2) rinciannya (alur, daftar, contoh, intinya, asal nama).
         // Pemula membaca idenya dulu, baru melihat gambarnya, dan tidak disodori semua tulisan sekaligus.
         const it = s.see ? evT(s.see) : null, used = new Set();
-        const main = s.text.map(p => `<p>${rich(p, used)}</p>`).join("");
-        const more = `${blocksHtml(s, used)}${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${rich(s.ex, used)}</p></div>` : ""}${tipHtml(s, used)}`;
+        // halaman 1 cukup satu kalimat pembuka: s.lead kalau ditulis khusus, kalau tidak kalimat pertama paragraf pertama.
+        // Sisanya (atau teks lengkap, kalau lead ditulis ulang) pindah ke halaman Rinciannya.
+        const sents = (s.text[0] || "").split(/(?<=[.!?:])\s+(?=[A-Z"'(])/);
+        let lead = s.lead || sents[0], rest = s.lead ? s.text.slice() : [sents.slice(1).join(" "), ...s.text.slice(1)].filter(Boolean);
+        if (!s.lead && /:$/.test(lead)) { rest.unshift(lead); lead = lead.replace(/:$/, "."); }
+        const main = lead ? `<p>${rich(lead, used)}</p>` : "";
+        const used2 = new Set();
+        const more = `${rest.map(p => `<p>${rich(p, used2)}</p>`).join("")}${blocksHtml(s, used2)}${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${rich(s.ex, used2)}</p></div>` : ""}${tipHtml(s, used2)}`;
         const nm = (() => { if (S.kind !== "lesson") return ""; const t = s.nm !== undefined ? s.nm : (s.nm = findName(s.title, cardText(s), S.names)); if (!t) return ""; S.names.add(t); return nameBox([t], "le-nm"); })();
         const fig = it ? `<figure class="le-fig">${avatar(it, "lefig")}<figcaption><span>${esc(fmtWhen(it))}</span><b>${esc(it.title)}</b></figcaption></figure>` : "";
-        S.more = !!(more || nm || fig);
+        S.more = !!(main && (more || nm || fig));
         const pos = cardPos(s) || "Konsep baru";
         const head = sub => `<div class="le-khead${sub ? " sub" : ""}"><span class="le-art" aria-hidden="true">${IC(artOf(s))}</span><div><p class="le-kind">${sub ? `${pos} · Rinciannya` : pos}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>`;
         body = S.sub && S.more
           ? `${head(true)}<div class="le-card">${more}</div>${nm}${fig}`
-          : `${head(false)}<div class="le-card le-main">${main}</div><div class="le-sc1">${sceneCard(s)}</div>`;
+          : `${head(false)}<div class="le-card le-main">${main || more}</div><div class="le-sc1">${sceneCard(s)}</div>${S.more ? "" : nm + fig}`;
         ready = true;
       } else if (s.t === "pick" || s.t === "when") {
         body = `<p class="le-kind">${IC(s.t === "when" ? "calendar" : "circle-help")}${s.t === "when" ? "Kapan terjadi?" : "Pilih jawaban yang tepat"}</p><h2 class="le-h">${gloss(s.q)}</h2>
