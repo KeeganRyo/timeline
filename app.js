@@ -291,6 +291,18 @@
   });
   // ---- kerangka app: 4 tab utama. Learn adalah jalur utama (tujuh ide), History berisi kejadian,
   // Explore mengumpulkan materi lanjutan, alat hitung, dan tokoh dalam satu halaman pembuka.
+  // kalimat khas Wizi: pendek, berima, dan tidak menjanjikan cepat kaya
+  const WZ_SPELLS = [
+    "One step closer to becoming a financial wizard.",
+    "Easy peasy, Wizi.",
+    "Small steps, big wizard.",
+    "No headache, just Wizi.",
+    "Think twice, spend wise.",
+    "Bit by bit, wiz by wiz.",
+    "Wizard in progress.",
+    "Read the news, not the noise."
+  ];
+  window.WZ_SPELLS = WZ_SPELLS;
   const TABS = [
     { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["rencana"], ["ide"]] },
     { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["kuis", "Quiz"], ["main", "Games"]] },
@@ -1735,7 +1747,7 @@
       const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = dayKey(d);
         return { k, lab: HARI[d.getDay()], st: (L.days[k] || 0) > 0 ? "on" : used.has(k) ? "frz" : k === t ? "now" : "off" }; });
       const left = 24 - now.getHours();
-      const msg = doneToday ? (n >= 7 ? "Luar biasa. Streak aman, sampai besok!" : "Streak aman hari ini. Sampai besok!")
+      const msg = doneToday ? (n >= 7 ? "Luar biasa. Streak aman, sampai besok! Wizard in progress." : "Streak aman hari ini. One step closer to becoming a financial wizard.")
         : L.freeze.saved === t && n ? "Streak Freeze menjaga streak-mu kemarin. Lanjutkan hari ini!"
         : n ? `Belum belajar hari ini. Sisa ${left} jam sebelum streak putus.`
         : L.streak.best ? "Streak putus. Mulai lagi hari ini, satu pelajaran cukup."
@@ -2221,7 +2233,7 @@
       }
       let fb = "", label = "Periksa";
       if (s.t === "card") label = "Lanjut";
-      if (S.phase === "ok") { label = "Lanjut"; fb = `<div class="le-fb">${IC("circle-check")}<div><b>${rand(["Bagus!", "Tepat!", "Mantap!", "Benar!"])}</b>${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`; }
+      if (S.phase === "ok") { label = "Lanjut"; fb = `<div class="le-fb">${IC("circle-check")}<div><b>${rand(["Bagus!", "Tepat!", "Mantap!", "Ez Wizi!", "Wiz-tastic!", "Spell sukses!"])}</b>${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`; }
       if (S.phase === "bad") {
         label = "Mengerti";
         const right = s.opts ? s.opts.find(o => o.ok)?.label : s.t === "order" ? [...s.its].sort((a, b) => a.t - b.t).map(it => it.title).join(" → ") : "";
@@ -2272,7 +2284,7 @@
       const secs = Math.round((Date.now() - S.t0) / 1000);
       if (!ok) {
         sfx("fail");
-        shell(`<div class="le-end bad"><img class="wz wz-end" src="icons/wizi-hmm.svg" alt="" width="132" height="132"><h2>Out of hearts</h2><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
+        shell(`<div class="le-end bad"><img class="wz wz-end" src="icons/wizi-hmm.svg" alt="" width="132" height="132"><h2>Out of hearts</h2><p class="le-spell">Every wizard starts as a beginner.</p><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
           `<div class="le-foot"><div class="le-fin"><button type="button" class="pill outline" data-le="close">Keluar</button><button type="button" class="pill dark le-go" data-le="retry">${IC("rotate-ccw")}Coba lagi</button></div></div>`);
         ov.querySelector(".le-go").focus();
         return;
@@ -2297,6 +2309,7 @@
       if (today >= GOAL && today - gain < GOAL) setTimeout(() => sfx("goal"), 650);
       shell(`<div class="le-end"><img class="wz wz-end" src="icons/wizi-yay.svg" alt="" width="132" height="132">
           <h2>${perfect ? "Sempurna!" : S.kind === "practice" ? "Review selesai!" : "Pelajaran selesai!"}</h2>
+          <p class="le-spell">${esc(rand(WZ_SPELLS))}</p>
           <p>${today >= GOAL && today - gain < GOAL ? "Target harian tercapai. " : ""}${streakNow() > 1 ? `${streakNow()} hari beruntun. ` : ""}${perfect ? "Tanpa satu kesalahan pun." : "Soal yang salah akan muncul lagi di review berikutnya."} ${S.kind === "practice" ? "Soal yang benar dijadwalkan ulang makin jarang: 1, 3, 7, 16, lalu 35 hari." : ""}</p>
           ${S.meta ? `<div class="le-recap"><p class="le-gh">${IC("list-ordered")}<b>Intinya</b></p><ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol></div>` : ""}
           <div class="le-res"><div class="xp">${IC("zap")}<b>+${gain}</b><span>XP</span></div><div>${IC("target")}<b>${acc}%</b><span>akurasi</span></div><div>${IC("clock")}<b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</b><span>waktu</span></div></div>

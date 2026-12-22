@@ -3236,3 +3236,6 @@ html,body{background:var(--canvas)}
 /* tombol gelap tetap ungu saat disentuh (di HP, hover menempel setelah ketuk) */
 :root[data-theme] .pill.dark:hover{background:color-mix(in srgb,var(--hero) 86%,#fff)}
 :root[data-theme] .pill.dark:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+/* kalimat khas Wizi di layar selesai */
+.le-spell{margin:-4px 0 10px;font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--acc-ink)}
+.le-end p.le-spell{color:var(--acc-ink);font-size:16px;font-weight:700;margin:-2px 0 8px}
