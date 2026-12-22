@@ -232,7 +232,7 @@
     // angka arsip ditampilkan di Timeline, tempat arsipnya dijelajahi; beranda cukup menjelaskan janjinya
     const tl = $("#tlintro");
     if (tl) tl.textContent = `${all.length.toLocaleString("id-ID")} kejadian dan ${n} tokoh, dari ${yr(lo)} sampai ${yr(hi)}. Cari, saring, atau putar Story Mode untuk menelusurinya seperti cerita.`;
-    $("#lede").textContent = "Tujuh ide sederhana menjelaskan sebagian besar berita ekonomi, dari harga cabai sampai krisis 1998. Tiap pelajaran tiga menit, dijelaskan dari nol.";
+    if ($("#lede")) $("#lede").textContent = "Tujuh ide sederhana menjelaskan sebagian besar berita ekonomi, dari harga cabai sampai krisis 1998. Tiap pelajaran tiga menit, dijelaskan dari nol.";
   };
 
   // ---- hero: tokoh acak, tombol bar atas, penanda bagian aktif
@@ -1668,6 +1668,12 @@
           <span class="hnm"><span>${doneN} dari ${lessons.length} pelajaran${coreLeft ? " inti" : ""}</span><span class="hngo">${doneN ? "Lanjut" : "Mulai"}${IC("arrow-right")}</span></span>`
         : `<span class="hnl">${IC("trophy")}All lessons done</span><b class="hnt">Semua ${lessons.length} pelajaran selesai</b><span class="hnw">Ulangi soal yang pernah salah lewat latihan acak supaya tidak lupa.</span><span class="hnm"><span>100%</span><span class="hngo">Latihan${IC("arrow-right")}</span></span>`;
       el.setAttribute("aria-label", cur ? `${doneN ? "Lanjutkan" : "Mulai"} pelajaran: ${cur.title}` : "Semua pelajaran selesai, buka latihan");
+      // sapaan Wizlet di Home: satu kalimat, lalu langsung ke pelajaran
+      const say = $("#hsay");
+      if (say) say.textContent = !Object.keys(L.done).length ? "Halo, aku Wizlet! Yuk mulai, cuma 3 menit."
+        : !cur ? "Semua pelajaran selesai. Kamu sudah jadi wizard!"
+        : (L.days[dayKey()] || 0) > 0 ? "Mantap, hari ini sudah belajar. Mau satu lagi?"
+        : rand(["Halo lagi! Lanjut satu pelajaran, yuk.", "Wizard in progress. Lanjut, yuk!", "Satu pelajaran lagi, satu langkah lebih dekat."]);
     };
     renderHomeNext();
     // ---- tutor pribadi: atur tujuan sekali, lalu setiap hari ada rencana belajar yang disusun dari jadwal review dan jalurmu
@@ -1809,6 +1815,7 @@
       let body;
       if (step === 0) {
         body = `<img class="wz wz-ob" src="icons/wizi-hi.svg" alt="" width="104" height="104">
+          <p class="ob-k">Halo, aku Wizlet!</p>
           <h2 id="ob-h">Gambaran besar ekonomi, tanpa pusing.</h2>
           <p class="ob-sub">Tidak perlu latar belakang ekonomi atau keuangan. Kamu cukup penasaran.</p>
           <ul class="ob-feat">
