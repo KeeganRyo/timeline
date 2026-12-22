@@ -5,6 +5,103 @@
 // Dimuat setelah app.js (memakai window.TL, window.IDEAS, window.SCENE).
 window.DAILY = [
   {
+    "id": "d20261222-harga-bbm",
+    "date": "2026-12-22",
+    "min": 2,
+    "title": "Harga Pertalite dan Solar ditahan sampai akhir 2026, harga 2027 belum diputuskan",
+    "lead": "Hampir semua orang yang naik motor, mobil, atau angkutan umum ikut kena kalau harga BBM subsidi berubah tahun depan.",
+    "ideas": [
+      1,
+      5
+    ],
+    "what": [
+      "Pada 18 Desember 2026, Menteri ESDM Bahlil Lahadalia mengumumkan pemerintah menjaga harga BBM subsidi tidak naik sampai 31 Desember 2026. Untuk 2027, ia minta waktu karena Kementerian ESDM masih menghitung kemampuan keuangan negara bersama Kementerian Keuangan.",
+      "Menurut CNBC Indonesia, per 22 Desember 2026 di SPBU Pertamina wilayah DKI Jakarta, Pertalite masih Rp10.000 per liter dan Solar subsidi Rp6.800. Pertamax, yang tidak disubsidi, Rp15.950.",
+      "Pada 22 Desember 2026, anggota Dewan Energi Nasional (DEN) Saleh Abdurrahman menyatakan belum ada kepastian Pertalite naik pada 2027. Menurutnya, keputusan ada di tangan Presiden."
+    ],
+    "ctx": "Harga BBM subsidi naik 2022",
+    "why": {
+      "h": "Kenapa beban negara makin berat kalau harga di SPBU tidak berubah?",
+      "t": "Menurut Bahlil, harga minyak dunia naik sejak Maret 2026 karena konflik di Timur Tengah. Harga patokan minyak mentah Indonesia (ICP) rata-rata US$95 per barel, padahal APBN 2026 menghitung US$70. Kalau harga di SPBU ditahan, selisih dengan biaya sebenarnya ditanggung negara lewat subsidi dan kompensasi. Bahlil menyebut bebannya naik lebih dari 100%. Pemerintah tetap menahan harga untuk menjaga daya beli, yaitu kemampuan orang membeli kebutuhannya.",
+      "scene": "subsidi"
+    },
+    "who": {
+      "win": [
+        [
+          "fuel",
+          "Pengguna motor, mobil, dan angkutan umum",
+          "Harga Pertalite dan Solar subsidi tidak naik sampai 31 Desember 2026, pas di masa libur Natal dan Tahun Baru."
+        ],
+        [
+          "truck",
+          "Sopir dan usaha angkutan",
+          "Solar subsidi masih Rp6.800 per liter, jadi ongkos bahan bakar tidak bertambah sampai akhir tahun."
+        ]
+      ],
+      "lose": [
+        [
+          "landmark",
+          "Anggaran negara",
+          "Menurut CNBC, sampai November 2026 pemerintah sudah membayar subsidi dan kompensasi energi Rp388 triliun. Uang itu tidak bisa dipakai untuk keperluan lain."
+        ],
+        [
+          "hourglass",
+          "Rumah tangga dan usaha yang menyusun rencana 2027",
+          "Belum ada angka resmi harga BBM mulai 1 Januari 2027, jadi ongkos tahun depan masih sulit dihitung."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "calculator",
+        "Kementerian ESDM dan Kementerian Keuangan menyelesaikan hitungan, lalu dirapatkan. Menurut DEN, keputusan akhir ada di Presiden. Belum jelas apakah LPG 3 kg ikut dikaji.",
+        "key"
+      ],
+      [
+        "hand-heart",
+        "Kalau harga BBM subsidi diubah, Wakil Menteri Keuangan Luky Alfirman menyebut kebijakannya akan sepaket dengan bantuan perlindungan sosial untuk meredam inflasi, yaitu kenaikan harga barang secara umum."
+      ],
+      [
+        "arrow-left-right",
+        "Kalau harga ditahan, selisih Pertamax dan Pertalite tetap Rp5.950 per liter. Menurut CNBC, selisih yang makin lebar bisa membuat orang pindah ke BBM subsidi, sehingga beban subsidi bertambah.",
+        "bad"
+      ]
+    ],
+    "rhyme": {
+      "ev": "Harga BBM naik 2005 dan BLT",
+      "same": "Harga minyak dunia naik dan beban subsidi BBM membengkak. Pilihan yang dibicarakan pemerintah adalah mengubah harga sambil memberi bantuan kepada warga.",
+      "diff": "Pada 2005 harga BBM benar-benar dinaikkan dan disertai BLT. Sekarang harga baru ditahan sampai akhir 2026, dan keputusan untuk 2027 belum ada."
+    },
+    "q": {
+      "q": "Kenapa harga minyak dunia yang naik bisa membuat beban APBN membengkak, padahal harga Pertalite di SPBU tidak berubah?",
+      "opts": [
+        "Negara menanggung selisih antara biaya BBM yang sebenarnya dan harga jual di SPBU",
+        "Pemerintah harus membeli BBM jauh lebih banyak karena semua orang tiba-tiba lebih sering berkendara",
+        "Pertamina membayar pajak lebih kecil ke negara setiap kali harga minyak naik"
+      ],
+      "ok": 0,
+      "why": "Harga di SPBU ditahan, tapi biaya minyaknya naik. Selisihnya dibayar negara lewat subsidi dan kompensasi, jadi beban APBN ikut naik."
+    },
+    "src": [
+      [
+        "Kontan, 18 Des 2026",
+        "https://industri.kontan.co.id/news/bahlil-pastikan-harga-bbm-subsidi-dan-nonsubsidi-tak-naik-hingga-akhir-2026"
+      ],
+      [
+        "CNBC Indonesia, 18 Des 2026",
+        "https://www.cnbcindonesia.com/news/20261218152915-4-795435/bahlil-buka-suara-soal-isu-kenaikan-harga-bbm-pertalite-di-2027"
+      ],
+      [
+        "CNBC Indonesia, 22 Des 2026 (harga BBM)",
+        "https://www.cnbcindonesia.com/news/20261222081626-4-796198/resmi-harga-bbm-di-spbu-pertamina-bp-shell-berlaku-22-desember-2026"
+      ],
+      [
+        "CNBC Indonesia, 22 Des 2026 (Dewan Energi Nasional)",
+        "https://www.cnbcindonesia.com/news/20261222093626-4-796225/harga-bbm-naik-di-2027-ini-kata-dewan-energi-nasional"
+      ]
+    ]
+  },
+  {
     id: "d20261216-birate", date: "2026-12-16", min: 2,
     photo: { src: "images/daily-bi-rate.jpg", alt: "Gedung Bank Indonesia di Jalan M.H. Thamrin, Jakarta", artist: "Medelam", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Gedung_Bank_Indonesia_di_Jakarta_(2026)_01.jpg" },
     title: "BI menaikkan suku bunga acuan jadi 6,25%",
