@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Wizi, penyihir kecil">
 <defs><clipPath id="wc"><path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z"/></clipPath></defs>
-<ellipse cx="100" cy="182" rx="54" ry="6.5" fill="#7c5cd6" opacity=".16"/>
+<ellipse cx="100" cy="188" rx="52" ry="6" fill="#7c5cd6" opacity=".16"/>
+<ellipse cx="80" cy="177" rx="13" ry="8" transform="rotate(0 80 177)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="120" cy="177" rx="13" ry="8" transform="rotate(0 120 177)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="27" cy="119" rx="7" ry="14" transform="rotate(42 27 119)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="173" cy="119" rx="7" ry="14" transform="rotate(-42 173 119)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/>
 <path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z" fill="#fdfcff"/>
 <g clip-path="url(#wc)"><path d="M34 168C80 168 140 156 172 110L180 190L20 190Z" fill="#e9e0fd"/></g>
 <path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z" fill="none" stroke="#3b2560" stroke-width="6.5"/>
