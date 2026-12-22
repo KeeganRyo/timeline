@@ -13,7 +13,7 @@
   };
   // Statistik anonim lewat GoatCounter: tanpa cookie, tanpa data pribadi, tanpa skrip pihak ketiga (cuma satu permintaan gambar).
   // Mati selama GOAT kosong, saat Do Not Track aktif, saat pengguna mematikannya di bagian Tentang, dan di localhost.
-  const GOAT = "";
+  const GOAT = "wizi";
   const statOff = () => { try { return localStorage.getItem("tl.nostat") === "1"; } catch { return true; } };
   const stat = (path, ev) => {
     try {

@@ -5,7 +5,7 @@
 <path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z" fill="#fdfcff"/>
 <g clip-path="url(#wc)"><path d="M34 168C80 168 140 156 172 110L180 190L20 190Z" fill="#e9e0fd"/></g>
 <path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z" fill="none" stroke="#3b2560" stroke-width="6.5"/>
-<ellipse cx="82" cy="128" rx="6" ry="8" fill="#3b2560"/><ellipse cx="124" cy="128" rx="6" ry="8" fill="#3b2560"/><ellipse cx="106" cy="144" rx="3.6" ry="4.2" fill="#3b2560"/>
+<rect x="75.5" y="111" width="13" height="26" rx="6.5" transform="rotate(8 82 124)" fill="#3b2560"/><rect x="117.5" y="111" width="13" height="26" rx="6.5" transform="rotate(8 124 124)" fill="#3b2560"/><ellipse cx="106" cy="149" rx="3.6" ry="4.2" fill="#3b2560"/>
 <path d="M66 84Q86 52 98 24Q104 8 122 10Q110 16 112 30Q116 58 136 84Z" fill="#3b2560" stroke="#3b2560" stroke-width="6" stroke-linejoin="round"/>
 <path d="M84 74Q92 54 100 34" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
 <ellipse cx="101" cy="86" rx="48" ry="9" fill="#3b2560" stroke="#3b2560" stroke-width="6"/>

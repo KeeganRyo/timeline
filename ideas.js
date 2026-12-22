@@ -78,7 +78,7 @@ window.LEARN_IDEAS = [
           { t: "pick", q: "Cara mana yang biasanya lebih aman untuk menolong warga saat harga pangan naik?", opts: ["Menambah pasokan atau memberi bantuan langsung ke warga yang membutuhkan", "Mengancam pedagang yang menjual di atas harga tertentu", "Melarang orang membeli lebih dari kebutuhannya"], why: "Menambah pasokan menurunkan harga secara alami. Bantuan langsung menolong yang butuh tanpa membuat penjual berhenti menjual." }
         ] },
       { id: "u41l3", title: "Siapa yang kena?", icon: "users",
-        goal: "Melatih pertanyaan inti: siapa yang kena, dan apa yang terjadi sesudahnya.",
+        goal: "Menyebut siapa yang rugi, siapa yang untung, dan apa yang terjadi sesudah harga berubah.",
         recap: ["Setiap perubahan harga punya pihak yang untung dan pihak yang rugi.", "Efek sesudahnya sering lebih besar dari efek langsungnya.", "Harga yang naik juga punya fungsi: memberi tahu semua orang bahwa barang sedang langka."],
         steps: [
           { t: "card", title: "Dua sisi harga", art: "scale", text: ["Harga cabai naik. Siapa yang kena?"], vs: { a: ["frown", "Yang rugi", "Ibu rumah tangga dan warung makan: sambal jadi mahal."], b: ["smile", "Yang untung", "Petani cabai yang panennya selamat: hasilnya dihargai tinggi."] }, tip: "Hampir setiap perubahan harga punya dua sisi. Melihat keduanya adalah langkah pertama berpikir seperti ekonom." },
@@ -331,7 +331,7 @@ window.LEARN_IDEAS_WHY = {
   u40l1: "Tiga menit untuk melihat peta lengkapnya dulu. Setelah itu setiap pelajaran, berita, dan kejadian sejarah punya tempatnya sendiri.",
   u41l1: "Harga cabai, tiket konser, dan kos-kosan naik turun setiap saat. Kalau paham tarik-menariknya, kamu bisa menebak kenapa.",
   u41l2: "Pemerintah sering mematok harga barang pokok. Pelajaran ini menjelaskan kenapa niat baik itu kadang malah membuat barang hilang dari rak.",
-  u41l3: "Ini latihan pertama pertanyaan yang akan kamu pakai seumur hidup: siapa yang kena, dan apa yang terjadi sesudahnya?",
+  u41l3: "Saat harga cabai naik, ada yang rugi, tapi ada juga yang untung. Di sini kamu belajar melihat keduanya, sampai ke akibat sesudahnya.",
   u42l1: "Kamu memakai uang setiap hari. Tahu dari mana nilainya membuatmu paham kenapa uang bisa kehilangan nilai.",
   u42l2: "Gajimu terasa makin kecil dari tahun ke tahun. Pelajaran ini menjelaskan penyebab terbesarnya.",
   u42l3: "Inflasi tidak merugikan semua orang secara sama. Tahu posisimu membantumu memutuskan cara menyimpan uang.",
