@@ -3,6 +3,15 @@
   const IMG = window.IMAGES || {};
   const $ = s => document.querySelector(s);
   const IC = (n, c) => (window.ic ? window.ic(n, c) : "");
+  // Ikon game (gaya chunky penuh warna) untuk streak, hati, XP, Streak Freeze, piala. Ikon garis (Lucide) tetap untuk navigasi.
+  const GICS = {
+    flame: '<path d="M12 2.4c.7 3.3 5 5.4 6.1 9.4 1.3 4.7-1.8 9.8-6.1 9.8s-7.6-3.8-6.7-8.3c.4-2 1.6-3.4 2.7-4.4.2 1.8 1 3 2.1 3.4-.6-3.9.4-7.5 1.9-9.9z" fill="#ff8a3d"/><path d="M12 12.4c1.6 1.6 3.4 3.1 3.2 5.5-.2 1.9-1.5 3.2-3.2 3.2s-3.3-1.3-3.2-3.3c.1-1.7 1.4-2.6 2.3-3.4.3.8.6 1.2 1.1 1.3-.4-1.1-.5-2.3-.2-3.3z" fill="#ffd23f"/>',
+    heart: '<path d="M12 21s-8.6-5.1-8.6-11.4c0-3.1 2.3-5.2 4.9-5.2 1.6 0 3 .8 3.7 2 .7-1.2 2.1-2 3.7-2 2.6 0 4.9 2.1 4.9 5.2C20.6 15.9 12 21 12 21z" fill="#ff5c7a"/><path d="M7.1 7.7c.8-.8 2-.9 2.9-.3" stroke="#fff" stroke-opacity=".75" stroke-width="1.9" stroke-linecap="round" fill="none"/>',
+    zap: '<path d="M13.6 2.2 4.8 13.4h6.3l-1.6 8.4 8.9-11.6h-6.4z" fill="#ffc83d" stroke="#f0a000" stroke-width="1.1" stroke-linejoin="round"/>',
+    freeze: '<rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.6" fill="#7cc8ff"/><path d="M7.6 8h4.6M7.6 11.3h2.4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/><path d="M14.5 16.6h2" stroke="#3d9be8" stroke-width="2" stroke-linecap="round"/>',
+    trophy: '<path d="M7 3.4h10v5.7a5 5 0 0 1-10 0z" fill="#ffc83d"/><path d="M7 5H4.4v1.4A3.6 3.6 0 0 0 8 10M17 5h2.6v1.4A3.6 3.6 0 0 1 16 10" stroke="#f0a000" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M10.4 13.6h3.2l.5 3.4h-4.2z" fill="#f0a000"/><rect x="7.4" y="16.8" width="9.2" height="3.8" rx="1.6" fill="#8b5cf6"/>'
+  };
+  const GIC = n => `<svg class="ic gic gic-${n}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${GICS[n] || ""}</svg>`;
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // hanya tautan http(s) yang boleh jadi href; mencegah javascript: atau data: dari data luar (Notion)
   const safeUrl = u => { try { const x = new URL(String(u)); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
@@ -1653,6 +1662,51 @@
       return null;
     };
     // kartu "lanjutkan belajar" di beranda
+    // rapor mingguan: XP 7 hari terakhir dibanding 7 hari sebelumnya (melawan diri sendiri, tanpa akun)
+    const weekXp = off => { let x = 0; for (let i = off; i < off + 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); x += L.days[dayKey(d)] || 0; } return x; };
+    const weekChip = () => {
+      const a = weekXp(0), b = weekXp(7); if (!a && !b) return "";
+      const d = a - b;
+      return `<span class="sw-chip wk" title="XP 7 hari terakhir dibanding 7 hari sebelumnya">${GIC("zap")}${a} XP minggu ini${d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : "−"}${Math.abs(d)}</em>` : ""}</span>`;
+    };
+    // pengingat: file kalender (.ics) berulang tiap hari, tanpa server dan tanpa izin notifikasi
+    const remindIcs = hm => {
+      const [h, m] = hm.split(":"), d = new Date(), p = x => String(x).padStart(2, "0");
+      const day = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`, url = location.origin + location.pathname;
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wizi//Pengingat//ID", "BEGIN:VEVENT",
+        `UID:wizi-${day}-${h}${m}@wizi`, `DTSTAMP:${day}T000000Z`, `DTSTART:${day}T${h}${m}00`, "DURATION:PT5M", "RRULE:FREQ=DAILY",
+        "SUMMARY:Wizi · satu pelajaran, 3 menit", `DESCRIPTION:Jaga streak-mu. Small steps\\, big wizard. ${url}`, `URL:${url}`,
+        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Waktunya Wizi", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "pengingat-wizi.ics";
+      document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    };
+    // kartu bagikan: gambar 1080x1350 dengan Wizlet, angka besar, dan satu kalimat khas Wizi
+    const shareCard = async ({ big, unit, icon = "yay", line }) => {
+      try {
+        const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+        const g = c.getContext("2d");
+        await (document.fonts ? document.fonts.ready : Promise.resolve());
+        const font = getComputedStyle(document.body).fontFamily || "system-ui, sans-serif";
+        g.fillStyle = "#3b2a6e"; g.fillRect(0, 0, W, H);
+        g.fillStyle = "rgba(167,139,250,.22)"; g.beginPath(); g.arc(W / 2, 470, 360, 0, Math.PI * 2); g.fill();
+        const img = new Image(); img.src = `icons/wizi-${icon}.svg`; await img.decode();
+        g.drawImage(img, W / 2 - 230, 190, 460, 460);
+        g.textAlign = "center"; g.fillStyle = "#fff";
+        g.font = `800 220px ${font}`; g.fillText(String(big), W / 2, 900);
+        g.font = `600 56px ${font}`; g.fillStyle = "#ddd6fe"; g.fillText(unit, W / 2, 985);
+        g.font = `700 50px ${font}`; g.fillStyle = "#fff"; g.fillText(line || rand(WZ_SPELLS), W / 2, 1120);
+        g.font = `500 36px ${font}`; g.fillStyle = "rgba(255,255,255,.6)"; g.fillText("Wizi · ekonomi tanpa pusing", W / 2, 1250);
+        const blob = await new Promise(r => c.toBlob(r, "image/png"));
+        const file = new File([blob], "wizi.png", { type: "image/png" });
+        const text = `${big} ${unit} di Wizi. ${location.origin + location.pathname}`;
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "wizi.png";
+        document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        toast("Gambar tersimpan. Bagikan ke Story atau WhatsApp.");
+      } catch (e) { if (!e || e.name !== "AbortError") toast("Gambar belum bisa dibuat di browser ini."); }
+    };
+    window.__shareCard = shareCard;
     const renderHomeNext = () => {
       const el = $("#hnext"); if (!el) return;
       const core = coreNodes(), coreLeft = core.some(n => !L.done[n.id]);
@@ -1741,7 +1795,7 @@
           <div class="tp-tx"><b>${esc(i.title)}</b><p>${esc(i.text)}</p></div>
           ${i.btn && !i.done ? `<button type="button" class="pill ${i.id === "lesson" ? "flame" : "light"} sm" data-tp="${i.id}">${i.btn}</button>` : ""}
         </li>`).join("")}</ol>
-        <p class="tp-foot"><span>${IC("flame")}${streakNow()} hari beruntun</span><span>${IC("brain")}${mastered} soal dikuasai</span><span>${IC("zap")}${L.xp} XP total</span></p>`;
+        <p class="tp-foot"><span>${GIC("flame")}${streakNow()} hari beruntun</span><span>${IC("brain")}${mastered} soal dikuasai</span><span>${GIC("zap")}${L.xp} XP total</span></p>`;
     }
     addEventListener("tl:pane", e => { if (e.detail === "top" || e.detail === "rencana") { renderPlan(); renderStreak(); renderIdeas(); } });
     // ---- widget streak: hitungan hari beruntun, 7 hari terakhir, dan streak freeze
@@ -1760,25 +1814,39 @@
         : "Selesaikan satu pelajaran untuk mulai streak.";
       el.className = `swidget${doneToday ? " lit" : ""}`;
       el.innerHTML = `<div class="sw-main">
-          <p class="sw-n">${IC("flame")}<b>${n}</b><span>hari</span></p>
+          <p class="sw-n">${GIC("flame")}<b>${n}</b><span>hari</span></p>
           <p class="sw-msg">${esc(msg)}</p>
           <ol class="sw-week" aria-label="7 hari terakhir">${week.map((w, i) => {
             const on = s => s === "on"; const jl = on(w.st) && i > 0 && on(week[i - 1].st), jr = on(w.st) && i < 6 && on(week[i + 1].st);
             const lab = w.st === "on" ? "belajar" : w.st === "frz" ? "dijaga Streak Freeze" : w.st === "now" ? "hari ini, belum" : "tidak belajar";
             return `<li class="sd ${w.st}${jl ? " jl" : ""}${jr ? " jr" : ""}" aria-label="${w.lab}: ${lab}"><em>${w.lab}</em><span>${w.st === "on" ? IC("check") : w.st === "frz" ? IC("snowflake") : ""}</span></li>`; }).join("")}</ol>
         </div>
-        <div class="sw-side" aria-hidden="true"><span class="sw-orb">${IC("flame")}</span></div>
+        <div class="sw-side" aria-hidden="true"><span class="sw-orb">${GIC("flame")}</span></div>
         <div class="sw-foot">
-          <span class="sw-chip frz" title="Streak Freeze menjaga streak kalau kamu absen sehari. Dapat satu tiap 7 hari beruntun, maksimal 2.">${IC("snowflake")}${L.freeze.n} Streak Freeze</span>
-          ${Math.max(L.streak.best || 0, n) ? `<span class="sw-chip">${IC("trophy")}Terbaik ${Math.max(L.streak.best || 0, n)} hari</span>` : ""}
+          <span class="sw-chip frz" title="Streak Freeze menjaga streak kalau kamu absen sehari. Dapat satu tiap 7 hari beruntun, maksimal 2.">${GIC("freeze")}${L.freeze.n} Streak Freeze</span>
+          ${Math.max(L.streak.best || 0, n) ? `<span class="sw-chip">${GIC("trophy")}Terbaik ${Math.max(L.streak.best || 0, n)} hari</span>` : ""}
+          ${weekChip()}
           ${doneToday ? "" : `<button type="button" class="pill flame sm" data-sw="go">${IC("play")}${n ? "Jaga streak" : "Mulai"}</button>`}
+        </div>
+        <div class="sw-acts">
+          <button type="button" class="sw-act" data-sw="remind" aria-expanded="false">${IC("bell")}Pengingat</button>
+          ${n || L.xp ? `<button type="button" class="sw-act" data-sw="share">${IC("share-2")}Bagikan</button>` : ""}
+        </div>
+        <div class="sw-rem" hidden>
+          <p>Pasang pengingat harian di kalender HP-mu. Pilih jamnya:</p>
+          <div>${[["07:00", "Pagi"], ["12:30", "Siang"], ["19:30", "Malam"]].map(([t, l]) => `<button type="button" class="chip" data-sw-t="${t}">${l} · ${t.replace(":", ".")}</button>`).join("")}</div>
         </div>`;
       // ikon aplikasi (PWA yang terpasang): tanda 1 kalau streak belum aman hari ini
       try { if ("setAppBadge" in navigator) { (n && !doneToday ? navigator.setAppBadge(1) : navigator.clearAppBadge()).catch(() => {}); } } catch {}
     }
     $("#swidget")?.addEventListener("click", ev => {
-      if (!ev.target.closest("[data-sw=go]")) return;
-      const nx = nextNode(); if (nx) start(nx.kind, nx.id); else start("practice");
+      const t = ev.target.closest("[data-sw-t]");
+      if (t) { remindIcs(t.dataset.swT); toast("File pengingat dibuat. Buka untuk menambahkannya ke kalender."); return; }
+      const b = ev.target.closest("[data-sw]"); if (!b) return;
+      const k = b.dataset.sw;
+      if (k === "remind") { const r = $("#swidget .sw-rem"); r.hidden = !r.hidden; b.setAttribute("aria-expanded", String(!r.hidden)); return; }
+      if (k === "share") { const n = streakNow(); return shareCard(n ? { big: n, unit: n === 1 ? "hari belajar" : "hari beruntun", icon: "yay" } : { big: L.xp, unit: "XP terkumpul", icon: "yay" }); }
+      if (k === "go") { const nx = nextNode(); if (nx) start(nx.kind, nx.id); else start("practice"); }
     });
     $("#tplan")?.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if (!b) return;
@@ -1931,8 +1999,8 @@
         </div>`;
       $("#lside").innerHTML = `${nextCard}
         <div class="le-stats">
-          <div class="le-stat${streakNow() ? " hot" : ""}">${IC("flame")}<b>${streakNow()}</b><span>hari beruntun</span></div>
-          <div class="le-stat">${IC("zap")}<b>${L.xp}</b><span>total XP</span></div>
+          <div class="le-stat${streakNow() ? " hot" : ""}">${GIC("flame")}<b>${streakNow()}</b><span>hari beruntun</span></div>
+          <div class="le-stat">${GIC("zap")}<b>${L.xp}</b><span>total XP</span></div>
           <div class="le-stat">${IC("award")}<b>${lessonsDone}</b><span>pelajaran selesai</span></div>
         </div>
         ${(() => { const cn = coreNodes(), cd = cn.filter(n => L.done[n.id]).length; return `<div class="le-box le-corebox">
@@ -2097,7 +2165,7 @@
       ov.querySelector(".le-x")?.focus();
     };
     const close = () => { if (!ov.hidden) sfx("close"); ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; renderLearn(); };
-    const heartsHtml = () => `<span class="le-hearts" aria-label="${S.hearts} nyawa">${IC("heart", "fill")}<b>${S.hearts}</b></span>`;
+    const heartsHtml = () => `<span class="le-hearts" aria-label="${S.hearts} nyawa">${GIC("heart")}<b>${S.hearts}</b></span>`;
     const shell = (body, foot) => {
       ov.innerHTML = `<div class="le-top"><button type="button" class="ibtn le-x" data-le="close" aria-label="Keluar dari pelajaran">${IC("x")}</button>
         <div class="le-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(S.prog / S.base * 100)}" aria-label="Kemajuan pelajaran"><i style="width:${Math.min(100, S.prog / S.base * 100)}%"></i></div>${heartsHtml()}</div>
@@ -2240,11 +2308,11 @@
       }
       let fb = "", label = "Periksa";
       if (s.t === "card") label = "Lanjut";
-      if (S.phase === "ok") { label = "Lanjut"; fb = `<div class="le-fb">${IC("circle-check")}<div><b>${rand(["Bagus!", "Tepat!", "Mantap!", "Ez Wizi!", "Wiz-tastic!", "Spell sukses!"])}</b>${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`; }
+      if (S.phase === "ok") { label = "Lanjut"; fb = `<div class="le-fb"><img class="wz-fb" src="icons/wizi-yay.svg" alt="" width="52" height="52"><div><b>${rand(["Bagus!", "Tepat!", "Mantap!", "Ez Wizi!", "Wiz-tastic!", "Spell sukses!"])}</b>${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`; }
       if (S.phase === "bad") {
         label = "Mengerti";
         const right = s.opts ? s.opts.find(o => o.ok)?.label : s.t === "order" ? [...s.its].sort((a, b) => a.t - b.t).map(it => it.title).join(" → ") : "";
-        fb = `<div class="le-fb">${IC("circle-x")}<div><b>Kurang tepat</b>${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.t === "match" ? `<p>Ada pasangan yang sempat tertukar. Perhatikan nomornya: angka yang sama berarti satu pasangan.</p>` : ""}${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`;
+        fb = `<div class="le-fb"><img class="wz-fb" src="icons/wizi-hmm.svg" alt="" width="52" height="52"><div><b>Kurang tepat</b>${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.t === "match" ? `<p>Ada pasangan yang sempat tertukar. Perhatikan nomornya: angka yang sama berarti satu pasangan.</p>` : ""}${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`;
       }
       if (s.t === "match" && S.phase === "ask") label = "Lanjut";
       if (s.t !== "card") body += sceneQ(s);
@@ -2317,9 +2385,10 @@
       shell(`<div class="le-end"><img class="wz wz-end" src="icons/wizi-yay.svg" alt="" width="132" height="132">
           <h2>${perfect ? "Sempurna!" : S.kind === "practice" ? "Review selesai!" : "Pelajaran selesai!"}</h2>
           <p class="le-spell">${esc(rand(WZ_SPELLS))}</p>
+          <button type="button" class="pill light sm le-sharec" data-le="sharecard">${IC("share-2")}Bagikan</button>
           <p>${today >= GOAL && today - gain < GOAL ? "Target harian tercapai. " : ""}${streakNow() > 1 ? `${streakNow()} hari beruntun. ` : ""}${perfect ? "Tanpa satu kesalahan pun." : "Soal yang salah akan muncul lagi di review berikutnya."} ${S.kind === "practice" ? "Soal yang benar dijadwalkan ulang makin jarang: 1, 3, 7, 16, lalu 35 hari." : ""}</p>
           ${S.meta ? `<div class="le-recap"><p class="le-gh">${IC("list-ordered")}<b>Intinya</b></p><ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol></div>` : ""}
-          <div class="le-res"><div class="xp">${IC("zap")}<b>+${gain}</b><span>XP</span></div><div>${IC("target")}<b>${acc}%</b><span>akurasi</span></div><div>${IC("clock")}<b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</b><span>waktu</span></div></div>
+          <div class="le-res"><div class="xp">${GIC("zap")}<b>+${gain}</b><span>XP</span></div><div>${IC("target")}<b>${acc}%</b><span>akurasi</span></div><div>${IC("clock")}<b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</b><span>waktu</span></div></div>
           ${evs.length ? `<div class="le-evs"><p>${IC("book-open")}Baca lebih lanjut di Timeline</p><ul class="pseel">${evs.map(it => `<li><button type="button" data-le="goto" data-id="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul></div>` : ""}
         </div>`,
         `<div class="le-foot"><div class="le-fin"><span></span><button type="button" class="pill flame le-go" data-le="close">Lanjut</button></div></div>`);
@@ -2333,6 +2402,7 @@
         if (k === "close") return close();
         if (k === "retry") { const { kind, id } = S; close(); return start(kind, id); }
         if (k === "goto") { const id = a.dataset.id; close(); return jumpTo(id); }
+        if (k === "sharecard") { const n = streakNow(); window.__shareCard(n ? { big: n, unit: n === 1 ? "hari belajar" : "hari beruntun" } : { big: L.xp, unit: "XP terkumpul" }); return; }
         if (k === "go") { if (!S) return; if (S.phase === "intro") { S.phase = "ask"; sfx("start"); drawStep(); ov.querySelector(".le-opt,.le-go:not([disabled])")?.focus(); return; } const s = S.queue[S.i]; if (S.phase !== "ask" || s.t === "card") return next(); if (s.t === "match") return answer(); return answer(); }
       }
       if (!S || S.phase !== "ask") return;

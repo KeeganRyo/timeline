@@ -3250,3 +3250,28 @@ html,body{background:var(--canvas)}
 .hcard .hbub h1::after{content:none}
 .hcard{gap:18px 40px;align-items:center}
 @media (max-width:700px){.hcard{padding:18px!important;border-radius:24px}.hcard .hr{gap:0}}
+
+/* ==== Ikon game: penuh warna, untuk streak, hati, XP, Streak Freeze, piala ==== */
+.ic.gic{fill-opacity:1!important;color:inherit}
+.swidget:not(.lit) .gic-flame,.le-stat:not(.hot) .gic-flame{filter:grayscale(1);opacity:.5}
+.swidget.lit .sw-n .gic,.swidget.lit .sw-orb .gic{filter:drop-shadow(0 4px 12px rgba(255,138,61,.55))}
+.le-hearts .gic{width:26px;height:26px}
+.sw-chip .gic{width:16px;height:16px}
+/* rapor mingguan */
+.sw-chip.wk em{font-style:normal;font-weight:800;margin-left:6px;font-size:11.5px}
+.sw-chip.wk em.up{color:#86efac}.sw-chip.wk em.down{color:#fda4af}
+/* pengingat dan bagikan */
+.sw-acts{grid-column:1/-1;display:flex;gap:8px;margin-top:2px}
+.sw-act{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sw-act:hover{background:rgba(255,255,255,.16)}
+.sw-act .ic{width:15px;height:15px}
+.sw-rem{grid-column:1/-1;margin-top:4px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08)}
+.sw-rem p{margin:0 0 10px;font-size:13.5px;color:rgba(255,255,255,.8)}
+.sw-rem div{display:flex;flex-wrap:wrap;gap:8px}
+.swidget .sw-rem .chip,:root[data-theme] .swidget .sw-rem .chip{background:#fff!important;color:#1e1145!important;border:0!important;box-shadow:none!important}
+.swidget .sw-rem .chip:hover{background:#ede9fe!important}
+/* Wizlet bereaksi di umpan balik soal */
+.le-fb .wz-fb{flex:none;width:52px;height:52px;margin:-6px 0 -4px -4px;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@media (prefers-reduced-motion:reduce){.le-fb .wz-fb{animation:none}}
+/* tombol bagikan di layar selesai */
+.le-sharec{margin:0 auto 14px}
