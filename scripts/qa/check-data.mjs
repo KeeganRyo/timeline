@@ -174,6 +174,15 @@ if (vers.size !== 1) err("cache", `index.html memakai beberapa versi: ${[...vers
 if ([...swv].some(v => !vers.has(v))) err("cache", `sw.js (${[...swv]}) tidak sama dengan index.html (${[...vers]})`);
 for (const m of sw.matchAll(/"([^"]+\.(?:js|css|html|png|svg|webmanifest))(?:\?v=\d+)?"/g)) if (!existsSync(join(ROOT, m[1]))) err("sw", `file di cache SW hilang: ${m[1]}`);
 for (const m of html.matchAll(/(?:href|src)="(?!https?:|#|data:|mailto:)([^"?#]+)/g)) if (!existsSync(join(ROOT, m[1]))) err("html", `file hilang: ${m[1]}`);
+// script inline hanya jalan kalau hash-nya terdaftar di CSP; kalau isinya diubah tanpa memperbarui hash, tema gelap dll. diam-diam mati
+{
+  const { createHash } = await import("node:crypto");
+  const csp = (html.match(/Content-Security-Policy"\s+content="([^"]+)"/) || [])[1] || "";
+  for (const [, code] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    const h = `'sha256-${createHash("sha256").update(code).digest("base64")}'`;
+    if (!csp.includes(h)) err("csp", `script inline tidak terdaftar di CSP, tambahkan ${h}`);
+  }
+}
 
 // ---- laporan
 console.log(`Data: ${people.size} tokoh, ${events.size} kejadian, ${Object.keys(T.places || {}).length} lokasi, ${(T.families || []).length} keluarga, ${L ? L.units.length : 0} unit belajar`);
