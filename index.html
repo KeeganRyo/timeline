@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wizi: gambaran besar ekonomi, tanpa pusing</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XgzFGSLFqUFh4xGWoz78EV7AbsFTDK/Xn9Jz3WCLfaI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XgzFGSLFqUFh4xGWoz78EV7AbsFTDK/Xn9Jz3WCLfaI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.goatcounter.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem("tl.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#111116":"#ffffff";})()</script>
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=112">
+<link rel="stylesheet" href="styles.css?v=113">
 </head>
 <body>
 
@@ -488,6 +488,7 @@
       <div class="fbody">
         <p>Maskotnya bernama Wizlet, penyihir kecil (<i lang="en">-let</i> berarti versi kecil, seperti <i lang="en">piglet</i>). Nama Wizi dari kata <i lang="en">whiz</i>, sebutan untuk orang yang jago: belajar ekonomi sampai paham gambaran besarnya, tanpa pusing. Fitur History Rhymes diambil dari ungkapan <i lang="en">history doesn't repeat itself, but it often rhymes</i>: kejadiannya tidak pernah sama persis, tapi polanya kembali. Sebelumnya app ini bernama Random Timeline, lalu Rhyme. Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek; filter "Cek fakta" menampilkan mana yang sudah dan belum. Peta: &copy; OpenStreetMap, CARTO; Leaflet.</p>
         <p>Untuk menambah atau mengoreksi kejadian, ubah <code>data.js</code>. Foto dari Wikimedia Commons dan kiriman pemilik situs (folder <code>images/own</code>); tokoh tanpa foto ditampilkan dengan inisial.</p>
+        <p id="statp" hidden>Privasi: progres belajarmu hanya tersimpan di perangkat ini. Wizi menghitung kunjungan secara anonim dengan <a href="https://www.goatcounter.com" target="_blank" rel="noopener noreferrer">GoatCounter</a>: tanpa cookie, tanpa nama atau email, dan tidak menghitung sama sekali kalau browsermu meminta tidak dilacak. <button type="button" class="linkbtn" id="statopt"></button></p>
         <p>Ikon: <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a> (lisensi ISC). Font: Plus Jakarta Sans dan Inter.</p>
         <details class="credits"><summary>Kredit foto</summary><ul id="credits"></ul></details>
       </div>
@@ -495,33 +496,33 @@
   </div>
 </footer>
 
-<script src="icons.js?v=112"></script>
-<script src="anim.js?v=112"></script>
-<script src="sound.js?v=112"></script>
-<script src="data.js?v=112"></script>
-<script src="learn.js?v=112"></script>
-<script src="learn2.js?v=112"></script>
-<script src="learn3.js?v=112"></script>
-<script src="ideas.js?v=112"></script>
-<script src="explain.js?v=112"></script>
-<script src="names.js?v=112"></script>
-<script src="quotes.js?v=112"></script>
-<script src="images/manifest.js?v=112"></script>
+<script src="icons.js?v=113"></script>
+<script src="anim.js?v=113"></script>
+<script src="sound.js?v=113"></script>
+<script src="data.js?v=113"></script>
+<script src="learn.js?v=113"></script>
+<script src="learn2.js?v=113"></script>
+<script src="learn3.js?v=113"></script>
+<script src="ideas.js?v=113"></script>
+<script src="explain.js?v=113"></script>
+<script src="names.js?v=113"></script>
+<script src="quotes.js?v=113"></script>
+<script src="images/manifest.js?v=113"></script>
 <script src="images/own/index.js"></script>
-<script src="notion-data.js?v=112"></script>
-<script src="series.js?v=112"></script>
-<script src="rhymes.js?v=112"></script>
-<script src="app.js?v=112"></script>
-<script src="daily.js?v=112"></script>
-<script src="games.js?v=112"></script>
-<script src="charts.js?v=112"></script>
-<script src="schools.js?v=112"></script>
-<script src="markets.js?v=112"></script>
-<script src="systems.js?v=112"></script>
-<script src="buyout.js?v=112"></script>
-<script src="savings.js?v=112"></script>
-<script src="loans.js?v=112"></script>
-<script src="tax.js?v=112"></script>
-<script src="sw-register.js?v=112"></script>
+<script src="notion-data.js?v=113"></script>
+<script src="series.js?v=113"></script>
+<script src="rhymes.js?v=113"></script>
+<script src="app.js?v=113"></script>
+<script src="daily.js?v=113"></script>
+<script src="games.js?v=113"></script>
+<script src="charts.js?v=113"></script>
+<script src="schools.js?v=113"></script>
+<script src="markets.js?v=113"></script>
+<script src="systems.js?v=113"></script>
+<script src="buyout.js?v=113"></script>
+<script src="savings.js?v=113"></script>
+<script src="loans.js?v=113"></script>
+<script src="tax.js?v=113"></script>
+<script src="sw-register.js?v=113"></script>
 </body>
 </html>

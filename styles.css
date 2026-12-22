@@ -3275,3 +3275,4 @@ html,body{background:var(--canvas)}
 @media (prefers-reduced-motion:reduce){.le-fb .wz-fb{animation:none}}
 /* tombol bagikan di layar selesai */
 .le-sharec{margin:0 auto 14px}
+.linkbtn{display:inline;padding:0;border:0;background:none;font:inherit;color:var(--acc-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}

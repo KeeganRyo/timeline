@@ -11,6 +11,37 @@
     freeze: '<rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.6" fill="#7cc8ff"/><path d="M7.6 8h4.6M7.6 11.3h2.4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/><path d="M14.5 16.6h2" stroke="#3d9be8" stroke-width="2" stroke-linecap="round"/>',
     trophy: '<path d="M7 3.4h10v5.7a5 5 0 0 1-10 0z" fill="#ffc83d"/><path d="M7 5H4.4v1.4A3.6 3.6 0 0 0 8 10M17 5h2.6v1.4A3.6 3.6 0 0 1 16 10" stroke="#f0a000" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M10.4 13.6h3.2l.5 3.4h-4.2z" fill="#f0a000"/><rect x="7.4" y="16.8" width="9.2" height="3.8" rx="1.6" fill="#8b5cf6"/>'
   };
+  // Statistik anonim lewat GoatCounter: tanpa cookie, tanpa data pribadi, tanpa skrip pihak ketiga (cuma satu permintaan gambar).
+  // Mati selama GOAT kosong, saat Do Not Track aktif, saat pengguna mematikannya di bagian Tentang, dan di localhost.
+  const GOAT = "";
+  const statOff = () => { try { return localStorage.getItem("tl.nostat") === "1"; } catch { return true; } };
+  const stat = (path, ev) => {
+    try {
+      if (!GOAT || statOff() || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+      if (/^(localhost|127\.|\[::1\])/.test(location.hostname) && localStorage.getItem("tl.stattest") !== "1") return;
+      const q = new URLSearchParams({ p: path, t: ev ? path : document.title, e: ev ? "true" : "false", s: `${screen.width},${screen.height},${window.devicePixelRatio || 1}`, rnd: Math.random().toString(36).slice(2, 10) });
+      if (!ev && document.referrer && !document.referrer.startsWith(location.origin)) q.set("r", document.referrer);
+      new Image().src = `https://${GOAT}.goatcounter.com/count?${q}`;
+    } catch {}
+  };
+  // sinyal "kembali": sekali per hari, berapa hari sejak kunjungan pertama (dikelompokkan), tanpa identitas apa pun
+  try {
+    const k = "tl.statday", d = new Date(), today = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    const st = JSON.parse(localStorage.getItem(k) || "{}");
+    if (!st.first) st.first = Date.now();
+    if (st.last !== today) {
+      const n = Math.floor((Date.now() - st.first) / 864e5), b = n < 4 ? String(n) : n < 7 ? "4-6" : n < 14 ? "7-13" : n < 30 ? "14-29" : "30+";
+      st.last = today; localStorage.setItem(k, JSON.stringify(st));
+      setTimeout(() => stat(`aktif-hari-ke-${b}`, true), 1500);
+    }
+  } catch {}
+  window.__stat = stat;
+  const statBtn = document.getElementById("statopt");
+  if (statBtn) {
+    const draw = () => { statBtn.textContent = statOff() ? "Statistik anonim: mati. Nyalakan" : "Statistik anonim: nyala. Matikan"; statBtn.setAttribute("aria-pressed", String(!statOff())); };
+    document.getElementById("statp").hidden = !GOAT; draw();
+    statBtn.addEventListener("click", () => { try { statOff() ? localStorage.removeItem("tl.nostat") : localStorage.setItem("tl.nostat", "1"); } catch {} draw(); });
+  }
   const GIC = n => `<svg class="ic gic gic-${n}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${GICS[n] || ""}</svg>`;
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // hanya tautan http(s) yang boleh jadi href; mencegah javascript: atau data: dari data luar (Notion)
@@ -340,11 +371,13 @@
   const paneHash = () => (!curTab || curTab.id === "beranda" ? "" : "#" + curPane);
   const tabHref = t => (t.id === "beranda" ? "#beranda" : "#" + lastPane[t.id]);
   tabbar.innerHTML = TABS.filter(t => !t.hide).map(t => `<a href="${tabHref(t)}" data-tab="${t.id}">${IC(t.ic)}<span>${t.label}</span></a>`).join("");
+  let lastStat = "";
   const showPane = (pid, opt = {}) => {
     const t = paneTab.get(pid); if (!t) return false;
     const before = viewKey();
     if (before) scrollMem.set(before, scrollY);
     curTab = t; curPane = t.stack ? t.panes[0][0] : pid; lastPane[t.id] = curPane;
+    if (curPane !== lastStat) { lastStat = curPane; stat(`/${curPane}`); }
     const vis = new Set(t.stack ? t.panes.map(p => p[0]) : [pid]);
     for (const [p] of paneTab) { const el = document.getElementById(p); if (el) el.hidden = !vis.has(p); }
     document.body.dataset.tab = t.id;
@@ -1683,6 +1716,7 @@
     };
     // kartu bagikan: gambar 1080x1350 dengan Wizlet, angka besar, dan satu kalimat khas Wizi
     const shareCard = async ({ big, unit, icon = "yay", line }) => {
+      stat("bagikan-kartu", true);
       try {
         const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
         const g = c.getContext("2d");
@@ -1841,7 +1875,7 @@
     }
     $("#swidget")?.addEventListener("click", ev => {
       const t = ev.target.closest("[data-sw-t]");
-      if (t) { remindIcs(t.dataset.swT); toast("File pengingat dibuat. Buka untuk menambahkannya ke kalender."); return; }
+      if (t) { remindIcs(t.dataset.swT); stat("pasang-pengingat", true); toast("File pengingat dibuat. Buka untuk menambahkannya ke kalender."); return; }
       const b = ev.target.closest("[data-sw]"); if (!b) return;
       const k = b.dataset.sw;
       if (k === "remind") { const r = $("#swidget .sw-rem"); r.hidden = !r.hidden; b.setAttribute("aria-expanded", String(!r.hidden)); return; }
@@ -2368,8 +2402,10 @@
       const gain = S.xp + (perfect && S.asked ? 5 : 0);
       L.xp += gain; L.days[dayKey()] = (L.days[dayKey()] || 0) + gain;
       let gotFreeze = false;
+      stat(S.kind === "lesson" ? "pelajaran-selesai" : `latihan-selesai`, true);
       if (L.streak.last !== dayKey()) {
         L.streak.n = L.streak.last === yesterday() ? L.streak.n + 1 : 1; L.streak.last = dayKey(); L.streak.best = Math.max(L.streak.best || 0, L.streak.n);
+        if ([1, 2, 3, 7, 14, 30, 100].includes(L.streak.n)) stat(`streak-${L.streak.n}-hari`, true);
         if (L.streak.n % 7 === 0 && L.freeze.n < 2) { L.freeze.n++; gotFreeze = true; }
       }
       if (gotFreeze) setTimeout(() => toast(`${L.streak.n} hari beruntun! Dapat 1 Streak Freeze`), 600);
