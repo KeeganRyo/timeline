@@ -1,6 +1,6 @@
-# Rhyme
+# Wizi
 
-Sebelumnya bernama Random Timeline. Janjinya: bikin pemula ngerti gambaran besar ekonomi tanpa pusing, lewat tujuh ide inti (`ideas.js`) dan contoh nyata dari sejarah.
+Sebelumnya bernama Random Timeline, lalu Rhyme. Janjinya: bikin pemula ngerti gambaran besar ekonomi tanpa pusing, lewat tujuh ide inti (`ideas.js`) dan contoh nyata dari sejarah.
 
 Isinya: pelajaran tiga menit per ide, linimasa kejadian dan tokoh, History Rhymes (pola yang berulang), dan alat hitung seperti dulu vs sekarang.
 

@@ -36,7 +36,7 @@ const C = appContext(W);
 const DAILY = W.DAILY || [];
 
 // ---------- teks prompt
-const SYSTEM = `Kamu redaktur "Today's Read" di Rhyme, app belajar ekonomi untuk pemula di Indonesia.
+const SYSTEM = `Kamu redaktur "Today's Read" di Wizi, app belajar ekonomi untuk pemula di Indonesia.
 Janji app: bikin pemula ngerti gambaran besar ekonomi tanpa pusing. Fondasinya kepercayaan: benar dan jelas.
 
 Aturan isi:

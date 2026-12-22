@@ -1070,7 +1070,7 @@
     try { navigator.clipboard.writeText(t).then(() => { sfx("copy"); toast(ok); }, fall); } catch { fall(); }
   };
   const shareItem = it => {
-    const url = evUrl(it), title = it.title + " · Rhyme";
+    const url = evUrl(it), title = it.title + " · Wizi";
     if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share({ title, text: it.simple || it.title, url }).catch(() => {});
     else copyText(url, "Link kejadian disalin");
   };

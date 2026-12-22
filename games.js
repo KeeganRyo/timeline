@@ -281,7 +281,7 @@
     };
     const renderEnd = () => {
       const marks = S.placed.slice(1).map(it => S.marks.includes(it.id) ? "🟥" : "🟩").join("");
-      const shareText = `Rhyme · Timeline Builder${isDaily ? " " + prettyDay(today()) : ""}\n${S.score} kartu tersusun\n${marks}`;
+      const shareText = `Wizi · Timeline Builder${isDaily ? " " + prettyDay(today()) : ""}\n${S.score} kartu tersusun\n${marks}`;
       const newBest = record(g.id, S.score, isDaily, shareText);
       cur.shareText = shareText; sfx(S.score >= 8 ? "win" : "done");
       const line = S.score >= 12 ? "Insting sejarahmu tajam sekali." : S.score >= 6 ? "Bagus. Garis waktumu makin rapi." : "Pemanasan dulu. Coba lagi, kartunya selalu berbeda.";
@@ -347,7 +347,7 @@
     const renderEnd = () => {
       const total = S.res.reduce((a, r) => a + r.p, 0);
       const sq = S.res.map(r => r.p >= 800 ? "🟩" : r.p >= 400 ? "🟨" : "🟥").join("");
-      const shareText = `Rhyme · Year Guess${isDaily ? " " + prettyDay(today()) : ""}\n${nf(total)}/5.000 ${sq}`;
+      const shareText = `Wizi · Year Guess${isDaily ? " " + prettyDay(today()) : ""}\n${nf(total)}/5.000 ${sq}`;
       const newBest = record(g.id, total, isDaily, shareText); cur.shareText = shareText; sfx(total >= 3500 ? "win" : "done");
       const line = total >= 4000 ? "Kamu seperti punya kalender di kepala." : total >= 2500 ? "Lumayan! Kebanyakan tebakanmu di era yang benar." : "Sejarah memang panjang. Coba lagi dan perhatikan petunjuk di judul.";
       stage.innerHTML = head(g, "", isDaily ? "Harian" : "") + endCard({ g, score: total, max: 5000, line, isDaily, shareText, newBest,
@@ -412,7 +412,7 @@
       if (ev.target.closest("[data-gnext]")) { S.i++; S.pick = null; render(); }
     };
     const renderEnd = () => {
-      const shareText = `Rhyme · Rhyme Detector\n${S.score}/${rounds.length} ${S.marks.map(m => m ? "🟩" : "🟥").join("")}`;
+      const shareText = `Wizi · Rhyme Detector\n${S.score}/${rounds.length} ${S.marks.map(m => m ? "🟩" : "🟥").join("")}`;
       const newBest = record(g.id, S.score, false, shareText); cur.shareText = shareText; sfx(S.score >= 6 ? "win" : "done");
       const line = S.score >= 7 ? "Kamu bisa mencium pola sebelum orang lain sadar." : S.score >= 4 ? "Pola-polanya mulai kelihatan. Baca halaman Rhymes untuk mempertajam." : "Polanya memang mirip-mirip. Buka halaman Rhymes, lalu coba lagi.";
       stage.innerHTML = head(g) + endCard({ g, score: S.score, max: rounds.length, line, isDaily: false, shareText, newBest });
@@ -453,7 +453,7 @@
       if (ev.target.closest("[data-gnext]")) { S.i++; S.pick = null; render(); }
     };
     const renderEnd = () => {
-      const shareText = `Rhyme · Who Said It?\n${S.score}/${rounds.length} ${S.marks.map(m => m ? "🟩" : "🟥").join("")}`;
+      const shareText = `Wizi · Who Said It?\n${S.score}/${rounds.length} ${S.marks.map(m => m ? "🟩" : "🟥").join("")}`;
       const newBest = record(g.id, S.score, false, shareText); cur.shareText = shareText; sfx(S.score >= 6 ? "win" : "done");
       const line = S.score >= 7 ? "Kamu hafal gaya bicara para investor besar." : S.score >= 4 ? "Lumayan. Banyak kutipan yang terdengar mirip, ya?" : "Kutipan memang sering tertukar. Halaman Quotes bisa membantu.";
       stage.innerHTML = head(g) + endCard({ g, score: S.score, max: rounds.length, line, isDaily: false, shareText, newBest });
@@ -563,7 +563,7 @@
       const sc = score(); const grade = sc >= 85 ? "A" : sc >= 70 ? "B" : sc >= 50 ? "C" : sc >= 30 ? "D" : "E";
       const avgPi = S.hist.slice(1).reduce((a, h) => a + h.pi, 0) / QUARTERS;
       const inBand = S.hist.slice(1).filter(h => Math.abs(h.pi - TARGET) <= 1).length;
-      const shareText = `Rhyme · Central Bank Chair\nNilai ${grade} (${sc}/100), inflasi di target ${inBand}/${QUARTERS} kuartal`;
+      const shareText = `Wizi · Central Bank Chair\nNilai ${grade} (${sc}/100), inflasi di target ${inBand}/${QUARTERS} kuartal`;
       const newBest = record(g.id, sc, false, shareText); cur.shareText = shareText; sfx(sc >= 70 ? "win" : "done");
       const line = { A: "Pasar percaya padamu. Inflasi terkendali tanpa mengorbankan pekerjaan.", B: "Kerja yang solid. Beberapa kuartal sempat goyah, tapi kamu membawanya kembali.", C: "Lumayan, tapi ekonomi sempat terlalu panas atau terlalu dingin.", D: "Berat, ya? Ingat: efek suku bunga datang terlambat.", E: "Ekonomi keluar jalur. Coba bergerak lebih awal, sedikit demi sedikit." }[grade];
       stage.innerHTML = head(g) + endCard({ g, score: sc, max: 100, line: `<b class="ggrade g${grade}">Nilai ${grade}</b> ${esc(line)}`, isDaily: false, shareText, newBest,
