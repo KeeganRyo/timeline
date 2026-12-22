@@ -3057,3 +3057,24 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
   .qfoot:has(>.qcopy) .qwho{min-width:0}
   .qfoot>.qcopy{flex:none}
 }
+
+/* iOS: kalau layar yang terlihat bergeser dari dasar elemen fixed/sticky (lihat vvSync di app.js), bar dan lapisan penuh digeser balik */
+.vvfix .topbar{translate:0 var(--vvt,0px)}
+.vvfix .sheet,.vvfix .reel,.vvfix .le-ov,.vvfix .obdlg,.vvfix .phdlg{translate:0 var(--vvt,0px)}
+@media (max-width:900px){.vvfix .tabbar{translate:0 var(--vvb,0px)}}
+.vvfix .toast{translate:0 var(--vvb,0px)}
+
+/* label kecil di atas kartu: satu gaya (mono, huruf kapital) di Home, Learn, tutor, dan onboarding */
+.tp-k,.ob-k{font:500 11.5px/1.3 var(--mono);letter-spacing:.06em}
+.hnl,.le-nk,.iden,.idelk{font-size:11.5px;letter-spacing:.06em}
+.le-nk .ic{color:#5eead4}
+/* kartu tujuh ide di HP: ikon di samping judul supaya kartu lebih pendek dan rapat */
+@media (max-width:560px){
+  .idec a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;align-items:center}
+  .idetop{display:contents}
+  .ideic{grid-column:1;grid-row:1/3;align-self:center}
+  .idec a>b{grid-column:2;grid-row:1;align-self:end;min-width:0}
+  .iden{grid-column:3;grid-row:1;align-self:start;margin-top:3px}
+  .idec a>em{grid-column:2/4;grid-row:2;align-self:start}
+  .idec a>p,.idec a>.ideq,.idec a>.idep{grid-column:1/-1}
+}

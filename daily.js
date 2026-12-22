@@ -1,12 +1,13 @@
 // Today's Read: satu berita ekonomi nyata per hari, dibedah pakai tujuh ide dan satu pertanyaan tetap
 // ("siapa yang kena, dan apa yang terjadi sesudahnya?"), lalu disambungkan ke kejadian sejarah di Timeline.
-// DEMO: isinya ditulis dan dicek manual dari sumber yang dicantumkan. Rencananya, draf dibantu AI tiap pagi
-// lalu dicek manusia sebelum tayang. Satu draf dipakai semua pengguna, jadi biayanya tidak bertambah per orang.
+// Berita bertanda by: "ai" disiapkan pipeline (scripts/daily/draft.mjs, Senin/Rabu/Jumat) lalu dicek manusia lewat
+// pull request sebelum tayang; sisanya ditulis manual. Satu draf dipakai semua pengguna, jadi biayanya tidak bertambah per orang.
 // Dimuat setelah app.js (memakai window.TL, window.IDEAS, window.SCENE).
 window.DAILY = [
   {
     "id": "d20261222-harga-bbm",
     "date": "2026-12-22",
+    "by": "ai",
     "min": 2,
     "title": "Harga Pertalite dan Solar ditahan sampai akhir 2026, harga 2027 belum diputuskan",
     "lead": "Hampir semua orang yang naik motor, mobil, atau angkutan umum ikut kena kalau harga BBM subsidi berubah tahun depan.",
@@ -16,7 +17,7 @@ window.DAILY = [
     ],
     "what": [
       "Pada 18 Desember 2026, Menteri ESDM Bahlil Lahadalia mengumumkan pemerintah menjaga harga BBM subsidi tidak naik sampai 31 Desember 2026. Untuk 2027, ia minta waktu karena Kementerian ESDM masih menghitung kemampuan keuangan negara bersama Kementerian Keuangan.",
-      "Menurut CNBC Indonesia, per 22 Desember 2026 di SPBU Pertamina wilayah DKI Jakarta, Pertalite masih Rp10.000 per liter dan Solar subsidi Rp6.800. Pertamax, yang tidak disubsidi, Rp15.950.",
+      "Menurut CNBC Indonesia, harga di SPBU Pertamina wilayah DKI Jakarta tidak berubah sejak 1 Desember 2026 dan masih berlaku per 22 Desember: Pertalite Rp10.000 per liter dan Solar subsidi Rp6.800. Pertamax, yang tidak disubsidi, Rp15.950.",
       "Pada 22 Desember 2026, anggota Dewan Energi Nasional (DEN) Saleh Abdurrahman menyatakan belum ada kepastian Pertalite naik pada 2027. Menurutnya, keputusan ada di tangan Presiden."
     ],
     "ctx": "Harga BBM subsidi naik 2022",
@@ -295,7 +296,7 @@ window.DAILY = [
 
         <footer class="dl-foot">
           <p class="dl-src">${IC("badge-check")}<span>Sumber: ${d.src.map(([lab, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(host(u))}">${esc(lab)}</a>`).join(" · ")}</span></p>
-          <p class="dl-demo">${IC("sparkles")}<span>Demo. Berita ini ditulis dan dicek manual dari sumber di atas. Nanti drafnya dibantu AI setiap pagi, lalu dicek manusia sebelum tayang.</span></p>
+          <p class="dl-demo">${IC(d.by === "ai" ? "sparkles" : "pencil-line")}<span>${d.by === "ai" ? "Drafnya disiapkan AI dari sumber di atas, lalu dicek manusia sebelum tayang." : "Ditulis dan dicek manual dari sumber di atas."}</span></p>
         </footer>
         </div>
       </article>`;

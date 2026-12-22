@@ -382,6 +382,40 @@
     else if (tabbar.parentNode !== tbAct.parentNode) tbAct.before(tabbar);
   };
   mqTab.addEventListener?.("change", placeTab); placeTab();
+  // iOS kadang membiarkan layar yang terlihat (visual viewport) bergeser dari dasar posisi elemen fixed/sticky,
+  // misalnya setelah keyboard ditutup atau bar Safari mengecil. Akibatnya bar bawah melayang di tengah layar dan
+  // header hilang ke atas. Selisihnya diukur lalu bar digeser balik. Saat mengetik dibiarkan seperti bawaan iOS.
+  if (window.visualViewport) {
+    const vv = window.visualViewport, rootS = document.documentElement.style;
+    const probe = document.createElement("div");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.cssText = "position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none";
+    document.body.append(probe);
+    const typing = () => { const a = document.activeElement; return !!a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
+    let vvRaf = 0, vvT = 0, vvB = 0;
+    const vvSync = () => {
+      vvRaf = 0;
+      let t = 0, b = 0;
+      if (Math.abs(vv.scale - 1) < 0.01 && !typing()) {
+        t = Math.round(vv.offsetTop);
+        b = Math.round(vv.offsetTop + vv.height - probe.getBoundingClientRect().height);
+        if (Math.abs(t) < 2) t = 0; if (Math.abs(b) < 2) b = 0;
+      }
+      if (t === vvT && b === vvB) return;
+      vvT = t; vvB = b;
+      rootS.setProperty("--vvt", t + "px"); rootS.setProperty("--vvb", b + "px");
+      document.documentElement.classList.toggle("vvfix", !!(t || b));
+    };
+    const vvQueue = () => { if (!vvRaf) vvRaf = requestAnimationFrame(vvSync); };
+    vv.addEventListener("resize", vvQueue); vv.addEventListener("scroll", vvQueue);
+    addEventListener("scroll", vvQueue, { passive: true });
+    // setelah keyboard ditutup, minta iOS menyusun ulang posisi lalu ukur lagi
+    document.addEventListener("focusout", e => {
+      if (!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.isContentEditable) return;
+      setTimeout(() => { if (!typing()) { scrollTo(scrollX, scrollY); vvQueue(); } }, 120);
+    });
+    addEventListener("pageshow", vvQueue); vvSync();
+  }
   const setNavH = () => document.documentElement.style.setProperty("--navh", topbar.offsetHeight + "px");
   new ResizeObserver(setNavH).observe(topbar); setNavH();
 
@@ -1613,7 +1647,7 @@
       const pct = Math.round(doneN / Math.max(1, lessons.length) * 100);
       const why = !cur ? "" : cur.kind === "review" ? "Campuran soal dari semua pelajaran di unit ini, supaya yang tadi dipelajari benar-benar nempel." : LE.meta && LE.meta[cur.id] ? LE.meta[cur.id].why : "";
       el.innerHTML = cur
-        ? `<span class="hnl">${IC(cur.u.icon)}${Object.keys(L.done).length ? "Continue learning" : "Start here"}${CH[cur.ch].start ? "" : ` · ${esc(chLabel(CH[cur.ch]))}`}</span>
+        ? `<span class="hnl">${IC(cur.u.icon)}${Object.keys(L.done).length ? "Berikutnya" : "Mulai dari sini"}${CH[cur.ch].start ? "" : ` · ${esc(chLabel(CH[cur.ch]))}`}</span>
           <b class="hnt">${esc(cur.title)}</b>
           ${why ? `<span class="hnw">${esc(why)}</span>` : ""}
           <span class="hnbar" aria-hidden="true"><i style="width:${Math.max(pct, 2)}%"></i></span>
@@ -1631,7 +1665,7 @@
       el.parentElement.classList.toggle("fresh", !L.prof && !Object.keys(L.done).length);
       if (!L.prof && !draft) {
         el.innerHTML = `<div class="tp-setup tp-intro">
-          <p class="tp-k">${IC("compass")}Your Tutor</p>
+          <p class="tp-k">${IC("compass")}Tutor</p>
           <h2 id="plan-h">Belum tahu mulai dari mana?</h2>
           <p class="tp-sub">Jawab tiga pertanyaan singkat (30 detik). Tutor menandai ide yang paling penting untuk tujuanmu dan menyusun rencana harian, lalu kamu langsung masuk pelajaran pertama.</p>
           <div class="tp-act"><button type="button" class="pill flame" data-tp="ob">${IC("sparkles")}Atur tutorku</button><button type="button" class="pill outline" data-tp="lesson">${IC("play")}Langsung belajar</button></div>
@@ -1642,7 +1676,7 @@
         const d = draft || { goal: "", level: "", mins: 0 };
         const ready = d.goal && d.level && d.mins;
         el.innerHTML = `<div class="tp-setup">
-          <p class="tp-k">${IC("compass")}Your Tutor</p>
+          <p class="tp-k">${IC("compass")}Tutor</p>
           <h2 id="plan-h">${L.prof ? "Ubah rencana belajarmu" : "Atur tutor pribadimu"}</h2>
           <p class="tp-sub">Tiga pertanyaan singkat. Jawabanmu menentukan ide yang jadi fokus, target harian, dan rencana belajar setiap hari.</p>
           <fieldset><legend>1. Kamu belajar untuk apa?</legend><div class="tp-opts">${Object.entries(GOALS).map(([k, [lab, ic]]) => tpOpt("g", k, d.goal, lab, "", ic)).join("")}</div></fieldset>
@@ -1770,7 +1804,7 @@
           <div class="ob-act"><button type="button" class="pill flame" data-ob="next">${IC("sparkles")}Mulai</button><button type="button" class="pill outline" data-ob="skip">Lihat-lihat dulu</button></div>`;
       } else if (step <= 3) {
         const [key, q, sub, opts] = OB_Q[step - 1];
-        body = `<p class="ob-k">${IC("compass")}Your Tutor · ${step}/3</p>
+        body = `<p class="ob-k">${IC("compass")}Tutor · ${step}/3</p>
           <h2 id="ob-h">${esc(q)}</h2><p class="ob-sub">${esc(sub)}</p>
           <div class="ob-opts">${opts().map(([v, lab, em, ic]) => `<button type="button" class="tp-opt ob-opt" data-obv="${key}:${v}" aria-pressed="${String(ans[key]) === v}">${ic ? IC(ic) : ""}<span><b>${esc(lab)}</b>${em ? `<em>${esc(em)}</em>` : ""}</span></button>`).join("")}</div>
           <div class="ob-act"><button type="button" class="pill outline sm" data-ob="back">${IC("arrow-left")}Kembali</button></div>`;
@@ -1989,7 +2023,7 @@
         </a></li>`;
       }).join("");
       const lens = $("#idelens");
-      if (lens) lens.innerHTML = `<span class="sic">${IC("users")}</span><div><p class="idelk">The one question</p><b>${esc(IDEAS.lens)}</b><p>${esc(IDEAS.lensNote || "")}</p></div>`;
+      if (lens) lens.innerHTML = `<span class="sic">${IC("users")}</span><div><p class="idelk">Pertanyaan sakti</p><b>${esc(IDEAS.lens)}</b><p>${esc(IDEAS.lensNote || "")}</p></div>`;
     };
     $("#idegrid")?.addEventListener("click", ev => {
       const a = ev.target.closest("[data-idea]"); if (!a) return;

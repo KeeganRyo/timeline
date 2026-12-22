@@ -102,7 +102,7 @@ const fromEntry = d => ({
 const toEntry = o => {
   const base = `d${today.replace(/-/g, "")}-${String(o.slug || "berita").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "berita"}`;
   let id = base, n = 2; while (DAILY.some(d => d.id === id)) id = `${base}-${n++}`;
-  const e = { id, date: today, min: o.min, title: o.title, lead: o.lead, ideas: o.ideas, what: o.what };
+  const e = { id, date: today, by: "ai", min: o.min, title: o.title, lead: o.lead, ideas: o.ideas, what: o.what };
   if (o.ctx) e.ctx = o.ctx;
   e.why = { h: o.why.h, t: o.why.t }; if (o.why.scene) e.why.scene = o.why.scene;
   e.who = { win: o.who.win.map(r => [r.icon, r.label, r.text]), lose: o.who.lose.map(r => [r.icon, r.label, r.text]) };
