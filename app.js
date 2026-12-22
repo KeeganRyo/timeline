@@ -1665,6 +1665,7 @@
       el.parentElement.classList.toggle("fresh", !L.prof && !Object.keys(L.done).length);
       if (!L.prof && !draft) {
         el.innerHTML = `<div class="tp-setup tp-intro">
+          <img class="wz wz-tp" src="icons/wizi-hmm.svg" alt="" width="76" height="76">
           <p class="tp-k">${IC("compass")}Tutor</p>
           <h2 id="plan-h">Belum tahu mulai dari mana?</h2>
           <p class="tp-sub">Jawab tiga pertanyaan singkat (30 detik). Tutor menandai ide yang paling penting untuk tujuanmu dan menyusun rencana harian, lalu kamu langsung masuk pelajaran pertama.</p>
@@ -1793,7 +1794,7 @@
       const skip = `<button type="button" class="ob-skip" data-ob="skip">Lewati</button>`;
       let body;
       if (step === 0) {
-        body = `<span class="logo ob-logo"><img src="icons/logo.svg" alt="" width="56" height="56"></span>
+        body = `<img class="wz wz-ob" src="icons/wizi-hi.svg" alt="" width="104" height="104">
           <h2 id="ob-h">Gambaran besar ekonomi, tanpa pusing.</h2>
           <p class="ob-sub">Tidak perlu latar belakang ekonomi atau keuangan. Kamu cukup penasaran.</p>
           <ul class="ob-feat">
@@ -2255,7 +2256,7 @@
       const secs = Math.round((Date.now() - S.t0) / 1000);
       if (!ok) {
         sfx("fail");
-        shell(`<div class="le-end bad"><span class="le-big">${IC("heart-crack")}</span><h2>Out of hearts</h2><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
+        shell(`<div class="le-end bad"><img class="wz wz-end" src="icons/wizi-hmm.svg" alt="" width="132" height="132"><h2>Out of hearts</h2><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
           `<div class="le-foot"><div class="le-fin"><button type="button" class="pill outline" data-le="close">Keluar</button><button type="button" class="pill dark le-go" data-le="retry">${IC("rotate-ccw")}Coba lagi</button></div></div>`);
         ov.querySelector(".le-go").focus();
         return;
@@ -2278,7 +2279,7 @@
       const today = L.days[dayKey()];
       sfx(perfect ? "win" : "done");
       if (today >= GOAL && today - gain < GOAL) setTimeout(() => sfx("goal"), 650);
-      shell(`<div class="le-end"><span class="le-big">${IC(perfect ? "party-popper" : "trophy")}</span>
+      shell(`<div class="le-end"><img class="wz wz-end" src="icons/wizi-yay.svg" alt="" width="132" height="132">
           <h2>${perfect ? "Sempurna!" : S.kind === "practice" ? "Review selesai!" : "Pelajaran selesai!"}</h2>
           <p>${today >= GOAL && today - gain < GOAL ? "Target harian tercapai. " : ""}${streakNow() > 1 ? `${streakNow()} hari beruntun. ` : ""}${perfect ? "Tanpa satu kesalahan pun." : "Soal yang salah akan muncul lagi di review berikutnya."} ${S.kind === "practice" ? "Soal yang benar dijadwalkan ulang makin jarang: 1, 3, 7, 16, lalu 35 hari." : ""}</p>
           ${S.meta ? `<div class="le-recap"><p class="le-gh">${IC("list-ordered")}<b>Intinya</b></p><ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol></div>` : ""}

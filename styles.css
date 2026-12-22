@@ -3078,3 +3078,13 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
   .idec a>em{grid-column:2/4;grid-row:2;align-self:start}
   .idec a>p,.idec a>.ideq,.idec a>.idep{grid-column:1/-1}
 }
+
+/* Wizi, maskot penyihir kecil: melayang pelan, muncul di onboarding, kartu Tutor, dan akhir pelajaran */
+.wz{display:block;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none;animation:wzfloat 3.6s ease-in-out infinite}
+@keyframes wzfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
+.wz-ob{width:104px;margin:0 0 10px -8px}
+.tp-intro{position:relative}
+.wz-tp{position:absolute;z-index:1;top:10px;right:14px;width:76px}
+.tp-intro .tp-k,.tp-intro h2{margin-right:78px}
+.wz-end{width:132px;margin:0 auto;animation:pop .5s cubic-bezier(.3,1.6,.5,1),wzfloat 3.6s ease-in-out .5s infinite}
+@media (prefers-reduced-motion:reduce){.wz{animation:none}}
