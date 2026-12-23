@@ -1,6 +1,17 @@
 {
   const D = window.TIMELINE;
+  // versi Inggris (history.en.js): teks History ditukar per kalimat. Judul kejadian dan nama tokoh tetap bahasa asli
+  // di data karena dipakai sebagai kunci (koleksi, peta, foto, tautan); keduanya diterjemahkan saat tampil lewat kamus i18n.
+  if (window.TL_LANG === "en" && window.HIST_EN) {
+    const S = window.HIST_EN.s || {};
+    const swap = o => { for (const k in o) { const v = o[k]; if (typeof v === "string") { if (S[v]) o[k] = S[v]; } else if (v && typeof v === "object") swap(v); } };
+    for (const o of [D, window.RHYMES, window.EXPLAIN]) if (o) swap(o);
+    const T = Object.assign({}, window.HIST_EN.t);
+    for (const p of D.people || []) { const n = T[p.name] || p.name; T[p.name + " lahir"] = n + " is born"; T[p.name + " wafat"] = n + " dies"; }
+    if (window.TL_ADD) window.TL_ADD(T);
+  }
   const IMG = window.IMAGES || {};
+  if (window.TL_LANG === "en") for (const v of Object.values(IMG)) if (v && v.artist === "Tidak diketahui") v.artist = "Unknown";
   const $ = s => document.querySelector(s);
   const IC = (n, c) => (window.ic ? window.ic(n, c) : "");
   // Ikon game (gaya chunky penuh warna) untuk streak, hati, XP, Streak Freeze, piala. Ikon garis (Lucide) tetap untuk navigasi.
@@ -3053,7 +3064,7 @@
 
   // ---- photo credits
   $("#credits").innerHTML = Object.entries(IMG).map(([k, v]) =>
-    `<li>${esc(k)}: ${esc(v.artist)}, ${esc(v.license)}, ${safeUrl(v.page) ? `<a href="${esc(safeUrl(v.page))}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>` : "Wikimedia Commons"}</li>`).join("") || "<li>Belum ada foto.</li>";
+    `<li>${esc(window.TL_T ? window.TL_T(k) : k)}: ${esc(v.artist)}, ${esc(v.license)}, ${safeUrl(v.page) ? `<a href="${esc(safeUrl(v.page))}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>` : "Wikimedia Commons"}</li>`).join("") || "<li>Belum ada foto.</li>";
 
 
   // ---- kutipan: satu kutipan hari ini, lalu semua kutipan bisa disaring per tema

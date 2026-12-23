@@ -297,6 +297,36 @@
     "Buka kejadian di Timeline, lalu ketuk": "Open an event in the Timeline, then tap", "Simpan": "Save", "atau": "or", "Catatan": "Note", ". Semuanya muncul di sini.": ". Everything shows up here.",
     "Nothing saved yet.": "Nothing saved yet."
   });
+  // History: label tampilan (isi kejadian ada di history.en.js)
+  Object.assign(D, {
+    "Kejadiannya tidak pernah sama persis, tapi polanya kembali: gelembung, cetak uang, utang dolar, rush bank. Pilih satu pola untuk melihat kejadian-kejadiannya berjajar di satu rel waktu, apa yang selalu sama, apa yang berubah, dan tandanya hari ini.": "Events are never exactly the same, but the patterns come back: bubbles, money printing, dollar debt, bank runs. Pick a pattern to see its events lined up on one timeline, what always stays the same, what changes, and the signs to watch for today.",
+    "Putar sebagai cerita": "Play as a story", "Bedanya": "How it differs", "Pilih satu tahap untuk melihat bagaimana tiap kejadian melewatinya.": "Pick a stage to see how each event went through it.",
+    "Language: English. Ganti ke Bahasa Indonesia": "Language: English. Switch to Bahasa Indonesia", "Pilih pola": "Choose a pattern", "Tahap rima": "Rhyme stages", "Pola lain": "Other patterns",
+    "Putar otomatis": "Autoplay", "Tutup": "Close", "Gampangnya": "In plain words", "Konteks": "Context", "Sebelumnya": "Previous", "Pola:": "Pattern:",
+    "Kumpulan kejadian dengan satu tema. Putar sebagai cerita, satu kejadian per layar, atau tampilkan saja di Timeline.": "Events grouped by theme. Play them as a story, one event per screen, or just show them in the Timeline.",
+    "Putar cerita": "Play story", "Putar rantai sebab-akibat": "Play the cause-and-effect chain",
+    "Siapa belajar dari siapa. Ilmu, cara berpikir, dan jaringan diwariskan seperti silsilah keluarga: dari ruang kelas Benjamin Graham, rumah kos Tjokroaminoto, sampai meja Soros. Nama bergaris bawah membuka profilnya.": "Who learned from whom. Knowledge, ways of thinking and networks are passed down like a family tree: from Benjamin Graham's classroom and Tjokroaminoto's boarding house to Soros's desk. Underlined names open a profile.",
+    "Murid": "Student", "Mitra:": "Partner:", "Anak didik": "Protégé", "Terinspirasi olehnya": "Inspired by their example",
+    "Guru, atasan, dan mitra yang membentuk tokoh-tokoh lain di Timeline.": "Teachers, bosses and partners who shaped other people in the Timeline.",
+    "Guru": "Teacher", "Panutan, lewat buku atau teladan": "Role model, through books or example", "Atasan dan mentor": "Boss and mentor", "Mitra": "Partner", "bermitra dengan": "partnered with",
+    "Belajar dari": "Learned from", "Murid dan penerus": "Students and successors", "Ganti foto": "Change photo", "Tutup profil": "Close profile",
+    "Cari kejadian": "Search events", "Terlama dulu": "Oldest first", "Terbaru dulu": "Newest first", "Konteks & selengkapnya": "Context & more", "Foto": "Photo",
+    "Cari tokoh, kejadian, atau fakta": "Search people, events or facts",
+    "Wafat": "Deaths", "Wilayah": "Region", "Bidang": "Field", "Perang & legenda": "War & legend", "Abad": "Century", "Cek fakta": "Fact check", "Dicocokkan ke sumber": "Checked against sources", "Draf": "Draft",
+    "Simpan catatan": "Save note", "Tulis apa yang kamu pelajari, pertanyaan, atau hubungannya dengan hidupmu.": "Write what you learned, a question, or how it connects to your life.",
+    "Pilih foto": "Choose a photo", "Foto dikecilkan otomatis (maks. 480px) dan disimpan di browser ini, ikut masuk file cadangan.": "Photos are shrunk automatically (max. 480px) and saved in this browser, and they are included in your backup file.",
+    "Supaya tampil di semua perangkat": "To show it on every device", "Pilih foto di atas, lalu unduh file siap unggah (sudah bernama benar).": "Choose a photo above, then download the ready-to-upload file (already correctly named).",
+    "Unggah ke folder": "Upload to the folder", "di GitHub dengan nama": "on GitHub with the name", "Salin nama": "Copy name",
+    "Selesai. Situs memasang fotonya otomatis dalam beberapa menit, tanpa ubah kode.": "Done. The site adds the photo automatically within a few minutes, with no code changes.", "Buka halaman unggah GitHub": "Open the GitHub upload page",
+    "Hapus filter": "Clear filters", "Tidak ada kejadian yang cocok dengan filter ini. Coba kata kunci lain atau pilih \"Semua\".": "No events match these filters. Try another keyword or choose \"All\".",
+    "Ketuk penanda berangka untuk memperbesar, ketuk foto untuk melihat kejadiannya. Geser dengan satu jari, perbesar dengan dua jari. Peta hanya memuat kejadian yang tempatnya pasti; krisis, perang besar, dan kebijakan nasional yang menyebar tidak dipetakan.": "Tap a numbered marker to zoom in, tap a photo to see the event. Drag with one finger, zoom with two. The map only shows events with a definite location; crises, major wars and nationwide policies are not mapped.",
+    "Lompat ke wilayah": "Jump to region", "Peta lokasi kejadian": "Map of event locations",
+    "Dinasti yang membentuk sejarah ekonomi dunia, dari bankir Medici sampai Tata, dan keluarga konglomerat Indonesia. Tiap dinasti dilengkapi perannya: dari mana hartanya, bagaimana bertahan atau runtuh, dan pelajarannya. Nama bergaris bawah bisa diklik untuk membuka kisahnya; silsilah hanya memuat anggota yang relevan.": "The dynasties that shaped the world's economic history, from the Medici bankers to the Tatas, and Indonesia's conglomerate families. Each dynasty comes with its role: where the wealth came from, how it survived or collapsed, and the lesson. Underlined names open their story; the family trees only include the relevant members.",
+    "Geser ke kiri dan kanan untuk melihat seluruh silsilah.": "Swipe left and right to see the whole family tree.", "Pilih kelompok keluarga": "Choose a family group", "Lompat ke keluarga": "Jump to a family", "menikah dengan": "married to",
+    "Siapa hidup sezaman dengan siapa? Garis hidup para tokoh dijajarkan dalam satu skala waktu, jadi kelihatan siapa yang bisa saling bertemu dan siapa yang hanya membaca karya pendahulunya.": "Who lived at the same time as whom? The lifelines of these people are lined up on one time scale, so you can see who could have met and who only read the work of those before them.",
+    "Peristiwa tahun ini:": "Events this year:", "Geser kursor di grafik untuk melihat siapa yang hidup di tahun itu. Klik nama tokoh untuk melompat ke kisahnya.": "Move the cursor over the chart to see who was alive that year. Click a name to jump to their story.",
+    "Pilih era": "Choose an era", "Grafik rentang hidup. Geser kursor atau pakai tombol panah untuk memilih tahun.": "Lifespan chart. Move the cursor or use the arrow keys to pick a year."
+  });
   // tujuan belajar di tutor
   Object.assign(D, {
     "Paham berita ekonomi": "Understand economic news", "Investasi lebih cerdas": "Invest smarter", "Atur uang pribadi": "Manage my own money",
@@ -304,6 +334,12 @@
   });
   const MON = { Januari: "January", Februari: "February", Maret: "March", April: "April", Mei: "May", Juni: "June", Juli: "July", Agustus: "August", September: "September", Oktober: "October", November: "November", Desember: "December" };
   const tr = s => D[s] || s;
+  const when = s => {
+    const ap = /^sekitar /.test(s); let a = s.replace(/^sekitar /, "");
+    a = a.replace(/(\d{1,2}(?:–\d{1,2})?) (\w+) (\d+)/g, (m, d, mo, y) => MON[mo] ? `${MON[mo]} ${d}, ${y}` : m).replace(/(\d{1,2}) (\w+)\b/g, (m, d, mo) => MON[mo] ? `${MON[mo]} ${d}` : m)
+      .replace(/\b(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\b/g, mo => MON[mo]).replace(/ SM\b/g, " BC");
+    return (ap ? "around " : "") + a;
+  };
   const day = n => +n === 1 ? "day" : "days";
   // teks berangka: [pola, pengganti]
   const P = [
@@ -374,13 +410,42 @@
     [/^(.+) · Pelajaran (\d+)$/, (m, u, n) => `${u} · Lesson ${n}`],
     [/^(\d+) (\w+)$/, (m, d, mo) => MON[mo] ? `${MON[mo]} ${d}` : m],
     [/^(\w+) (\d{3,4})$/, (m, mo, y) => MON[mo] ? `${MON[mo]} ${y}` : m],
-    [/^(\d+) (\w+) (\d{3,4})$/, (m, d, mo, y) => MON[mo] ? `${MON[mo]} ${d}, ${y}` : m]
+    [/^(\d+) (\w+) (\d{3,4})$/, (m, d, mo, y) => MON[mo] ? `${MON[mo]} ${d}, ${y}` : m],
+    // History
+    [/^(\d[\d.]*) tahun (kemudian|sebelumnya)$/, (m, n, w) => `${n.replace(/\./g, ",")} ${n === "1" ? "year" : "years"} ${w === "kemudian" ? "later" : "earlier"}`],
+    [/^(.+) · (\d+) kejadian$/, (m, x, n) => `${tr(x)} · ${n} ${n === "1" ? "event" : "events"}`],
+    [/^· (\d+) kejadian$/, (m, n) => `· ${n} ${n === "1" ? "event" : "events"}`],
+    [/^(\d+) kejadian, (.+) sampai (.+)$/, (m, n, a, b) => `${n} events, ${a.replace(/ SM$/, " BC")} to ${b.replace(/ SM$/, " BC")}`],
+    [/^(\d+) hubungan$/, (m, n) => `${n} connections`],
+    [/^(\d+) kejadian dan (\d+) tokoh, dari (.+) sampai (.+)\. Cari, saring, atau putar Story Mode untuk menelusurinya seperti cerita\.$/, (m, a, b, c, d) => `${a} events and ${b} people, from ${c.replace(/ SM$/, " BC")} to ${d}. Search, filter, or play Story Mode to explore them like a story.`],
+    [/^Menampilkan (\d+) dari (\d+) kejadian\.$/, (m, a, b) => `Showing ${a} of ${b} events.`],
+    [/^Konteks & (\d+) fakta lainnya$/, (m, n) => `Context & ${n} more ${n === "1" ? "fact" : "facts"}`],
+    [/^(\d+) fakta lainnya$/, (m, n) => `${n} more ${n === "1" ? "fact" : "facts"}`],
+    [/^Hidup (\d+) tahun, sampai (.+)\.$/, (m, n, y) => `Lived ${n} years, until ${y.replace(/ SM$/, " BC")}.`],
+    [/^Hidup (\d+) tahun$/, (m, n) => `Lived ${n} years`],
+    [/^Wafat di usia (\d+) tahun\.$/, (m, n) => `Died at age ${n}.`],
+    [/^Kini berusia (\d+) tahun\.$/, (m, n) => `Now ${n} years old.`],
+    [/^Kini sekitar (\d+) tahun\.$/, (m, n) => `Now about ${n} years old.`],
+    [/^usia (\d+) tahun$/, (m, n) => `age ${n}`],
+    [/^hidup bersamaan (\d+) tahun$/, (m, n) => `alive at the same time for ${n} years`],
+    [/^Lihat profil (.+)$/, (m, x) => `View profile: ${tr(x)}`],
+    [/^(Tambah|Ganti) foto (.+)$/, (m, a, x) => `${a === "Tambah" ? "Add" : "Change"} photo: ${tr(x)}`],
+    [/^Catatan untuk (.+)$/, (m, x) => `Note on ${tr(x)}`],
+    [/^Rantai: (.+)$/, (m, x) => `Chain: ${tr(x)}`],
+    [/^Putar rantai sebab-akibat · (\d+) kejadian$/, (m, n) => `Play the cause-and-effect chain · ${n} events`],
+    [/^(\d+) dari (\d+) kejadian yang tampil punya lokasi\. Peta mengikuti filter di Timeline\. Angka di penanda adalah jumlah kejadian; ketuk untuk memperbesar\.$/, (m, a, b) => `${a} of ${b} events shown have a location. The map follows the Timeline filters. The number on a marker is how many events are there; tap to zoom in.`],
+    [/^\+(\d+) tokoh lain$/, (m, n) => `+${n} more people`],
+    [/^, dan (\d+) lainnya$/, (m, n) => `, and ${n} more`],
+    [/^(\d+) SM$/, (m, n) => `${n} BC`],
+    [/^(.+)–kini$/, (m, a) => `${a}–present`],
+    [/^(Lahir|Wafat), (.+)$/, (m, a, x) => `${a === "Lahir" ? "Born" : "Died"}, ${when(x)}`],
+    [/^(sekitar )?[\d\s–,]*(SM|BC|Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)?[\s\d–,A-Za-z]*$/, m => m.replace(/^sekitar /, "").split(/[^A-Za-z]+/).every(w => !w || w === "SM" || w === "BC" || MON[w]) ? when(m) : m]
   ];
   const T = s => {
     const k = s.replace(/\s+/g, " ").trim();
     if (!k || !/[A-Za-z]/.test(k)) return null;
     if (D[k]) return D[k] === k ? null : D[k];
-    if (!/\d|·|:|\. |Fokus|Selamat|Today|inti/.test(k)) return null;
+    if (!/\d|·|:|\. |Fokus|Selamat|Today|inti|Lihat profil|foto|Catatan untuk|sekitar|kini/.test(k)) return null;
     for (const [re, f] of P) { const m = k.match(re); if (m) { const r = f(...m); if (r !== k) return r; } }
     // beberapa kalimat yang digabung: terjemahkan per kalimat kalau semuanya dikenal
     const ps = k.split(/(?<=[.!?]) (?=[A-Z])/);
@@ -390,8 +455,8 @@
   window.TL_T = s => T(s) || s;
   // kamus tambahan dari file lain (learn.en.js: teks ilustrasi Go Deeper)
   window.TL_ADD = o => { Object.assign(D, o); };
-  // terjemahan Go Deeper (~130 KB) hanya dimuat di versi Inggris, tepat sesudah file ini dan sebelum ideas.js memakainya
-  if (document.currentScript && document.readyState === "loading") document.write('<script src="learn.en.js' + (document.currentScript.src.match(/\?v=\d+/) || [""])[0] + '"><\/script>');
+  // terjemahan Go Deeper dan History (besar) hanya dimuat di versi Inggris, tepat sesudah file ini dan sebelum ideas.js dan app.js memakainya
+  if (document.currentScript && document.readyState === "loading") { const v = (document.currentScript.src.match(/\?v=\d+/) || [""])[0]; document.write('<script src="learn.en.js' + v + '"><\/script><script src="history.en.js' + v + '"><\/script>'); }
   const ATTR = ["aria-label", "title", "placeholder", "alt"];
   const doText = n => {
     const v = n.nodeValue, r = T(v);
@@ -413,7 +478,7 @@
     for (const el of document.querySelectorAll("[data-en]")) { el.innerHTML = el.getAttribute("data-en"); el.removeAttribute("data-en"); }
   };
   // bagian yang isinya belum diterjemahkan
-  const IDONLY = ["kamus", "kuis", "main", "linimasa", "rima", "koleksi", "peta", "investasi", "mazhab", "sistem", "hitung", "analisis", "nabung", "pinjam", "pajak", "buyout", "kutipan", "kutipan-hari-ini", "guru", "silsilah", "rentang", "harian"];
+  const IDONLY = ["kamus", "kuis", "main", "linimasa", "rima", "koleksi", "peta", "investasi", "mazhab", "sistem", "hitung", "analisis", "nabung", "pinjam", "pajak", "buyout", "kutipan", "kutipan-hari-ini", "silsilah", "rentang", "harian"];
   const banners = () => {
     for (const id of IDONLY) {
       const s = document.getElementById(id); if (!s || s.querySelector(":scope > .enbeta, :scope > .wrap > .enbeta")) continue;
