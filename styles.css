@@ -1460,7 +1460,7 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--acc-ink);box-shadow:0 
   .crow .toggles{width:100%;flex-wrap:wrap;gap:8px}
   .crow .toggles::-webkit-scrollbar{display:none}
   .crow .toggles .btn{flex:none}
-  .fpanel{padding:14px;margin-inline:-4px}
+  .fpanel{padding:14px}
   .fpanel .fgroup{margin-right:-14px;padding-right:14px}
   .fpanel .flabel{min-width:0}
   .fcard{grid-template-columns:84px minmax(0,1fr);gap:16px}
@@ -3289,6 +3289,11 @@ html,body{background:var(--canvas)}
 :root[data-theme] .hcard .stats dd{color:var(--hink)!important}
 :root[data-theme] .hcard .stats dt{color:rgba(29,21,48,0.62)!important}
 :root[data-theme] .le-uhead{color:var(--hink)!important}
+:root[data-theme] .le-uhead :is(.le-uno,.le-udesc){color:rgba(29,21,48,0.74)!important}
+.le-uhead .le-uno{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px}
+.le-uhead .le-lvl{margin-left:0;vertical-align:0}
+:root[data-theme] .le-uhead .le-core,:root[data-theme] .le-uhead .le-core .ic{color:var(--hacc)!important}
+:root[data-theme] .le-uhead .le-lvl{color:var(--hink)!important;background:rgba(29,21,48,0.098)!important}
 :root[data-theme] .hcard .stats div{background:rgba(29,21,48,0.028)!important}
 :root[data-theme] .qhero{color:var(--hink)!important}
 :root[data-theme] .qhero .qorig{color:rgba(29,21,48,0.60)!important}
@@ -3298,6 +3303,8 @@ html,body{background:var(--canvas)}
 :root[data-theme] .qhero .qwho,:root[data-theme] .qhero .ibtn{color:var(--hink)!important}
 :root[data-theme] .qhero .ibtn:hover{background:rgba(29,21,48,0.070)!important}
 :root[data-theme] .qhero .qnote .ic{color:var(--hacc)!important}
+:root[data-theme] .qhero .qhlab{color:var(--hacc)!important}
+:root[data-theme] .qhero .pill:not(.flame,.dark){color:var(--hink)!important;background:rgba(29,21,48,0.084)!important}
 :root[data-theme] .hcard .eyebrow{color:rgba(29,21,48,0.90)!important}
 :root[data-theme] .qhero .qorig span{color:rgba(29,21,48,0.80)!important}
 :root[data-theme] .hnext{color:var(--hink)!important}
@@ -3309,6 +3316,7 @@ html,body{background:var(--canvas)}
 :root[data-theme] .hnm{color:rgba(29,21,48,0.60)!important}
 :root[data-theme] .hngo{color:var(--hink)!important}
 :root[data-theme] .rhead{color:var(--hink)!important}
+:root[data-theme] .rhead :is(.reyb,.rline){color:rgba(29,21,48,0.74)!important}
 :root[data-theme] .swidget{color:var(--hink)!important}
 :root[data-theme] .sw-msg{color:rgba(29,21,48,0.78)!important}
 :root[data-theme] .sd em{color:rgba(29,21,48,0.60)!important}
@@ -3340,7 +3348,7 @@ html,body{background:var(--canvas)}
 :root[data-theme] .pill.dark:hover,:root[data-theme] .pill.flame:hover{background:color-mix(in srgb,var(--btn) 86%,#8a8698)!important}
 :root[data-theme] :is(.tab[aria-selected=true],.chip[aria-pressed=true],.fxtoggle .tab[aria-pressed=true],.cform .chip[aria-pressed=true],#ftoggle[aria-expanded=true]){background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 /* di atas kartu pastel tombol selalu hitam, di kedua tema */
-:root[data-theme] :is(.swidget,.le-nextbox,.hcard,.rhead,.qhero,.le-uhead,.idelens) :is(.pill.flame,.pill.dark){background:var(--hink)!important;color:#fff!important}
+:root[data-theme] :is(.swidget,.le-nextbox,.hcard,.rhead,.qhero,.le-uhead,.idelens) :is(.pill.flame,.pill.dark,.btn.dark){background:var(--hink)!important;color:#fff!important}
 :root[data-theme] .swidget .sw-rem .chip{background:#fff!important;color:var(--hink)!important}
 /* kartu berikutnya di hero: putih bersih di atas pastel */
 :root[data-theme] .hcard .hnext{background:#fff!important;border:0!important;box-shadow:0 1px 0 rgba(29,21,48,.06)!important}
@@ -3390,5 +3398,8 @@ html,body{background:var(--canvas)}
 /* saklar bahasa: kode bahasa yang sedang dipakai (ID/EN) */
 .tbact .tblang span{font-weight:700;font-size:13px;line-height:1;letter-spacing:.06em;color:var(--ink)}
 /* label jujur untuk bagian yang belum diterjemahkan (versi Inggris) */
-.enbeta{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--acc-soft,#ebe5ff);color:var(--ink);font-size:14px;line-height:1.45}
+.enbeta{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#ebe5ff;color:#1d1530;font-size:14px;line-height:1.45}
+.enbeta .linkbtn{color:#5b2fc9}
 .enbeta .linkbtn{margin-left:4px;white-space:nowrap}
+/* atribut hidden selalu menang atas display dari kelas */
+[hidden]{display:none!important}

@@ -211,7 +211,7 @@
     it.status = it.checked ? "checked" : "draft";
     it.place = (D.places || {})[it.title] || null;
     if (!it.context && it.person && it.kind === "born") it.context = it.person.context;
-    it.text = [it.title, it.aka, it.context, it.simple, ...it.facts].join(" ").toLowerCase();
+    it.text = [it.title, window.TL_LANG === "en" && window.TL_T ? window.TL_T(it.title) : "", it.aka, it.context, it.simple, ...it.facts].join(" ").toLowerCase();
     it.out = []; it.in = [];
     const y = it.date.y;
     it.century = "c" + (y > 0 ? Math.ceil(y / 100) : -Math.ceil(-y / 100));
@@ -603,7 +603,7 @@
     $("#readout").innerHTML = `
       <span class="yr">${esc(yr(y))}</span>
       <div class="faces">${alive.length ? alive.slice(0, 10).join("") + (alive.length > 10 ? `<span class="more">+${alive.length - 10} tokoh lain</span>` : "") : `<p>Tidak ada tokoh tercatat yang hidup di tahun ini.</p>`}</div>
-      <p>${near.length ? `Peristiwa tahun ini: <b>${near.slice(0, 4).map(it => esc(it.title)).join(", ")}</b>${near.length > 4 ? `, dan ${near.length - 4} lainnya` : ""}` : alive.length ? "Angka di samping nama adalah perkiraan usia di tahun itu." : ""}</p>`;
+      <p>${near.length ? `Peristiwa tahun ini: <b>${near.slice(0, 4).map(it => esc(window.TL_T ? window.TL_T(it.title) : it.title)).join(", ")}</b>${near.length > 4 ? `, dan ${near.length - 4} lainnya` : ""}` : alive.length ? "Angka di samping nama adalah perkiraan usia di tahun itu." : ""}</p>`;
   };
 
   const fromPointer = ev => {

@@ -86,7 +86,7 @@ function detect() {
   }
   // tombol berbentuk pil: isi harus di tengah (jarak kiri dan kanan seimbang), kecuali tombol dengan bulatan panah .arr
   for (const el of document.querySelectorAll("a,button")) {
-    if (hidden(el) || el.querySelector(".arr")) continue;
+    if (hidden(el) || el.querySelector(".arr") || el.classList.contains("pchip")) continue; // .pchip: foto bulat memang menempel di kiri
     const r = el.getBoundingClientRect(); if (r.height < 28 || r.width < r.height + 12 || r.width > innerWidth * .9) continue;
     const c = getComputedStyle(el); if ((parseFloat(c.borderTopLeftRadius) || 0) < r.height / 2 - 1 || !surf(el)) continue;
     const rg = document.createRange(); rg.selectNodeContents(el); const cr = rg.getBoundingClientRect(); if (!cr.width) continue;
@@ -95,6 +95,26 @@ function detect() {
   }
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`halaman melebar ${document.documentElement.scrollWidth}px > ${innerWidth}px`);
   return out;
+}
+
+// teks yang nyaris tidak terbaca: kontras di bawah 3:1 terhadap warna latar terdekat (latar bergambar dilewati)
+function lowContrast() {
+  const c = s => { const m = (s.match(/[\d.]+/g) || []).map(Number); return /^color\(srgb/.test(s) ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : [m[0], m[1], m[2], m[3] ?? 1]; };
+  const over = (f, g) => [0, 1, 2].map(i => f[i] * f[3] + g[i] * (1 - f[3])).concat(1);
+  const lum = k => { const [r, g, b] = k.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const page = document.documentElement.dataset.theme === "dark" ? [20, 18, 28, 1] : [255, 255, 255, 1], out = [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) {
+    const e = n.parentElement; if (!n.nodeValue.trim() || !e.offsetParent || e.closest("svg,script,style,.leaflet-container,[disabled]")) continue;
+    const cs = getComputedStyle(e); if (cs.visibility === "hidden") continue;
+    const st = []; let img = false;
+    for (let q = e; q; q = q.parentElement) { const s = getComputedStyle(q); if (s.backgroundImage !== "none") { img = true; break; } const k = c(s.backgroundColor); if (k[3] > 0) st.push(k); if (k[3] === 1) break; }
+    const solid = st.length && st[st.length - 1][3] === 1; if (img && !solid) continue;
+    let g = solid ? st.pop() : page; while (st.length) g = over(st.pop(), g);
+    const a = lum(over(c(cs.color), g)), d = lum(g), cr = (Math.max(a, d) + .05) / (Math.min(a, d) + .05);
+    if (cr < 3) out.push(`kontras teks ${cr.toFixed(1)}:1 di .${String(e.className).split(" ")[0] || e.tagName} "${n.nodeValue.trim().slice(0, 30)}"`);
+  }
+  return [...new Set(out)].slice(0, 5);
 }
 
 const PANES = "beranda,ide,rencana,belajar,kamus,kuis,main,linimasa,rima,koleksi,peta,jelajah,investasi,mazhab,sistem,hitung,analisis,nabung,pinjam,pajak,buyout,kutipan,kutipan-hari-ini,guru,silsilah,rentang,simpan".split(",");
@@ -135,6 +155,19 @@ for (const m of MODES) {
   };
   const fresh = async hash => { await p.goto("about:blank"); await p.goto(`${BASE}#${hash}`); await p.waitForTimeout(700); };
 
+  // versi Inggris: halaman History tanpa sisa bahasa Indonesia, dan kejadian yang dibuka tidak meluber
+  if (process.env.QA_ONLY !== "lessons" && m.lang === "en") {
+    await fresh("linimasa");
+    for (const pane of ["linimasa", "rima", "koleksi", "silsilah", "rentang"]) {
+      await p.evaluate(h => { location.hash = h; }, pane); await p.waitForTimeout(700);
+      if (pane === "linimasa") { await p.evaluate(() => [...document.querySelectorAll("#tl .morebtn")].slice(0, 60).forEach(b => b.click())); await p.waitForTimeout(500); }
+      await check(`halaman #${pane}`);
+      for (const msg of await p.evaluate(lowContrast)) add(msg, `halaman #${pane}`);
+      const left = await p.evaluate(id => { const t = document.getElementById(id).innerText.split("\n").filter(x => !/, (Public domain|CC )/i.test(x)); return t.filter(x => (x.match(/\b(yang|dengan|untuk|tidak|adalah|karena|menjadi|setelah|sebagai|dari|lahir|wafat|kejadian|tahun)\b/gi) || []).length >= 1).slice(0, 3); }, pane);
+      for (const x of left) add(`teks Indonesia di versi Inggris: "${x.trim().slice(0, 90)}"`, `halaman #${pane}`);
+    }
+  }
+
   if (process.env.QA_ONLY !== "lessons" && !m.lang) {
   await fresh("beranda");
   // bar tab: tombol harus mengisi seluruh lebar bar (jumlah kolom ikut jumlah tab), dan setiap halaman punya judul yang sama dengan label menunya
@@ -148,6 +181,7 @@ for (const m of MODES) {
   if (bar && bar.gap > 8) add(`bar tab menyisakan ruang kosong ${bar.gap}px`, "bar tab");
   const rhythm = [];
   for (const pane of PANES) { await p.evaluate(h => { location.hash = h; }, pane); await p.waitForTimeout(450); await check(`halaman #${pane}`);
+    for (const msg of await p.evaluate(lowContrast)) add(msg, `halaman #${pane}`);
     const mis = await p.evaluate(id => {
       const cur = document.querySelector("#subnav a[aria-current]"), el = document.getElementById(id);
       if (!cur || !el || el.hidden || cur.getAttribute("href") !== "#" + id) return "";
