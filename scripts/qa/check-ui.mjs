@@ -248,11 +248,12 @@ for (const m of MODES) {
     let wrong = true;
     for (let g = 0; g < 40; g++) {
       if (await p.$(".le-end")) { await check(`pelajaran ${id}: selesai`); break; }
-      const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
+      const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, nw: s.t === "build" ? s.a.split(" ").length : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
       if (s.t === "card") await p.waitForTimeout(900); // tunggu animasi masuk blok selesai
       await check(`pelajaran ${id}: ${s.t} (${s.ph})`);
       if (s.ph !== "ask" || s.t === "card") { await p.click(".le-go"); continue; }
       if (s.t === "match") { for (let q = 0; q < s.pairs; q++) { await p.click(`[data-m="L:${q}"]`); await p.click(`[data-m="R:${q}"]`); if (q === 1) await check(`pelajaran ${id}: match sebagian`); } await p.waitForTimeout(300); await check(`pelajaran ${id}: match dipasangkan`); await p.click(".le-go"); continue; }
+      if (s.t === "build") { for (let i = 0; i < s.nw; i++) { await p.click(`[data-bw="P:${i}"]`); if (i === 1) await check(`pelajaran ${id}: susun sebagian`); } await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: susun dijawab`); await p.click(".le-go"); continue; }
       if (s.t === "order") { for (const i of s.its.sort((a, b) => a[1] - b[1]).map(x => x[0])) await p.click(`[data-ord="P:${i}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: order dijawab`); await p.click(".le-go"); continue; }
       let pick = s.ok; if (wrong && s.n > 1) { pick = (s.ok + 1) % s.n; wrong = false; }
       await p.click(`[data-opt="${pick}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: ${s.t} dijawab`); await p.click(".le-go");

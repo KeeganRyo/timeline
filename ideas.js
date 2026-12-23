@@ -352,6 +352,34 @@ window.LEARN_IDEAS_WHY = {
   u47l3: "Penutup gambaran besar: tujuh ide disatukan, lalu dipakai membaca krisis 1998 dan berita hari ini."
 };
 
+// soal "susun kalimat" ala kartu kata: satu per pelajaran inti, kalimatnya diambil dari ringkasan (Intinya) pelajaran itu.
+// x = kata pengecoh, dipilih supaya tidak ada kalimat benar lain yang bisa disusun dengannya (jadi tidak dua lawan kata sekaligus).
+// alt = urutan lain yang sama benarnya, ikut diterima.
+window.LEARN_IDEAS_BUILD = {
+  u40l1: { t: "build", q: "Apa pertanyaan sakti saat membaca berita?", a: "Siapa yang kena, dan apa yang terjadi sesudahnya?", x: ["kapan", "berapa"] },
+  u41l1: { t: "build", q: "Barang seperti apa yang jadi mahal?", a: "Barang yang langka dibanding peminatnya jadi mahal.", x: ["murah.", "penjualnya"] },
+  u41l2: { t: "build", q: "Apa akibat harga yang dipatok terlalu rendah?", a: "Harga yang dipatok di bawah pasar membuat barang langka.", x: ["melimpah.", "pajak"] },
+  u41l3: { t: "build", q: "Apa fungsi harga yang naik?", a: "Harga naik memberi tahu bahwa barang sedang langka.", x: ["melimpah.", "murah."] },
+  u42l1: { t: "build", q: "Kenapa rupiah bernilai?", a: "Rupiah bernilai karena semua orang mau menerimanya.", x: ["emas", "menolaknya."] },
+  u42l2: { t: "build", q: "Apa artinya inflasi untuk uangmu?", a: "Inflasi membuat uang yang sama membeli lebih sedikit.", x: ["banyak.", "murah"] },
+  u42l3: { t: "build", q: "Siapa yang dirugikan inflasi?", a: "Inflasi merugikan orang yang menyimpan uang tunai.", x: ["menguntungkan", "sedikit"] },
+  u43l1: { t: "build", q: "Apa efek bunga berbunga?", a: "Bunga berbunga membuat uang tumbuh makin cepat.", x: ["lambat.", "berhenti"], alt: ["Bunga berbunga membuat uang makin cepat tumbuh."] },
+  u43l2: { t: "build", q: "Apa tanda bahaya dalam investasi?", a: "Janji untung besar yang pasti adalah tanda bahaya.", x: ["aman.", "rugi"] },
+  u43l3: { t: "build", q: "Kenapa bank sentral menaikkan bunga?", a: "Bank sentral menaikkan bunga untuk mengerem inflasi.", x: ["menurunkan", "mempercepat"] },
+  u44l1: { t: "build", q: "Kapan posisimu makin rapuh?", a: "Makin besar utang dibanding modal, makin rapuh posisimu.", x: ["kuat", "aman"], alt: ["Makin rapuh posisimu, makin besar utang dibanding modal."] },
+  u44l2: { t: "build", q: "Berapa banyak uang nasabah yang disimpan bank?", a: "Bank hanya menyimpan sebagian kecil uang nasabah.", x: ["seluruh", "besar"] },
+  u44l3: { t: "build", q: "Biasanya krisis besar dimulai dari mana?", a: "Krisis besar biasanya dimulai dari utang yang menumpuk.", x: ["tabungan", "berkurang."] },
+  u45l1: { t: "build", q: "Apa sumber terbesar uang negara?", a: "Sumber terbesar uang negara adalah pajak.", x: ["subsidi.", "bunga"] },
+  u45l2: { t: "build", q: "Bantuan seperti apa yang tidak merusak harga?", a: "Bantuan langsung bisa menolong tanpa merusak harga.", x: ["patokan", "menaikkan"], alt: ["Bantuan bisa langsung menolong tanpa merusak harga."] },
+  u45l3: { t: "build", q: "Kapan negara bisa keliru?", a: "Negara bisa keliru saat mencetak uang untuk menutup defisit.", x: ["surplus.", "menabung"] },
+  u46l1: { t: "build", q: "Apa akibat rupiah melemah?", a: "Rupiah melemah membuat barang impor mahal.", x: ["murah.", "pajak"] },
+  u46l2: { t: "build", q: "Apa yang terjadi pada rupiah saat bunga Amerika naik?", a: "Saat bunga Amerika naik, rupiah cenderung tertekan.", x: ["menguat.", "emas"] },
+  u46l3: { t: "build", q: "Apa manfaat perdagangan?", a: "Perdagangan membuat barang lebih murah secara keseluruhan.", x: ["mahal", "langka"] },
+  u47l1: { t: "build", q: "Dalam jangka panjang, gaji mengikuti apa?", a: "Dalam jangka panjang, gaji mengikuti produktivitas.", x: ["utang.", "pajak."] },
+  u47l2: { t: "build", q: "Apa efek teknologi baru pada harga barang?", a: "Teknologi baru membuat barang lebih murah.", x: ["mahal.", "langka"] },
+  u47l3: { t: "build", q: "Apa yang menentukan arah jangka panjang?", a: "Produktivitas menentukan arah jangka panjang.", x: ["inflasi", "pendek."] }
+};
+
 // ---------------------------------------------------------------- gabungkan ke LEARN dan susun bab per ide
 (function () {
   const L = window.LEARN; if (!L) return;
@@ -359,6 +387,9 @@ window.LEARN_IDEAS_WHY = {
   for (const u of window.LEARN_IDEAS) {
     for (const l of u.lessons) {
       if (l.goal || l.recap) L.meta[l.id] = { ...(L.meta[l.id] || {}), goal: l.goal, recap: l.recap };
+      // soal susun kalimat masuk setelah soal terakhir (sebelum kartu penutup, kalau ada)
+      const bq = (window.LEARN_IDEAS_BUILD || {})[l.id];
+      if (bq && !l.steps.some(x => x.t === "build")) { let k = l.steps.length; while (k > 0 && l.steps[k - 1].t === "card") k--; l.steps.splice(k, 0, { ...bq }); }
       delete l.goal; delete l.recap;
     }
     u.core = true; u.level = 1;

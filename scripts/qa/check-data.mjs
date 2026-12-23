@@ -107,6 +107,13 @@ if (L) {
       if ((s.t === "pick" || s.t === "blank") && !(s.opts || s.options || []).length) err("learn", `${at}: soal tanpa pilihan`);
       if (s.t === "order" && (s.items || []).length < 2) err("learn", `${at}: soal urutan kurang dari 2 item`);
       if (s.t === "match" && (s.pairs || []).length < 2) err("learn", `${at}: soal pasangan kurang dari 2`);
+      if (s.t === "build") {
+        const bare = t => t.replace(/[.,?!]/g, ""), ws = (s.a || "").split(" ").filter(Boolean).map(bare), key = a => [...a].map(bare).sort().join("|");
+        if (ws.length < 3) err("learn", `${at}: kalimat susun terlalu pendek`);
+        if (!s.q) err("learn", `${at}: soal susun tanpa pertanyaan`);
+        for (const x of s.x || []) if (ws.includes(bare(x))) err("learn", `${at}: kata pengecoh "${x}" ada di kalimat`);
+        for (const t of s.alt || []) if (key(t.split(" ")) !== key(ws)) err("learn", `${at}: urutan lain "${t}" memakai kata yang berbeda`);
+      }
     });
   }
   const unitIds = new Set(L.units.map(u => u.id));

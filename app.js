@@ -2179,12 +2179,15 @@
       const v = it.date.y;
       return { ...s, q: `Tahun berapa: ${it.title}?`, opts: near(v, 4, Math.max(5, Math.min(40, Math.abs(v) / 30)), x => x !== 0 && x <= TODAY.y).map(x => ({ label: yr(x), ok: x === v })), why: `${it.title}: ${fmtWhen(it)}.`, it };
     };
+    const bare = t => t.replace(/[.,?!]/g, "");
     const prep = s => {
       if (s.t === "when") return makeWhen(s);
       s = { ...s, _src: s._src || s };
       if (s.t === "pick" || s.t === "blank") return { ...s, opts: shuffle(s.opts.map((o, i) => ({ label: o, ok: i === 0 }))) };
       if (s.t === "tf") return { ...s, opts: [{ label: "Benar", ok: s.a === true, ic: "check" }, { label: "Salah", ok: s.a === false, ic: "x" }] };
       if (s.t === "match") return { ...s, left: shuffle(s.pairs.map((p, i) => ({ i, label: p[0] }))), right: shuffle(s.pairs.map((p, i) => ({ i, label: p[1], sub: p[2] }))), gotL: [], gotR: [], mis: 0 };
+      // kartu kata tanpa tanda baca (seperti kartu kata biasa); penilaian juga mengabaikan tanda baca
+      if (s.t === "build") { const ws = [...s.a.split(" "), ...(s.x || [])].map(bare); return { ...s, tiles: shuffle(ws.map((w, i) => ({ i, w }))), seq: [] }; }
       if (s.t === "order") { const its = eraHints(s._src, s.items.map(evT).filter(Boolean)); return { ...s, its, pool: shuffle([...its]), seq: [] }; }
       return { ...s };
     };
@@ -2346,6 +2349,14 @@
         body = `<p class="le-kind">${IC("link")}Cari pasangannya</p><h2 class="le-h le-mh">${gloss(s.q || "Pasangkan yang cocok")}</h2><p class="le-hint">${IC("info")}Ketuk satu di kiri, lalu pasangannya di kanan.</p>
           <div class="le-match"><div>${col(s.left, "L")}</div><div>${col(s.right, "R")}</div></div>`;
         ready = s.gotL.length === s.pairs.length;
+      } else if (s.t === "build") {
+        // susun kalimat: ketuk kata di bawah untuk menaruhnya di garis, ketuk lagi untuk mengembalikan. Kata yang terpakai meninggalkan bayangan
+        // di tempatnya, supaya kata lain tidak bergeser.
+        const on = S.phase === "ask" ? "" : "disabled", used = new Set(s.seq);
+        body = `<p class="le-kind">${IC("pencil-line")}Susun kalimatnya</p><div class="le-say"><img class="wz-q" src="icons/wizi-${S.phase === "ask" ? "hmm" : S.phase === "ok" ? "yay" : "sad"}.svg" alt="" width="84" height="84"><h2 class="le-h le-bub">${esc(s.q)}</h2></div>
+          <div class="le-bline${S.phase === "ok" ? " right" : S.phase === "bad" ? " wrong" : ""}" aria-label="Kalimatmu">${s.seq.map(i => `<button type="button" class="le-w" data-bw="S:${i}" ${on}>${esc(s.tiles.find(t => t.i === i).w)}</button>`).join("")}</div>
+          ${S.phase !== "ask" ? "" : `<div class="le-bpool">`}${S.phase !== "ask" ? "" : s.tiles.map(t => `<button type="button" class="le-w${used.has(t.i) ? " gone" : ""}" data-bw="P:${t.i}" ${used.has(t.i) || on ? "disabled" : ""}${used.has(t.i) ? ' aria-hidden="true" tabindex="-1"' : ""}>${esc(t.w)}</button>`).join("") + "</div>"}`;
+        ready = s.seq.length > 0;
       } else if (s.t === "order") {
         const tile = (it, where) => `<button type="button" class="le-ev" data-ord="${where}:${it.id}" ${S.phase === "ask" ? "" : "disabled"}>${avatar(it, "leev")}<span class="le-evt"><span>${esc(it.title)}</span>${S.phase !== "ask" ? `<em>${esc(fmtWhen(it))}</em>` : it.hint ? `<em class="le-hintera">${IC("lightbulb")}${esc(it.hint)}</em>` : ""}</span></button>`;
         body = `<p class="le-kind">${IC("list-ordered")}Urutkan</p><h2 class="le-h">${esc(s.q || "Urutkan dari yang paling lama")}</h2>${S.phase === "ask" && s.its.some(it => it.hint) ? `<p class="le-hint">${IC("lightbulb")}Kejadian yang belum dibahas diberi perkiraan zamannya.</p>` : ""}
@@ -2358,7 +2369,7 @@
       if (S.phase === "ok") { label = "Lanjut"; fb = `<div class="le-fb"><img class="wz-fb" src="icons/wizi-${rand(["yay", "wink", "love"])}.svg" alt="" width="52" height="52"><div><b>${rand(["Bagus!", "Tepat!", "Mantap!", "Ez Wizi!", "Wiz-tastic!", "Spell sukses!"])}</b>${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`; }
       if (S.phase === "bad") {
         label = "Mengerti";
-        const right = s.opts ? s.opts.find(o => o.ok)?.label : s.t === "order" ? [...s.its].sort((a, b) => a.t - b.t).map(it => it.title).join(" → ") : "";
+        const right = s.opts ? s.opts.find(o => o.ok)?.label : s.t === "build" ? s.a : s.t === "order" ? [...s.its].sort((a, b) => a.t - b.t).map(it => it.title).join(" → ") : "";
         fb = `<div class="le-fb"><img class="wz-fb" src="icons/wizi-${S.hearts <= 2 ? "sad" : "hmm"}.svg" alt="" width="52" height="52"><div><b>Kurang tepat</b>${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.t === "match" ? `<p>Ada pasangan yang sempat tertukar. Perhatikan nomornya: angka yang sama berarti satu pasangan.</p>` : ""}${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`;
       }
       if (s.t === "match" && S.phase === "ask") label = "Lanjut";
@@ -2371,6 +2382,7 @@
       const s = S.queue[S.i];
       if (s.t === "match") return s.mis === 0;
       if (s.t === "order") return s.seq.every((it, n) => n === 0 || s.seq[n - 1].t <= it.t);
+      if (s.t === "build") { const t = s.seq.map(i => s.tiles.find(x => x.i === i).w).join(" "); return [s.a, ...(s.alt || [])].some(a => bare(a) === t); }
       return !!s.opts[S.pick]?.ok;
     };
     const answer = () => {
@@ -2474,6 +2486,13 @@
         if (s.gotL.length === s.pairs.length) { grade(s.key, !s.mis); S.asked++; S.prog++; S.phase = s.mis ? "bad" : "ok"; sfx(s.mis ? "done" : "ok"); if (!s.mis) L.miss = L.miss.filter(k => k !== s.key); saveL(); if (S.hearts <= 0) S.phase = "bad"; drawStep(); ov.querySelector(".le-go")?.focus(); }
         else if (S.hearts <= 0) finish(false);
         else ov.querySelector(`[data-m="${side}:${n}"]:not([disabled])`)?.focus();
+        return;
+      }
+      const w = ev.target.closest("[data-bw]");
+      if (w && s.t === "build" && S.phase === "ask") {
+        const [where, i] = w.dataset.bw.split(":");
+        if (where === "P") s.seq.push(+i); else s.seq = s.seq.filter(x => x !== +i);
+        sfx("tap"); drawStep();
         return;
       }
       const e = ev.target.closest("[data-ord]");
