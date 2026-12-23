@@ -4,15 +4,16 @@
 // situs yang diizinkan, lalu menulis ringkasan fakta beserta sumber yang benar-benar dibuka;
 // (2) tulis: ringkasan itu diubah jadi satu berita dalam format daily.js (JSON dengan skema tetap);
 // (3) periksa: ikon, adegan, kejadian Timeline, panjang teks, dan sumber dicek. Kalau ada yang salah,
-// Claude diminta memperbaiki (maks 2 kali). Hasilnya disisipkan ke daily.js dan dibuka sebagai pull request,
-// jadi tidak ada yang tayang sebelum dicek manusia.
+// Claude diminta memperbaiki (maks 2 kali); (4) terjemahkan: teksnya dibuatkan versi Inggris di bagian "en".
+// Hasilnya disisipkan ke daily.js dan dibuka sebagai pull request, jadi tidak ada yang tayang sebelum dicek manusia.
+// Kalau langkah (4) gagal, berita tetap jadi draf tanpa versi Inggris (di mode Inggris berita itu tidak ditampilkan).
 //
 // Pakai:   node scripts/daily/draft.mjs --report /tmp/pr.md          (butuh ANTHROPIC_API_KEY)
 // Uji:     node scripts/daily/draft.mjs --fixture contoh.json --dry   (tanpa API, tanpa mengubah daily.js)
 import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, loadApp, appContext, checkEntry, insertEntry } from "./lib.mjs";
+import { ROOT, loadApp, appContext, checkEntry, checkEn, insertEntry } from "./lib.mjs";
 
 const MODEL = "claude-opus-5-5";
 // kalau model menolak karena filter keamanan, API mengulang otomatis di model cadangan yang sesuai
@@ -222,6 +223,40 @@ async function write(R) {
   throw new Error(`tulis: masih ada masalah setelah 3 kali:\n${last.join("\n")}`);
 }
 
+// ---------- versi Inggris: hanya teks; ikon, URL, jawaban benar, dan judul kejadian tetap dari versi Indonesia
+const EN_SCHEMA = obj({
+  title: str, lead: str, what: { type: "array", items: str }, why: obj({ h: str, t: str }),
+  who: obj({ win: { type: "array", items: obj({ label: str, text: str }) }, lose: { type: "array", items: obj({ label: str, text: str }) } }),
+  next: { type: "array", items: str }, rhyme: obj({ same: str, diff: str }),
+  q: obj({ q: str, opts: { type: "array", items: str }, why: str }), src: { type: "array", items: str },
+});
+async function translate(e) {
+  const messages = [{ role: "user", content: `Terjemahkan berita Today's Read ini ke bahasa Inggris Amerika yang sederhana, untuk pembaca yang belum pernah belajar ekonomi dan belum tentu kenal Indonesia.
+
+- Kalimat pendek. Isi dan urutannya harus sama persis: jangan menambah, mengurangi, atau menafsirkan fakta. Jumlah baris di setiap daftar harus sama.
+- Format angka Inggris: 6.25%, Rp10,000, Rp388 trillion, December 18, 2026. "triliun" = trillion, "miliar" = billion, "juta" = million.
+- Jelaskan singkatan Indonesia dengan kata biasa saat pertama muncul, misalnya "Statistics Indonesia (BPS)".
+- Jangan menebak jenis kelamin orang: pakai nama, jabatan, atau they.
+- Jangan pakai tanda pisah panjang. src: nama sumber dalam bahasa Inggris. Kalau rhyme tidak ada, isi "".
+
+${JSON.stringify({ ...e, id: undefined, by: undefined, ideas: undefined }, null, 1)}` }];
+  let last = [];
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const m = await call({ messages, output_config: { effort: "medium", format: { type: "json_schema", schema: EN_SCHEMA } } });
+    tally(m); stopCheck(m, "terjemah");
+    let o = null; try { o = JSON.parse(textOf(m)); } catch { last = ["jawaban bukan JSON yang valid"]; }
+    if (o) {
+      const en = { ...o, who: { win: o.who.win.map(r => [r.label, r.text]), lose: o.who.lose.map(r => [r.label, r.text]) } };
+      if (!e.rhyme) delete en.rhyme;
+      last = checkEn(e, en); if (/—/.test(JSON.stringify(en))) last.push("jangan pakai tanda pisah panjang (—)");
+      if (!last.length) return en;
+    }
+    messages.push({ role: "assistant", content: m.content });
+    messages.push({ role: "user", content: `Perbaiki, tulis ulang seluruh terjemahan:\n${last.map(s => "- " + s).join("\n")}` });
+  }
+  throw new Error(last.join("; "));
+}
+
 // ---------- laporan untuk pull request
 const cost = () => {
   // perkiraan tarif Claude Opus 5.5 (US$ per 1 juta token) dan web search (US$10 per 1.000 pencarian)
@@ -239,6 +274,7 @@ function report(e, o, R) {
     ...o.checks.map(s => `- [ ] ${s}`),
     "- [ ] Semua angka dan tanggal cocok dengan sumber di bawah",
     "- [ ] Tidak ada penilaian tentang orang yang masih hidup",
+    e.en ? "- [ ] Versi Inggris (di bawah) sama artinya dan angkanya sama" : "- [ ] Versi Inggris gagal dibuat: berita ini tidak akan tampil di mode Inggris",
     official ? "- [ ] Sumber resmi sudah dibuka dan cocok" : "- [ ] **Tidak ada sumber resmi (.go.id / idx.co.id).** Cari dan cocokkan dulu, atau jangan tayangkan",
     "- [ ] Opsional: tambahkan foto berlisensi CC dari Wikimedia Commons (`photo`), lengkap dengan kredit", "",
     "### Isi singkat",
@@ -246,6 +282,7 @@ function report(e, o, R) {
     `- **Ide:** ${e.ideas.map(n => { const x = C.ideas.find(i => i.n === n); return x ? `${n} ${x.title}` : n; }).join(", ")}`,
     `- **Latar Timeline:** ${e.ctx || "(tidak ada)"} · **Rima:** ${e.rhyme ? e.rhyme.ev : "(tidak ada)"}`,
     `- **Cek pemahaman:** ${e.q.q} → ${e.q.opts[e.q.ok]}`, "",
+    ...(e.en ? ["<details><summary>Versi Inggris</summary>", "", `**${e.en.title}**`, "", e.en.lead, "", ...e.en.what.map(s => `- ${s}`), "", `**${e.en.why.h}** ${e.en.why.t}`, "", ...e.en.next.map((s, i) => `${i + 1}. ${s}`), "", "</details>", ""] : []),
     "### Sumber di berita", ...e.src.map(([n, u]) => `- ${n}: ${u}`), "",
     "<details><summary>Hasil riset lengkap</summary>", "", R.brief, "", "</details>", "",
     "### Halaman yang dibuka saat riset", ...(fetched.length ? fetched.map(u => `- ${u}`) : ["- (tidak ada)"]), "",
@@ -267,6 +304,7 @@ try {
     R = await research();
     if (/^TIDAK ADA\b/.test(R.brief) || !R.brief) { console.log("Tidak ada berita yang cocok hari ini; tidak ada draf."); process.exit(0); }
     out = await write(R);
+    try { out.e.en = await translate(out.e); } catch (err) { console.error(`Versi Inggris gagal, draf tetap dibuat tanpa itu: ${err.message || err}`); }
   }
   const file = join(ROOT, "daily.js");
   if (!DRY) writeFileSync(file, insertEntry(readFileSync(file, "utf8"), out.e));

@@ -103,6 +103,7 @@ window.SCHOOLS = [
 
 // Tampilan pembanding yang dipakai ulang: garis waktu per butir, kartu detail, dan "satu pertanyaan, banyak jawaban".
 // cfg: { items, qs, key (localStorage), y0, ticks, whoIc, whoLab, legLab, meters: [[k, label, lo, hi]], count(items) }
+if (window.TL_SWAP) { window.TL_SWAP(window.SCHOOLS); window.TL_SWAP(window.SCHOOL_QS); }
 window.mountCompare = (root, cfg) => {
   const TL = window.TL;
   if (!root || !TL || !cfg.items) return;
@@ -124,7 +125,7 @@ window.mountCompare = (root, cfg) => {
       <span class="sr">${esc(s.era)}</span>
     </button>`).join("");
 
-  const meter = (lab, v, lo, hi) => `<div class="mzm"><dt>${esc(lab)}</dt><dd><span class="mzdots" role="img" aria-label="${esc(lab)}: ${v} dari 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}</span><small>${esc(v <= 2 ? lo : v >= 4 ? hi : "Sedang")}</small></dd></div>`;
+  const meter = (lab, v, lo, hi) => `<div class="mzm"><dt>${esc(lab)}</dt><dd><span class="mzdots" role="img" aria-label="${esc(lab)}: ${v} ${LL("dari", "out of")} 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}</span><small>${esc(v <= 2 ? lo : v >= 4 ? hi : LL("Sedang", "Medium"))}</small></dd></div>`;
   const draw = () => {
     const s = S.find(x => x.id === cur);
     root.querySelectorAll("[data-cv]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cv === cur)));
@@ -137,9 +138,9 @@ window.mountCompare = (root, cfg) => {
       <p class="mzidea">${gloss(s.idea, used)}</p>
       ${cfg.meters && s.m ? `<dl class="mzmeters">${cfg.meters.map(([k, lab, lo, hi]) => meter(lab, s.m[k], lo, hi)).join("")}</dl>` : ""}
       <dl class="mzqa">${QS.map(([k, lab]) => `<div><dt>${esc(lab)}</dt><dd>${gloss(s.a[k], used)}</dd></div>`).join("")}</dl>
-      <p class="mzleg">${IC(cfg.legIc || "history")}<span><b>${esc(cfg.legLab || "Warisannya")}:</b> ${gloss(s.legacy, used)}</span></p>
+      <p class="mzleg">${IC(cfg.legIc || "history")}<span><b>${esc(cfg.legLab || LL("Warisannya", "Its legacy"))}:</b> ${gloss(s.legacy, used)}</span></p>
       ${evs.length ? `<div class="mzev"><h4>Related Events</h4><div class="mzchips">${evs.map(it => `<button type="button" class="chip" data-mzgo="${esc(it.id)}">${IC("arrow-up-right")}${esc(it.title)}</button>`).join("")}</div></div>` : ""}
-      <a class="mzsrc" href="${esc(s.src)}" target="_blank" rel="noopener">${IC("link")}Sumber: Wikipedia</a>`;
+      <a class="mzsrc" href="${esc(s.src)}" target="_blank" rel="noopener">${IC("link")}${LL("Sumber", "Source")}: Wikipedia</a>`;
   };
   const drawCmp = () => {
     $(".mzqs").innerHTML = QS.map(([k, lab]) => `<button type="button" class="chip" data-mzq="${k}" aria-pressed="${k === q}">${esc(lab)}</button>`).join("");
@@ -159,5 +160,5 @@ window.mountCompare = (root, cfg) => {
 
 window.mountCompare(document.getElementById("mazhab"), {
   items: window.SCHOOLS, qs: window.SCHOOL_QS, key: "tl.school", y0: 1550, ticks: [1600, 1700, 1800, 1900, 2000],
-  count: S => `${S.length} mazhab · ${S.reduce((n, s) => n + s.who.length, 0)} pemikir`
+  count: S => LL(`${S.length} mazhab · ${S.reduce((n, s) => n + s.who.length, 0)} pemikir`, `${S.length} schools · ${S.reduce((n, s) => n + s.who.length, 0)} thinkers`)
 });

@@ -151,20 +151,27 @@ for (const m of MODES) {
   p.on("console", x => { if (x.type() === "error" && !/Failed to load resource|ERR_|net::/i.test(x.text())) add(`console error: ${x.text().slice(0, 160)}`); });
   const check = async at => {
     where = at; for (const msg of await p.evaluate(detect)) add(msg, at);
-    if (m.lang === "en") { const left = await p.evaluate(() => { const ov = document.getElementById("lesson"); const t = ov && !ov.hidden ? ov.innerText : ""; const hit = t.match(/[^.\n]*\b(yang|dengan|untuk|tidak|adalah|sudah|belum|kalimat|pelajaran)\b[^.\n]*/i); return hit ? hit[0].trim().slice(0, 90) : ""; }); if (left) add(`teks Indonesia di versi Inggris: "${left}"`, at); }
+    if (m.lang === "en") { const left = await p.evaluate(() => { const ov = document.getElementById("lesson"); const t = ov && !ov.hidden ? ov.innerText : ""; const hit = t.replace(/[^.\n]*\bshort for\b[^.\n]*/gi, "").match(/[^.\n]*\b(yang|dengan|untuk|tidak|adalah|sudah|belum|kalimat|pelajaran|kata|kunci|artinya|jawaban|pilih|ketuk|soal|benar|berapa|kenapa|nama|harga|bulan|tahun)\b[^.\n]*/i); return hit ? hit[0].trim().slice(0, 90) : ""; }); if (left) add(`teks Indonesia di versi Inggris: "${left}"`, at); }
   };
   const fresh = async hash => { await p.goto("about:blank"); await p.goto(`${BASE}#${hash}`); await p.waitForTimeout(700); };
 
-  // versi Inggris: halaman History tanpa sisa bahasa Indonesia, dan kejadian yang dibuka tidak meluber
+  // versi Inggris: semua halaman tanpa sisa bahasa Indonesia, dan kejadian yang dibuka tidak meluber
   if (process.env.QA_ONLY !== "lessons" && m.lang === "en") {
     await fresh("linimasa");
-    for (const pane of ["linimasa", "rima", "koleksi", "silsilah", "rentang"]) {
+    for (const pane of ["linimasa", "rima", "koleksi", "silsilah", "rentang", "harian", "kutipan-hari-ini", "kamus", "jelajah", "investasi", "mazhab", "sistem", "kutipan", "hitung", "analisis", "buyout", "nabung", "pinjam", "pajak", "kuis", "main"]) {
       await p.evaluate(h => { location.hash = h; }, pane); await p.waitForTimeout(700);
       if (pane === "linimasa") { await p.evaluate(() => [...document.querySelectorAll("#tl .morebtn")].slice(0, 60).forEach(b => b.click())); await p.waitForTimeout(500); }
       await check(`halaman #${pane}`);
       for (const msg of await p.evaluate(lowContrast)) add(msg, `halaman #${pane}`);
-      const left = await p.evaluate(id => { const t = document.getElementById(id).innerText.split("\n").filter(x => !/, (Public domain|CC )/i.test(x)); return t.filter(x => (x.match(/\b(yang|dengan|untuk|tidak|adalah|karena|menjadi|setelah|sebagai|dari|lahir|wafat|kejadian|tahun)\b/gi) || []).length >= 1).slice(0, 3); }, pane);
+      const left = await p.evaluate(id => { const orig = [...document.querySelectorAll(`#${id} [lang="id"]`)].map(e => e.innerText.trim()); const t = document.getElementById(id).innerText.split("\n").filter(x => !/, (Public domain|CC )|short for|Indonesian word|in Indonesian/i.test(x) && !orig.some(o => o.includes(x.trim()))); return t.filter(x => (x.match(/\b(yang|dengan|untuk|tidak|adalah|karena|menjadi|setelah|sebagai|dari|lahir|wafat|kejadian|tahun|bulan|juta|miliar|triliun|pilih|cari|soal|benar|kutipan|istilah)\b/gi) || []).length >= 1).slice(0, 3); }, pane);
       for (const x of left) add(`teks Indonesia di versi Inggris: "${x.trim().slice(0, 90)}"`, `halaman #${pane}`);
+    }
+    for (const g of ["susun", "tahun", "rima", "siapa", "bank"]) {
+      await fresh("main"); await p.evaluate(g => document.querySelector(`[data-game="${g}"]`).click(), g); await p.waitForTimeout(300); await check(`game ${g} (en), layar awal`);
+      await p.evaluate(() => document.querySelector("[data-gplay]").click()); await p.waitForTimeout(300);
+      await p.evaluate(() => { for (const s of ["[data-ghint]", "[data-gsubmit]", "[data-slot]", "[data-gpick]", "[data-gwho]", "[data-gd]"]) document.querySelector(s)?.click(); }); await p.waitForTimeout(300); await check(`game ${g} (en), sesudah menjawab`);
+      const left = await p.evaluate(() => (document.getElementById("main").innerText.match(/[^\n]*\b(yang|dengan|untuk|tidak|adalah|benar|tahun|kuartal|kutipan)\b[^\n]*/i) || [""])[0].slice(0, 90));
+      if (left) add(`teks Indonesia di versi Inggris: "${left}"`, `game ${g}`);
     }
   }
 

@@ -232,11 +232,20 @@ window.DAILY = [
 ];
 
 (() => {
-  const TL = window.TL, D = window.DAILY, root = document.getElementById("harian");
+  // versi Inggris: teks dari bagian "en" di berita, atau dari daily.en.js. Berita yang belum punya terjemahan tidak ditampilkan.
+  const english = d => {
+    const e = d.en || (window.DAILY_EN || {})[d.id]; if (!e) return null;
+    const who = side => d.who[side].map(([ic], i) => [ic, ...e.who[side][i]]);
+    return { ...d, title: e.title, lead: e.lead, what: e.what, why: { ...d.why, ...e.why }, who: { win: who("win"), lose: who("lose") },
+      next: d.next.map(([ic, , tone], i) => [ic, e.next[i], tone]), rhyme: d.rhyme && e.rhyme ? { ...d.rhyme, ...e.rhyme } : null,
+      q: { ...d.q, ...e.q }, src: d.src.map(([n, u], i) => [(e.src || [])[i] || n, u]), photo: d.photo && { ...d.photo, alt: e.alt || "" } };
+  };
+  const all = window.DAILY || [], tr = window.TL_LANG === "en" ? all.map(english).filter(Boolean) : all;
+  const TL = window.TL, D = tr, root = document.getElementById("harian");
   if (!TL || !root || !D || !D.length) return;
   const { esc, IC, store, jumpTo, evByTitle, goPane } = TL;
   const IDL = (window.IDEAS && window.IDEAS.list) || [];
-  const BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  const BLN = window.TL_MON;
   const fmt = d => { const [y, m, dd] = d.split("-").map(Number); return `${dd} ${BLN[m - 1]} ${y}`; };
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   const done = () => { const v = store.get("daily", {}); return v && typeof v === "object" ? v : {}; };
@@ -253,12 +262,12 @@ window.DAILY = [
 
   const quiz = d => {
     const ans = done()[d.id], sel = picked != null ? picked : ans ? ans.pick : null, shown = sel != null;
-    return `<div class="dl-q"><p class="dl-lab">${IC("circle-help")}Cek pemahaman</p><p class="dl-qq">${esc(d.q.q)}</p>
+    return `<div class="dl-q"><p class="dl-lab">${IC("circle-help")}${LL("Cek pemahaman", "Check yourself")}</p><p class="dl-qq">${esc(d.q.q)}</p>
       <div class="dl-opts">${d.q.opts.map((o, i) => {
         const st = !shown ? "" : i === d.q.ok ? " ok" : i === sel ? " bad" : " dim";
         return `<button type="button" class="dl-opt${st}" data-dopt="${i}"${shown ? " disabled" : ""}>${esc(o)}</button>`;
       }).join("")}</div>
-      ${shown ? `<p class="dl-why ${sel === d.q.ok ? "ok" : "bad"}">${IC(sel === d.q.ok ? "circle-check" : "info")}<span><b>${sel === d.q.ok ? "Tepat." : "Belum tepat."}</b> ${esc(d.q.why)}</span></p>` : ""}
+      ${shown ? `<p class="dl-why ${sel === d.q.ok ? "ok" : "bad"}">${IC(sel === d.q.ok ? "circle-check" : "info")}<span><b>${sel === d.q.ok ? LL("Tepat.", "Correct.") : LL("Belum tepat.", "Not quite.")}</b> ${esc(d.q.why)}</span></p>` : ""}
     </div>`;
   };
 
@@ -268,41 +277,41 @@ window.DAILY = [
       .map(x => `<a class="idechip dl-idea ia${x.n}" href="#belajar" data-didea="${x.id}">${IC(x.icon)}Idea ${x.n} · ${esc(x.title)}</a>`).join("");
     root.querySelector("#dlbody").innerHTML = `
       <article class="dl-card${open ? " open" : ""}${d.photo ? " has-ph" : ""}" aria-labelledby="dl-t">
-        ${d.photo ? `<figure class="dl-ph"><img src="${esc(d.photo.src)}" alt="${esc(d.photo.alt)}" loading="lazy"><figcaption>Foto: <a href="${esc(d.photo.page)}" target="_blank" rel="noopener noreferrer">${esc(d.photo.artist)}</a>, ${esc(d.photo.license)}, Wikimedia Commons, dipotong</figcaption></figure>` : ""}
+        ${d.photo ? `<figure class="dl-ph"><img src="${esc(d.photo.src)}" alt="${esc(d.photo.alt)}" loading="lazy"><figcaption>${LL("Foto", "Photo")}: <a href="${esc(d.photo.page)}" target="_blank" rel="noopener noreferrer">${esc(d.photo.artist)}</a>, ${esc(d.photo.license)}, Wikimedia Commons, ${LL("dipotong", "cropped")}</figcaption></figure>` : ""}
         <div class="dl-body">
-        <p class="dl-meta"><span>${IC("newspaper")}${esc(fmt(d.date))}</span><span>${IC("clock")}${d.min} menit</span>${dn[d.id] ? `<span class="dl-read">${IC("circle-check")}Sudah dibaca</span>` : ""}</p>
+        <p class="dl-meta"><span>${IC("newspaper")}${esc(fmt(d.date))}</span><span>${IC("clock")}${d.min} ${LL("menit", "min")}</span>${dn[d.id] ? `<span class="dl-read">${IC("circle-check")}${LL("Sudah dibaca", "Already read")}</span>` : ""}</p>
         <h3 id="dl-t">${esc(d.title)}</h3>
         <p class="dl-lead">${esc(d.lead)}</p>
         <div class="dl-chips">${chips}</div>
-        ${open ? `<div class="dl-full">` : `<button type="button" class="pill light dl-open" data-dopen>${IC("book-open")}Baca, ${d.min} menit</button>`}
+        ${open ? `<div class="dl-full">` : `<button type="button" class="pill light dl-open" data-dopen>${IC("book-open")}${LL(`Baca, ${d.min} menit`, `Read, ${d.min} min`)}</button>`}
         ${open ? `
 
-        <section class="dl-sec"><p class="dl-lab">${IC("info")}Apa yang terjadi</p>${d.what.map(p => `<p>${esc(p)}</p>`).join("")}
-          ${d.ctx ? evBtn(d.ctx, "Latar belakangnya") : ""}</section>
+        <section class="dl-sec"><p class="dl-lab">${IC("info")}${LL("Apa yang terjadi", "What happened")}</p>${d.what.map(p => `<p>${esc(p)}</p>`).join("")}
+          ${d.ctx ? evBtn(d.ctx, LL("Latar belakangnya", "The background")) : ""}</section>
 
         <section class="dl-sec"><p class="dl-lab">${IC("lightbulb")}${esc(d.why.h)}</p><p>${esc(d.why.t)}</p>${sceneHtml(d.why.scene)}</section>
 
-        <section class="dl-sec"><p class="dl-lab">${IC("users")}Siapa yang kena?</p>
-          <div class="dl-who">${who(d.who.win, "win", "Diuntungkan", "trending-up")}${who(d.who.lose, "lose", "Dirugikan", "trending-down")}</div></section>
+        <section class="dl-sec"><p class="dl-lab">${IC("users")}${LL("Siapa yang kena?", "Who is affected?")}</p>
+          <div class="dl-who">${who(d.who.win, "win", LL("Diuntungkan", "Better off"), "trending-up")}${who(d.who.lose, "lose", LL("Dirugikan", "Worse off"), "trending-down")}</div></section>
 
-        <section class="dl-sec"><p class="dl-lab">${IC("arrow-right")}Apa sesudahnya?</p>
+        <section class="dl-sec"><p class="dl-lab">${IC("arrow-right")}${LL("Apa sesudahnya?", "What happens next?")}</p>
           <div class="le-blk le-flow"><ol>${d.next.map(([ic, t, tone], n) => `<li class="${tone || ""}" style="--i:${n}"><span class="le-fic" aria-hidden="true">${IC(ic)}</span><p>${esc(t)}</p></li>`).join("")}</ol></div></section>
 
-        ${d.rhyme ? `<section class="dl-sec"><p class="dl-lab">${IC("repeat")}Pernah terjadi</p>${evBtn(d.rhyme.ev, "Rimanya")}
-          <div class="dl-rh"><div><b>Yang sama</b><p>${esc(d.rhyme.same)}</p></div><div><b>Bedanya</b><p>${esc(d.rhyme.diff)}</p></div></div></section>` : ""}
+        ${d.rhyme ? `<section class="dl-sec"><p class="dl-lab">${IC("repeat")}${LL("Pernah terjadi", "It happened before")}</p>${evBtn(d.rhyme.ev, LL("Rimanya", "The rhyme"))}
+          <div class="dl-rh"><div><b>${LL("Yang sama", "What's the same")}</b><p>${esc(d.rhyme.same)}</p></div><div><b>${LL("Bedanya", "What's different")}</b><p>${esc(d.rhyme.diff)}</p></div></div></section>` : ""}
 
         ${quiz(d)}
         </div>` : ""}
 
         <footer class="dl-foot">
-          <p class="dl-src">${IC("badge-check")}<span>Sumber: ${d.src.map(([lab, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(host(u))}">${esc(lab)}</a>`).join(" · ")}</span></p>
-          <p class="dl-demo">${IC(d.by === "ai" ? "sparkles" : "pencil-line")}<span>${d.by === "ai" ? "Drafnya disiapkan AI dari sumber di atas, lalu dicek manusia sebelum tayang." : "Ditulis dan dicek manual dari sumber di atas."}</span></p>
+          <p class="dl-src">${IC("badge-check")}<span>${LL("Sumber", "Sources")}: ${d.src.map(([lab, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(host(u))}">${esc(lab)}</a>`).join(" · ")}</span></p>
+          <p class="dl-demo">${IC(d.by === "ai" ? "sparkles" : "pencil-line")}<span>${d.by === "ai" ? LL("Drafnya disiapkan AI dari sumber di atas, lalu dicek manusia sebelum tayang.", "Drafted by AI from the sources above, then checked by a person before publishing.") : LL("Ditulis dan dicek manual dari sumber di atas.", "Written and checked by hand from the sources above.")}</span></p>
         </footer>
         </div>
       </article>`;
     root.querySelectorAll("[data-dday]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.dday === cur)));
     const nRead = D.filter(x => dn[x.id]).length;
-    root.querySelector("#dlcount").textContent = `${nRead} dari ${D.length} sudah dibaca`;
+    root.querySelector("#dlcount").textContent = LL(`${nRead} dari ${D.length} sudah dibaca`, `${nRead} of ${D.length} read`);
     if (window.SCENE) window.SCENE.mount(root);
   };
 
@@ -311,8 +320,8 @@ window.DAILY = [
         <h2 class="sec" id="dl-h"><span class="sic"><i data-ic="newspaper"></i></span>Today's Read</h2>
         <p class="dsub" id="dlcount"></p>
       </div>
-      <p class="intro">Satu berita ekonomi, dibaca sekitar dua menit, lalu dibedah pakai tujuh ide yang sama: apa yang terjadi, siapa yang kena, dan apa sesudahnya.</p>
-      <div class="dl-days" role="group" aria-label="Pilih berita">${D.map((d, i) => `<button type="button" class="chip" data-dday="${i}" aria-pressed="${i === cur}">${i ? esc(fmt(d.date)) : "Terbaru"}<span>${esc(d.title.length > 34 ? d.title.slice(0, 32) + "…" : d.title)}</span></button>`).join("")}</div>
+      <p class="intro">${LL("Satu berita ekonomi, dibaca sekitar dua menit, lalu dibedah pakai tujuh ide yang sama: apa yang terjadi, siapa yang kena, dan apa sesudahnya.", "One economic story, about two minutes to read, unpacked with the same seven ideas: what happened, who is affected, and what comes next.")}</p>
+      <div class="dl-days" role="group" aria-label="${LL("Pilih berita", "Choose a story")}">${D.map((d, i) => `<button type="button" class="chip" data-dday="${i}" aria-pressed="${i === cur}">${i ? esc(fmt(d.date)) : LL("Terbaru", "Latest")}<span>${esc(d.title.length > 34 ? d.title.slice(0, 32) + "…" : d.title)}</span></button>`).join("")}</div>
       <div id="dlbody"></div>
     </div>`;
   root.querySelectorAll("[data-ic]").forEach(el => { el.outerHTML = IC(el.dataset.ic); });

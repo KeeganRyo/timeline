@@ -132,9 +132,10 @@ window.SYSTEMS = [
     src: "https://id.wikipedia.org/wiki/Sistem_ekonomi_Pancasila" }
 ];
 
+if (window.TL_SWAP) { window.TL_SWAP(window.SYSTEMS); window.TL_SWAP(window.SYSTEM_QS); }
 window.mountCompare && window.mountCompare(document.getElementById("sistem"), {
   items: window.SYSTEMS, qs: window.SYSTEM_QS, key: "tl.system", y0: 1000, ticks: [1200, 1400, 1600, 1800, 2000],
-  whoIc: "globe", whoLab: "Contoh", legIc: "history", legLab: "Hasilnya di dunia nyata",
-  meters: [["state", "Peran negara", "Kecil", "Besar"], ["own", "Milik pribadi", "Sedikit", "Luas"], ["mkt", "Harga dari pasar", "Ditetapkan", "Bebas"]],
-  count: S => `${S.length} sistem ekonomi`
+  whoIc: "globe", whoLab: LL("Contoh", "Examples"), legIc: "history", legLab: LL("Hasilnya di dunia nyata", "How it went in the real world"),
+  meters: [["state", LL("Peran negara", "Role of the state"), LL("Kecil", "Small"), LL("Besar", "Large")], ["own", LL("Milik pribadi", "Private ownership"), LL("Sedikit", "Little"), LL("Luas", "Wide")], ["mkt", LL("Harga dari pasar", "Market prices"), LL("Ditetapkan", "Set by decree"), LL("Bebas", "Free")]],
+  count: S => `${S.length} ${LL("sistem ekonomi", "economic systems")}`
 });

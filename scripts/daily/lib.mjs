@@ -72,7 +72,23 @@ export function checkEntry(d, C) {
   const q = d.q || {};
   need(isStr(q.q, 160) && Array.isArray(q.opts) && q.opts.length === 3 && q.opts.every(o => isStr(o, 160)) && Number.isInteger(q.ok) && q.ok >= 0 && q.ok < 3 && isStr(q.why, 320), "q harus punya pertanyaan, 3 pilihan, ok 0-2, dan why");
   need(Array.isArray(d.src) && d.src.length >= 1 && d.src.every(s => Array.isArray(s) && s.length === 2 && isStr(s[0], 120) && /^https:\/\/[^\s]+$/.test(s[1])), "src harus 1+ pasangan [nama sumber, URL https]");
+  if (d.en != null) bad.push(...checkEn(d, d.en));
   if (d.photo != null) need(["src", "alt", "artist", "license", "page"].every(k => isStr(d.photo[k])), "photo harus lengkap: src, alt, artist, license, page");
+  return bad;
+}
+
+// periksa terjemahan Inggris satu berita (bagian "en", atau isi daily.en.js): jumlah baris harus sama dengan aslinya
+export function checkEn(d, e) {
+  const bad = [], need = (ok, msg) => { if (!ok) bad.push(`${d.id} (en): ${msg}`); };
+  if (!e || typeof e !== "object") return [`${d.id} (en): bukan objek`];
+  need(isStr(e.title, 110) && isStr(e.lead, 200), "title (maks 110) atau lead (maks 200) salah");
+  need(Array.isArray(e.what) && e.what.length === d.what.length && e.what.every(s => isStr(s, 520)), "what harus sejumlah aslinya (maks 520 huruf)");
+  need(e.why && isStr(e.why.h, 110) && isStr(e.why.t, 750), "why.h / why.t salah (maks 110 / 750 huruf)");
+  for (const s of ["win", "lose"]) need(e.who && Array.isArray(e.who[s]) && e.who[s].length === d.who[s].length && e.who[s].every(r => Array.isArray(r) && r.length === 2 && isStr(r[0], 60) && isStr(r[1], 250)), `who.${s} harus sejumlah aslinya, tiap baris [label, teks]`);
+  need(Array.isArray(e.next) && e.next.length === d.next.length && e.next.every(s => isStr(s, 270)), "next harus sejumlah aslinya (maks 270 huruf)");
+  if (d.rhyme) need(e.rhyme && isStr(e.rhyme.same, 320) && isStr(e.rhyme.diff, 400), "rhyme.same / rhyme.diff salah");
+  need(e.q && isStr(e.q.q, 200) && Array.isArray(e.q.opts) && e.q.opts.length === d.q.opts.length && e.q.opts.every(o => isStr(o, 200)) && isStr(e.q.why, 400), "q harus punya q, pilihan sejumlah aslinya, dan why");
+  need(Array.isArray(e.src) && e.src.length === d.src.length && e.src.every(s => isStr(s, 140)), "src harus sejumlah aslinya");
   return bad;
 }
 

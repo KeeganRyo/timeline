@@ -5,7 +5,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { loadApp, appContext, checkEntry } from "../daily/lib.mjs";
+import { loadApp, appContext, checkEntry, checkEn } from "../daily/lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = f => readFileSync(join(ROOT, f), "utf8");
@@ -173,6 +173,14 @@ for (const [k, v] of Object.entries(W.IMAGES || {})) {
     for (const m of checkEntry(d, DC)) err("daily", m);
     if (d.photo && !existsSync(join(ROOT, d.photo.src))) err("daily", `${d.id}: foto hilang ${d.photo.src}`);
   }
+  // versi Inggris: berita di daily.en.js, glosarium dan asal nama di tools.en.js harus sejumlah aslinya
+  const E = loadApp(["explain.js", "names.js", "daily.en.js", "tools.en.js"]);
+  for (const e of E.errors) err("inggris", `gagal memuat: ${e}`);
+  for (const [id, en] of Object.entries(E.W.DAILY_EN || {})) { const d = D.find(x => x.id === id); if (!d) err("inggris", `daily.en.js: berita ${id} tidak ada`); else for (const m of checkEn(d, en)) err("inggris", m); }
+  const G = E.W.EXPLAIN.glossary, T = E.W.TOOLS_EN || { g: [], n: {} };
+  if (T.g.length !== G.length) err("inggris", `tools.en.js punya ${T.g.length} istilah, glosarium ${G.length}: tambahkan istilah baru di akhir g`);
+  T.g.forEach((g, i) => { if (!Array.isArray(g) || !g[0] || !g[2]) err("inggris", `tools.en.js g[${i}] tidak lengkap`); });
+  for (const k of Object.keys(E.W.NAMES || {})) if (!T.n[k] && !T.n["@" + k]) err("inggris", `tools.en.js: asal nama "${k}" belum diterjemahkan`);
 }
 
 // ---- cache & service worker

@@ -6,8 +6,8 @@
   const { esc, IC, jumpTo, evByTitle, state } = TL;
   const $ = s => document.querySelector(s);
   const NS = "http://www.w3.org/2000/svg";
-  const nf = (v, d = 0) => v.toLocaleString("id-ID", { maximumFractionDigits: d, minimumFractionDigits: 0 });
-  const BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  const nf = (v, d = 0) => v.toLocaleString(window.TL_LOC, { maximumFractionDigits: d, minimumFractionDigits: 0 });
+  const BLN = window.TL_MON;
   const visible = it => it && (state.personal || !it.personal) ? it : null;
 
   // ---- deret: { "1998": 58.4, "1998-08": 70.8 } -> titik terurut
@@ -19,11 +19,11 @@
     return { k, y, m: m || 12, x: mm ? y + (mm - .5) / 12 : y + .5, v, label: mk ? mk[1] : "", it, est: (s.est || []).includes(y) && !m, when: m ? `${BLN[m - 1]} ${y}` : String(y) };
   }).sort((a, b) => a.x - b.x);
 
-  const fmtV = (s, v) => s.unit === "%" ? nf(v, 2).replace(/,00$/, "") + "%" : s.unit === "$" ? "$" + nf(v) : s.unit === "$bn" ? (v >= 1000 ? `$${nf(v / 1000, 2)} triliun` : `$${nf(v, 1)} miliar`) : nf(v, v < 1000 ? 1 : 0);
+  const fmtV = (s, v) => s.unit === "%" ? nf(v, 2).replace(/[.,]00$/, "") + "%" : s.unit === "$" ? "$" + nf(v) : s.unit === "$bn" ? (v >= 1000 ? `$${nf(v / 1000, 2)} ${LL("triliun", "trillion")}` : `$${nf(v, 1)} ${LL("miliar", "billion")}`) : nf(v, v < 1000 ? 1 : 0);
   const niceStep = span => { const p = Math.pow(10, Math.floor(Math.log10(span))), r = span / p; return (r <= 1.5 ? 1 : r <= 3 ? 2 : r <= 7 ? 5 : 10) * p; };
   const shortV = (s, v) => {
-    if (s.unit === "$bn") return v >= 1000 ? "$" + nf(v / 1000, 1) + " T" : "$" + nf(v) + " M";
-    const t = v >= 1000 ? nf(v / 1000, 1) + " rb" : nf(v, Math.abs(v) < 10 && v % 1 ? 1 : 0);
+    if (s.unit === "$bn") return v >= 1000 ? "$" + nf(v / 1000, 1) + LL(" T", "tn") : "$" + nf(v) + LL(" M", "bn");
+    const t = v >= 1000 ? nf(v / 1000, 1) + LL(" rb", "k") : nf(v, Math.abs(v) < 10 && v % 1 ? 1 : 0);
     return s.unit === "%" ? t + "%" : s.unit === "$" ? "$" + t : t;
   };
 
@@ -91,9 +91,9 @@
       const c = cross.querySelector("circle"); c.setAttribute("cx", q.X); c.setAttribute("cy", q.Y);
       c.style.display = s.kind === "bar" ? "none" : "";
       plot.querySelectorAll(".ibars path").forEach((b, j) => b.classList.toggle("on", j === i));
-      tip.querySelector(".fxv").textContent = fmtV(s, p.v) + (p.est ? " (perkiraan)" : "");
+      tip.querySelector(".fxv").textContent = fmtV(s, p.v) + (p.est ? LL(" (perkiraan)", " (estimate)") : "");
       tip.querySelector(".fxw").textContent = p.when;
-      tip.querySelector(".fxl").textContent = p.it ? `${p.label}: ketuk untuk membuka` : (p.label || "");
+      tip.querySelector(".fxl").textContent = p.it ? `${p.label}: ${LL("ketuk untuk membuka", "tap to open")}` : (p.label || "");
       tip.hidden = false;
       const tw = tip.offsetWidth, th = tip.offsetHeight;
       let left = q.X + 14; if (left + tw > geo.W - 4) left = q.X - 14 - tw;
@@ -137,7 +137,7 @@
   // ---- kartu indikator dengan tab
   const ind = $("#ind");
   if (ind) {
-    const order = [["inflation", "Inflasi", "flame"], ["bi", "Suku bunga BI", "landmark"], ["ihsg", "IHSG", "trending-up"], ["gold", "Emas", "coins"], ["growth", "Pertumbuhan", "chart-column"], ["gdp", "PDB", "landmark"], ["gdppc", "PDB per kapita", "users"], ["unemp", "Pengangguran", "users-round"], ["poverty", "Kemiskinan", "hand-heart"], ["gini", "Ketimpangan", "scale"]];
+    const order = [["inflation", LL("Inflasi", "Inflation"), "flame"], ["bi", LL("Suku bunga BI", "BI rate"), "landmark"], ["ihsg", LL("IHSG", "Jakarta stock index"), "trending-up"], ["gold", LL("Emas", "Gold"), "coins"], ["growth", LL("Pertumbuhan", "Growth"), "chart-column"], ["gdp", LL("PDB", "GDP"), "landmark"], ["gdppc", LL("PDB per kapita", "GDP per capita"), "users"], ["unemp", LL("Pengangguran", "Unemployment"), "users-round"], ["poverty", LL("Kemiskinan", "Poverty"), "hand-heart"], ["gini", LL("Ketimpangan", "Inequality"), "scale"]];
     const tabs = ind.querySelector(".indtabs"), plot = $("#indplot"), live = $("#indlive");
     let ch = null, curKey = store("ind", "inflation");
     if (!order.some(([k]) => k === curKey)) curKey = "inflation";
@@ -148,16 +148,16 @@
       const hi = P.reduce((a, b) => (b.v > a.v ? b : a)), lo = P.reduce((a, b) => (b.v < a.v ? b : a));
       if (k === "inflation") {
         const avg = arr => arr.reduce((a, b) => a + b.v, 0) / arr.length;
-        return [["Tertinggi", `${fmtV(s, hi.v)} (${hi.when})`], ["Rata-rata 1980-an", fmtV(s, +avg(P.filter(p => p.y < 1990)).toFixed(1))], ["Rata-rata 2015–2024", fmtV(s, +avg(P.filter(p => p.y >= 2015 && p.y <= 2024)).toFixed(1))], [`Terbaru (${last.when})`, fmtV(s, last.v)]];
+        return [[LL("Tertinggi", "Highest"), `${fmtV(s, hi.v)} (${hi.when})`], [LL("Rata-rata 1980-an", "1980s average"), fmtV(s, +avg(P.filter(p => p.y < 1990)).toFixed(1))], [LL("Rata-rata 2015–2024", "2015–2024 average"), fmtV(s, +avg(P.filter(p => p.y >= 2015 && p.y <= 2024)).toFixed(1))], [`${LL("Terbaru", "Latest")} (${last.when})`, fmtV(s, last.v)]];
       }
-      if (k === "poverty" || k === "gini") return [[`${P[0].when}`, fmtV(s, P[0].v)], ["Tertinggi", `${fmtV(s, hi.v)} (${hi.when})`], ["Terendah", `${fmtV(s, lo.v)} (${lo.when})`], [`Terbaru (${last.when})`, fmtV(s, last.v)]];
+      if (k === "poverty" || k === "gini") return [[`${P[0].when}`, fmtV(s, P[0].v)], [LL("Tertinggi", "Highest"), `${fmtV(s, hi.v)} (${hi.when})`], [LL("Terendah", "Lowest"), `${fmtV(s, lo.v)} (${lo.when})`], [`${LL("Terbaru", "Latest")} (${last.when})`, fmtV(s, last.v)]];
       if (k === "growth" || k === "unemp") {
         const avg = arr => arr.reduce((a, b) => a + b.v, 0) / arr.length;
-        return [["Tertinggi", `${fmtV(s, hi.v)} (${hi.when})`], ["Terendah", `${fmtV(s, lo.v)} (${lo.when})`], ["Rata-rata 2010–2024", fmtV(s, +avg(P.filter(p => p.y >= 2010 && p.y <= 2024)).toFixed(1))], [`Terbaru (${last.when})`, fmtV(s, last.v)]];
+        return [[LL("Tertinggi", "Highest"), `${fmtV(s, hi.v)} (${hi.when})`], [LL("Terendah", "Lowest"), `${fmtV(s, lo.v)} (${lo.when})`], [LL("Rata-rata 2010–2024", "2010–2024 average"), fmtV(s, +avg(P.filter(p => p.y >= 2010 && p.y <= 2024)).toFixed(1))], [`${LL("Terbaru", "Latest")} (${last.when})`, fmtV(s, last.v)]];
       }
-      if (k === "bi") return [["Puncak krisis", `${fmtV(s, hi.v)} (${hi.when})`], ["Terendah", `${fmtV(s, lo.v)} (${lo.when})`], [`Akhir ${last.when}`, fmtV(s, last.v)]];
+      if (k === "bi") return [[LL("Puncak krisis", "Crisis peak"), `${fmtV(s, hi.v)} (${hi.when})`], [LL("Terendah", "Lowest"), `${fmtV(s, lo.v)} (${lo.when})`], [`${LL("Akhir", "End of")} ${last.when}`, fmtV(s, last.v)]];
       const mult = last.v / first.v;
-      return [[`${first.when}`, fmtV(s, first.v)], [`${last.when}`, fmtV(s, last.v)], ["Naik", `${nf(mult, mult < 10 ? 1 : 0)} kali lipat`], ["Jatuh terdalam", deepest(P)]];
+      return [[`${first.when}`, fmtV(s, first.v)], [`${last.when}`, fmtV(s, last.v)], [LL("Naik", "Up"), LL(`${nf(mult, mult < 10 ? 1 : 0)} kali lipat`, `${nf(mult, mult < 10 ? 1 : 0)} times`)], [LL("Jatuh terdalam", "Deepest fall"), deepest(P)]];
     };
     const deepest = P => {
       let peak = P[0], worst = 0, at = null;
@@ -174,9 +174,9 @@
       if (ch) ch.stop();
       ch = chart(plot, live, s, { log: s.log });
       $("#indstats").innerHTML = stats(k, s, ch.P).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
-      $("#indnote").innerHTML = `${esc(s.note)} Sumber: <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.source)}</a>.`;
-      plot.setAttribute("aria-label", `${s.title}, ${ch.P[0].when} sampai ${ch.P[ch.P.length - 1].when}. Gunakan panah kiri dan kanan untuk menelusuri, Enter untuk membuka kejadian.`);
-      $("#indtable").innerHTML = `<thead><tr><th scope="col">Waktu</th><th scope="col">Nilai</th><th scope="col">Kejadian</th></tr></thead><tbody>${ch.P.map(p => `<tr><td>${esc(p.when)}</td><td>${esc(fmtV(s, p.v))}${p.est ? " (perkiraan)" : ""}</td><td>${p.it ? `<button type="button" class="glink" data-goto="${p.it.id}">${esc(p.label)}</button>` : esc(p.label || "")}</td></tr>`).join("")}</tbody>`;
+      $("#indnote").innerHTML = `${esc(s.note)} ${LL("Sumber", "Source")}: <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.source)}</a>.`;
+      plot.setAttribute("aria-label", `${s.title}, ${ch.P[0].when} ${LL("sampai", "to")} ${ch.P[ch.P.length - 1].when}. ${LL("Gunakan panah kiri dan kanan untuk menelusuri, Enter untuk membuka kejadian.", "Use the left and right arrows to move along, Enter to open an event.")}`);
+      $("#indtable").innerHTML = `<thead><tr><th scope="col">${LL("Waktu", "Date")}</th><th scope="col">${LL("Nilai", "Value")}</th><th scope="col">${LL("Kejadian", "Event")}</th></tr></thead><tbody>${ch.P.map(p => `<tr><td>${esc(p.when)}</td><td>${esc(fmtV(s, p.v))}${p.est ? LL(" (perkiraan)", " (estimate)") : ""}</td><td>${p.it ? `<button type="button" class="glink" data-goto="${p.it.id}">${esc(p.label)}</button>` : esc(p.label || "")}</td></tr>`).join("")}</tbody>`;
     };
     tabs.addEventListener("click", ev => { const b = ev.target.closest("[data-ind]"); if (b) pick(b.dataset.ind); });
     tabs.addEventListener("keydown", ev => {
@@ -202,7 +202,7 @@
     // kurs terakhir yang tercatat sampai akhir tahun y
     const fxAt = y => { let r = null; for (const p of FX) if (p.y <= y) r = p; return r && r.v; };
     const priceRatio = y => { let r = 1; for (let t = y + 1; t <= END; t++) r *= 1 + INF[t] / 100; return r; };
-    const rp = v => v >= 1e12 ? `Rp${nf(v / 1e12, 1)} triliun` : v >= 1e9 ? `Rp${nf(v / 1e9, 1)} miliar` : v >= 1e6 ? `Rp${nf(v / 1e6, v >= 1e8 ? 0 : 1)} juta` : "Rp" + nf(Math.round(v));
+    const rp = v => window.TL_RP(v, v >= 1e8 && v < 1e9 ? 0 : 1);
     const amt = $("#camt"), yr = $("#cyr"), yv = $("#cyrv"), out = $("#cout");
     $("#cform")?.addEventListener("submit", ev => ev.preventDefault());
     const st = (() => { try { return JSON.parse(localStorage.getItem("tl.calc")) || {}; } catch { return {}; } })();
@@ -216,38 +216,38 @@
       yv.textContent = y;
       quick.querySelectorAll("[data-cy]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.cy === y)));
       try { localStorage.setItem("tl.calc", JSON.stringify({ a, y })); } catch {}
-      if (!a) { out.innerHTML = `<p class="cempty">Isi jumlah uangnya dulu.</p>`; return; }
+      if (!a) { out.innerHTML = `<p class="cempty">${LL("Isi jumlah uangnya dulu.", "Enter an amount first.")}</p>`; return; }
       const need = a * priceRatio(y), keep = a / priceRatio(y);
       const fx0 = fxAt(y), fx1 = fxAt(END);
       const rows = [
-        { k: "cash", ic: "wallet", t: "Disimpan tunai di lemari", v: a, why: "Jumlahnya tetap, tapi harga barang terus naik." },
-        { k: "usd", ic: "banknote", t: "Ditukar ke dolar Amerika", v: a / fx0 * fx1, why: `Kurs ${y}: Rp${nf(fx0)} per dolar. Kurs ${END}: Rp${nf(fx1)}.` },
-        AU[y] ? { k: "gold", ic: "coins", t: "Dibelikan emas", v: a / (AU[y] * fx0) * (AU[END] * fx1), why: `Emas ${y}: $${nf(AU[y])} per ounce. ${END}: sekitar $${nf(AU[END])}.` } : null,
-        IH[y] ? { k: "ihsg", ic: "trending-up", t: "Ditaruh di saham (ikut IHSG)", v: a * IH[END] / IH[y], why: `IHSG akhir ${y}: ${nf(IH[y], 1)}. Akhir ${END}: ${nf(IH[END], 1)}. Belum termasuk dividen.` }
-          : { k: "ihsg", ic: "trending-up", t: "Ditaruh di saham (ikut IHSG)", v: null, why: "Data IHSG baru mulai akhir 1982." }
+        { k: "cash", ic: "wallet", t: LL("Disimpan tunai di lemari", "Kept as cash at home"), v: a, why: LL("Jumlahnya tetap, tapi harga barang terus naik.", "The amount stays the same, but prices keep rising.") },
+        { k: "usd", ic: "banknote", t: LL("Ditukar ke dolar Amerika", "Changed into US dollars"), v: a / fx0 * fx1, why: LL(`Kurs ${y}: Rp${nf(fx0)} per dolar. Kurs ${END}: Rp${nf(fx1)}.`, `Rate in ${y}: Rp${nf(fx0)} per dollar. In ${END}: Rp${nf(fx1)}.`) },
+        AU[y] ? { k: "gold", ic: "coins", t: LL("Dibelikan emas", "Used to buy gold"), v: a / (AU[y] * fx0) * (AU[END] * fx1), why: LL(`Emas ${y}: $${nf(AU[y])} per ounce. ${END}: sekitar $${nf(AU[END])}.`, `Gold in ${y}: $${nf(AU[y])} per ounce. In ${END}: about $${nf(AU[END])}.`) } : null,
+        IH[y] ? { k: "ihsg", ic: "trending-up", t: LL("Ditaruh di saham (ikut IHSG)", "Put into shares (the Jakarta stock index)"), v: a * IH[END] / IH[y], why: LL(`IHSG akhir ${y}: ${nf(IH[y], 1)}. Akhir ${END}: ${nf(IH[END], 1)}. Belum termasuk dividen.`, `Index at the end of ${y}: ${nf(IH[y], 1)}. End of ${END}: ${nf(IH[END], 1)}. Dividends not included.`) }
+          : { k: "ihsg", ic: "trending-up", t: LL("Ditaruh di saham (ikut IHSG)", "Put into shares (the Jakarta stock index)"), v: null, why: LL("Data IHSG baru mulai akhir 1982.", "Index data only starts at the end of 1982.") }
       ].filter(Boolean);
       const max = Math.max(need, ...rows.map(r => r.v || 0));
       const pct = v => (v / max * 100).toFixed(2) + "%";
       const best = rows.filter(r => r.v).reduce((p, r) => (r.v > p.v ? r : p));
       out.innerHTML = `
         <div class="chead">
-          <p class="cbig"><b>${esc(rp(a))}</b> di tahun ${y} punya daya beli kira-kira sama dengan <b class="hl">${esc(rp(need))}</b> di ${END}.</p>
-          <p class="csub">Artinya harga barang rata-rata naik sekitar <b>${nf(priceRatio(y), priceRatio(y) < 10 ? 1 : 0)} kali lipat</b>. Kalau uangnya cuma disimpan, daya belinya tinggal ${esc(rp(keep))} versi ${y}, sekitar ${nf(Math.round(keep / a * 100))}%.</p>
+          <p class="cbig">${LL(`<b>${esc(rp(a))}</b> di tahun ${y} punya daya beli kira-kira sama dengan <b class="hl">${esc(rp(need))}</b> di ${END}.`, `<b>${esc(rp(a))}</b> in ${y} bought about as much as <b class="hl">${esc(rp(need))}</b> in ${END}.`)}</p>
+          <p class="csub">${LL(`Artinya harga barang rata-rata naik sekitar <b>${nf(priceRatio(y), priceRatio(y) < 10 ? 1 : 0)} kali lipat</b>. Kalau uangnya cuma disimpan, daya belinya tinggal ${esc(rp(keep))} versi ${y}, sekitar ${nf(Math.round(keep / a * 100))}%.`, `Prices went up about <b>${nf(priceRatio(y), priceRatio(y) < 10 ? 1 : 0)} times</b> on average. Money that just sat there now buys what ${esc(rp(keep))} did in ${y}, about ${nf(Math.round(keep / a * 100))}%.`)}</p>
         </div>
         <h4 class="ch4">If in ${y} that money…</h4>
         <ul class="cbars" style="--need:${pct(need)}">
           ${rows.map(r => `<li class="${r.v && r.v >= need ? "win" : r.v ? "lose" : "na"}">
             <span class="clab">${IC(r.ic)}${esc(r.t)}</span>
             <span class="ctrack"><i style="width:${r.v ? pct(r.v) : "0"}"></i><s aria-hidden="true"></s></span>
-            <span class="cval">${r.v ? `<b>${esc(rp(r.v))}</b><em>${r.v >= need ? `menang dari inflasi (${nf(r.v / need, 1)}×)` : `kalah dari inflasi`}</em>` : `<em>${esc(r.why)}</em>`}</span>
+            <span class="cval">${r.v ? `<b>${esc(rp(r.v))}</b><em>${r.v >= need ? `${LL("menang dari inflasi", "beat inflation")} (${nf(r.v / need, 1)}×)` : LL("kalah dari inflasi", "lost to inflation")}</em>` : `<em>${esc(r.why)}</em>`}</span>
             ${r.v ? `<span class="cwhy">${esc(r.why)}</span>` : ""}
           </li>`).join("")}
         </ul>
-        <p class="clegend"><s aria-hidden="true"></s>Garis putus-putus: ${esc(rp(need))}, jumlah yang dibutuhkan di ${END} supaya daya belinya sama.</p>
+        <p class="clegend"><s aria-hidden="true"></s>${LL(`Garis putus-putus: ${esc(rp(need))}, jumlah yang dibutuhkan di ${END} supaya daya belinya sama.`, `Dashed line: ${esc(rp(need))}, the amount you need in ${END} to buy the same things.`)}</p>
         <div class="cexp">
-          <p>${IC("lightbulb")}<span><b>Pelajarannya:</b> ${best.k === "cash" ? "di periode ini tidak ada pilihan yang lebih baik dari tunai." : `untuk periode ${y}–${END}, yang paling kuat menjaga nilai adalah <b>${esc(best.t.toLowerCase())}</b>.`} ${y <= 1998 && y >= 1990 ? "Periode ini melewati krisis 1998, saat rupiah dan saham jatuh sekaligus, sementara dolar dan emas justru melonjak." : ""} Hasil masa lalu tidak menjamin masa depan; urutan pemenang bisa berubah total di periode lain.</span></p>
+          <p>${IC("lightbulb")}<span><b>${LL("Pelajarannya:", "The lesson:")}</b> ${best.k === "cash" ? LL("di periode ini tidak ada pilihan yang lebih baik dari tunai.", "in this period, nothing did better than cash.") : LL(`untuk periode ${y}–${END}, yang paling kuat menjaga nilai adalah <b>${esc(best.t.toLowerCase())}</b>.`, `from ${y} to ${END}, the best way to protect its value was <b>${esc(({ usd: "US dollars", gold: "gold", ihsg: "shares" })[best.k])}</b>.`)} ${y <= 1998 && y >= 1990 ? LL("Periode ini melewati krisis 1998, saat rupiah dan saham jatuh sekaligus, sementara dolar dan emas justru melonjak.", "This period includes the 1998 crisis, when the rupiah and shares fell together while the dollar and gold soared.") : ""} ${LL("Hasil masa lalu tidak menjamin masa depan; urutan pemenang bisa berubah total di periode lain.", "Past results don't guarantee the future; the winners can change completely in another period.")}</span></p>
         </div>
-        <p class="hint">Hitungan kasar: inflasi rata-rata tahunan (IMF), kurs terakhir yang tercatat tiap tahun, harga emas rata-rata tahunan, IHSG penutupan akhir tahun. Belum menghitung bunga deposito, biaya, pajak, atau dividen.</p>`;
+        <p class="hint">${LL("Hitungan kasar: inflasi rata-rata tahunan (IMF), kurs terakhir yang tercatat tiap tahun, harga emas rata-rata tahunan, IHSG penutupan akhir tahun. Belum menghitung bunga deposito, biaya, pajak, atau dividen.", "A rough estimate: average yearly inflation (IMF), the last recorded exchange rate of each year, the average yearly gold price, and the stock index at year-end. Deposit interest, fees, taxes and dividends are not included.")}</p>`;
     };
     amt.addEventListener("input", () => {
       const pos = amt.value.length - amt.selectionStart;

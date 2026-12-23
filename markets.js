@@ -145,11 +145,12 @@ window.MARKETS = [
     src: "https://en.wikipedia.org/wiki/Cryptocurrency" }
 ];
 
+if (window.TL_SWAP) { window.TL_SWAP(window.MARKETS); window.TL_SWAP(window.MARKET_QS); }
 window.mountCompare && window.mountCompare(document.getElementById("investasi"), {
   items: window.MARKETS.slice().sort((a, b) => a.from - b.from), qs: window.MARKET_QS, key: "tl.market", y0: 1150, ticks: [1200, 1400, 1600, 1800, 2000],
-  whoIc: "building-2", whoLab: "Contoh", legIc: "map-pin", legLab: "Di Indonesia",
-  meters: [["risk", "Risiko", "Rendah", "Tinggi"], ["liq", "Mudah dicairkan", "Terkunci lama", "Kapan saja"], ["open", "Terbuka untuk umum", "Khusus orang kaya", "Siapa saja"]],
-  count: S => `${S.length} jenis investasi`
+  whoIc: "building-2", whoLab: LL("Contoh", "Examples"), legIc: "map-pin", legLab: LL("Di Indonesia", "In Indonesia"),
+  meters: [["risk", LL("Risiko", "Risk"), LL("Rendah", "Low"), LL("Tinggi", "High")], ["liq", LL("Mudah dicairkan", "Easy to cash out"), LL("Terkunci lama", "Locked for long"), LL("Kapan saja", "Any time")], ["open", LL("Terbuka untuk umum", "Open to the public"), LL("Khusus orang kaya", "Wealthy only"), LL("Siapa saja", "Anyone")]],
+  count: S => `${S.length} ${LL("jenis investasi", "types of investment")}`
 });
 
 // ---- kuis profil risiko: 7 pertanyaan, skor 0–19, hasilnya menunjuk ke jenis di Peta investasi
@@ -159,23 +160,23 @@ window.mountCompare && window.mountCompare(document.getElementById("investasi"),
   const body = box.querySelector(".rqbody"), { esc, IC } = TL;
   const M = Object.fromEntries(window.MARKETS.map(m => [m.id, m]));
   const QS = [
-    { k: "umur", q: "Berapa umurmu?", o: [["Di bawah 25", 3], ["25 sampai 40", 2], ["41 sampai 55", 1], ["Di atas 55", 0]] },
-    { k: "kapan", q: "Kapan uang ini mau dipakai?", o: [["Kurang dari 1 tahun lagi", 0], ["1 sampai 3 tahun lagi", 1], ["3 sampai 5 tahun lagi", 2], ["Lebih dari 5 tahun lagi", 3]] },
-    { k: "darurat", q: "Sudah punya dana darurat 3 sampai 6 bulan biaya hidup?", o: [["Belum", 0], ["Sebagian", 1], ["Sudah", 2]] },
-    { k: "turun", q: "Investasimu turun 20% dalam sebulan. Kamu…", o: [["Jual semua, takut turun lagi", 0], ["Jual sebagian", 1], ["Diamkan saja", 2], ["Beli lagi, mumpung murah", 3]] },
-    { k: "pengalaman", q: "Pernah berinvestasi sebelumnya?", o: [["Belum pernah, baru tabungan", 0], ["Deposito atau emas", 1], ["Reksa dana", 2], ["Saham atau kripto", 3]] },
-    { k: "tujuan", q: "Yang paling kamu cari…", o: [["Nilainya tidak berkurang", 0], ["Tumbuh pelan tapi aman", 1], ["Tumbuh setinggi mungkin, siap naik-turun", 3]] },
-    { k: "gaji", q: "Penghasilanmu tiap bulan…", o: [["Tidak tentu", 0], ["Cukup tetap", 1], ["Tetap, dan ada sisa untuk ditabung", 2]] }
+    { k: "umur", q: LL("Berapa umurmu?", "How old are you?"), o: [[LL("Di bawah 25", "Under 25"), 3], [LL("25 sampai 40", "25 to 40"), 2], [LL("41 sampai 55", "41 to 55"), 1], [LL("Di atas 55", "Over 55"), 0]] },
+    { k: "kapan", q: LL("Kapan uang ini mau dipakai?", "When will you need this money?"), o: [[LL("Kurang dari 1 tahun lagi", "In less than 1 year"), 0], [LL("1 sampai 3 tahun lagi", "In 1 to 3 years"), 1], [LL("3 sampai 5 tahun lagi", "In 3 to 5 years"), 2], [LL("Lebih dari 5 tahun lagi", "In more than 5 years"), 3]] },
+    { k: "darurat", q: LL("Sudah punya dana darurat 3 sampai 6 bulan biaya hidup?", "Do you have an emergency fund of 3 to 6 months of living costs?"), o: [[LL("Belum", "Not yet"), 0], [LL("Sebagian", "Partly"), 1], [LL("Sudah", "Yes"), 2]] },
+    { k: "turun", q: LL("Investasimu turun 20% dalam sebulan. Kamu…", "Your investment drops 20% in a month. You…"), o: [[LL("Jual semua, takut turun lagi", "Sell it all before it drops more"), 0], [LL("Jual sebagian", "Sell some"), 1], [LL("Diamkan saja", "Leave it alone"), 2], [LL("Beli lagi, mumpung murah", "Buy more while it's cheap"), 3]] },
+    { k: "pengalaman", q: LL("Pernah berinvestasi sebelumnya?", "Have you invested before?"), o: [[LL("Belum pernah, baru tabungan", "Never, only a savings account"), 0], [LL("Deposito atau emas", "Time deposits or gold"), 1], [LL("Reksa dana", "Mutual funds"), 2], [LL("Saham atau kripto", "Shares or crypto"), 3]] },
+    { k: "tujuan", q: LL("Yang paling kamu cari…", "What matters most to you…"), o: [[LL("Nilainya tidak berkurang", "It doesn't lose value"), 0], [LL("Tumbuh pelan tapi aman", "Slow but safe growth"), 1], [LL("Tumbuh setinggi mungkin, siap naik-turun", "The most growth, and I can take the swings"), 3]] },
+    { k: "gaji", q: LL("Penghasilanmu tiap bulan…", "Your monthly income is…"), o: [[LL("Tidak tentu", "Irregular"), 0], [LL("Cukup tetap", "Fairly steady"), 1], [LL("Tetap, dan ada sisa untuk ditabung", "Steady, with some left to save"), 2]] }
   ];
   const PROF = {
-    kons: { name: "Conservative", ic: "shield-check", desc: "Yang penting uangnya aman dan bisa dipakai saat dibutuhkan. Hasilnya kecil, tetapi tidurmu nyenyak.",
-      mix: [["pasaruang", 60, "Reksa dana pasar uang atau deposito"], ["obligasi", 30, "Obligasi negara ritel (SBN)"], ["emas", 10, "Emas"]],
+    kons: { name: "Conservative", ic: "shield-check", desc: LL("Yang penting uangnya aman dan bisa dipakai saat dibutuhkan. Hasilnya kecil, tetapi tidurmu nyenyak.", "What matters is that the money is safe and there when you need it. Returns are small, but you sleep well."),
+      mix: [["pasaruang", 60, LL("Reksa dana pasar uang atau deposito", "Money market fund or time deposit")], ["obligasi", 30, LL("Obligasi negara ritel (SBN)", "Retail government bonds (SBN)")], ["emas", 10, LL("Emas", "Gold")]],
       avoid: ["kripto", "derivatif", "p2p"] },
-    mod: { name: "Moderate", ic: "scale", desc: "Kamu mau uangnya tumbuh lebih cepat dari inflasi dan siap melihatnya turun sesekali, asal tidak terlalu dalam.",
-      mix: [["obligasi", 40, "Obligasi atau reksa dana fixed income"], ["saham", 30, "Saham lewat index fund"], ["pasaruang", 20, "Money market"], ["emas", 10, "Emas"]],
+    mod: { name: "Moderate", ic: "scale", desc: LL("Kamu mau uangnya tumbuh lebih cepat dari inflasi dan siap melihatnya turun sesekali, asal tidak terlalu dalam.", "You want your money to grow faster than inflation, and you can watch it dip now and then, as long as it's not too deep."),
+      mix: [["obligasi", 40, LL("Obligasi atau reksa dana fixed income", "Bonds or a fixed income fund")], ["saham", 30, LL("Saham lewat index fund", "Shares through an index fund")], ["pasaruang", 20, "Money market"], ["emas", 10, LL("Emas", "Gold")]],
       avoid: ["derivatif", "kripto"] },
-    agr: { name: "Aggressive", ic: "rocket", desc: "Waktumu panjang dan kamu tahan melihat nilai turun dalam. Saham jadi mesin utamanya.",
-      mix: [["saham", 65, "Saham atau index fund"], ["obligasi", 20, "Obligasi"], ["pasaruang", 15, "Money market sebagai cadangan"]],
+    agr: { name: "Aggressive", ic: "rocket", desc: LL("Waktumu panjang dan kamu tahan melihat nilai turun dalam. Saham jadi mesin utamanya.", "You have plenty of time and can sit through deep drops. Shares are the main engine."),
+      mix: [["saham", 65, LL("Saham atau index fund", "Shares or an index fund")], ["obligasi", 20, LL("Obligasi", "Bonds")], ["pasaruang", 15, LL("Money market sebagai cadangan", "Money market as a reserve")]],
       avoid: ["derivatif"] }
   };
   let ans = {};
@@ -194,24 +195,24 @@ window.mountCompare && window.mountCompare(document.getElementById("investasi"),
       const n = QS.filter(q => ans[q.k] != null).length;
       body.innerHTML = `<div class="rqprog" aria-hidden="true"><i style="width:${n / QS.length * 100}%"></i></div>
         <ol class="rqlist">${QS.map((q, i) => `<li><fieldset><legend><span>${i + 1}</span>${esc(q.q)}</legend><div class="rqopts">${q.o.map(([t], j) => `<button type="button" class="chip" data-rq="${q.k}" data-v="${j}" aria-pressed="${ans[q.k] === j}">${esc(t)}</button>`).join("")}</div></fieldset></li>`).join("")}</ol>
-        <p class="rqhint">${n} dari ${QS.length} terjawab.</p>`;
+        <p class="rqhint">${LL(`${n} dari ${QS.length} terjawab.`, `${n} of ${QS.length} answered.`)}</p>`;
       return;
     }
     const R = result();
     body.innerHTML = `<div class="rqres">
-      <div class="rqtop"><span class="sic">${IC(R.P.ic)}</span><div><p class="rqk">Profil risikomu</p><h4>${esc(R.P.name)}</h4><p class="rqsc">Skor ${R.sc} dari 19</p></div></div>
+      <div class="rqtop"><span class="sic">${IC(R.P.ic)}</span><div><p class="rqk">${LL("Profil risikomu", "Your risk profile")}</p><h4>${esc(R.P.name)}</h4><p class="rqsc">${LL(`Skor ${R.sc} dari 19`, `Score ${R.sc} out of 19`)}</p></div></div>
       <p>${esc(R.P.desc)}</p>
-      ${R.short ? `<p class="rqwarn">${IC("triangle-alert")}<span>Uangnya mau dipakai kurang dari setahun lagi, jadi apa pun jawabanmu yang lain, simpan di tempat yang tidak bisa turun nilainya.</span></p>` : ""}
-      ${R.noFund ? `<p class="rqwarn">${IC("umbrella")}<span><b>Dana darurat dulu.</b> Sebelum berinvestasi, kumpulkan biaya hidup 3 sampai 6 bulan di tabungan atau money market. Pelajarannya ada di <a href="#belajar">Belajar › Keuangan pribadi › Dana darurat</a>.</span></p>` : ""}
-      <h5>Contoh pembagian</h5>
+      ${R.short ? `<p class="rqwarn">${IC("triangle-alert")}<span>${LL("Uangnya mau dipakai kurang dari setahun lagi, jadi apa pun jawabanmu yang lain, simpan di tempat yang tidak bisa turun nilainya.", "You need this money within a year, so whatever your other answers are, keep it somewhere that can't lose value.")}</span></p>` : ""}
+      ${R.noFund ? `<p class="rqwarn">${IC("umbrella")}<span>${LL(`<b>Dana darurat dulu.</b> Sebelum berinvestasi, kumpulkan biaya hidup 3 sampai 6 bulan di tabungan atau money market. Pelajarannya ada di <a href="#belajar">Belajar › Keuangan pribadi › Dana darurat</a>.`, `<b>Emergency fund first.</b> Before you invest, set aside 3 to 6 months of living costs in savings or a money market fund. There's a lesson on it in <a href="#belajar">Learn</a>.`)}</span></p>` : ""}
+      <h5>${LL("Contoh pembagian", "Sample split")}</h5>
       <ul class="rqmix">${R.P.mix.map(([id, p, lab]) => `<li><span class="rqlab">${esc(lab)}</span><span class="rqbar"><i style="width:${p}%"></i></span><b>${p}%</b>${link(id)}</li>`).join("")}</ul>
-      <h5>Sebaiknya hindari dulu</h5>
+      <h5>${LL("Sebaiknya hindari dulu", "Best avoided for now")}</h5>
       <p class="rqav">${R.P.avoid.map(link).join("")}</p>
-      ${R.key === "agr" ? `<p class="rqnote">Kripto boleh, asal hanya uang yang benar-benar siap hilang semuanya, dan porsinya kecil.</p>` : ""}
-      <h5>Pelajari dulu</h5>
-      <p class="rqlearn"><a class="pill sm" href="#belajar">${IC("graduation-cap")}Saham, obligasi, dan money market</a><a class="pill sm" href="#nabung">${IC("piggy-bank")}Simulasi nabung rutin</a></p>
-      <p class="rqdis">${IC("info")}<span>Ini latihan, bukan saran keuangan pribadi. Pembagiannya contoh umum untuk belajar. Sebelum membeli produk apa pun, cek izinnya di OJK.</span></p>
-      <button type="button" class="pill sm" data-rqreset>${IC("rotate-ccw")}Ulangi kuis</button>
+      ${R.key === "agr" ? `<p class="rqnote">${LL("Kripto boleh, asal hanya uang yang benar-benar siap hilang semuanya, dan porsinya kecil.", "Crypto is okay, but only a small share, and only money you could lose completely.")}</p>` : ""}
+      <h5>${LL("Pelajari dulu", "Learn first")}</h5>
+      <p class="rqlearn"><a class="pill sm" href="#belajar">${IC("graduation-cap")}${LL("Saham, obligasi, dan money market", "Shares, bonds and money market")}</a><a class="pill sm" href="#nabung">${IC("piggy-bank")}${LL("Simulasi nabung rutin", "Monthly savings simulator")}</a></p>
+      <p class="rqdis">${IC("info")}<span>${LL("Ini latihan, bukan saran keuangan pribadi. Pembagiannya contoh umum untuk belajar. Sebelum membeli produk apa pun, cek izinnya di OJK.", "This is an exercise, not personal financial advice. The split is a general example for learning. Before you buy any product, check that it is licensed. In Indonesia, that means OJK, the financial regulator.")}</span></p>
+      <button type="button" class="pill sm" data-rqreset>${IC("rotate-ccw")}${LL("Ulangi kuis", "Retake the quiz")}</button>
     </div>`;
   };
   body.addEventListener("click", ev => {

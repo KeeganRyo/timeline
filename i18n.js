@@ -6,7 +6,8 @@
 //  3. Teks antarmuka diterjemahkan dengan kamus: setiap teks atau atribut yang persis sama dengan entri kamus
 //     diganti, termasuk teks yang baru muncul belakangan (MutationObserver). Teks berangka memakai pola.
 //  4. Paragraf statis yang berisi tautan diganti utuh lewat atribut data-en.
-// Bagian yang isinya belum diterjemahkan (History, Explore, Go Deeper) diberi label jujur.
+//  5. Isi yang besar (Go Deeper, History, Glossary dan alat Explore, Today's Read) ada di learn.en.js, history.en.js,
+//     tools.en.js, dan daily.en.js. Teks yang ditulis langsung di kode memakai LL("teks Indonesia", "English text").
 (function () {
   let lang = null;
   try {
@@ -23,6 +24,16 @@
   }
   window.TL_LANG = lang;
   document.documentElement.lang = lang;
+  // dipakai file lain untuk teks dan angka yang ditulis langsung di kode: LL("teks Indonesia", "English text")
+  const EN = lang === "en";
+  window.LL = (id, en) => (EN ? en : id);
+  window.TL_LOC = EN ? "en-US" : "id-ID";
+  window.TL_MON = EN ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  // rupiah: di atas sejuta ditulis juta, miliar, triliun (million, billion, trillion); d = desimal terbanyak
+  window.TL_RP = (v, d = 1) => {
+    const f = (x, k) => x.toLocaleString(window.TL_LOC, { maximumFractionDigits: k, minimumFractionDigits: 0 });
+    return "Rp" + (v >= 1e12 ? f(v / 1e12, d) + (EN ? " trillion" : " triliun") : v >= 1e9 ? f(v / 1e9, d) + (EN ? " billion" : " miliar") : v >= 1e6 ? f(v / 1e6, d) + (EN ? " million" : " juta") : f(Math.round(v), 0));
+  };
   window.TL_SETLANG = l => { try { localStorage.setItem("tl.lang", JSON.stringify(l)); } catch (e) {} const u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); };
   if (lang !== "en") return;
 
@@ -394,7 +405,7 @@
     [/^Ulangan: (.+)$/, (m, x) => `Review: ${x}`],
     [/^Akhir unit: Ulangan: (.+?)(, selesai|, terkunci)?$/, (m, x, st) => `End of unit: Review: ${x}${st === ", selesai" ? ", done" : st ? ", locked" : ""}`],
     [/^Pelajaran (\d+): (.+?)(, selesai|, terkunci)?$/, (m, n, x, st) => `Lesson ${n}: ${tr(x)}${st === ", selesai" ? ", done" : st ? ", locked" : ""}`],
-    [/^Lanjutkan pelajaran: (.+)$/, (m, x) => `Continue lesson: ${tr(x).replace(/^Ulangan: /, "Review: ")}`],
+    [/^(Lanjutkan|Mulai) pelajaran: (.+)$/, (m, k, x) => `${k === "Mulai" ? "Start" : "Continue"} lesson: ${tr(x).replace(/^Ulangan: /, "Review: ")}`],
     [/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat): (belajar|tidak belajar|dijaga Streak Freeze|hari ini, belum)$/, (m, d, st) => `${d}: ${tr(st) === st ? "learned" : tr(st)}`],
     [/^Idea (\d) of 7 · (\d+)\/(\d+) pelajaran$/, (m, i, a, b) => `Idea ${i} of 7 · ${a}/${b} lessons`],
     [/^Start Here · (\d+)\/(\d+) pelajaran$/, (m, a, b) => `Start Here · ${a}/${b} lessons`],
@@ -462,9 +473,80 @@
   // kamus tambahan dari file lain (learn.en.js: teks ilustrasi Go Deeper)
   // History: label filter dan nama tempat di peta
   Object.assign(D, {"Cucu": "Grandchild", "Kakek": "Grandparent", "Pasangan": "Spouse", "Anak": "Child", "Saudara": "Sibling", "Orang tua": "Parent", "dulu": "formerly", "saham Adaro": "Adaro shares", "Salin link": "Copy link", "Aristoteles": "Aristotle", "Rumah Peneleh": "The Peneleh House", "Kapal selam": "Submarines", "Baja": "Steel", "Nilon": "Nylon", "Neoprena": "Neoprene", "Gula": "Sugar", "Kina": "Quinine", "Cabang Roma": "Rome branch", "Venesia": "Venice", "Jenewa": "Geneva", "Akhir ceritanya": "How it ended", "Jenis": "Type", "Kelahiran": "Births", "Peristiwa": "Events", "Eropa": "Europe", "Politik": "Politics", "Ekonomi": "Economy", "Bisnis": "Business", "Pribadi": "Personal", "Dunia kuno": "Ancient world", "Batal": "Cancel", "Afrika & Timur Tengah": "Africa & Middle East", "Memicu": "Led to", "Dipicu": "Caused by", "Saling memengaruhi": "Cause and effect", "Timeline terfilter": "Filtered Timeline", "Seluruh Timeline": "The whole Timeline", "Mal Kelapa Gading, Jakarta Utara": "Mal Kelapa Gading, North Jakarta", "Gajah Mada Plaza, Jakarta Pusat": "Gajah Mada Plaza, Central Jakarta", "Pondok Indah Mall, Jakarta Selatan": "Pondok Indah Mall, South Jakarta", "Pluit Village, Jakarta Utara": "Pluit Village, North Jakarta", "Mal Taman Anggrek, Jakarta Barat": "Mal Taman Anggrek, West Jakarta", "Mangga Dua Square, Jakarta Utara": "Mangga Dua Square, North Jakarta", "Central Park, Podomoro City, Jakarta Barat": "Central Park, Podomoro City, West Jakarta", "Gandaria City, Jakarta Selatan": "Gandaria City, South Jakarta", "Kota Kasablanka, Jakarta Selatan": "Kota Kasablanka, South Jakarta", "Katedral Santa Maria del Fiore, Firenze": "Santa Maria del Fiore Cathedral, Florence", "Istana Kehakiman, Nuremberg": "Palace of Justice, Nuremberg", "Firenze": "Florence", "Villa Medici di Careggi, Firenze": "Villa Medici at Careggi, Florence", "Bad Nauheim, Jerman": "Bad Nauheim, Germany", "Springwells Township (kini Dearborn), Michigan": "Springwells Township (now Dearborn), Michigan", "Pelabuhan Boston": "Boston Harbor", "Pelabuhan Messina, Sisilia": "Port of Messina, Sicily", "Gedung Capitol, Washington": "The Capitol, Washington", "Markas OECD, Paris": "OECD headquarters, Paris", "Gedung Pancasila, Jakarta": "Pancasila Building, Jakarta", "Moskwa": "Moscow", "Beograd": "Belgrade", "Mit Ghamr, Mesir": "Mit Ghamr, Egypt", "Singapura": "Singapore", "Gedung Putih, Washington": "The White House, Washington", "Venesia": "Venice", "Bursa Saham New York": "New York Stock Exchange", "Konstantinopel (Istanbul)": "Constantinople (Istanbul)", "San Salvador, Bahama": "San Salvador, Bahamas", "Kalikut (Kozhikode), India": "Calicut (Kozhikode), India", "Malaka": "Malacca", "Kepulauan Banda": "Banda Islands", "Breda, Belanda": "Breda, Netherlands", "Mandor, Kalimantan Barat": "Mandor, West Kalimantan", "Wina, Austria": "Vienna, Austria", "Aix-en-Provence, Prancis": "Aix-en-Provence, France", "Nassau, Bahama": "Nassau, Bahamas", "Tangshan, Tiongkok": "Tangshan, China", "Universitas Columbia, New York": "Columbia University, New York", "Woolsthorpe, Inggris": "Woolsthorpe, England", "Anyang, Tiongkok": "Anyang, China", "Lavrio, Yunani": "Lavrio, Greece", "Xianyang, Tiongkok": "Xianyang, China", "Roma": "Rome", "Damaskus": "Damascus", "Firenze, Italia": "Florence, Italy", "Kairo": "Cairo", "Kota Meksiko": "Mexico City", "Jáchymov, Ceko": "Jáchymov, Czechia", "Quito, Ekuador": "Quito, Ecuador", "Sardis, Turki": "Sardis, Turkey", "Kanton (Guangzhou)": "Canton (Guangzhou)", "Den Haag": "The Hague", "Gedung DJB, Jakarta": "Java Bank (DJB) building, Jakarta", "Brussel": "Brussels", "Gedung DPR, Jakarta": "Parliament (DPR) building, Jakarta", "Ismailia, Mesir": "Ismailia, Egypt", "Makassar (Komando Mandala)": "Makassar (Mandala Command)", "Markas PBB, New York": "UN headquarters, New York", "Jenewa": "Geneva", "Karawang, Jawa Barat": "Karawang, West Java", "Bursa Efek Jakarta": "Jakarta Stock Exchange", "Kediri, Jawa Timur": "Kediri, East Java", "Gaugamela, dekat Mosul, Irak": "Gaugamela, near Mosul, Iraq", "Sungai Rubicon, Italia": "Rubicon River, Italy", "Hulu Sungai Onon, Mongolia": "Upper Onon River, Mongolia", "Tuntang, Jawa Tengah": "Tuntang, Central Java", "Waterloo, Belgia": "Waterloo, Belgium", "Telaga Said, Langkat, Sumatra Utara": "Telaga Said, Langkat, North Sumatra", "STOVIA, Jakarta Pusat": "STOVIA, Central Jakarta", "Petrograd (Sankt-Peterburg)": "Petrograd (Saint Petersburg)", "Versailles, Prancis": "Versailles, France", "Den Haag, Belanda": "The Hague, Netherlands", "Lapangan Tiananmen, Beijing": "Tiananmen Square, Beijing", "Gedung Merdeka, Bandung": "Merdeka Building, Bandung", "Istana Merdeka, Jakarta": "Merdeka Palace, Jakarta", "Jurong, Singapura": "Jurong, Singapore", "Ancol, Jakarta Utara": "Ancol, North Jakarta", "SCBD, Jakarta Selatan": "SCBD, South Jakarta", "Gerbang Brandenburg, Berlin": "Brandenburg Gate, Berlin", "Universitas Trisakti, Grogol, Jakarta": "Trisakti University, Grogol, Jakarta", "Jakarta Pusat": "Central Jakarta", "Gedung Merah Putih KPK, Jakarta": "KPK Merah Putih Building, Jakarta", "Bursa Efek Indonesia, Jakarta": "Indonesia Stock Exchange, Jakarta", "Buol, Sulawesi Tengah": "Buol, Central Sulawesi", "Morowali, Sulawesi Tengah": "Morowali, Central Sulawesi", "Nusantara, Kalimantan Timur": "Nusantara, East Kalimantan", "Stasiun Halim, Jakarta": "Halim Station, Jakarta", "Pesisir Kabupaten Tangerang": "Tangerang Regency coast", "Gedung MPR, Jakarta": "MPR building, Jakarta", "Bagdad": "Baghdad", "Berlin (pertemuan pertama)": "Berlin (first meeting)", "Bank Sentral Eropa, Frankfurt": "European Central Bank, Frankfurt", "Direktorat Jenderal Pajak, Jakarta": "Directorate General of Taxes, Jakarta", "WHO, Jenewa": "WHO, Geneva", "Sangatta, Kalimantan Timur": "Sangatta, East Kalimantan", "Como, Italia": "Como, Italy", "Mayo Clinic, Rochester, AS": "Mayo Clinic, Rochester, US", "Istana Kepresidenan, Jakarta": "Presidential Palace, Jakarta", "Tambang Grasberg, Papua": "Grasberg mine, Papua", "Sukoharjo, Jawa Tengah": "Sukoharjo, Central Java", "Pesisir utara Tangerang": "North coast of Tangerang", "Majalengka, Jawa Barat": "Majalengka, West Java", "Fujian, Tiongkok": "Fujian, China", "Auckland, Selandia Baru": "Auckland, New Zealand", "RSPAD Gatot Soebroto, Jakarta": "Gatot Soebroto Army Hospital, Jakarta", "Parigi, Sulawesi Tengah": "Parigi, Central Sulawesi", "RS Gleneagles, Singapura": "Gleneagles Hospital, Singapore", "Belawan, Sumatera Utara": "Belawan, North Sumatra", "LP Cipinang, Jakarta": "Cipinang Prison, Jakarta", "Entikong, Kalimantan Barat": "Entikong, West Kalimantan", "Pella, Makedonia": "Pella, Macedonia", "Babilonia, kini Irak": "Babylon, now Iraq", "Teater Pompeius, Roma": "Theatre of Pompey, Rome", "Ajaccio, Korsika": "Ajaccio, Corsica", "Pulau Saint Helena": "Saint Helena island", "RS Pertamina, Jakarta": "Pertamina Hospital, Jakarta", "RS Umum Singapura": "Singapore General Hospital", "Bengkayang, Kalimantan Barat": "Bengkayang, West Kalimantan", "Schiedam, Belanda": "Schiedam, Netherlands", "Hisarlik (Troya), Turki": "Hisarlik (Troy), Turkey", "Istana Bogor": "Bogor Palace", "Universitas Columbia": "Columbia University"});
+  // halaman Glossary, Quiz, Games, Quotes, dan alat Explore: teks tetap di index.html
+  Object.assign(D, {
+    "Satu kutipan pilihan untuk hari ini, dan kejadian ekonomi yang pernah terjadi pada tanggal yang sama di tahun-tahun lain.": "One quote picked for today, and economic events that happened on this same date in other years.",
+    "Pernah terjadi hari ini": "On this date",
+    "Belum ada kejadian tercatat di tanggal ini.": "No events recorded on this date yet.",
+    "Segera": "Coming up",
+    "Arti kata ekonomi dalam bahasa sehari-hari, lengkap dengan contohnya. Ketik di kotak cari atau pilih kategori.": "What economic words mean in everyday language, with examples. Type in the search box or pick a category.",
+    "Cari istilah": "Search terms",
+    "Cari istilah, misalnya inflasi": "Search a term, like inflation",
+    "Kategori istilah": "Term categories",
+    "Kata kunci": "Key words",
+    "Ketuk untuk melihat arti dan asal namanya": "Tap to see the meaning and where the name comes from",
+    "Lebih suka membaca daripada mengerjakan soal? Langkah-langkah singkat ini merangkum dasarnya. Kata bergaris titik di mana pun bisa diketuk untuk melihat artinya, lengkap dengan asal-usul namanya.": "Prefer reading to answering questions? These short steps sum up the basics. Tap any dotted word, anywhere, to see what it means and where the name comes from.",
+    "Dari emas dan obligasi sampai saham, reksa dana, properti, sukuk, dana pensiun, derivatif, P2P lending, kripto, hedge fund, private equity, dan venture capital. Apa bedanya, siapa yang boleh ikut, seberapa berisiko, dan kapan masing-masing lahir. Ketuk satu jenis untuk melihat isinya, atau cek dulu profil risikomu.": "From gold and bonds to shares, mutual funds, property, sukuk, pension funds, derivatives, P2P lending, crypto, hedge funds, private equity and venture capital. How they differ, who can join, how risky they are and when each one was born. Tap one to look inside, or check your risk profile first.",
+    "Profil risiko gua cocok investasi apa?": "Which investments fit my risk profile?",
+    "7 pertanyaan, kurang dari semenit": "7 questions, under a minute",
+    "Pilih jenis investasi": "Choose a type of investment",
+    "Pilih pertanyaan": "Choose a question",
+    "Ekonom sudah berdebat ratusan tahun: dari mana kekayaan, kenapa harga naik, dan apa yang harus dilakukan saat krisis. Ini peta alirannya, dari merkantilisme zaman VOC sampai MMT. Ketuk satu mazhab untuk melihat isinya.": "Economists have argued for centuries: where wealth comes from, why prices rise and what to do in a crisis. This is a map of their camps, from mercantilism in the days of the Dutch East India Company to MMT. Tap a school to look inside.",
+    "Pilih mazhab": "Choose a school",
+    "Setiap masyarakat harus menjawab tiga pertanyaan yang sama: barang apa yang dibuat, bagaimana membuatnya, dan untuk siapa hasilnya. Sistem ekonomi adalah cara menjawabnya. Kapitalisme menyerahkannya kepada pasar, komunisme kepada perencana negara, dan kebanyakan negara hari ini ada di antara keduanya. Ketuk satu sistem untuk melihat sejarah, tujuan, contoh negara, dan hasilnya.": "Every society has to answer the same three questions: what to make, how to make it, and who gets it. An economic system is a way of answering them. Capitalism leaves it to the market, communism to state planners, and most countries today sit somewhere in between. Tap a system to see its history, its goals, example countries and how it turned out.",
+    "Pilih sistem ekonomi": "Choose an economic system",
+    "Kata-kata investor, pengusaha, dan pemikir tentang kerja keras, uang, dan hidup. Setiap kutipan ditulis dalam bahasa aslinya, lengkap dengan sumber dan artinya.": "Words from investors, business owners and thinkers on hard work, money and life. Every quote comes with its source, and Indonesian ones are shown in the original with their meaning.",
+    "Pilih tema kutipan": "Choose a theme",
+    "Uang seratus ribu di tahun 1997 itu setara berapa sekarang? Dan kalau dulu ditukar dolar, dibelikan emas, atau ditaruh di saham, sekarang jadi berapa? Pilih jumlah dan tahunnya, hasilnya langsung muncul.": "What was Rp100,000 in 1997 worth in today's money? And what if you had changed it into dollars, bought gold or put it into shares? Pick an amount and a year, and the answer appears right away.",
+    "Isian kalkulator": "Calculator inputs",
+    "Jumlah uang": "Amount",
+    "10 rb": "10k",
+    "100 rb": "100k",
+    "1 juta": "1 million",
+    "10 juta": "10 million",
+    "Di tahun": "In the year",
+    "Tahun cepat": "Quick years",
+    "Benang merah di balik ratusan kejadian: kenapa uang kehilangan nilai, siapa yang menguasai mata uang dunia, dan kenapa rupiah terus melemah.": "The thread behind hundreds of events: why money loses value, who controls the world's currency, and why the rupiah keeps weakening.",
+    "1970 sampai pertengahan 2026. Titik bulat adalah kejadian; ketuk untuk membukanya di Timeline.": "1970 to mid-2026. The dots are events; tap one to open it in the Timeline.",
+    "Skala grafik": "Chart scale",
+    "Skala biasa": "Normal scale",
+    "Skala persentase": "Percentage scale",
+    "grafik": "chart",
+    "Pilih indikator": "Choose an indicator",
+    "Lihat angkanya dalam tabel": "See the numbers in a table",
+    "Begini cara private equity seperti KKR dan Blackstone mencari untung: membeli perusahaan dengan uang pinjaman, mencicil utangnya dari laba perusahaan itu sendiri, lalu menjualnya lagi. Geser angkanya dan lihat kenapa utang bisa melipatgandakan untung, dan juga rugi.": "This is how private equity firms like KKR and Blackstone try to profit: buy a company with borrowed money, pay down the debt from the company's own earnings, then sell it again. Move the sliders and see why debt can multiply gains, and losses too.",
+    "Isian simulasi buyout": "Buyout simulator inputs",
+    "Kalau sejak dulu kamu menyisihkan uang yang sama tiap bulan, sekarang jadi berapa? Bandingkan menyimpannya sebagai uang tunai, di deposito, dalam emas, atau di saham yang ikut naik-turunnya IHSG, dengan data asli sejak 1999.": "If you had put aside the same amount every month, how much would you have now? Compare keeping it as cash, in time deposits, in gold, or in shares that follow the Jakarta stock index, using real data since 1999.",
+    "Isian simulasi nabung rutin": "Savings simulator inputs",
+    "Lihat sebagai tabel": "See as a table",
+    "Bunga dari setoran pertama ikut berbunga di bulan berikutnya. Makin lama uangnya dibiarkan, makin besar bagian hasil yang datang dari bunga, bukan dari setoranmu sendiri. Karena itu mulai lebih awal sering lebih penting daripada menyetor lebih besar.": "Interest on your first deposit earns interest the next month. The longer you leave the money, the more of the result comes from interest, not from your own deposits. That's why starting earlier often matters more than depositing more.",
+    "Biaya kecil, efek besar.": "Small fees, big effect.",
+    "Biaya 1% per tahun kedengarannya sepele, tetapi ikut \"berbunga\" ke arah sebaliknya. Dalam 20 tahun, biaya 1% per tahun bisa memakan sekitar sepersepuluh hasil akhir. Bandingkan management fee reksa dana, biaya admin, dan selisih harga beli-jual emas sebelum memilih.": "A fee of 1% a year sounds small, but it compounds in the wrong direction. For regular savings over 20 years, it can eat about a tenth of the final result. Compare fund management fees, admin fees and the gap between gold's buying and selling price before you choose.",
+    "Dua pinjaman sama-sama menulis \"bunga 1% per bulan\", tapi total yang kamu bayar bisa jauh berbeda. Bandingkan bunga flat dan bunga efektif sebelum tanda tangan.": "Two loans can both say \"1% interest a month\", yet the total you pay can be very different. Compare flat and effective interest before you sign.",
+    "Isian kalkulator cicilan": "Loan calculator inputs",
+    "Lihat jadwal cicilan per bulan": "See the monthly payment schedule",
+    "Flat vs efektif.": "Flat vs effective.",
+    "Bunga flat selalu dihitung dari pokok awal, walaupun utangmu sudah berkurang. Bunga efektif dihitung dari sisa utang, jadi bagian bunganya makin kecil setiap bulan. Saat membandingkan pinjaman, tanyakan bunga efektif per tahun dan total yang harus dibayar.": "Flat interest is always worked out from the original loan, even after you've paid part of it back. Effective interest is worked out from the debt you still owe, so the interest part shrinks every month. When you compare loans, ask for the effective yearly rate and the total you have to pay.",
+    "Batas aman.": "A safe limit.",
+    "Patokan umum di perbankan: total semua cicilan sebaiknya tidak lebih dari sekitar 30 sampai 35 persen penghasilan bulanan. Lebih dari itu, satu kejadian mendadak bisa membuatmu gali lubang tutup lubang.": "A common banking rule: all your loan payments together should stay under about 30 to 35 percent of your monthly income. Above that, one surprise can leave you borrowing just to pay off other loans.",
+    "Berapa sebenarnya pajak yang kamu bayar? Mode Karyawan menghitung PPh 21 dari gaji, THR, dan status keluarga. Mode UMKM menghitung PPh final 0,5% dari omzet usaha. Langkah hitungnya ditampilkan satu per satu.": "How much tax do people in Indonesia really pay? Employee mode works out income tax (PPh 21) from salary, holiday pay and family status. Small business mode works out the 0.5% final tax on sales. Every step of the math is shown.",
+    "Isian kalkulator PPh 21": "Income tax calculator inputs",
+    "Tarif berlapis.": "Tax brackets.",
+    "Rp60 juta pertama penghasilan kena pajak dikenai 5%, lapisan berikutnya sampai Rp250 juta 15%, lalu 25%, 30%, dan 35% untuk di atas Rp5 miliar. Karena itu tarif efektif selalu lebih rendah dari tarif tertinggimu.": "The first Rp60 million of taxable income is taxed at 5%, the next part up to Rp250 million at 15%, then 25%, 30%, and 35% above Rp5 billion. That's why your effective rate is never higher than your top rate.",
+    "Pajak UMKM.": "Small business tax.",
+    "Usaha beromzet sampai Rp4,8 miliar setahun boleh membayar PPh final 0,5% dari omzet. Pengusaha orang pribadi tidak dikenai pajak untuk omzet sampai Rp500 juta setahun, jadi yang kecil benar-benar dibebaskan.": "Businesses with sales up to Rp4.8 billion a year may pay a final tax of 0.5% of sales. Individual owners pay nothing on the first Rp500 million a year, so the smallest ones are fully exempt.",
+    "Potongan bulanan.": "Monthly deductions.",
+    "Sejak 2024 kantor memotong PPh 21 bulanan dengan tarif efektif rata-rata (TER), sehingga potongan tiap bulan bisa berbeda. Di bulan terakhir, totalnya dihitung ulang supaya sama dengan hitungan setahun seperti di atas.": "Since 2024, employers deduct monthly income tax using an average effective rate (TER), so the deduction can differ from month to month. In the last month the total is worked out again, so it matches the yearly figure above.",
+    "Uji ingatan dari isi Timeline, pelajaran, dan kamus. Soal dibuat acak setiap kali, jadi nggak akan habis.": "Test your memory on the Timeline, lessons and glossary. Questions are random every time, so you'll never run out.",
+    "Jenis soal": "Type of question",
+    "Lima permainan pendek dari isi aplikasi ini: susun kejadian, tebak tahun, kenali pola sejarah, tebak siapa yang bicara, dan coba duduk di kursi bank sentral. Skor terbaikmu tersimpan di perangkat ini.": "Five short games built from this app: order events, guess the year, spot patterns in history, guess who said it, and try sitting in the central bank chair. Your best scores are saved on this device.",
+    "Ketuk": "Tap",
+    "di kartu kejadian atau profil tokoh untuk memasang foto sendiri.": "on an event card or a person's profile to add your own photo.",
+    "Tampilkan catatan pribadi": "Show personal notes"
+  });
   window.TL_ADD = o => { Object.assign(D, o); };
   // terjemahan Go Deeper dan History (besar) hanya dimuat di versi Inggris, tepat sesudah file ini dan sebelum ideas.js dan app.js memakainya
-  if (document.currentScript && document.readyState === "loading") { const v = (document.currentScript.src.match(/\?v=\d+/) || [""])[0]; document.write('<script src="learn.en.js' + v + '"><\/script><script src="history.en.js' + v + '"><\/script>'); }
+  if (document.currentScript && document.readyState === "loading") { const v = (document.currentScript.src.match(/\?v=\d+/) || [""])[0]; document.write('<script src="learn.en.js' + v + '"><\/script><script src="history.en.js' + v + '"><\/script><script src="tools.en.js' + v + '"><\/script><script src="daily.en.js' + v + '"><\/script>'); }
   const ATTR = ["aria-label", "title", "placeholder", "alt"];
   const doText = n => {
     const v = n.nodeValue, r = T(v);
@@ -485,19 +567,9 @@
   const swapStatic = () => {
     for (const el of document.querySelectorAll("[data-en]")) { el.innerHTML = el.getAttribute("data-en"); el.removeAttribute("data-en"); }
   };
-  // bagian yang isinya belum diterjemahkan
-  const IDONLY = ["kamus", "kuis", "main", "investasi", "mazhab", "sistem", "hitung", "analisis", "nabung", "pinjam", "pajak", "buyout", "kutipan", "kutipan-hari-ini", "harian"];
-  const banners = () => {
-    for (const id of IDONLY) {
-      const s = document.getElementById(id); if (!s || s.querySelector(":scope > .enbeta, :scope > .wrap > .enbeta")) continue;
-      const p = document.createElement("p"); p.className = "enbeta"; p.setAttribute("data-noi18n", "");
-      p.innerHTML = 'This section is still in Indonesian. English is on the way. <button type="button" class="linkbtn" data-setlang="id">Switch to Bahasa Indonesia</button>';
-      (s.querySelector(":scope > .wrap") || s).prepend(p);
-    }
-  };
   let busy = false;
   const start = () => {
-    swapStatic(); banners(); walk(document.body);
+    swapStatic(); walk(document.body);
     new MutationObserver(ms => {
       if (busy) return; busy = true;
       try {

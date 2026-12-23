@@ -3,12 +3,33 @@
   // versi Inggris (history.en.js): teks History ditukar per kalimat. Judul kejadian dan nama tokoh tetap bahasa asli
   // di data karena dipakai sebagai kunci (koleksi, peta, foto, tautan); keduanya diterjemahkan saat tampil lewat kamus i18n.
   if (window.TL_LANG === "en" && window.HIST_EN) {
-    const S = window.HIST_EN.s || {};
-    const swap = o => { for (const k in o) { const v = o[k]; if (typeof v === "string") { if (S[v]) o[k] = S[v]; } else if (v && typeof v === "object") swap(v); } };
-    for (const o of [D, window.RHYMES, window.EXPLAIN]) if (o) swap(o);
+    const TE = window.TOOLS_EN || { g: [], n: {}, s: {} };
+    const S = Object.assign({}, window.HIST_EN.s, TE.s);
+    const swap = (o, M = S) => { for (const k in o) { const v = o[k]; if (typeof v === "string") { if (M[v]) o[k] = M[v]; } else if (v && typeof v === "object") swap(v, M); } };
+    for (const o of [D, window.RHYMES]) if (o) swap(o, window.HIST_EN.s || {});
+    if (window.EXPLAIN) swap(window.EXPLAIN);
     const T = Object.assign({}, window.HIST_EN.t);
     for (const p of D.people || []) { const n = T[p.name] || p.name; T[p.name + " lahir"] = n + " is born"; T[p.name + " wafat"] = n + " dies"; }
     if (window.TL_ADD) window.TL_ADD(T);
+    // Glossary, asal nama, kutipan, dan grafik. Mazhab, jenis investasi, dan sistem memanggil TL_SWAP dari filenya sendiri.
+    window.TL_SWAP = o => {
+      swap(o);
+      for (const x of o) { delete x.idn; if (Array.isArray(x.who)) x.who = x.who.map(w => (TE.w || {})[w] || w); } // idn: nama Indonesia di bawah judul Inggris
+      return o;
+    };
+    const GX = (window.EXPLAIN || {}).glossary || [], key = {};
+    GX.forEach((g, i) => { const e = TE.g[i]; if (!e) return; key[g.term] = e[0]; g.term = e[0]; g.alias = e[1] ? e[1].split(";") : []; g.plain = e[2]; g.example = e[3]; });
+    const NEW = {};
+    for (const [k, v] of Object.entries(TE.n)) { if (k[0] === "@") { key[k.slice(1)] = v[0]; NEW[v[0]] = v[1]; } else NEW[key[k] || k] = v; }
+    window.NAMES = NEW;
+    for (const k in window.NAME_KEYS || {}) window.NAME_KEYS[k] = window.NAME_KEYS[k].map(t => key[t] || t);
+    window.GLOSS_CAT = (window.GLOSS_CAT || []).map(([c, ts]) => [S[c] || c, ts.map(t => key[t] || t)]);
+    for (const q of window.QUOTES || []) {
+      // kutipan berbahasa Inggris tidak perlu terjemahan; yang aslinya Indonesia tampil Indonesia dengan arti Inggris
+      if (q.orig) { q.text = q.orig; delete q.orig; } else if (S[q.text]) { q.orig = q.text; q.text = S[q.text]; }
+      for (const k of ["role", "note", "src"]) if (S[q[k]]) q[k] = S[q[k]];
+    }
+    for (const o of [window.QUOTE_TAGS, window.SERIES]) if (o) swap(o);
   }
   const IMG = window.IMAGES || {};
   if (window.TL_LANG === "en") for (const v of Object.values(IMG)) if (v && v.artist === "Tidak diketahui") v.artist = "Unknown";
@@ -63,13 +84,13 @@
   // asal-usul nama (names.js): kotak "Kenapa namanya begitu?"
   const NM = window.NAMES || {};
   const nameBox = (keys, cls = "") => {
-    // asal nama masih berbahasa Indonesia: disembunyikan di versi Inggris
-    if (window.TL_LANG === "en") return "";
     const ks = [...new Set(keys)].filter(k => NM[k]); if (!ks.length) return "";
-    return `<div class="nmbox ${cls}"><p class="nmh">${IC("book-marked")}<b>${ks.length === 1 ? `Kenapa namanya ${esc(ks[0])}?` : "Kenapa namanya begitu?"}</b></p>${ks.map(k => `<p>${ks.length > 1 ? `<b>${esc(k)}.</b> ` : ""}${esc(NM[k])}</p>`).join("")}</div>`;
+    return `<div class="nmbox ${cls}"><p class="nmh">${IC("book-marked")}<b>${ks.length === 1 ? LL(`Kenapa namanya ${esc(ks[0])}?`, `Why is it called ${esc(ks[0])}?`) : LL("Kenapa namanya begitu?", "Where do the names come from?")}</b></p>${ks.map(k => `<p>${ks.length > 1 ? `<b>${esc(k)}.</b> ` : ""}${esc(NM[k])}</p>`).join("")}</div>`;
   };
   const aliasMap = new Map();
-  GL.forEach((g, i) => g.alias.forEach(a => aliasMap.set(a.toLowerCase(), i)));
+  // kata Inggris yang terlalu umum: tetap bisa dicari di Glossary, tapi tidak otomatis jadi tautan di dalam kalimat
+  const COMMON = new Set(window.TL_LANG === "en" ? ["exit", "floating", "floated", "marginal", "algorithmic", "progressive", "trusts", "beneficiary", "acquired", "merged", "multiplier", "elastic", "downstream", "automated", "two metals", "annuity"] : []);
+  GL.forEach((g, i) => g.alias.forEach(a => { if (!COMMON.has(a.toLowerCase())) aliasMap.set(a.toLowerCase(), i); }));
   const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const aliasRe = aliasMap.size
     ? new RegExp("(?<![\\p{L}\\d])(" + [...aliasMap.keys()].sort((a, b) => b.length - a.length).map(reEsc).join("|") + ")(?![\\p{L}\\d])", "giu")
@@ -77,8 +98,7 @@
   // teks biasa -> HTML, dengan istilah pertama (per kartu) bisa diketuk untuk melihat artinya
   const gloss = (str, used = new Set()) => {
     if (!str) return "";
-    // glosarium berbahasa Indonesia: tidak dipakai di versi Inggris
-    if (!aliasRe || window.TL_LANG === "en") return esc(str);
+    if (!aliasRe) return esc(str);
     let out = "", last = 0;
     for (const m of str.matchAll(aliasRe)) {
       const gi = aliasMap.get(m[0].toLowerCase());
@@ -555,7 +575,7 @@
       const a = pct(dec(p.b), e);
       const b = Math.min(100, pct(p.x ? dec(p.x) : dec(TODAY), e));
       return `<div class="row cat-${esc(p.field)}" data-id="${p.id}">
-        <button class="nm" type="button" data-profile="${p.id}" title="Profil ${esc(p.name)}">${avatar(bornItem(p), 30, "in")}<span>${esc(p.name)}</span></button>
+        <button class="nm" type="button" data-profile="${p.id}" title="${LL("Profil", "Profile:")} ${esc(p.name)}">${avatar(bornItem(p), 30, "in")}<span>${esc(p.name)}</span></button>
         <div class="tr"><span class="bar${p.x ? "" : " alive"}" style="left:${a}%;width:${Math.max(.8, b - a)}%"></span><span class="yrs">${esc(`${yr(p.b.y)}–${p.x ? yr(p.x.y) : "kini"}`)}</span></div>
       </div>`;
     }).join("");
@@ -1033,6 +1053,10 @@
     const n = daysUntil(it.date);
     const passed = new Date(TODAY.y, it.date.m - 1, it.date.d) < todayMid;
     const years = yearsBetween(it.date, { y: TODAY.y + (passed ? 1 : 0) });
+    if (window.TL_LANG === "en") {
+      const w = n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`;
+      return `${window.TL_MON[it.date.m - 1]} ${it.date.d} (${w}): ${it.kind === "born" && !it.person.x ? `turns ${years}` : years === 1 ? "1 year ago" : `${years.toLocaleString("en-US")} years ago`}`;
+    }
     const when = n === 0 ? "hari ini" : n === 1 ? "besok" : `${n} hari lagi`;
     const what = it.kind === "born" && !it.person.x ? `genap berusia ${years} tahun` : `genap ${years.toLocaleString("id-ID")} tahun`;
     return `${it.date.d} ${BULAN[it.date.m - 1]} (${when}): ${what}`;
@@ -1316,7 +1340,7 @@
     const pub = new Map();
     for (const it of items) if (!it.personal && !pub.has(photoKey(it))) pub.set(photoKey(it), it);
     const missing = [...pub.values()].filter(it => !it.photo).length + extraNames().filter(n => !photoOf(n)).length;
-    myPh.innerHTML = `<p>${keys.length ? `<b>${keys.length} foto</b> tersimpan di perangkat ini.` : "Belum ada foto buatanmu."} ${missing} tokoh dan kejadian masih tanpa foto.</p>
+    myPh.innerHTML = `<p>${keys.length ? `<b>${keys.length} ${LL("foto", keys.length === 1 ? "photo" : "photos")}</b> ${LL("tersimpan di perangkat ini.", "saved on this device.")}` : LL("Belum ada foto buatanmu.", "You haven't added any photos yet.")} ${LL(`${missing} tokoh dan kejadian masih tanpa foto.`, `${missing} people and events still have no photo.`)}</p>
       ${keys.length ? `<ul class="myphl">${keys.map(k => `<li><span class="av chip has"><img src="${esc(MYPH[k])}" alt=""></span><span class="myphn"><b>${esc(k)}</b><code>${esc(fileSlug(k))}.jpg</code></span><button type="button" class="iact" data-myphdl="${esc(k)}" aria-label="Unduh ${esc(k)}">${IC("download")}</button></li>`).join("")}</ul>` : ""}
       <div class="svbtns"><button type="button" class="pill sm outline" data-myphcsv>${IC("download")}Daftar tanpa foto (CSV)</button></div>`;
   }
@@ -1515,6 +1539,7 @@
   }, true);
 
   // ---- quiz
+  const TLT = s => (window.TL_T ? window.TL_T(s) : s); // judul dan tanggal di dalam kalimat
   const quiz = { score: 0, streak: 0, best: Math.max(0, Math.floor(+store.get("best", 0)) || 0), q: null, done: false };
   const pool = () => items.filter(it => state.personal || !it.personal);
   const rand = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -1531,22 +1556,22 @@
       for (let i = 0; i < 50; i++) {
         const a = rand(P), b = rand(P);
         if (a === b || a.person && a.person === b.person || Math.abs(a.t - b.t) < 1) continue;
-        return { text: "Mana yang terjadi lebih dulu?", opts: [a, b].map(it => ({ it, label: it.title, ok: it.t === Math.min(a.t, b.t) })),
-          explain: [a, b].sort((x, y) => x.t - y.t).map(it => `${it.title}: ${fmtWhen(it)}`).join(". ") + "." };
+        return { text: LL("Mana yang terjadi lebih dulu?", "Which happened first?"), opts: [a, b].map(it => ({ it, label: TLT(it.title), ok: it.t === Math.min(a.t, b.t) })),
+          explain: [a, b].sort((x, y) => x.t - y.t).map(it => `${TLT(it.title)}: ${TLT(fmtWhen(it))}`).join(". ") + "." };
       }
     }
     if (kind === "age") {
       const p = rand(people.filter(x => x.x && x.b.m && (state.personal || !x.personal)));
       if (p) {
         const v = age(p.b, p.x);
-        return { text: `Di usia berapa ${p.name} wafat?`, face: bornItem(p), opts: near(v, 4, 12, x => x > 15).map(x => ({ label: `${x} tahun`, ok: x === v })),
-          explain: `${p.name} lahir ${fmt(p.b)} dan wafat ${fmt(p.x)}, di usia ${v} tahun.` };
+        return { text: LL(`Di usia berapa ${p.name} wafat?`, `How old was ${TLT(p.name)} at death?`), face: bornItem(p), opts: near(v, 4, 12, x => x > 15).map(x => ({ label: LL(`${x} tahun`, `${x} years old`), ok: x === v })),
+          explain: LL(`${p.name} lahir ${fmt(p.b)} dan wafat ${fmt(p.x)}, di usia ${v} tahun.`, `${TLT(p.name)}: born ${TLT(fmt(p.b))}, died ${TLT(fmt(p.x))}, at age ${v}.`) };
       }
     }
     const it = rand(P.filter(x => !x.approx && !x.end));
     const v = it.date.y;
-    return { text: `Tahun berapa: ${it.title}?`, face: it, opts: near(v, 4, Math.max(8, Math.min(60, Math.abs(v) / 25)), x => x !== 0).map(x => ({ label: yr(x), ok: x === v })),
-      explain: `${it.title}: ${fmtWhen(it)}.` };
+    return { text: LL(`Tahun berapa: ${it.title}?`, `What year: ${TLT(it.title)}?`), face: it, opts: near(v, 4, Math.max(8, Math.min(60, Math.abs(v) / 25)), x => x !== 0).map(x => ({ label: yr(x), ok: x === v })),
+      explain: `${TLT(it.title)}: ${TLT(fmtWhen(it))}.` };
   };
   // soal konsep: istilah kamus (arti disamarkan) dan soal pilihan dari pelajaran
   const GLq = ((window.EXPLAIN || {}).glossary || []).filter(g => g.plain && g.plain.length > 40);
@@ -1562,16 +1587,16 @@
   const makeConcept = () => {
     const pool = doneLSq();
     if (pool.length >= 4 && (Math.random() < .55 || GLq.length < 4)) {
-      const st = rand(pool), tail = ` (Pelajaran: ${st.lesson}.)`;
-      if (st.t === "tf") return { text: st.q, tag: st.unit, opts: [{ label: "Benar", ok: st.a === true }, { label: "Salah", ok: st.a === false }], explain: (st.why || "") + tail };
+      const st = rand(pool), tail = LL(` (Pelajaran: ${st.lesson}.)`, ` (Lesson: ${st.lesson}.)`);
+      if (st.t === "tf") return { text: st.q, tag: st.unit, opts: [{ label: LL("Benar", "True"), ok: st.a === true }, { label: LL("Salah", "False"), ok: st.a === false }], explain: (st.why || "") + tail };
       return { text: st.q, tag: st.unit, opts: shuffle(st.opts.map((o, i) => ({ label: o, ok: i === 0 }))), explain: (st.why || "") + tail };
     }
     const g = rand(GLq), cat = CATq.get(g.term);
     let alt = GLq.filter(x => x !== g && CATq.get(x.term) === cat); if (alt.length < 3) alt = GLq.filter(x => x !== g);
-    return { text: "Istilah apa yang dijelaskan di sini?", quote: maskTerm(firstSent(g.plain), g), tag: cat ? `Kamus · ${cat}` : "Kamus",
+    return { text: LL("Istilah apa yang dijelaskan di sini?", "Which term does this describe?"), quote: maskTerm(firstSent(g.plain), g), tag: LL("Kamus", "Glossary") + (cat ? ` · ${cat}` : ""),
       opts: shuffle([g, ...shuffle(alt.slice()).slice(0, 3)].map(x => ({ label: x.term, ok: x === g }))), explain: `${g.term}: ${g.plain}` };
   };
-  const QMODES = [["mix", "Campur"], ["history", "Sejarah"], ["concept", "Konsep"]];
+  const QMODES = [["mix", LL("Campur", "Mixed")], ["history", LL("Sejarah", "History")], ["concept", LL("Konsep", "Concepts")]];
   quiz.mode = QMODES.some(m => m[0] === store.get("qmode", "mix")) ? store.get("qmode", "mix") : "mix";
   const makeAny = () => quiz.mode === "history" ? makeQ() : quiz.mode === "concept" ? makeConcept() : (Math.random() < .5 ? makeConcept() : makeQ());
   const qmodeEl = $("#qmode");
@@ -1583,14 +1608,14 @@
   });
   const renderQuiz = () => {
     const q = quiz.q;
-    $("#qscore").innerHTML = [["Skor", quiz.score], ["Beruntun", quiz.streak], ["Terbaik", quiz.best]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    $("#qscore").innerHTML = [[LL("Skor", "Score"), quiz.score], [LL("Beruntun", "Streak"), quiz.streak], [LL("Terbaik", "Best"), quiz.best]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
     $("#qcard").innerHTML = `
       ${q.face ? avatar(q.face, "quiz") : ""}
       ${q.tag ? `<p class="qtag">${esc(q.tag)}</p>` : ""}
       <p class="qtext">${esc(q.text)}</p>
       ${q.quote ? `<blockquote class="qdef">${esc(q.quote)}</blockquote>` : ""}
       <div class="qopts ${q.opts.length === 2 ? "two" : ""}">${q.opts.map((o, i) => `<button class="qopt${quiz.done ? (o.ok ? " right" : o.pick ? " wrong" : "") : ""}" type="button" data-i="${i}" ${quiz.done ? "disabled" : ""}>${o.it ? avatar(o.it, "qface") : ""}<span>${esc(o.label)}</span></button>`).join("")}</div>
-      <div class="qfoot">${quiz.done ? `<p class="qexp"><b>${q.opts.some(o => o.pick && o.ok) ? "Benar." : "Kurang tepat."}</b> ${esc(q.explain)}</p><button class="btn qnext" type="button" id="qnext">Soal berikutnya${IC("arrow-right")}</button>` : ""}</div>`;
+      <div class="qfoot">${quiz.done ? `<p class="qexp"><b>${q.opts.some(o => o.pick && o.ok) ? LL("Benar.", "Correct.") : LL("Kurang tepat.", "Not quite.")}</b> ${esc(q.explain)}</p><button class="btn qnext" type="button" id="qnext">${LL("Soal berikutnya", "Next question")}${IC("arrow-right")}</button>` : ""}</div>`;
   };
   const nextQ = () => { quiz.q = makeAny(); quiz.done = false; renderQuiz(); };
   $("#qcard").addEventListener("click", ev => {
@@ -2043,7 +2068,6 @@
     const findName = (title, text, seen) =>
       (NMK.find(n => !seen.has(n.term) && n.re.test(title)) || NMK.find(n => !n.basic && !seen.has(n.term) && n.re.test(text)) || {}).term || null;
     const lessonTerms = l => {
-      if (window.TL_LANG === "en") return []; // kata kunci menunjuk ke glosarium berbahasa Indonesia
       const seen = new Set();
       for (const s of l.steps) if (s.t === "card") { for (let k = 0; k < 2; k++) { const t = findName(s.title, cardText(s), seen); if (t) seen.add(t); } }
       return [...seen].slice(0, 6).map(t => GL.findIndex(g => g.term === t)).filter(i => i >= 0);
@@ -2136,7 +2160,7 @@
         const kicker = c.idea ? `Idea ${c.idea} of 7` : c.start ? "Start Here" : c.beyond ? "Beyond the Basics" : "Chapter";
         return `<section class="le-ch${c.idea ? ` idea ia${c.idea}` : ""}" id="bab-${c.id}" aria-labelledby="lch-${c.id}">
           <header class="le-chead">
-            <p class="le-chno">${IC(c.icon)}${kicker} · ${d}/${t} pelajaran${L.prof && nx && nx.ch === ci ? `<span class="le-rec">${IC("compass")}Berikutnya untukmu</span>` : isFocus(c.id) ? `<span class="le-rec foc">${IC("target")}Fokus tujuanmu</span>` : ""}</p>
+            <p class="le-chno">${IC(c.icon)}${kicker} · ${d}/${t} ${LL("pelajaran", "lessons")}${L.prof && nx && nx.ch === ci ? `<span class="le-rec">${IC("compass")}Berikutnya untukmu</span>` : isFocus(c.id) ? `<span class="le-rec foc">${IC("target")}Fokus tujuanmu</span>` : ""}</p>
             <h3 class="le-cht" id="lch-${c.id}" tabindex="-1">${esc(c.title)}${idea && !(window.TL_LANG === "en") ? ` <span class="le-chid">${esc(idea.name)}</span>` : ""}</h3>
             ${c.desc ? `<p class="le-chd">${esc(c.desc)}</p>` : ""}
             ${idea ? `<p class="le-chq">${IC("circle-help")}<span>${esc(idea.ask)}</span></p>` : ""}
@@ -2867,13 +2891,13 @@
       return `<details class="pstep"${i === 0 ? " open" : ""}>
         <summary><span class="pnum">${i + 1}</span>${esc(st.title)}</summary>
         <div class="pbody">${st.body.map(b => `<p>${gloss(b)}</p>`).join("")}
-        ${see.length ? `<p class="psee">Contohnya di Timeline:</p><ul class="pseel">${see.map(it => `<li><button type="button" data-goto="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>` : ""}</div>
+        ${see.length ? `<p class="psee">${LL("Contohnya di Timeline:", "Examples in the Timeline:")}</p><ul class="pseel">${see.map(it => `<li><button type="button" data-goto="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>` : ""}</div>
       </details>`;
     }).join("");
-    const order = GL.map((g, i) => i).sort((a, b) => GL[a].term.localeCompare(GL[b].term, "id"));
+    const order = GL.map((g, i) => i).sort((a, b) => GL[a].term.localeCompare(GL[b].term, window.TL_LANG));
     const CATS = window.GLOSS_CAT || [], catOf = new Map(CATS.flatMap(([c, ts]) => ts.map(t => [t, c])));
     let gcat = "";
-    const renderCats = () => { $("#gcat").innerHTML = [["", "Semua"], ...CATS.map(([c]) => [c, c])].map(([k, lab]) => `<button type="button" class="chip" data-gcat="${esc(k)}" aria-pressed="${k === gcat}">${esc(lab)}</button>`).join(""); };
+    const renderCats = () => { $("#gcat").innerHTML = [["", LL("Semua", "All")], ...CATS.map(([c]) => [c, c])].map(([k, lab]) => `<button type="button" class="chip" data-gcat="${esc(k)}" aria-pressed="${k === gcat}">${esc(lab)}</button>`).join(""); };
     const renderGloss = q => {
       q = (q || "").trim().toLowerCase();
       const inCat = i => !gcat || catOf.get(GL[i].term) === gcat;
@@ -2883,9 +2907,9 @@
       const hit = (!q ? order : [...order.filter(starts), ...order.filter(i => !starts(i) && named(i)), ...order.filter(i => !named(i) && meant(i))]).filter(inCat);
       $("#glist").innerHTML = hit.map(i => {
         const g = GL[i];
-        return `<div class="gitem" id="istilah-${i}"><dt>${esc(g.term)}${catOf.has(g.term) && !gcat ? `<small>${esc(catOf.get(g.term))}</small>` : ""}</dt><dd><p>${gloss(g.plain, new Set([i]))}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>Asal nama:</b> ${esc(NM[g.term])}</span></p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">Cari di Timeline</button>` : ""}</dd></div>`;
-      }).join("") || `<p class="empty wzempty"><img class="wz" src="icons/wizi-sleepy.svg" alt="" width="72" height="72"><span>Istilah tidak ditemukan. Coba kata yang lebih umum, misalnya "inflasi" atau "bunga".</span></p>`;
-      $("#gcount").textContent = `${hit.length} istilah`;
+        return `<div class="gitem" id="istilah-${i}"><dt>${esc(g.term)}${catOf.has(g.term) && !gcat ? `<small>${esc(catOf.get(g.term))}</small>` : ""}</dt><dd><p>${gloss(g.plain, new Set([i]))}</p>${g.example ? `<p class="gex">${LL("Contoh", "Example")}: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>${LL("Asal nama", "Name origin")}:</b> ${esc(NM[g.term])}</span></p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">${LL("Cari di Timeline", "Find in the Timeline")}</button>` : ""}</dd></div>`;
+      }).join("") || `<p class="empty wzempty"><img class="wz" src="icons/wizi-sleepy.svg" alt="" width="72" height="72"><span>${LL('Istilah tidak ditemukan. Coba kata yang lebih umum, misalnya "inflasi" atau "bunga".', 'No match. Try a more common word, like "inflation" or "interest".')}</span></p>`;
+      $("#gcount").textContent = LL(`${hit.length} istilah`, `${hit.length} ${hit.length === 1 ? "term" : "terms"}`);
     };
     renderCats();
     renderGloss("");
@@ -2913,8 +2937,8 @@
     const i = +btn.dataset.term, g = GL[i]; if (!g) return;
     if (gFrom === btn) return closeGpop();
     closeGpop();
-    gpop.innerHTML = `<p class="gterm">${esc(g.term)}</p><p>${esc(g.plain)}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>Asal nama:</b> ${esc(NM[g.term])}</span></p>` : ""}
-      <div class="gact">${g.alias.length ? `<button type="button" class="btn" data-gsearch="${i}">${IC("search")}Cari kejadian lain</button>` : ""}<button type="button" class="btn" data-gkamus="${i}">${IC("book-marked")}Buka kamus</button><button type="button" class="btn gx" aria-label="Tutup">Tutup</button></div>`;
+    gpop.innerHTML = `<p class="gterm">${esc(g.term)}</p><p>${esc(g.plain)}</p>${g.example ? `<p class="gex">${LL("Contoh", "Example")}: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>${LL("Asal nama", "Name origin")}:</b> ${esc(NM[g.term])}</span></p>` : ""}
+      <div class="gact">${g.alias.length ? `<button type="button" class="btn" data-gsearch="${i}">${IC("search")}${LL("Cari kejadian lain", "Find more events")}</button>` : ""}<button type="button" class="btn" data-gkamus="${i}">${IC("book-marked")}${LL("Buka kamus", "Open the Glossary")}</button><button type="button" class="btn gx">${LL("Tutup", "Close")}</button></div>`;
     if (gpop.hidden) sfx("open");
     gpop.hidden = false; gFrom = btn; btn.setAttribute("aria-expanded", "true");
     const r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
@@ -2948,8 +2972,8 @@
   // ---- analisis: grafik kurs rupiah + esai
   const anal = $("#analisis");
   if (anal && EX.fx && EX.fx.length) {
-    const BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-    const rp = v => "Rp" + v.toLocaleString("id-ID");
+    const BLN = window.TL_MON;
+    const rp = v => "Rp" + v.toLocaleString(window.TL_LOC);
     const FX = EX.fx.map(p => {
       const [y, m] = p.d.split("-").map(Number);
       const it = p.ev ? evByTitle.get(p.ev) : null;
@@ -2958,12 +2982,12 @@
     const first = FX[0], last = FX[FX.length - 1], peak = FX.reduce((a, b) => (b.v > a.v && b.y < 2000 ? b : a));
     const lost = Math.round((1 - FX[1].v / last.v) * 100);
     $("#fxstats").innerHTML = [
-      [`${FX[1].when}`, rp(FX[1].v)], [`Titik terlemah 1998`, rp(peak.v)], [last.when, rp(last.v)], ["Nilai rupiah yang hilang", `±${lost}%`]
+      [`${FX[1].when}`, rp(FX[1].v)], [LL("Titik terlemah 1998", "Weakest point, 1998"), rp(peak.v)], [last.when, rp(last.v)], [LL("Nilai rupiah yang hilang", "Value the rupiah has lost"), LL(`±${lost}%`, `about ${lost}%`)]
     ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-    $("#fxnote").textContent = "Angka dibulatkan: kurs resmi sampai Agustus 1997, lalu kurs pasar (akhir tahun, kecuali yang bertanggal bulan). Cukup untuk melihat pola, bukan untuk transaksi.";
-    $("#fxtable").innerHTML = `<thead><tr><th scope="col">Waktu</th><th scope="col">Rupiah per dolar</th><th scope="col">Kejadian</th></tr></thead><tbody>${FX.map(p => `<tr><td>${esc(p.when)}</td><td>${esc(rp(p.v))}</td><td>${p.it ? `<button type="button" class="glink" data-goto="${p.it.id}">${esc(p.label || p.it.title)}</button>` : esc(p.label || "")}</td></tr>`).join("")}</tbody>`;
+    $("#fxnote").textContent = LL("Angka dibulatkan: kurs resmi sampai Agustus 1997, lalu kurs pasar (akhir tahun, kecuali yang bertanggal bulan). Cukup untuk melihat pola, bukan untuk transaksi.", "Rounded figures: the official rate until August 1997, then the market rate (year-end, unless a month is shown). Good for seeing the pattern, not for trading.");
+    $("#fxtable").innerHTML = `<thead><tr><th scope="col">${LL("Waktu", "Date")}</th><th scope="col">${LL("Rupiah per dolar", "Rupiah per dollar")}</th><th scope="col">${LL("Kejadian", "Event")}</th></tr></thead><tbody>${FX.map(p => `<tr><td>${esc(p.when)}</td><td>${esc(rp(p.v))}</td><td>${p.it ? `<button type="button" class="glink" data-goto="${p.it.id}">${esc(p.label || TLT(p.it.title))}</button>` : esc(p.label || "")}</td></tr>`).join("")}</tbody>`;
     const plot = $("#fxplot");
-    plot.setAttribute("aria-label", `Grafik garis kurs rupiah per dolar Amerika dari ${first.y} sampai ${last.y}: dari ${rp(first.v)} menjadi ${rp(last.v)}, dengan lonjakan ke ${rp(peak.v)} pada ${peak.when}. Gunakan panah kiri dan kanan untuk menelusuri titik, Enter untuk membuka kejadian.`);
+    plot.setAttribute("aria-label", LL(`Grafik garis kurs rupiah per dolar Amerika dari ${first.y} sampai ${last.y}: dari ${rp(first.v)} menjadi ${rp(last.v)}, dengan lonjakan ke ${rp(peak.v)} pada ${peak.when}. Gunakan panah kiri dan kanan untuk menelusuri titik, Enter untuk membuka kejadian.`, `Line chart of rupiah per US dollar from ${first.y} to ${last.y}: from ${rp(first.v)} to ${rp(last.v)}, with a spike to ${rp(peak.v)} in ${peak.when}. Use the left and right arrows to move between points, Enter to open an event.`));
     let logScale = false, cur = -1, geo = null;
     const NS = "http://www.w3.org/2000/svg";
     const draw = () => {
@@ -2977,7 +3001,7 @@
         : v => m.t + (1 - v / vmax) * (H - m.t - m.b);
       const yt = logScale ? [500, 1000, 2000, 5000, 10000, 20000] : [0, 5000, 10000, 15000, 20000];
       const xt = small ? [1970, 1980, 1990, 2000, 2010, 2020] : [1970, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025];
-      const fmtY = v => v >= 1000 ? (v / 1000).toLocaleString("id-ID") + " rb" : String(v);
+      const fmtY = v => v >= 1000 ? (v / 1000).toLocaleString(window.TL_LOC) + LL(" rb", "k") : String(v);
       const d = FX.map((p, i) => `${i ? "L" : "M"}${sx(p.x).toFixed(1)},${sy(p.v).toFixed(1)}`).join("");
       const pts = FX.map(p => ({ X: sx(p.x), Y: sy(p.v) }));
       geo = { pts, m, W, H };
@@ -3001,7 +3025,7 @@
       cross.querySelector("circle").setAttribute("cx", q.X); cross.querySelector("circle").setAttribute("cy", q.Y);
       tip.querySelector(".fxv").textContent = rp(p.v);
       tip.querySelector(".fxw").textContent = p.when;
-      tip.querySelector(".fxl").textContent = p.it ? `${p.label || p.it.title}: ketuk untuk membuka` : (p.label || "");
+      tip.querySelector(".fxl").textContent = p.it ? `${p.label || TLT(p.it.title)}: ${LL("ketuk untuk membuka", "tap to open")}` : (p.label || "");
       tip.hidden = false;
       const tw = tip.offsetWidth, th = tip.offsetHeight;
       let left = q.X + 14; if (left + tw > geo.W - 4) left = q.X - 14 - tw;
@@ -3051,9 +3075,9 @@
         <p class="enum">${String(n + 1).padStart(2, "0")}</p>
         <h3>${esc(a.title)}</h3>
         <p class="elede">${gloss(a.lede, used)}</p>
-        <details${n === 0 ? " open" : ""}><summary>Baca analisisnya</summary>
+        <details${n === 0 ? " open" : ""}><summary>${LL("Baca analisisnya", "Read the analysis")}</summary>
           <div class="ebody">${a.body.map(b => `<p>${gloss(b, used)}</p>`).join("")}
-          ${see.length ? `<p class="psee">Kejadian yang dibahas:</p><ul class="pseel">${see.map(it => `<li><button type="button" data-goto="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>` : ""}</div>
+          ${see.length ? `<p class="psee">${LL("Kejadian yang dibahas:", "Events discussed:")}</p><ul class="pseel">${see.map(it => `<li><button type="button" data-goto="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>` : ""}</div>
         </details>
       </article>`;
     }).join("");
@@ -3077,21 +3101,21 @@
     const who = (q, size) => {
       const p = personOf(q.by), face = p ? avatar(bornItem(p) || { face: p.name, title: p.name, photo: photoOf(p.name) }, size, "in") : avatar({ face: q.by, title: q.by, photo: photoOf(q.by) }, size, "btn");
       const inner = `${face}<span><b>${esc(q.by)}</b><small>${esc(q.role || "")}</small></span>`;
-      return p ? `<button type="button" class="qwho" data-profile="${p.id}" title="Profil ${esc(p.name)}">${inner}</button>` : `<span class="qwho">${inner}</span>`;
+      return p ? `<button type="button" class="qwho" data-profile="${p.id}" title="${LL("Profil", "Profile:")} ${esc(p.name)}">${inner}</button>` : `<span class="qwho">${inner}</span>`;
     };
     // kutipan tampil dalam bahasa aslinya; terjemahan Indonesia jadi baris kecil di bawahnya
     const plain = q => `“${q.orig || q.text}” (${q.by})`;
-    const body = (q, big) => `<blockquote class="qtext"${q.orig ? ' lang="en"' : ""}><p>${esc(q.orig || q.text)}</p></blockquote>
-      ${q.orig ? `<p class="qorig"><span>Artinya:</span> ${esc(q.text)}</p>` : ""}
+    const body = (q, big) => `<blockquote class="qtext"${q.orig ? ` lang="${LL("en", "id")}"` : ""}><p>${esc(q.orig || q.text)}</p></blockquote>
+      ${q.orig ? `<p class="qorig"><span>${LL("Artinya:", "Meaning:")}</span> ${esc(q.text)}</p>` : ""}
       ${q.note ? `<p class="qnote">${IC("lightbulb")}${esc(q.note)}</p>` : ""}
-      <figcaption class="qfoot">${who(q, big ? 46 : 34)}<button type="button" class="ibtn qcopy" data-qcopy="${QT.indexOf(q)}" aria-label="Salin kutipan ${esc(q.by)}" title="Salin">${IC("copy")}</button></figcaption>
+      <figcaption class="qfoot">${who(q, big ? 46 : 34)}<button type="button" class="ibtn qcopy" data-qcopy="${QT.indexOf(q)}" aria-label="${LL("Salin kutipan", "Copy the quote by")} ${esc(q.by)}" title="${LL("Salin", "Copy")}">${IC("copy")}</button></figcaption>
       <p class="qsrc">${esc(q.src)}</p>`;
     const dayIdx = () => { const d = new Date(), s0 = new Date(d.getFullYear(), 0, 0); return Math.floor((d - s0) / 864e5) % QT.length; };
     let heroI = dayIdx(), heroDay = true;
     const drawHero = () => {
       const q = QT[heroI];
       qHero.innerHTML = `<div class="qhtop"><p class="qhlab">${IC("quote")}${heroDay ? "Quote of the Day" : "Random Quote"}</p>
-        <button type="button" class="pill sm ghost qnext" data-qnext>${IC("shuffle")}Kutipan lain</button></div>${body(q, true)}`;
+        <button type="button" class="pill sm ghost qnext" data-qnext>${IC("shuffle")}${LL("Kutipan lain", "Another quote")}</button></div>${body(q, true)}`;
     };
     let tag = "semua";
     const drawGrid = () => {
@@ -3099,11 +3123,11 @@
       qChips.innerHTML = TAGS.map(([k, lab]) => `<button type="button" class="chip" data-qtag="${k}" aria-pressed="${k === tag}">${esc(lab)}<span class="qn">${k === "semua" ? QT.length : QT.filter(q => q.tags.includes(k)).length}</span></button>`).join("");
       qGrid.innerHTML = list.map(q => `<figure class="kqcard"><div class="qtags">${q.tags.map(t => `<span class="qtag">${esc(tagName[t] || t)}</span>`).join("")}</div>${body(q, false)}</figure>`).join("");
     };
-    $("#qtcount").textContent = `${QT.length} kutipan · ${new Set(QT.map(q => q.by)).size} tokoh`;
+    $("#qtcount").textContent = LL(`${QT.length} kutipan · ${new Set(QT.map(q => q.by)).size} tokoh`, `${QT.length} quotes · ${new Set(QT.map(q => q.by)).size} people`);
     const onQ = ev => {
       const t = ev.target.closest("[data-qtag]"); if (t) { tag = t.dataset.qtag; drawGrid(); return; }
       if (ev.target.closest("[data-qnext]")) { let n; do n = Math.floor(Math.random() * QT.length); while (QT.length > 1 && n === heroI); heroI = n; heroDay = false; drawHero(); return; }
-      const c = ev.target.closest("[data-qcopy]"); if (c) { const q = QT[+c.dataset.qcopy]; if (q) copyText(plain(q), "Kutipan disalin"); }
+      const c = ev.target.closest("[data-qcopy]"); if (c) { const q = QT[+c.dataset.qcopy]; if (q) copyText(plain(q), LL("Kutipan disalin", "Quote copied")); }
     };
     $("#kutipan").addEventListener("click", onQ); qHero.addEventListener("click", onQ);
     drawHero(); drawGrid();
