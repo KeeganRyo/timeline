@@ -1740,7 +1740,7 @@
     const weekChip = () => {
       const a = weekXp(0), b = weekXp(7); if (!a && !b) return "";
       const d = a - b;
-      return `<span class="sw-chip wk" title="XP 7 hari terakhir dibanding 7 hari sebelumnya">${GIC("zap")}${a} XP minggu ini${d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : "−"}${Math.abs(d)}</em>` : ""}</span>`;
+      return `<span class="sw-chip wk" title="XP 7 hari terakhir dibanding 7 hari sebelumnya">${GIC("zap")}${a} XP minggu ini${d > 0 && b ? `<em class="up">+${d}</em>` : ""}</span>`;
     };
     // pengingat: file kalender (.ics) berulang tiap hari, tanpa server dan tanpa izin notifikasi
     const remindIcs = hm => {
@@ -1895,7 +1895,7 @@
       const msg = doneToday ? (n >= 7 ? "Luar biasa. Streak aman, sampai besok! Wizard in progress." : "Streak aman hari ini. One step closer to becoming a financial wizard.")
         : L.freeze.saved === t && n ? "Streak Freeze menjaga streak-mu kemarin. Lanjutkan hari ini!"
         : n ? `Belum belajar hari ini. Sisa ${left} jam sebelum streak putus.`
-        : L.streak.best ? "Streak putus. Mulai lagi hari ini, satu pelajaran cukup."
+        : L.streak.best ? "Satu pelajaran hari ini sudah cukup untuk mulai lagi."
         : "Selesaikan satu pelajaran untuk mulai streak.";
       const [face, say] = wzMood();
       el.className = `swidget${doneToday ? " lit" : ""}`;

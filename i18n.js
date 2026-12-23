@@ -12,8 +12,8 @@
   let lang = null;
   try {
     const q = new URLSearchParams(location.search).get("lang");
-    if (q === "en" || q === "id") localStorage.setItem("tl.lang", JSON.stringify(q));
-    lang = JSON.parse(localStorage.getItem("tl.lang"));
+    if (q === "en" || q === "id") { lang = q; localStorage.setItem("tl.lang", JSON.stringify(q)); }
+    else lang = JSON.parse(localStorage.getItem("tl.lang"));
   } catch (e) {}
   if (lang !== "en" && lang !== "id") {
     let old = false, tz = "";
@@ -34,7 +34,17 @@
     const f = (x, k) => x.toLocaleString(window.TL_LOC, { maximumFractionDigits: k, minimumFractionDigits: 0 });
     return "Rp" + (v >= 1e12 ? f(v / 1e12, d) + (EN ? " trillion" : " triliun") : v >= 1e9 ? f(v / 1e9, d) + (EN ? " billion" : " miliar") : v >= 1e6 ? f(v / 1e6, d) + (EN ? " million" : " juta") : f(Math.round(v), 0));
   };
-  window.TL_SETLANG = l => { try { localStorage.setItem("tl.lang", JSON.stringify(l)); } catch (e) {} const u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); };
+  // Ganti bahasa lalu muat ulang. Pakai reload(), bukan location.replace(alamat yang sama): kalau alamatnya punya #bagian,
+  // replace() hanya meloncat di halaman yang sama dan bahasanya tidak berubah.
+  window.TL_SETLANG = l => {
+    let saved = false;
+    try { localStorage.setItem("tl.lang", JSON.stringify(l)); saved = JSON.parse(localStorage.getItem("tl.lang")) === l; } catch (e) {}
+    const u = new URL(location.href);
+    if (saved) u.searchParams.delete("lang"); else u.searchParams.set("lang", l); // penyimpanan diblokir: bahasa dibawa di alamat
+    history.replaceState(null, "", u.toString()); location.reload();
+  };
+  // didaftarkan sebelum "return" di bawah, supaya tombolnya juga jalan di mode Indonesia
+  document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-setlang]"); if (b) window.TL_SETLANG(b.getAttribute("data-setlang")); });
   if (lang !== "en") return;
 
   // ---------------------------------------------------------------- kamus antarmuka (Indonesia -> Inggris)
@@ -79,7 +89,7 @@
     "Luar biasa. Streak aman, sampai besok! Wizard in progress.": "Amazing. Streak safe, see you tomorrow! Wizard in progress.",
     "Streak aman hari ini. One step closer to becoming a financial wizard.": "Streak safe today. One step closer to becoming a financial wizard.",
     "Streak Freeze menjaga streak-mu kemarin. Lanjutkan hari ini!": "A Streak Freeze saved your streak yesterday. Keep going today!",
-    "Streak putus. Mulai lagi hari ini, satu pelajaran cukup.": "Streak lost. Start again today, one lesson is enough.",
+    "Satu pelajaran hari ini sudah cukup untuk mulai lagi.": "One lesson today is enough to start again.",
     "Selesaikan satu pelajaran untuk mulai streak.": "Finish one lesson to start a streak.",
     "7 hari terakhir": "Last 7 days", "XP 7 hari terakhir dibanding 7 hari sebelumnya": "XP in the last 7 days compared to the 7 days before",
     "dijaga Streak Freeze": "saved by Streak Freeze", "hari ini, belum": "today, not yet", "tidak belajar": "no lesson",
@@ -581,7 +591,6 @@
       } finally { busy = false; }
     }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
   };
-  document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("[data-setlang]"); if (b) window.TL_SETLANG(b.getAttribute("data-setlang")); });
   // tombol bahasa di bar atas dan judul tab
   const langBtn = () => {
     const b = document.getElementById("tblang"); if (!b) return;

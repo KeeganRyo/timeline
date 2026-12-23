@@ -140,6 +140,21 @@ const browser = await chromium.launch();
   await ctx.close();
 }
 
+// tombol bahasa: diklik sungguhan dari dua arah, dengan dan tanpa #bagian di alamat (bahasa lewat localStorage saja tidak cukup)
+if (process.env.QA_ONLY !== "lessons") for (const h of ["", "#belajar", "#linimasa"]) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "id-ID", timezoneId: "Asia/Jakarta" });
+  await ctx.addInitScript(() => { try { localStorage.setItem("tl.ob", JSON.stringify("done")); } catch {} });
+  await ctx.route(/tile\.openstreetmap|cartocdn|youtube|wikimedia/, r => r.abort());
+  const p = await ctx.newPage(); await p.goto(BASE + h); await p.waitForSelector("#tblang");
+  for (const want of ["en", "id"]) {
+    await p.click("#tblang");
+    const ok = await p.waitForFunction(w => document.readyState === "complete" && document.documentElement.lang === w && document.querySelector("#tblang span")?.textContent === w.toUpperCase(), want, { timeout: 8000 }).then(() => true, () => false);
+    if (!ok) { problems.set(`tombol bahasa tidak mengganti ke ${want}`, h || "beranda"); break; }
+    if (h && !p.url().endsWith(h)) problems.set("ganti bahasa memindahkan halaman", h);
+  }
+  await ctx.close();
+}
+
 for (const m of MODES) {
   const ctx = await browser.newContext({ viewport: { width: m.w, height: m.h } });
   await ctx.addInitScript(([t, lang]) => { try { localStorage.setItem("tl.theme", JSON.stringify(t)); localStorage.setItem("tl.sound", "false"); localStorage.setItem("tl.ob", JSON.stringify("done")); localStorage.setItem("tl.lang", JSON.stringify(lang)); } catch {} }, [m.theme, m.lang || "id"]);

@@ -3,6 +3,39 @@
 // Bentuknya sama dengan daily.js, tapi hanya teksnya (ikon, sumber, dan judul kejadian tetap diambil dari daily.js).
 // Dimuat i18n.js hanya di mode Inggris.
 window.DAILY_EN = {
+  "d20261223-harga-cabai": {
+    title: "Chili and rice prices rise before Christmas, but the government says food stocks are enough",
+    lead: "Chili and rice are everyday kitchen staples, so when their prices rise before the Christmas holidays, people feel it right away.",
+    what: [
+      "In a detikFinance report published on December 21, 2026, Coordinating Minister for Food Zulkifli Hasan said food stocks for Christmas and New Year are safe and sufficient. The minister also acknowledged a small rise in rice and chili prices. The statement came after a limited cabinet meeting in Hambalang, Bogor.",
+      "According to SP2KP, the Trade Ministry's price data, large red chili rose 5.49% between Friday, December 18 and Monday, December 21 to Rp75,518 per kg. Curly red chili rose 2.69% to Rp81,812 per kg, and medium-grade rice rose 0.04% to Rp14,060 per kg.",
+      "PIHPS, Bank Indonesia's food price data, quoted by Kontan, shows higher numbers. On December 22, curly red chili cost Rp97,250 per kg, up Rp600 from the day before. Neither source explains how its data is collected, so it's not clear which number is closer to real market prices."
+    ],
+    why: {
+      h: "If there's enough food, why can chili and rice prices still rise?",
+      t: "Enough stock means the goods are expected to be there. It doesn't mean prices will stay still. According to Zulkifli Hasan, price rises before Christmas, New Year and Eid are a normal seasonal cycle. The stock numbers are also national estimates. Rice stocks at the end of the year are estimated at 13.85 million tons, enough for more than five months. For chili, the estimate is 30 thousand tons of large chili and 33 thousand tons of bird's eye chili, with no word on how long that lasts. Neither source mentions other causes, such as weather or delivery costs."
+    },
+    who: {
+      win: [
+        ["People who buy red bird's eye chili", "According to SP2KP, its price fell 1.88% to Rp79,920 per kg on December 21. PIHPS also recorded a drop of Rp50 to Rp105,300 per kg on December 22."]
+      ],
+      lose: [
+        ["Households that cook at home", "Large red chili rose 5.49% from Friday to Monday, according to SP2KP. PIHPS also shows shallots, eggs and chicken rising on December 22."],
+        ["Food stalls and small food businesses", "According to PIHPS, on December 22 shallots rose Rp450 to Rp42,950 per kg and chicken rose Rp300 to Rp41,550 per kg."]
+      ]
+    },
+    next: [
+      "The Christmas and New Year holidays begin. Zulkifli Hasan calls this rise a seasonal cycle, but the sources don't say how long prices will keep rising.",
+      "The sources also don't mention any government step to hold prices down, apart from the assurance that rice, eggs and fish are available.",
+      "These are day-to-day price changes, not the official inflation figure from Statistics Indonesia (BPS). Inflation is a general rise in prices. The sources don't say yet how this will affect December inflation."
+    ],
+    q: {
+      q: "The government says food stocks for Christmas and New Year are enough. What does that mean for market prices?",
+      opts: ["The goods are expected to be available, but prices can still rise, like red chili before Christmas", "The price of every food item is sure to stay the same until New Year", "The government has fixed chili and rice prices so they can't rise"],
+      why: "Enough stock means the goods are there. But SP2KP and PIHPS data still show chili and rice prices rising, and Zulkifli Hasan acknowledged it too."
+    },
+    src: ["detikFinance, Dec 21, 2026", "Kontan/Momsmoney, Dec 22, 2026 (Bank Indonesia PIHPS data)"]
+  },
   "d20261222-harga-bbm": {
     title: "Pertalite and Solar prices held until the end of 2026, no decision yet for 2027",
     lead: "Almost everyone who rides a motorbike, drives or takes public transport feels it if subsidized fuel prices change next year.",
