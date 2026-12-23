@@ -301,7 +301,7 @@
     const root = document.documentElement;
     if (anim) { root.classList.add("tswitch"); clearTimeout(setTheme.tm); setTheme.tm = setTimeout(() => root.classList.remove("tswitch"), 400); }
     root.dataset.theme = t;
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === "dark" ? "#111116" : "#ffffff";
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === "dark" ? "#17161f" : "#ffffff";
     const b = $("#tbtheme");
     if (b) { const lbl = t === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"; b.setAttribute("aria-label", lbl); b.title = t === "dark" ? "Mode terang" : "Mode gelap"; }
   };
@@ -1722,8 +1722,8 @@
         const g = c.getContext("2d");
         await (document.fonts ? document.fonts.ready : Promise.resolve());
         const font = getComputedStyle(document.body).fontFamily || "system-ui, sans-serif";
-        g.fillStyle = "#3b2a6e"; g.fillRect(0, 0, W, H);
-        g.fillStyle = "rgba(167,139,250,.22)"; g.beginPath(); g.arc(W / 2, 470, 360, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#5b3fd1"; g.fillRect(0, 0, W, H);
+        g.fillStyle = "rgba(255,255,255,.12)"; g.beginPath(); g.arc(W / 2, 470, 360, 0, Math.PI * 2); g.fill();
         const img = new Image(); img.src = `icons/wizi-${icon}.svg`; await img.decode();
         g.drawImage(img, W / 2 - 230, 190, 460, 460);
         g.textAlign = "center"; g.fillStyle = "#fff";

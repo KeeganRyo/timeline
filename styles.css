@@ -3103,17 +3103,17 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
   --gl-blur:none;--gl-bar:#ffffff;
   --paper:#f6f4fb;--soft:#f3f0fa;--hover:#f6f4fb;
   --line:#ece9f4;--line2:#e4e0ef;--line3:#d6d0e6;
-  --hero:#3b2a6e;--seg-on:#ffffff;--seg-ink:var(--ink);
+  --hero:#5b3fd1;--seg-on:#ffffff;--seg-ink:var(--ink);
 }
 :root[data-theme=dark]{
   --flame:#a78bfa;--flame2:#c4b5fd;--acc-ink:#c4b5fd;
-  --canvas:#111116;--bg:#111116;
-  --gl:#18181f;--gl2:#1c1c24;--gl3:#1c1c24;--gl-solid:#18181f;
-  --gl-line:#26252f;--gl-ring:#26252f;--gl-sh:0 2px 0 #26252f;
-  --gl-bar:#15151b;
-  --paper:#1c1c24;--soft:#22212c;--hover:#22212c;
-  --line:#24232d;--line2:#2b2a36;--line3:#3a3848;
-  --hero:#2f2260;--seg-on:#2b2a36;--seg-ink:var(--ink);
+  --canvas:#17161f;--bg:#17161f;
+  --gl:#211f2c;--gl2:#262433;--gl3:#262433;--gl-solid:#211f2c;
+  --gl-line:#302d3e;--gl-ring:#302d3e;--gl-sh:0 2px 0 #302d3e;
+  --gl-bar:#1c1b26;
+  --paper:#262433;--soft:#2b2939;--hover:#2b2939;
+  --line:#2e2b3b;--line2:#363346;--line3:#46425a;
+  --hero:#5038c0;--seg-on:#2b2a36;--seg-ink:var(--ink);
 }
 html,body{background:var(--canvas)}
 .amb{display:none}
@@ -3276,3 +3276,8 @@ html,body{background:var(--canvas)}
 /* tombol bagikan di layar selesai */
 .le-sharec{margin:0 auto 14px}
 .linkbtn{display:inline;padding:0;border:0;background:none;font:inherit;color:var(--acc-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+/* ==== Tema violet terang: tombol utama di atas kartu ungu jadi putih, Wizlet diberi lingkaran terang ==== */
+.swidget .pill.flame,.le-nextbox .pill.flame,.hcard .pill.flame,.rhead .pill.flame,.qhero .pill.flame{background:#fff!important;color:#3d24a8!important;box-shadow:0 4px 0 rgba(20,8,70,.28)!important}
+.swidget .pill.flame:hover,.le-nextbox .pill.flame:hover,.hcard .pill.flame:hover{background:#f1edff!important}
+.hgreet .wz-hero{border-radius:50%;background:radial-gradient(circle at 50% 58%,rgba(255,255,255,.2) 0 58%,rgba(255,255,255,0) 60%)}
