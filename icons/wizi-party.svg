@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Wizlet">
+<defs><clipPath id="wc"><path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z"/></clipPath></defs>
+<ellipse cx="100" cy="188" rx="52" ry="6" fill="#7c5cd6" opacity=".16"/>
+<ellipse cx="80" cy="177" rx="13" ry="8" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="120" cy="177" rx="13" ry="8" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="27" cy="119" rx="7" ry="14" transform="rotate(42 27 119)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="173" cy="119" rx="7" ry="14" transform="rotate(-42 173 119)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/>
+<path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z" fill="#fdfcff"/>
+<g clip-path="url(#wc)"><path d="M34 168C80 168 140 156 172 110L180 190L20 190Z" fill="#e9e0fd"/></g>
+<path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z" fill="none" stroke="#3b2560" stroke-width="6.5"/>
+<path d="M72 132q8-12 16 0M114 132q8-12 16 0" stroke="#3b2560" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M90 142q11 0 22 0q0 14-11 14t-11-14z" fill="#3b2560"/><path d="M95 150q6-4 12 0" stroke="#ff8fa3" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M66 84Q86 52 98 24Q104 8 122 10Q110 16 112 30Q116 58 136 84Z" fill="#a78bfa" stroke="#3b2560" stroke-width="6" stroke-linejoin="round"/>
+<path d="M84 74Q92 54 100 34" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="101" cy="86" rx="48" ry="9" fill="#8b5cf6" stroke="#3b2560" stroke-width="6"/>
+<rect x="18" y="58" width="9" height="9" rx="2" transform="rotate(20 22 62)" fill="#f97316"/><circle cx="182" cy="70" r="5" fill="#10b981"/><path d="M160 36l7 12-14 0z" fill="#eab308"/><rect x="36" y="30" width="8" height="8" rx="2" transform="rotate(-25 40 34)" fill="#0ea5e9"/><circle cx="190" cy="108" r="4" fill="#f43f5e"/><circle cx="12" cy="98" r="4" fill="#8b5cf6"/>
+</svg>

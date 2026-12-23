@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Wizi, penyihir kecil">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Wizlet">
 <defs><clipPath id="wc"><path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z"/></clipPath></defs>
 <ellipse cx="100" cy="188" rx="52" ry="6" fill="#7c5cd6" opacity=".16"/>
-<ellipse cx="80" cy="177" rx="13" ry="8" transform="rotate(0 80 177)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="120" cy="177" rx="13" ry="8" transform="rotate(0 120 177)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="29" cy="152" rx="7" ry="14" transform="rotate(58 29 152)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="171" cy="152" rx="7" ry="14" transform="rotate(-58 171 152)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/>
+<ellipse cx="80" cy="177" rx="13" ry="8" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="120" cy="177" rx="13" ry="8" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="29" cy="152" rx="7" ry="14" transform="rotate(58 29 152)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="171" cy="152" rx="7" ry="14" transform="rotate(-58 171 152)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/>
 <path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z" fill="#fdfcff"/>
 <g clip-path="url(#wc)"><path d="M34 168C80 168 140 156 172 110L180 190L20 190Z" fill="#e9e0fd"/></g>
 <path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z" fill="none" stroke="#3b2560" stroke-width="6.5"/>
@@ -9,4 +9,5 @@
 <path d="M66 84Q86 52 98 24Q104 8 122 10Q110 16 112 30Q116 58 136 84Z" fill="#a78bfa" stroke="#3b2560" stroke-width="6" stroke-linejoin="round"/>
 <path d="M84 74Q92 54 100 34" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
 <ellipse cx="101" cy="86" rx="48" ry="9" fill="#8b5cf6" stroke="#3b2560" stroke-width="6"/>
+<circle cx="160" cy="70" r="4" fill="#a78bfa"/><circle cx="171" cy="56" r="6" fill="#a78bfa"/><circle cx="184" cy="38" r="8.5" fill="#a78bfa"/>
 </svg>

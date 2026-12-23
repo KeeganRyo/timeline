@@ -1,7 +1,7 @@
 // Network first, so a new version shows as soon as it is online; the cache is only a fallback when offline.
-const CACHE = "timeline-v115";
-const SHELL = ["./", "index.html", "styles.css?v=116", "app.js?v=116", "daily.js?v=116",
-  "games.js?v=116", "icons.js?v=116", "anim.js?v=116", "sound.js?v=116", "learn.js?v=116", "learn2.js?v=116", "learn3.js?v=116", "ideas.js?v=116", "data.js?v=116", "explain.js?v=116", "names.js?v=116", "quotes.js?v=116", "images/manifest.js?v=116", "images/own/index.js", "notion-data.js?v=116", "series.js?v=116", "charts.js?v=116", "schools.js?v=116", "markets.js?v=116", "systems.js?v=116", "buyout.js?v=116", "savings.js?v=116", "loans.js?v=116", "tax.js?v=116", "rhymes.js?v=116", "sw-register.js?v=116", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.svg", "icons/wizi-hi.svg", "icons/wizi-yay.svg", "icons/wizi-hmm.svg", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+const CACHE = "timeline-v116";
+const SHELL = ["./", "index.html", "styles.css?v=117", "app.js?v=117", "daily.js?v=117",
+  "games.js?v=117", "icons.js?v=117", "anim.js?v=117", "sound.js?v=117", "learn.js?v=117", "learn2.js?v=117", "learn3.js?v=117", "ideas.js?v=117", "data.js?v=117", "explain.js?v=117", "names.js?v=117", "quotes.js?v=117", "images/manifest.js?v=117", "images/own/index.js", "notion-data.js?v=117", "series.js?v=117", "charts.js?v=117", "schools.js?v=117", "markets.js?v=117", "systems.js?v=117", "buyout.js?v=117", "savings.js?v=117", "loans.js?v=117", "tax.js?v=117", "rhymes.js?v=117", "sw-register.js?v=117", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.svg", "icons/wizi-hi.svg", "icons/wizi-yay.svg", "icons/wizi-party.svg", "icons/wizi-love.svg", "icons/wizi-wink.svg", "icons/wizi-sleepy.svg", "icons/wizi-sad.svg", "icons/wizi-fierce.svg", "icons/wizi-hmm.svg", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 // hanya file milik situs ini dan font Google yang disimpan untuk offline
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 

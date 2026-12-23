@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Wizlet">
+<defs><clipPath id="wc"><path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z"/></clipPath></defs>
+<ellipse cx="100" cy="188" rx="52" ry="6" fill="#7c5cd6" opacity=".16"/>
+<ellipse cx="80" cy="177" rx="13" ry="8" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="120" cy="177" rx="13" ry="8" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="44" cy="150" rx="7" ry="14" transform="rotate(-30 44 150)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/><ellipse cx="156" cy="150" rx="7" ry="14" transform="rotate(30 156 150)" fill="#fdfcff" stroke="#3b2560" stroke-width="5.5"/>
+<path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z" fill="#fdfcff"/>
+<g clip-path="url(#wc)"><path d="M34 168C80 168 140 156 172 110L180 190L20 190Z" fill="#e9e0fd"/></g>
+<path d="M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z" fill="none" stroke="#3b2560" stroke-width="6.5"/>
+<path transform="translate(80 132) scale(1.25)" d="M0 6C-7 1-10-3-10-6.5C-10-10-7-12-4.5-12C-2.5-12-0.8-10.8 0-9.4C0.8-10.8 2.5-12 4.5-12C7-12 10-10 10-6.5C10-3 7 1 0 6Z" fill="#ff5c7a"/><path transform="translate(122 132) scale(1.25)" d="M0 6C-7 1-10-3-10-6.5C-10-10-7-12-4.5-12C-2.5-12-0.8-10.8 0-9.4C0.8-10.8 2.5-12 4.5-12C7-12 10-10 10-6.5C10-3 7 1 0 6Z" fill="#ff5c7a"/><path d="M94 148q7 7 14 0" stroke="#3b2560" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M66 84Q86 52 98 24Q104 8 122 10Q110 16 112 30Q116 58 136 84Z" fill="#a78bfa" stroke="#3b2560" stroke-width="6" stroke-linejoin="round"/>
+<path d="M84 74Q92 54 100 34" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="101" cy="86" rx="48" ry="9" fill="#8b5cf6" stroke="#3b2560" stroke-width="6"/>
+<path transform="translate(170 64) scale(0.9)" d="M0 6C-7 1-10-3-10-6.5C-10-10-7-12-4.5-12C-2.5-12-0.8-10.8 0-9.4C0.8-10.8 2.5-12 4.5-12C7-12 10-10 10-6.5C10-3 7 1 0 6Z" fill="#ff5c7a"/><path transform="translate(186 92) scale(0.6)" d="M0 6C-7 1-10-3-10-6.5C-10-10-7-12-4.5-12C-2.5-12-0.8-10.8 0-9.4C0.8-10.8 2.5-12 4.5-12C7-12 10-10 10-6.5C10-3 7 1 0 6Z" fill="#ff5c7a"/><path transform="translate(30 76) scale(0.7)" d="M0 6C-7 1-10-3-10-6.5C-10-10-7-12-4.5-12C-2.5-12-0.8-10.8 0-9.4C0.8-10.8 2.5-12 4.5-12C7-12 10-10 10-6.5C10-3 7 1 0 6Z" fill="#ff5c7a"/>
+</svg>

@@ -3278,6 +3278,97 @@ html,body{background:var(--canvas)}
 .linkbtn{display:inline;padding:0;border:0;background:none;font:inherit;color:var(--acc-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 
 /* ==== Tema violet terang: tombol utama di atas kartu ungu jadi putih, Wizlet diberi lingkaran terang ==== */
-.swidget .pill.flame,.le-nextbox .pill.flame,.hcard .pill.flame,.rhead .pill.flame,.qhero .pill.flame{background:#fff!important;color:#3d24a8!important;box-shadow:0 4px 0 rgba(20,8,70,.28)!important}
-.swidget .pill.flame:hover,.le-nextbox .pill.flame:hover,.hcard .pill.flame:hover{background:#f1edff!important}
 .hgreet .wz-hero{border-radius:50%;background:radial-gradient(circle at 50% 58%,rgba(255,255,255,.2) 0 58%,rgba(255,255,255,0) 60%)}
+
+/* ==== Tema minimalis: latar bersih, kartu utama pastel dengan tinta gelap, tombol utama hitam (putih di mode gelap) ==== */
+:root[data-theme]{--hero:#ebe5ff;--hink:#1d1530;--hacc:#5b3fd1;--btn:#17141f;--btn-ink:#ffffff}
+:root[data-theme=dark]{--hero:#d8cdfb;--btn:#f3f1f8;--btn-ink:#14121b}
+/* teks dan panel di dalam kartu pastel (dibuat otomatis dari aturan lama yang berwarna putih) */
+:root[data-theme] .hcard{color:var(--hink)!important}
+:root[data-theme] .hcard .lede{color:rgba(29,21,48,0.72)!important}
+:root[data-theme] .hcard .stats dd{color:var(--hink)!important}
+:root[data-theme] .hcard .stats dt{color:rgba(29,21,48,0.62)!important}
+:root[data-theme] .le-uhead{color:var(--hink)!important}
+:root[data-theme] .hcard .stats div{background:rgba(29,21,48,0.028)!important}
+:root[data-theme] .qhero{color:var(--hink)!important}
+:root[data-theme] .qhero .qorig{color:rgba(29,21,48,0.60)!important}
+:root[data-theme] .qhero .qnote{color:rgba(29,21,48,0.70)!important}
+:root[data-theme] .qhero .qsrc{color:rgba(29,21,48,0.60)!important}
+:root[data-theme] .qhero .qwho small{color:rgba(29,21,48,0.60)!important}
+:root[data-theme] .qhero .qwho,:root[data-theme] .qhero .ibtn{color:var(--hink)!important}
+:root[data-theme] .qhero .ibtn:hover{background:rgba(29,21,48,0.070)!important}
+:root[data-theme] .qhero .qnote .ic{color:var(--hacc)!important}
+:root[data-theme] .hcard .eyebrow{color:rgba(29,21,48,0.90)!important}
+:root[data-theme] .qhero .qorig span{color:rgba(29,21,48,0.80)!important}
+:root[data-theme] .hnext{color:var(--hink)!important}
+:root[data-theme] .hnext:focus-visible{outline:2px solid var(--hink)!important}
+:root[data-theme] .hnl{color:rgba(29,21,48,0.62)!important}
+:root[data-theme] .hnl .ic{color:var(--hacc)!important}
+:root[data-theme] .hnw{color:rgba(29,21,48,0.72)!important}
+:root[data-theme] .hnbar{background:rgba(29,21,48,0.084)!important}
+:root[data-theme] .hnm{color:rgba(29,21,48,0.60)!important}
+:root[data-theme] .hngo{color:var(--hink)!important}
+:root[data-theme] .rhead{color:var(--hink)!important}
+:root[data-theme] .swidget{color:var(--hink)!important}
+:root[data-theme] .sw-msg{color:rgba(29,21,48,0.78)!important}
+:root[data-theme] .sd em{color:rgba(29,21,48,0.60)!important}
+:root[data-theme] .sd span{background:rgba(29,21,48,0.056)!important}
+:root[data-theme] .sd.on span{color:var(--hink)!important}
+:root[data-theme] .sw-chip{color:rgba(29,21,48,0.85)!important;background:rgba(29,21,48,0.056)!important}
+:root[data-theme] .idelens{color:var(--hink)!important}
+:root[data-theme] .idelens p{color:rgba(29,21,48,0.72)!important}
+:root[data-theme] .idelens .idelk{color:rgba(29,21,48,0.60)!important}
+:root[data-theme] .rhead .ridea{color:rgba(29,21,48,0.70)!important}
+:root[data-theme] .rhead .idechip{color:var(--hink)!important;background:rgba(29,21,48,0.098)!important}
+:root[data-theme] .rhead .idechip .ic{color:var(--hacc)!important}
+:root[data-theme] .le-nextbox{color:var(--hink)!important}
+:root[data-theme] .le-nk{color:rgba(29,21,48,0.66)!important}
+:root[data-theme] .le-nk .ic{color:var(--hacc)!important}
+:root[data-theme] .le-nk .ic{color:var(--hacc)!important}
+:root[data-theme] .idelens .idelk{color:var(--hacc)!important}
+:root[data-theme] .idelens .idelk{color:var(--hacc)!important}
+:root[data-theme] .hbub{background:rgba(29,21,48,0.070)!important}
+:root[data-theme] .hsay{color:var(--hink)!important}
+:root[data-theme] .hcard .hbub h1{color:rgba(29,21,48,0.70)!important}
+:root[data-theme] .sw-act{background:rgba(29,21,48,0.070)!important;color:var(--hink)!important}
+:root[data-theme] .sw-act:hover{background:rgba(29,21,48,0.112)!important}
+:root[data-theme] .sw-rem{background:rgba(29,21,48,0.056)!important}
+:root[data-theme] .sw-rem p{color:rgba(29,21,48,0.80)!important}
+/* tombol utama */
+:root[data-theme] .pill.flame,:root[data-theme] .pill.dark,:root[data-theme] .btn.dark{background:var(--btn)!important;color:var(--btn-ink)!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important}
+:root[data-theme] .pill.flame:active,:root[data-theme] .btn.dark:active{box-shadow:0 1px 0 rgba(0,0,0,.22)!important}
+:root[data-theme] .pill.dark:hover,:root[data-theme] .pill.flame:hover{background:color-mix(in srgb,var(--btn) 86%,#8a8698)!important}
+:root[data-theme] :is(.tab[aria-selected=true],.chip[aria-pressed=true],.fxtoggle .tab[aria-pressed=true],.cform .chip[aria-pressed=true],#ftoggle[aria-expanded=true]){background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+/* di atas kartu pastel tombol selalu hitam, di kedua tema */
+:root[data-theme] :is(.swidget,.le-nextbox,.hcard,.rhead,.qhero,.le-uhead,.idelens) :is(.pill.flame,.pill.dark){background:var(--hink)!important;color:#fff!important}
+:root[data-theme] .swidget .sw-rem .chip{background:#fff!important;color:var(--hink)!important}
+/* kartu berikutnya di hero: putih bersih di atas pastel */
+:root[data-theme] .hcard .hnext{background:#fff!important;border:0!important;box-shadow:0 1px 0 rgba(29,21,48,.06)!important}
+:root[data-theme] .hcard .hbub{background:#fff!important}
+:root[data-theme] .hcard .hbub::before{background:#fff!important}
+.hgreet .wz-hero{background:none}
+/* widget streak: Wizlet berganti ekspresi, kalimat pendek tebal */
+.sw-side{display:flex;align-items:flex-start;justify-content:flex-end}
+.sw-wz{width:96px;height:96px;margin:-8px -6px -4px 0}
+.sw-say{margin:6px 0 2px;font-weight:800;font-size:17px;line-height:1.3;color:var(--hink)}
+@media (max-width:420px){.sw-wz{width:84px;height:84px}}
+:root[data-theme] .swidget .sw-n span{color:rgba(29,21,48,.6)!important}
+:root[data-theme] .swidget:not(.lit) .sw-n b{color:var(--hink)!important}
+/* kotak tiap ide: pastel sesuai warna idenya, tanpa garis tepi */
+:root[data-theme] .idec[class*=" ia"] a{background:color-mix(in srgb,var(--ia) 11%,#fff)!important;box-shadow:none!important;border:0!important}
+:root[data-theme=dark] .idec[class*=" ia"] a{background:color-mix(in srgb,var(--ia) 16%,#1e1c27)!important}
+:root[data-theme] .idec[class*=" ia"] .ideic{background:#fff!important}
+:root[data-theme=dark] .idec[class*=" ia"] .ideic{background:rgba(255,255,255,.08)!important}
+:root[data-theme] .idec.start a{background:var(--hero)!important;box-shadow:none!important;border:0!important;color:var(--hink)!important}
+:root[data-theme] .idec.start a :is(b,em,p,span:not(.ideic),small,i){color:var(--hink)}
+:root[data-theme] .idec.start .ideic{background:var(--hink)!important;color:#fff!important}
+:root[data-theme] .idec.start .ideic .ic{color:#fff!important}
+/* soal ala karakter: Wizlet "mengucapkan" soalnya lewat balon kata */
+.le-say{display:flex;align-items:flex-end;gap:10px;margin:10px 0 4px}
+.le-say .wz-q{flex:none;width:84px;height:84px;margin:0 -2px -4px -6px}
+.le-say .le-bub{position:relative;flex:1;min-width:0;margin:0 0 18px;padding:14px 16px;border-radius:18px;background:var(--card,#fff);box-shadow:inset 0 0 0 2px var(--line2);font-size:clamp(18px,4.8vw,21px);line-height:1.4}
+.le-say .le-bub::before{content:"";position:absolute;left:-8px;bottom:18px;width:14px;height:14px;background:var(--card,#fff);border-left:2px solid var(--line2);border-bottom:2px solid var(--line2);border-radius:0 0 0 3px;transform:rotate(45deg)}
+.le-say blockquote.le-bub{border:0;font-style:normal}
+@media (max-width:380px){.le-say .wz-q{width:68px;height:68px}}
+/* layar pelajaran: latar polos, tanpa cahaya buram dari halaman di belakangnya */
+:root[data-theme] :is(.le-ov,.reel){background:var(--canvas)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

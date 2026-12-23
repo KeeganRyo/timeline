@@ -1337,7 +1337,7 @@
           <button type="button" class="iact" data-share="${it.id}">${IC("share-2")}<span>Bagikan</span></button>
         </div>
       </li>`).join("")}</ul>`
-      : `<div class="svempty"><img class="wz" src="icons/wizi-hi.svg" alt="" width="80" height="80"><p><b>Belum ada yang disimpan.</b> Buka kejadian di Timeline, lalu ketuk <b>Simpan</b> atau <b>Catatan</b>. Semuanya muncul di sini.</p><a class="pill sm dark" href="#linimasa">Buka Timeline</a></div>`;
+      : `<div class="svempty"><img class="wz" src="icons/wizi-wink.svg" alt="" width="80" height="80"><p><b>Belum ada yang disimpan.</b> Buka kejadian di Timeline, lalu ketuk <b>Simpan</b> atau <b>Catatan</b>. Semuanya muncul di sini.</p><a class="pill sm dark" href="#linimasa">Buka Timeline</a></div>`;
   }
   svList && svList.addEventListener("click", ev => { const g = ev.target.closest("[data-goto]"); if (g) jumpTo(g.dataset.goto); });
   $("#svexport")?.addEventListener("click", () => {
@@ -1715,22 +1715,22 @@
       document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
     };
     // kartu bagikan: gambar 1080x1350 dengan Wizlet, angka besar, dan satu kalimat khas Wizi
-    const shareCard = async ({ big, unit, icon = "yay", line }) => {
+    const shareCard = async ({ big, unit, icon = "party", line }) => {
       stat("bagikan-kartu", true);
       try {
         const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
         const g = c.getContext("2d");
         await (document.fonts ? document.fonts.ready : Promise.resolve());
         const font = getComputedStyle(document.body).fontFamily || "system-ui, sans-serif";
-        g.fillStyle = "#5b3fd1"; g.fillRect(0, 0, W, H);
-        g.fillStyle = "rgba(255,255,255,.12)"; g.beginPath(); g.arc(W / 2, 470, 360, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#ebe5ff"; g.fillRect(0, 0, W, H);
+        g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.arc(W / 2, 470, 360, 0, Math.PI * 2); g.fill();
         const img = new Image(); img.src = `icons/wizi-${icon}.svg`; await img.decode();
         g.drawImage(img, W / 2 - 230, 190, 460, 460);
-        g.textAlign = "center"; g.fillStyle = "#fff";
+        g.textAlign = "center"; g.fillStyle = "#1d1530";
         g.font = `800 220px ${font}`; g.fillText(String(big), W / 2, 900);
-        g.font = `600 56px ${font}`; g.fillStyle = "#ddd6fe"; g.fillText(unit, W / 2, 985);
-        g.font = `700 50px ${font}`; g.fillStyle = "#fff"; g.fillText(line || rand(WZ_SPELLS), W / 2, 1120);
-        g.font = `500 36px ${font}`; g.fillStyle = "rgba(255,255,255,.6)"; g.fillText("Wizi · ekonomi tanpa pusing", W / 2, 1250);
+        g.font = `600 56px ${font}`; g.fillStyle = "#5b3fd1"; g.fillText(unit, W / 2, 985);
+        g.font = `700 50px ${font}`; g.fillStyle = "#1d1530"; g.fillText(line || rand(WZ_SPELLS), W / 2, 1120);
+        g.font = `500 36px ${font}`; g.fillStyle = "rgba(29,21,48,.55)"; g.fillText("Wizi · ekonomi tanpa pusing", W / 2, 1250);
         const blob = await new Promise(r => c.toBlob(r, "image/png"));
         const file = new File([blob], "wizi.png", { type: "image/png" });
         const text = `${big} ${unit} di Wizi. ${location.origin + location.pathname}`;
@@ -1757,6 +1757,7 @@
         : `<span class="hnl">${IC("trophy")}All lessons done</span><b class="hnt">Semua ${lessons.length} pelajaran selesai</b><span class="hnw">Ulangi soal yang pernah salah lewat latihan acak supaya tidak lupa.</span><span class="hnm"><span>100%</span><span class="hngo">Latihan${IC("arrow-right")}</span></span>`;
       el.setAttribute("aria-label", cur ? `${doneN ? "Lanjutkan" : "Mulai"} pelajaran: ${cur.title}` : "Semua pelajaran selesai, buka latihan");
       // sapaan Wizlet di Home: satu kalimat, lalu langsung ke pelajaran
+      const hz = $(".wz-hero"); if (hz) { const f = !Object.keys(L.done).length ? "hi" : !cur ? "party" : wzMood()[0]; hz.src = `icons/wizi-${f}.svg`; }
       const say = $("#hsay");
       if (say) say.textContent = !Object.keys(L.done).length ? "Halo, aku Wizlet! Yuk mulai, cuma 3 menit."
         : !cur ? "Semua pelajaran selesai. Kamu sudah jadi wizard!"
@@ -1834,6 +1835,16 @@
     addEventListener("tl:pane", e => { if (e.detail === "top" || e.detail === "rencana") { renderPlan(); renderStreak(); renderIdeas(); } });
     // ---- widget streak: hitungan hari beruntun, 7 hari terakhir, dan streak freeze
     const HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    // suasana hati Wizlet: ekspresi + satu kalimat pendek, mengikuti progres dan jam (pagi menyapa, malam mendesak)
+    function wzMood() {
+      const h = new Date().getHours(), n = streakNow(), done = (L.days[dayKey()] || 0) > 0;
+      if (done) return n >= 7 ? ["party", "Streak aman. Keren!"] : ["yay", "Streak aman hari ini!"];
+      if (!n) return L.streak.best ? ["sad", "Streak putus. Mulai lagi, yuk."] : ["wink", "Yuk, mulai streak pertamamu!"];
+      if (h < 12) return ["hi", "Belajar sebentar, yuk?"];
+      if (h < 18) return ["wink", "Tiga menit saja, yuk!"];
+      if (h < 21) return ["sleepy", "Sudah malam, jangan lupa!"];
+      return ["fierce", "Kesempatan terakhir!"];
+    }
     function renderStreak() {
       const el = $("#swidget"); if (!el) return;
       const t = dayKey(), n = streakNow(), doneToday = (L.days[t] || 0) > 0, now = new Date();
@@ -1846,16 +1857,18 @@
         : n ? `Belum belajar hari ini. Sisa ${left} jam sebelum streak putus.`
         : L.streak.best ? "Streak putus. Mulai lagi hari ini, satu pelajaran cukup."
         : "Selesaikan satu pelajaran untuk mulai streak.";
+      const [face, say] = wzMood();
       el.className = `swidget${doneToday ? " lit" : ""}`;
       el.innerHTML = `<div class="sw-main">
           <p class="sw-n">${GIC("flame")}<b>${n}</b><span>hari</span></p>
+          <p class="sw-say">${esc(say)}</p>
           <p class="sw-msg">${esc(msg)}</p>
           <ol class="sw-week" aria-label="7 hari terakhir">${week.map((w, i) => {
             const on = s => s === "on"; const jl = on(w.st) && i > 0 && on(week[i - 1].st), jr = on(w.st) && i < 6 && on(week[i + 1].st);
             const lab = w.st === "on" ? "belajar" : w.st === "frz" ? "dijaga Streak Freeze" : w.st === "now" ? "hari ini, belum" : "tidak belajar";
             return `<li class="sd ${w.st}${jl ? " jl" : ""}${jr ? " jr" : ""}" aria-label="${w.lab}: ${lab}"><em>${w.lab}</em><span>${w.st === "on" ? IC("check") : w.st === "frz" ? IC("snowflake") : ""}</span></li>`; }).join("")}</ol>
         </div>
-        <div class="sw-side" aria-hidden="true"><span class="sw-orb">${GIC("flame")}</span></div>
+        <div class="sw-side" aria-hidden="true"><img class="sw-wz wz-${face}" src="icons/wizi-${face}.svg" alt="" width="96" height="96"></div>
         <div class="sw-foot">
           <span class="sw-chip frz" title="Streak Freeze menjaga streak kalau kamu absen sehari. Dapat satu tiap 7 hari beruntun, maksimal 2.">${GIC("freeze")}${L.freeze.n} Streak Freeze</span>
           ${Math.max(L.streak.best || 0, n) ? `<span class="sw-chip">${GIC("trophy")}Terbaik ${Math.max(L.streak.best || 0, n)} hari</span>` : ""}
@@ -1879,7 +1892,7 @@
       const b = ev.target.closest("[data-sw]"); if (!b) return;
       const k = b.dataset.sw;
       if (k === "remind") { const r = $("#swidget .sw-rem"); r.hidden = !r.hidden; b.setAttribute("aria-expanded", String(!r.hidden)); return; }
-      if (k === "share") { const n = streakNow(); return shareCard(n ? { big: n, unit: n === 1 ? "hari belajar" : "hari beruntun", icon: "yay" } : { big: L.xp, unit: "XP terkumpul", icon: "yay" }); }
+      if (k === "share") { const n = streakNow(); return shareCard(n ? { big: n, unit: n === 1 ? "hari belajar" : "hari beruntun", icon: "party" } : { big: L.xp, unit: "XP terkumpul", icon: "party" }); }
       if (k === "go") { const nx = nextNode(); if (nx) start(nx.kind, nx.id); else start("practice"); }
     });
     $("#tplan")?.addEventListener("click", ev => {
@@ -2312,12 +2325,12 @@
           : `${head(false)}<div class="le-card le-main">${main || more}</div><div class="le-sc1">${sceneCard(s)}</div>${S.more ? "" : nm + fig}`;
         ready = true;
       } else if (s.t === "pick" || s.t === "when") {
-        body = `<p class="le-kind">${IC(s.t === "when" ? "calendar" : "circle-help")}${s.t === "when" ? "Kapan terjadi?" : "Pilih jawaban yang tepat"}</p><h2 class="le-h">${gloss(s.q)}</h2>
+        body = `<p class="le-kind">${IC(s.t === "when" ? "calendar" : "circle-help")}${s.t === "when" ? "Kapan terjadi?" : "Pilih jawaban yang tepat"}</p><div class="le-say"><img class="wz-q" src="icons/wizi-${S.phase === "ask" ? "hmm" : S.phase === "ok" ? "yay" : "sad"}.svg" alt="" width="84" height="84"><h2 class="le-h le-bub">${gloss(s.q)}</h2></div>
           ${s.it ? `<div class="le-face">${avatar(s.it, "leface")}</div>` : ""}
           <div class="le-opts">${s.opts.map((o, i) => optBtn(o, i)).join("")}</div>`;
         ready = S.pick != null;
       } else if (s.t === "tf") {
-        body = `<p class="le-kind">${IC("scale")}Benar atau salah?</p><blockquote class="le-quote">${gloss(s.q)}</blockquote>
+        body = `<p class="le-kind">${IC("scale")}Benar atau salah?</p><div class="le-say"><img class="wz-q" src="icons/wizi-${S.phase === "ask" ? "wink" : S.phase === "ok" ? "yay" : "sad"}.svg" alt="" width="84" height="84"><blockquote class="le-quote le-bub">${gloss(s.q)}</blockquote></div>
           <div class="le-opts two">${s.opts.map((o, i) => optBtn(o, i, " big")).join("")}</div>`;
         ready = S.pick != null;
       } else if (s.t === "blank") {
@@ -2342,11 +2355,11 @@
       }
       let fb = "", label = "Periksa";
       if (s.t === "card") label = "Lanjut";
-      if (S.phase === "ok") { label = "Lanjut"; fb = `<div class="le-fb"><img class="wz-fb" src="icons/wizi-yay.svg" alt="" width="52" height="52"><div><b>${rand(["Bagus!", "Tepat!", "Mantap!", "Ez Wizi!", "Wiz-tastic!", "Spell sukses!"])}</b>${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`; }
+      if (S.phase === "ok") { label = "Lanjut"; fb = `<div class="le-fb"><img class="wz-fb" src="icons/wizi-${rand(["yay", "wink", "love"])}.svg" alt="" width="52" height="52"><div><b>${rand(["Bagus!", "Tepat!", "Mantap!", "Ez Wizi!", "Wiz-tastic!", "Spell sukses!"])}</b>${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`; }
       if (S.phase === "bad") {
         label = "Mengerti";
         const right = s.opts ? s.opts.find(o => o.ok)?.label : s.t === "order" ? [...s.its].sort((a, b) => a.t - b.t).map(it => it.title).join(" → ") : "";
-        fb = `<div class="le-fb"><img class="wz-fb" src="icons/wizi-hmm.svg" alt="" width="52" height="52"><div><b>Kurang tepat</b>${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.t === "match" ? `<p>Ada pasangan yang sempat tertukar. Perhatikan nomornya: angka yang sama berarti satu pasangan.</p>` : ""}${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`;
+        fb = `<div class="le-fb"><img class="wz-fb" src="icons/wizi-${S.hearts <= 2 ? "sad" : "hmm"}.svg" alt="" width="52" height="52"><div><b>Kurang tepat</b>${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.t === "match" ? `<p>Ada pasangan yang sempat tertukar. Perhatikan nomornya: angka yang sama berarti satu pasangan.</p>` : ""}${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`;
       }
       if (s.t === "match" && S.phase === "ask") label = "Lanjut";
       if (s.t !== "card") body += sceneQ(s);
@@ -2393,7 +2406,7 @@
       const secs = Math.round((Date.now() - S.t0) / 1000);
       if (!ok) {
         sfx("fail");
-        shell(`<div class="le-end bad"><img class="wz wz-end" src="icons/wizi-hmm.svg" alt="" width="132" height="132"><h2>Out of hearts</h2><p class="le-spell">Every wizard starts as a beginner.</p><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
+        shell(`<div class="le-end bad"><img class="wz wz-end" src="icons/wizi-sad.svg" alt="" width="132" height="132"><h2>Out of hearts</h2><p class="le-spell">Every wizard starts as a beginner.</p><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
           `<div class="le-foot"><div class="le-fin"><button type="button" class="pill outline" data-le="close">Keluar</button><button type="button" class="pill dark le-go" data-le="retry">${IC("rotate-ccw")}Coba lagi</button></div></div>`);
         ov.querySelector(".le-go").focus();
         return;
@@ -2418,7 +2431,7 @@
       const today = L.days[dayKey()];
       sfx(perfect ? "win" : "done");
       if (today >= GOAL && today - gain < GOAL) setTimeout(() => sfx("goal"), 650);
-      shell(`<div class="le-end"><img class="wz wz-end" src="icons/wizi-yay.svg" alt="" width="132" height="132">
+      shell(`<div class="le-end"><img class="wz wz-end" src="icons/wizi-${perfect ? "party" : "yay"}.svg" alt="" width="132" height="132">
           <h2>${perfect ? "Sempurna!" : S.kind === "practice" ? "Review selesai!" : "Pelajaran selesai!"}</h2>
           <p class="le-spell">${esc(rand(WZ_SPELLS))}</p>
           <button type="button" class="pill light sm le-sharec" data-le="sharecard">${IC("share-2")}Bagikan</button>
@@ -2833,7 +2846,7 @@
       $("#glist").innerHTML = hit.map(i => {
         const g = GL[i];
         return `<div class="gitem" id="istilah-${i}"><dt>${esc(g.term)}${catOf.has(g.term) && !gcat ? `<small>${esc(catOf.get(g.term))}</small>` : ""}</dt><dd><p>${gloss(g.plain, new Set([i]))}</p>${g.example ? `<p class="gex">Contoh: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>Asal nama:</b> ${esc(NM[g.term])}</span></p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">Cari di Timeline</button>` : ""}</dd></div>`;
-      }).join("") || `<p class="empty wzempty"><img class="wz" src="icons/wizi-hmm.svg" alt="" width="72" height="72"><span>Istilah tidak ditemukan. Coba kata yang lebih umum, misalnya "inflasi" atau "bunga".</span></p>`;
+      }).join("") || `<p class="empty wzempty"><img class="wz" src="icons/wizi-sleepy.svg" alt="" width="72" height="72"><span>Istilah tidak ditemukan. Coba kata yang lebih umum, misalnya "inflasi" atau "bunga".</span></p>`;
       $("#gcount").textContent = `${hit.length} istilah`;
     };
     renderCats();
