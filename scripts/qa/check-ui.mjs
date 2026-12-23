@@ -248,7 +248,7 @@ for (const m of MODES) {
     let wrong = true;
     for (let g = 0; g < 40; g++) {
       if (await p.$(".le-end")) { await check(`pelajaran ${id}: selesai`); break; }
-      const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, nw: s.t === "build" ? s.a.split(" ").length : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
+      const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, nw: s.t === "build" ? s.need : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
       if (s.t === "card") await p.waitForTimeout(900); // tunggu animasi masuk blok selesai
       await check(`pelajaran ${id}: ${s.t} (${s.ph})`);
       if (s.ph !== "ask" || s.t === "card") { await p.click(".le-go"); continue; }

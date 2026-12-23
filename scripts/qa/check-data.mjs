@@ -111,6 +111,8 @@ if (L) {
         const bare = t => t.replace(/[.,?!]/g, ""), ws = (s.a || "").split(" ").filter(Boolean).map(bare), key = a => [...a].map(bare).sort().join("|");
         if (ws.length < 3) err("learn", `${at}: kalimat susun terlalu pendek`);
         if (!s.q) err("learn", `${at}: soal susun tanpa pertanyaan`);
+        if (!(s.fix >= 0 && ws.length - s.fix >= 2 && ws.length - s.fix <= 5)) err("learn", `${at}: sisa kata untuk disusun harus 2-5`);
+        if (!s.why) err("learn", `${at}: soal susun tanpa penjelasan`);
         for (const x of s.x || []) if (ws.includes(bare(x))) err("learn", `${at}: kata pengecoh "${x}" ada di kalimat`);
         for (const t of s.alt || []) if (key(t.split(" ")) !== key(ws)) err("learn", `${at}: urutan lain "${t}" memakai kata yang berbeda`);
       }

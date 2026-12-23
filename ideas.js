@@ -352,32 +352,32 @@ window.LEARN_IDEAS_WHY = {
   u47l3: "Penutup gambaran besar: tujuh ide disatukan, lalu dipakai membaca krisis 1998 dan berita hari ini."
 };
 
-// soal "susun kalimat" ala kartu kata: satu per pelajaran inti, kalimatnya diambil dari ringkasan (Intinya) pelajaran itu.
-// x = kata pengecoh, dipilih supaya tidak ada kalimat benar lain yang bisa disusun dengannya (jadi tidak dua lawan kata sekaligus).
-// alt = urutan lain yang sama benarnya, ikut diterima.
+// soal "lanjutkan kalimat" ala kartu kata: satu per pelajaran inti, kalimatnya dari ringkasan (Intinya) pelajaran itu.
+// fix = jumlah kata awal yang sudah terisi; pemain cukup menyusun sisanya (3-4 kata) dari kartu, ditambah satu kata pengecoh (x).
+// Pengecoh dipilih supaya tidak ada kalimat benar lain; alt = urutan lain yang sama benarnya. why = penjelasan sesudah menjawab.
 window.LEARN_IDEAS_BUILD = {
-  u40l1: { t: "build", q: "Apa pertanyaan sakti saat membaca berita?", a: "Siapa yang kena, dan apa yang terjadi sesudahnya?", x: ["kapan", "berapa"] },
-  u41l1: { t: "build", q: "Barang seperti apa yang jadi mahal?", a: "Barang yang langka dibanding peminatnya jadi mahal.", x: ["murah.", "penjualnya"] },
-  u41l2: { t: "build", q: "Apa akibat harga yang dipatok terlalu rendah?", a: "Harga yang dipatok di bawah pasar membuat barang langka.", x: ["melimpah.", "pajak"] },
-  u41l3: { t: "build", q: "Apa fungsi harga yang naik?", a: "Harga naik memberi tahu bahwa barang sedang langka.", x: ["melimpah.", "murah."] },
-  u42l1: { t: "build", q: "Kenapa rupiah bernilai?", a: "Rupiah bernilai karena semua orang mau menerimanya.", x: ["emas", "menolaknya."] },
-  u42l2: { t: "build", q: "Apa artinya inflasi untuk uangmu?", a: "Inflasi membuat uang yang sama membeli lebih sedikit.", x: ["banyak.", "murah"] },
-  u42l3: { t: "build", q: "Siapa yang dirugikan inflasi?", a: "Inflasi merugikan orang yang menyimpan uang tunai.", x: ["menguntungkan", "sedikit"] },
-  u43l1: { t: "build", q: "Apa efek bunga berbunga?", a: "Bunga berbunga membuat uang tumbuh makin cepat.", x: ["lambat.", "berhenti"], alt: ["Bunga berbunga membuat uang makin cepat tumbuh."] },
-  u43l2: { t: "build", q: "Apa tanda bahaya dalam investasi?", a: "Janji untung besar yang pasti adalah tanda bahaya.", x: ["aman.", "rugi"] },
-  u43l3: { t: "build", q: "Kenapa bank sentral menaikkan bunga?", a: "Bank sentral menaikkan bunga untuk mengerem inflasi.", x: ["menurunkan", "mempercepat"] },
-  u44l1: { t: "build", q: "Kapan posisimu makin rapuh?", a: "Makin besar utang dibanding modal, makin rapuh posisimu.", x: ["kuat", "aman"], alt: ["Makin rapuh posisimu, makin besar utang dibanding modal."] },
-  u44l2: { t: "build", q: "Berapa banyak uang nasabah yang disimpan bank?", a: "Bank hanya menyimpan sebagian kecil uang nasabah.", x: ["seluruh", "besar"] },
-  u44l3: { t: "build", q: "Biasanya krisis besar dimulai dari mana?", a: "Krisis besar biasanya dimulai dari utang yang menumpuk.", x: ["tabungan", "berkurang."] },
-  u45l1: { t: "build", q: "Apa sumber terbesar uang negara?", a: "Sumber terbesar uang negara adalah pajak.", x: ["subsidi.", "bunga"] },
-  u45l2: { t: "build", q: "Bantuan seperti apa yang tidak merusak harga?", a: "Bantuan langsung bisa menolong tanpa merusak harga.", x: ["patokan", "menaikkan"], alt: ["Bantuan bisa langsung menolong tanpa merusak harga."] },
-  u45l3: { t: "build", q: "Kapan negara bisa keliru?", a: "Negara bisa keliru saat mencetak uang untuk menutup defisit.", x: ["surplus.", "menabung"] },
-  u46l1: { t: "build", q: "Apa akibat rupiah melemah?", a: "Rupiah melemah membuat barang impor mahal.", x: ["murah.", "pajak"] },
-  u46l2: { t: "build", q: "Apa yang terjadi pada rupiah saat bunga Amerika naik?", a: "Saat bunga Amerika naik, rupiah cenderung tertekan.", x: ["menguat.", "emas"] },
-  u46l3: { t: "build", q: "Apa manfaat perdagangan?", a: "Perdagangan membuat barang lebih murah secara keseluruhan.", x: ["mahal", "langka"] },
-  u47l1: { t: "build", q: "Dalam jangka panjang, gaji mengikuti apa?", a: "Dalam jangka panjang, gaji mengikuti produktivitas.", x: ["utang.", "pajak."] },
-  u47l2: { t: "build", q: "Apa efek teknologi baru pada harga barang?", a: "Teknologi baru membuat barang lebih murah.", x: ["mahal.", "langka"] },
-  u47l3: { t: "build", q: "Apa yang menentukan arah jangka panjang?", a: "Produktivitas menentukan arah jangka panjang.", x: ["inflasi", "pendek."] }
+  u40l1: { t: "build", q: "Apa pertanyaan sakti saat membaca berita?", a: "Siapa yang kena, dan apa yang terjadi sesudahnya?", fix: 4, x: ["kapan"], why: "Dua pertanyaan ini dipakai di seluruh Wizi: cari siapa yang kena langsung, lalu apa akibat berikutnya." },
+  u41l1: { t: "build", q: "Barang seperti apa yang jadi mahal?", a: "Barang yang langka dibanding peminatnya jadi mahal.", fix: 3, x: ["murah"], why: "Kalau peminatnya lebih banyak dari barang yang ada, pembeli berebut dan harga naik. Contohnya cabai saat panen gagal." },
+  u41l2: { t: "build", q: "Apa akibat harga yang dipatok terlalu rendah?", a: "Harga yang dipatok di bawah pasar membuat barang langka.", fix: 5, x: ["melimpah"], why: "Di harga yang terlalu murah, penjual enggan menjual tapi pembeli bertambah. Barang jadi langka, antrean panjang, dan muncul pasar gelap." },
+  u41l3: { t: "build", q: "Apa fungsi harga yang naik?", a: "Harga naik memberi tahu bahwa barang sedang langka.", fix: 5, x: ["melimpah"], why: "Harga yang naik adalah sinyal bahwa barangnya sedang langka. Sinyal ini mendorong penjual menambah pasokan dan pembeli berhemat." },
+  u42l1: { t: "build", q: "Kenapa rupiah bernilai?", a: "Rupiah bernilai karena semua orang mau menerimanya.", fix: 3, x: ["emas"], why: "Rupiah tidak dijamin emas. Rupiah berharga karena semua orang mau menerimanya sebagai bayaran, dan pajak pun dibayar dengan rupiah." },
+  u42l2: { t: "build", q: "Apa artinya inflasi untuk uangmu?", a: "Inflasi membuat uang yang sama membeli lebih sedikit.", fix: 4, x: ["banyak"], why: "Saat harga naik secara umum, uang yang sama membeli lebih sedikit barang dibanding dulu. Itulah inflasi." },
+  u42l3: { t: "build", q: "Siapa yang dirugikan inflasi?", a: "Inflasi merugikan orang yang menyimpan uang tunai.", fix: 3, x: ["emas"], why: "Uang tunai tidak ikut naik saat harga naik, jadi daya belinya menyusut. Orang yang gajinya tetap juga kena." },
+  u43l1: { t: "build", q: "Apa efek bunga berbunga?", a: "Bunga berbunga membuat uang tumbuh makin cepat.", fix: 4, x: ["lambat"], alt: ["Bunga berbunga membuat uang makin cepat tumbuh."], why: "Bunga yang didapat ikut berbunga di periode berikutnya, jadi makin lama pertumbuhannya makin cepat. Utang yang dibiarkan juga begitu." },
+  u43l2: { t: "build", q: "Apa tanda bahaya dalam investasi?", a: "Janji untung besar yang pasti adalah tanda bahaya.", fix: 4, x: ["aman"], why: "Untung besar selalu datang bersama risiko besar. Kalau ada yang menjanjikan untung besar tanpa risiko, itu ciri penipuan." },
+  u43l3: { t: "build", q: "Kenapa bank sentral menaikkan bunga?", a: "Bank sentral menaikkan bunga untuk mengerem inflasi.", fix: 4, x: ["mempercepat"], why: "Bunga yang lebih tinggi membuat orang lebih suka menabung dan mengurangi pinjaman. Belanja melambat, dan kenaikan harga ikut tertahan." },
+  u44l1: { t: "build", q: "Kapan posisimu makin rapuh?", a: "Makin besar utang dibanding modal, makin rapuh posisimu.", fix: 4, x: ["kuat"], why: "Dengan utang, penurunan harga kecil saja bisa menghapus modalmu. Makin besar utangnya, makin kecil guncangan yang dibutuhkan." },
+  u44l2: { t: "build", q: "Berapa banyak uang nasabah yang disimpan bank?", a: "Bank hanya menyimpan sebagian kecil uang nasabah.", fix: 4, x: ["besar"], why: "Sebagian besar uang nasabah dipinjamkan lagi. Karena itu, kalau semua nasabah menarik uang bersamaan, bank mana pun kehabisan uang tunai." },
+  u44l3: { t: "build", q: "Biasanya krisis besar dimulai dari mana?", a: "Krisis besar biasanya dimulai dari utang yang menumpuk.", fix: 4, x: ["tabungan"], why: "Saat semua terlihat baik, orang dan perusahaan berani berutang banyak. Begitu ada guncangan, utang yang menumpuk itulah yang membuat krisis meledak." },
+  u45l1: { t: "build", q: "Apa sumber terbesar uang negara?", a: "Sumber terbesar uang negara adalah pajak.", fix: 3, x: ["subsidi"], why: "Di APBN, pajak adalah penerimaan terbesar. Sisanya dari sumber daya alam, laba BUMN, dan utang." },
+  u45l2: { t: "build", q: "Bantuan seperti apa yang tidak merusak harga?", a: "Bantuan langsung bisa menolong tanpa merusak harga.", fix: 3, x: ["patokan"], why: "Bantuan langsung ke keluarga yang membutuhkan menolong mereka tanpa mematok harga, jadi barang tidak menjadi langka." },
+  u45l3: { t: "build", q: "Kapan negara bisa keliru?", a: "Negara bisa keliru saat mencetak uang untuk menutup defisit.", fix: 5, x: ["surplus"], why: "Mencetak uang untuk membayar belanja negara membuat uang bertambah jauh lebih cepat dari barang. Akibatnya inflasi, seperti di Indonesia tahun 1960-an." },
+  u46l1: { t: "build", q: "Apa akibat rupiah melemah?", a: "Rupiah melemah membuat barang impor mahal.", fix: 3, x: ["murah"], why: "Saat rupiah melemah, dibutuhkan lebih banyak rupiah untuk membeli satu dolar. Barang yang dibeli dari luar negeri jadi lebih mahal." },
+  u46l2: { t: "build", q: "Apa yang terjadi pada rupiah saat bunga Amerika naik?", a: "Saat bunga Amerika naik, rupiah cenderung tertekan.", fix: 4, x: ["menguat"], why: "Bunga yang lebih tinggi di Amerika menarik uang investor ke sana. Uang keluar dari Indonesia, dan rupiah cenderung melemah." },
+  u46l3: { t: "build", q: "Apa manfaat perdagangan?", a: "Perdagangan membuat barang lebih murah secara keseluruhan.", fix: 3, x: ["mahal"], why: "Tiap negara membuat yang paling efisien baginya, lalu bertukar. Hasilnya barang lebih murah secara keseluruhan, meski ada industri yang kalah bersaing." },
+  u47l1: { t: "build", q: "Dalam jangka panjang, gaji mengikuti apa?", a: "Dalam jangka panjang, gaji mengikuti produktivitas.", fix: 3, x: ["utang"], why: "Pekerja yang menghasilkan lebih banyak per jam bisa dibayar lebih tinggi. Karena itu negara yang produktivitasnya tinggi umumnya bergaji tinggi." },
+  u47l2: { t: "build", q: "Apa efek teknologi baru pada harga barang?", a: "Teknologi baru membuat barang lebih murah.", fix: 3, x: ["mahal"], why: "Teknologi baru membuat barang bisa dibuat lebih cepat dan murah. Tapi pekerja yang keahliannya tergantikan ikut tergeser." },
+  u47l3: { t: "build", q: "Apa yang menentukan arah jangka panjang?", a: "Produktivitas menentukan arah jangka panjang.", fix: 2, x: ["pendek"], why: "Naik-turunnya ekonomi dijelaskan enam ide lain, tapi arah jangka panjangnya ditentukan seberapa produktif kita bekerja." }
 };
 
 // ---------------------------------------------------------------- gabungkan ke LEARN dan susun bab per ide
