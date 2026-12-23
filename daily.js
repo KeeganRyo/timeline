@@ -5,6 +5,83 @@
 // Dimuat setelah app.js (memakai window.TL, window.IDEAS, window.SCENE).
 window.DAILY = [
   {
+    "id": "d20261223-harga-cabai",
+    "date": "2026-12-23",
+    "by": "ai",
+    "min": 2,
+    "title": "Harga cabai dan beras naik jelang Natal, pemerintah bilang stok pangan cukup",
+    "lead": "Cabai dan beras masuk belanja dapur sehari-hari, jadi kenaikan harganya menjelang libur Natal langsung terasa di dompet.",
+    "ideas": [
+      1,
+      5
+    ],
+    "what": [
+      "Dalam berita detikFinance yang terbit 21 Desember 2026, Menteri Koordinator Bidang Pangan Zulkifli Hasan menyatakan stok pangan untuk Natal dan Tahun Baru aman dan cukup. Ia juga mengakui ada sedikit kenaikan harga beras dan cabai. Ia menyampaikannya usai rapat terbatas di Hambalang, Bogor.",
+      "Menurut data harga SP2KP Kementerian Perdagangan, pada Senin 21 Desember cabai merah besar naik 5,49% dari Jumat 18 Desember jadi Rp75.518 per kg. Cabai merah keriting naik 2,69% jadi Rp81.812 per kg, dan beras medium naik 0,04% jadi Rp14.060 per kg.",
+      "Data PIHPS Bank Indonesia (pusat informasi harga pangan milik BI) yang dikutip Kontan mencatat angka lebih tinggi. Pada 22 Desember, cabai merah keriting Rp97.250 per kg, naik Rp600 dari sehari sebelumnya. Kedua sumber tidak menjelaskan cara mengumpulkan datanya, jadi belum jelas angka mana yang lebih mewakili harga di pasar."
+    ],
+    "why": {
+      "h": "Kalau stok pangan cukup, kenapa harga cabai dan beras tetap bisa naik?",
+      "t": "Stok cukup artinya barangnya diperkirakan ada, belum tentu harganya diam. Menurut Zulkifli Hasan, harga yang naik menjelang Natal, Tahun Baru, dan Lebaran adalah siklus musiman yang biasa terjadi. Angka stok juga masih perkiraan untuk tingkat nasional. Stok beras akhir tahun diperkirakan 13,85 juta ton, cukup untuk lebih dari lima bulan. Untuk cabai, perkiraannya 30 ribu ton cabai besar dan 33 ribu ton cabai rawit, tanpa keterangan cukup untuk berapa lama. Kedua sumber tidak menyebut penyebab lain, misalnya cuaca atau biaya kirim."
+    },
+    "who": {
+      "win": [
+        [
+          "arrow-down",
+          "Pembeli cabai rawit merah",
+          "Menurut SP2KP, harganya turun 1,88% jadi Rp79.920 per kg pada 21 Desember. PIHPS juga mencatat turun Rp50 jadi Rp105.300 per kg pada 22 Desember."
+        ]
+      ],
+      "lose": [
+        [
+          "shopping-cart",
+          "Rumah tangga yang belanja dapur",
+          "Cabai merah besar naik 5,49% dari Jumat ke Senin menurut SP2KP. PIHPS juga mencatat bawang merah, telur, dan daging ayam ras naik pada 22 Desember."
+        ],
+        [
+          "store",
+          "Warung dan usaha makanan",
+          "Menurut PIHPS, pada 22 Desember bawang merah naik Rp450 jadi Rp42.950 per kg dan daging ayam ras naik Rp300 jadi Rp41.550 per kg."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "calendar-days",
+        "Libur Natal dan Tahun Baru berjalan. Zulkifli Hasan menyebut kenaikan ini siklus musiman, tapi sumber tidak menyebut sampai kapan harga akan naik.",
+        "key"
+      ],
+      [
+        "search",
+        "Sumber juga belum menyebut apakah ada langkah pemerintah untuk menahan harga, selain jaminan bahwa stok beras, telur, dan ikan tersedia."
+      ],
+      [
+        "chart-column",
+        "Angka ini perubahan harga harian, bukan angka inflasi resmi BPS. Inflasi adalah kenaikan harga barang secara umum. Sumber belum menyebut dampaknya ke inflasi Desember."
+      ]
+    ],
+    "q": {
+      "q": "Pemerintah menyatakan stok pangan untuk Natal dan Tahun Baru cukup. Apa artinya bagi harga di pasar?",
+      "opts": [
+        "Barangnya diperkirakan tersedia, tapi harga tetap bisa naik, seperti cabai merah menjelang Natal",
+        "Harga semua bahan pangan pasti tidak berubah sampai Tahun Baru",
+        "Pemerintah sudah menetapkan harga cabai dan beras supaya tidak bisa naik"
+      ],
+      "ok": 0,
+      "why": "Stok cukup berarti barangnya ada. Tapi data SP2KP dan PIHPS tetap mencatat kenaikan harga cabai dan beras, dan Zulkifli Hasan sendiri mengakuinya."
+    },
+    "src": [
+      [
+        "detikFinance, 21 Des 2026",
+        "https://finance.detik.com/berita-ekonomi-bisnis/d-8808338/pemerintah-jamin-pangan-nataru-aman-akui-harga-cabai-beras-naik"
+      ],
+      [
+        "Kontan/Momsmoney, 22 Des 2026 (data PIHPS Bank Indonesia)",
+        "https://momsmoney.kontan.co.id/news/di-hari-ibu-ini-harga-harga-komoditas-pangan-malah-masih-tinggi-moms"
+      ]
+    ]
+  },
+  {
     "id": "d20261222-harga-bbm",
     "date": "2026-12-22",
     "by": "ai",
