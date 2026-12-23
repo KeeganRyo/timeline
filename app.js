@@ -2199,8 +2199,6 @@
     };
     const start = (kind, id) => {
       let steps = [], title = "", xp = 10, node = null;
-      // versi Inggris: hanya kurikulum inti (u40-u47) yang sudah diterjemahkan
-      if (window.TL_LANG === "en" && (kind === "lesson" || kind === "review") && !/^u4\d(l|-r)/.test(id)) toast("This lesson is still in Indonesian. English is on the way.");
       if (kind === "lesson") { node = nodes.find(n => n.id === id); title = node.title; steps = node.l.steps.map((s, i) => ({ ...s, key: stepKey(node.l, i), _src: s })); xp = L.done[id] ? 5 : 10; }
       if (kind === "review") { node = nodes.find(n => n.id === id); title = node.title; steps = shuffle([...shuffle(qsOf(node.u.lessons)).slice(0, 8), ...shuffle(whenOf(node.u)).slice(0, 2)]); xp = L.done[id] ? 5 : 20; }
       if (kind === "practice") {

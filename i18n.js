@@ -160,7 +160,7 @@
     ": tanpa cookie, tanpa nama atau email, dan tidak menghitung sama sekali kalau browsermu meminta tidak dilacak.": ": no cookies, no name or email, and nothing is counted at all if your browser asks not to be tracked.",
     "pelajaran selesai": "lessons done", "Semua": "All", "Sudah": "Done", "Kamu": "You", "Lihat di Timeline": "See it in the Timeline", "Contohnya di Timeline:": "Examples in the Timeline:",
     "Peta tujuh ide yang dipakai di seluruh app. Sekitar tiga menit.": "The seven-idea map used across the app. About three minutes.",
-    "Bab": "Chapter", "Setelah gambaran besarnya terbentuk: makroekonomi yang menyatukan semuanya, prinsip yang tak lekang waktu, mental models, mazhab pemikiran, dan dinasti bisnis.": "Once the big picture is in place: macroeconomics that ties it all together, timeless principles, mental models, schools of thought and business dynasties. Still in Indonesian for now.", "Tujuan:": "Goal:", "Atur ulang": "Reset",
+    "Bab": "Chapter", "Setelah gambaran besarnya terbentuk: makroekonomi yang menyatukan semuanya, prinsip yang tak lekang waktu, mental models, mazhab pemikiran, dan dinasti bisnis.": "Once the big picture is in place: macroeconomics that ties it all together, timeless principles, mental models, schools of thought and business dynasties.", "Tujuan:": "Goal:", "Atur ulang": "Reset",
     ", dan materi lanjutannya didahulukan setelah inti selesai.": ", and their deeper material comes first once the core is done.",
     ".000": ",000", "Ubah": "Edit", "Belum": "Not yet", "Kemarin": "Yesterday", "Hari ini": "Today",
     // label bahasa
@@ -192,7 +192,7 @@
     "Harga tinggi memanggil penjual: petani menanam lebih banyak, pedagang mendatangkan pasokan. Lalu harganya turun lagi.": "High prices call in sellers: farmers plant more and traders bring in supply. Then the price falls again.",
     "Harga dipatok": "Price capped", "HABIS": "SOLD OUT", "Rak toko": "Store shelf", "Antrean": "Queue", "Harga ditahan murah, barang malah hilang": "Price held down, goods disappear",
     "Harga ditahan di bawah pasar: pembeli menyerbu, rak kosong, antrean memanjang.": "Price held below the market: buyers rush in, shelves empty, queues grow.",
-    "Harga cabai naik": "Chili prices rise", "Petani": "Farmers", "untung": "gain", "Ibu & warung": "Home cooks & eateries", "dompet menipis": "wallets thin out",
+    "Harga cabai naik": "Chili prices rise", "Petani": "Farmers", "untung": "gain", "Ibu & warung": "Households", "dompet menipis": "wallets thin out",
     "Harga naik: ada yang untung, ada yang menanggung": "Prices rise: some gain, some pay", "Harga cabai naik: petani yang panennya selamat untung, ibu rumah tangga dan warung makan yang menanggung.": "Chili prices rise: farmers whose harvest survived gain, while home cooks and small eateries pay.",
     "Kamu": "You", "Penjual": "Seller", "Orang berikutnya": "The next person", "Uang berharga karena semua mau menerimanya": "Money has value because everyone accepts it",
     "Selembar kertas berpindah tangan karena semua yakin orang berikutnya mau menerimanya.": "A piece of paper changes hands because everyone trusts the next person will accept it.",
@@ -277,7 +277,7 @@
   });
   // Explore (halaman pembuka) dan Saved
   Object.assign(D, {
-    "Bahan untuk setelah tujuh ide inti, atau untuk yang penasaran. Setiap kartu menunjukkan ide yang paling berkaitan, jadi kamu tahu letaknya di peta besar.": "Material for after the seven core ideas, or for the curious. Each card shows the idea it's closest to, so you know where it sits on the big map. These sections are still in Indonesian; English is on the way.",
+    "Bahan untuk setelah tujuh ide inti, atau untuk yang penasaran. Setiap kartu menunjukkan ide yang paling berkaitan, jadi kamu tahu letaknya di peta besar.": "Material for after the seven core ideas, or for the curious. Each card shows the idea it's closest to, so you know where it sits on the big map.",
     "Jenis investasi dari emas sampai venture capital, plus kuis profil risiko.": "Types of investment from gold to venture capital, plus a risk-profile quiz.",
     "Aliran pemikiran ekonomi: apa yang mereka percayai dan di mana mereka berselisih.": "Schools of economic thought: what they believe and where they disagree.",
     "Pasar, sosialisme, dan campuran: cara negara-negara mengatur ekonominya.": "Markets, socialism and mixed economies: how countries organize their economies.",
@@ -388,6 +388,10 @@
     return null;
   };
   window.TL_T = s => T(s) || s;
+  // kamus tambahan dari file lain (learn.en.js: teks ilustrasi Go Deeper)
+  window.TL_ADD = o => { Object.assign(D, o); };
+  // terjemahan Go Deeper (~130 KB) hanya dimuat di versi Inggris, tepat sesudah file ini dan sebelum ideas.js memakainya
+  if (document.currentScript && document.readyState === "loading") document.write('<script src="learn.en.js' + (document.currentScript.src.match(/\?v=\d+/) || [""])[0] + '"><\/script>');
   const ATTR = ["aria-label", "title", "placeholder", "alt"];
   const doText = n => {
     const v = n.nodeValue, r = T(v);

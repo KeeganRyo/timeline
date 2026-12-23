@@ -386,6 +386,22 @@ window.LEARN_IDEAS_BUILD = {
   // versi Inggris (ideas.en.js): strukturnya sama, jadi cukup ditukar sebelum digabung
   if (window.TL_LANG === "en" && window.LEARN_IDEAS_EN) {
     var ID = window.LEARN_IDEAS;
+    // Go Deeper (learn*.js): terjemahan per jalur teks dari learn.en.js
+    const TR = window.LEARN_EN || {}, LS = {}, US = {};
+    for (const u of L.units || []) { US[u.id] = u; for (const l of u.lessons) LS[l.id] = l; }
+    // ilustrasinya dipilih dari teks Indonesia: kunci pilihannya dulu sebelum teksnya ditukar
+    if (window.SCENE) for (const l of Object.values(LS)) {
+      const ks = l.steps.map(s => s.anim ? null : (s.t === "card" ? window.SCENE.keyFor(s) : window.SCENE.keyForQ(s, l.steps)) || "none");
+      l.steps.forEach((s, k) => { if (ks[k]) s.anim = ks[k]; });
+    }
+    L.meta = L.meta || {};
+    for (const k in TR) {
+      const p = k.split("/"), root = p[0], id = p[1];
+      let o = root === "U" ? US[id] : root === "L" ? LS[id] : root === "M" ? (L.meta[id] = L.meta[id] || {}) : root === "S" && LS[id] ? LS[id].steps[+p[2]] : null;
+      const rest = p.slice(root === "S" ? 3 : 2);
+      for (let i = 0; o && i < rest.length - 1; i++) o = o[rest[i]];
+      if (o && typeof o === "object") o[rest[rest.length - 1]] = TR[k];
+    }
     window.IDEAS = window.IDEAS_EN; window.LEARN_IDEAS = window.LEARN_IDEAS_EN;
     // ilustrasi bergerak dipilih dari judul/teks kartu berbahasa Indonesia: salin pilihannya ke langkah versi Inggris
     const SC = window.SCENE;
