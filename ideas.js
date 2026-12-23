@@ -383,6 +383,18 @@ window.LEARN_IDEAS_BUILD = {
 // ---------------------------------------------------------------- gabungkan ke LEARN dan susun bab per ide
 (function () {
   const L = window.LEARN; if (!L) return;
+  // versi Inggris (ideas.en.js): strukturnya sama, jadi cukup ditukar sebelum digabung
+  if (window.TL_LANG === "en" && window.LEARN_IDEAS_EN) {
+    var ID = window.LEARN_IDEAS;
+    window.IDEAS = window.IDEAS_EN; window.LEARN_IDEAS = window.LEARN_IDEAS_EN;
+    // ilustrasi bergerak dipilih dari judul/teks kartu berbahasa Indonesia: salin pilihannya ke langkah versi Inggris
+    const SC = window.SCENE;
+    if (SC) window.LEARN_IDEAS.forEach((u, ui) => u.lessons.forEach((l, li) => {
+      const idl = (ID[ui] && ID[ui].lessons[li]) || null; if (!idl || idl.id !== l.id) return;
+      l.steps.forEach((s, k) => { const o = idl.steps[k]; if (!o || o.t !== s.t || s.anim) return; s.anim = (o.t === "card" ? SC.keyFor(o) : SC.keyForQ(o, idl.steps)) || "none"; });
+    }));
+    window.LEARN_IDEAS_WHY = window.LEARN_IDEAS_WHY_EN; window.LEARN_IDEAS_BUILD = window.LEARN_IDEAS_BUILD_EN;
+  }
   L.meta = L.meta || {};
   for (const u of window.LEARN_IDEAS) {
     for (const l of u.lessons) {

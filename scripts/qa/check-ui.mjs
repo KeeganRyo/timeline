@@ -98,7 +98,8 @@ function detect() {
 }
 
 const PANES = "beranda,ide,rencana,belajar,kamus,kuis,main,linimasa,rima,koleksi,peta,jelajah,investasi,mazhab,sistem,hitung,analisis,nabung,pinjam,pajak,buyout,kutipan,kutipan-hari-ini,guru,silsilah,rentang,simpan".split(",");
-const MODES = [{ w: 360, h: 780, theme: "dark" }, { w: 1280, h: 860, theme: "light" }].filter(m => !process.env.QA_WIDTH || m.w === +process.env.QA_WIDTH);
+// mode ketiga: versi Inggris (hanya Beranda, Learn, dan beberapa pelajaran inti), sekaligus memastikan tidak ada teks Indonesia yang tersisa di pelajaran
+const MODES = [{ w: 360, h: 780, theme: "dark" }, { w: 1280, h: 860, theme: "light" }, { w: 390, h: 844, theme: "light", lang: "en" }].filter(m => !process.env.QA_WIDTH || m.w === +process.env.QA_WIDTH);
 const problems = new Map(); // pesan -> tempat pertama
 const browser = await chromium.launch();
 
@@ -121,17 +122,20 @@ const browser = await chromium.launch();
 
 for (const m of MODES) {
   const ctx = await browser.newContext({ viewport: { width: m.w, height: m.h } });
-  await ctx.addInitScript(t => { try { localStorage.setItem("tl.theme", JSON.stringify(t)); localStorage.setItem("tl.sound", "false"); localStorage.setItem("tl.ob", JSON.stringify("done")); } catch {} }, m.theme);
+  await ctx.addInitScript(([t, lang]) => { try { localStorage.setItem("tl.theme", JSON.stringify(t)); localStorage.setItem("tl.sound", "false"); localStorage.setItem("tl.ob", JSON.stringify("done")); localStorage.setItem("tl.lang", JSON.stringify(lang)); } catch {} }, [m.theme, m.lang || "id"]);
   await ctx.route(/tile\.openstreetmap|cartocdn|youtube|wikimedia/, r => r.abort());
-  const p = await ctx.newPage(), tag = `${m.w}px ${m.theme}`;
+  const p = await ctx.newPage(), tag = `${m.w}px ${m.theme}${m.lang ? " " + m.lang : ""}`;
   let where = "";
   const add = (msg, at = where) => { const k = `${tag} · ${msg}`; if (!problems.has(k)) problems.set(k, at); };
   p.on("pageerror", e => add(`error JS: ${e.message}`));
   p.on("console", x => { if (x.type() === "error" && !/Failed to load resource|ERR_|net::/i.test(x.text())) add(`console error: ${x.text().slice(0, 160)}`); });
-  const check = async at => { where = at; for (const msg of await p.evaluate(detect)) add(msg, at); };
+  const check = async at => {
+    where = at; for (const msg of await p.evaluate(detect)) add(msg, at);
+    if (m.lang === "en") { const left = await p.evaluate(() => { const ov = document.getElementById("lesson"); const t = ov && !ov.hidden ? ov.innerText : ""; const hit = t.match(/[^.\n]*\b(yang|dengan|untuk|tidak|adalah|sudah|belum|kalimat|pelajaran)\b[^.\n]*/i); return hit ? hit[0].trim().slice(0, 90) : ""; }); if (left) add(`teks Indonesia di versi Inggris: "${left}"`, at); }
+  };
   const fresh = async hash => { await p.goto("about:blank"); await p.goto(`${BASE}#${hash}`); await p.waitForTimeout(700); };
 
-  if (process.env.QA_ONLY !== "lessons") {
+  if (process.env.QA_ONLY !== "lessons" && !m.lang) {
   await fresh("beranda");
   // bar tab: tombol harus mengisi seluruh lebar bar (jumlah kolom ikut jumlah tab), dan setiap halaman punya judul yang sama dengan label menunya
   const bar = await p.evaluate(() => {
@@ -240,9 +244,11 @@ for (const m of MODES) {
 
   }
   // pelajaran: mainkan beberapa pelajaran pertama dan satu dari bab terakhir, termasuk satu jawaban salah
+  if (m.lang) { await fresh("beranda"); await check("beranda (en)"); }
   await fresh("belajar");
+  if (m.lang) await check("belajar (en)");
   // QA_LESSONS=all memainkan SEMUA pelajaran (lama), QA_LESSONS=u20l1,u12l1 hanya pelajaran itu; bawaan hanya beberapa contoh plus pelajaran yang punya kartu vs dan soal pasangkan.
-  const nodes = await p.evaluate(all => { const n = window.__learn.nodes; if (all === "all") return n.map(x => [x.kind, x.id]); if (all) return n.filter(x => all.split(",").includes(x.id)).map(x => [x.kind, x.id]); const pick = [...n.slice(0, 3), n[n.length - 2]]; for (const want of ["u43l1", "u40l1"]) { const x = n.find(y => y.id === want); if (x) pick.push(x); } return [...new Set(pick.filter(Boolean))].map(x => [x.kind, x.id]); }, process.env.QA_LESSONS || "");
+  const nodes = await p.evaluate(all => { const n = window.__learn.nodes; if (all === "all") return n.map(x => [x.kind, x.id]); if (all) return n.filter(x => all.split(",").includes(x.id)).map(x => [x.kind, x.id]); const pick = [...n.slice(0, 3), n[n.length - 2]]; for (const want of ["u43l1", "u40l1"]) { const x = n.find(y => y.id === want); if (x) pick.push(x); } return [...new Set(pick.filter(Boolean))].map(x => [x.kind, x.id]); }, process.env.QA_LESSONS || (m.lang ? "u40l1,u41l3,u42l2,u44l1,u46l3" : ""));
   for (const [kind, id] of nodes) {
     await p.evaluate(([k, i]) => window.__learn.start(k, i), [kind, id]); await p.waitForTimeout(100);
     let wrong = true;
@@ -269,4 +275,4 @@ if (problems.size) {
   for (const [k, at] of problems) console.error(`  ${k}\n      di ${at}`);
   process.exit(1);
 }
-console.log(`Semua cek tampilan lulus (${PANES.length} halaman, game, overlay, tutor, pelajaran; 360px gelap dan 1280px terang).`);
+console.log(`Semua cek tampilan lulus (${PANES.length} halaman, game, overlay, tutor, pelajaran; 360px gelap, 1280px terang, dan versi Inggris).`);

@@ -3387,3 +3387,8 @@ html,body{background:var(--canvas)}
 @media (max-width:380px){.le-w{padding:8px 11px;font-size:15.5px}}
 .le-bline .le-bhead{display:inline-flex;align-items:center;min-height:44px;padding:0 4px 0 0;font:600 18px/1.25 var(--sans,inherit);color:var(--ink)}
 .le-say + .le-hint{margin-top:6px}
+/* saklar bahasa: kode bahasa yang sedang dipakai (ID/EN) */
+.tbact .tblang span{font-weight:700;font-size:13px;line-height:1;letter-spacing:.06em;color:var(--ink)}
+/* label jujur untuk bagian yang belum diterjemahkan (versi Inggris) */
+.enbeta{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--acc-soft,#ebe5ff);color:var(--ink);font-size:14px;line-height:1.45}
+.enbeta .linkbtn{margin-left:4px;white-space:nowrap}

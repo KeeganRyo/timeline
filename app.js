@@ -52,6 +52,8 @@
   // asal-usul nama (names.js): kotak "Kenapa namanya begitu?"
   const NM = window.NAMES || {};
   const nameBox = (keys, cls = "") => {
+    // asal nama masih berbahasa Indonesia: disembunyikan di versi Inggris
+    if (window.TL_LANG === "en") return "";
     const ks = [...new Set(keys)].filter(k => NM[k]); if (!ks.length) return "";
     return `<div class="nmbox ${cls}"><p class="nmh">${IC("book-marked")}<b>${ks.length === 1 ? `Kenapa namanya ${esc(ks[0])}?` : "Kenapa namanya begitu?"}</b></p>${ks.map(k => `<p>${ks.length > 1 ? `<b>${esc(k)}.</b> ` : ""}${esc(NM[k])}</p>`).join("")}</div>`;
   };
@@ -64,7 +66,8 @@
   // teks biasa -> HTML, dengan istilah pertama (per kartu) bisa diketuk untuk melihat artinya
   const gloss = (str, used = new Set()) => {
     if (!str) return "";
-    if (!aliasRe) return esc(str);
+    // glosarium berbahasa Indonesia: tidak dipakai di versi Inggris
+    if (!aliasRe || window.TL_LANG === "en") return esc(str);
     let out = "", last = 0;
     for (const m of str.matchAll(aliasRe)) {
       const gi = aliasMap.get(m[0].toLowerCase());
@@ -105,7 +108,7 @@
     if (a.m && b.m && (b.m < a.m || (b.m === a.m && b.d && a.d && b.d < a.d))) n -= 1;
     return n;
   };
-  const yr = y => (y < 0 ? `${-y} SM` : `${y}`);
+  const yr = y => (y < 0 ? `${-y} ${window.TL_LANG === "en" ? "BC" : "SM"}` : `${y}`);
   const fmt = p => (p.d ? `${p.d} ${BULAN[p.m - 1]} ` : p.m ? `${BULAN[p.m - 1]} ` : "") + yr(p.y);
   const fmtWhen = it => {
     if (it.end) {
@@ -1362,7 +1365,8 @@
           "tl.stars": Array.isArray, "tl.notes": isObj, "tl.learn": isObj, "tl.calc": isObj,
           "tl.best": v => typeof v === "number", "tl.personal": v => typeof v === "boolean", "tl.asc": v => typeof v === "boolean",
           "tl.era": v => typeof v === "string" && v.length < 40, "tl.ind": v => typeof v === "string" && v.length < 40,
-          "tl.theme": v => v === "light" || v === "dark"
+          "tl.theme": v => v === "light" || v === "dark",
+          "tl.lang": v => v === "en" || v === "id"
         };
         const keys = Object.keys(j.data).filter(k => {
           if (!Object.prototype.hasOwnProperty.call(ok, k) || typeof j.data[k] !== "string" || j.data[k].length > 500000) return false;
@@ -1708,8 +1712,8 @@
       const day = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`, url = location.origin + location.pathname;
       const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wizi//Pengingat//ID", "BEGIN:VEVENT",
         `UID:wizi-${day}-${h}${m}@wizi`, `DTSTAMP:${day}T000000Z`, `DTSTART:${day}T${h}${m}00`, "DURATION:PT5M", "RRULE:FREQ=DAILY",
-        "SUMMARY:Wizi · satu pelajaran, 3 menit", `DESCRIPTION:Jaga streak-mu. Small steps\\, big wizard. ${url}`, `URL:${url}`,
-        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Waktunya Wizi", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+        window.TL_LANG === "en" ? "SUMMARY:Wizi · one lesson, 3 minutes" : "SUMMARY:Wizi · satu pelajaran, 3 menit", `DESCRIPTION:${window.TL_LANG === "en" ? "Keep your streak" : "Jaga streak-mu"}. Small steps\\, big wizard. ${url}`, `URL:${url}`,
+        "BEGIN:VALARM", "ACTION:DISPLAY", window.TL_LANG === "en" ? "DESCRIPTION:Time for Wizi" : "DESCRIPTION:Waktunya Wizi", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "pengingat-wizi.ics";
       document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
@@ -1728,12 +1732,12 @@
         g.drawImage(img, W / 2 - 230, 190, 460, 460);
         g.textAlign = "center"; g.fillStyle = "#1d1530";
         g.font = `800 220px ${font}`; g.fillText(String(big), W / 2, 900);
-        g.font = `600 56px ${font}`; g.fillStyle = "#5b3fd1"; g.fillText(unit, W / 2, 985);
+        g.font = `600 56px ${font}`; g.fillStyle = "#5b3fd1"; g.fillText((window.TL_T || (x => x))(unit), W / 2, 985);
         g.font = `700 50px ${font}`; g.fillStyle = "#1d1530"; g.fillText(line || rand(WZ_SPELLS), W / 2, 1120);
-        g.font = `500 36px ${font}`; g.fillStyle = "rgba(29,21,48,.55)"; g.fillText("Wizi · ekonomi tanpa pusing", W / 2, 1250);
+        g.font = `500 36px ${font}`; g.fillStyle = "rgba(29,21,48,.55)"; g.fillText(window.TL_LANG === "en" ? "Wizi · economics without the headache" : "Wizi · ekonomi tanpa pusing", W / 2, 1250);
         const blob = await new Promise(r => c.toBlob(r, "image/png"));
         const file = new File([blob], "wizi.png", { type: "image/png" });
-        const text = `${big} ${unit} di Wizi. ${location.origin + location.pathname}`;
+        const text = window.TL_LANG === "en" ? `${big} ${(window.TL_T || (x => x))(unit)} on Wizi. ${location.origin + location.pathname}` : `${big} ${unit} di Wizi. ${location.origin + location.pathname}`;
         if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "wizi.png";
         document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
@@ -1834,7 +1838,7 @@
     }
     addEventListener("tl:pane", e => { if (e.detail === "top" || e.detail === "rencana") { renderPlan(); renderStreak(); renderIdeas(); } });
     // ---- widget streak: hitungan hari beruntun, 7 hari terakhir, dan streak freeze
-    const HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    const HARI = window.TL_LANG === "en" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
     // suasana hati Wizlet: ekspresi + satu kalimat pendek, mengikuti progres dan jam (pagi menyapa, malam mendesak)
     function wzMood() {
       const h = new Date().getHours(), n = streakNow(), done = (L.days[dayKey()] || 0) > 0;
@@ -1860,7 +1864,7 @@
       const [face, say] = wzMood();
       el.className = `swidget${doneToday ? " lit" : ""}`;
       el.innerHTML = `<div class="sw-main">
-          <p class="sw-n">${GIC("flame")}<b>${n}</b><span>hari</span></p>
+          <p class="sw-n">${GIC("flame")}<b>${n}</b><span>${window.TL_LANG === "en" ? (n === 1 ? "day" : "days") : "hari"}</span></p>
           <p class="sw-say">${esc(say)}</p>
           <p class="sw-msg">${esc(msg)}</p>
           <ol class="sw-week" aria-label="7 hari terakhir">${week.map((w, i) => {
@@ -2028,6 +2032,7 @@
     const findName = (title, text, seen) =>
       (NMK.find(n => !seen.has(n.term) && n.re.test(title)) || NMK.find(n => !n.basic && !seen.has(n.term) && n.re.test(text)) || {}).term || null;
     const lessonTerms = l => {
+      if (window.TL_LANG === "en") return []; // kata kunci menunjuk ke glosarium berbahasa Indonesia
       const seen = new Set();
       for (const s of l.steps) if (s.t === "card") { for (let k = 0; k < 2; k++) { const t = findName(s.title, cardText(s), seen); if (t) seen.add(t); } }
       return [...seen].slice(0, 6).map(t => GL.findIndex(g => g.term === t)).filter(i => i >= 0);
@@ -2067,7 +2072,7 @@
         </div>`}
         <div class="le-box le-tutor">
           <div class="le-boxh">${IC(L.prof ? GOALS[L.prof.goal][1] : "compass")}<b>Your Tutor</b></div>
-          <p>${L.prof ? `Tujuan: <b>${esc(GOALS[L.prof.goal][0])}</b> · ${esc(LEVELS[L.prof.level] || "")} · ${L.prof.mins} menit sehari. Tujuh ide dipelajari berurutan karena saling menyambung. Dua yang paling penting untuk tujuanmu ditandai <b>Fokus</b>, dan materi lanjutannya didahulukan setelah inti selesai.` : "Atur tujuan belajarmu supaya ide yang paling penting untukmu ditandai dan target harian disesuaikan."}</p>
+          <p>${L.prof && window.TL_LANG === "en" ? `Goal: <b>${esc(TL_T(GOALS[L.prof.goal][0]))}</b> · ${esc(TL_T(LEVELS[L.prof.level] || ""))} · ${L.prof.mins} min a day. The seven ideas are learned in order because each builds on the last. The two that matter most for your goal are marked <b>Focus</b>, and their deeper material comes first once the core is done.` : L.prof ? `Tujuan: <b>${esc(GOALS[L.prof.goal][0])}</b> · ${esc(LEVELS[L.prof.level] || "")} · ${L.prof.mins} menit sehari. Tujuh ide dipelajari berurutan karena saling menyambung. Dua yang paling penting untuk tujuanmu ditandai <b>Fokus</b>, dan materi lanjutannya didahulukan setelah inti selesai.` : "Atur tujuan belajarmu supaya ide yang paling penting untukmu ditandai dan target harian disesuaikan."}</p>
           <a class="pill light sm" href="#rencana"${L.prof ? "" : ' data-le="ob"'}>${IC("sliders-horizontal")}${L.prof ? "Lihat rencana hari ini" : "Atur tutor"}</a>
         </div>
 `;
@@ -2121,7 +2126,7 @@
         return `<section class="le-ch${c.idea ? ` idea ia${c.idea}` : ""}" id="bab-${c.id}" aria-labelledby="lch-${c.id}">
           <header class="le-chead">
             <p class="le-chno">${IC(c.icon)}${kicker} · ${d}/${t} pelajaran${L.prof && nx && nx.ch === ci ? `<span class="le-rec">${IC("compass")}Berikutnya untukmu</span>` : isFocus(c.id) ? `<span class="le-rec foc">${IC("target")}Fokus tujuanmu</span>` : ""}</p>
-            <h3 class="le-cht" id="lch-${c.id}" tabindex="-1">${esc(c.title)}${idea ? ` <span class="le-chid">${esc(idea.name)}</span>` : ""}</h3>
+            <h3 class="le-cht" id="lch-${c.id}" tabindex="-1">${esc(c.title)}${idea && !(window.TL_LANG === "en") ? ` <span class="le-chid">${esc(idea.name)}</span>` : ""}</h3>
             ${c.desc ? `<p class="le-chd">${esc(c.desc)}</p>` : ""}
             ${idea ? `<p class="le-chq">${IC("circle-help")}<span>${esc(idea.ask)}</span></p>` : ""}
             <span class="le-chbar" aria-hidden="true"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></span>
@@ -2153,7 +2158,7 @@
         const isNx = nx && nx.ch === ci && dn < ls.length;
         return `<li class="idec ia${d.n}${dn === ls.length && ls.length ? " done" : dn ? " part" : ""}${isNx ? " nx" : ""}"><a href="#bab-${d.id}" data-idea="${d.id}">
           <span class="idetop"><span class="ideic">${IC(d.icon)}</span><span class="iden">${isFocus(d.id) ? `<i class="le-foc">Fokus</i>` : ""}Idea ${d.n}</span></span>
-          <b>${esc(d.title)}</b><em>${esc(d.name)}</em>
+          <b>${esc(d.title)}</b>${window.TL_LANG === "en" ? "" : `<em>${esc(d.name)}</em>`}
           <p>${esc(d.line)}</p>
           <span class="ideq">${IC("circle-help")}${esc(d.ask)}</span>
           <span class="idep"><span class="idedots" aria-hidden="true">${ls.map(n => `<i${L.done[n.id] ? ' class="on"' : ""}></i>`).join("")}</span><small>${dn === ls.length && ls.length ? "Inti selesai" : isNx ? "Berikutnya" : `${dn}/${ls.length}`}</small></span>
@@ -2194,6 +2199,8 @@
     };
     const start = (kind, id) => {
       let steps = [], title = "", xp = 10, node = null;
+      // versi Inggris: hanya kurikulum inti (u40-u47) yang sudah diterjemahkan
+      if (window.TL_LANG === "en" && (kind === "lesson" || kind === "review") && !/^u4\d(l|-r)/.test(id)) toast("This lesson is still in Indonesian. English is on the way.");
       if (kind === "lesson") { node = nodes.find(n => n.id === id); title = node.title; steps = node.l.steps.map((s, i) => ({ ...s, key: stepKey(node.l, i), _src: s })); xp = L.done[id] ? 5 : 10; }
       if (kind === "review") { node = nodes.find(n => n.id === id); title = node.title; steps = shuffle([...shuffle(qsOf(node.u.lessons)).slice(0, 8), ...shuffle(whenOf(node.u)).slice(0, 2)]); xp = L.done[id] ? 5 : 20; }
       if (kind === "practice") {
@@ -2277,7 +2284,8 @@
     // Soal Urutkan: kejadian yang belum dibahas di kartu pelajarannya (tahun dan namanya tidak disebut) diberi perkiraan zaman,
     // supaya pemula tidak dipaksa menebak hal yang belum pernah diajarkan.
     const ORD_STOP = new Set("pertama setelah sampai dengan untuk dalam menjadi tahun negara dunia besar".split(" "));
-    const eraOf = y => y < 0 ? "sebelum Masehi" : y < 1800 ? `abad ke-${Math.floor((y - 1) / 100) + 1}` : `${Math.floor(y / 10) * 10}-an`;
+    const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+    const eraOf = y => window.TL_LANG === "en" ? (y < 0 ? "BC" : y < 1800 ? `${ord(Math.floor((y - 1) / 100) + 1)} century` : `${Math.floor(y / 10) * 10}s`) : y < 0 ? "sebelum Masehi" : y < 1800 ? `abad ke-${Math.floor((y - 1) / 100) + 1}` : `${Math.floor(y / 10) * 10}-an`;
     const eraHints = (src, its) => {
       const l = lessonOf(src); if (!l) return its;
       const txt = l.steps.filter(x => x.t === "card").map(x => JSON.stringify({ ...x, see: undefined })).join(" ").toLowerCase();
@@ -2287,7 +2295,7 @@
       const out = its.map(it => known(it) ? it : { ...it, hint: eraOf(it.date.y) });
       // dua petunjuk yang sama tidak membantu mengurutkan: pakai tahunnya
       const dup = new Set(out.filter(it => it.hint && out.some(o => o !== it && o.hint === it.hint)));
-      for (const it of dup) it.hint = `tahun ${yr(it.date.y)}`;
+      for (const it of dup) it.hint = `${window.TL_LANG === "en" ? "year" : "tahun"} ${yr(it.date.y)}`;
       return out;
     };
     const lessonOf = src => { for (const n of nodes) if (n.l && n.l.steps.includes(src)) return n.l; return null; };

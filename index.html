@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=119">
+<link rel="stylesheet" href="styles.css?v=120">
 </head>
 <body>
 
@@ -50,6 +50,7 @@
       <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di Timeline" title="Cari"><i data-ic="search"></i></button>
       <a class="ibtn" id="tbsaved" href="#simpan" aria-label="Saved" title="Saved"><i data-ic="bookmark"></i></a>
       <button class="ibtn tbsound" id="tbsound" type="button" data-sfx="none" aria-pressed="true" aria-label="Matikan efek suara" title="Suara aktif"><i data-ic="volume-2" class="i-von"></i><i data-ic="volume-x" class="i-voff"></i></button>
+      <button class="ibtn tblang" id="tblang" type="button" data-setlang="en" aria-label="Bahasa: Indonesia. Switch to English" title="English"><span>ID</span></button>
       <button class="ibtn tbtheme" id="tbtheme" type="button" aria-label="Ganti ke mode gelap" title="Mode gelap"><i data-ic="moon" class="i-moon"></i><i data-ic="sun" class="i-sun"></i></button>
       <button class="pill flame" id="tbstory" type="button"><i data-ic="play"></i>Story Mode</button>
     </div>
@@ -487,43 +488,45 @@
     <details class="fabout">
       <summary><span class="logo sm"><img src="icons/logo.svg" alt="" width="32" height="32"></span><span><b>Wizi</b><small>Tentang, sumber, dan kredit</small></span><i data-ic="chevron-down" class="fchev"></i></summary>
       <div class="fbody">
-        <p>Maskotnya bernama Wizlet, penyihir kecil (<i lang="en">-let</i> berarti versi kecil, seperti <i lang="en">piglet</i>). Nama Wizi dari kata <i lang="en">whiz</i>, sebutan untuk orang yang jago: belajar ekonomi sampai paham gambaran besarnya, tanpa pusing. Fitur History Rhymes diambil dari ungkapan <i lang="en">history doesn't repeat itself, but it often rhymes</i>: kejadiannya tidak pernah sama persis, tapi polanya kembali. Sebelumnya app ini bernama Random Timeline, lalu Rhyme. Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek; filter "Cek fakta" menampilkan mana yang sudah dan belum. Peta: &copy; OpenStreetMap, CARTO; Leaflet.</p>
-        <p>Untuk menambah atau mengoreksi kejadian, ubah <code>data.js</code>. Foto dari Wikimedia Commons dan kiriman pemilik situs (folder <code>images/own</code>); tokoh tanpa foto ditampilkan dengan inisial.</p>
+        <p data-en="The mascot is Wizlet, a little wizard (<i>-let</i> means a small version, as in <i>piglet</i>). The name Wizi comes from <i>whiz</i>, someone who's really good at something: learn economics until you get the big picture, without the headache. History Rhymes takes its name from the saying <i>history doesn't repeat itself, but it often rhymes</i>: events are never exactly the same, but the patterns come back. The app was previously called Random Timeline, then Rhyme. Original source: the Notion notes <em>Random Timeline</em>. Events tagged <span class=&quot;tag draft&quot;>draft</span> contain facts written by Claude that haven't been checked yet. Map: &copy; OpenStreetMap, CARTO; Leaflet.">Maskotnya bernama Wizlet, penyihir kecil (<i lang="en">-let</i> berarti versi kecil, seperti <i lang="en">piglet</i>). Nama Wizi dari kata <i lang="en">whiz</i>, sebutan untuk orang yang jago: belajar ekonomi sampai paham gambaran besarnya, tanpa pusing. Fitur History Rhymes diambil dari ungkapan <i lang="en">history doesn't repeat itself, but it often rhymes</i>: kejadiannya tidak pernah sama persis, tapi polanya kembali. Sebelumnya app ini bernama Random Timeline, lalu Rhyme. Sumber awal: catatan Notion <em>Random Timeline</em>. Kejadian berlabel <span class="tag draft">draf</span> berisi fakta yang ditulis Claude dan belum dicek; filter "Cek fakta" menampilkan mana yang sudah dan belum. Peta: &copy; OpenStreetMap, CARTO; Leaflet.</p>
+        <p data-en="To add or correct an event, edit <code>data.js</code>. Photos come from Wikimedia Commons and the site owner (the <code>images/own</code> folder); people without a photo are shown with their initials.">Untuk menambah atau mengoreksi kejadian, ubah <code>data.js</code>. Foto dari Wikimedia Commons dan kiriman pemilik situs (folder <code>images/own</code>); tokoh tanpa foto ditampilkan dengan inisial.</p>
         <p id="statp" hidden>Privasi: progres belajarmu hanya tersimpan di perangkat ini. Wizi menghitung kunjungan secara anonim dengan <a href="https://www.goatcounter.com" target="_blank" rel="noopener noreferrer">GoatCounter</a>: tanpa cookie, tanpa nama atau email, dan tidak menghitung sama sekali kalau browsermu meminta tidak dilacak. <button type="button" class="linkbtn" id="statopt"></button></p>
-        <p>Ikon: <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a> (lisensi ISC). Font: Plus Jakarta Sans dan Inter.</p>
+        <p data-en="Icons: <a href=&quot;https://lucide.dev&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Lucide</a> (ISC license). Fonts: Plus Jakarta Sans and Inter.">Ikon: <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a> (lisensi ISC). Font: Plus Jakarta Sans dan Inter.</p>
         <details class="credits"><summary>Kredit foto</summary><ul id="credits"></ul></details>
       </div>
     </details>
   </div>
 </footer>
 
-<script src="icons.js?v=119"></script>
-<script src="anim.js?v=119"></script>
-<script src="sound.js?v=119"></script>
-<script src="data.js?v=119"></script>
-<script src="learn.js?v=119"></script>
-<script src="learn2.js?v=119"></script>
-<script src="learn3.js?v=119"></script>
-<script src="ideas.js?v=119"></script>
-<script src="explain.js?v=119"></script>
-<script src="names.js?v=119"></script>
-<script src="quotes.js?v=119"></script>
-<script src="images/manifest.js?v=119"></script>
+<script src="i18n.js?v=120"></script>
+<script src="icons.js?v=120"></script>
+<script src="anim.js?v=120"></script>
+<script src="sound.js?v=120"></script>
+<script src="data.js?v=120"></script>
+<script src="learn.js?v=120"></script>
+<script src="learn2.js?v=120"></script>
+<script src="learn3.js?v=120"></script>
+<script src="ideas.en.js?v=120"></script>
+<script src="ideas.js?v=120"></script>
+<script src="explain.js?v=120"></script>
+<script src="names.js?v=120"></script>
+<script src="quotes.js?v=120"></script>
+<script src="images/manifest.js?v=120"></script>
 <script src="images/own/index.js"></script>
-<script src="notion-data.js?v=119"></script>
-<script src="series.js?v=119"></script>
-<script src="rhymes.js?v=119"></script>
-<script src="app.js?v=119"></script>
-<script src="daily.js?v=119"></script>
-<script src="games.js?v=119"></script>
-<script src="charts.js?v=119"></script>
-<script src="schools.js?v=119"></script>
-<script src="markets.js?v=119"></script>
-<script src="systems.js?v=119"></script>
-<script src="buyout.js?v=119"></script>
-<script src="savings.js?v=119"></script>
-<script src="loans.js?v=119"></script>
-<script src="tax.js?v=119"></script>
-<script src="sw-register.js?v=119"></script>
+<script src="notion-data.js?v=120"></script>
+<script src="series.js?v=120"></script>
+<script src="rhymes.js?v=120"></script>
+<script src="app.js?v=120"></script>
+<script src="daily.js?v=120"></script>
+<script src="games.js?v=120"></script>
+<script src="charts.js?v=120"></script>
+<script src="schools.js?v=120"></script>
+<script src="markets.js?v=120"></script>
+<script src="systems.js?v=120"></script>
+<script src="buyout.js?v=120"></script>
+<script src="savings.js?v=120"></script>
+<script src="loans.js?v=120"></script>
+<script src="tax.js?v=120"></script>
+<script src="sw-register.js?v=120"></script>
 </body>
 </html>
