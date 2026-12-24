@@ -3097,7 +3097,7 @@ html,body{background:var(--canvas)}
 .hgreet .wz-hero{border-radius:50%;background:radial-gradient(circle at 50% 58%,rgba(255,255,255,.2) 0 58%,rgba(255,255,255,0) 60%)}
 
 /* ==== Tema minimalis: latar bersih, kartu utama pastel dengan tinta gelap, tombol utama hitam (putih di mode gelap) ==== */
-:root[data-theme]{--hk:29,21,48;--hsurf:#ffffff;--hero:#ebe5ff;--hink:#1d1530;--hacc:#5b3fd1;--btn:#17141f;--btn-ink:#ffffff}
+:root[data-theme]{--hk:29,21,48;--hsurf:#ffffff;--hero:#ebe5ff;--hink:#1d1530;--hacc:#5b3fd1;--btn:#5b3fd1;--btn-ink:#ffffff}
 :root[data-theme=dark]{--hero:#d8cdfb;--btn:#f3f1f8;--btn-ink:#14121b}
 /* teks dan panel di dalam kartu pastel (dibuat otomatis dari aturan lama yang berwarna putih) */
 :root[data-theme] .hcard{color:var(--hink)!important}
@@ -3143,7 +3143,7 @@ html,body{background:var(--canvas)}
 :root[data-theme] .pill.flame:active,:root[data-theme] .btn.dark:active{box-shadow:0 1px 0 rgba(0,0,0,.22)!important}
 :root[data-theme] .pill.dark:hover,:root[data-theme] .pill.flame:hover{background:color-mix(in srgb,var(--btn) 86%,#8a8698)!important}
 :root[data-theme] :is(.tab[aria-selected=true],.chip[aria-pressed=true],.fxtoggle .tab[aria-pressed=true],.cform .chip[aria-pressed=true],#ftoggle[aria-expanded=true]){background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
-/* di atas kartu pastel tombol selalu hitam, di kedua tema */
+/* di atas kartu pastel tombol utama tetap memakai warna --btn */
 :root[data-theme] :is(.swidget,.hcard,.rhead,.qhero) :is(.pill.flame,.pill.dark,.btn.dark){background:var(--btn)!important;color:var(--btn-ink)!important}
 :root[data-theme] .swidget .sw-rem .chip{background:var(--hsurf)!important;color:var(--hink)!important}
 /* kartu berikutnya di hero: putih bersih di atas pastel */
@@ -3389,3 +3389,12 @@ html,body{background:var(--canvas)}
 /* Quiz: jawaban benar dan salah punya latar warna, sama seperti di pelajaran */
 :root[data-theme] .qopt.right{background-color:var(--okbg);color:var(--okink)}
 :root[data-theme] .qopt.wrong{background-color:var(--badbg);color:var(--badink)}
+/* Mode terang: tombol utama ungu tua, bayangan bawahnya ikut ungu (bukan hitam) */
+:root[data-theme=light] :is(.pill.flame,.pill.dark,.btn.dark){box-shadow:0 3px 0 #452ca8!important}
+:root[data-theme=light] :is(.pill.flame,.pill.dark,.btn.dark):active{box-shadow:0 1px 0 #452ca8!important}
+:root[data-theme=light] :is(.pill.flame,.pill.dark,.btn.dark):hover{background:#6a4fdc!important}
+:root[data-theme] .pnum,:root[data-theme] .pstep[open] .pnum,:root[data-theme] .pstep:hover .pnum{background:var(--btn);color:var(--btn-ink)}
+/* Tombol utama yang belum aktif: abu-abu datar tanpa bayangan, supaya jelas belum bisa ditekan */
+:root[data-theme] :is(.pill,.btn):is(.flame,.dark):disabled,:root[data-theme] :is(.pill,.btn):is(.flame,.dark):disabled:hover{background:var(--line)!important;color:var(--muted)!important;box-shadow:none!important;opacity:1;cursor:not-allowed}
+/* Tombol onboarding menempel sampai tepi bawah layar, tidak ada kartu yang mengintip di bawahnya */
+.ob-opts.gopts+.ob-act{bottom:calc(-1 * max(3vh,12px));padding-bottom:max(3vh,12px,env(safe-area-inset-bottom))}
