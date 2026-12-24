@@ -196,7 +196,7 @@ window.LEARN = {
           ]
         },
         {
-          id: "u4l3", title: "Krisis 1998", icon: "trending-down",
+          id: "u4l3", title: "Saat rupiah ambruk", icon: "trending-down",
           steps: [
             { t: "card", title: "Utang dolar, pendapatan rupiah", art: "circle-dollar-sign", text: ["Sebelum 1997, banyak perusahaan meminjam dolar karena bunganya murah, padahal pendapatan mereka dalam rupiah."], calc: { h: "Kurs rupiah per dolar", rows: [["Sebelum Juli 1997", "≈ Rp2.400"], ["Juni 1998", "> Rp16.000", "down bad"]], note: "Utang 1 juta dolar yang tadinya setara Rp2,4 miliar menjadi lebih dari Rp16 miliar." }, post: ["Krisisnya mulai di Thailand pada Juli 1997 lalu menular."], see: "Rupiah dilepas mengambang" },
             { t: "pick", q: "Utang 1 juta dolar. Kurs naik dari Rp2.400 ke Rp16.000. Utang itu dalam rupiah jadi...", opts: ["Rp16 miliar", "Rp2,4 miliar", "Rp1 miliar"], why: "Utang dolarnya tetap, tapi dalam rupiah membengkak hampir tujuh kali lipat." },

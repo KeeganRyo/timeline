@@ -515,7 +515,7 @@ window.LEARN2.push({
         { t: "tf", q: "Negara yang penduduknya rata-rata kaya (pendapatan per orangnya tinggi) pasti punya rasio Gini rendah.", a: false, why: "Amerika kaya tapi cukup timpang. Kemakmuran rata-rata dan pemerataan adalah dua hal berbeda." },
         { t: "blank", q: "Ukuran ketimpangan dari 0 sampai 1 disebut rasio ___.", opts: ["Gini", "P/E", "utang"], why: "Dinamai dari ahli statistik Italia, Corrado Gini." }
       ] },
-    { id: "u27l2", title: "Kenapa ada negara kaya", icon: "earth",
+    { id: "u27l2", title: "Negara yang melesat dan yang tertinggal", icon: "earth",
       goal: "Menjelaskan faktor yang membuat negara tumbuh kaya.",
       recap: ["Institusi yang menjamin hak milik dan hukum yang adil mendorong orang berinvestasi.", "Pendidikan, kesehatan, dan infrastruktur menaikkan produktivitas.", "Korea Selatan dan Singapura melompat dalam satu generasi lewat ekspor, industri, dan pendidikan."],
       steps: [

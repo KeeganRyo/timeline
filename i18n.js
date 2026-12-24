@@ -54,7 +54,7 @@
     "Matikan efek suara": "Turn off sound effects", "Nyalakan efek suara": "Turn on sound effects", "Suara aktif": "Sound on", "Suara mati": "Sound off",
     "Efek suara aktif": "Sound effects on", "Efek suara mati": "Sound effects off",
     "Ganti ke mode gelap": "Switch to dark mode", "Ganti ke mode terang": "Switch to light mode", "Mode gelap": "Dark mode", "Mode terang": "Light mode",
-    "Berita terbaru, dibedah pelan.": "The latest news, unpacked slowly.", "Materi lanjutan setelah tujuh ide inti.": "Deeper material after the seven core ideas.",
+    "Berita terbaru, dibedah pelan.": "The latest news, unpacked slowly.", "Peta investasi, mazhab, dan sistem ekonomi.": "A map of investments, schools of thought and economic systems.",
     "Coba angkanya sendiri.": "Try the numbers yourself.", "Orang-orang di balik kejadian.": "The people behind the events.",
     // beranda
     "Wizlet, penyihir kecil Wizi": "Wizlet, Wizi's little wizard", "Halo, aku Wizlet!": "Hi, I'm Wizlet!",
@@ -64,13 +64,13 @@
     "Halo lagi! Lanjut satu pelajaran, yuk.": "Hi again! Let's do one more lesson.",
     "Wizard in progress. Lanjut, yuk!": "Wizard in progress. Let's keep going!",
     "Satu pelajaran lagi, satu langkah lebih dekat.": "One more lesson, one step closer.",
-    "Tujuh ide, masing-masing tiga pelajaran singkat.": "Seven ideas, three short lessons each.",
+    "Pilih topik yang kamu mau, lalu langsung masuk pelajaran pertama.": "Pick the topic you want and jump straight into the first lesson.",
     "Mulai": "Start", "Lanjut": "Continue", "Ulangi": "Redo", "Berikutnya": "Up next", "Mulai dari sini": "Start here",
     "Campuran soal dari semua pelajaran di unit ini, supaya yang tadi dipelajari benar-benar nempel.": "A mix of questions from every lesson in this unit, so what you learned really sticks.",
     "Ulangi soal yang pernah salah lewat latihan acak supaya tidak lupa.": "Redo questions you got wrong with random practice so you don't forget.",
     "Semua pelajaran selesai, buka latihan": "All lessons done, open practice", "Semua pelajaran selesai": "All lessons done",
     "Tutor": "Tutor", "Belum tahu mulai dari mana?": "Not sure where to start?",
-    "Jawab tiga pertanyaan singkat (30 detik). Tutor menandai ide yang paling penting untuk tujuanmu dan menyusun rencana harian, lalu kamu langsung masuk pelajaran pertama.": "Answer three quick questions (30 seconds). Your tutor highlights the ideas that matter most for your goal and builds a daily plan, then you jump straight into your first lesson.",
+    "Jawab tiga pertanyaan singkat (30 detik). Pilih topik yang kamu mau, lalu langsung masuk pelajaran pertama.": "Answer three quick questions (30 seconds). Pick the topic you want and jump straight into the first lesson.",
     "Atur tutor": "Set up tutor", "Atur tutorku": "Set up my tutor", "Langsung belajar": "Just start learning",
     "Ubah rencana belajarmu": "Change your learning plan", "Atur tutor pribadimu": "Set up your personal tutor",
     "mulai dari peta tujuh ide": "start with the seven-idea map", "inti dulu, lalu materi lanjutan": "core first, then deeper material", "unit lanjutan langsung terbuka": "deeper units unlocked right away",
@@ -121,7 +121,7 @@
     "Pelajaran pertamamu": "Your first lesson", "Mulai pelajaran": "Start lesson", "Nanti saja": "Maybe later",
     "Tutor bisa diatur kapan saja dari beranda": "You can set up the tutor anytime from Home",
     // jalur belajar
-    "Satu bab untuk setiap ide. Kerjakan tiga pelajaran inti di tiap bab dulu, sekitar tiga menit masing-masing; unit lanjutan terbuka setelahnya. Kata bergaris bawah bisa diketuk untuk melihat artinya.": "One chapter for each idea. Do the three core lessons in each chapter first, about three minutes each; deeper units unlock after that.",
+    "Satu topik, satu jalur, dari yang paling dasar. Satu pelajaran sekitar tiga menit.": "One topic, one path, from the very basics. Each lesson takes about three minutes.",
     "Kemajuan belajar": "Learning progress", "total XP": "total XP",
     "Pelajaran inti selesai": "Core lessons done",
     "Semua pelajaran inti selesai. Gambaran besarnya sudah kamu pegang; unit lanjutan menunggu di setiap bab.": "All core lessons done. You've got the big picture; deeper units are waiting in every chapter.",
@@ -298,7 +298,7 @@
   });
   // Explore (halaman pembuka) dan Saved
   Object.assign(D, {
-    "Bahan untuk setelah tujuh ide inti, atau untuk yang penasaran. Setiap kartu menunjukkan ide yang paling berkaitan, jadi kamu tahu letaknya di peta besar.": "Material for after the seven core ideas, or for the curious. Each card shows the idea it's closest to, so you know where it sits on the big map.",
+    "Bahan tambahan untuk yang penasaran. Setiap kartu menunjukkan ide yang paling berkaitan, jadi kamu tahu letaknya di peta besar.": "Extra material for the curious. Each card shows the idea it's most related to, so you know where it sits in the big picture.",
     "Jenis investasi dari emas sampai venture capital, plus kuis profil risiko.": "Types of investment from gold to venture capital, plus a risk-profile quiz.",
     "Aliran pemikiran ekonomi: apa yang mereka percayai dan di mana mereka berselisih.": "Schools of economic thought: what they believe and where they disagree.",
     "Pasar, sosialisme, dan campuran: cara negara-negara mengatur ekonominya.": "Markets, socialism and mixed economies: how countries organize their economies.",

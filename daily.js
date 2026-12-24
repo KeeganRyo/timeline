@@ -419,8 +419,7 @@ window.DAILY = [
     const g = ev.target.closest("[data-goto]"); if (g) { jumpTo(g.dataset.goto); return; }
     const idea = ev.target.closest("[data-didea]");
     if (idea) {
-      ev.preventDefault(); goPane("belajar", { scroll: false });
-      requestAnimationFrame(() => document.getElementById("bab-" + idea.dataset.didea)?.scrollIntoView({ block: "start" }));
+      ev.preventDefault(); window.TL_SHOW?.idea(idea.dataset.didea);
     }
   });
 })();

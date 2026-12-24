@@ -281,12 +281,12 @@ for (const m of MODES) {
     await p.click("[data-le=ob]"); await p.waitForTimeout(300); await check("sambutan: layar 1");
     await p.click("[data-ob=next]"); await p.waitForTimeout(200); await check("sambutan: pertanyaan");
     // tujuan: ketuk tiga berurutan (nomor 1, 2, 3), yang keempat nonaktif, lepas satu lalu nomornya maju
-    for (const g of ["news", "invest", "money"]) await p.click(`[data-obg=${g}]`);
-    const gn = () => p.$$eval("[data-obg]", e => e.map(x => `${x.dataset.obg}${x.querySelector(".gnum").textContent}${x.disabled ? "x" : ""}`).join(" "));
-    if ((await gn()) !== "invest2 money3 news1 businessx wisdomx") add(`prioritas tujuan salah: ${await gn()}`, "tutor");
-    await check("sambutan: tiga tujuan"); await p.click("[data-obg=news]");
-    if ((await gn()) !== "invest1 money2 news business wisdom") add(`prioritas tujuan salah setelah dilepas: ${await gn()}`, "tutor");
-    await p.click("[data-obg=news]"); await p.click("[data-ob=next]"); await p.waitForTimeout(200);
+    for (const g of ["crises", "stocks", "money"]) await p.click(`[data-obg=${g}]`);
+    const gn = () => p.$$eval("[data-obg]", e => e.filter(x => ["stocks", "money", "crises", "zero"].includes(x.dataset.obg)).map(x => `${x.dataset.obg}${x.querySelector(".gnum")?.textContent || ""}${x.disabled ? "x" : ""}`).join(" "));
+    if ((await gn()) !== "zerox money3 stocks2 crises1") add(`prioritas tujuan salah: ${await gn()}`, "tutor");
+    await check("sambutan: tiga tujuan"); await p.click("[data-obg=crises]");
+    if ((await gn()) !== "zero money2 stocks1 crises") add(`prioritas tujuan salah setelah dilepas: ${await gn()}`, "tutor");
+    await p.click("[data-obg=crises]"); await p.click("[data-ob=next]"); await p.waitForTimeout(200);
     for (const k of ["level", "mins"]) { await p.click(`[data-obv^="${k}:"]`); await p.waitForTimeout(350); }
     await check("sambutan: rencana siap");
     await p.click("[data-ob=done]"); await p.waitForTimeout(300);
@@ -294,15 +294,28 @@ for (const m of MODES) {
     await p.evaluate(() => { location.hash = "#rencana"; }); await p.waitForTimeout(500);
     await check("tutor: rencana");
     await p.click("[data-tp=edit]"); await p.waitForTimeout(200);
-    if (await p.$("[data-tpg]")) { if ((await p.$$("[data-tpg][aria-pressed=true]")).length !== 3) add("tiga tujuan tidak tersimpan", "tutor"); await p.click("[data-tpg]"); await check("tutor: ubah rencana"); await p.click("[data-tp=save]"); await p.waitForTimeout(300); }
+    if (await p.$("[data-tpg]")) { if ((await p.$$("[data-tpg][aria-pressed=true]")).length !== 3) add("tiga tujuan tidak tersimpan", "tutor"); await p.click("[data-tpg][aria-pressed=true]"); await check("tutor: ubah rencana"); await p.click("[data-tp=save]"); await p.waitForTimeout(300); }
   }
 
-  // urutan tujuh ide harus 1 sampai 7 di menu bab Learn dan di peta Home, apa pun tujuan tutornya
-  for (const [hash, sel] of [["belajar", ".le-chnav b"], ["beranda", "#idegrid .iden"]]) {
-    await fresh(hash);
-    const nums = await p.$$eval(sel, els => els.map(e => (e.textContent.match(/(\d+)/) || [])[1]).filter(Boolean).map(Number));
-    if (nums.join() !== [...nums].sort((x, y) => x - y).join()) add(`urutan ide tidak berurutan: ${nums.join(", ")}`, `#${hash} (dengan profil tutor)`);
+  // jalur: topik prioritas pertama jadi topik aktif, nomornya urut, tepat satu langkah berikutnya, dan setiap topik bisa dibuka
+  await p.evaluate(() => localStorage.setItem("tl.learn", JSON.stringify({ prof: { goal: "crises", goals: ["crises", "money"], level: "new", mins: 10 }, done: { u44l1: { at: "2026-01-01", best: 100 } } })));
+  await fresh("beranda");
+  const mine = await p.$$eval("#idegrid [data-topic]", e => e.map(x => x.dataset.topic).join());
+  if (mine !== "crises,money") add(`topik di Home salah: ${mine}`, "#beranda (dengan rencana)");
+  await check("beranda: topik pilihan"); await p.click("[data-alltopics]"); await p.waitForTimeout(300);
+  for (const id of await p.evaluate(() => window.PATHS.map(x => x.id))) {
+    await p.click(`#belajar [data-topic=${id}]`); await p.waitForTimeout(150);
+    const st = await p.evaluate(id => ({ t: document.querySelector("#pt-h").textContent === window.PATHS.find(x => x.id === id).title, cur: document.querySelectorAll(".pt-li.cur").length, n: [...document.querySelectorAll(".pt-li:not(.done) .pt-dot")].map(x => x.textContent).filter(Boolean).map(Number), on: document.querySelector("#belajar .tpc.on [data-topic]")?.dataset.topic, y: scrollY }), id);
+    if (!st.t || st.cur !== 1 || st.on !== id || st.y > 5) add(`topik ${id} tidak terbuka dengan benar: ${JSON.stringify(st)}`, "jalur");
+    if (st.n.some((x, i) => i && x !== st.n[i - 1] + 1 && x - st.n[i - 1] !== 2)) add(`nomor pelajaran topik ${id} tidak urut: ${st.n}`, "jalur");
+    await check(`jalur ${id}`);
   }
+  // pelajaran terkunci menjelaskan alasannya, dan tautan ide dari halaman lain tidak mengganti topik aktif
+  await p.click(".pt-li.lock .pt-node"); if (!(await p.$(".pt-li.lock.open .pt-open"))) add("pelajaran terkunci tidak menjelaskan alasannya", "jalur");
+  await p.evaluate(() => window.TL_SHOW.idea("i4")); await p.waitForTimeout(300);
+  const lk = await p.evaluate(() => [document.querySelector("#pt-h").textContent, JSON.parse(localStorage.getItem("tl.learn")).path, Math.round(document.querySelector("#bab-i4").getBoundingClientRect().top)]);
+  if (lk[0] !== "Economics from Zero" || lk[1] !== "wisdom" || lk[2] < 60 || lk[2] > 260) add(`tautan ide salah: ${lk}`, "jalur");
+  await p.evaluate(() => localStorage.removeItem("tl.learn"));
 
   // overlay: cari, simpanan, cerita
   for (const id of ["tbsearch", "tbsaved", "tbstory"]) {
@@ -334,7 +347,7 @@ for (const m of MODES) {
     const idn = async (sel, at) => { const l = await p.evaluate(s => (document.querySelector(s).innerText.match(/[^\n]*\b(yang|dengan|untuk|sudah|belum|menit|sehari|pilih|ketuk|tujuan|rencana|santai|rutin|serius|batal|main|ubah|berapa|seberapa|mulai|lanjut|kembali)\b[^\n]*/i) || [""])[0], sel); if (l) add(`teks Indonesia di versi Inggris: "${l.slice(0, 90)}"`, at); };
     await fresh("belajar"); await p.click("[data-le=ob]"); await p.waitForTimeout(250); await idn(".obdlg", "sambutan 1 (en)");
     await p.click("[data-ob=next]"); await p.waitForTimeout(200); await idn(".obdlg", "sambutan 2 (en)");
-    for (const g of ["money", "news", "invest"]) await p.click(`[data-obg=${g}]`);
+    for (const g of ["money", "crises", "stocks"]) await p.click(`[data-obg=${g}]`);
     await idn(".obdlg", "sambutan 2 (en)"); await p.click("[data-ob=next]"); await p.waitForTimeout(200);
     for (const k of ["level", "mins"]) { await idn(".obdlg", `sambutan ${k} (en)`); await p.click(`[data-obv^="${k}:"]`); await p.waitForTimeout(350); }
     await idn(".obdlg", "sambutan akhir (en)"); await check("sambutan akhir (en)"); await p.click("[data-ob=done]"); await p.waitForTimeout(300);
@@ -343,6 +356,7 @@ for (const m of MODES) {
   }
   await fresh("belajar");
   if (m.lang) await check("belajar (en)");
+  if (m.lang === "en") { const l = await p.evaluate(() => (document.querySelector("#belajar").innerText.match(/[^\n]*\b(satu|pelajaran|yang|dari|bagian|topikmu|sampai|kamu)\b[^\n]*/i) || [""])[0]); if (l) add(`teks Indonesia di versi Inggris: "${l.slice(0, 90)}"`, "#belajar"); }
   // QA_LESSONS=all memainkan SEMUA pelajaran (lama), QA_LESSONS=u20l1,u12l1 hanya pelajaran itu; bawaan hanya beberapa contoh plus pelajaran yang punya kartu vs dan soal pasangkan.
   const nodes = await p.evaluate(all => { const n = window.__learn.nodes; if (all === "all") return n.map(x => [x.kind, x.id]); if (all) return n.filter(x => all.split(",").includes(x.id)).map(x => [x.kind, x.id]); const pick = [...n.slice(0, 3), n[n.length - 2]]; for (const want of ["u43l1", "u40l1"]) { const x = n.find(y => y.id === want); if (x) pick.push(x); } return [...new Set(pick.filter(Boolean))].map(x => [x.kind, x.id]); }, process.env.QA_LESSONS || (m.lang ? "u40l1,u41l3,u42l2,u44l1,u46l3,u25l2,u29l5,u33l4" : ""));
   for (const [kind, id] of nodes) {

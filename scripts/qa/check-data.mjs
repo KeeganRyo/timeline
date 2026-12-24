@@ -15,7 +15,7 @@ const warn = (area, msg) => warns.push(`[${area}] ${msg}`);
 
 // muat semua skrip data seperti di browser, dengan urutan yang sama dengan index.html
 const html = read("index.html");
-const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|explain|names|quotes|notion-data|series|rhymes|ideas)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
+const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|explain|names|quotes|notion-data|series|rhymes|ideas|paths)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
 const ctx = { window: {}, console };
 ctx.window.window = ctx.window; vm.createContext(ctx);
 for (const f of scripts) {
@@ -124,6 +124,17 @@ if (L) {
   const seen = new Map();
   for (const c of L.chapters || []) for (const u of c.units) { if (seen.has(u)) err("learn", `unit ${u} ada di bab ${seen.get(u)} dan ${c.id}`); seen.set(u, c.id); }
   for (const u of L.units) if (!seen.has(u.id)) err("learn", `unit ${u.id} tidak masuk bab mana pun`);
+  // jalur topik: semua pelajaran harus bisa dicapai lewat minimal satu topik, tanpa pelajaran ganda di satu topik
+  const reach = new Set(), pid = new Set();
+  for (const p of W.PATHS || []) {
+    if (pid.has(p.id)) err("paths", `id topik ganda: ${p.id}`); pid.add(p.id); icOk(p.icon, `topik ${p.id}`);
+    for (const k of ["title", "name", "line", "en"]) if (!p[k]) err("paths", `topik ${p.id}: ${k} kosong`);
+    const all = p.stages.flatMap(x => x[1]);
+    for (const l of all) { if (!ids.has(l)) err("paths", `topik ${p.id}: pelajaran "${l}" tidak ada`); reach.add(l); }
+    if (new Set(all).size !== all.length) err("paths", `topik ${p.id}: ada pelajaran ganda`);
+  }
+  for (const l of ids) if (!reach.has(l)) err("paths", `pelajaran ${l} tidak ada di topik mana pun`);
+  if (!reach.size) err("paths", "paths.js tidak termuat");
   const IDS = W.IDEAS;
   if (IDS) {
     if (IDS.list.length !== 7) err("ideas", `jumlah ide ${IDS.list.length}, harusnya 7`);

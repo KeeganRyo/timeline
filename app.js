@@ -387,7 +387,7 @@
       ["kutipan", "Quotes"], ["kutipan-hari-ini", "On This Day"], ["guru", "Mentors"], ["silsilah", "Family Trees"], ["rentang", "Lifespans"]],
       groups: [
         ["News", "Berita terbaru, dibedah pelan.", ["harian"]],
-        ["Topics", "Materi lanjutan setelah tujuh ide inti.", ["investasi", "mazhab", "sistem"]],
+        ["Reference", "Peta investasi, mazhab, dan sistem ekonomi.", ["investasi", "mazhab", "sistem"]],
         ["Tools", "Coba angkanya sendiri.", ["hitung", "analisis", "nabung", "pinjam", "pajak", "buyout"]],
         ["People", "Orang-orang di balik kejadian.", ["kutipan", "kutipan-hari-ini", "guru", "silsilah", "rentang"]]
       ] },
@@ -1664,6 +1664,7 @@
       srs: isObj(L1.srs) ? L1.srs : {},
       // profil tutor: tujuan, level, menit per hari
       prof: isObj(L1.prof) && L1.prof.goal ? L1.prof : null,
+      path: typeof L1.path === "string" ? L1.path : "", // topik yang sedang dijalani
       revDay: typeof L1.revDay === "string" ? L1.revDay : ""
     };
     const saveL = () => { store.set("learn", L); renderHomeNext(); renderPlan(); renderStreak(); };
@@ -1682,24 +1683,17 @@
     })();
     const MINS = { 5: 10, 10: 20, 20: 40 };
     let GOAL = (L.prof && MINS[L.prof.mins]) || LE.goal || 20;
-    // tujuan belajar: ide terdepan di daftar ditandai Fokus; sisa urutan dipakai untuk mendahulukan unit lanjutan
-    const GOALS = {
-      invest: ["Investasi lebih cerdas", "trending-up", ["i3", "i4", "i2", "i1", "i6", "i5", "i7"]],
-      money: ["Atur uang pribadi", "wallet", ["i3", "i2", "i4", "i5", "i1", "i6", "i7"]],
-      news: ["Paham berita ekonomi", "newspaper", ["i6", "i2", "i5", "i4", "i1", "i3", "i7"]],
-      business: ["Bisnis dan karier", "briefcase", ["i1", "i7", "i6", "i3", "i5", "i4", "i2"]],
-      wisdom: ["Wisdom dan sejarah", "lightbulb", ["i4", "i7", "i2", "i1", "i3", "i5", "i6"]]
-    };
+    // yang dipilih di awal adalah topik (paths.js), bukan "untuk apa": pilihannya langsung menentukan jalur di Home dan Learn
+    const PATHS = window.PATHS || [];
+    const GOALS = Object.fromEntries(PATHS.map(p => [p.id, [p.title, p.icon, p.name]]));
+    const OLDGOAL = { invest: "stocks", news: "zero" }; // profil lama memakai lima tujuan
     // bisa pilih sampai tiga tujuan; urutannya adalah prioritas. goal = tujuan utama (juga untuk profil lama yang cuma punya satu)
     const MAXG = 3;
-    const goalsOf = p => (p ? [...new Set([...(Array.isArray(p.goals) ? p.goals : []), p.goal])].filter(k => Object.hasOwn(GOALS, k)).slice(0, MAXG) : []);
+    const goalsOf = p => (p ? [...new Set([...(Array.isArray(p.goals) ? p.goals : []), p.goal].map(k => OLDGOAL[k] || k))].filter(k => Object.hasOwn(GOALS, k)).slice(0, MAXG) : []);
     const mkProf = d => ({ goal: d.goals[0], goals: d.goals.slice(0, MAXG), level: d.level, mins: d.mins });
     const togGoal = (list, k) => (list.includes(k) ? list.filter(x => x !== k) : list.length < MAXG ? [...list, k] : list);
-    const goalName = k => (window.TL_T || (x => x))(GOALS[k][0]);
+    const goalName = k => GOALS[k][0];
     if (L.prof) { const g = goalsOf(L.prof); L.prof = g.length ? { ...L.prof, goal: g[0], goals: g } : null; }
-    // gabungan urutan ide: ide teratas tiap tujuan dulu (tujuan 1, 2, 3), lalu ide kedua, dan seterusnya
-    const goalIdeas = () => { const ls = goalsOf(L.prof).map(k => GOALS[k][2]), out = []; for (let i = 0; i < 7; i++) for (const l of ls) if (l[i] && !out.includes(l[i])) out.push(l[i]); return out; };
-    const focusIds = () => goalIdeas().slice(0, Math.max(2, goalsOf(L.prof).length));
     const LEVELS = { new: "Baru mulai", some: "Tahu dasarnya", pro: "Sudah cukup paham" };
     const IDEAS = window.IDEAS || { list: [], lens: "" };
     // jarak pengulangan per kotak (hari): salah kembali ke kotak 0 dan muncul lagi hari ini
@@ -1715,53 +1709,34 @@
     };
     const leT = new Map(items.filter(it => it.kind === "event").map(it => [it.title, it]));
     const evT = t => leT.get(t);
-    // bab per topik; unit yang tidak masuk bab mana pun dikumpulkan di bab terakhir
-    const CH = (LE.chapters || []).map(c => ({ ...c, units: c.units.filter(id => LE.units.some(u => u.id === id)) })).filter(c => c.units.length);
-    const loose = LE.units.filter(u => !CH.some(c => c.units.includes(u.id))).map(u => u.id);
-    if (loose.length || !CH.length) CH.push({ id: "bx", title: "More", icon: "book-open", after: [], desc: "", units: loose });
-    const chOf = Object.fromEntries(CH.flatMap((c, i) => c.units.map(id => [id, i])));
-    // Tujuh ide inti selalu berurutan 1 sampai 7: ide berikutnya memakai konsep ide sebelumnya
-    // (misalnya inflasi diajarkan di Ide 2 dan dipakai di Ide 3 sampai 7). Tujuan belajar menentukan
-    // ide mana yang ditandai Fokus dan unit lanjutan mana yang didahulukan setelah inti selesai.
-    const canonOrder = () => CH.map((c, i) => i);
-    const recOrder = () => {
-      const base = canonOrder();
-      if (!L.prof) return base;
-      const ids = ["i0", ...goalIdeas()];
-      const ord = ids.map(id => CH.findIndex(c => c.id === id)).filter(i => i >= 0);
-      return ord.concat(base.filter(i => !ord.includes(i)));
-    };
-    const isFocus = id => !!L.prof && focusIds().includes(id);
-    const chLabel = c => (c.idea ? `Idea ${c.idea} · ${c.title}` : c.title);
     // semua titik di jalur, berurutan: pelajaran lalu ulangan unit
     const nodes = [];
-    LE.units.forEach((u, ui) => {
-      const ch = chOf[u.id];
-      u.lessons.forEach((l, li) => nodes.push({ kind: "lesson", id: l.id, u, ui, ch, l, li, icon: l.icon, title: l.title }));
-      // ulangan unit hanya berarti kalau unitnya punya lebih dari satu pelajaran
-      if (u.lessons.length > 1) nodes.push({ kind: "review", id: u.id + "-r", u, ui, ch, icon: "trophy", title: `Ulangan: ${u.title}` });
-    });
-    // unit inti (tiga pelajaran per ide) dikerjakan dulu; di dalam unit, titik terbuka satu per satu.
-    // Unit lanjutan terbuka setelah inti babnya selesai, kalau sudah pernah dikerjakan, atau untuk yang "sudah cukup paham".
-    const coreUi = c => { const id = CH[c] && CH[c].units[0]; const ui = LE.units.findIndex(u => u.id === id); return ui >= 0 && LE.units[ui].core ? ui : -1; };
-    const unitHead = ui => nodes.find(n => n.ui === ui && !L.done[n.id]) || null;
-    const coreFinished = c => { const ui = coreUi(c); return ui < 0 || !unitHead(ui); };
-    const unitOpen = ui => { const u = LE.units[ui], c = chOf[u.id]; return !!u.core || coreFinished(c) || (L.prof && L.prof.level === "pro") || nodes.some(n => n.ui === ui && L.done[n.id]); };
-    const isHead = n => unitOpen(n.ui) && unitHead(n.ui) === n;
-    const chHead = c => { for (const id of CH[c].units) { const ui = LE.units.findIndex(u => u.id === id); if (ui >= 0 && unitOpen(ui) && unitHead(ui)) return unitHead(ui); } return null; };
-    const chDone = c => { const ns = nodes.filter(n => n.ch === c && n.kind === "lesson"); return [ns.filter(n => L.done[n.id]).length, ns.length]; };
-    const coreNodes = () => nodes.filter(n => n.kind === "lesson" && n.u.core);
-    // titik berikutnya: selesaikan unit lanjutan yang sedang dikerjakan, lalu inti tujuh ide sesuai urutan tujuanmu, lalu unit lanjutan
-    const nextNode = () => {
-      const last = nodes.find(n => n.id === L.last);
-      // lanjutkan unit lanjutan yang sedang dikerjakan, tapi hanya kalau masih ada pelajarannya; ulangan unit tidak menyalip inti
-      if (last && !last.u.core && unitHead(last.ui) && unitHead(last.ui).kind === "lesson") return unitHead(last.ui);
-      const RO = recOrder();
-      for (const ci of canonOrder()) { const ui = coreUi(ci); if (ui >= 0 && unitHead(ui)) return unitHead(ui); }
-      if (last && chHead(last.ch)) return chHead(last.ch);
-      for (const ci of RO) { const h = chHead(ci); if (h) return h; }
-      return null;
+    LE.units.forEach((u, ui) => u.lessons.forEach((l, li) => nodes.push({ kind: "lesson", id: l.id, u, ui, l, li, icon: l.icon, title: l.title })));
+    // tiap bagian jalur yang punya lebih dari satu pelajaran ditutup dengan ulangan
+    const nodeOf = id => nodes.find(n => n.id === id);
+    const JP = PATHS.map(p => ({ ...p, st: p.stages.map(([title, ids, o = {}], si) => {
+      const ls = ids.map(nodeOf).filter(Boolean);
+      const rv = ls.length > 1 ? { kind: "review", id: `${p.id}-s${si}-r`, u: { id: `${p.id}-s${si}`, title, icon: "trophy", lessons: ls.map(n => n.l) }, ui: -1, icon: "trophy", title: `Ulangan: ${title}` } : null;
+      if (rv) nodes.push(rv);
+      return { title, basics: !!o.basics, id: o.id ? `bab-${o.id}` : `pt-${p.id}-${si}`, ls, ns: rv ? [...ls, rv] : ls };
+    }) }));
+    const pathOf = id => JP.find(p => p.id === id);
+    // bekal boleh dilewati oleh yang sudah tahu dasarnya
+    const skipBasics = () => !!L.prof && L.prof.level !== "new";
+    const seqOf = p => p.st.filter(x => !(x.basics && skipBasics())).flatMap(x => x.ns);
+    const headOf = p => seqOf(p).find(n => !L.done[n.id]) || null;
+    const lessonsOf = p => [...new Set(seqOf(p).filter(n => n.kind === "lesson"))];
+    const progOf = p => { const ls = lessonsOf(p); return [ls.filter(n => L.done[n.id]).length, ls.length]; };
+    const stepNo = (p, n) => (n.kind === "lesson" ? lessonsOf(p).indexOf(n) + 1 : 0);
+    // topik aktif: yang terakhir dipilih; kalau sudah tamat, prioritas berikutnya, lalu Economics from Zero, lalu sisanya
+    const activePath = () => {
+      const sel = pathOf(L.path); if (sel && headOf(sel)) return sel;
+      return [...goalsOf(L.prof), "zero", ...JP.map(p => p.id)].map(pathOf).find(p => p && headOf(p)) || sel || JP[0];
     };
+    const nextNode = () => headOf(activePath());
+    // jalur tempat sebuah pelajaran berada, mendahulukan topik aktif
+    const pathWith = id => { const a = activePath(); return [a, ...JP].find(p => p.st.some(x => x.ns.some(n => n.id === id))) || a; };
+    const stepLabel = (p, n) => (n.kind === "review" ? LL("ulangan bagian ini", "stage review") : LL(`pelajaran ${stepNo(p, n)} dari ${progOf(p)[1]}`, `lesson ${stepNo(p, n)} of ${progOf(p)[1]}`));
     // kartu "lanjutkan belajar" di beranda
     // rapor mingguan: XP 7 hari terakhir dibanding 7 hari sebelumnya (melawan diri sendiri, tanpa akun)
     const weekXp = off => { let x = 0; for (let i = off; i < off + 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); x += L.days[dayKey(d)] || 0; } return x; };
@@ -1835,8 +1810,8 @@
     const BULAN_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
     const tpOpt = (k, v, cur, lab, sub, ic) => `<button type="button" class="tp-opt" data-tp${k}="${v}" aria-pressed="${cur === v}">${ic ? IC(ic) : ""}<span><b>${esc(lab)}</b>${sub ? `<em>${esc(sub)}</em>` : ""}</span></button>`;
     // pilihan tujuan: nomor di kanan menunjukkan prioritas sesuai urutan ketukan; kalau sudah tiga, sisanya nonaktif
-    const goalOpts = (list, attr, cls) => Object.entries(GOALS).map(([k, [lab, ic]]) => { const n = list.indexOf(k) + 1, full = !n && list.length >= MAXG;
-      return `<button type="button" class="tp-opt gopt-m ${cls}" ${attr(k)} aria-pressed="${n > 0}"${full ? " disabled" : ""}${n ? ` aria-label="${esc(goalName(k))}, ${LL("prioritas", "priority")} ${n}"` : ""}>${IC(ic)}<span><b>${esc(lab)}</b></span><i class="gnum${n ? " on" : ""}" aria-hidden="true">${n || ""}</i></button>`; }).join("");
+    const goalOpts = (list, attr, cls) => Object.entries(GOALS).map(([k, [lab, ic, nm]]) => { const n = list.indexOf(k) + 1, full = !n && list.length >= MAXG;
+      return `<button type="button" class="tp-opt gopt-m ${k === "zero" ? "wide " : ""}${cls}" ${attr(k)} aria-pressed="${n > 0}"${full ? " disabled" : ""}${n ? ` aria-label="${esc(lab)}, ${LL("prioritas", "priority")} ${n}"` : ""}>${IC(ic)}<span><b>${esc(lab)}</b>${window.TL_LANG === "en" ? "" : `<em>${esc(nm)}</em>`}</span>${n ? `<i class="gnum on" aria-hidden="true">${n}</i>` : ""}</button>`; }).join("");
     const goalHint = list => (list.length >= MAXG ? LL("Sudah tiga. Ketuk yang sudah dipilih untuk membatalkannya.", "That's three. Tap one you picked to remove it.") : LL("Pilih sampai tiga. Yang pertama kamu ketuk jadi prioritas utama.", "Pick up to three. The first one you tap is your top priority."));
     function renderPlan() {
       const el = $("#tplan"); if (!el) return;
@@ -1846,7 +1821,7 @@
           <img class="wz wz-tp" src="icons/wizi-hmm.svg" alt="" width="76" height="76">
           <p class="tp-k">${IC("compass")}Tutor</p>
           <h2 id="plan-h">Belum tahu mulai dari mana?</h2>
-          <p class="tp-sub">Jawab tiga pertanyaan singkat (30 detik). Tutor menandai ide yang paling penting untuk tujuanmu dan menyusun rencana harian, lalu kamu langsung masuk pelajaran pertama.</p>
+          <p class="tp-sub">Jawab tiga pertanyaan singkat (30 detik). Pilih topik yang kamu mau, lalu langsung masuk pelajaran pertama.</p>
           <div class="tp-act"><button type="button" class="pill flame" data-tp="ob">${IC("sparkles")}Atur tutorku</button><button type="button" class="pill outline" data-tp="lesson">${IC("play")}Langsung belajar</button></div>
         </div>`;
         return;
@@ -1857,9 +1832,9 @@
         el.innerHTML = `<div class="tp-setup">
           <p class="tp-k">${IC("compass")}Tutor</p>
           <h2 id="plan-h">${L.prof ? "Ubah rencana belajarmu" : "Atur tutor pribadimu"}</h2>
-          <p class="tp-sub">${LL("Tiga pertanyaan singkat. Jawabanmu menentukan ide yang jadi fokus, target harian, dan rencana belajar setiap hari.", "Three quick questions. Your answers decide your focus ideas, your daily target and your plan for each day.")}</p>
-          <fieldset><legend>1. ${LL("Kamu belajar untuk apa?", "What are you learning for?")}</legend><p class="tp-hint">${goalHint(d.goals)}</p><div class="tp-opts">${goalOpts(d.goals, k => `data-tpg="${k}"`, "")}</div></fieldset>
-          <fieldset><legend>2. ${LL("Seberapa paham ekonomi sekarang?", "How well do you know economics now?")}</legend><div class="tp-opts">${Object.entries(LEVELS).map(([k, lab]) => tpOpt("l", k, d.level, lab, k === "new" ? "mulai dari peta tujuh ide" : k === "some" ? "inti dulu, lalu materi lanjutan" : "unit lanjutan langsung terbuka", "")).join("")}</div></fieldset>
+          <p class="tp-sub">${LL("Tiga pertanyaan singkat. Jawabanmu menentukan topik, target harian, dan rencana belajar setiap hari.", "Three quick questions. Your answers decide your topics, your daily target and your plan for each day.")}</p>
+          <fieldset><legend>1. ${LL("Mau belajar apa?", "What do you want to learn?")}</legend><p class="tp-hint">${goalHint(d.goals)}</p><div class="tp-opts gopts">${goalOpts(d.goals, k => `data-tpg="${k}"`, "")}</div></fieldset>
+          <fieldset><legend>2. ${LL("Seberapa paham ekonomi sekarang?", "How well do you know economics now?")}</legend><div class="tp-opts">${Object.entries(LEVELS).map(([k, lab]) => tpOpt("l", k, d.level, lab, k === "new" ? LL("mulai dari bekal dasar", "start with the basics") : k === "some" ? LL("bekal dasar boleh dilewati", "basics are optional") : LL("semua pelajaran langsung terbuka", "every lesson is open"), "")).join("")}</div></fieldset>
           <fieldset><legend>3. ${LL("Berapa menit sehari?", "How many minutes a day?")}</legend><div class="tp-opts">${[[5, "santai"], [10, "rutin"], [20, "serius"]].map(([m, t]) => tpOpt("m", String(m), String(d.mins), `${m} menit`, `${LL(t, (window.TL_T || (x => x))(t))} · target ${MINS[m]} XP`, "clock")).join("")}</div></fieldset>
           <div class="tp-act">${L.prof ? `<button type="button" class="pill outline" data-tp="cancel">Batal</button>` : ""}<button type="button" class="pill flame" data-tp="save" ${ready ? "" : "disabled"}>${IC("sparkles")}Buat rencanaku</button></div>
         </div>`;
@@ -1875,8 +1850,8 @@
         { id: "review", done: revDone, ic: "rotate-ccw", title: "Review",
           text: dueN ? `${dueN} soal waktunya diulang, sebelum kamu lupa.` : missN ? `${missN} soal yang pernah salah menunggu diulang.` : anyDone ? "Tidak ada yang jatuh tempo. Ingatanmu aman hari ini." : "Review muncul setelah kamu menyelesaikan pelajaran pertama.",
           btn: (dueN || missN) && L.revDay !== t ? `${IC("play")}Mulai` : "" },
-        { id: "lesson", done: today >= GOAL, ic: cur ? cur.u.icon : "trophy", title: cur ? (cur.kind === "review" ? "Ulangan unit" : "Pelajaran berikutnya") : "Semua pelajaran selesai",
-          text: cur ? `${cur.title} · ${chLabel(CH[cur.ch])}` : "Lanjutkan dengan review supaya tidak lupa.",
+        { id: "lesson", done: today >= GOAL, ic: cur ? cur.u.icon : "trophy", title: cur ? (cur.kind === "review" ? LL("Ulangan", "Review quiz") : LL("Pelajaran berikutnya", "Next lesson")) : "Semua pelajaran selesai",
+          text: cur ? `${TLT(cur.title)} · ${activePath().title}, ${stepLabel(activePath(), cur)}` : "Lanjutkan dengan review supaya tidak lupa.",
           btn: cur ? `${IC("play")}${L.done[cur.id] ? "Ulangi" : "Mulai"}` : "" },
         { id: "game", done: gameDone, ic: "gamepad-2", title: "Daily Challenge",
           text: gameDone ? "Tantangan hari ini sudah dimainkan." : "Susun timeline atau tebak tahun: satu ronde, soal sama untuk semua orang hari ini.",
@@ -1891,7 +1866,7 @@
       el.innerHTML = `<div class="tp-head">
           <div class="tp-hl"><p class="tp-k">${IC("calendar-check")}Today's Plan · ${now.getDate()} ${BULAN_ID[now.getMonth()]}</p>
             <h2 id="plan-h">${hi}. ${doneC === items.length ? "Semua beres hari ini." : `${doneC} dari ${items.length} selesai.`}</h2>
-            <p class="tp-sub"><span class="tp-goal">${IC(GOALS[L.prof.goal][1])}${esc(goalName(L.prof.goal))}${goalsOf(L.prof).length > 1 ? ` +${goalsOf(L.prof).length - 1}` : ""} · ${L.prof.mins} ${LL("menit sehari", "min a day")}</span><button type="button" class="tp-link" data-tp="edit">Ubah</button></p></div>
+            <p class="tp-sub"><span class="tp-goal">${IC(activePath().icon)}${esc(activePath().title)} · ${L.prof.mins} ${LL("menit sehari", "min a day")}</span><button type="button" class="tp-link" data-tp="edit">Ubah</button></p></div>
           <div class="tp-ring" style="--p:${pct}" role="img" aria-label="${today} dari ${GOAL} XP hari ini"><b>${today}</b><span>/${GOAL} XP</span></div>
         </div>
         <ol class="tp-list">${items.map(i => `<li class="tp-item${i.done ? " done" : ""}">
@@ -1973,7 +1948,7 @@
       if (b.dataset.tpm) { d.mins = +b.dataset.tpm; return renderPlan(); }
       const k = b.dataset.tp;
       if (k === "ob") { draft = null; return openOb(); }
-      if (k === "save" && d.goals?.length && d.level && d.mins) { L.prof = mkProf(d); GOAL = MINS[d.mins]; draft = null; sfx("goal"); saveL(); renderLearn(); toast("Rencana belajarmu sudah disusun"); return; }
+      if (k === "save" && d.goals?.length && d.level && d.mins) { L.prof = mkProf(d); L.path = L.prof.goal; GOAL = MINS[d.mins]; draft = null; sfx("goal"); saveL(); renderLearn(); toast("Rencana belajarmu sudah disusun"); return; }
       if (k === "cancel") { draft = null; return renderPlan(); }
       if (k === "edit") { draft = { ...L.prof, goals: goalsOf(L.prof) }; renderPlan(); $("#tplan")?.scrollIntoView({ block: "start" }); return; }
       if (k === "review") return start("practice");
@@ -1984,7 +1959,7 @@
     // ---- sambutan pertama kali: jelaskan app dengan bahasa awam, atur tutor, lalu langsung ke pelajaran pertama
     let obEl = null;
     const OB_Q = [
-      ["goal", "Kamu belajar untuk apa?", "", null],
+      ["goal", LL("Mau belajar apa?", "What do you want to learn?"), "", null],
       ["level", "Seberapa paham ekonomi sekarang?", "Jujur saja. Kalau baru mulai, semuanya dijelaskan dari nol.", () => Object.entries(LEVELS).map(([k, lab]) => [k, lab, k === "new" ? "Istilah seperti inflasi atau saham masih asing" : k === "some" ? "Pernah dengar istilahnya, ingin lebih paham" : "Sudah biasa baca berita ekonomi", k === "new" ? "sprout" : k === "some" ? "book-open" : "graduation-cap"])],
       ["mins", "Berapa menit sehari?", "Bisa diubah kapan saja. Sedikit tapi rutin lebih membekas daripada banyak sekali.", () => [[5, "santai"], [10, "rutin"], [20, "serius"]].map(([m, t]) => [String(m), `${m} menit`, t, "clock"])]
     ];
@@ -2003,24 +1978,24 @@
           <h2 id="ob-h">Gambaran besar ekonomi, tanpa pusing.</h2>
           <p class="ob-sub">Tidak perlu latar belakang ekonomi atau keuangan. Kamu cukup penasaran.</p>
           <ul class="ob-feat">
-            <li>${IC("map")}<span><b>Tujuh ide, satu peta</b>Harga, uang, bunga, utang, negara, dunia, dan produktivitas menjelaskan sebagian besar berita ekonomi.</span></li>
-            <li>${IC("clock")}<span><b>3 menit per pelajaran</b>Satu konsep, contoh nyata dari sejarah, lalu soal ringan.</span></li>
-            <li>${IC("users")}<span><b>Satu pertanyaan sakti</b>Siapa yang kena, dan apa yang terjadi sesudahnya? Kamu akan memakainya di setiap berita.</span></li>
+            <li>${IC("compass")}<span><b>${LL("Pilih topikmu", "Pick your topic")}</b>${LL("Saham, uang pribadi, krisis, pajak, dan lainnya.", "Stocks, your money, crises, taxes and more.")}</span></li>
+            <li>${IC("route")}<span><b>${LL("Ikuti jalurnya", "Follow the path")}</b>${LL("Dari yang paling dasar, satu konsep setiap kali.", "From the very basics, one concept at a time.")}</span></li>
+            <li>${IC("clock")}<span><b>${LL("3 menit per pelajaran", "3 minutes per lesson")}</b>${LL("Penjelasan singkat, contoh nyata, lalu soal ringan.", "A short explanation, a real example, then easy questions.")}</span></li>
           </ul>
           <div class="ob-act"><button type="button" class="pill flame" data-ob="next">${IC("sparkles")}Mulai</button><button type="button" class="pill outline" data-ob="skip">Lihat-lihat dulu</button></div>`;
       } else if (step <= 3) {
         const [key, q, sub, opts] = OB_Q[step - 1];
         body = `<p class="ob-k">${IC("compass")}Tutor · ${step}/3</p>
           <h2 id="ob-h">${esc(q)}</h2><p class="ob-sub" aria-live="polite">${opts ? esc(sub) : goalHint(ans.goals)}</p>
-          <div class="ob-opts">${!opts ? goalOpts(ans.goals, k => `data-obg="${k}"`, "ob-opt") : opts().map(([v, lab, em, ic]) => `<button type="button" class="tp-opt ob-opt" data-obv="${key}:${v}" aria-pressed="${String(ans[key]) === v}">${ic ? IC(ic) : ""}<span><b>${esc(lab)}</b>${em ? `<em>${esc(em)}</em>` : ""}</span></button>`).join("")}</div>
+          <div class="ob-opts${opts ? "" : " gopts"}">${!opts ? goalOpts(ans.goals, k => `data-obg="${k}"`, "ob-opt") : opts().map(([v, lab, em, ic]) => `<button type="button" class="tp-opt ob-opt" data-obv="${key}:${v}" aria-pressed="${String(ans[key]) === v}">${ic ? IC(ic) : ""}<span><b>${esc(lab)}</b>${em ? `<em>${esc(em)}</em>` : ""}</span></button>`).join("")}</div>
           <div class="ob-act${opts ? "" : " ob-two"}"><button type="button" class="pill outline${opts ? " sm" : ""}" data-ob="back">${IC("arrow-left")}Kembali</button>${opts ? "" : `<button type="button" class="pill flame" data-ob="next" ${ans.goals.length ? "" : "disabled"}>Lanjut</button>`}</div>`;
       } else {
-        const n = nextNode();
+        const n = nextNode(), ap = activePath(), three = seqOf(ap).filter(x => x.kind === "lesson" && !L.done[x.id]).slice(0, 3), left = progOf(ap)[1] - progOf(ap)[0] - three.length;
         body = `<p class="ob-k">${IC("calendar-check")}Rencanamu siap</p>
-          <h2 id="ob-h">${ans.goals.length > 1 ? LL(`${ans.mins} menit sehari, sesuai prioritasmu.`, `${ans.mins} minutes a day, your priorities first.`) : LL(`${esc(goalName(ans.goals[0]))}, ${ans.mins} menit sehari.`, `${esc(goalName(ans.goals[0]))}, ${ans.mins} minutes a day.`)}</h2>
-          ${ans.goals.length > 1 ? `<ol class="ob-goals">${ans.goals.map((k, i) => `<li><i class="gnum on" aria-hidden="true">${i + 1}</i>${esc(goalName(k))}</li>`).join("")}</ol>` : ""}
-          <p class="ob-sub">${LL("Ide yang paling penting untukmu ditandai Fokus", "The ideas that matter most for you are marked Focus")}: <b>${focusIds().map(id => esc((CH.find(c => c.id === id) || {}).title || "")).filter(Boolean).join(", ")}</b>. ${LL("Tujuh ide tetap dipelajari berurutan, karena saling menyambung.", "You still learn the seven ideas in order, because each one builds on the last.")}</p>
-          ${n ? `<div class="ob-next">${IC(n.u.icon)}<span><em>Pelajaran pertamamu</em><b>${esc(n.title)}</b><small>${esc(chLabel(CH[n.ch]))} · sekitar 3 menit</small></span></div>` : ""}
+          <h2 id="ob-h">${LL(`Kita mulai dari ${esc(ap.title)}.`, `We start with ${esc(ap.title)}.`)}</h2>
+          <p class="ob-sub">${LL("Pelajaranmu tersusun berurutan. Cukup satu sehari.", "Your lessons are lined up in order. One a day is enough.")}</p>
+          <ol class="ob-road">${three.map((x, i) => `<li><i class="gnum${i ? "" : " on"}" aria-hidden="true">${i + 1}</i><span>${esc(TLT(x.title))}</span></li>`).join("")}${left > 0 ? `<li class="more"><i class="gnum" aria-hidden="true">+</i><span>${LL(`${left} pelajaran lagi sampai tamat`, `${left} more to finish the topic`)}</span></li>` : ""}</ol>
+          ${ans.goals.length > 1 ? `<p class="ob-sub">${LL("Setelah itu", "After that")}: <b>${ans.goals.slice(1).map(k => esc(goalName(k))).join(LL(", lalu ", ", then "))}</b>.</p>` : ""}
           <div class="ob-act">${n ? `<button type="button" class="pill flame" data-ob="go">${IC("play")}Mulai pelajaran</button>` : ""}<button type="button" class="pill outline" data-ob="done">Nanti saja</button></div>`;
       }
       obEl.querySelector(".ob-in").innerHTML = `<div class="ob-top">${dots}${step && step < 4 ? skip : ""}</div>${body}`;
@@ -2041,7 +2016,7 @@
         if (b.dataset.obg) { ans.goals = togGoal(ans.goals, b.dataset.obg); sfx("tap"); renderOb(step, ans); obEl.querySelector(`[data-obg="${b.dataset.obg}"]`)?.focus({ preventScroll: true }); return; }
         if (b.dataset.obv) {
           const [k, v] = b.dataset.obv.split(":"); ans[k] = k === "mins" ? +v : v; sfx("tap");
-          if (step === 3) { L.prof = mkProf(ans); GOAL = MINS[ans.mins]; draft = null; saveL(); renderLearn(); sfx("goal"); }
+          if (step === 3) { L.prof = mkProf(ans); L.path = L.prof.goal; GOAL = MINS[ans.mins]; draft = null; saveL(); renderLearn(); sfx("goal"); }
           return setTimeout(() => obEl && renderOb(step + 1, ans), 160);
         }
         const k = b.dataset.ob;
@@ -2106,25 +2081,13 @@
     const renderSide = () => {
       const today = L.days[dayKey()] || 0, pct = Math.min(100, Math.round(today / GOAL * 100));
       const doneN = nodes.filter(n => L.done[n.id]).length, lessonsDone = nodes.filter(n => n.kind === "lesson" && L.done[n.id]).length;
-      const cur = nextNode();
       const missN = L.miss.filter(findStep).length, dueN = dueKeys().length;
-      // pelajaran berikutnya paling atas: di HP panel ini tampil sebelum jalur, jadi tombolnya harus langsung terlihat
-      const nextCard = !cur ? "" : `<div class="le-nextbox">
-          <p class="le-nk">${IC(cur.icon || cur.u.icon)}${doneN ? "Berikutnya" : "Mulai dari sini"}${CH[cur.ch].start ? "" : ` · ${esc(chLabel(CH[cur.ch]))}`}</p>
-          <b>${esc(cur.title)}</b>
-          <button type="button" class="pill flame" data-le="start" data-id="${cur.id}">${IC("play")}${doneN ? "Lanjut" : "Mulai"} · sekitar 3 menit</button>
-        </div>`;
-      $("#lside").innerHTML = `${nextCard}
+      $("#lside").innerHTML = `
         <div class="le-stats">
           <div class="le-stat${streakNow() ? " hot" : ""}">${GIC("flame")}<b>${streakNow()}</b><span>hari beruntun</span></div>
           <div class="le-stat">${GIC("zap")}<b>${L.xp}</b><span>total XP</span></div>
           <div class="le-stat">${IC("award")}<b>${lessonsDone}</b><span>pelajaran selesai</span></div>
         </div>
-        ${(() => { const cn = coreNodes(), cd = cn.filter(n => L.done[n.id]).length; return `<div class="le-box le-corebox">
-          <div class="le-boxh">${IC("map")}<b>The Big Picture</b><span>${cd}/${cn.length}</span></div>
-          <div class="le-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${cn.length}" aria-valuenow="${cd}" aria-label="Pelajaran inti selesai"><i style="width:${Math.round(cd / Math.max(1, cn.length) * 100)}%"></i></div>
-          <p>${cd >= cn.length ? "Semua pelajaran inti selesai. Gambaran besarnya sudah kamu pegang; unit lanjutan menunggu di setiap bab." : `${cn.length - cd} pelajaran inti lagi untuk memegang gambaran besarnya, sekitar ${Math.max(3, (cn.length - cd) * 3)} menit.`}</p>
-        </div>`; })()}
         <div class="le-box">
           <div class="le-boxh">${IC("target")}<b>Daily Goal</b><span>${today}/${GOAL} XP</span></div>
           <div class="le-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="${Math.min(today, GOAL)}" aria-label="Target harian"><i style="width:${pct}%"></i></div>
@@ -2136,108 +2099,61 @@
           <button type="button" class="pill dark sm" data-le="practice" ${doneN ? "" : "disabled"}>${IC("dumbbell")}${dueN ? `Review ${dueN} soal` : missN ? "Ulangi yang salah" : "Latihan acak"}</button>
         </div>`}
         <div class="le-box le-tutor">
-          <div class="le-boxh">${IC(L.prof ? GOALS[L.prof.goal][1] : "compass")}<b>Your Tutor</b></div>
-          <p>${L.prof ? `${goalsOf(L.prof).length > 1 ? LL("Tujuan, sesuai prioritas", "Goals, in order") : LL("Tujuan", "Goal")}: ${goalsOf(L.prof).map(k => `<b>${esc(goalName(k))}</b>`).join(", ")} · ${esc((window.TL_T || (x => x))(LEVELS[L.prof.level] || ""))} · ${L.prof.mins} ${LL("menit sehari", "min a day")}. ${LL("Tujuh ide dipelajari berurutan karena saling menyambung. Yang paling penting untuk tujuanmu ditandai <b>Fokus</b>, dan materi lanjutannya didahulukan setelah inti selesai.", "The seven ideas are learned in order because each builds on the last. The ones that matter most for your goals are marked <b>Focus</b>, and their deeper material comes first once the core is done.")}` : "Atur tujuan belajarmu supaya ide yang paling penting untukmu ditandai dan target harian disesuaikan."}</p>
-          <a class="pill light sm" href="#rencana"${L.prof ? "" : ' data-le="ob"'}>${IC("sliders-horizontal")}${L.prof ? "Lihat rencana hari ini" : "Atur tutor"}</a>
+          <div class="le-boxh">${IC("compass")}<b>Your Plan</b></div>
+          ${L.prof ? `<ol class="ob-goals">${goalsOf(L.prof).map((k, i) => `<li><i class="gnum on" aria-hidden="true">${i + 1}</i>${esc(goalName(k))}</li>`).join("")}</ol><p>${esc(TLT(LEVELS[L.prof.level] || ""))} · ${L.prof.mins} ${LL("menit sehari", "min a day")}</p>` : `<p>${LL("Pilih sampai tiga topik dan target harianmu.", "Pick up to three topics and your daily target.")}</p>`}
+          <a class="pill light sm" href="#rencana" data-le="${L.prof ? "plan" : "ob"}">${IC("sliders-horizontal")}${L.prof ? LL("Ubah rencana", "Change plan") : LL("Atur rencana", "Set up a plan")}</a>
         </div>
 `;
     };
 
+    // topik yang sedang dilihat (bisa berbeda dari topik aktif, misalnya datang dari tautan di History)
+    let view = null;
+    const shown = () => pathOf(view) || activePath();
+    const topicCards = (list = JP) => { const ap = activePath(), gs = goalsOf(L.prof); return list.map(p => { const [d, t] = progOf(p), g = gs.indexOf(p.id) + 1;
+      return `<li class="tpc${p.id === "zero" ? " wide" : ""}${p === ap ? " on" : ""}${d === t ? " fin" : ""}"><button type="button" data-topic="${p.id}"${p === ap ? ' aria-current="true"' : ""}>
+          <span class="tpc-ic">${IC(d === t ? "check" : p.icon)}</span><span class="tpc-t"><b>${esc(p.title)}</b><em>${esc(LL(p.line, p.en))}</em></span>
+          <span class="tpc-f"><span class="tpc-bar" aria-hidden="true"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></span><small>${d === t ? LL("Tamat", "Done") : p === ap ? LL("Sedang dipelajari", "Learning now") : d ? `${d}/${t}` : g ? LL(`Prioritas ${g}`, `Priority ${g}`) : LL(`${t} pelajaran`, `${t} lessons`)}</small></span>
+        </button></li>`; }).join(""); };
     const renderPath = () => {
-      const nx = nextNode();
-      let k = 0;
-      const LVL = ["", "Pemula", "Menengah", "Lanjutan"];
-      const unit = (u, ui, deepNo) => {
-        const uNodes = nodes.filter(n => n.ui === ui);
-        const uDone = uNodes.filter(n => L.done[n.id]).length;
-        const open0 = unitOpen(ui);
-        const tag = u.core ? `<span class="le-core">${IC("sparkles")}Core</span>` : `Deep Dive ${deepNo}`;
-        return `<section class="le-unit${u.core ? " core" : ""}" aria-labelledby="leu-${ui}">
-          <header class="le-uhead">
-            <div><p class="le-uno">${tag} · ${uDone}/${uNodes.length}${u.level && !u.core ? `<span class="le-lvl lv${u.level}">${LVL[u.level]}</span>` : ""}</p><h3 id="leu-${ui}">${esc(u.title)}</h3><p class="le-udesc">${esc(u.desc)}</p></div>
-            <span class="le-uic">${IC(u.icon)}</span>
-          </header>
-          <ol class="le-nodes">${uNodes.map(n => {
-            const state = L.done[n.id] ? "done" : isHead(n) ? "cur" : "lock";
-            const off = [0, -1, -1.6, -1, 0, 1, 1.6, 1][k++ % 8];
-            const lab = n.kind === "review" ? "Akhir unit" : `Pelajaran ${n.li + 1}`;
-            const open = sel === n.id;
-            const why = state !== "lock" ? "" : !open0 ? "Terbuka setelah pelajaran inti di bab ini selesai. Inti dulu supaya gambaran besarnya terbentuk." : "Selesaikan dulu titik sebelumnya di unit ini untuk membuka ini.";
-            return `<li class="le-nwrap${open ? " open" : ""}" style="--off:${off}">
-              ${n === nx && !open ? `<span class="le-start" aria-hidden="true">Mulai</span>` : ""}
-              <button type="button" class="le-node ${state}${n.kind === "review" ? " rev" : ""}" data-node="${n.id}" aria-expanded="${open}" aria-label="${esc(`${lab}: ${n.title}${state === "lock" ? ", terkunci" : state === "done" ? ", selesai" : ""}`)}">${IC(state === "lock" ? "lock" : state === "done" && n.kind !== "review" ? "check" : n.icon)}</button>
-            </li>${open ? `<li class="le-popli" style="--ax:${off * (matchMedia("(max-width: 900px)").matches ? 40 : 58)}px"><div class="le-pop ${state}" role="group">
-                <p class="le-plab">${esc(lab)}</p><b>${esc(n.title)}</b>
-                <p>${state === "lock" ? why : n.kind === "review" ? "Campuran soal dari semua pelajaran di unit ini." : META[n.id] ? `${esc(META[n.id].goal)} ${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.` : `${n.l.steps.filter(s => s.t !== "card").length} soal, sekitar 3 menit.`}</p>
-                ${state === "lock" ? "" : `<button type="button" class="pill ${state === "done" ? "light" : "flame"} sm" data-le="start" data-id="${n.id}">${state === "done" ? `${IC("rotate-ccw")}Ulangi +5 XP` : `${IC("play")}Mulai +${n.kind === "review" ? 20 : 10} XP`}</button>`}
-              </div></li>` : ""}`;
-          }).join("")}</ol>
-        </section>`;
+      const p = shown(), nx = headOf(p), [d, t] = progOf(p), seq = seqOf(p), hi = nx ? seq.indexOf(nx) : seq.length, all = !!L.prof && L.prof.level === "pro";
+      const isAct = p === activePath();
+      const row = (n, basics) => {
+        const done = !!L.done[n.id], i = seq.indexOf(n), st = done ? "done" : n === nx ? "cur" : i < 0 || all || i < hi ? "free" : "lock";
+        const qn = n.kind === "lesson" ? n.l.steps.filter(x => x.t !== "card").length : 0, open = sel === n.id || st === "cur", no = stepNo(p, n);
+        const info = st === "lock" ? LL("Selesaikan pelajaran sebelumnya dulu, supaya yang ini gampang diikuti.", "Finish the lesson before this one first, so it's easy to follow.")
+          : n.kind === "review" ? LL("Campuran soal dari bagian ini, supaya benar-benar nempel.", "Mixed questions from this stage, so it really sticks.")
+          : META[n.id] ? META[n.id].goal : LL(`${qn} soal, sekitar 3 menit.`, `${qn} questions, about 3 minutes.`);
+        return `<li class="pt-li ${st}${open ? " open" : ""}${n.kind === "review" ? " rev" : ""}">
+            <button type="button" class="pt-node" data-node="${n.id}" aria-expanded="${open}" aria-label="${esc(`${no ? `${LL("Pelajaran", "Lesson")} ${no}: ` : ""}${TLT(n.title)}${st === "lock" ? LL(", terkunci", ", locked") : done ? LL(", selesai", ", done") : ""}`)}"><span class="pt-dot">${done ? IC("check") : n.kind === "review" ? IC("trophy") : no || IC(n.icon || "book-open")}</span><b>${esc(TLT(n.title))}</b></button>
+            ${open ? `<div class="pt-open"><p>${esc(info)}</p>${st === "lock" ? "" : `<button type="button" class="pill ${done ? "light sm" : "flame"}" data-le="start" data-id="${n.id}">${done ? `${IC("rotate-ccw")}${LL("Ulangi", "Redo")}` : `${IC("play")}${d ? LL("Lanjut", "Continue") : LL("Mulai", "Start")}`}</button>`}</div>` : ""}
+          </li>`;
       };
-      const RO = canonOrder();
-      const nav = CH.length > 1 ? `<nav class="le-chnav" aria-label="Bab">${RO.map(i => [CH[i], i]).map(([c, i]) => {
-        const [d, t] = chDone(i), cf = coreFinished(i);
-        return `<a href="#bab-${c.id}" class="le-chip${d === t ? " fin" : ""}${nx && nx.ch === i ? " on" : ""}" data-ch="${c.id}">${IC(cf && c.idea ? "check" : c.icon)}<span><b>${c.idea ? `${c.idea}. ` : ""}${esc(c.title)}</b><em>${c.idea ? (cf ? "inti selesai" : `inti ${nodes.filter(n => n.ui === coreUi(i) && n.kind === "lesson" && L.done[n.id]).length}/3`) : `${d}/${t}`}${isFocus(c.id) ? `<i class="le-foc">Fokus</i>` : ""}</em></span></a>`;
-      }).join("")}</nav>` : "";
-      $("#lpath").innerHTML = nav + RO.map(ci => [CH[ci], ci]).map(([c, ci]) => {
-        const [d, t] = chDone(ci);
-        const idea = c.idea ? IDEAS.list.find(x => x.n === c.idea) : null;
-        const units = c.units.map(id => LE.units.findIndex(u => u.id === id)).filter(ui => ui >= 0);
-        const core = units.filter(ui => LE.units[ui].core), deep = units.filter(ui => !LE.units[ui].core);
-        const cf = coreFinished(ci);
-        const deepD = deep.reduce((a, ui) => a + nodes.filter(n => n.ui === ui && L.done[n.id]).length, 0);
-        const openDeep = c.beyond || !core.length || cf || deepD > 0 || (nx && deep.includes(nx.ui)) || deep.some(ui => nodes.some(n => n.ui === ui && n.id === sel));
-        const kicker = c.idea ? `Idea ${c.idea} of 7` : c.start ? "Start Here" : c.beyond ? "Beyond the Basics" : "Chapter";
-        return `<section class="le-ch${c.idea ? ` idea ia${c.idea}` : ""}" id="bab-${c.id}" aria-labelledby="lch-${c.id}">
-          <header class="le-chead">
-            <p class="le-chno">${IC(c.icon)}${kicker} · ${d}/${t} ${LL("pelajaran", "lessons")}${L.prof && nx && nx.ch === ci ? `<span class="le-rec">${IC("compass")}Berikutnya untukmu</span>` : isFocus(c.id) ? `<span class="le-rec foc">${IC("target")}Fokus tujuanmu</span>` : ""}</p>
-            <h3 class="le-cht" id="lch-${c.id}" tabindex="-1">${esc(c.title)}${idea && !(window.TL_LANG === "en") ? ` <span class="le-chid">${esc(idea.name)}</span>` : ""}</h3>
-            ${c.desc ? `<p class="le-chd">${esc(c.desc)}</p>` : ""}
-            ${idea ? `<p class="le-chq">${IC("circle-help")}<span>${esc(idea.ask)}</span></p>` : ""}
-            <span class="le-chbar" aria-hidden="true"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></span>
-          </header>
-          ${core.map(ui => unit(LE.units[ui], ui, 0)).join("")}
-          ${deep.length ? (core.length ? `<details class="le-more"${openDeep ? " open" : ""}>
-            <summary>${IC("layers")}<span><b>Go Deeper</b><em>${deep.length} unit lanjutan${cf ? "" : " · terbuka setelah inti selesai"}</em></span>${IC("chevron-down")}</summary>
-            ${deep.map((ui, j) => unit(LE.units[ui], ui, j + 1)).join("")}
-          </details>` : deep.map((ui, j) => unit(LE.units[ui], ui, j + 1)).join("")) : ""}
-        </section>`;
-      }).join("");
+      $("#lpath").innerHTML = `<header class="pt-head">
+          <span class="pt-ic">${IC(p.icon)}</span>
+          <div class="pt-hx"><p class="pt-k">${isAct ? LL("Topikmu sekarang", "Your topic now") : LL("Kamu sedang melihat", "You're looking at")}</p><h3 id="pt-h" tabindex="-1">${esc(p.title)}</h3><p class="pt-line">${esc(LL(p.line, p.en))}</p></div>
+          <div class="pt-prog"><div class="le-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${d}" aria-label="${LL("Kemajuan topik", "Topic progress")}"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></div><span>${d === t ? LL("Tamat!", "Finished!") : LL(`${d} dari ${t} pelajaran`, `${d} of ${t} lessons`)}</span>
+          <button type="button" class="pill light sm" data-le="topics">${IC("layers")}${LL("Ganti topik", "Change topic")}</button></div>
+        </header>
+        ${p.st.map((x, i) => `<section class="pt-st" id="${x.id}" aria-labelledby="${x.id}-h"><p class="pt-sk">${LL("Bagian", "Stage")} ${i + 1}${x.basics && skipBasics() ? ` · ${LL("boleh dilewati", "optional")}` : ""}</p><h4 id="${x.id}-h" tabindex="-1">${esc(x.title)}</h4><ol class="pt-ol">${x.ns.map(n => row(n, x.basics)).join("")}</ol></section>`).join("")}
+        <section class="pt-all" id="semua-topik" aria-labelledby="pt-all-h"><h3 id="pt-all-h" tabindex="-1">All Topics</h3><p class="pt-line">${LL("Bebas pindah kapan saja. Kemajuanmu tersimpan.", "Switch anytime. Your progress is saved.")}</p><ul class="tpgridc">${topicCards()}</ul></section>`;
     };
-    // ---- beranda: peta tujuh ide dengan kemajuan inti masing-masing
-    const renderIdeas = () => {
-      const grid = $("#idegrid"); if (!grid) return;
-      const cn = coreNodes(), cd = cn.filter(n => L.done[n.id]).length, nx = nextNode();
-      $("#idecount").textContent = `${cd} dari ${cn.length} pelajaran inti`;
-      // kartu pertama: peta pembuka (3 menit), lalu tujuh ide
-      const sci = CH.findIndex(c => c.start), sls = sci < 0 ? [] : nodes.filter(n => n.ch === sci && n.kind === "lesson"), sdn = sls.filter(n => L.done[n.id]).length;
-      const startCard = sci < 0 ? "" : `<li class="idec start${sdn === sls.length ? " done" : ""}${nx && nx.ch === sci ? " nx" : ""}"><a href="#bab-${CH[sci].id}" data-idea="${CH[sci].id}">
-          <span class="idetop"><span class="ideic">${IC("map")}</span><span class="iden">Start Here</span></span>
-          <b>${esc(sls[0] ? sls[0].title : CH[sci].title)}</b><em>Sekitar tiga menit</em>
-          <p>Lihat seluruh peta dulu, plus satu pertanyaan yang akan kamu pakai di setiap bab.</p>
-          <span class="idep"><span class="idedots" aria-hidden="true">${sls.map(n => `<i${L.done[n.id] ? ' class="on"' : ""}></i>`).join("")}</span><small>${sdn === sls.length ? "Selesai" : nx && nx.ch === sci ? "Mulai di sini" : "Belum"}</small></span>
-        </a></li>`;
-      grid.innerHTML = startCard + IDEAS.list.map(d => {
-        const ci = CH.findIndex(c => c.id === d.id), ui = coreUi(ci);
-        const ls = nodes.filter(n => n.ui === ui && n.kind === "lesson"), dn = ls.filter(n => L.done[n.id]).length;
-        const isNx = nx && nx.ch === ci && dn < ls.length;
-        return `<li class="idec ia${d.n}${dn === ls.length && ls.length ? " done" : dn ? " part" : ""}${isNx ? " nx" : ""}"><a href="#bab-${d.id}" data-idea="${d.id}">
-          <span class="idetop"><span class="ideic">${IC(d.icon)}</span><span class="iden">${isFocus(d.id) ? `<i class="le-foc">Fokus</i>` : ""}Idea ${d.n}</span></span>
-          <b>${esc(d.title)}</b>${window.TL_LANG === "en" ? "" : `<em>${esc(d.name)}</em>`}
-          <p>${esc(d.line)}</p>
-          <span class="ideq">${IC("circle-help")}${esc(d.ask)}</span>
-          <span class="idep"><span class="idedots" aria-hidden="true">${ls.map(n => `<i${L.done[n.id] ? ' class="on"' : ""}></i>`).join("")}</span><small>${dn === ls.length && ls.length ? "Inti selesai" : isNx ? "Berikutnya" : `${dn}/${ls.length}`}</small></span>
-        </a></li>`;
-      }).join("");
-      const lens = $("#idelens");
-      if (lens) lens.innerHTML = `<img class="wz wz-lens" src="icons/wizi-hmm.svg" alt="" width="84" height="84"><div class="idebub"><p class="idelk">Pertanyaan sakti</p><b>${esc(IDEAS.lens)}</b><p>Tanyakan ini setiap membaca berita ekonomi. Jawabannya hampir selalu lebih dari satu kelompok.</p></div>`;
+    // ---- beranda: daftar topik
+    const renderIdeas = () => { const grid = $("#idegrid"); if (!grid) return;
+      // yang sudah punya rencana cukup melihat topiknya sendiri; sisanya satu ketukan lagi di Learn
+      const mine = L.prof ? [...new Set([activePath(), ...goalsOf(L.prof).map(pathOf)])].filter(Boolean) : JP;
+      grid.innerHTML = topicCards(mine); grid.classList.toggle("mine", mine.length < JP.length);
+      $("#idemore").innerHTML = mine.length < JP.length ? `<button type="button" class="pill light" data-alltopics>${IC("layers")}${LL("Lihat semua topik", "See all topics")}</button>` : "";
+      $("#idelede").textContent = mine.length < JP.length ? LL("Topik pilihanmu. Bebas pindah kapan saja.", "The topics you picked. Switch anytime.") : LL("Mau belajar apa? Pilih satu, urutannya sudah disusun dari yang paling dasar.", "What do you want to learn? Pick one. Lessons go in order, starting from the basics."); };
+    const toEl = id => requestAnimationFrame(() => { const e = document.getElementById(id); if (!e) return; const y = e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 140); scrollTo({ top: Math.max(0, y) }); (e.matches("h3,h4") ? e : e.querySelector("h3,h4"))?.focus({ preventScroll: true }); });
+    const pickTopic = id => { if (!pathOf(id)) return; L.path = id; view = id; sel = null; sfx("tap"); saveL(); view = headOf(pathOf(id)) ? null : id; renderLearn(); showPane("belajar", { push: true }); requestAnimationFrame(() => { scrollTo({ top: 0 }); $("#pt-h")?.focus({ preventScroll: true }); }); };
+    // dibuka dari History, Today's Read, dan Games: tunjukkan bagian yang tepat tanpa mengganti topik aktif
+    const showStage = (pid, sid) => { view = pid; sel = null; goPane("belajar", { scroll: false }); renderPath(); setTimeout(() => toEl(sid), 60); };
+    window.TL_SHOW = {
+      idea: id => showStage("zero", "bab-" + id),
+      unit: ui => { const u = LE.units[ui]; if (!u) return; const p = pathWith(u.lessons[0].id); showStage(p.id, p.st.find(x => x.ns.some(n => n.id === u.lessons[0].id)).id); }
     };
-    $("#idegrid")?.addEventListener("click", ev => {
-      const a = ev.target.closest("[data-idea]"); if (!a) return;
-      ev.preventDefault();
-      showPane("belajar", { push: true });
-      requestAnimationFrame(() => { const t = document.getElementById("bab-" + a.dataset.idea); if (t) { t.scrollIntoView({ block: "start" }); t.querySelector(".le-cht")?.focus({ preventScroll: true }); } });
-    });
+    $("#idemore")?.addEventListener("click", ev => { if (ev.target.closest("[data-alltopics]")) { goPane("belajar", { scroll: false }); setTimeout(() => toEl("semua-topik"), 60); } });
+    $("#idegrid")?.addEventListener("click", ev => { const a = ev.target.closest("[data-topic]"); if (a) pickTopic(a.dataset.topic); });
     const renderLearn = () => { renderPath(); renderSide(); renderIdeas(); };
     renderLearn(); renderPlan(); renderStreak();
 
@@ -2279,7 +2195,7 @@
       steps = steps.map(prep).filter(Boolean);
       if (!steps.length) return;
       const meta = kind === "lesson" ? META[id] : null;
-      S = { kind, id, node, title, xp, queue: steps, base: steps.length, i: 0, prog: 0, hearts: 5, mistakes: 0, asked: 0, requeued: new Set(), graded: new Set(), t0: Date.now(), phase: meta ? "intro" : "ask", pick: null, seen: new Set(), names: new Set(), meta };
+      S = { kind, id, node, path: view && pathOf(view).st.some(x => x.ns.includes(node)) ? pathOf(view) : pathWith(id), title, xp, queue: steps, base: steps.length, i: 0, prog: 0, hearts: 5, mistakes: 0, asked: 0, requeued: new Set(), graded: new Set(), t0: Date.now(), phase: meta ? "intro" : "ask", pick: null, seen: new Set(), names: new Set(), meta };
       if (ov.hidden) sfx("open");
       ov.hidden = false; document.body.classList.add("lock");
       if (meta) drawIntro(); else drawStep();
@@ -2301,7 +2217,7 @@
     // layar pembuka: tujuan pelajaran dan kata kunci (bisa diketuk untuk melihat arti dan asal namanya)
     const drawIntro = () => {
       const l = S.node.l, terms = lessonTerms(l), qn = l.steps.filter(s => s.t !== "card").length;
-      shell(`<div class="le-khead"><span class="le-art" aria-hidden="true">${IC(l.icon || S.node.u.icon)}</span><div><p class="le-kind">${esc(S.node.u.title)} · Pelajaran ${S.node.li + 1}</p><h2 class="le-h">${esc(S.title)}</h2></div></div>
+      shell(`<div class="le-khead"><span class="le-art" aria-hidden="true">${IC(l.icon || S.node.u.icon)}</span><div><p class="le-kind">${esc(S.path.title)} · ${esc(stepLabel(S.path, S.node))}</p><h2 class="le-h">${esc(S.title)}</h2></div></div>
         ${S.meta.why ? `<div class="le-why"><p class="le-gh">${IC("lightbulb")}<b>Kenapa ini penting buat kamu</b></p><p>${gloss(S.meta.why)}</p></div>` : ""}
         <div class="le-goal"><p class="le-gh">${IC("target")}<b>Setelah pelajaran ini, kamu bisa</b></p><p>${gloss(S.meta.goal)}</p></div>
         ${terms.length ? `<div class="le-kw"><p class="le-gh">${IC("book-marked")}<b>Kata kunci</b><span>Ketuk untuk melihat arti dan asal namanya</span></p><div class="le-kwl">${terms.map(i => `<button type="button" class="term le-kwb" data-term="${i}" aria-expanded="false">${esc(GL[i].term)}</button>`).join("")}</div></div>` : ""}
@@ -2508,7 +2424,7 @@
       }
       if (gotFreeze) setTimeout(() => toast(`${L.streak.n} hari beruntun! Dapat 1 Streak Freeze`), 600);
       if (S.kind === "practice") L.revDay = dayKey();
-      if (S.kind !== "practice") L.last = S.id;
+      if (S.kind !== "practice") { L.last = S.id; L.path = S.path.id; view = null; }
       if (S.kind !== "practice") L.done[S.id] = { at: dayKey(), best: Math.max(L.done[S.id]?.best || 0, S.asked ? Math.round((S.asked - S.mistakes) / S.asked * 100) : 100) };
       saveL();
       const acc = S.asked ? Math.max(0, Math.round((S.asked - S.mistakes) / S.asked * 100)) : 100;
@@ -2521,6 +2437,7 @@
           <p class="le-spell">${esc(rand(WZ_SPELLS))}</p>
           <button type="button" class="pill light sm le-sharec" data-le="sharecard">${IC("share-2")}Bagikan</button>
           <p>${today >= GOAL && today - gain < GOAL ? "Target harian tercapai. " : ""}${streakNow() > 1 ? `${streakNow()} hari beruntun. ` : ""}${perfect ? "Tanpa satu kesalahan pun." : "Soal yang salah akan muncul lagi di review berikutnya."} ${S.kind === "practice" ? "Soal yang benar dijadwalkan ulang makin jarang: 1, 3, 7, 16, lalu 35 hari." : ""}</p>
+          ${S.kind === "practice" ? "" : (() => { const [d, t] = progOf(S.path), n = headOf(S.path); return `<div class="le-road"><div class="le-meter" aria-hidden="true"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></div><p><b>${esc(S.path.title)}</b> · ${d} ${LL("dari", "of")} ${t} ${LL("pelajaran", "lessons")}</p><p>${n ? `${LL("Berikutnya", "Next")}: <b>${esc(TLT(n.title))}</b>` : LL("Topik ini tamat. Keren!", "You finished this topic. Well done!")}</p></div>`; })()}
           ${S.meta ? `<div class="le-recap"><p class="le-gh">${IC("list-ordered")}<b>Intinya</b></p><ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol></div>` : ""}
           <div class="le-res"><div class="xp">${GIC("zap")}<b>+${gain}</b><span>XP</span></div><div>${IC("target")}<b>${acc}%</b><span>akurasi</span></div><div>${IC("clock")}<b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</b><span>waktu</span></div></div>
           ${evs.length ? `<div class="le-evs"><p>${IC("book-open")}Baca lebih lanjut di Timeline</p><ul class="pseel">${evs.map(it => `<li><button type="button" data-le="goto" data-id="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul></div>` : ""}
@@ -2589,13 +2506,14 @@
       if (a && a.dataset.le === "start") { const n = nodes.find(x => x.id === a.dataset.id); sel = null; return start(n.kind, n.id); }
       if (a && a.dataset.le === "practice") return start("practice");
       if (a && a.dataset.le === "ob") { ev.preventDefault(); return openOb(); }
-      const c = ev.target.closest("[data-ch]");
-      if (c) { ev.preventDefault(); const t = document.getElementById("bab-" + c.dataset.ch); if (t) { t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); t.querySelector(".le-cht")?.focus({ preventScroll: true }); } return; }
+      if (a && a.dataset.le === "topics") return toEl("semua-topik");
+      if (a && a.dataset.le === "plan") { ev.preventDefault(); draft = { ...L.prof, goals: goalsOf(L.prof) }; renderPlan(); goPane("beranda", { scroll: false }); setTimeout(() => $("#tplan")?.scrollIntoView({ block: "start" }), 60); return; }
+      const tc = ev.target.closest("[data-topic]"); if (tc) return pickTopic(tc.dataset.topic);
       const b = ev.target.closest("[data-node]");
       if (b) { sel = sel === b.dataset.node ? null : b.dataset.node; renderPath(); $(`[data-node="${b.dataset.node}"]`)?.focus(); return; }
-      if (sel && !ev.target.closest(".le-pop")) { sel = null; renderPath(); }
+      if (sel && !ev.target.closest(".pt-open")) { sel = null; renderPath(); }
     });
-    window.__learn = { start, L, nodes, get S() { return S; } };
+    window.__learn = { start, L, nodes, paths: JP, get S() { return S; } };
   }
 
   // ---- story mode: one entry per screen, like slides
@@ -2746,8 +2664,7 @@
     const IDL = (window.IDEAS && window.IDEAS.list) || [], ideaOf = n => IDL.find(d => d.n === n);
     const pats = RHY.map((p, i) => ({ ...p, i, evs: p.events.map(([t, n, c, d, k]) => ({ it: byT.get(t), n, c, d, k })).filter(e => e.it).sort((a, b) => a.it.t - b.it.t) })).filter(p => p.evs.length)
       .sort((a, b) => (a.idea || 99) - (b.idea || 99) || a.i - b.i);
-    const LCH = (window.LEARN && window.LEARN.chapters) || [];
-    const unitWhere = id => { const c = LCH.find(x => x.units.includes(id)); return !c ? "" : c.idea ? (c.units[0] === id ? `Core · Idea ${c.idea}` : `Idea ${c.idea} · ${c.title}`) : c.title; };
+        const unitWhere = id => { const u = LU.find(x => x.id === id), p = u && (window.PATHS || []).find(p => p.stages.some(x => x[1].includes(u.lessons[0].id))); return p ? p.title : ""; };
     let cur = Math.max(0, pats.findIndex(p => p.id === store.get("rima", ""))), stg = 0;
     const stepHtml = p => {
       const rows = p.evs.filter(e => e.c && e.c[stg]);
@@ -2811,9 +2728,9 @@
       if (ev.target.closest("[data-rstory]")) { const p = pats[cur]; return openStory(p.evs.map(e => e.it), p.title); }
       const g = ev.target.closest("[data-goto]"); if (g) return jumpTo(g.dataset.goto);
       const ri = ev.target.closest("[data-ridea]");
-      if (ri) { ev.preventDefault(); goPane("belajar", { scroll: false }); setTimeout(() => document.getElementById("bab-" + ri.dataset.ridea)?.scrollIntoView({ block: "start" }), 60); return; }
+      if (ri) { ev.preventDefault(); window.TL_SHOW?.idea(ri.dataset.ridea); return; }
       const lu = ev.target.closest("[data-runit]");
-      if (lu) { goPane("belajar", { scroll: false }); setTimeout(() => document.getElementById("leu-" + lu.dataset.runit)?.closest(".le-unit")?.scrollIntoView({ block: "start" }), 60); }
+      if (lu) window.TL_SHOW?.unit(+lu.dataset.runit);
     });
     whenShown("rima", () => select(cur));
   }
@@ -3162,7 +3079,7 @@
     $("#kutipan").addEventListener("click", onQ); qHero.addEventListener("click", onQ);
     drawHero(); drawGrid();
   }
-  const openUnit = ui => { goPane("belajar", { scroll: false }); setTimeout(() => document.getElementById("leu-" + ui)?.closest(".le-unit")?.scrollIntoView({ block: "start" }), 60); };
+  const openUnit = ui => window.TL_SHOW?.unit(ui);
   window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast, nameBox, avatar, fmtWhen, yr, goPane, sfx, openUnit, openRima: id => openRima(id), reduceMotion };
   renderSaved(); renderMyPhotos();
   syncOrder();
