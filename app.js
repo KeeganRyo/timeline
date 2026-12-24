@@ -1903,7 +1903,10 @@
         : n ? `Belum belajar hari ini. Sisa ${left} jam sebelum streak putus.`
         : L.streak.best ? "Satu pelajaran hari ini sudah cukup untuk mulai lagi."
         : "Selesaikan satu pelajaran untuk mulai streak.";
-      const [face, say] = wzMood();
+      const [face, say] = wzMood(), nx = nextNode();
+      // sudah belajar hari ini: tetap ada jalan untuk lanjut, tapi tombolnya tenang karena satu sehari sudah cukup
+      const more = !nx ? IC("rotate-ccw") + LL("Latihan sebentar", "Quick practice")
+        : IC("play") + (nx.kind === "lesson" ? LL("Lanjut pelajaran berikutnya", "Continue to next lesson") : LL("Lanjut ke ulangan", "Continue to review"));
       el.className = `swidget${doneToday ? " lit" : ""}`;
       el.innerHTML = `<div class="sw-main">
           <p class="sw-n">${GIC("flame")}<b>${n}</b><span>${window.TL_LANG === "en" ? (n === 1 ? "day" : "days") : "hari"}</span></p>
@@ -1919,7 +1922,9 @@
           <span class="sw-chip frz" title="Streak Freeze menjaga streak kalau kamu absen sehari. Dapat satu tiap 7 hari beruntun, maksimal 2.">${GIC("freeze")}${L.freeze.n} Streak Freeze</span>
           ${Math.max(L.streak.best || 0, n) ? `<span class="sw-chip">${GIC("trophy")}Terbaik ${Math.max(L.streak.best || 0, n)} hari</span>` : ""}
           ${weekChip()}
-          ${doneToday ? "" : `<button type="button" class="pill flame sm" data-sw="go">${IC("play")}${n ? "Jaga streak" : "Mulai"}</button>`}
+          ${doneToday
+            ? `<button type="button" class="pill light sm" data-sw="go">${more}</button>`
+            : `<button type="button" class="pill flame sm" data-sw="go">${IC("play")}${n ? "Jaga streak" : "Mulai"}</button>`}
         </div>
         <div class="sw-acts">
           <button type="button" class="sw-act" data-sw="remind" aria-expanded="false">${IC("bell")}Pengingat</button>
