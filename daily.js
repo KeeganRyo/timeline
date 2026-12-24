@@ -4,7 +4,7 @@
 // pull request sebelum tayang; sisanya ditulis manual. Satu draf dipakai semua pengguna, jadi biayanya tidak bertambah per orang.
 // card = dua kalimat pendek untuk gambar "Jelasin ke temen" (share.js). Setelah mengubah judul, lead, atau foto, jalankan
 // node scripts/daily/pages.mjs supaya halaman link di baca/ dan read/ ikut baru.
-// Dimuat setelah app.js dan share.js (memakai window.TL, window.IDEAS, window.SCENE, window.DAILY_SHARE).
+// Dimuat setelah app.js (memakai window.TL, window.IDEAS, window.SCENE); share.js dimuat sendiri saat berita dibuka.
 window.DAILY = [
   {
     "id": "d20261223-harga-cabai",
@@ -332,10 +332,11 @@ window.DAILY = [
   const { esc, IC, store, jumpTo, evByTitle, goPane } = TL;
   const IDL = (window.IDEAS && window.IDEAS.list) || [];
   const BLN = window.TL_MON;
-  const fmt = d => { const [y, m, dd] = d.split("-").map(Number); return `${dd} ${BLN[m - 1]} ${y}`; };
+  const fmt = d => { const [y, m, dd] = d.split("-").map(Number); return LL(`${dd} ${BLN[m - 1]} ${y}`, `${BLN[m - 1]} ${dd}, ${y}`); };
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   const done = () => { const v = store.get("daily", {}); return v && typeof v === "object" ? v : {}; };
   let cur = 0, picked = null, open = false;
+  const VER = (document.currentScript && document.currentScript.src.match(/\?v=\d+/) || [""])[0];
 
   const evBtn = (title, lab) => {
     const it = evByTitle.get(title); if (!it) return "";
@@ -357,7 +358,15 @@ window.DAILY = [
     </div>`;
   };
 
+  // share.js (pembuat gambar) dimuat saat sebuah berita dibuka, supaya Home tetap ringan
+  let shareP = null;
+  const loadShare = () => shareP ||= new Promise((ok, no) => {
+    const s = document.createElement("script"); s.src = "share.js" + VER;
+    s.onload = () => ok(window.DAILY_SHARE); s.onerror = () => { shareP = null; s.remove(); no(new Error("share.js")); };
+    document.head.appendChild(s);
+  });
   const render = () => {
+    if (open) loadShare().catch(() => {});
     const d = D[cur], dn = done();
     const chips = d.ideas.map(n => IDL.find(x => x.n === n)).filter(Boolean)
       .map(x => `<a class="idechip dl-idea ia${x.n}" href="#belajar" data-didea="${x.id}">${IC(x.icon)}Idea ${x.n} · ${esc(x.title)}</a>`).join("");
@@ -388,8 +397,8 @@ window.DAILY = [
 
         ${quiz(d)}
 
-        ${window.DAILY_SHARE ? `<div class="dl-tell"><img src="icons/wizi-wink.svg" alt="" width="56" height="56"><p>${LL("Udah ngerti ceritanya?", "Does it make sense now?")}</p>
-          <button type="button" class="pill flame" data-dshare>${IC("share-2")}${LL("Jelasin ke temen", "Explain it to a friend")}</button></div>` : ""}
+        <div class="dl-tell"><img src="icons/wizi-wink.svg" alt="" width="56" height="56"><p>${LL("Udah ngerti ceritanya?", "Does it make sense now?")}</p>
+          <button type="button" class="pill flame" data-dshare>${IC("share-2")}${LL("Jelasin ke temen", "Explain it to a friend")}</button></div>
         </div>` : ""}
 
         <footer class="dl-foot">
@@ -428,7 +437,11 @@ window.DAILY = [
   fromLink(); window.addEventListener("hashchange", fromLink);
 
   root.addEventListener("click", ev => {
-    const sh = ev.target.closest("[data-dshare]"); if (sh) { window.DAILY_SHARE.open(D[cur], sh); return; }
+    const sh = ev.target.closest("[data-dshare]"); if (sh) {
+      const d = D[cur];
+      loadShare().then(s => s.open(d, sh)).catch(() => TL.toast(LL("Belum bisa dibuka. Cek koneksimu, lalu coba lagi.", "Can't open this yet. Check your connection and try again.")));
+      return;
+    }
     const day = ev.target.closest("[data-dday]");
     if (day) {
       cur = +day.dataset.dday; picked = null; open = false;

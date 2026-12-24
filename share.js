@@ -1,5 +1,5 @@
 // "Jelasin ke temen": gambar ringkas satu berita Today's Read (apa yang terjadi, siapa yang kena, apa sesudahnya)
-// beserta link ke berita itu. Dimuat setelah app.js, dipakai daily.js.
+// beserta link ke berita itu. Dimuat oleh daily.js saat sebuah berita dibuka.
 // Link mengarah ke halaman kecil di baca/ (Indonesia) atau read/ (Inggris) buatan scripts/daily/pages.mjs,
 // supaya preview di WhatsApp memakai judul dan foto beritanya.
 (() => {
