@@ -1,0 +1,66 @@
+[
+ {
+  "topic": "pangan",
+  "src": "images/daily-beras.jpg",
+  "alt": "Karung beras berbagai jenis di Pasar Mandiri Kelapa Gading, Jakarta",
+  "artist": "Midori",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Indonesian_rice_vendor.JPG"
+ },
+ {
+  "topic": "pangan",
+  "src": "images/daily-harga-cabai.jpg",
+  "alt": "Kios cabai di Pasar Induk Pare, Kediri",
+  "artist": "Indonesiagood",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kios_Cabai_di_Pasar_Induk_Pare_Kediri.jpg"
+ },
+ {
+  "topic": "pangan",
+  "src": "images/daily-sambal.jpg",
+  "alt": "Sambal dan lauk dijual di lapak pasar",
+  "artist": "Goosmurf",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambal_on_Indonesian_Market.jpeg"
+ },
+ {
+  "topic": "energi",
+  "src": "images/daily-harga-bbm.jpg",
+  "alt": "Pompa Pertamax, Pertalite, dan Solar di sebuah SPBU Pertamina",
+  "artist": "Henri Aja",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SPBU_Pertamina_2022.jpg"
+ },
+ {
+  "topic": "bank-sentral",
+  "src": "images/daily-bi-rate.jpg",
+  "alt": "Gedung Bank Indonesia di Jalan M.H. Thamrin, Jakarta",
+  "artist": "Medelam",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gedung_Bank_Indonesia_di_Jakarta_(2026)_01.jpg"
+ },
+ {
+  "topic": "pembayaran",
+  "src": "images/daily-qris.jpg",
+  "alt": "Gerobak makanan dengan kode QRIS di jendelanya",
+  "artist": "VulcanSphere",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Food_cart_with_QRIS_on_window.jpg"
+ },
+ {
+  "topic": "perdagangan",
+  "src": "images/daily-pelabuhan.jpg",
+  "alt": "Terminal peti kemas di Pelabuhan Tanjung Priok, Jakarta",
+  "artist": "Niels Johannes",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tanjung_Priok_container_terminal_2006.jpg"
+ },
+ {
+  "topic": "umum",
+  "src": "images/daily-sudirman.jpg",
+  "alt": "Gedung perkantoran di kawasan Sudirman, Jakarta",
+  "artist": "BxHxTxCx",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sudirman_masa_kini_(30378051001).jpg"
+ }
+]

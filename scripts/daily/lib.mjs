@@ -45,8 +45,8 @@ export function appContext(W) {
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const isStr = (s, max) => typeof s === "string" && s.trim().length > 0 && (!max || s.length <= max);
 
-// periksa satu berita; mengembalikan daftar masalah (kosong = lolos)
-export function checkEntry(d, C) {
+// periksa satu berita; mengembalikan daftar masalah (kosong = lolos). Foto wajib, kecuali di tahap tulis (foto dipilih sesudahnya)
+export function checkEntry(d, C, { photo = true } = {}) {
   const bad = [], at = d && d.id ? d.id : "(tanpa id)";
   const need = (ok, msg) => { if (!ok) bad.push(`${at}: ${msg}`); };
   if (!d || typeof d !== "object") return ["berita bukan objek"];
@@ -73,7 +73,7 @@ export function checkEntry(d, C) {
   need(isStr(q.q, 160) && Array.isArray(q.opts) && q.opts.length === 3 && q.opts.every(o => isStr(o, 160)) && Number.isInteger(q.ok) && q.ok >= 0 && q.ok < 3 && isStr(q.why, 320), "q harus punya pertanyaan, 3 pilihan, ok 0-2, dan why");
   need(Array.isArray(d.src) && d.src.length >= 1 && d.src.every(s => Array.isArray(s) && s.length === 2 && isStr(s[0], 120) && /^https:\/\/[^\s]+$/.test(s[1])), "src harus 1+ pasangan [nama sumber, URL https]");
   if (d.en != null) bad.push(...checkEn(d, d.en));
-  if (d.photo != null) need(["src", "alt", "artist", "license", "page"].every(k => isStr(d.photo[k])), "photo harus lengkap: src, alt, artist, license, page");
+  if (photo || d.photo != null) need(d.photo && ["src", "alt", "artist", "license", "page"].every(k => isStr(d.photo[k])) && /^images\/[\w./-]+\.jpg$/.test(d.photo.src) && /^https:\/\//.test(d.photo.page), "setiap berita wajib punya foto lengkap: src (images/….jpg), alt, artist, license, page");
   return bad;
 }
 
@@ -88,6 +88,7 @@ export function checkEn(d, e) {
   need(Array.isArray(e.next) && e.next.length === d.next.length && e.next.every(s => isStr(s, 270)), "next harus sejumlah aslinya (maks 270 huruf)");
   if (d.rhyme) need(e.rhyme && isStr(e.rhyme.same, 320) && isStr(e.rhyme.diff, 400), "rhyme.same / rhyme.diff salah");
   need(e.q && isStr(e.q.q, 200) && Array.isArray(e.q.opts) && e.q.opts.length === d.q.opts.length && e.q.opts.every(o => isStr(o, 200)) && isStr(e.q.why, 400), "q harus punya q, pilihan sejumlah aslinya, dan why");
+  if (d.photo) need(isStr(e.alt, 200), "alt (keterangan foto) wajib, maks 200 huruf");
   need(Array.isArray(e.src) && e.src.length === d.src.length && e.src.every(s => isStr(s, 140)), "src harus sejumlah aslinya");
   return bad;
 }

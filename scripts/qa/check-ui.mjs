@@ -97,6 +97,30 @@ function detect() {
   return out;
 }
 
+// tombol atau kolom isian yang tidak kelihatan bentuknya: warnanya sama dengan latar dan tanpa garis atau bayangan.
+// Contoh nyata: pilihan jawaban Quiz di mode terang (putih di atas putih, garisnya transparan).
+function invisibleControls() {
+  const P = s => { const m = (s.match(/[\d.]+/g) || []).map(Number); return /^color\(srgb/.test(s) ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : /^rgb/.test(s) ? [m[0], m[1], m[2], m[3] ?? 1] : [0, 0, 0, 0]; };
+  const over = (f, g) => [0, 1, 2].map(i => f[i] * f[3] + g[i] * (1 - f[3])).concat(1);
+  const far = (a, b) => Math.max(...[0, 1, 2].map(i => Math.abs(a[i] - b[i]))) > 5;
+  const back = e => {
+    const st = [];
+    for (let a = e; a; a = a.parentElement) { const c = getComputedStyle(a); if (/url\(/.test(c.backgroundImage)) return null; const k = P(c.backgroundColor); if (k[3] > 0) st.push(k); if (k[3] >= 1) break; }
+    return st.reverse().reduce((r, k) => over(k, r), [255, 255, 255, 1]);
+  };
+  const out = [];
+  for (const e of document.querySelectorAll("button,select,textarea,input:not([type=range],[type=checkbox],[type=radio],[type=file])")) {
+    const r = e.getBoundingClientRect(), c = getComputedStyle(e), bg = P(c.backgroundColor);
+    if (r.width < 28 || r.height < 28 || bg[3] === 0 || c.visibility === "hidden" || !(e.textContent.trim() || e.placeholder)) continue; // latar transparan = tombol teks, memang tanpa bentuk
+    const pb = back(e.parentElement); if (!pb) continue;
+    const me = over(bg, pb); if (far(me, pb)) continue;
+    if (["Top", "Right", "Bottom", "Left"].some(s => parseFloat(c[`border${s}Width`]) > 0 && far(over(P(c[`border${s}Color`]), me), pb))) continue;
+    if ((c.boxShadow.match(/(?:rgba?|color)\([^)]*\)/g) || []).some(s => far(over(P(s), pb), pb))) continue;
+    out.push(`tombol tidak kelihatan bentuknya: ${e.tagName.toLowerCase()}.${String(e.className).trim().split(/\s+/).join(".")} "${(e.textContent.trim() || e.placeholder).slice(0, 30)}"`);
+  }
+  return [...new Set(out)];
+}
+
 // teks yang nyaris tidak terbaca: kontras di bawah 3:1 terhadap warna latar terdekat (latar bergambar dilewati)
 function lowContrast() {
   const c = s => { const m = (s.match(/[\d.]+/g) || []).map(Number); return /^color\(srgb/.test(s) ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : [m[0], m[1], m[2], m[3] ?? 1]; };
@@ -179,7 +203,7 @@ for (const m of MODES) {
       await p.evaluate(h => { location.hash = h; }, pane); await p.waitForTimeout(700);
       if (pane === "linimasa") { await p.evaluate(() => [...document.querySelectorAll("#tl .morebtn")].slice(0, 60).forEach(b => b.click())); await p.waitForTimeout(500); }
       await check(`halaman #${pane}`);
-      for (const msg of await p.evaluate(lowContrast)) add(msg, `halaman #${pane}`);
+      for (const msg of [...await p.evaluate(lowContrast), ...await p.evaluate(invisibleControls)]) add(msg, `halaman #${pane}`);
       const left = await p.evaluate(id => { const orig = [...document.querySelectorAll(`#${id} [lang="id"]`)].map(e => e.innerText.trim()); const t = document.getElementById(id).innerText.split("\n").filter(x => !/, (Public domain|CC )|short for|Indonesian word|in Indonesian/i.test(x) && !orig.some(o => o.includes(x.trim()))); return t.filter(x => (x.match(/\b(yang|dengan|untuk|tidak|adalah|karena|menjadi|setelah|sebagai|dari|lahir|wafat|kejadian|tahun|bulan|juta|miliar|triliun|pilih|cari|soal|benar|kutipan|istilah)\b/gi) || []).length >= 1).slice(0, 3); }, pane);
       for (const x of left) add(`teks Indonesia di versi Inggris: "${x.trim().slice(0, 90)}"`, `halaman #${pane}`);
     }
@@ -205,7 +229,7 @@ for (const m of MODES) {
   if (bar && bar.gap > 8) add(`bar tab menyisakan ruang kosong ${bar.gap}px`, "bar tab");
   const rhythm = [];
   for (const pane of PANES) { await p.evaluate(h => { location.hash = h; }, pane); await p.waitForTimeout(450); await check(`halaman #${pane}`);
-    for (const msg of await p.evaluate(lowContrast)) add(msg, `halaman #${pane}`);
+    for (const msg of [...await p.evaluate(lowContrast), ...await p.evaluate(invisibleControls)]) add(msg, `halaman #${pane}`);
     const mis = await p.evaluate(id => {
       const cur = document.querySelector("#subnav a[aria-current]"), el = document.getElementById(id);
       if (!cur || !el || el.hidden || cur.getAttribute("href") !== "#" + id) return "";

@@ -6,6 +6,7 @@
 window.DAILY = [
   {
     "id": "d20261223-harga-cabai",
+    "photo": {"src": "images/daily-harga-cabai.jpg", "alt": "Kios cabai di Pasar Induk Pare, Kediri", "artist": "Indonesiagood", "license": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kios_Cabai_di_Pasar_Induk_Pare_Kediri.jpg"},
     "date": "2026-12-23",
     "by": "ai",
     "min": 2,
@@ -83,6 +84,7 @@ window.DAILY = [
   },
   {
     "id": "d20261222-harga-bbm",
+    "photo": {"src": "images/daily-harga-bbm.jpg", "alt": "Pompa Pertamax, Pertalite, dan Solar di sebuah SPBU Pertamina", "artist": "Henri Aja", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:SPBU_Pertamina_2022.jpg"},
     "date": "2026-12-22",
     "by": "ai",
     "min": 2,

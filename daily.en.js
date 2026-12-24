@@ -4,6 +4,7 @@
 // Dimuat i18n.js hanya di mode Inggris.
 window.DAILY_EN = {
   "d20261223-harga-cabai": {
+    alt: "A chili stall at Pare central market in Kediri, East Java",
     title: "Chili and rice prices rise before Christmas, but the government says food stocks are enough",
     lead: "Chili and rice are everyday kitchen staples, so when their prices rise before the Christmas holidays, people feel it right away.",
     what: [
@@ -37,6 +38,7 @@ window.DAILY_EN = {
     src: ["detikFinance, Dec 21, 2026", "Kontan/Momsmoney, Dec 22, 2026 (Bank Indonesia PIHPS data)"]
   },
   "d20261222-harga-bbm": {
+    alt: "Pumps for Pertamax, Pertalite and Solar (diesel) fuel at a Pertamina gas station",
     title: "Pertalite and Solar prices held until the end of 2026, no decision yet for 2027",
     lead: "Almost everyone who rides a motorbike, drives or takes public transport feels it if subsidized fuel prices change next year.",
     what: [
