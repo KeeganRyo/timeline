@@ -1924,21 +1924,6 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 .hcard h1{font-size:clamp(42px,6vw,80px);line-height:.98}
 .hcard .lede{max-width:46ch;font-size:16px}
 .hr{justify-content:flex-end}
-.hnext{display:flex;flex-direction:column;gap:10px;padding:22px 22px 18px;border-radius:22px;color:#fff;text-decoration:none;
-  background:var(--grain-hi),linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.12),0 20px 40px -24px rgba(0,0,0,.6);transition:transform .25s ease,box-shadow .25s ease}
-.hnext:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.18),0 26px 50px -26px rgba(0,0,0,.7)}
-.hnext:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.hnl{display:flex;align-items:center;gap:8px;font:500 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62)}
-.hnl .ic{width:15px;height:15px;color:#a78bfa}
-.hnt{font:600 clamp(22px,2.2vw,27px)/1.15 var(--serif);letter-spacing:-.025em}
-.hnw{font-size:14px;line-height:1.55;color:rgba(255,255,255,.72);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.hnbar{display:block;height:4px;margin-top:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
-.hnbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a78bfa,#c4b5fd)}
-.hnm{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,.6)}
-.hngo{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#fff}
-.hngo .ic{width:15px;height:15px;transition:transform .25s ease}
-.hnext:hover .hngo .ic{transform:translateX(3px)}
 
 /* hari ini: kutipan + On This Day berdampingan */
 /* jarak atas ikut .band, sama seperti pane lain */
@@ -2138,7 +2123,6 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 :root[data-theme=light] .hcard::before{opacity:.32}
 :root[data-theme=light] .hcard::after{opacity:.22}
 :root[data-theme=light] :is(.le-uhead,.rhead)::before{opacity:.55}
-:root[data-theme=light] .hnext{background:var(--grain-soft),linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* tombol: teks tidak boleh keluar dari kotaknya */
 .btn,.chip{white-space:nowrap}
@@ -3071,7 +3055,7 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 
 /* label kecil di atas kartu: satu gaya (mono, huruf kapital) di Home, Learn, tutor, dan onboarding */
 .tp-k,.ob-k{font:500 11.5px/1.3 var(--mono);letter-spacing:.06em}
-.hnl,.le-nk,.iden,.idelk{font-size:11.5px;letter-spacing:.06em}
+.le-nk,.iden,.idelk{font-size:11.5px;letter-spacing:.06em}
 .le-nk .ic{color:#a78bfa}
 /* kartu tujuh ide di HP: ikon di samping judul supaya kartu lebih pendek dan rapat */
 @media (max-width:560px){
@@ -3312,14 +3296,6 @@ html,body{background:var(--canvas)}
 :root[data-theme] .qhero .pill:not(.flame,.dark){color:var(--hink)!important;background:rgba(var(--hk),0.084)!important}
 :root[data-theme] .hcard .eyebrow{color:rgba(var(--hk),0.90)!important}
 :root[data-theme] .qhero .qorig span{color:rgba(var(--hk),0.80)!important}
-:root[data-theme] .hnext{color:var(--hink)!important}
-:root[data-theme] .hnext:focus-visible{outline:2px solid var(--hink)!important}
-:root[data-theme] .hnl{color:rgba(var(--hk),0.62)!important}
-:root[data-theme] .hnl .ic{color:var(--hacc)!important}
-:root[data-theme] .hnw{color:rgba(var(--hk),0.72)!important}
-:root[data-theme] .hnbar{background:rgba(var(--hk),0.084)!important}
-:root[data-theme] .hnm{color:rgba(var(--hk),0.60)!important}
-:root[data-theme] .hngo{color:var(--hink)!important}
 :root[data-theme] .rhead{color:var(--hink)!important}
 :root[data-theme] .rhead :is(.reyb,.rline){color:rgba(var(--hk),0.74)!important}
 :root[data-theme] .swidget{color:var(--hink)!important}
@@ -3356,7 +3332,6 @@ html,body{background:var(--canvas)}
 :root[data-theme] :is(.swidget,.le-nextbox,.hcard,.rhead,.qhero,.le-uhead,.idelens) :is(.pill.flame,.pill.dark,.btn.dark){background:var(--btn)!important;color:var(--btn-ink)!important}
 :root[data-theme] .swidget .sw-rem .chip{background:var(--hsurf)!important;color:var(--hink)!important}
 /* kartu berikutnya di hero: putih bersih di atas pastel */
-:root[data-theme] .hcard .hnext{background:var(--hsurf)!important;border:0!important;box-shadow:0 1px 0 rgba(var(--hk),.06)!important}
 :root[data-theme] .hcard .hbub{background:var(--hsurf)!important}
 :root[data-theme] .hcard .hbub::before{background:var(--hsurf)!important}
 .hgreet .wz-hero{background:none}
@@ -3458,3 +3433,45 @@ html,body{background:var(--canvas)}
   .cbars li.win .cval em{display:block;padding:0;background:none;font-size:12px;color:var(--acc-ink)}
   .cbars li.win .cval em::before{content:none}
 }
+
+/* tujuan belajar: bisa pilih sampai tiga, nomor = prioritas */
+.gopt-m>span{flex:1}
+.gnum{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line3);font:700 13px/1 var(--sans,inherit);font-style:normal}
+.gnum.on{background:var(--btn);color:var(--btn-ink);box-shadow:none}
+.gopt-m[disabled]{opacity:.45;cursor:default}
+.tp-hint{margin:-4px 0 10px;font-size:13.5px;color:var(--muted)}
+.ob-goals{list-style:none;margin:14px 0 16px;padding:0;display:grid;gap:8px;font-weight:600}
+.ob-goals li{display:flex;align-items:center;gap:10px}
+.ob-sub b{color:var(--ink)}
+.ob-act .pill[disabled]{opacity:.45;cursor:not-allowed}
+.ob-two .pill{flex:1 1 0!important;justify-content:center}
+/* sambutan: latar polos, di HP memenuhi layar tanpa kartu di atas kartu */
+.obdlg{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ob-dots li{background:var(--line3)}
+.tp-opt{border-width:2px;border-color:var(--line2);background:var(--gl)}
+@media (max-width:560px){:root[data-theme] .ob-in{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px 8px}}
+
+/* ==== Hero: satu tebakan sekali ketuk ==== */
+.hsr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+.hgreet{align-items:center}
+.hlab{display:block;margin-bottom:4px;font-size:13px;font-weight:600;line-height:1.35;color:var(--hacc)}
+.hq{display:block;font:600 clamp(18px,2vw,24px)/1.3 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
+.hguess{display:grid;gap:12px}
+.hopts{display:grid;gap:8px}
+.hopt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:12px 18px;border:2px solid rgba(var(--hk),.14);border-radius:16px;background:var(--hsurf);color:var(--hink);font:600 15.5px/1.3 var(--sans,inherit);text-align:left;cursor:pointer;box-shadow:0 2px 0 rgba(var(--hk),.1)}
+.hopt span{min-width:0;overflow-wrap:anywhere}
+.hopt .ic{flex:none;width:20px;height:20px}
+.hopt:active{transform:translateY(2px);box-shadow:none}
+.hopt[disabled]{cursor:default;transform:none;box-shadow:none}
+.hopt.dim,.hopt.wrong{opacity:.62}
+.hopt.right{border-color:#22a06b;background:color-mix(in srgb,#22a06b 16%,var(--hsurf))}
+.hopt.right .ic{color:#1b8558}
+:root[data-theme=dark] .hopt.right .ic{color:#5fd6a2}
+.hwhy{margin:2px 0;font-size:15px;line-height:1.55;color:var(--hink)}
+.hgo{justify-content:center;min-height:48px}
+@media (hover:hover){.hopt:not([disabled]):hover{border-color:var(--hacc)}}
+@media (min-width:701px){.hcard{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}.hgreet .wz-hero{width:104px;height:104px}.hbub{padding:18px 22px}}
+/* belum ada rencana belajar: kartu streak memakai seluruh lebar, tidak menyisakan kolom kosong */
+#rencana .tpgrid:has(.tp-intro){grid-template-columns:minmax(0,1fr)}
+.tpgrid:has(.tp-intro) .sw-week{max-width:360px}
+@media (min-width:701px){:root[data-theme] .hcard{padding:36px 40px}}

@@ -73,7 +73,7 @@
     "Jawab tiga pertanyaan singkat (30 detik). Tutor menandai ide yang paling penting untuk tujuanmu dan menyusun rencana harian, lalu kamu langsung masuk pelajaran pertama.": "Answer three quick questions (30 seconds). Your tutor highlights the ideas that matter most for your goal and builds a daily plan, then you jump straight into your first lesson.",
     "Atur tutor": "Set up tutor", "Atur tutorku": "Set up my tutor", "Langsung belajar": "Just start learning",
     "Ubah rencana belajarmu": "Change your learning plan", "Atur tutor pribadimu": "Set up your personal tutor",
-    "mulai dari peta tujuh ide": "start with the seven-idea map", "inti dulu, urut sesuai tujuanmu": "core first, ordered by your goal", "unit lanjutan langsung terbuka": "deeper units unlocked right away",
+    "mulai dari peta tujuh ide": "start with the seven-idea map", "inti dulu, lalu materi lanjutan": "core first, then deeper material", "unit lanjutan langsung terbuka": "deeper units unlocked right away",
     "Review": "Review", "Tidak ada yang jatuh tempo. Ingatanmu aman hari ini.": "Nothing is due. Your memory is safe today.",
     "Review muncul setelah kamu menyelesaikan pelajaran pertama.": "Review appears after you finish your first lesson.",
     "Ulangan unit": "Unit review", "Pelajaran berikutnya": "Next lesson", "Lanjutkan dengan review supaya tidak lupa.": "Continue with a review so you don't forget.",

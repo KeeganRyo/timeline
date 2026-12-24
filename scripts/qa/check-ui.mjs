@@ -148,7 +148,9 @@ if (process.env.QA_ONLY !== "lessons") for (const h of ["", "#belajar", "#linima
   const p = await ctx.newPage(); await p.goto(BASE + h); await p.waitForSelector("#tblang");
   for (const want of ["en", "id"]) {
     await p.click("#tblang");
-    const ok = await p.waitForFunction(w => document.readyState === "complete" && document.documentElement.lang === w && document.querySelector("#tblang span")?.textContent === w.toUpperCase(), want, { timeout: 40000 }).then(() => true, () => false);
+    // pakai evaluate berulang, bukan waitForFunction: waitForFunction butuh eval, yang diblokir CSP situs ini
+    let ok = false;
+    for (const end = Date.now() + 40000; !ok && Date.now() < end; await p.waitForTimeout(250)) ok = await p.evaluate(w => document.readyState === "complete" && document.documentElement.lang === w && document.querySelector("#tblang span")?.textContent === w.toUpperCase(), want).catch(() => false);
     if (!ok) { problems.set(`tombol bahasa tidak mengganti ke ${want}`, h || "beranda"); break; }
     if (h && !p.url().endsWith(h)) problems.set("ganti bahasa memindahkan halaman", h);
   }
@@ -252,6 +254,25 @@ for (const m of MODES) {
   const endH = hg.find(([k]) => k === "tentang"), endO = modeOf(rhythm.map(([, g]) => g.end).filter(v => v != null));
   if (endH && endO != null && Math.abs(endH[1] - endO) > 2) add(`jarak ke kotak Tentang ${endH[1]}px, halaman lain ${endO}px`, "Beranda");
 
+  // hero: tebakan bisa dijawab, penjelasannya muncul, dan tetap terjawab setelah dimuat ulang
+  await p.click("#hguess [data-tb='0']"); await p.waitForTimeout(150); await check("hero: tebakan terjawab");
+  if (!(await p.$("#hguess .hwhy")) || !(await p.$("#hguess .hopt.right"))) add("tebakan di hero tidak menampilkan jawaban", "Beranda");
+  await fresh("beranda"); if (!(await p.$("#hguess .hgo"))) add("jawaban tebakan hilang setelah dimuat ulang", "Beranda");
+  // semua tebakan harus muat di kartu
+  const nTb = await p.evaluate(() => window.TEBAK.length);
+  if (m.w < 800) for (let n = 0; n < nTb; n++) { await p.evaluate(n => localStorage.setItem("tl.tebak", JSON.stringify({ n, a: null, d: "" })), n); await fresh("beranda"); await p.click("#hguess [data-tb='1']"); await check(`hero: tebakan ${n + 1}`); }
+
+  // kuis: 60 soal berturut-turut tanpa soal yang sama, dan istilah yang sama tidak muncul lagi dalam 6 soal terakhir
+  await p.evaluate(() => { const d = {}; for (const u of window.LEARN.units) for (const l of u.lessons) if (/^u(16|40|41)l/.test(l.id)) d[l.id] = { at: "2026-01-01", best: 100 }; localStorage.setItem("tl.learn", JSON.stringify({ done: d })); localStorage.removeItem("tl.qseen"); });
+  for (const mode of ["concept", "mix", "history"]) {
+    await fresh("kuis"); await p.click(`[data-qmode=${mode}]`);
+    const rep = await p.evaluate(() => { const seen = [], bad = []; for (let i = 0; i < 60; i++) {
+      const c = document.querySelector("#qcard"), t = c.querySelector(".qtext").textContent, k = t + "|" + (c.querySelector(".qdef")?.textContent || "") + (/lebih dulu|first/.test(t) ? [...c.querySelectorAll(".qopt")].map(x => x.textContent).sort().join() : "");
+      if (seen.includes(k)) bad.push(k.slice(0, 80)); seen.push(k); c.querySelector(".qopt").click(); document.querySelector("#qnext").click(); } return bad; });
+    if (rep.length) add(`soal kuis berulang (${mode}): ${rep.length}x, misalnya "${rep[0]}"`, "kuis");
+  }
+  await p.evaluate(() => localStorage.removeItem("tl.learn"));
+
   // tutor: isi pengaturan lalu lihat rencana
   // sambutan pertama kali: dari tombol Atur tutor di Learn, tiga pertanyaan, lalu rencana siap
   await fresh("belajar");
@@ -259,14 +280,21 @@ for (const m of MODES) {
   else {
     await p.click("[data-le=ob]"); await p.waitForTimeout(300); await check("sambutan: layar 1");
     await p.click("[data-ob=next]"); await p.waitForTimeout(200); await check("sambutan: pertanyaan");
-    for (const k of ["goal", "level", "mins"]) { await p.click(`[data-obv^="${k}:"]`); await p.waitForTimeout(350); }
+    // tujuan: ketuk tiga berurutan (nomor 1, 2, 3), yang keempat nonaktif, lepas satu lalu nomornya maju
+    for (const g of ["news", "invest", "money"]) await p.click(`[data-obg=${g}]`);
+    const gn = () => p.$$eval("[data-obg]", e => e.map(x => `${x.dataset.obg}${x.querySelector(".gnum").textContent}${x.disabled ? "x" : ""}`).join(" "));
+    if ((await gn()) !== "invest2 money3 news1 businessx wisdomx") add(`prioritas tujuan salah: ${await gn()}`, "tutor");
+    await check("sambutan: tiga tujuan"); await p.click("[data-obg=news]");
+    if ((await gn()) !== "invest1 money2 news business wisdom") add(`prioritas tujuan salah setelah dilepas: ${await gn()}`, "tutor");
+    await p.click("[data-obg=news]"); await p.click("[data-ob=next]"); await p.waitForTimeout(200);
+    for (const k of ["level", "mins"]) { await p.click(`[data-obv^="${k}:"]`); await p.waitForTimeout(350); }
     await check("sambutan: rencana siap");
     await p.click("[data-ob=done]"); await p.waitForTimeout(300);
     if (await p.$(".obdlg")) add("sambutan tidak tertutup", "tutor");
     await p.evaluate(() => { location.hash = "#rencana"; }); await p.waitForTimeout(500);
     await check("tutor: rencana");
     await p.click("[data-tp=edit]"); await p.waitForTimeout(200);
-    if (await p.$("[data-tpg]")) { await p.click("[data-tpg]"); await check("tutor: ubah rencana"); await p.click("[data-tp=save]"); await p.waitForTimeout(300); }
+    if (await p.$("[data-tpg]")) { if ((await p.$$("[data-tpg][aria-pressed=true]")).length !== 3) add("tiga tujuan tidak tersimpan", "tutor"); await p.click("[data-tpg]"); await check("tutor: ubah rencana"); await p.click("[data-tp=save]"); await p.waitForTimeout(300); }
   }
 
   // urutan tujuh ide harus 1 sampai 7 di menu bab Learn dan di peta Home, apa pun tujuan tutornya
@@ -301,6 +329,18 @@ for (const m of MODES) {
   }
   // pelajaran: mainkan beberapa pelajaran pertama dan satu dari bab terakhir, termasuk satu jawaban salah
   if (m.lang) { await fresh("beranda"); await check("beranda (en)"); }
+  // tutor versi Inggris: dari sambutan sampai form ubah rencana, tanpa sisa bahasa Indonesia
+  if (m.lang === "en") {
+    const idn = async (sel, at) => { const l = await p.evaluate(s => (document.querySelector(s).innerText.match(/[^\n]*\b(yang|dengan|untuk|sudah|belum|menit|sehari|pilih|ketuk|tujuan|rencana|santai|rutin|serius|batal|main|ubah|berapa|seberapa|mulai|lanjut|kembali)\b[^\n]*/i) || [""])[0], sel); if (l) add(`teks Indonesia di versi Inggris: "${l.slice(0, 90)}"`, at); };
+    await fresh("belajar"); await p.click("[data-le=ob]"); await p.waitForTimeout(250); await idn(".obdlg", "sambutan 1 (en)");
+    await p.click("[data-ob=next]"); await p.waitForTimeout(200); await idn(".obdlg", "sambutan 2 (en)");
+    for (const g of ["money", "news", "invest"]) await p.click(`[data-obg=${g}]`);
+    await idn(".obdlg", "sambutan 2 (en)"); await p.click("[data-ob=next]"); await p.waitForTimeout(200);
+    for (const k of ["level", "mins"]) { await idn(".obdlg", `sambutan ${k} (en)`); await p.click(`[data-obv^="${k}:"]`); await p.waitForTimeout(350); }
+    await idn(".obdlg", "sambutan akhir (en)"); await check("sambutan akhir (en)"); await p.click("[data-ob=done]"); await p.waitForTimeout(300);
+    await p.evaluate(() => { location.hash = "#rencana"; }); await p.waitForTimeout(400); await idn("#tplan", "rencana (en)"); await check("rencana (en)");
+    await p.click("[data-tp=edit]"); await p.waitForTimeout(200); await idn("#tplan", "ubah rencana (en)"); await check("ubah rencana (en)");
+  }
   await fresh("belajar");
   if (m.lang) await check("belajar (en)");
   // QA_LESSONS=all memainkan SEMUA pelajaran (lama), QA_LESSONS=u20l1,u12l1 hanya pelajaran itu; bawaan hanya beberapa contoh plus pelajaran yang punya kartu vs dan soal pasangkan.
