@@ -29,6 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: data
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [360, 390, 1280] # 360 gelap, 390 versi Inggris, 1280 terang
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,3 +44,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Cek tampilan
         run: node scripts/qa/check-ui.mjs
+        env:
+          QA_WIDTH: ${{ matrix.width }}

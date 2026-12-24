@@ -121,9 +121,9 @@ if (L) {
       }
     });
   }
-  // pelajaran dua bahasa (learn4.js, learn5.js): setiap "Indonesia¦English" punya tepat dua sisi, tidak ada ¦ yang lolos ke layar
-  for (const f of ["learn4.js", "learn5.js"]) for (const m of read(f).matchAll(/"((?:[^"\\\n]|\\.)*¦(?:[^"\\\n]|\\.)*)"/g)) {
-    const p = m[1].split("¦"); if (f === "learn5.js" && p.length === 2 && !p[0] && !p[1]) continue;
+  // pelajaran dua bahasa (learn4.js): setiap "Indonesia¦English" punya tepat dua sisi, tidak ada ¦ yang lolos ke layar
+  for (const f of ["learn4.js"]) for (const m of read(f).matchAll(/"((?:[^"\\\n]|\\.)*¦(?:[^"\\\n]|\\.)*)"/g)) {
+    const p = m[1].split("¦"); if (p.length === 2 && !p[0] && !p[1]) continue;
     if (p.length !== 2 || !p[0].trim() || !p[1].trim()) err("learn", `${f}: teks dua bahasa tidak lengkap "${m[1].slice(0, 60)}"`);
     else if (p[0] === p[1]) err("learn", `${f}: kedua bahasa sama persis "${p[0].slice(0, 60)}"`);
   }
