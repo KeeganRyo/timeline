@@ -1584,6 +1584,8 @@
   const firstSent = t => (t.match(/^.+?[.!?](?=\s|$)/) || [t])[0].trim();
   const maskTerm = (txt, g) => [g.term, ...(g.alias || [])].filter(w => w.length > 2).sort((a, b) => b.length - a.length)
     .reduce((out, w) => out.replace(new RegExp("(?<![\\p{L}\\d])" + reEsc(w) + "(?![\\p{L}\\d])", "giu"), "___"), txt);
+  // petunjuk dari kamus: kalimat pertama, ditambah kalimat berikutnya kalau setelah istilahnya ditutup isinya nyaris kosong ("___.")
+  const clue = g => { const all = g.plain.match(/.+?[.!?](?=\s|$)\s*|.+$/g) || [g.plain]; let n = 1, t; do { t = maskTerm(all.slice(0, n).join("").trim(), g); } while (t.replace(/___/g, "").split(/\s+/).filter(w => /\p{L}{2}/u.test(w)).length < 4 && n++ < all.length); return t; };
   // Soal tidak boleh berulang: QN soal terakhir diingat (juga setelah app ditutup). Selain soal yang persis sama, topik yang
   // baru saja muncul juga dilewati, karena soal pelajaran dan arti di kamus bisa menanyakan hal yang sama (misalnya komunisme).
   const QN = 120, QTOPIC = 8;
@@ -1610,7 +1612,7 @@
     const free = GLq.filter(x => !qseen.includes("g:" + x.term) && !sawTopic([x.term], normQ(x.term + " " + firstSent(x.plain))));
     const g = rand(free.length ? free : GLq), cat = CATq.get(g.term);
     let alt = GLq.filter(x => x !== g && CATq.get(x.term) === cat); if (alt.length < 3) alt = GLq.filter(x => x !== g);
-    return { key: "g:" + g.term, about: [g.term], text: LL("Istilah apa yang dijelaskan di sini?", "Which term does this describe?"), quote: maskTerm(firstSent(g.plain), g), tag: LL("Kamus", "Glossary") + (cat ? ` · ${cat}` : ""),
+    return { key: "g:" + g.term, about: [g.term], text: LL("Istilah apa yang dijelaskan di sini?", "Which term does this describe?"), quote: clue(g), tag: LL("Kamus", "Glossary") + (cat ? ` · ${cat}` : ""),
       opts: shuffle([g, ...shuffle(alt.slice()).slice(0, 3)].map(x => ({ label: x.term, ok: x === g }))), explain: `${g.term}: ${g.plain}` };
   };
   const QMODES = [["mix", LL("Campur", "Mixed")], ["history", LL("Sejarah", "History")], ["concept", LL("Konsep", "Concepts")]];
@@ -2040,7 +2042,7 @@
     // dari kartu beranda langsung ke titik berikutnya di jalur
     const stepKey = (l, i) => `${l.id}:${i}`;
     const findStep = k => {
-      if (k.startsWith("when:")) return { t: "when", event: k.slice(5), key: k };
+      if (k.startsWith("when:")) return null; // soal tebak tahun sudah tidak dipakai di pelajaran (masih ada di Games)
       const [lid, i] = k.split(":"); const l = nodes.find(n => n.id === lid)?.l;
       return l && l.steps[+i] ? { ...l.steps[+i], key: k, _src: l.steps[+i] } : null;
     };
@@ -2060,8 +2062,6 @@
       return { u: w.u, acc: Math.round((1 - w.w / w.n) * 100), node: nodes.find(x => x.id === lid) };
     };
     const qsOf = ls => ls.flatMap(l => l.steps.map((s, i) => ({ ...s, key: stepKey(l, i) })).filter(s => s.t !== "card"));
-    const whenOf = u => [...new Set(u.lessons.flatMap(l => l.steps.flatMap(s => [s.see, ...(s.items || [])])).filter(Boolean))]
-      .map(evT).filter(it => it && !it.approx && !it.end).map(it => ({ t: "when", event: it.title, key: "when:" + it.title }));
     let sel = null; // titik yang sedang dibuka gelembungnya
     // kata kunci pelajaran: istilah kamus yang punya asal-usul nama, yang panjang dicek dulu ("Bank sentral" sebelum "Bank")
     const META = LE.meta || {};
@@ -2175,13 +2175,15 @@
       // kartu kata tanpa tanda baca (seperti kartu kata biasa); penilaian juga mengabaikan tanda baca
       // kata awal (fix) sudah terisi; sisanya jadi kartu, ditambah pengecoh. need = jumlah kartu yang harus dipakai.
       if (s.t === "build") { const all = s.a.split(" "), f = s.fix || 0, ws = [...all.slice(f), ...(s.x || [])].map(bare); return { ...s, head: all.slice(0, f).join(" "), need: all.length - f, tiles: shuffle(ws.map((w, i) => ({ i, w }))), seq: [] }; }
+      // chain: susun sebab-akibat, ditulis dalam urutan yang benar
+      if (s.t === "order" && s.chain) { const its = s.chain.map((title, i) => ({ id: "c" + i, title, t: i, chain: true })); let pool = shuffle([...its]); if (pool.every((x, i) => x.t === i)) pool.reverse(); return { ...s, its, pool, seq: [] }; }
       if (s.t === "order") { const its = eraHints(s._src, s.items.map(evT).filter(Boolean)); return { ...s, its, pool: shuffle([...its]), seq: [] }; }
       return { ...s };
     };
     const start = (kind, id) => {
       let steps = [], title = "", xp = 10, node = null;
       if (kind === "lesson") { node = nodes.find(n => n.id === id); title = node.title; steps = node.l.steps.map((s, i) => ({ ...s, key: stepKey(node.l, i), _src: s })); xp = L.done[id] ? 5 : 10; }
-      if (kind === "review") { node = nodes.find(n => n.id === id); title = node.title; steps = shuffle([...shuffle(qsOf(node.u.lessons)).slice(0, 8), ...shuffle(whenOf(node.u)).slice(0, 2)]); xp = L.done[id] ? 5 : 20; }
+      if (kind === "review") { node = nodes.find(n => n.id === id); title = node.title; steps = shuffle(qsOf(node.u.lessons)).slice(0, 10); xp = L.done[id] ? 5 : 20; }
       if (kind === "practice") {
         title = "Review";
         const due = shuffle(dueKeys()).slice(0, 10).map(findStep).filter(Boolean);
@@ -2208,6 +2210,7 @@
         <div class="le-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(S.prog / S.base * 100)}" aria-label="Kemajuan pelajaran"><i style="width:${Math.min(100, S.prog / S.base * 100)}%"></i></div>${heartsHtml()}</div>
         <div class="le-stage"><div class="le-in">${body}</div></div>${foot}`;
       if (window.SCENE) window.SCENE.mount(ov);
+      if (window.SIM) window.SIM.mount(ov);
     };
     const footHtml = (label, enabled, fb = "") => `<div class="le-foot ${S.phase === "ok" ? "ok" : S.phase === "bad" ? "bad" : ""}"><div class="le-fin">${fb}<button type="button" class="pill ${S.phase === "bad" ? "red" : S.phase === "ok" ? "green" : "dark"} le-go" data-le="go" ${enabled ? "" : "disabled"}>${label}</button></div></div>`;
     const optBtn = (o, i, extra = "") => {
@@ -2240,7 +2243,7 @@
     ];
     const artOf = s => s.art || (ART.find(([re]) => re.test(s.title)) || [])[1] || (S.node ? S.node.l.icon || S.node.u.icon : "lightbulb");
     // Angka penting (rupiah, dolar, persen) ditebalkan supaya mata langsung menangkapnya; hanya di teks, tidak di dalam tag.
-    const NUMRE = /(Rp\s?\d(?:[.,]?\d)*(?:\s(?:ribu|juta|miliar|triliun))?|\d(?:[.,]?\d)*(?:–\d(?:[.,]?\d)*)?\s?(?:persen|%)|\d(?:[.,]?\d)*\s(?:juta|miliar|triliun)\s(?:dolar|rupiah))/g;
+    const NUMRE = /(Rp\s?\d(?:[.,]?\d)*(?:\s(?:ribu|juta|miliar|triliun|thousand|million|billion|trillion)\b)?|\d(?:[.,]?\d)*(?:–\d(?:[.,]?\d)*)?\s?(?:persen|percent|%)|\d(?:[.,]?\d)*\s(?:juta|miliar|triliun)\s(?:dolar|rupiah))/g;
     const emph = html => html.split(/(<[^>]+>)/).map(x => x.startsWith("<") ? x : x.replace(NUMRE, '<span class="le-num">$1</span>')).join("");
     const rich = (str, used) => emph(gloss(str, used));
     const tipHtml = (s, used) => s.tip ? `<div class="le-tip"><span class="le-tic" aria-hidden="true">${IC("smile")}</span><div><b>Intinya</b><p>${rich(s.tip, used)}</p></div></div>` : "";
@@ -2308,12 +2311,17 @@
         const more = `${rest.map(p => `<p>${rich(p, used2)}</p>`).join("")}${blocksHtml(s, used2)}${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${rich(s.ex, used2)}</p></div>` : ""}${tipHtml(s, used2)}`;
         const nm = (() => { if (S.kind !== "lesson") return ""; const t = s.nm !== undefined ? s.nm : (s.nm = findName(s.title, cardText(s), S.names)); if (!t) return ""; S.names.add(t); return nameBox([t], "le-nm"); })();
         const fig = it ? `<figure class="le-fig">${avatar(it, "lefig")}<figcaption><span>${esc(fmtWhen(it))}</span><b>${esc(it.title)}</b></figcaption></figure>` : "";
-        S.more = !!(main && (more || nm || fig));
+        // sim: ilustrasi yang bisa digeser, halaman sendiri setelah rincian. Kartu baru tanpa adegan cukup satu halaman.
+        const sc = sceneCard(s), sim = s.sim && window.SIM ? SIM.html(s.sim) : "", one = !sc && S.node && S.node.u.fresh;
+        S.pages = [one ? "all" : "main", ...(!one && main && (more || nm || fig) ? ["more"] : []), ...(sim && !(one && !more) ? ["sim"] : [])];
+        S.more = (S.sub || 0) < S.pages.length - 1; const pg = S.pages[S.sub || 0];
         const pos = cardPos(s) || "Konsep baru";
-        const head = sub => `<div class="le-khead${sub ? " sub" : ""}"><span class="le-art" aria-hidden="true">${IC(artOf(s))}</span><div><p class="le-kind">${sub ? `${pos} · Rinciannya` : pos}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>`;
-        body = S.sub && S.more
-          ? `${head(true)}<div class="le-card">${more}</div>${nm}${fig}`
-          : `${head(false)}<div class="le-card le-main">${main || more}</div><div class="le-sc1">${sceneCard(s)}</div>${S.more ? "" : nm + fig}`;
+        const kindOf = { more: ` · Rinciannya`, sim: ` · Coba sendiri` };
+        const head = sub => `<div class="le-khead${sub ? " sub" : ""}"><span class="le-art" aria-hidden="true">${IC(artOf(s))}</span><div><p class="le-kind">${pos}${kindOf[sub] || ""}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>`;
+        body = pg === "more" ? `${head("more")}<div class="le-card">${more}</div>${nm}${fig}`
+          : pg === "sim" ? `${head("sim")}${sim}`
+          : pg === "all" ? `${head("")}<div class="le-card le-main">${main}</div>${more ? `<div class="le-card le-one">${more}</div>` : sim}${nm}${fig}`
+          : `${head("")}<div class="le-card le-main">${main || more}</div><div class="le-sc1">${sc}</div>${S.pages.includes("more") ? "" : nm + fig}`;
         ready = true;
       } else if (s.t === "pick" || s.t === "when") {
         body = `<p class="le-kind">${IC(s.t === "when" ? "calendar" : "circle-help")}${s.t === "when" ? "Kapan terjadi?" : "Pilih jawaban yang tepat"}</p><div class="le-say"><img class="wz-q" src="icons/wizi-${S.phase === "ask" ? "hmm" : S.phase === "ok" ? "yay" : "sad"}.svg" alt="" width="84" height="84"><h2 class="le-h le-bub">${gloss(s.q)}</h2></div>
@@ -2347,9 +2355,9 @@
           ${S.phase !== "ask" ? "" : `<div class="le-bpool">`}${S.phase !== "ask" ? "" : s.tiles.map(t => `<button type="button" class="le-w${used.has(t.i) ? " gone" : ""}" data-bw="P:${t.i}" ${used.has(t.i) || on ? "disabled" : ""}${used.has(t.i) ? ' aria-hidden="true" tabindex="-1"' : ""}>${esc(t.w)}</button>`).join("") + "</div>"}`;
         ready = s.seq.length === s.need;
       } else if (s.t === "order") {
-        const tile = (it, where) => `<button type="button" class="le-ev" data-ord="${where}:${it.id}" ${S.phase === "ask" ? "" : "disabled"}>${avatar(it, "leev")}<span class="le-evt"><span>${esc(it.title)}</span>${S.phase !== "ask" ? `<em>${esc(fmtWhen(it))}</em>` : it.hint ? `<em class="le-hintera">${IC("lightbulb")}${esc(it.hint)}</em>` : ""}</span></button>`;
-        body = `<p class="le-kind">${IC("list-ordered")}Urutkan</p><h2 class="le-h">${esc(s.q || "Urutkan dari yang paling lama")}</h2>${S.phase === "ask" && s.its.some(it => it.hint) ? `<p class="le-hint">${IC("lightbulb")}Kejadian yang belum dibahas diberi perkiraan zamannya.</p>` : ""}
-          <ol class="le-seq${S.phase === "ok" ? " right" : S.phase === "bad" ? " wrong" : ""}">${s.seq.map((it, n) => `<li${S.phase === "bad" ? ` class="${[...s.its].sort((a, b) => a.t - b.t)[n] === it ? "pos-ok" : "pos-bad"}"` : ""}><span class="le-n">${n + 1}</span>${tile(it, "S")}</li>`).join("")}${s.seq.length < s.its.length ? `<li class="le-hole"><span class="le-n">${s.seq.length + 1}</span><span>Ketuk kejadian di bawah</span></li>` : ""}</ol>
+        const tile = (it, where) => it.chain ? `<button type="button" class="le-ev chain" data-ord="${where}:${it.id}" ${S.phase === "ask" ? "" : "disabled"}><span class="le-evt"><span>${esc(it.title)}</span></span></button>` : `<button type="button" class="le-ev" data-ord="${where}:${it.id}" ${S.phase === "ask" ? "" : "disabled"}>${avatar(it, "leev")}<span class="le-evt"><span>${esc(it.title)}</span>${S.phase !== "ask" ? `<em>${esc(fmtWhen(it))}</em>` : it.hint ? `<em class="le-hintera">${IC("lightbulb")}${esc(it.hint)}</em>` : ""}</span></button>`;
+        body = `<p class="le-kind">${IC("list-ordered")}${s.chain ? "Susun sebab-akibatnya" : "Urutkan"}</p><h2 class="le-h">${esc(s.q || "Urutkan dari yang paling lama")}</h2>${S.phase === "ask" && s.its.some(it => it.hint) ? `<p class="le-hint">${IC("lightbulb")}Kejadian yang belum dibahas diberi perkiraan zamannya.</p>` : ""}
+          <ol class="le-seq${S.phase === "ok" ? " right" : S.phase === "bad" ? " wrong" : ""}">${s.seq.map((it, n) => `<li${S.phase === "bad" ? ` class="${[...s.its].sort((a, b) => a.t - b.t)[n] === it ? "pos-ok" : "pos-bad"}"` : ""}><span class="le-n">${n + 1}</span>${tile(it, "S")}</li>`).join("")}${s.seq.length < s.its.length ? `<li class="le-hole"><span class="le-n">${s.seq.length + 1}</span><span>${s.chain ? "Ketuk langkah di bawah" : "Ketuk kejadian di bawah"}</span></li>` : ""}</ol>
           <div class="le-pool">${s.pool.map(it => tile(it, "P")).join("")}</div>`;
         ready = s.seq.length === s.its.length;
       }
@@ -2395,7 +2403,7 @@
     };
     const next = () => {
       const s = S.queue[S.i];
-      if (s.t === "card" && S.more && !S.sub) { S.sub = 1; drawStep(); ov.querySelector(".le-stage")?.scrollTo(0, 0); ov.querySelector(".le-go")?.focus(); return; }
+      if (s.t === "card" && S.more) { S.sub = (S.sub || 0) + 1; drawStep(); ov.querySelector(".le-stage")?.scrollTo(0, 0); ov.querySelector(".le-go")?.focus(); return; }
       if (s.t === "card") S.prog++;
       if (S.hearts <= 0) return finish(false);
       S.i++; S.phase = "ask"; S.pick = null; S.sub = 0; S.more = false;
@@ -2428,7 +2436,7 @@
       if (S.kind !== "practice") L.done[S.id] = { at: dayKey(), best: Math.max(L.done[S.id]?.best || 0, S.asked ? Math.round((S.asked - S.mistakes) / S.asked * 100) : 100) };
       saveL();
       const acc = S.asked ? Math.max(0, Math.round((S.asked - S.mistakes) / S.asked * 100)) : 100;
-      const evs = S.node && S.node.l ? [...new Set(S.node.l.steps.flatMap(s => [s.see, ...(s.items || [])]).filter(Boolean))].map(evT).filter(Boolean) : [];
+      const evs = S.node && S.node.l ? [...new Set(S.node.l.steps.flatMap(s => [s.see, ...(s.items || s.rel || [])]).filter(Boolean))].map(evT).filter(Boolean) : [];
       const today = L.days[dayKey()];
       sfx(perfect ? "win" : "done");
       if (today >= GOAL && today - gain < GOAL) setTimeout(() => sfx("goal"), 650);

@@ -272,11 +272,11 @@
     ${[0, 1, 2, 3, 4, 5, 6, 7].map(k => { const a = -Math.PI / 2 + k * Math.PI / 4; return `<path class="lm" d="M90 72L${(90 + 46 * Math.cos(a)).toFixed(1)} ${(72 + 46 * Math.sin(a)).toFixed(1)}"/>`; }).join("")}
     <path data-a="sl" class="fa" style="transform:translate(100px,8px)" d="M90 72 90 26A46 46 0 0 1 122.5 39.5Z"/>
     ${T(90, 140, "Perusahaan", { c: "tb" })}${I("user", 242, 52, 38)}${T(261, 112, "Kamu, pemilik kecil")}
-    ${coin(228, 120, 8, { id: "dv" })}${T(228, 144, "dividen", { id: "dl" })}`,
+    ${coin(230, 131, 8, { id: "dv" })}${T(243, 135, "dividen", { id: "dl", a: "start" })}`,
     a: [K("sl", "transform", [[.12, "translate(0px,0px)"], [.42, "translate(100px,8px)"]]), K("dv", "transform", [[.56, "translate(-120px,-40px)"], [.76, "translate(0px,0px)"]]), ...fadeIn("dv", .56, .6), ...pop("dl", .76, .84)] };
 
   S.obligasi = { d: 6, cap: "Obligasi: kamu meminjamkan uang, dibayar bunga (kupon) rutin, dan pokoknya kembali di akhir.", svg: () => `
-    ${I("user", 16, 46, 36)}${T(34, 104, "Kamu")}${I("landmark", 248, 40, 46)}${T(271, 104, "Negara / perusahaan")}
+    ${I("user", 16, 46, 36)}${T(34, 104, "Kamu")}${I("landmark", 248, 40, 46)}${T(314, 104, "Negara / perusahaan", { a: "end" })}
     <path class="lm dash" d="M64 62H236"/>
     <g data-a="pk"><rect x="58" y="112" width="44" height="22" rx="6" class="fa"/>${T(80, 128, "Pokok", { c: "tb dark" })}</g>
     ${[0, 1, 2].map(n => coin(120 + n * 20, 123, 7, { id: "k" + n })).join("")}${T(160, 146, "kupon", { id: "kl" })}`,
@@ -1439,7 +1439,7 @@
     <g data-a="oil" style="transform-origin:bottom"><rect x="30" y="30" width="34" height="90" rx="4" class="fa"/></g>${I("pickaxe", 36, 2, 22)}
     <rect x="76" y="108" width="22" height="12" rx="3" class="fm"/><rect x="108" y="112" width="22" height="8" rx="3" class="fm"/>
     ${T(96, 136, "industri lain kecil")}
-    ${I("fuel", 182, 40, 32)}<path class="lm dash" d="M218 56H240"/>${I("piggy-bank", 244, 36, 40, { id: "pg", c: "cu" })}${T(240, 104, "Norwegia", { c: "tb" })}${T(240, 120, "dana abadi")}${T(240, 134, "untuk generasi nanti")}${ground(120)}`,
+    ${I("fuel", 182, 40, 32)}<path class="lm dash" d="M218 56H240"/>${I("piggy-bank", 244, 36, 40, { id: "pg", c: "cu" })}${T(240, 104, "Norwegia", { c: "tb" })}${T(240, 120, "dana abadi")}${T(240, 134, "untuk generasi nanti")}<path class="lm" d="M24 120H148"/>`,
     a: [K("oil", "transform", [[.06, "scaleY(.2)"], [.36, "scaleY(1)"]]), ...pop("pg", .56, .68)] };
 
   S.demografi = { d: 6, cap: "Bonus demografi: sebagian besar penduduk di usia kerja, anak dan lansia relatif sedikit. Kalau produktif, ekonomi melesat; kalau tidak, kesempatannya lewat.", svg: () => `
@@ -2121,7 +2121,7 @@
   };
   const qid = q => q.q + (q.pairs ? " | " + q.pairs[0][0] : "");
   const keyForQ = (q, steps) => {
-    if (q.anim && S[q.anim]) return q.anim;
+    if (q.anim) return S[q.anim] ? q.anim : null; // "none": sengaja tanpa adegan
     const qk = QK[qid(q)]; if (qk && S[qk]) return qk;
     if (steps) { const i = steps.indexOf(q); for (let j = i - 1; j >= 0; j--) if (steps[j].t === "card") { const k = keyFor(steps[j]); if (k) return k; } }
     const t = [q.q, q.why, ...(q.pairs || []).flat()].join(" ");

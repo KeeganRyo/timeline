@@ -15,7 +15,7 @@ const warn = (area, msg) => warns.push(`[${area}] ${msg}`);
 
 // muat semua skrip data seperti di browser, dengan urutan yang sama dengan index.html
 const html = read("index.html");
-const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|explain|names|quotes|notion-data|series|rhymes|ideas|paths)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
+const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|explain|names|quotes|notion-data|series|rhymes|ideas|paths|sims)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
 const ctx = { window: {}, console };
 ctx.window.window = ctx.window; vm.createContext(ctx);
 for (const f of scripts) {
@@ -96,7 +96,8 @@ if (L) {
       const at = `${l.id}#${i}`;
       if (s.see && !events.has(s.see)) err("learn", `${at}: see "${s.see}" tidak ada`);
       if (s.t === "card") {
-        if (!Array.isArray(s.text) || !(s.text.length || s.list || s.flow || s.calc || s.vs)) err("learn", `${at}: kartu tanpa isi`);
+        if (!Array.isArray(s.text) || !(s.text.length || s.list || s.flow || s.calc || s.vs || s.sim)) err("learn", `${at}: kartu tanpa isi`);
+        if (s.sim && !(W.SIM && W.SIM.has(s.sim))) err("learn", `${at}: sim "${s.sim}" tidak ada di sims.js`);
         if (s.art) icOk(s.art, at);
         for (const x of s.list || []) { icOk(x[0], at); if (!x[1]) err("learn", `${at}: item daftar tanpa judul`); }
         for (const x of (s.flow || {}).s || []) { icOk(x[0], at); if (x[2] && !["good", "bad", "key"].includes(x[2])) err("learn", `${at}: nada alur "${x[2]}" tidak dikenal`); }
@@ -105,7 +106,9 @@ if (L) {
       }
       for (const t of s.items || []) if (!events.has(t)) err("learn", `${at}: urutan "${t}" tidak ada`);
       if ((s.t === "pick" || s.t === "blank") && !(s.opts || s.options || []).length) err("learn", `${at}: soal tanpa pilihan`);
-      if (s.t === "order" && (s.items || []).length < 2) err("learn", `${at}: soal urutan kurang dari 2 item`);
+      // urutan tahun kejadian itu hafalan: soal susun sekarang harus sebab-akibat (chain)
+      if (s.t === "order" && !(Array.isArray(s.chain) && s.chain.length >= 3 && new Set(s.chain).size === s.chain.length && s.why)) err("learn", `${at}: soal susun butuh chain 3+ langkah berbeda dan why`);
+      for (const t of s.rel || []) if (!events.has(t)) err("learn", `${at}: rel "${t}" tidak ada`);
       if (s.t === "match" && (s.pairs || []).length < 2) err("learn", `${at}: soal pasangan kurang dari 2`);
       if (s.t === "build") {
         const bare = t => t.replace(/[.,?!]/g, ""), ws = (s.a || "").split(" ").filter(Boolean).map(bare), key = a => [...a].map(bare).sort().join("|");
@@ -117,6 +120,32 @@ if (L) {
         for (const t of s.alt || []) if (key(t.split(" ")) !== key(ws)) err("learn", `${at}: urutan lain "${t}" memakai kata yang berbeda`);
       }
     });
+  }
+  // pelajaran dua bahasa (learn4.js, learn5.js): setiap "Indonesia¦English" punya tepat dua sisi, tidak ada ¦ yang lolos ke layar
+  for (const f of ["learn4.js", "learn5.js"]) for (const m of read(f).matchAll(/"((?:[^"\\\n]|\\.)*¦(?:[^"\\\n]|\\.)*)"/g)) {
+    const p = m[1].split("¦"); if (f === "learn5.js" && p.length === 2 && !p[0] && !p[1]) continue;
+    if (p.length !== 2 || !p[0].trim() || !p[1].trim()) err("learn", `${f}: teks dua bahasa tidak lengkap "${m[1].slice(0, 60)}"`);
+    else if (p[0] === p[1]) err("learn", `${f}: kedua bahasa sama persis "${p[0].slice(0, 60)}"`);
+  }
+  if (JSON.stringify(L.units).includes("¦")) err("learn", "tanda ¦ belum dipisah per bahasa");
+  for (const u of L.units) if (u.fresh) for (const l of u.lessons) {
+    const m = (L.meta || {})[l.id] || {}; if (!m.goal || !m.recap || !m.why) err("learn", `${l.id}: goal/recap/why belum lengkap`);
+    if (l.steps.filter(s => s.t !== "card").length < 3) err("learn", `${l.id}: soal kurang dari 3`);
+    l.steps.forEach((s, i) => { const at = `${l.id}#${i}`;
+      if (s.t === "card" && (!s.lead || s.lead.length > 130)) err("learn", `${at}: kalimat pembuka kosong atau lebih dari 130 huruf`);
+      if (s.t !== "card" && !s.why) err("learn", `${at}: soal tanpa penjelasan`);
+      if (s.t === "pick" && new Set(s.opts).size !== s.opts.length) err("learn", `${at}: pilihan ganda`);
+      if (s.t === "blank" && s.q.split("___").length !== 2) err("learn", `${at}: soal isian harus punya satu ___`); });
+  }
+  // sim: setiap posisi penggeser menghasilkan angka yang sah, dan tantangannya bisa dicapai
+  for (const [k, d] of Object.entries((W.SIM || {}).defs || {})) {
+    const vals = d.c.map(([, a, b, st]) => Array.from({ length: Math.round((b - a) / st) + 1 }, (_, i) => a + i * st));
+    const all = vals.length === 1 ? vals[0].map(v => [v]) : vals[0].flatMap(a => vals[1].map(b => [a, b])); let hits = 0;
+    for (const v of all) { const r = d.f(...v); if (r.hit) hits++;
+      if (!r.big || !r.cap || /NaN|undefined|Infinity/.test(r.big + r.cap + r.bars.map(b => b[2]).join())) err("sims", `${k}(${v}): hasil tidak sah`);
+      for (const b of r.bars) if (!(b[1] >= 0 && b[1] <= r.max * 1.001)) err("sims", `${k}(${v}): batang "${b[0]}" di luar skala`); }
+    if (!hits) err("sims", `${k}: tantangan tidak bisa dicapai`);
+    if (d.f(...d.c.map(c => c[4])).hit) err("sims", `${k}: tantangan sudah tercapai sebelum digeser`);
   }
   const unitIds = new Set(L.units.map(u => u.id));
   for (const c of L.chapters || []) for (const u of c.units) if (!unitIds.has(u)) err("learn", `bab ${c.id}: unit "${u}" tidak ada`);

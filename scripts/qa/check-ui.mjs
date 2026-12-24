@@ -358,15 +358,24 @@ for (const m of MODES) {
   if (m.lang) await check("belajar (en)");
   if (m.lang === "en") { const l = await p.evaluate(() => (document.querySelector("#belajar").innerText.match(/[^\n]*\b(satu|pelajaran|yang|dari|bagian|topikmu|sampai|kamu)\b[^\n]*/i) || [""])[0]); if (l) add(`teks Indonesia di versi Inggris: "${l.slice(0, 90)}"`, "#belajar"); }
   // QA_LESSONS=all memainkan SEMUA pelajaran (lama), QA_LESSONS=u20l1,u12l1 hanya pelajaran itu; bawaan hanya beberapa contoh plus pelajaran yang punya kartu vs dan soal pasangkan.
-  const nodes = await p.evaluate(all => { const n = window.__learn.nodes; if (all === "all") return n.map(x => [x.kind, x.id]); if (all) return n.filter(x => all.split(",").includes(x.id)).map(x => [x.kind, x.id]); const pick = [...n.slice(0, 3), n[n.length - 2]]; for (const want of ["u43l1", "u40l1"]) { const x = n.find(y => y.id === want); if (x) pick.push(x); } return [...new Set(pick.filter(Boolean))].map(x => [x.kind, x.id]); }, process.env.QA_LESSONS || (m.lang ? "u40l1,u41l3,u42l2,u44l1,u46l3,u25l2,u29l5,u33l4" : ""));
+  const nodes = await p.evaluate(all => { const n = window.__learn.nodes; if (all === "all") return n.map(x => [x.kind, x.id]); if (all) return n.filter(x => all.split(",").includes(x.id)).map(x => [x.kind, x.id]); const pick = [...n.slice(0, 3), n[n.length - 2]]; for (const want of ["u43l1", "u40l1", "u50l2", "u53l4", "u55l1"]) { const x = n.find(y => y.id === want); if (x) pick.push(x); } return [...new Set(pick.filter(Boolean))].map(x => [x.kind, x.id]); }, process.env.QA_LESSONS || (m.lang ? "u40l1,u41l3,u42l2,u44l1,u46l3,u25l2,u29l5,u33l4" : ""));
   for (const [kind, id] of nodes) {
     await p.evaluate(([k, i]) => window.__learn.start(k, i), [kind, id]); await p.waitForTimeout(100);
     let wrong = true;
     for (let g = 0; g < 40; g++) {
       if (await p.$(".le-end")) { await check(`pelajaran ${id}: selesai`); break; }
-      const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, nw: s.t === "build" ? s.need : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
+      const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; if (document.querySelector("#lesson").innerText.includes("¦")) throw new Error("tanda ¦ tampil di layar"); return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, nw: s.t === "build" ? s.need : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
       if (s.t === "card") await p.waitForTimeout(900); // tunggu animasi masuk blok selesai
       await check(`pelajaran ${id}: ${s.t} (${s.ph})`);
+      if (s.t === "card" && await p.$("#lesson .sim")) { // sim: penggeser di kedua ujung tetap rapi, hasilnya berubah, dan tantangannya bisa dicapai
+        const r = await p.evaluate(() => { const root = document.querySelector("#lesson .sim"), rs = [...root.querySelectorAll("input[type=range]")], key = root.dataset.sim, d = window.SIM.defs[key];
+          const put = vs => rs.forEach((x, i) => { x.value = vs[i]; x.dispatchEvent(new Event("input", { bubbles: true })); });
+          const before = root.innerText; put(rs.map(x => x.max)); const moved = root.innerText !== before;
+          const ax = d.c.map(([, a, b, st]) => Array.from({ length: Math.round((b - a) / st) + 1 }, (_, i) => a + i * st)); const all = ax.length === 1 ? ax[0].map(v => [v]) : ax[0].flatMap(a => ax[1].map(b => [a, b]));
+          const hit = all.find(v => d.f(...v).hit); put(hit); return { key, moved, ok: root.querySelector("[data-sg]").classList.contains("ok") }; });
+        if (!r.moved) add(`sim ${r.key}: angka tidak berubah saat digeser`, id); if (!r.ok) add(`sim ${r.key}: tantangan tidak ditandai selesai`, id);
+        await check(`pelajaran ${id}: sim tercapai`); await p.evaluate(() => document.querySelectorAll(".sim input").forEach(x => { x.value = x.max; x.dispatchEvent(new Event("input", { bubbles: true })); })); await check(`pelajaran ${id}: sim maksimum`);
+      }
       if (s.ph !== "ask" || s.t === "card") { await p.click(".le-go"); continue; }
       if (s.t === "match") { for (let q = 0; q < s.pairs; q++) { await p.click(`[data-m="L:${q}"]`); await p.click(`[data-m="R:${q}"]`); if (q === 1) await check(`pelajaran ${id}: match sebagian`); } await p.waitForTimeout(300); await check(`pelajaran ${id}: match dipasangkan`); await p.click(".le-go"); continue; }
       if (s.t === "build") { for (let i = 0; i < s.nw; i++) { await p.click(`[data-bw="P:${i}"]`); if (i === 1) await check(`pelajaran ${id}: susun sebagian`); } await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: susun dijawab`); await p.click(".le-go"); continue; }
