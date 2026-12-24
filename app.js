@@ -396,6 +396,8 @@
   const paneTab = new Map();
   for (const t of TABS) for (const [p] of t.panes) paneTab.set(p, t);
   const ALIAS = { "": "top", beranda: "top", explore: "jelajah", sejarah: "linimasa", history: "linimasa" };
+  // #baca-<id berita> dibuka daily.js di halaman Today's Read
+  const paneOf = h => ALIAS[h] ?? (h.startsWith("baca-") ? "harian" : h);
   const lastPane = Object.fromEntries(TABS.map(t => [t.id, t.panes[0][0]]));
   const scrollMem = new Map();
   const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1506,7 +1508,7 @@
   };
   const fromHash = () => {
     let h = ""; try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch { h = ""; }
-    const pid = ALIAS[h] ?? h;
+    const pid = paneOf(h);
     if (paneTab.has(pid)) {
       if (!sheet.hidden) { sheet.hidden = true; sheet.innerHTML = ""; if (reel.hidden) document.body.classList.remove("lock"); }
       const t = paneTab.get(pid);
@@ -1526,7 +1528,7 @@
   window.addEventListener("hashchange", fromHash);
   window.addEventListener("popstate", fromHash);
   // panel awal ditentukan sedini mungkin, supaya panel lain sudah tersembunyi sebelum isinya dirender
-  { let h = ""; try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch {} const pid = ALIAS[h] ?? h; showPane(paneTab.has(pid) ? pid : "top", { scroll: false }); }
+  { let h = ""; try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch {} const pid = paneOf(h); showPane(paneTab.has(pid) ? pid : "top", { scroll: false }); }
   sheet.addEventListener("click", ev => {
     if (ev.target === sheet || ev.target.closest(".pclose")) return closeProfile();
     const g = ev.target.closest("[data-goto]");

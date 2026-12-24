@@ -55,6 +55,8 @@ export function checkEntry(d, C, { photo = true } = {}) {
   need(Number.isInteger(d.min) && d.min >= 1 && d.min <= 5, "min (menit baca) harus 1 sampai 5");
   need(isStr(d.title, 90), "judul kosong atau lebih dari 90 huruf");
   need(isStr(d.lead, 160), "lead kosong atau lebih dari 160 huruf");
+  // dua kalimat pendek untuk gambar "Jelasin ke temen"
+  need(d.card && isStr(d.card.what, 120) && isStr(d.card.next, 120), "card.what dan card.next wajib (maks 120 huruf), dipakai di gambar yang dibagikan");
   need(Array.isArray(d.ideas) && d.ideas.length >= 1 && d.ideas.length <= 2 && d.ideas.every(n => C.ideas.some(x => x.n === n)) && new Set(d.ideas).size === d.ideas.length, "ideas harus 1-2 nomor ide yang ada (1-7), tanpa dobel");
   need(Array.isArray(d.what) && d.what.length >= 1 && d.what.length <= 3 && d.what.every(s => isStr(s, 420)), "what harus 1-3 kalimat (maks 420 huruf)");
   if (d.ctx != null) need(C.eventTitles.has(d.ctx), `ctx "${d.ctx}" tidak ada di Timeline`);
@@ -82,6 +84,7 @@ export function checkEn(d, e) {
   const bad = [], need = (ok, msg) => { if (!ok) bad.push(`${d.id} (en): ${msg}`); };
   if (!e || typeof e !== "object") return [`${d.id} (en): bukan objek`];
   need(isStr(e.title, 110) && isStr(e.lead, 200), "title (maks 110) atau lead (maks 200) salah");
+  need(e.card && isStr(e.card.what, 150) && isStr(e.card.next, 150), "card.what / card.next salah (maks 150 huruf)");
   need(Array.isArray(e.what) && e.what.length === d.what.length && e.what.every(s => isStr(s, 520)), "what harus sejumlah aslinya (maks 520 huruf)");
   need(e.why && isStr(e.why.h, 110) && isStr(e.why.t, 750), "why.h / why.t salah (maks 110 / 750 huruf)");
   for (const s of ["win", "lose"]) need(e.who && Array.isArray(e.who[s]) && e.who[s].length === d.who[s].length && e.who[s].every(r => Array.isArray(r) && r.length === 2 && isStr(r[0], 60) && isStr(r[1], 250)), `who.${s} harus sejumlah aslinya, tiap baris [label, teks]`);

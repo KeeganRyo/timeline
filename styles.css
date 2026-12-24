@@ -3398,3 +3398,18 @@ html,body{background:var(--canvas)}
 :root[data-theme] :is(.pill,.btn):is(.flame,.dark):disabled,:root[data-theme] :is(.pill,.btn):is(.flame,.dark):disabled:hover{background:var(--line)!important;color:var(--muted)!important;box-shadow:none!important;opacity:1;cursor:not-allowed}
 /* Tombol onboarding menempel sampai tepi bawah layar, tidak ada kartu yang mengintip di bawahnya */
 .ob-opts.gopts+.ob-act{bottom:calc(-1 * max(3vh,12px));padding-bottom:max(3vh,12px,env(safe-area-inset-bottom))}
+
+/* ---- Today's Read: "Jelasin ke temen" */
+.dl-tell{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;margin-top:12px;padding:18px;border-radius:18px;border:1px solid var(--line2);background:var(--paper)}
+.dl-tell img{display:block;width:56px;height:56px}
+.dl-tell p{margin:0;font:650 17px/1.35 var(--serif);text-wrap:balance}
+.shdlg .phin{width:min(440px,100%);display:flex;flex-direction:column;max-height:calc(100dvh - max(6vh,24px))}
+.shdlg .phin h3{min-height:40px;margin:0 104px 14px 0;padding:0;font-size:20px;line-height:1.2}
+.shdlg .pclose{top:clamp(20px,4vw,32px);right:clamp(20px,4vw,32px)}
+.shprev{min-height:180px;display:grid;place-items:center;border-radius:18px;overflow:hidden;background:#ebe5ff}
+.shprev img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - max(6vh,24px) - 176px)}
+.shprev p{margin:0;padding:18px;text-align:center;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.shbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.shbtns .pill{justify-content:center;gap:8px;min-height:48px;padding:0 12px;font-size:14.5px}
+.shbtns .pill:only-child{grid-column:1/-1}
+@media(max-width:560px){.dl-tell{grid-template-columns:56px minmax(0,1fr)}.dl-tell .pill{grid-column:1/-1;justify-content:center;min-height:48px}}

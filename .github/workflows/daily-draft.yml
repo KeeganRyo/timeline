@@ -59,7 +59,7 @@ jobs:
           git config user.email "daily-draft@users.noreply.github.com"
           git switch -c "$BRANCH"
           sed -i "s#{{BRANCH}}#$BRANCH#g" "$RUNNER_TEMP/pr.md"
-          git add daily.js images/daily-*.jpg
+          git add daily.js images/daily-*.jpg baca read
           git commit -m "$TITLE" -m "Draf otomatis, belum dicek manusia."
           git push origin "$BRANCH"
           if ! gh api "repos/${{ github.repository }}/pulls" -f title="$TITLE" -f head="$BRANCH" -f base="$BASE" -F body=@"$RUNNER_TEMP/pr.md" --jq .html_url; then

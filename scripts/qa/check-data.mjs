@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { loadApp, appContext, checkEntry, checkEn } from "../daily/lib.mjs";
+import { buildPages, pagesOnDisk } from "../daily/pages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = f => readFileSync(join(ROOT, f), "utf8");
@@ -217,6 +218,10 @@ for (const [k, v] of Object.entries(W.IMAGES || {})) {
   const E = loadApp(["explain.js", "names.js", "daily.en.js", "tools.en.js"]);
   for (const e of E.errors) err("inggris", `gagal memuat: ${e}`);
   for (const [id, en] of Object.entries(E.W.DAILY_EN || {})) { const d = D.find(x => x.id === id); if (!d) err("inggris", `daily.en.js: berita ${id} tidak ada`); else for (const m of checkEn(d, en)) err("inggris", m); }
+  // halaman link per berita (baca/ dan read/) harus sama dengan isi daily.js, supaya preview di WhatsApp benar
+  const want = buildPages(), have = pagesOnDisk();
+  for (const [f, body] of want) if (have.get(f) !== body) err("daily", `${f} ${have.has(f) ? "tidak sama dengan daily.js" : "belum ada"}: jalankan node scripts/daily/pages.mjs`);
+  for (const f of have.keys()) if (!want.has(f)) err("daily", `${f} tidak punya berita: jalankan node scripts/daily/pages.mjs`);
   const G = E.W.EXPLAIN.glossary, T = E.W.TOOLS_EN || { g: [], n: {} };
   if (T.g.length !== G.length) err("inggris", `tools.en.js punya ${T.g.length} istilah, glosarium ${G.length}: tambahkan istilah baru di akhir g`);
   T.g.forEach((g, i) => { if (!Array.isArray(g) || !g[0] || !g[2]) err("inggris", `tools.en.js g[${i}] tidak lengkap`); });

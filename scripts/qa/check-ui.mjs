@@ -6,6 +6,7 @@
 //   - teks menempel ke tepi kartu (jarak < 8px), seperti label yang menabrak garis
 // Jalankan: `node scripts/qa/check-ui.mjs` (butuh paket playwright dan Chromium).
 import { createServer } from "node:http";
+import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, extname, join, normalize } from "node:path";
@@ -348,6 +349,22 @@ for (const m of MODES) {
     await b.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(400);
     if (id === "tbsearch") { await p.keyboard.type("medici"); await p.waitForTimeout(400); }
     await check(`overlay #${id}`);
+  }
+
+  // link ke satu berita Today's Read (halaman kecil di baca/ dan read/), lalu "Jelasin ke temen" sampai gambarnya jadi
+  {
+    const dir = m.lang === "en" ? "read" : "baca", f = readdirSync(join(ROOT, dir)).filter(x => x.endsWith(".html")).sort()[0];
+    await p.goto(`${BASE.replace(/index\.html.*$/, "")}${dir}/${f}`); await p.waitForTimeout(900);
+    const at = await p.evaluate(() => [location.hash, !!document.querySelector("#harian:not([hidden]) .dl-card.open")]);
+    if (at[0] !== `#baca-d${f.slice(0, -5)}` || !at[1]) add(`link ${dir}/${f} tidak membuka beritanya: ${at}`, "berita dibagikan");
+    else {
+      await check("berita dari link"); await p.click("[data-dshare]");
+      await p.waitForSelector(".shprev img", { timeout: 6000 }).catch(() => add("gambar tidak jadi", "Jelasin ke temen"));
+      await p.waitForTimeout(300); await check("Jelasin ke temen");
+      const im = await p.evaluate(() => { const i = document.querySelector(".shprev img"), r = i && i.getBoundingClientRect(); return i ? [i.naturalWidth, i.naturalHeight, r.bottom <= innerHeight && r.top >= 0] : [0]; });
+      if (im[0] !== 1080 || im[1] < 1000 || !im[2]) add(`gambar tidak utuh: ${im}`, "Jelasin ke temen");
+      await p.keyboard.press("Escape"); if (await p.$(".shdlg")) add("Escape tidak menutup dialog", "Jelasin ke temen");
+    }
   }
 
   // semua game: layar awal dan beberapa langkah

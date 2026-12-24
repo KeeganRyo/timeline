@@ -7,6 +7,7 @@ window.DAILY_EN = {
     alt: "A chili stall at Pare central market in Kediri, East Java",
     title: "Chili and rice prices rise before Christmas, but the government says food stocks are enough",
     lead: "Chili and rice are everyday kitchen staples, so when their prices rise before the Christmas holidays, people feel it right away.",
+    card: { what: "Large red chili rose 5.49% from Friday to Monday. Enough stock means the goods are there, not that prices stay still.", next: "The government calls it a seasonal cycle. It's not clear yet how long prices will keep rising." },
     what: [
       "In a detikFinance report published on December 21, 2026, Coordinating Minister for Food Zulkifli Hasan said food stocks for Christmas and New Year are safe and sufficient. The minister also acknowledged a small rise in rice and chili prices. The statement came after a limited cabinet meeting in Hambalang, Bogor.",
       "According to SP2KP, the Trade Ministry's price data, large red chili rose 5.49% between Friday, December 18 and Monday, December 21 to Rp75,518 per kg. Curly red chili rose 2.69% to Rp81,812 per kg, and medium-grade rice rose 0.04% to Rp14,060 per kg.",
@@ -41,6 +42,7 @@ window.DAILY_EN = {
     alt: "Pumps for Pertamax, Pertalite and Solar (diesel) fuel at a Pertamina gas station",
     title: "Pertalite and Solar prices held until the end of 2026, no decision yet for 2027",
     lead: "Almost everyone who rides a motorbike, drives or takes public transport feels it if subsidized fuel prices change next year.",
+    card: { what: "Pertalite (subsidized gasoline) stays at Rp10,000 per liter in Jakarta. The state covers the gap with the real cost.", next: "The government is still working out what the budget can afford. The 2027 decision is up to the President." },
     what: [
       "On December 18, 2026, Energy Minister Bahlil Lahadalia announced that the government will keep subsidized fuel prices from rising until December 31, 2026. For 2027, the minister asked for time, because the Energy Ministry is still working out what the state can afford together with the Finance Ministry.",
       "According to CNBC Indonesia, prices at Pertamina stations in Jakarta have not changed since December 1, 2026 and still applied on December 22: Pertalite (subsidized gasoline) at Rp10,000 per liter and subsidized Solar (diesel) at Rp6,800. Pertamax, which is not subsidized, costs Rp15,950.",
@@ -84,6 +86,7 @@ window.DAILY_EN = {
     alt: "The Bank Indonesia building on Jalan M.H. Thamrin, Jakarta",
     title: "Bank Indonesia raises its key interest rate to 6.25%",
     lead: "Loan and savings rates could follow over the next few months.",
+    card: { what: "Bank Indonesia raised it from 6.00% to support the rupiah and keep prices under control.", next: "Banks usually raise their own rates step by step, so borrowing money gets more expensive." },
     what: [
       "At its board meeting on December 15–16, 2026, Bank Indonesia (BI) raised the BI-Rate by 0.25 percentage points, from 6.00% to 6.25%.",
       "BI's reasons: to strengthen the rupiah amid global uncertainty, and to make sure 2027 inflation stays within the 2.5±1% target."
@@ -122,6 +125,7 @@ window.DAILY_EN = {
     alt: "A food cart with a QRIS code in its window",
     title: "QRIS can now be used to pay in Hong Kong",
     lead: "Pay with an app abroad, without having to change cash first.",
+    card: { what: "People can pay with a phone app, with no need to exchange cash first.", next: "Uzbekistan is next, in early 2027. If the rupiah weakens, spending abroad still costs more." },
     what: [
       "In the same announcement, Bank Indonesia said cross-border payments with QRIS, Indonesia's shared QR code for payments, start in Hong Kong in the third week of December 2026. Uzbekistan follows in the first quarter of 2027."
     ],
@@ -151,6 +155,7 @@ window.DAILY_EN = {
     alt: "Sambal and side dishes for sale at a market stall",
     title: "Inflation was 3.01% in November, but prices dipped slightly this month",
     lead: "Two numbers, two questions: compared with last year, and compared with last month.",
+    card: { what: "Prices are up 3.01% from a year ago. Compared with October they fell 0.04%, mostly because chicken got cheaper.", next: "Prices often rise before Christmas and New Year. BPS, the statistics agency, publishes December's figure in early January." },
     what: [
       "Statistics Indonesia (BPS) says prices rose 3.01% on average compared with November 2025, slightly less than October's 3.23%.",
       "Compared with October 2026, prices actually fell 0.04% (deflation), mainly because chicken got cheaper."

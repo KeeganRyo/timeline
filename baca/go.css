@@ -1,0 +1,11 @@
+/* Halaman kecil di baca/ dan read/: hanya sempat terlihat kalau skrip dimatikan atau koneksi lambat */
+body{margin:0;background:#fff;color:#0f0d17;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 18px 40px}
+img{display:block;width:100%;height:auto;border-radius:20px;background:#eee}
+h1{margin:4px 0 8px;font-size:26px;line-height:1.2;letter-spacing:-.02em}
+p{margin:0 0 20px}
+.tag{margin:18px 0 0;font-size:13px;color:#5f5a6e}
+#go{display:inline-block;padding:14px 24px;border-radius:999px;background:#5b3fd1;color:#fff;font-weight:600;text-decoration:none}
+.cr{margin:24px 0 0;font-size:12px;color:#5f5a6e}
+.cr a{color:inherit}
+@media (prefers-color-scheme:dark){body{background:#1b1e24;color:#f2f4f8}.tag,.cr{color:#a9b0bd}img{background:#2a2e36}#go{background:#7c5cf0}}

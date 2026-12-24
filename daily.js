@@ -2,7 +2,9 @@
 // ("siapa yang kena, dan apa yang terjadi sesudahnya?"), lalu disambungkan ke kejadian sejarah di Timeline.
 // Berita bertanda by: "ai" disiapkan pipeline (scripts/daily/draft.mjs, Senin/Rabu/Jumat) lalu dicek manusia lewat
 // pull request sebelum tayang; sisanya ditulis manual. Satu draf dipakai semua pengguna, jadi biayanya tidak bertambah per orang.
-// Dimuat setelah app.js (memakai window.TL, window.IDEAS, window.SCENE).
+// card = dua kalimat pendek untuk gambar "Jelasin ke temen" (share.js). Setelah mengubah judul, lead, atau foto, jalankan
+// node scripts/daily/pages.mjs supaya halaman link di baca/ dan read/ ikut baru.
+// Dimuat setelah app.js dan share.js (memakai window.TL, window.IDEAS, window.SCENE, window.DAILY_SHARE).
 window.DAILY = [
   {
     "id": "d20261223-harga-cabai",
@@ -12,6 +14,7 @@ window.DAILY = [
     "min": 2,
     "title": "Harga cabai dan beras naik jelang Natal, pemerintah bilang stok pangan cukup",
     "lead": "Cabai dan beras masuk belanja dapur sehari-hari, jadi kenaikan harganya menjelang libur Natal langsung terasa di dompet.",
+    "card": { "what": "Cabai merah besar naik 5,49% dari Jumat ke Senin. Stok cukup berarti barangnya ada, belum tentu harganya diam.", "next": "Pemerintah menyebutnya siklus musiman. Belum jelas sampai kapan harganya akan naik." },
     "ideas": [
       1,
       5
@@ -90,6 +93,7 @@ window.DAILY = [
     "min": 2,
     "title": "Harga Pertalite dan Solar ditahan sampai akhir 2026, harga 2027 belum diputuskan",
     "lead": "Hampir semua orang yang naik motor, mobil, atau angkutan umum ikut kena kalau harga BBM subsidi berubah tahun depan.",
+    "card": { "what": "Pertalite tetap Rp10.000 per liter di Jakarta. Selisih dengan biaya aslinya ditanggung negara.", "next": "Pemerintah masih menghitung kemampuan anggaran. Keputusan harga 2027 ada di tangan Presiden." },
     "ideas": [
       1,
       5
@@ -186,6 +190,7 @@ window.DAILY = [
     photo: { src: "images/daily-bi-rate.jpg", alt: "Gedung Bank Indonesia di Jalan M.H. Thamrin, Jakarta", artist: "Medelam", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Gedung_Bank_Indonesia_di_Jakarta_(2026)_01.jpg" },
     title: "BI menaikkan suku bunga acuan jadi 6,25%",
     lead: "Bunga kredit dan tabungan bisa ikut naik dalam beberapa bulan ke depan.",
+    card: { what: "Bank Indonesia menaikkannya dari 6,00% untuk memperkuat rupiah dan menjaga harga tetap terkendali.", next: "Bank biasanya ikut menaikkan bunga secara bertahap, jadi meminjam uang lebih mahal." },
     ideas: [3, 6],
     what: [
       "Rapat Dewan Gubernur Bank Indonesia pada 15–16 Desember 2026 menaikkan BI-Rate 0,25 poin persen, dari 6,00% menjadi 6,25%.",
@@ -230,6 +235,7 @@ window.DAILY = [
     photo: { src: "images/daily-qris.jpg", alt: "Gerobak makanan dengan kode QRIS di jendelanya", artist: "VulcanSphere", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Food_cart_with_QRIS_on_window.jpg" },
     title: "QRIS mulai bisa dipakai untuk bayar di Hong Kong",
     lead: "Bayar pakai aplikasi di luar negeri, tanpa harus menukar uang tunai dulu.",
+    card: { what: "Cukup bayar pakai aplikasi di HP, tanpa harus menukar uang tunai dulu.", next: "Uzbekistan menyusul awal 2027. Kalau rupiah melemah, belanja di luar negeri tetap lebih mahal." },
     ideas: [6, 2],
     what: [
       "Dalam pengumuman yang sama, Bank Indonesia menyebut pembayaran QRIS antarnegara dengan Hong Kong mulai berlaku pada minggu ketiga Desember 2026. Uzbekistan menyusul pada triwulan pertama 2027."
@@ -266,6 +272,7 @@ window.DAILY = [
     photo: { src: "images/daily-sambal.jpg", alt: "Sambal dan lauk dijual di lapak pasar", artist: "Goosmurf", license: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Sambal_on_Indonesian_Market.jpeg" },
     title: "Inflasi November 3,01%, tapi bulan ini harga sedikit turun",
     lead: "Dua angka, dua pertanyaan: dibanding tahun lalu, dan dibanding bulan lalu.",
+    card: { what: "Dibanding setahun lalu, harga naik 3,01%. Dibanding Oktober, turun 0,04%, terutama karena daging ayam lebih murah.", next: "Harga sering naik menjelang Natal dan tahun baru. Angka Desember dirilis BPS awal Januari." },
     ideas: [2, 1],
     what: [
       "BPS mencatat harga-harga rata-rata naik 3,01% dibanding November 2025, sedikit lebih rendah dari Oktober yang 3,23%.",
@@ -315,7 +322,7 @@ window.DAILY = [
   const english = d => {
     const e = d.en || (window.DAILY_EN || {})[d.id]; if (!e) return null;
     const who = side => d.who[side].map(([ic], i) => [ic, ...e.who[side][i]]);
-    return { ...d, title: e.title, lead: e.lead, what: e.what, why: { ...d.why, ...e.why }, who: { win: who("win"), lose: who("lose") },
+    return { ...d, title: e.title, lead: e.lead, card: e.card, what: e.what, why: { ...d.why, ...e.why }, who: { win: who("win"), lose: who("lose") },
       next: d.next.map(([ic, , tone], i) => [ic, e.next[i], tone]), rhyme: d.rhyme && e.rhyme ? { ...d.rhyme, ...e.rhyme } : null,
       q: { ...d.q, ...e.q }, src: d.src.map(([n, u], i) => [(e.src || [])[i] || n, u]), photo: d.photo && { ...d.photo, alt: e.alt || "" } };
   };
@@ -380,6 +387,9 @@ window.DAILY = [
           <div class="dl-rh"><div><b>${LL("Yang sama", "What's the same")}</b><p>${esc(d.rhyme.same)}</p></div><div><b>${LL("Bedanya", "What's different")}</b><p>${esc(d.rhyme.diff)}</p></div></div></section>` : ""}
 
         ${quiz(d)}
+
+        ${window.DAILY_SHARE ? `<div class="dl-tell"><img src="icons/wizi-wink.svg" alt="" width="56" height="56"><p>${LL("Udah ngerti ceritanya?", "Does it make sense now?")}</p>
+          <button type="button" class="pill flame" data-dshare>${IC("share-2")}${LL("Jelasin ke temen", "Explain it to a friend")}</button></div>` : ""}
         </div>` : ""}
 
         <footer class="dl-foot">
@@ -406,9 +416,25 @@ window.DAILY = [
   root.querySelectorAll("[data-ic]").forEach(el => { el.outerHTML = IC(el.dataset.ic); });
   render();
 
+  // link ke satu berita: #baca-<id>. Dari halaman kecil di baca/ dan read/ yang dibagikan ke teman.
+  const fromLink = () => {
+    const m = /^#baca-(d\d{8}-[a-z0-9-]+)$/.exec(location.hash); if (!m) return;
+    const i = D.findIndex(d => d.id === m[1]); if (i < 0) return;
+    if (window.__stat) window.__stat("buka-berita-dari-link", true);
+    cur = i; picked = null; open = true; render();
+    const box = root.querySelector(".dl-days"), chip = box.children[i];
+    if (chip) box.scrollLeft = chip.offsetLeft - box.offsetLeft - (box.clientWidth - chip.offsetWidth) / 2;
+  };
+  fromLink(); window.addEventListener("hashchange", fromLink);
+
   root.addEventListener("click", ev => {
+    const sh = ev.target.closest("[data-dshare]"); if (sh) { window.DAILY_SHARE.open(D[cur], sh); return; }
     const day = ev.target.closest("[data-dday]");
-    if (day) { cur = +day.dataset.dday; picked = null; open = false; render(); root.querySelector(".dl-card")?.scrollIntoView({ block: "nearest" }); return; }
+    if (day) {
+      cur = +day.dataset.dday; picked = null; open = false;
+      if (location.hash.startsWith("#baca-")) history.replaceState(null, "", `#baca-${D[cur].id}`);
+      render(); root.querySelector(".dl-card")?.scrollIntoView({ block: "nearest" }); return;
+    }
     if (ev.target.closest("[data-dopen]")) { open = true; render(); return; }
     const o = ev.target.closest("[data-dopt]");
     if (o && !o.disabled) {
