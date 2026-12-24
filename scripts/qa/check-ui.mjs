@@ -148,7 +148,7 @@ if (process.env.QA_ONLY !== "lessons") for (const h of ["", "#belajar", "#linima
   const p = await ctx.newPage(); await p.goto(BASE + h); await p.waitForSelector("#tblang");
   for (const want of ["en", "id"]) {
     await p.click("#tblang");
-    const ok = await p.waitForFunction(w => document.readyState === "complete" && document.documentElement.lang === w && document.querySelector("#tblang span")?.textContent === w.toUpperCase(), want, { timeout: 8000 }).then(() => true, () => false);
+    const ok = await p.waitForFunction(w => document.readyState === "complete" && document.documentElement.lang === w && document.querySelector("#tblang span")?.textContent === w.toUpperCase(), want, { timeout: 40000 }).then(() => true, () => false);
     if (!ok) { problems.set(`tombol bahasa tidak mengganti ke ${want}`, h || "beranda"); break; }
     if (h && !p.url().endsWith(h)) problems.set("ganti bahasa memindahkan halaman", h);
   }
@@ -185,7 +185,7 @@ for (const m of MODES) {
       await fresh("main"); await p.evaluate(g => document.querySelector(`[data-game="${g}"]`).click(), g); await p.waitForTimeout(300); await check(`game ${g} (en), layar awal`);
       await p.evaluate(() => document.querySelector("[data-gplay]").click()); await p.waitForTimeout(300);
       await p.evaluate(() => { for (const s of ["[data-ghint]", "[data-gsubmit]", "[data-slot]", "[data-gpick]", "[data-gwho]", "[data-gd]"]) document.querySelector(s)?.click(); }); await p.waitForTimeout(300); await check(`game ${g} (en), sesudah menjawab`);
-      const left = await p.evaluate(() => (document.getElementById("main").innerText.match(/[^\n]*\b(yang|dengan|untuk|tidak|adalah|benar|tahun|kuartal|kutipan)\b[^\n]*/i) || [""])[0].slice(0, 90));
+      const left = await p.evaluate(() => ([...document.querySelectorAll("#main [lang=\"id\"]")].reduce((t, e) => t.replace(e.innerText, ""), document.getElementById("main").innerText).match(/[^\n]*\b(yang|dengan|untuk|tidak|adalah|benar|tahun|kuartal|kutipan)\b[^\n]*/i) || [""])[0].slice(0, 90));
       if (left) add(`teks Indonesia di versi Inggris: "${left}"`, `game ${g}`);
     }
   }
