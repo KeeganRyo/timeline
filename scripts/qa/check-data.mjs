@@ -23,6 +23,8 @@ for (const f of scripts) {
   if (!existsSync(join(ROOT, f))) { err("html", `script hilang: ${f}`); continue; }
   try { vm.runInContext(read(f), ctx, { filename: f }); } catch (e) { err("js", `${f} gagal dijalankan: ${e.message}`); }
 }
+// data yang sama dalam bahasa lain: berkas terjemahan dimuat lebih dulu, seperti di browser
+const loadLang = en => { const c = { window: { TL_LANG: "en" }, console }; c.window.window = c.window; vm.createContext(c); for (const f of [...en, ...scripts]) try { vm.runInContext(read(f), c, { filename: f }); } catch (e) { err("js", `${f} (en) gagal dijalankan: ${e.message}`); } return c.window; };
 const W = ctx.window, T = W.TIMELINE;
 if (!T) { console.error("TIMELINE tidak termuat"); process.exit(1); }
 
@@ -160,13 +162,13 @@ if (L) {
     if (!a.when || !a.head || a.pic.length !== 3) err("asal", `${at}: gambar belum lengkap`);
     for (const p of a.pic) { for (const ic of p[0].split(" ")) icOk(ic, at); if (!p[1] || !p[2]) err("asal", `${at}: gambar tanpa label`); }
   }
-  // mudah.js (level Beginner): setiap kartu punya satu kalimat sehari-hari, dua bahasa, pendek; kata baru punya arti yang pendek
+  // mudah.js: setiap kartu punya satu kalimat sehari-hari, dua bahasa, pendek; kata baru punya arti yang pendek
   vm.runInContext(read("mudah.js"), ctx);
   const MU = W.MUDAH || {}, two = (t, at) => { const p = String(t).split("¦"); if (p.length !== 2 || p.some(x => !x.trim())) err("mudah", `${at}: harus dua bahasa`); else for (const x of p) if (x.length > 130) err("mudah", `${at}: lebih dari 130 huruf`); };
   for (const [id, l] of lessons) {
     const want = l.steps.map((s, i) => s.t === "card" ? String(s.k ?? i) : null).filter(Boolean), have = Object.keys(MU[id] || {});
-    for (const k of want) if (!have.includes(k)) err("mudah", `${id}:${k}: kartu tanpa kalimat Beginner`); else two(MU[id][k], `${id}:${k}`);
-    for (const k of have) if (!want.includes(k)) err("mudah", `${id}:${k}: kalimat Beginner tanpa kartu`);
+    for (const k of want) if (!have.includes(k)) err("mudah", `${id}:${k}: kartu tanpa kalimat sehari-hari`); else two(MU[id][k], `${id}:${k}`);
+    for (const k of have) if (!want.includes(k)) err("mudah", `${id}:${k}: kalimat sehari-hari tanpa kartu`);
   }
   for (const id of Object.keys(MU)) if (!lessons.has(id)) err("mudah", `${id}: pelajaran tidak ada`);
   const kid = new Set(); for (const k of W.KATA || []) {
@@ -174,7 +176,7 @@ if (L) {
     if (k[0] !== "-lewati") for (const n of [0, 1]) if (k[n] !== "-" && (!k[2 + n] || k[2 + n].length > 70)) err("mudah", `kata "${k[n]}": arti kosong atau lebih dari 70 huruf`);
   }
   if (kid.size < 100) err("mudah", "daftar kata baru tidak termuat");
-  // level Advanced hanya berisi soal, jadi soal tidak boleh menunjuk ke kartu sebelumnya
+  // soal juga muncul sendirian di latihan dan ulasan, jadi tidak boleh menunjuk ke kartu sebelumnya
   for (const [id, l] of lessons) l.steps.forEach((s, i) => { if (s.t !== "card" && /\b(contoh tadi|kartu tadi|cerita tadi|di atas tadi|that example|the card above|the story above)\b/i.test(s.q || "")) err("learn", `${id}#${i}: soal menunjuk ke kartu sebelumnya`); });
   // sim: setiap posisi penggeser menghasilkan angka yang sah, dan tantangannya bisa dicapai
   for (const [k, d] of Object.entries((W.SIM || {}).defs || {})) {
@@ -192,17 +194,30 @@ if (L) {
   const seen = new Map();
   for (const c of L.chapters || []) for (const u of c.units) { if (seen.has(u)) err("learn", `unit ${u} ada di bab ${seen.get(u)} dan ${c.id}`); seen.set(u, c.id); }
   for (const u of L.units) if (!seen.has(u.id)) err("learn", `unit ${u.id} tidak masuk bab mana pun`);
-  // jalur topik: semua pelajaran harus bisa dicapai lewat minimal satu topik, tanpa pelajaran ganda di satu topik
-  const reach = new Set(), pid = new Set();
+  // satu jalur: Beginner, Intermediate, Advanced. Setiap pelajaran tepat satu kali, dan tautan dari History memakai id bagian i0 sampai i7
+  const road = [], sid = new Set(), dua = t => String(t || "").split("¦").filter(x => x.trim()).length === 2;
+  if ((W.PATHS || []).map(p => p.id).join() !== "beginner,intermediate,advanced") err("paths", "harus tepat tiga tingkat: beginner, intermediate, advanced");
   for (const p of W.PATHS || []) {
-    if (pid.has(p.id)) err("paths", `id topik ganda: ${p.id}`); pid.add(p.id); icOk(p.icon, `topik ${p.id}`);
-    for (const k of ["title", "name", "line", "en"]) if (!p[k]) err("paths", `topik ${p.id}: ${k} kosong`);
-    const all = p.stages.flatMap(x => x[1]);
-    for (const l of all) { if (!ids.has(l)) err("paths", `topik ${p.id}: pelajaran "${l}" tidak ada`); reach.add(l); }
-    if (new Set(all).size !== all.length) err("paths", `topik ${p.id}: ada pelajaran ganda`);
+    icOk(p.icon, `tingkat ${p.id}`); if (!p.title || !dua(p.line)) err("paths", `tingkat ${p.id}: judul atau kalimatnya belum lengkap`);
+    for (const x of p.stages || []) {
+      if (sid.has(x.id)) err("paths", `id bagian ganda: ${x.id}`); sid.add(x.id); icOk(x.icon, `bagian ${x.id}`);
+      if (!x.title || !dua(x.line) || !(x.ls || []).length) err("paths", `bagian ${x.id}: judul, kalimat, atau pelajarannya kosong`);
+      for (const l of x.ls || []) { if (!ids.has(l)) err("paths", `bagian ${x.id}: pelajaran "${l}" tidak ada`); if (road.includes(l)) err("paths", `pelajaran ${l} muncul dua kali di jalur`); road.push(l); }
+    }
   }
-  for (const l of ids) if (!reach.has(l)) err("paths", `pelajaran ${l} tidak ada di topik mana pun`);
-  if (!reach.size) err("paths", "paths.js tidak termuat");
+  for (const l of ids) if (!road.includes(l)) err("paths", `pelajaran ${l} tidak ada di jalur`);
+  for (let i = 0; i < 8; i++) if (!sid.has("i" + i)) err("paths", `bagian i${i} hilang, padahal dipakai tautan dari halaman lain`);
+  // urutan kata, dua bahasa: soal tidak boleh memakai istilah (KATA di mudah.js) yang belum pernah muncul di kartu mana pun sebelumnya di jalur
+  for (const en of [false, true]) {
+    const E = en ? loadLang(["ideas.en.js", "learn.en.js"]) : ctx.window, side = en ? 1 : 0, by = new Map(E.LEARN.units.flatMap(u => u.lessons).map(l => [l.id, l])), form = new Map(), seen = new Set();
+    for (const k of W.KATA || []) if (k[side] !== "-" && k[2 + side]) for (const x of [k[side], ...String(k[4 + side] || "").split(";")]) if (x && x !== "-") form.set(x.toLowerCase(), k[side]);
+    const re = new RegExp("(?<![\\p{L}\\d])(" + [...form.keys()].sort((x, y) => y.length - x.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(s|es)?(?![\\p{L}\\d])", "giu");
+    const teks = v => typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(teks) : [], kata = t => new Set([...teks(t).join(" \n ").matchAll(re)].map(m => form.get(m[1].toLowerCase())));
+    for (const id of road) (by.get(id) || { steps: [] }).steps.forEach((s, i) => {
+      if (s.t === "card") { const { art, anim, see, sim, k, t, ...isi } = s; for (const x of kata([isi, String((MU[id] || {})[s.k ?? i] || "").split("¦")[side] || ""])) seen.add(x); return; }
+      for (const x of kata([s.q, s.opts, s.pairs, s.chain, s.items, s.a, s.x, s.why])) if (!seen.has(x)) { err("kata", `${id}#${s.k ?? i} (${en ? "EN" : "ID"}): soal memakai "${x}" yang belum muncul di kartu mana pun sebelumnya`); seen.add(x); }
+    });
+  }
   const IDS = W.IDEAS;
   if (IDS) {
     if (IDS.list.length !== 7) err("ideas", `jumlah ide ${IDS.list.length}, harusnya 7`);

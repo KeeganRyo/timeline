@@ -67,16 +67,12 @@
     "Halo lagi! Lanjut satu pelajaran, yuk.": "Hi again! Let's do one more lesson.",
     "Wizard in progress. Lanjut, yuk!": "Wizard in progress. Let's keep going!",
     "Satu pelajaran lagi, satu langkah lebih dekat.": "One more lesson, one step closer.",
-    "Pilih topik yang kamu mau, lalu langsung masuk pelajaran pertama.": "Pick the topic you want and jump straight into the first lesson.",
     "Mulai": "Start", "Lanjut": "Continue", "Ulangi": "Redo", "Berikutnya": "Next", "Mulai dari sini": "Start here",
     "Campuran soal dari semua pelajaran di unit ini, supaya yang tadi dipelajari benar-benar nempel.": "A mix of questions from every lesson in this unit, so what you learned really sticks.",
     "Ulangi soal yang pernah salah lewat latihan acak supaya tidak lupa.": "Redo questions you got wrong with random practice so you don't forget.",
     "Semua pelajaran selesai, buka latihan": "All lessons done, open practice", "Semua pelajaran selesai": "All lessons done",
-    "Tutor": "Tutor", "Belum tahu mulai dari mana?": "Not sure where to start?",
-    "Jawab tiga pertanyaan singkat (30 detik). Pilih topik yang kamu mau, lalu langsung masuk pelajaran pertama.": "Answer three quick questions (30 seconds). Pick the topic you want and jump straight into the first lesson.",
-    "Atur tutor": "Set up tutor", "Atur tutorku": "Set up my tutor", "Langsung belajar": "Just start learning",
-    "Ubah rencana belajarmu": "Change your learning plan", "Atur tutor pribadimu": "Set up your personal tutor",
-    "mulai dari peta tujuh ide": "start with the seven-idea map", "inti dulu, lalu materi lanjutan": "core first, then deeper material", "unit lanjutan langsung terbuka": "deeper units unlocked right away",
+    
+    
     "Review": "Review", "Tidak ada yang jatuh tempo. Ingatanmu aman hari ini.": "Nothing is due. Your memory is safe today.",
     "Review muncul setelah kamu menyelesaikan pelajaran pertama.": "Review appears after you finish your first lesson.",
     "Ulangan unit": "Unit review", "Pelajaran berikutnya": "Next lesson", "Lanjutkan dengan review supaya tidak lupa.": "Continue with a review so you don't forget.",
@@ -103,25 +99,19 @@
     "Gambar tersimpan. Bagikan ke Story atau WhatsApp.": "Image saved. Share it to your Story or WhatsApp.",
     "Gambar belum bisa dibuat di browser ini.": "This browser can't create the image yet.",
     // tutor dan onboarding
-    "Kamu belajar untuk apa?": "What are you learning for?", "Tidak ada jawaban salah. Ini cuma menentukan ide mana yang dibahas duluan.": "There's no wrong answer. This only decides which ideas come first.",
-    "Seberapa paham ekonomi sekarang?": "How well do you know economics now?",
+    
     "Berapa menit sehari?": "How many minutes a day?", "Bisa diubah kapan saja. Sedikit tapi rutin lebih membekas daripada banyak sekali.": "You can change it anytime. A little but often sticks better than a lot at once.",
     "santai": "relaxed", "rutin": "steady", "serius": "serious",
     "Lewati": "Skip", "Kembali": "Back", "Lihat-lihat dulu": "Just look around",
     "Gambaran besar ekonomi, tanpa pusing.": "The big picture of economics, without the headache.",
-    "Tidak perlu latar belakang ekonomi atau keuangan. Kamu cukup penasaran.": "No economics or finance background needed. Just curiosity.",
-    "Tujuh ide, satu peta": "Seven ideas, one map",
-    "Harga, uang, bunga, utang, negara, dunia, dan produktivitas menjelaskan sebagian besar berita ekonomi.": "Prices, money, interest, debt, government, the world and productivity explain most economic news.",
-    "3 menit per pelajaran": "3 minutes per lesson", "Satu konsep, contoh nyata dari sejarah, lalu soal ringan.": "One concept, a real example from history, then a few easy questions.",
+    
+    "3 menit per pelajaran": "3 minutes per lesson", 
     "Satu pertanyaan sakti": "One magic question",
-    "Siapa yang kena, dan apa yang terjadi sesudahnya? Kamu akan memakainya di setiap berita.": "Who is affected, and what happens next? You'll use it on every news story.",
     "Siapa yang kena, dan apa yang terjadi sesudahnya?": "Who is affected, and what happens next?",
     "Rencanamu siap": "Your plan is ready",
-    "Mulai dari peta tujuh ide, lalu Ide 1 sampai 7 berurutan, karena tiap ide memakai ide sebelumnya. Ide yang paling penting untuk tujuanmu ditandai Fokus. Setiap hari beranda menampilkan satu rencana singkat: pelajaran berikutnya, review, dan tantangan harian.": "Start with the seven-idea map, then Ideas 1 to 7 in order, because each idea builds on the one before. The ideas that matter most for your goal are marked Focus. Every day, Home shows a short plan: your next lesson, a review, and the daily challenge.",
-    "Pelajaran pertamamu": "Your first lesson", "Mulai pelajaran": "Start lesson", "Nanti saja": "Maybe later",
-    "Tutor bisa diatur kapan saja dari beranda": "You can set up the tutor anytime from Home",
+    "Mulai pelajaran": "Start lesson", "Nanti saja": "Maybe later",
     // jalur belajar
-    "Satu topik, satu jalur, dari yang paling dasar. Satu pelajaran sekitar tiga menit.": "One topic, one path, from the very basics. Each lesson takes about three minutes.",
+    "Satu jalan dari nol. Makin ke bawah, makin sulit. Satu pelajaran sekitar tiga menit.": "One road from zero. The further down, the harder it gets. Each lesson takes about three minutes.",
     "Kemajuan belajar": "Learning progress", "total XP": "total XP",
     "Pelajaran inti selesai": "Core lessons done",
     "Semua pelajaran inti selesai. Gambaran besarnya sudah kamu pegang; unit lanjutan menunggu di setiap bab.": "All core lessons done. You've got the big picture; deeper units are waiting in every chapter.",
@@ -211,8 +201,8 @@
     "Pembeli": "Buyers", "Barang": "Goods", "Pembeli rebutan, harga naik": "Buyers compete, the price rises", "Pembeli bertambah, barang berkurang: harga terdorong naik.": "More buyers, fewer goods: the price is pushed up.",
     "Harga cabai": "Chili price", "Petani menanam": "Farmers plant", "Pasokan": "Supply", "Harga tinggi memanggil penjual, lalu turun": "High prices call in sellers, then fall",
     "Harga tinggi memanggil penjual: petani menanam lebih banyak, pedagang mendatangkan pasokan. Lalu harganya turun lagi.": "High prices call in sellers: farmers plant more and traders bring in supply. Then the price falls again.",
-    "Harga dipatok": "Price capped", "HABIS": "GONE", "Rak toko": "Store shelf", "Antrean": "Queue", "Harga ditahan murah, barang malah hilang": "Price held down, goods disappear",
-    "Harga ditahan di bawah pasar: pembeli menyerbu, rak kosong, antrean memanjang.": "Price held below the market: buyers rush in, shelves empty, queues grow.",
+    "Harga dipatok": "Price capped", "HABIS": "GONE", "Rak toko": "Store shelf", "Antrean": "Line", "Harga ditahan murah, barang malah hilang": "Price held down, goods disappear",
+    "Harga ditahan di bawah pasar: pembeli menyerbu, rak kosong, antrean memanjang.": "Price held below the market: buyers rush in, shelves empty, lines grow.",
     "Harga cabai naik": "Chili prices rise", "Petani": "Farmers", "untung": "gain", "Ibu & warung": "Households", "dompet menipis": "wallets thin out",
     "Harga naik: ada yang untung, ada yang menanggung": "Prices rise: some gain, some pay", "Harga cabai naik: petani yang panennya selamat untung, ibu rumah tangga dan warung makan yang menanggung.": "Chili prices rise: farmers whose harvest survived gain, while home cooks and small eateries pay.",
     "Kamu": "You", "Penjual": "Seller", "Orang berikutnya": "The next person", "Uang berharga karena semua mau menerimanya": "Money has value because everyone accepts it",
@@ -267,8 +257,8 @@
     "Pajak dan hasil bumi masuk ke kas negara, lalu keluar jadi sekolah, rumah sakit, jalan, dan subsidi.": "Taxes and natural resource income flow into the treasury, then out as schools, hospitals, roads and subsidies.",
     "dipakai semua orang": "used by everyone", "sulit ditagih satu per satu": "hard to charge one by one", "Yang dipakai semua orang biasanya diurus negara": "What everyone uses is usually run by the state",
     "Jalan umum dipakai semua orang dan sulit ditagih satu per satu. Hal seperti ini biasanya diurus negara.": "Public roads are used by everyone and hard to charge one by one. Things like this are usually run by the state.",
-    "bensin per liter": "petrol per liter", "BLT Rp100rb/bulan": "Cash aid Rp100k/month", "Subsidi dipangkas, sebagian dikirim ke warga miskin": "Subsidy cut, some sent to poor households",
-    "2005: harga bensin dinaikkan dari Rp2.400 ke Rp4.500. Sebagian hematnya dikirim langsung ke rumah tangga miskin sebagai BLT.": "2005: petrol rises from Rp2,400 to Rp4,500. Part of the savings goes straight to poor households as cash aid (BLT).",
+    "bensin per liter": "fuel per liter", "BLT Rp100rb/bulan": "Cash aid Rp100k/month", "Subsidi dipangkas, sebagian dikirim ke warga miskin": "Subsidy cut, some sent to poor households",
+    "2005: harga bensin dinaikkan dari Rp2.400 ke Rp4.500. Sebagian hematnya dikirim langsung ke rumah tangga miskin sebagai BLT.": "2005: fuel rises from Rp2,400 to Rp4,500. Part of the savings goes straight to poor households as cash aid (BLT).",
     "untuk perang": "for war", "dihapus": "abolished", "dipungut lagi": "brought back", "kini": "today", "masih ada": "still here", "Pajak darurat perang yang akhirnya menetap": "A wartime tax that stayed",
     "Pajak penghasilan Inggris: dipungut untuk perang tahun 1799, dihapus 1816, dipungut lagi 1842, dan bertahan sampai sekarang.": "British income tax: levied for war in 1799, abolished in 1816, brought back in 1842, and still here today.",
     "1 dolar": "1 dollar", "Rupiah": "Rupiah", "1 dolar = Rp 15.000": "1 dollar = Rp 15,000", "1 dolar = Rp 16.000": "1 dollar = Rp 16,000", "1 dolar = Rp15.500": "1 dollar = Rp15,500", "1 dolar = Rp16.000": "1 dollar = Rp16,000",
@@ -351,8 +341,7 @@
   });
   // tujuan belajar di tutor
   Object.assign(D, {
-    "Paham berita ekonomi": "Understand economic news", "Investasi lebih cerdas": "Invest smarter", "Atur uang pribadi": "Manage my own money",
-    "Bisnis dan karier": "Business and career", "Wisdom dan sejarah": "Wisdom and history", "Cara membangun kekayaan": "How wealth is built"
+    "Cara membangun kekayaan": "How wealth is built"
   });
   const MON = { Januari: "January", Februari: "February", Maret: "March", April: "April", Mei: "May", Juni: "June", Juli: "July", Agustus: "August", September: "September", Oktober: "October", November: "November", Desember: "December" };
   const tr = s => D[s] || s;
@@ -408,7 +397,6 @@
     [/^Lanjutkan kalimatnya dengan (\d+) kata\. Ada satu kata yang tidak dipakai\.$/, (m, n) => `Finish the sentence with ${n} words. One word won't be used.`],
     [/^Semua (\d+) pelajaran selesai$/, (m, n) => `All ${n} lessons done`],
     [/^(\d+) pelajaran selesai$/, (m, n) => `${n} lessons done`],
-    [/^Tutor · (\d)\/3$/, (m, n) => `Tutor · ${n}/3`],
     [/^(\d+) dari (\d+) XP$/, (m, a, b) => `${a} of ${b} XP`],
     [/^(\d+) dari (\d+) XP hari ini$/, (m, a, b) => `${a} of ${b} XP today`],
     [/^(Saldo: )?Rp ?([\d.,]+) ?(rb|jt)(\/kg)?$/, (m, sal, n, u, kg) => `${sal ? "Balance: " : ""}Rp${m.includes("Rp ") ? " " : ""}${n.replace(/\./g, ",")}${u === "rb" ? "k" : "m"}${kg || ""}`],
