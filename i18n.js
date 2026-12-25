@@ -2,7 +2,7 @@
 // Cara kerjanya:
 //  1. Tentukan bahasa: ?lang=en|id, lalu tl.lang tersimpan, lalu tebakan (pengguna lama tetap Indonesia;
 //     pengunjung baru dari zona waktu atau bahasa Indonesia tetap Indonesia; selain itu Inggris).
-//  2. Kurikulum inti punya versi Inggris utuh (ideas.en.js), ditukar sebelum digabung ke LEARN.
+//  2. Kurikulum inti punya versi Inggris utuh (ideas.en.js, dimuat hanya di mode Inggris), ditukar sebelum digabung ke LEARN.
 //  3. Teks antarmuka diterjemahkan dengan kamus: setiap teks atau atribut yang persis sama dengan entri kamus
 //     diganti, termasuk teks yang baru muncul belakangan (MutationObserver). Teks berangka memakai pola.
 //  4. Paragraf statis yang berisi tautan diganti utuh lewat atribut data-en.
@@ -563,7 +563,7 @@
   });
   window.TL_ADD = o => { Object.assign(D, o); };
   // terjemahan Go Deeper dan History (besar) hanya dimuat di versi Inggris, tepat sesudah file ini dan sebelum ideas.js dan app.js memakainya
-  if (document.currentScript && document.readyState === "loading") { const v = (document.currentScript.src.match(/\?v=\d+/) || [""])[0]; document.write('<script src="learn.en.js' + v + '"><\/script><script src="history.en.js' + v + '"><\/script><script src="tools.en.js' + v + '"><\/script><script src="daily.en.js' + v + '"><\/script>'); }
+  if (document.currentScript && document.readyState === "loading") { const v = (document.currentScript.src.match(/\?v=\d+/) || [""])[0]; document.write('<script src="ideas.en.js' + v + '"><\/script><script src="learn.en.js' + v + '"><\/script><script src="history.en.js' + v + '"><\/script><script src="tools.en.js' + v + '"><\/script><script src="daily.en.js' + v + '"><\/script>'); }
   const ATTR = ["aria-label", "title", "placeholder", "alt"];
   const doText = n => {
     const v = n.nodeValue, r = T(v);

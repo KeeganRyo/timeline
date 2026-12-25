@@ -1,6 +1,6 @@
 // English version of the core curriculum (ideas.js). Same structure, same icons, scenes and event keys
-// (see / items stay identical because they point at events in data.js). Loaded before ideas.js; when the
-// app runs in English, ideas.js swaps these in before merging into LEARN.
+// (see / items stay identical because they point at events in data.js). Loaded by i18n.js only when the
+// app runs in English; ideas.js then swaps these in before merging into LEARN.
 window.IDEAS_EN = {
   lens: "Who is affected, and what happens next?",
   lensNote: "This question follows the spirit of Henry Hazlitt's Economics in One Lesson (1946): judge an economic policy by its long-run effects and its impact on every group, not only by its immediate effect on one group.",
