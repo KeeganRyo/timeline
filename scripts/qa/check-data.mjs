@@ -16,7 +16,7 @@ const warn = (area, msg) => warns.push(`[${area}] ${msg}`);
 
 // muat semua skrip data seperti di browser, dengan urutan yang sama dengan index.html
 const html = read("index.html");
-const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|explain|names|quotes|notion-data|series|rhymes|ideas|paths|sims)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
+const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|asal|explain|names|quotes|notion-data|series|rhymes|ideas|paths|sims)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
 const ctx = { window: {}, console };
 ctx.window.window = ctx.window; vm.createContext(ctx);
 for (const f of scripts) {
@@ -131,8 +131,8 @@ if (L) {
       }
     });
   }
-  // pelajaran dua bahasa (learn4.js): setiap "Indonesia¦English" punya tepat dua sisi, tidak ada ¦ yang lolos ke layar
-  for (const f of ["learn4.js"]) for (const m of read(f).matchAll(/"((?:[^"\\\n]|\\.)*¦(?:[^"\\\n]|\\.)*)"/g)) {
+  // pelajaran dua bahasa (learn4.js, asal.js): setiap "Indonesia¦English" punya tepat dua sisi, tidak ada ¦ yang lolos ke layar
+  for (const f of ["learn4.js", "asal.js"]) for (const m of read(f).matchAll(/"((?:[^"\\\n]|\\.)*¦(?:[^"\\\n]|\\.)*)"/g)) {
     const p = m[1].split("¦"); if (p.length === 2 && !p[0] && !p[1]) continue;
     if (p.length !== 2 || !p[0].trim() || !p[1].trim()) err("learn", `${f}: teks dua bahasa tidak lengkap "${m[1].slice(0, 60)}"`);
     else if (p[0] === p[1]) err("learn", `${f}: kedua bahasa sama persis "${p[0].slice(0, 60)}"`);
@@ -146,6 +146,19 @@ if (L) {
       if (s.t !== "card" && !s.why) err("learn", `${at}: soal tanpa penjelasan`);
       if (s.t === "pick" && new Set(s.opts).size !== s.opts.length) err("learn", `${at}: pilihan ganda`);
       if (s.t === "blank" && s.q.split("___").length !== 2) err("learn", `${at}: soal isian harus punya satu ___`); });
+  }
+  // kartu asal-usul (asal.js): semuanya terpasang, pendek, dan nomor langkah lama tidak bergeser
+  if (!(W.ASAL || []).length) err("asal", "asal.js tidak termuat");
+  const lessons = new Map(L.units.flatMap(u => u.lessons).map(l => [l.id, l]));
+  for (const a of W.ASAL || []) {
+    const l = lessons.get(a.id), at = `asal ${a.id}`; if (!l) { err("asal", `${at}: pelajaran tidak ada`); continue; }
+    const ks = l.steps.map(s => s.k), old = ks.filter(k => typeof k === "number"), i = ks.indexOf("a0");
+    if (i !== a.at || ks[i + 1] !== "a1") err("asal", `${at}: kartu atau soalnya tidak di tempatnya`);
+    if (old.some((k, n) => k !== n) || old.length !== l.steps.length - 2) err("asal", `${at}: nomor langkah lama berubah`);
+    if (!a.card.lead || a.card.lead.length > 130) err("asal", `${at}: kalimat pembuka kosong atau lebih dari 130 huruf`);
+    if (!a.q.why || (a.q.opts && new Set(a.q.opts).size !== a.q.opts.length)) err("asal", `${at}: soal tanpa penjelasan atau pilihannya ganda`);
+    if (!a.when || !a.head || a.pic.length !== 3) err("asal", `${at}: gambar belum lengkap`);
+    for (const p of a.pic) { for (const ic of p[0].split(" ")) icOk(ic, at); if (!p[1] || !p[2]) err("asal", `${at}: gambar tanpa label`); }
   }
   // sim: setiap posisi penggeser menghasilkan angka yang sah, dan tantangannya bisa dicapai
   for (const [k, d] of Object.entries((W.SIM || {}).defs || {})) {

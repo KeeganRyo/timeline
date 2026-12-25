@@ -1278,6 +1278,20 @@
       a: [...draw("ln", .04, .7), ...items.flatMap((_, i) => pop("v" + i, .06 + i * (.78 / n), .16 + i * (.78 / n)))] };
   };
 
+  // adegan asal-usul (asal.js): tempat dan tahun di atas, lalu tiga gambar berurutan: masalahnya, idenya, hasilnya.
+  // solo: labelnya sudah menjelaskan, jadi keterangan panjang hanya untuk pembaca layar.
+  // pic: [ikon (boleh beberapa, dipisah spasi), label tebal, label kecil, "bad" kalau itu masalahnya]
+  const asal = (when, pic) => {
+    const X = [56, 160, 264], half = ic => { const n = ic.split(" ").length; return n === 1 ? 19 : n === 2 ? 27 : 30; };
+    const row = (ic, x, c) => { const a = ic.split(" "), z = a.length === 1 ? 38 : a.length === 2 ? 28 : 24, st = a.length === 3 ? 18 : z - 2, x0 = x - (st * (a.length - 1) + z) / 2; return a.map((k, i) => I(k, x0 + i * st, 73 - z / 2, z, { c })).join(""); };
+    return { d: 6, solo: true, cap: `${when}. ${pic.map(q => `${q[1]}, ${q[2]}`).join(" → ")}.`, svg: () => `
+      ${T(160, 32, when, { c: "tb", id: "w" })}
+      ${pic.map(([ic, b, t, bad], i) => `<g data-a="p${i}">${row(ic, X[i], bad ? "cd" : i === 2 ? "cu" : "ca")}</g>${T(X[i], 113, b, { c: "tb", id: "b" + i })}${T(X[i], 129, t, { id: "t" + i })}`).join("")}
+      ${[0, 1].map(i => { const a = X[i] + half(pic[i][0]) + 9, z = X[i + 1] - half(pic[i + 1][0]) - 9; return `<path data-a="g${i}" class="ln" ${DR} d="M${a} 73H${z}"/><path data-a="h${i}" class="ln" d="M${z - 5} 68l5 5-5 5"/>`; }).join("")}`,
+      a: [...fadeIn("w", .02, .08), ...[0, 1, 2].flatMap(i => [...pop("p" + i, .06 + i * .26, .16 + i * .26), ...fadeIn("b" + i, .12 + i * .26, .18 + i * .26), ...fadeIn("t" + i, .14 + i * .26, .2 + i * .26)]),
+        ...[0, 1].flatMap(i => [...draw("g" + i, .22 + i * .26, .3 + i * .26), ...fadeIn("h" + i, .28 + i * .26, .31 + i * .26)])] };
+  };
+
   S.teh = { d: 6, cap: "16 Desember 1773: penduduk koloni Amerika membuang teh ke pelabuhan Boston, menolak dipajaki parlemen yang tidak mewakili mereka.", svg: () => `
     ${I("ship", 30, 30, 48)}
     <path class="lwater" d="M14 112q12-8 24 0t24 0 24 0 24 0 24 0"/>
@@ -2448,7 +2462,7 @@
   const html = (key, label = "") => {
     const sc = S[key]; if (!sc) return "";
     return `<figure class="sc-fig" data-sc="${key}">${label ? `<b>${esc(label)}</b>` : ""}<svg class="sc" viewBox="${GX[key] || 0} ${GY[key] || 0} 320 150" role="img" aria-label="${esc(sc.cap)}"><g class="sc-stage">${sc.svg()}</g></svg>
-      <figcaption><div class="sc-txt">${TL[key] ? `<strong>${esc(TL[key])}</strong>` : ""}<span>${esc(sc.cap)}</span></div><button type="button" class="sc-btn" data-sc-btn aria-label="Jeda animasi">${window.ic ? window.ic("pause") : ""}</button></figcaption></figure>`;
+      <figcaption><div class="sc-txt">${TL[key] ? `<strong>${esc(TL[key])}</strong>` : ""}${sc.solo ? "" : `<span>${esc(sc.cap)}</span>`}</div><button type="button" class="sc-btn" data-sc-btn aria-label="Jeda animasi">${window.ic ? window.ic("pause") : ""}</button></figcaption></figure>`;
   };
   const setBtn = (fig, state) => {
     const b = fig.querySelector("[data-sc-btn]"); if (!b) return;
@@ -2511,5 +2525,7 @@
       } else play(fig);
     }
   };
-  window.SCENE = { keyFor, keyForQ, html, mount, list: Object.keys(S), scenes: S, N };
+  // adegan dari file lain (asal.js): kunci, kalimat besarnya, lalu adegannya
+  const add = (k, head, sc) => { S[k] = sc; TL[k] = head; };
+  window.SCENE = { keyFor, keyForQ, html, mount, add, asal, get list() { return Object.keys(S); }, scenes: S, N };
 })();

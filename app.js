@@ -2078,11 +2078,13 @@
     let obgo = false; try { obgo = sessionStorage.getItem("tl.obgo") === "1"; sessionStorage.removeItem("tl.obgo"); } catch {}
     if (obgo || (fresh() && /^#?(beranda|top)?$/.test(location.hash))) setTimeout(openOb, obgo ? 0 : 350);
     // dari kartu beranda langsung ke titik berikutnya di jalur
-    const stepKey = (l, i) => `${l.id}:${i}`;
+    // k = nomor tetap sebuah langkah (asal.js): kartu baru boleh disisipkan tanpa menggeser progres yang sudah tersimpan
+    const stepKey = (l, i) => `${l.id}:${l.steps[i].k ?? i}`;
     const findStep = k => {
       if (k.startsWith("when:")) return null; // soal tebak tahun sudah tidak dipakai di pelajaran (masih ada di Games)
       const [lid, i] = k.split(":"); const l = nodes.find(n => n.id === lid)?.l;
-      return l && l.steps[+i] ? { ...l.steps[+i], key: k, _src: l.steps[+i] } : null;
+      const s = l && l.steps.find((x, n) => String(x.k ?? n) === i);
+      return s ? { ...s, key: k, _src: s } : null;
     };
     const dueKeys = () => Object.keys(L.srs).filter(k => isObj(L.srs[k]) && String(L.srs[k].due || "") <= dayKey() && findStep(k));
     // titik lemah: unit dengan persentase salah tertinggi (minimal 4 jawaban)
