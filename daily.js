@@ -7,6 +7,143 @@
 // Dimuat setelah app.js (memakai window.TL, window.IDEAS, window.SCENE); share.js dimuat sendiri saat berita dibuka.
 window.DAILY = [
   {
+    "id": "d20261225-diskon-tiket-nataru",
+    "date": "2026-12-25",
+    "by": "ai",
+    "min": 2,
+    "title": "Pemerintah kembali beri diskon tiket transportasi Nataru, pagu Rp883 miliar",
+    "lead": "Banyak orang bepergian saat Natal dan Tahun Baru, jadi diskon tiket bisa meringankan ongkos, meski besar potongannya belum jelas.",
+    "card": {
+      "what": "Tiket darat, laut, penyeberangan, dan udara didiskon saat Nataru, dana maksimal Rp883 miliar.",
+      "next": "BUMN transportasi yang menjalankannya. Besar diskon dan tanggal berlakunya belum disebut di sumber."
+    },
+    "ideas": [
+      5,
+      1
+    ],
+    "what": [
+      "Pada 24 Desember 2026 pukul 20.26 WIB, situs Kementerian Koordinator Bidang Perekonomian (Kemenko Perekonomian) menerbitkan kabar bahwa pemerintah kembali memberi diskon tarif transportasi untuk Natal 2026 dan Tahun Baru 2027 (Nataru).",
+      "Diskon berlaku untuk empat jenis angkutan: darat, laut, penyeberangan, dan udara. Pagu anggarannya mencapai Rp883 miliar. Pagu artinya batas atas dana yang disiapkan, belum tentu habis terpakai.",
+      "Diskon dijalankan dengan menugaskan BUMN (perusahaan milik negara) di bidang transportasi. Sumber yang dibuka baru berupa ringkasan pendek, jadi besar diskon, tanggal berlaku, dan rute yang kena belum diketahui."
+    ],
+    "why": {
+      "h": "Kenapa pemerintah mau ikut menanggung ongkos perjalanan orang saat libur?",
+      "t": "Menurut Kemenko Perekonomian, ada dua tujuan: menjaga daya beli dan mendorong ekonomi daerah. Daya beli adalah kemampuan orang membeli barang dan jasa. Kalau ongkos tiket lebih ringan, uang yang sama bisa dipakai untuk keperluan lain. Sumber tidak menjelaskan lebih jauh bagaimana diskon ini akan sampai ke ekonomi daerah, dan tidak menyebut alasan lain. Kata \"kembali\" menunjukkan diskon serupa pernah diberikan, tapi kapan dan seberapa besar tidak disebutkan."
+    },
+    "who": {
+      "win": [
+        [
+          "ticket-percent",
+          "Orang yang bepergian saat Natal dan Tahun Baru",
+          "Tiket angkutan darat, laut, penyeberangan, dan udara mendapat diskon. Tapi besar potongan, rute, dan tanggal berlakunya belum disebut di sumber."
+        ],
+        [
+          "map-pin",
+          "Usaha di daerah tujuan perjalanan",
+          "Pemerintah menyebut diskon ini untuk mendorong ekonomi daerah. Sumber belum menyebut daerah mana atau seberapa besar dampaknya."
+        ]
+      ],
+      "lose": [
+        [
+          "users",
+          "Warga yang tidak bepergian saat libur",
+          "Mereka tidak ikut merasakan diskon, padahal dananya berasal dari pagu anggaran pemerintah hingga Rp883 miliar. Berapa yang benar-benar terpakai belum diketahui."
+        ]
+      ]
+    },
+    "next": [
+      [
+        "route",
+        "BUMN transportasi ditugaskan menjalankan diskon selama masa Natal 2026 dan Tahun Baru 2027.",
+        "key"
+      ],
+      [
+        "search",
+        "Rincian penting belum ada di sumber: berapa persen diskonnya, kapan mulai dan berakhir, BUMN dan rute mana, serta cara mendapatkannya. Padahal hari ini sudah 25 Desember."
+      ],
+      [
+        "wallet",
+        "Rp883 miliar adalah batas atas dana. Sumber belum menyebut berapa yang akan terpakai."
+      ]
+    ],
+    "q": {
+      "q": "Pemerintah menyiapkan pagu anggaran Rp883 miliar untuk diskon tarif transportasi Nataru. Apa artinya?",
+      "opts": [
+        "Itu batas atas dana yang disiapkan, dan belum tentu habis terpakai",
+        "Itu jumlah yang pasti habis dibelanjakan selama libur Natal dan Tahun Baru",
+        "Itu perkiraan keuntungan BUMN transportasi dari penumpang Nataru"
+      ],
+      "ok": 0,
+      "why": "Pagu adalah batas atas dana yang disiapkan pemerintah. Berapa yang benar-benar terpakai bisa lebih kecil, dan sumber belum menyebut angkanya."
+    },
+    "src": [
+      [
+        "Kemenko Perekonomian, 24 Des 2026 (ringkasan di halaman pencarian)",
+        "https://ekon.go.id/cari"
+      ]
+    ],
+    "photo": {
+      "src": "images/daily-20261225-diskon-tiket-nataru.jpg",
+      "alt": "Pelabuhan Merak dilihat dari dek kapal, dengan kapal feri bersandar dan perbukitan di belakangnya.",
+      "artist": "Apundung",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Pelabuhan_Merak2017.jpg"
+    },
+    "en": {
+      "title": "Government again offers holiday travel ticket discounts, with a Rp883 billion cap",
+      "lead": "Many people travel over Christmas and New Year, so ticket discounts can ease travel costs. But the size of the discount is not yet clear.",
+      "card": {
+        "what": "Land, sea, ferry, and air tickets are discounted over the Christmas and New Year holidays, with funding of up to Rp883 billion.",
+        "next": "State-owned transportation companies will run it. The source does not yet state the discount size or the dates it applies."
+      },
+      "what": [
+        "On December 24, 2026, at 8:26 p.m. Western Indonesia Time (WIB), the website of the Coordinating Ministry for Economic Affairs (Kemenko Perekonomian) posted news that the government is again offering discounts on transportation fares for Christmas 2026 and New Year 2027 (Nataru, the Christmas and New Year holiday season).",
+        "The discounts apply to four types of transportation: land, sea, ferry, and air. The budget cap reaches Rp883 billion. A budget cap means the maximum amount of money set aside. It may not all be used.",
+        "The discounts will be run by assigning BUMN (state-owned companies) in the transportation sector. The source opened so far is only a short summary. So the discount size, the dates it applies, and the routes covered are not yet known."
+      ],
+      "why": {
+        "h": "Why would the government help pay for people's holiday travel?",
+        "t": "According to the Coordinating Ministry for Economic Affairs, there are two goals: to protect purchasing power and to boost regional economies. Purchasing power is people's ability to buy goods and services. If tickets cost less, the same money can be used for other needs. The source does not explain further how the discounts will reach regional economies, and it gives no other reasons. The word \"again\" shows that similar discounts were given before, but the source does not say when or how large they were."
+      },
+      "who": {
+        "win": [
+          [
+            "People traveling over Christmas and New Year",
+            "Land, sea, ferry, and air tickets get a discount. But the source does not yet state the discount size, routes, or dates it applies."
+          ],
+          [
+            "Businesses in travel destination areas",
+            "The government says the discounts aim to boost regional economies. The source does not yet say which regions or how large the effect will be."
+          ]
+        ],
+        "lose": [
+          [
+            "People who do not travel during the holidays",
+            "They do not get the discount, even though the money comes from a government budget cap of up to Rp883 billion. How much will actually be used is not yet known."
+          ]
+        ]
+      },
+      "next": [
+        "State-owned transportation companies are assigned to run the discounts during Christmas 2026 and New Year 2027.",
+        "Key details are not yet in the source: the discount percentage, when it starts and ends, which state-owned companies and routes, and how to get it. Yet today is already December 25.",
+        "Rp883 billion is the maximum amount of funding. The source does not yet say how much will be used."
+      ],
+      "q": {
+        "q": "The government set a budget cap of Rp883 billion for holiday transportation fare discounts. What does this mean?",
+        "opts": [
+          "It is the maximum amount of money set aside, and it may not all be used",
+          "It is the exact amount that will definitely be spent over the Christmas and New Year holidays",
+          "It is the expected profit of state-owned transportation companies from holiday passengers"
+        ],
+        "why": "A budget cap is the maximum amount of money the government sets aside. The amount actually used could be smaller, and the source does not yet give that number."
+      },
+      "src": [
+        "Coordinating Ministry for Economic Affairs, Dec 24, 2026 (summary on search page)"
+      ],
+      "alt": "Merak Port seen from a ship's deck, with a ferry docked and hills in the background."
+    }
+  },
+  {
     "id": "d20261223-harga-cabai",
     "photo": {"src": "images/daily-harga-cabai.jpg", "alt": "Kios cabai di Pasar Induk Pare, Kediri", "artist": "Indonesiagood", "license": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kios_Cabai_di_Pasar_Induk_Pare_Kediri.jpg"},
     "date": "2026-12-23",
