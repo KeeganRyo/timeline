@@ -234,6 +234,12 @@ for (const [k, v] of Object.entries(W.IMAGES || {})) {
   const G = E.W.EXPLAIN.glossary, T = E.W.TOOLS_EN || { g: [], n: {} };
   if (T.g.length !== G.length) err("inggris", `tools.en.js punya ${T.g.length} istilah, glosarium ${G.length}: tambahkan istilah baru di akhir g`);
   T.g.forEach((g, i) => { if (!Array.isArray(g) || !g[0] || !g[2]) err("inggris", `tools.en.js g[${i}] tidak lengkap`); });
+  // pengantar koleksi dicari lewat judul koleksi; kalau judulnya diganti tanpa mengganti kuncinya, pengantarnya diam-diam hilang
+  const cols = new Set(W.TIMELINE.collections.map(c => c.title));
+  for (const [k, ps] of Object.entries(E.W.EXPLAIN.stories)) {
+    if (!cols.has(k)) err("koleksi", `pengantar "${k}" di explain.js tidak punya koleksi dengan judul itu`);
+    for (const p of ps) if (!T.s[p]) err("inggris", `tools.en.js: pengantar "${k}" belum diterjemahkan: ${p.slice(0, 50)}`);
+  }
   for (const k of Object.keys(E.W.NAMES || {})) if (!T.n[k] && !T.n["@" + k]) err("inggris", `tools.en.js: asal nama "${k}" belum diterjemahkan`);
 }
 

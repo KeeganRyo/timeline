@@ -512,7 +512,14 @@ if (!process.env.QA_WIDTH || +process.env.QA_WIDTH === 1536) await Promise.all([
       const { p, check, close } = await open({}, { ob: "done", lang: "id" });
       await p.goto(`${BASE}#linimasa`); await p.waitForTimeout(700); await p.click("#storybtn"); await p.waitForTimeout(500); await check("Story Mode");
       for (let i = 1; i < 4; i++) { await p.click(".rnext"); await p.waitForTimeout(500); await check(`Story Mode, cerita ${i + 1}`); }
-      await p.click(".rclose"); const n = await p.evaluate(() => document.querySelector("#linimasa").innerText.match(/Menampilkan (?!semua)[^\n]*/)?.[0]);
+      await p.click(".rclose"); await p.goto(`${BASE}#koleksi`); await p.waitForTimeout(700); // pengantar koleksi: di kartu dan di slide pertama
+      const intros = await p.evaluate(() => { const d = [...document.querySelectorAll(".cstory")]; d.forEach(x => { x.open = true; }); return d.length; });
+      if (!intros) add("tidak ada pengantar koleksi", "halaman #koleksi"); else {
+        await p.waitForTimeout(200); await check("Collections, pengantar dibuka");
+        await p.evaluate(() => document.querySelector(".cstory").closest(".col").querySelector("[data-story]").click()); await p.waitForTimeout(400);
+        if (!await p.$(".sintro .lead")) add("Story Mode koleksi tidak dibuka dengan pengantarnya", "Collections"); await check("Story Mode, pengantar"); await p.click(".rclose");
+      }
+      await p.goto(`${BASE}#linimasa`); await p.waitForTimeout(700); const n = await p.evaluate(() => document.querySelector("#linimasa").innerText.match(/Menampilkan (?!semua)[^\n]*/)?.[0]);
       if (n) add(`Timeline tanpa filter tidak menampilkan semuanya: "${n}"`, "halaman #linimasa");
       await p.evaluate(() => { location.hash = "#belajar"; }); await p.waitForTimeout(500);
       await p.evaluate(() => window.__learn.start("lesson", "u40l1")); await p.waitForTimeout(600); await check("pelajaran: pembuka");

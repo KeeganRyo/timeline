@@ -9177,7 +9177,7 @@ window.TIMELINE = {
         "Keluarga Soeryadjaya melepas Astra", "Cycle & Carriage menguasai Astra", "Djarum membeli BCA", "Indosat dijual ke STT Singapura", "Bakrie membeli Kaltim Prima Coal", "Sampoerna dijual ke Philip Morris",
         "Bakrie dan Rothschild membentuk Bumi plc", "CT Corp membeli detik.com", "CT Corp mengambil alih Carrefour Indonesia", "Indonesia ambil alih 51% saham Freeport", "Djarum membeli Como 1907",
         "Indofood membeli Pinehill", "Gojek dan Tokopedia merger menjadi GoTo", "Ahli waris Michael Hartono menerima saham Dwimuria", "Haji Isam membeli 30% saham Bayan"] },
-    { title: "Tobacco Kings", desc: "Empat keluarga kretek: Sampoerna, Djarum, Gudang Garam, dan ke mana uangnya kemudian mengalir.",
+    { title: "Tobacco Kings", desc: "Tiga keluarga kretek: Sampoerna, Djarum, Gudang Garam, dan ke mana uangnya kemudian mengalir.",
       people: ["Putera Sampoerna", "Michael Hartono", "Budi Hartono", "Surya Wonowidjojo", "Rachman Halim", "Susilo Wonowidjojo"],
       events: ["HM Sampoerna didirikan", "Djarum didirikan", "Gudang Garam didirikan", "Pabrik Djarum terbakar", "Djarum membeli BCA", "Sampoerna dijual ke Philip Morris"] },
     { title: "Family Dynasties", desc: "Kekayaan dan kekuasaan yang diwariskan dari orang tua ke anak.",

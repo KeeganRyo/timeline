@@ -500,6 +500,7 @@ body.lock{overflow:hidden}
 .cstory p{margin:8px 0 0;line-height:1.55}
 .sintro{grid-template-columns:minmax(0,1fr);max-width:760px}
 .sintro .lead{font:400 clamp(18px,2vw,22px)/1.55 var(--serif);margin:14px 0 0}
+.sintro .sub{margin-top:18px;color:var(--muted)}
 
 /* analisis: grafik kurs + esai */
 .anal{border-top:1px solid var(--ink)}

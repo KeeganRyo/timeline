@@ -181,94 +181,111 @@ glossary: [
   { term: "HGU", alias: ["hak guna usaha", "HGU"], plain: "Hak guna usaha: izin memakai tanah negara untuk perkebunan atau peternakan selama puluhan tahun.", example: "Kasus izin sawit di Buol." }
 ],
 
+// pengantar koleksi: kuncinya harus sama persis dengan judul koleksi di data.js; versi Inggris di tools.en.js (s)
 stories: {
-"Sejarah uang": [
-  "Uang bukan benda, melainkan kesepakatan. Koleksi ini mengikuti perubahan bentuknya: dari keping logam bercap raja di Lydia, kertas di Tiongkok, perak Amerika yang mengalir ke Asia, sampai angka di aplikasi.",
-  "Polanya selalu berulang. Setiap kali pemerintah butuh uang cepat, biasanya karena perang, ia tergoda mencetak lebih banyak atau mengurangi kadar emasnya, dan harga pun naik. Lalu orang mencari 'jangkar' yang tidak bisa dicetak sesuka hati: emas, dolar, sampai bitcoin.",
-  "Perhatikan tiga hal sambil memutar cerita ini: siapa yang berhak mencetak uang, apa yang menjamin nilainya, dan apa yang terjadi saat orang berhenti percaya."
+"History of Money": [
+  "Uang itu kesepakatan. Bentuknya terus berubah: koin di Lydia, kertas di Tiongkok, perak dari Amerika, sampai angka di aplikasi.",
+  "Polanya sering berulang: negara butuh uang cepat, lalu mencetak lebih banyak, dan harga naik. Sambil jalan, coba cari: siapa yang boleh mencetak uang, dan kenapa orang percaya?"
 ],
-"Rothschild, minyak, dan Shell": [
-  "Nama Rothschild sering muncul dalam teori konspirasi. Koleksi ini memisahkan fakta dari mitos. Faktanya: lima bersaudara dari ghetto Yahudi Frankfurt membangun jaringan bank di lima kota Eropa, dan karena itu mampu memindahkan uang lintas negara lebih cepat dari siapa pun.",
-  "Kemampuan itu laku saat perang. Inggris butuh mengirim emas ke tentaranya melawan Napoleon, dan saat membeli saham Terusan Suez dalam semalam ia meminjam dari Rothschild. Dari keuangan, keluarga ini masuk ke minyak Baku, lalu bersinggungan dengan Royal Dutch dan Shell, perusahaan yang lahir dari minyak Sumatra dan Kalimantan.",
-  "Benang merahnya: kekuasaan keluarga ini datang dari jaringan dan kepercayaan, bukan dari 'menguasai dunia'. Mitos Waterloo ditandai jelas sebagai mitos. Cerita berakhir di kongsi Bumi plc dengan Bakrie, yang justru berakhir pahit."
+"Rothschild, Oil & Shell": [
+  "Nama Rothschild sering muncul di teori konspirasi. Faktanya lebih sederhana: lima bersaudara dari Frankfurt menjalankan bank di lima kota Eropa, jadi mereka bisa memindahkan uang lintas negara dengan cepat.",
+  "Mereka membiayai pasukan Inggris melawan Napoleon, meminjami Inggris uang untuk membeli saham Terusan Suez, lalu masuk ke minyak Baku. Pendiri Shell mengangkut minyak itu ke Asia, lalu bergabung dengan Royal Dutch yang mengebor di Sumatra."
 ],
-"Bank-bank Indonesia": [
-  "Bank di Indonesia dimulai dari duit tembaga VOC dan De Javasche Bank milik Belanda, yang setelah merdeka dinasionalisasi menjadi Bank Indonesia. Bank-bank negara seperti BNI, BRI, dan Bank Bumi Daya menjadi tulang punggung era Sukarno dan awal Soeharto.",
-  "Pakto 1988 mengubah semuanya: izin bank dipermudah, dan hampir setiap konglomerat membuka bank sendiri. Banyak di antaranya dipakai untuk meminjamkan uang nasabah ke perusahaan grupnya sendiri. Saat krisis 1997 datang, bank-bank ini rontok, negara menalangi lewat BLBI dan obligasi rekap, dan tagihannya dibayar rakyat lewat APBN selama puluhan tahun.",
-  "Dari puing krisis lahir Bank Mandiri, LPS, dan OJK, lalu QRIS, bank emas, dan penempatan dana Rp200 triliun. Pertanyaan yang terus berulang: siapa yang menanggung kalau bank gagal?"
+"Indonesian Banks": [
+  "Di zaman Belanda ada De Javasche Bank, yang kemudian dinasionalisasi dan menjadi Bank Indonesia. Tahun 1988 izin bank dipermudah, dan banyak konglomerat membuka bank sendiri.",
+  "Waktu krisis 1997, banyak bank itu tumbang. Negara menalangi, dan bebannya diperkirakan terasa di anggaran negara sampai 2033. Pertanyaan yang terus kembali: kalau bank gagal, siapa yang menanggung?"
 ],
-"Perang dan dompet negara": [
-  "Perang adalah kegiatan paling mahal yang pernah dilakukan negara. Untuk membiayainya, negara menaikkan pajak, berutang, atau mencetak uang. Masing-masing meninggalkan jejak: pajak memicu pemberontakan, utang membuat negara bergantung pada bankir, dan cetak uang membuat harga melonjak.",
-  "Perang juga mengubah peta dagang. Embargo memotong pasokan, harga komoditas melonjak, dan negara yang tidak ikut berperang kadang malah untung. Indonesia mengalaminya dari dua sisi: dirugikan saat harus mengimpor BBM, diuntungkan saat menjual batu bara dan sawit.",
-  "Saat memutar cerita ini, tanyakan: siapa yang membayar perang ini, dan dengan cara apa?"
+"War & Public Finance": [
+  "Perang itu mahal. Negara membayarnya dengan pajak, utang, atau mencetak uang. Masing-masing meninggalkan bekas: rakyat yang marah, cicilan panjang, atau harga yang melonjak.",
+  "Negara yang tidak ikut perang pun kena. Waktu Rusia menginvasi Ukraina pada 2022, impor BBM Indonesia jadi lebih mahal, tapi penambang batu baranya mencetak laba rekor. Di tiap perang, coba tanya: siapa yang membayar?"
 ],
-"Insentif dan kebijakan": [
-  "Pengusaha bergerak mengikuti insentif: ke mana untung paling mudah didapat. Pemerintah bisa membentuk insentif itu lewat monopoli, izin, larangan ekspor, potongan pajak, atau subsidi.",
-  "Koleksi ini menunjukkan bahwa kebijakan sering berbuah bertahun-tahun kemudian, dan kadang tidak sesuai niat. Monopoli tepung melahirkan Indofood. Deregulasi bank melahirkan ratusan bank yang kemudian runtuh. Larangan ekspor nikel melahirkan kota industri di Sulawesi, tapi kebanyakan milik investor Tiongkok.",
-  "Pertanyaan kuncinya: siapa yang paling diuntungkan oleh aturan ini, dan apa yang terjadi kalau semua orang mengikuti insentifnya?"
+"Incentives & Policy": [
+  "Orang dan perusahaan bergerak mengikuti insentif, yaitu apa yang membuat sebuah pilihan terasa menguntungkan. Pemerintah ikut membentuknya lewat izin, larangan, pajak, dan subsidi.",
+  "Hasilnya sering baru kelihatan bertahun-tahun kemudian. Izin bank yang dipermudah pada 1988 membuat jumlah bank naik lebih dari dua kali lipat, dan banyak yang ambruk di krisis 1997–1998. Coba tanya: siapa yang paling diuntungkan aturan ini?"
 ],
-"Konflik daerah dan kekayaan alam": [
-  "Aceh punya gas, Papua punya emas dan tembaga, Timor punya minyak di lautnya, dan daerah luar Jawa menghasilkan sebagian besar ekspor. Tapi lama sekali uangnya mengalir ke Jakarta.",
-  "Rasa tidak adil itu, ditambah kekerasan aparat, memicu pemberontakan dan perang. Penyelesaiannya hampir selalu menyangkut uang: bagi hasil migas, otonomi khusus, dana otonomi khusus. Koleksi ini menelusuri pola itu dari PRRI sampai perdamaian Helsinki."
+"Regional Conflict & Natural Resources": [
+  "Aceh punya gas, Papua punya emas dan tembaga, dan banyak hasil ekspor dulu datang dari luar Jawa. Tapi banyak orang di sana merasa uangnya lebih banyak mengalir ke Jakarta.",
+  "Rasa tidak adil itu ikut memicu perlawanan, dari PRRI sampai Aceh. Perjanjian Helsinki 2005 ikut mengatur soal ini: Aceh berhak atas 70 persen pendapatan migas dan sumber daya alamnya. Timor Timur lain lagi: diinvasi pada 1975, lalu memilih merdeka lewat referendum 1999."
 ],
-"Dari kongsi dagang ke merdeka": [
-  "Indonesia tidak dijajah 'Belanda' sejak awal, melainkan oleh sebuah perusahaan, VOC. Setelah VOC bangkrut, wilayahnya diambil alih negara Belanda. Peristiwa jauh di Eropa seperti Revolusi Prancis dan Napoleon menentukan siapa yang memerintah Jawa.",
-  "Tanam Paksa memeras Jawa untuk menutup kas Belanda yang kosong akibat perang. Kritik terhadapnya melahirkan politik etis dan sekolah, dan dari sekolah lahir kaum pergerakan. Perang Dunia II menghancurkan kekuasaan Belanda, dan Jepang yang kalah meninggalkan celah untuk proklamasi.",
-  "Cerita ini menunjukkan bagaimana kemerdekaan adalah hasil rantai panjang, bukan satu peristiwa."
+"From Trading Company to Independence": [
+  "Penjajahan Belanda di sini dimulai oleh sebuah perusahaan, VOC. Setelah VOC dibubarkan pada 1799, wilayah dan utangnya diambil alih negara Belanda.",
+  "Tanam Paksa lalu menutup utang Belanda. Kritik terhadapnya ikut melahirkan Politik Etis dan sekolah, dan dari sana muncul tokoh pergerakan. Perang Dunia II mematahkan kekuasaan Belanda, dan kekalahan Jepang membuka celah untuk proklamasi."
 ],
-"Dua perang dunia dan minyak": [
-  "Perang Dunia I membuat Jerman dihukum utang besar di Versailles. Utang dan hiperinflasi, lalu Great Depression, membuka jalan bagi Hitler. Di Asia, Jepang yang miskin sumber daya ingin menguasai minyak.",
-  "Saat Amerika menghentikan ekspor minyak ke Jepang pada 1941, Jepang menyerbu ke selatan, ke ladang minyak Hindia Belanda di Sumatra dan Kalimantan. Jadi minyak di bawah tanah Indonesia ikut menentukan arah perang dunia."
+"Two World Wars & Oil": [
+  "Setelah Perang Dunia I, Jerman harus membayar ganti rugi besar. Hiperinflasi, lalu Great Depression, ikut membuka jalan bagi Hitler.",
+  "Di Asia, Amerika menghentikan ekspor minyak ke Jepang pada 1941. Jepang lalu menyerbu ke selatan, antara lain mengincar ladang minyak di Sumatra dan Kalimantan. Jadi minyak di bawah tanah Indonesia ikut memengaruhi arah perang."
 ],
-"Reformasi dan sesudahnya": [
-  "Krisis 1998 meruntuhkan Orde Baru. Mahasiswa menuntut Soeharto turun, dan setelah peluru di Trisakti dan kerusuhan Mei, ia akhirnya mundur.",
-  "Yang datang sesudahnya adalah perombakan besar: pers bebas, partai baru, otonomi daerah, Bank Indonesia yang independen, KPK, dan pemilihan presiden langsung. Tapi banyak pemain lama tetap bertahan dengan baju baru, dan perebutan uang dan kekuasaan pindah ke pemilu dan daerah."
+"Reformasi & After": [
+  "Krisis 1997–1998 menjatuhkan rupiah, lalu ikut menjatuhkan Orde Baru. Setelah penembakan mahasiswa Trisakti dan kerusuhan Mei 1998, Soeharto mundur.",
+  "Sesudahnya datang banyak aturan baru: pemilu yang bebas, Bank Indonesia yang independen, otonomi daerah, KPK, dan presiden yang dipilih langsung. Coba perhatikan: apa yang benar-benar berubah, dan apa yang tetap sama?"
 ],
-"Hilirisasi, Tiongkok, dan komoditas": [
-  "Sejak awal 2000-an Tiongkok tumbuh sangat cepat dan butuh batu bara untuk listrik, nikel untuk baja, dan sawit untuk minyak. Indonesia kebagian rezeki besar, dan banyak taipan baru lahir dari tambang batu bara.",
-  "Tapi menjual bahan mentah membuat untung besar dinikmati negara pengolah. Mulai 2009 Indonesia mewajibkan pengolahan di dalam negeri, lalu melarang ekspor bijih nikel. Hasilnya, ekspor nikel olahan melonjak, tapi pabriknya banyak milik Tiongkok, dan dampak lingkungannya jadi pertanyaan besar."
+"Downstreaming, China & Commodities": [
+  "Sejak awal 2000-an ekonomi Tiongkok tumbuh sangat cepat dan butuh batu bara, nikel, dan sawit. Indonesia punya semuanya, dan banyak orang kaya baru lahir dari tambang.",
+  "Tapi untung besar sering ada di pengolahan, bukan di bahan mentah. Karena itu Indonesia melarang ekspor bijih nikel supaya diolah di sini. Ekspor nikel olahan melonjak, tapi sebagian besar kapasitas smelternya dikuasai perusahaan Tiongkok."
 ],
-"Ekonomi negara: rantai sebab-akibat": [
-  "Krisis di satu negara jarang berhenti di sana. Koleksi ini merangkai krisis dunia yang saling memicu: bubble yang pecah, bank yang runtuh, mata uang yang ambruk, lalu kebijakan darurat yang menjadi pemicu krisis berikutnya.",
-  "Sering kali akarnya sama: utang terlalu besar, uang terlalu murah, dan keyakinan bahwa harga akan naik terus. Perhatikan juga bagaimana keputusan The Fed di Washington berkali-kali mengguncang rupiah di Jakarta."
+"National Economy: Cause & Effect": [
+  "Krisis di satu negara jarang berhenti di sana. Gelembung pecah, bank goyah, mata uang jatuh, lalu kebijakan daruratnya kadang menanam masalah berikutnya.",
+  "Akarnya sering mirip: utang terlalu besar, uang terlalu murah, dan keyakinan bahwa harga akan naik terus. Perhatikan juga keputusan The Fed di Amerika, yang beberapa kali ikut mengguncang rupiah."
 ],
-"Orde Baru": [
-  "Setelah malam 30 September 1965, Soeharto naik ke kekuasaan dan memerintah selama 32 tahun. Ekonomi yang hancur karena hiperinflasi dibenahi oleh ekonom-ekonom lulusan Berkeley, modal asing dibuka, dan boom minyak membiayai pembangunan.",
-  "Di sisi lain, kekuasaan terpusat di satu orang. Izin, monopoli, dan proyek besar mengalir ke keluarga dan teman dekat. Selama ekonomi tumbuh, banyak orang menerima. Saat krisis 1997 datang, semuanya runtuh bersamaan."
+"The New Order (Orde Baru)": [
+  "Setelah peristiwa 30 September 1965, Soeharto naik dan berkuasa sekitar 32 tahun. Inflasi ratusan persen diredam dengan bantuan para ekonom yang banyak belajar di Berkeley, modal asing dibuka, dan uang minyak membiayai pembangunan.",
+  "Di sisi lain, kekuasaan menumpuk di satu orang, dan banyak izin serta monopoli jatuh ke orang dekatnya. Waktu krisis 1997 datang, semuanya ikut goyah."
 ],
-"Taipan Indonesia": [
-  "Hampir semua konglomerat besar Indonesia berawal dari usaha kecil: toko, pabrik rokok rumahan, atau pedagang hasil bumi. Mereka melesat saat berhasil mendapat 'kunci' dari negara: izin, monopoli, kredit bank negara, atau konsesi.",
-  "Setelah krisis 1998, banyak yang kehilangan bank dan perusahaan, tapi sebagian besar bangkit lagi lewat batu bara, sawit, properti, dan digital. Koleksi ini memperlihatkan siapa mereka, dari mana uangnya, dan bagaimana bisnis itu diwariskan."
+"Indonesian Tycoons": [
+  "Banyak konglomerat Indonesia berawal dari usaha kecil: toko, pabrik rokok rumahan, atau dagang hasil bumi. Sebagian lalu membesar berkat izin, monopoli, atau kredit bank negara.",
+  "Krisis 1998 merontokkan banyak bank dan perusahaan mereka, tapi banyak juga yang bangkit lagi. Perhatikan dari mana uang pertamanya datang, dan siapa yang meneruskan."
 ],
-"Penakluk dunia": [
-  "Empat orang yang membangun kekaisaran raksasa lewat perang. Selain menaklukkan wilayah, mereka menyatukan jalur dagang, mata uang, dan aturan, sehingga barang dan gagasan bisa mengalir dari satu ujung dunia ke ujung lain."
+"World Conquerors": [
+  "Alexander, Caesar, Genghis Khan, dan Napoleon membangun kekuasaan besar lewat perang, dengan korban yang sangat banyak.",
+  "Yang bertahan paling lama sering bukan wilayahnya. Kalender Caesar menjadi dasar kalender kita sekarang, dan hukum perdata Napoleon sampai ke Indonesia lewat Belanda."
 ],
-"Asia abad ke-20": [
-  "Asia keluar dari penjajahan dan perang dengan jalan berbeda-beda. Ada yang memilih komunisme, ada yang memilih pasar dan pabrik ekspor. Hasilnya terlihat sekarang: Singapura, Korea, dan Tiongkok melesat, sementara negara lain tertinggal. Koleksi ini membandingkan keputusan para pemimpinnya."
+"20th-Century Asia": [
+  "Setelah perang dan penjajahan, negara-negara Asia memilih jalan yang berbeda. Tiongkok mencoba komunisme ala Mao, Singapura mengundang pabrik asing, dan Indonesia menata ekonomi lewat rencana lima tahunan.",
+  "Bandingkan keputusannya, lalu hasilnya: apa yang jalan, apa yang gagal, dan siapa yang menanggung?"
 ],
-"Krisis, skandal, dan BLBI": [
-  "Sisi gelap kisah konglomerat: bank yang meminjamkan uang nasabah ke perusahaan pemiliknya sendiri, utang dolar tanpa perlindungan, bantuan negara yang tak kembali, buronan yang kabur ke luar negeri, dan asuransi yang uangnya dimainkan di saham gorengan.",
-  "Pola yang perlu diperhatikan: untung dinikmati pemilik, tapi saat rugi, tagihannya sering dibebankan ke negara, artinya ke pembayar pajak."
+"Crises, Scandals & BLBI": [
+  "Ada bank yang meminjamkan uang nasabah ke grupnya sendiri, utang dolar tanpa pelindung, sampai asuransi yang gagal membayar nasabahnya.",
+  "Polanya sering sama. Waktu untung, pemiliknya yang menikmati. Waktu rugi, sebagian tagihannya jatuh ke negara, artinya ke pembayar pajak."
 ],
-"Era digital": [
-  "Ponsel pintar dan internet murah melahirkan generasi bisnis baru: ojek online, belanja online, dan dompet digital. Startup ini tumbuh dengan uang investor yang murah saat bunga dunia mendekati nol.",
-  "Saat bunga naik mulai 2022, uang murah itu habis. Investor menuntut untung, dan harga saham startup yang baru IPO jatuh. Pelajarannya: pertumbuhan cepat tidak sama dengan bisnis yang sehat."
+"The Digital Era": [
+  "Ponsel dan internet murah melahirkan generasi bisnis baru: ojek online, belanja online, dan dompet digital. Banyak yang tumbuh dengan uang investor, saat bunga dunia masih dekat nol.",
+  "Mulai 2022 bunga naik dan uang murah itu berkurang. Investor mulai menuntut untung, dan harga saham GoTo jatuh jauh di bawah harga perdananya. Cepat besar ternyata belum tentu sehat."
 ],
-"Bursa dan pasar modal": [
-  "Bursa adalah tempat perusahaan mencari modal dari publik dan tempat publik ikut memiliki perusahaan. Bursa pertama di Batavia dibuka masa kolonial, mati saat perang, lalu dihidupkan lagi pada 1977.",
-  "Lewat bursa, kekayaan konglomerat sekarang lebih banyak ditentukan oleh harga saham. Saham yang beredar di publik sedikit bisa naik berkali lipat, dan itulah sebabnya daftar orang terkaya bisa berubah dalam hitungan bulan."
+"Stock Exchanges & Capital Markets": [
+  "Bursa adalah tempat perusahaan mencari modal, dan orang biasa bisa ikut memiliki perusahaan. Bursa pertama di sini dibuka di Batavia pada 1912, lama berhenti, lalu dihidupkan lagi pada 1977.",
+  "Sekarang kekayaan banyak konglomerat ikut naik turun bersama harga sahamnya. Kalau saham yang beredar di publik sedikit, harganya lebih gampang melonjak, dan juga lebih gampang jatuh."
 ],
-"Akuisisi dan langkah besar": [
-  "Konglomerat tumbuh bukan hanya dengan membangun, tapi dengan membeli. Koleksi ini mengumpulkan keputusan beli, jual, dan merger yang mengubah peta bisnis: siapa membeli bank, siapa menjual pabrik rokok, siapa masuk ke media atau sepak bola.",
-  "Tanyakan untuk setiap langkah: kenapa saat itu? Biasanya ada krisis, aturan baru, atau harga komoditas yang membuka peluang."
+"Acquisitions & Big Moves": [
+  "Perusahaan bisa membesar dengan membangun, bisa juga dengan membeli. Di sini ada yang membeli bank, menjual pabrik rokok, sampai memiliki klub sepak bola.",
+  "Di tiap langkah, coba tanya: kenapa saat itu? Sering ada krisis, aturan baru, atau harga komoditas yang membuka peluang."
 ],
-"Raja rokok": [
-  "Kretek, rokok campuran tembakau dan cengkeh, adalah industri khas Indonesia. Empat keluarga besar tumbuh darinya: Sampoerna, Djarum, Gudang Garam, dan Bentoel.",
-  "Karena rokok makin diatur dan cukainya terus naik, uang dari rokok dialirkan ke bisnis lain: bank (BCA), properti, digital, bandara, bahkan klub sepak bola. Sebagian keluarga memilih menjual pabriknya ke perusahaan asing."
+"Tobacco Kings": [
+  "Kretek, rokok campuran tembakau dan cengkeh, lahir di Indonesia. Tiga keluarga di sini tumbuh besar darinya: Sampoerna, Djarum, dan Gudang Garam.",
+  "Rokok makin dibatasi karena merusak kesehatan, dan uangnya mengalir ke bisnis lain. Djarum masuk ke BCA, Gudang Garam membangun bandara di Kediri, dan keluarga Sampoerna menjual pabriknya ke Philip Morris pada 2005."
 ],
-"Dinasti keluarga": [
-  "Kekayaan dan kekuasaan sering diwariskan. Dari Rockefeller sampai keluarga Hartono, Salim, dan Riady, koleksi ini mengikuti bagaimana generasi kedua dan ketiga mengambil alih, memperluas, atau kadang kehilangan warisan orang tuanya.",
-  "Di politik polanya serupa: anak dan menantu meneruskan jaringan orang tua. Perhatikan bagaimana bisnis dan politik dalam satu keluarga sering saling menopang."
+"Family Dynasties": [
+  "Kekayaan bisa diwariskan, tapi menjaganya soal lain. Dari Rockefeller sampai Hartono, Salim, dan Riady, lihat apa yang dilakukan generasi berikutnya: memperluas, mengubah arah, atau kehilangan.",
+  "Beberapa keluarga di sini juga masuk politik. Perhatikan apa yang terjadi saat bisnis dan kekuasaan ada dalam satu keluarga."
+],
+"History of the Rupiah": [
+  "Sebelum ada rupiah, orang Nusantara memakai koin emas Mataram Kuno, kepeng Tiongkok, dirham Pasai, duit VOC, dan gulden. Uang pertama Republik, ORI, lahir pada 1946 di tengah perang.",
+  "Sejak itu rupiah beberapa kali jatuh: nolnya dicoret pada 1965, didevaluasi, ambruk pada 1998, dan menembus Rp18.000 per dolar pada 2026. Tiap kali, coba cari penyebabnya: uang yang dicetak terlalu banyak, utang dolar, atau kepercayaan yang hilang?"
+],
+"World Reserve Currencies": [
+  "Di banyak zaman, ada satu mata uang yang diterima paling luas: denarius Romawi, florin Firenze, real Spanyol, pound Inggris, lalu dolar Amerika. Biasanya pemiliknya kuat dalam dagang, dan uangnya lama dipercaya.",
+  "Saat kekuatan itu memudar, penggantinya muncul, tapi jarang dalam semalam. Pound dan dolar pun sempat berbagi posisi selama bertahun-tahun. Apakah dolar akan tergantikan? Belum ada yang tahu."
+],
+"Hyperinflation & Currency Crises": [
+  "Resep hiperinflasi biasanya mirip: produksi runtuh, pemerintah tetap harus belanja, lalu kekurangannya ditutup dengan mencetak uang. Orang buru-buru membelanjakan uangnya, dan harga makin melonjak.",
+  "Krisis mata uang biasa lain lagi: kurs dipatok terlalu lama, utang dolar menumpuk, lalu modal kabur. Perhatikan juga cara krisisnya berakhir. Mencoret nol saja jarang cukup."
+],
+"Digital Money & Crypto": [
+  "Haruskah uang dikuasai negara? Bitcoin menjawab tidak: jumlahnya dibatasi kode komputer. Stablecoin ada di tengah: dibuat swasta, tapi nilainya biasanya mengikuti dolar.",
+  "Bank sentral membalas dengan uang digitalnya sendiri. Di tengah jalan ada yang runtuh, seperti Terra dan FTX, dan El Salvador tidak lagi mewajibkan toko menerima bitcoin. Banyak masalahnya ternyata masalah lama: rush dan janji untung yang terlalu bagus."
+],
+"Legendary Investors": [
+  "Banyak investor di sini saling terhubung. Buffett belajar langsung dari Benjamin Graham di Columbia, Druckenmiller dan Bessent pernah bekerja untuk Soros, dan Templeton memilih Mobius untuk pasar negara berkembang.",
+  "Gayanya beda-beda: ada yang membeli bisnis di bawah nilainya, bertaruh pada kurs, atau membeli seluruh pasar. Cerita ini untuk dipahami, bukan ditiru: di krisis yang sama, banyak orang lain kehilangan uangnya."
 ]
 },
 
@@ -731,29 +748,6 @@ window.EXPLAIN.glossary.push(
   { term: "Independensi bank sentral", alias: ["independensi", "menjadi independen", "bank sentral independen"], plain: "Bank sentral boleh memutuskan bunga dan jumlah uang tanpa disuruh pemerintah atau parlemen, supaya tidak tergoda mencetak uang demi kepentingan politik jangka pendek.", example: "Bank Indonesia independen sejak UU 1999." }
 );
 
-Object.assign(window.EXPLAIN.stories, {
-"Sejarah rupiah": [
-  "Sebelum ada rupiah, Nusantara sudah memakai koin emas Mataram Kuno, kepeng Tiongkok, dirham Pasai, real Spanyol, duit VOC, dan gulden Belanda. Uang di sini hampir selalu buatan atau patokan orang luar.",
-  "Rupiah lahir di tengah perang. ORI adalah senjata melawan uang NICA, tapi Republik yang miskin membiayai perjuangannya dengan mencetak uang. Pola itu berlanjut sampai hiperinflasi 1960-an, ketika nol harus dicoret.",
-  "Sejak 1966 rupiah dijaga lebih hati-hati, tapi tetap didevaluasi tiap kali harga minyak jatuh, lalu ambruk total pada 1998. Perhatikan sambil memutar cerita ini: setiap kali rupiah jatuh dalam, selalu ada utang dolar, cadangan yang menipis, dan kepercayaan yang hilang. Pertanyaan terbarunya: apakah Bank Indonesia tetap bebas dari tekanan politik?"
-],
-"Mata uang penguasa dunia": [
-  "Setiap zaman punya satu mata uang yang dipakai semua orang: drakhma Athena, denarius Romawi, solidus Bizantium, dinar, florin, real Spanyol, gulden Belanda, pound Inggris, lalu dolar Amerika.",
-  "Polanya mirip. Mata uang itu milik kekuatan dagang dan militer terbesar di zamannya, punya pasar keuangan yang dalam, dan dijaga nilainya cukup lama sampai semua orang percaya. Ketika kekuatan itu memudar, atau mulai mengakali uangnya, penggantinya muncul.",
-  "Pertanyaan besarnya sekarang: apakah dolar akan digantikan yuan, euro, emas, atau tidak sama sekali? Perhatikan bahwa setiap penggantian dulu memakan waktu puluhan tahun."
-],
-"Hiperinflasi dan krisis mata uang": [
-  "Hiperinflasi hampir selalu punya resep yang sama: produksi runtuh karena perang atau salah urus, pemerintah tetap harus membayar belanjanya, lalu menutup kekurangan dengan mencetak uang. Begitu orang sadar, mereka buru-buru membelanjakan uangnya, dan harga makin meledak.",
-  "Krisis mata uang biasa punya resep lain: patokan kurs yang dipertahankan terlalu lama, utang dolar yang besar, dan uang panas yang tiba-tiba kabur.",
-  "Perhatikan juga cara krisis berakhir: mata uang baru, jangkar yang dipercaya (emas, dolar, atau bank sentral yang disiplin), dan anggaran yang dibereskan. Mencoret nol saja tidak pernah cukup."
-],
-"Uang digital dan kripto": [
-  "Sejak 2009 pertanyaan lama muncul lagi: haruskah uang dikuasai negara? Bitcoin menjawab tidak: uang yang jumlahnya dibatasi kode komputer. Stablecoin menjawab setengah: uang swasta yang meniru dolar.",
-  "Bank sentral membalas dengan uang digital sendiri, dan negara-negara mulai mengatur stablecoin. Di tengahnya ada keruntuhan: Terra, FTX, dan uji coba El Salvador yang dicabut.",
-  "Perhatikan bahwa banyak masalah di dunia kripto adalah masalah lama dengan baju baru: rush, skema Ponzi, dan janji yield yang terlalu bagus."
-]
-});
-
 window.EXPLAIN.analysis = [
 { title: "Why Money Always Loses Value",
   lede: "Dari koin Romawi sampai rupiah, polanya sama: penerbit uang hampir selalu tergoda membuat uang lebih banyak daripada barang yang bisa dibeli.",
@@ -914,14 +908,6 @@ window.EXPLAIN.glossary.push(
   { term: "Leverage", alias: ["leverage", "uang pinjaman", "daya ungkit"], plain: "Berinvestasi memakai utang. Kalau harga naik, untungnya berlipat; kalau turun, ruginya juga berlipat, dan bisa melebihi uang yang kamu taruh sendiri.", example: "Archegos (2021), Jesse Livermore." },
   { term: "Kontrarian", alias: ["kontrarian"], plain: "Investor yang sengaja melawan arus: membeli saat orang lain panik dan menjual saat orang lain serakah.", example: "John Templeton tahun 1939, Lo Kheng Hong tahun 1998." }
 );
-
-Object.assign(window.EXPLAIN.stories, {
-"Investor legendaris": [
-  "Hampir semua investor besar abad ke-20 bisa dirunut ke beberapa guru. Benjamin Graham mengajar Buffett, Schloss, dan Kahn di Columbia. Soros belajar dari filsuf Karl Popper, lalu mendidik Druckenmiller dan Bessent. Templeton memilih Mobius. Robertson melahirkan 'Tiger cubs'.",
-  "Mereka berbeda gaya: Graham dan Buffett membeli bisnis di bawah nilainya, Soros dan Druckenmiller bertaruh pada kurs dan kebijakan, Bogle membeli seluruh pasar, Simons menyerahkan keputusan ke komputer. Tapi ada benang merahnya: mereka paling sukses saat orang lain panik, dan paling berhati-hati saat orang lain euforia.",
-  "Perhatikan bagaimana taruhan mereka bersinggungan dengan sejarah: crash 1929, Black Wednesday, krisis Asia, dot-com, krisis 2008, sampai Danantara dan perang tarif 2025. Krisis yang menghancurkan banyak orang selalu jadi kesempatan bagi yang sudah bersiap."
-]
-});
 
 window.EXPLAIN.analysis.push(
 { title: "What Legendary Investors Have in Common",
