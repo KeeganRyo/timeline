@@ -68,7 +68,7 @@
     "Wizard in progress. Lanjut, yuk!": "Wizard in progress. Let's keep going!",
     "Satu pelajaran lagi, satu langkah lebih dekat.": "One more lesson, one step closer.",
     "Pilih topik yang kamu mau, lalu langsung masuk pelajaran pertama.": "Pick the topic you want and jump straight into the first lesson.",
-    "Mulai": "Start", "Lanjut": "Continue", "Ulangi": "Redo", "Berikutnya": "Up next", "Mulai dari sini": "Start here",
+    "Mulai": "Start", "Lanjut": "Continue", "Ulangi": "Redo", "Berikutnya": "Next", "Mulai dari sini": "Start here",
     "Campuran soal dari semua pelajaran di unit ini, supaya yang tadi dipelajari benar-benar nempel.": "A mix of questions from every lesson in this unit, so what you learned really sticks.",
     "Ulangi soal yang pernah salah lewat latihan acak supaya tidak lupa.": "Redo questions you got wrong with random practice so you don't forget.",
     "Semua pelajaran selesai, buka latihan": "All lessons done, open practice", "Semua pelajaran selesai": "All lessons done",
