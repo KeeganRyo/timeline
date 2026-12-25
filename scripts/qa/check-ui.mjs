@@ -444,12 +444,22 @@ for (const m of MODES) {
   // QA_LESSONS=all memainkan SEMUA pelajaran (lama), QA_LESSONS=u20l1,u12l1 hanya pelajaran itu; bawaan hanya beberapa contoh plus pelajaran yang punya kartu vs dan soal pasangkan.
   const nodes = await p.evaluate(all => { const n = window.__learn.nodes; if (all === "all") return n.map(x => [x.kind, x.id]); if (all) return n.filter(x => all.split(",").includes(x.id)).map(x => [x.kind, x.id]); const pick = [...n.slice(0, 3), n[n.length - 2]]; for (const want of ["u43l1", "u40l1", "u50l2", "u53l4", "u55l1"]) { const x = n.find(y => y.id === want); if (x) pick.push(x); } return [...new Set(pick.filter(Boolean))].map(x => [x.kind, x.id]); }, process.env.QA_LESSONS || (m.lang ? "u40l1,u41l3,u42l2,u44l1,u46l3,u25l2,u29l5,u33l4" : ""));
   for (const [kind, id] of nodes) {
+    // level bergantian: Beginner (kalimat sehari-hari), Intermediate, dan Advanced (langsung soal, konsepnya muncul kalau salah)
+    const lv = process.env.QA_LEVEL || (["u43l1", "u50l2", "u53l4", "u55l1"].includes(id) ? "new" : ["new", "some", "pro"][nodes.findIndex(x => x[1] === id) % 3]);
     await p.evaluate(([k, i]) => window.__learn.start(k, i), [kind, id]); await p.waitForTimeout(100);
-    let wrong = true;
+    if (kind === "lesson") {
+      if (!await p.$(".le-lvq")) await p.click("[data-le=level]"); await p.waitForTimeout(100); await check(`pelajaran ${id}: pertanyaan level`);
+      await p.click(`[data-lv=${lv}]`); await p.waitForTimeout(100); await p.evaluate(() => window.__learn.easy()); await check(`pelajaran ${id}: pembuka (${lv})`);
+      if (lv === "pro" && await p.evaluate(() => window.__learn.S.queue.some(s => s.t === "card"))) add("level Advanced masih berisi kartu", id);
+    }
+    let wrong = true, taught = false;
     for (let g = 0; g < 40; g++) {
       if (await p.$(".le-end")) { await check(`pelajaran ${id}: selesai`); break; }
       const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; if (document.querySelector("#lesson").innerText.includes("¦")) throw new Error("tanda ¦ tampil di layar"); return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, nw: s.t === "build" ? s.need : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
       if (s.t === "card") await p.waitForTimeout(900); // tunggu animasi masuk blok selesai
+      if (kind === "lesson" && m.lang === "en") { const l = await p.evaluate(() => (document.querySelector("#lesson").innerText.match(/[^\n]*\b(yang|dengan|untuk|sudah|belum|kamu|uang|orang|adalah|tidak)\b[^\n]*/i) || [""])[0]); if (l) add(`teks Indonesia di versi Inggris: "${l.slice(0, 90)}"`, `pelajaran ${id}`); }
+      if (kind === "lesson" && lv === "new" && s.t === "card" && s.ph === "ask" && await p.evaluate(() => !window.__learn.S.sub && !document.querySelector("#lesson .le-ez .le-bub")?.textContent.trim())) add("kartu Beginner tanpa kalimat sehari-hari", id);
+      if (taught) { taught = false; if (s.t !== "card") add("level Advanced: konsep tidak dijelaskan setelah jawaban salah", id); }
       await check(`pelajaran ${id}: ${s.t} (${s.ph})`);
       if (s.t === "card" && await p.$("#lesson .sim")) { // sim: penggeser di kedua ujung tetap rapi, hasilnya berubah, dan tantangannya bisa dicapai
         const r = await p.evaluate(() => { const root = document.querySelector("#lesson .sim"), rs = [...root.querySelectorAll("input[type=range]")], key = root.dataset.sim, d = window.SIM.defs[key];
@@ -464,7 +474,7 @@ for (const m of MODES) {
       if (s.t === "match") { for (let q = 0; q < s.pairs; q++) { await p.click(`[data-m="L:${q}"]`); await p.click(`[data-m="R:${q}"]`); if (q === 1) await check(`pelajaran ${id}: match sebagian`); } await p.waitForTimeout(300); await check(`pelajaran ${id}: match dipasangkan`); await p.click(".le-go"); continue; }
       if (s.t === "build") { for (let i = 0; i < s.nw; i++) { await p.click(`[data-bw="P:${i}"]`); if (i === 1) await check(`pelajaran ${id}: susun sebagian`); } await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: susun dijawab`); await p.click(".le-go"); continue; }
       if (s.t === "order") { for (const i of s.its.sort((a, b) => a[1] - b[1]).map(x => x[0])) await p.click(`[data-ord="P:${i}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: order dijawab`); await p.click(".le-go"); continue; }
-      let pick = s.ok; if (wrong && s.n > 1) { pick = (s.ok + 1) % s.n; wrong = false; }
+      let pick = s.ok; if (wrong && s.n > 1) { pick = (s.ok + 1) % s.n; wrong = false; taught = kind === "lesson" && lv === "pro"; }
       await p.click(`[data-opt="${pick}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: ${s.t} dijawab`); await p.click(".le-go");
     }
     await p.click(".le-go").catch(() => {}); await p.waitForTimeout(100);
@@ -526,7 +536,7 @@ if (!process.env.QA_WIDTH || +process.env.QA_WIDTH === 1536) await Promise.all([
       await p.goto(`${BASE}#linimasa`); await p.waitForTimeout(700); const n = await p.evaluate(() => document.querySelector("#linimasa").innerText.match(/Menampilkan (?!semua)[^\n]*/)?.[0]);
       if (n) add(`Timeline tanpa filter tidak menampilkan semuanya: "${n}"`, "halaman #linimasa");
       await p.evaluate(() => { location.hash = "#belajar"; }); await p.waitForTimeout(500);
-      await p.evaluate(() => window.__learn.start("lesson", "u40l1")); await p.waitForTimeout(600); await check("pelajaran: pembuka");
+      await p.evaluate(() => window.__learn.start("lesson", "u40l1")); await p.waitForTimeout(600); await check("pelajaran: pertanyaan level"); await p.click("[data-lv=new]"); await p.waitForTimeout(400); await check("pelajaran: pembuka");
       await p.click(".le-go"); await p.waitForTimeout(900); await check("pelajaran: kartu");
       for (const g of ["susun", "tahun", "rima", "siapa", "bank"]) { await p.goto("about:blank"); await p.goto(`${BASE}#main`); await p.waitForTimeout(500); await p.click(`[data-game="${g}"]`); await p.waitForTimeout(300); await check(`game ${g}`); await p.evaluate(() => document.querySelector("[data-gplay]")?.click()); await p.waitForTimeout(400); await check(`game ${g}, main`); }
       await close();

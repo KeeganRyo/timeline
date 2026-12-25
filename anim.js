@@ -283,7 +283,7 @@
     a: [K("pk", "transform", [[.02, "translate(46px,-72px)"], [.18, "translate(128px,-72px)"], [.72, "translate(128px,-72px)"], [.92, "translate(0px,0px)"]]), K("pk", "opacity", [[.17, 1], [.22, 0], [.7, 0], [.74, 1]]),
       ...[0, 1, 2].flatMap(n => [K("k" + n, "transform", [[.26 + n * .13, `translate(${98 - n * 24}px,-66px)`], [.32 + n * .13, "translate(0px,-66px)"], [.4 + n * .13, "translate(0px,0px)"]]), ...fadeIn("k" + n, .26 + n * .13, .29 + n * .13)]), ...pop("kl", .38, .46)] };
 
-  S.iou = { d: 6, cap: "Kamu meminjamkan uang, temanmu memberi catatan: aku utang kamu Rp50.000. Catatan itu namanya IOU.", svg: () => `
+  S.iou = { d: 6, cap: "Kamu meminjamkan uang, temanmu memberi catatan: aku utang kamu Rp50.000.", svg: () => `
     ${I("user", 16, 46, 40)}${T(36, 104, "Kamu")}${I("user", 264, 46, 40, { c: "ca" })}${T(284, 104, "Temanmu")}
     <path class="lm dash" d="M70 38H210"/>${bill(218, 29, { id: "bl" })}
     <g data-a="nt"><rect x="70" y="66" width="122" height="52" rx="8" class="tagb"/>${T(131, 87, "Aku utang kamu", { c: "tb" })}${T(131, 106, "Rp50.000")}</g>`,
@@ -1988,7 +1988,7 @@
     "Satu angka untuk seluruh ekonomi": "pdb", "Siklus bisnis": "siklus",
     "Harga sebuah mata uang": "kurs", "Utang dolar, pendapatan rupiah": "utangdolar",
     "Ekspor dan impor": "tukar", "Ada yang menang, ada yang kalah": "tutup", "Tarif dibayar siapa?": "dagang", "Naik kelas lewat hilirisasi": "hilir",
-    "APBN": "apbn", "Apa itu IOU?": "iou", "Kenapa obligasi diciptakan?": "pecah", "Kenapa namanya bond?": "ikat", "Pokok, kupon, jatuh tempo": "tempo", "Negara juga berutang": "obligasi",
+    "APBN": "apbn", "Catatan utang antar teman": "iou", "Kenapa obligasi diciptakan?": "pecah", "Kenapa namanya bond?": "ikat", "Pokok, kupon, jatuh tempo": "tempo", "Negara juga berutang": "obligasi",
     "Satu negara, satu pasar raksasa": "tarik", "Dua pedal": "rem", "Efek berantai": "riak", "Tiga bahan pertumbuhan": "bahan",
     "Pajak penghasilan untuk perang": "menetap", "Tiga bentuk beban": "lapis",
     "Utang dalam mata uang asing": "utangdolar", "Utang membuat cepat besar": "kaca", "Jungkat-jungkit": "jungkat",
@@ -2230,7 +2230,7 @@
     pajak: "Tiap belanja, sebagian jadi pajak",
     saham: "Saham = sepotong kecil perusahaan",
     obligasi: "Obligasi = meminjamkan uang, dapat bunga",
-    iou: "IOU: catatan utang antar teman",
+    iou: "Catatan utang antar teman",
     pecah: "Satu utang besar dibagi ke banyak orang",
     ikat: "Bond = peminjam terikat janji",
     tempo: "Pinjamkan, terima kupon, lalu uangmu kembali",

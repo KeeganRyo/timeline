@@ -160,6 +160,22 @@ if (L) {
     if (!a.when || !a.head || a.pic.length !== 3) err("asal", `${at}: gambar belum lengkap`);
     for (const p of a.pic) { for (const ic of p[0].split(" ")) icOk(ic, at); if (!p[1] || !p[2]) err("asal", `${at}: gambar tanpa label`); }
   }
+  // mudah.js (level Beginner): setiap kartu punya satu kalimat sehari-hari, dua bahasa, pendek; kata baru punya arti yang pendek
+  vm.runInContext(read("mudah.js"), ctx);
+  const MU = W.MUDAH || {}, two = (t, at) => { const p = String(t).split("¦"); if (p.length !== 2 || p.some(x => !x.trim())) err("mudah", `${at}: harus dua bahasa`); else for (const x of p) if (x.length > 130) err("mudah", `${at}: lebih dari 130 huruf`); };
+  for (const [id, l] of lessons) {
+    const want = l.steps.map((s, i) => s.t === "card" ? String(s.k ?? i) : null).filter(Boolean), have = Object.keys(MU[id] || {});
+    for (const k of want) if (!have.includes(k)) err("mudah", `${id}:${k}: kartu tanpa kalimat Beginner`); else two(MU[id][k], `${id}:${k}`);
+    for (const k of have) if (!want.includes(k)) err("mudah", `${id}:${k}: kalimat Beginner tanpa kartu`);
+  }
+  for (const id of Object.keys(MU)) if (!lessons.has(id)) err("mudah", `${id}: pelajaran tidak ada`);
+  const kid = new Set(); for (const k of W.KATA || []) {
+    if (k.length !== 6 || kid.has(k[0])) err("mudah", `kata "${k[0]}": baris tidak lengkap atau ganda`); kid.add(k[0]);
+    if (k[0] !== "-lewati") for (const n of [0, 1]) if (k[n] !== "-" && (!k[2 + n] || k[2 + n].length > 70)) err("mudah", `kata "${k[n]}": arti kosong atau lebih dari 70 huruf`);
+  }
+  if (kid.size < 100) err("mudah", "daftar kata baru tidak termuat");
+  // level Advanced hanya berisi soal, jadi soal tidak boleh menunjuk ke kartu sebelumnya
+  for (const [id, l] of lessons) l.steps.forEach((s, i) => { if (s.t !== "card" && /\b(contoh tadi|kartu tadi|cerita tadi|di atas tadi|that example|the card above|the story above)\b/i.test(s.q || "")) err("learn", `${id}#${i}: soal menunjuk ke kartu sebelumnya`); });
   // sim: setiap posisi penggeser menghasilkan angka yang sah, dan tantangannya bisa dicapai
   for (const [k, d] of Object.entries((W.SIM || {}).defs || {})) {
     const vals = d.c.map(([, a, b, st]) => Array.from({ length: Math.round((b - a) / st) + 1 }, (_, i) => a + i * st));

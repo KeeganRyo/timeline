@@ -104,11 +104,8 @@
     "Gambar belum bisa dibuat di browser ini.": "This browser can't create the image yet.",
     // tutor dan onboarding
     "Kamu belajar untuk apa?": "What are you learning for?", "Tidak ada jawaban salah. Ini cuma menentukan ide mana yang dibahas duluan.": "There's no wrong answer. This only decides which ideas come first.",
-    "Seberapa paham ekonomi sekarang?": "How well do you know economics now?", "Jujur saja. Kalau baru mulai, semuanya dijelaskan dari nol.": "Be honest. If you're just starting, everything is explained from scratch.",
-    "Istilah seperti inflasi atau saham masih asing": "Words like inflation or shares are still new to me", "Pernah dengar istilahnya, ingin lebih paham": "I've heard the terms and want to understand more",
-    "Sudah biasa baca berita ekonomi": "I already read economic news",
+    "Seberapa paham ekonomi sekarang?": "How well do you know economics now?",
     "Berapa menit sehari?": "How many minutes a day?", "Bisa diubah kapan saja. Sedikit tapi rutin lebih membekas daripada banyak sekali.": "You can change it anytime. A little but often sticks better than a lot at once.",
-    "Baru mulai": "Just starting", "Tahu dasarnya": "I know the basics", "Sudah cukup paham": "Fairly confident",
     "santai": "relaxed", "rutin": "steady", "serius": "serious",
     "Lewati": "Skip", "Kembali": "Back", "Lihat-lihat dulu": "Just look around",
     "Gambaran besar ekonomi, tanpa pusing.": "The big picture of economics, without the headache.",
