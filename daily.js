@@ -7,6 +7,56 @@
 // Dimuat setelah app.js (memakai window.TL, window.IDEAS, window.SCENE); share.js dimuat sendiri saat berita dibuka.
 window.DAILY = [
   {
+    id: "d20261225-diskon-tiket", date: "2026-12-25", by: "ai", min: 2,
+    photo: { src: "images/daily-diskon-tiket.jpg", alt: "Kapal feri bersandar di Pelabuhan Merak, dilihat dari dek kapal lain", artist: "Apundung", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Pelabuhan_Merak2017.jpg" },
+    title: "Tiket kereta, kapal, dan pesawat didiskon sampai awal Januari",
+    lead: "Ongkos liburan jadi lebih ringan, dan sebagian besar selisihnya dibayar negara.",
+    card: { what: "Kereta ekonomi komersial dan kapal Pelni 30%, pesawat sekitar 11 sampai 12%. Sebagian besar selisihnya dibayar negara.", next: "Diskon kereta berakhir 4 Januari, yang lain 10 Januari. Sesudah itu harga kembali seperti biasa." },
+    ideas: [5, 1],
+    what: [
+      "Selama libur Natal 2026 dan Tahun Baru 2027, pemerintah memberi diskon untuk empat angkutan: kereta, kapal Pelni, kapal penyeberangan, dan pesawat dalam negeri. Dana yang disiapkan sekitar Rp883 miliar.",
+      "Kereta ekonomi komersial (bukan kereta yang tarifnya sudah disubsidi) didiskon 30% untuk perjalanan 22 Desember sampai 4 Januari. Kapal Pelni kelas ekonomi juga 30% dari tarif dasar, untuk perjalanan 17 Desember sampai 10 Januari.",
+      "Untuk perjalanan 22 Desember sampai 10 Januari, harga tiket pesawat kelas ekonomi diperkirakan turun sekitar 11 sampai 12%. Di 7 lintasan penyeberangan, biaya pelabuhan digratiskan, jadi tiketnya turun sekitar 21%."
+    ],
+    why: {
+      h: "Kalau tiketnya lebih murah, siapa yang membayar selisihnya?",
+      t: "Sebagian besar negara, lewat anggaran yang uangnya terutama dari pajak. Tiket pesawat biasanya sudah termasuk PPN, yaitu pajak yang ikut dibayar pembeli. Selama masa diskon, pajak itu ditanggung pemerintah. Dari sekitar Rp883 miliar, Rp722 miliar disiapkan untuk pesawat, sisanya untuk kereta dan kapal. Menurut pemerintah, tujuannya menjaga daya beli (kemampuan orang membeli barang dan jasa) dan mendorong ekonomi daerah.",
+      scene: "apbn"
+    },
+    who: {
+      win: [
+        ["ticket-percent", "Orang yang bepergian saat libur", "Ongkosnya lebih ringan, paling terasa di kereta dan kapal Pelni yang diskonnya 30%."],
+        ["store", "Warung dan penginapan di kota tujuan", "Kalau lebih banyak orang datang, pembelinya bisa ikut bertambah. Ini yang diharapkan pemerintah."]
+      ],
+      lose: [
+        ["landmark", "Anggaran negara", "Uang yang dipakai untuk diskon tidak bisa dipakai untuk keperluan lain."],
+        ["users", "Orang yang tidak bepergian", "Mereka juga membayar pajak, tapi tidak ikut merasakan diskonnya."]
+      ]
+    },
+    next: [
+      ["ticket", "Tiket yang lebih murah membuat lebih banyak orang mau bepergian, jadi kursi di tanggal ramai bisa lebih cepat habis.", "key"],
+      ["shopping-cart", "Ongkos yang dihemat bisa dibelanjakan di tempat tujuan. Seberapa besar dampaknya belum diketahui."],
+      ["calendar-days", "Diskon kereta berakhir 4 Januari, yang lain 10 Januari. Sesudah itu harga tiket kembali seperti biasa."]
+    ],
+    rhyme: {
+      ev: "Insentif PPN mobil listrik",
+      same: "Pemerintah menanggung sebagian pajak supaya harganya turun dan lebih banyak orang mau membeli.",
+      diff: "Insentif mobil listrik berlaku berbulan-bulan dan bertujuan menumbuhkan industri baterai. Diskon tiket hanya beberapa minggu, selama musim libur."
+    },
+    q: {
+      q: "Selama libur ini harga tiket pesawat diperkirakan turun sekitar 11 sampai 12%. Apa penyebab utamanya?",
+      opts: ["Ongkos menerbangkan pesawat sedang turun", "Pajak tiketnya ditanggung pemerintah", "Peminat tiket pesawat sedang sedikit"],
+      ok: 1,
+      why: "Ongkos penerbangannya tidak berubah. Yang berubah adalah siapa yang membayar: pajak yang biasanya dibayar penumpang sekarang ditanggung negara."
+    },
+    src: [
+      ["Kementerian Perhubungan: diskon tarif Nataru 2026/2027", "https://kemenhub.go.id/post/read/menhub-dudy-ajak-masyarakat-manfaatkan-diskon-tarif-transportasi-pada-masa-nataru-2026-2027"],
+      ["Ditjen Perhubungan Udara: tiket pesawat turun 11 sampai 12%", "https://hubud.kemenhub.go.id/upbu/sultan-muhammad-kaharuddin/kategori/semua-berita/berita/pemerintah-berikan-stimulus-angkutan-udara-nataru-20262027-harga-tiket-pesawat-berpotensi-turun-11-12-persen-pwsra"],
+      ["ANTARA: dana Rp883,37 miliar", "https://www.antaranews.com/berita/5905467/menhub-stimulus-nataru-rp88337-miliar-ringankan-pergerakan-warga"],
+      ["Kontan: Rp722 miliar untuk tiket pesawat", "https://industri.kontan.co.id/news/pemerintah-gelontorkan-rp-722-miliar-untuk-diskon-tiket-pesawat-nataru-20262027"]
+    ]
+  },
+  {
     "id": "d20261223-harga-cabai",
     "photo": {"src": "images/daily-harga-cabai.jpg", "alt": "Kios cabai di Pasar Induk Pare, Kediri", "artist": "Indonesiagood", "license": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kios_Cabai_di_Pasar_Induk_Pare_Kediri.jpg"},
     "date": "2026-12-23",

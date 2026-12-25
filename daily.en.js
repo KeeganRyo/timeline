@@ -3,6 +3,46 @@
 // Bentuknya sama dengan daily.js, tapi hanya teksnya (ikon, sumber, dan judul kejadian tetap diambil dari daily.js).
 // Dimuat i18n.js hanya di mode Inggris.
 window.DAILY_EN = {
+  "d20261225-diskon-tiket": {
+    alt: "A ferry docked at Merak Port, seen from the deck of another ship",
+    title: "Train, ship and plane tickets are discounted until early January",
+    lead: "Holiday travel gets cheaper, and the state pays for most of the difference.",
+    card: { what: "Non-subsidized economy trains and Pelni ships are 30% off, and flights about 11 to 12%. The state pays for most of the difference.", next: "Train discounts end January 4 and the others January 10. After that, prices go back to normal." },
+    what: [
+      "Over the Christmas 2026 and New Year 2027 holidays, the government is discounting four kinds of transport: trains, Pelni passenger ships, ferries and domestic flights. About Rp883 billion has been set aside.",
+      "Commercial economy trains (not the trains whose fares are already subsidized) are 30% off for trips from December 22 to January 4. Economy class on Pelni ships is also 30% off the base fare, for trips from December 17 to January 10.",
+      "For trips from December 22 to January 10, economy plane tickets are expected to cost about 11 to 12% less. On 7 ferry routes the port fee is waived, so tickets cost about 21% less."
+    ],
+    why: {
+      h: "If tickets are cheaper, who pays the difference?",
+      t: "Mostly the state, through a budget funded mainly by taxes. A plane ticket normally includes VAT, a tax the buyer pays as part of the price. During the discount period, the government covers that tax. Of the roughly Rp883 billion, Rp722 billion is set aside for flights and the rest for trains and ships. The government says the goals are to protect purchasing power (people's ability to buy goods and services) and to boost regional economies."
+    },
+    who: {
+      win: [
+        ["People traveling over the holidays", "Their travel costs less, most of all on trains and Pelni ships, which are 30% off."],
+        ["Food stalls and guesthouses at the destination", "If more people come, they may get more customers. This is what the government hopes for."]
+      ],
+      lose: [
+        ["The state budget", "Money spent on discounts can't be used for anything else."],
+        ["People who aren't traveling", "They pay taxes too, but they don't get the discount."]
+      ]
+    },
+    next: [
+      "Cheaper tickets make more people want to travel, so seats on busy dates can sell out faster.",
+      "The money saved on tickets can be spent at the destination. How big the effect will be isn't known yet.",
+      "Train discounts end January 4 and the others January 10. After that, ticket prices go back to normal."
+    ],
+    rhyme: {
+      same: "The government covers part of a tax so that prices fall and more people want to buy.",
+      diff: "The electric car incentive ran for months and aimed to grow a battery industry. The ticket discount lasts only a few weeks, during the holiday season."
+    },
+    q: {
+      q: "Plane tickets are expected to cost about 11 to 12% less this holiday season. What is the main reason?",
+      opts: ["Flying a plane has become cheaper", "The government covers the tax on the ticket", "Few people want to fly right now"],
+      why: "The cost of the flight hasn't changed. What changed is who pays: the tax that passengers usually pay is now covered by the state."
+    },
+    src: ["Ministry of Transportation: holiday fare discounts 2026/2027", "Directorate General of Civil Aviation: plane tickets 11 to 12% cheaper", "ANTARA: Rp883.37 billion set aside", "Kontan: Rp722 billion for plane tickets"]
+  },
   "d20261223-harga-cabai": {
     alt: "A chili stall at Pare central market in Kediri, East Java",
     title: "Chili and rice prices rise before Christmas, but the government says food stocks are enough",

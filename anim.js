@@ -2400,11 +2400,28 @@
     else if (st === "pause") { an.forEach(a => a.play()); setBtn(fig, "play"); }
     else play(fig);
   };
+  // label yang melewati tepi gambar digeser masuk. Panjang teks berubah setelah diterjemahkan, jadi diukur di halaman,
+  // sesudah terjemahan (i18n.js) dan font siap, sebelum animasinya mulai.
+  const EDGE = 3;
+  const fit = fig => {
+    const s = [...fig.querySelectorAll("svg")].find(x => x.querySelector("text")), m = s && s.getScreenCTM(); if (!m) return;
+    const inv = m.inverse(), L = s.viewBox.baseVal.x + EDGE, R = L + s.viewBox.baseVal.width - EDGE * 2;
+    for (const t of s.querySelectorAll("text[x]")) {
+      if (t.closest("svg") !== s) continue;
+      const q = t.getBBox(), k = inv.multiply(t.getScreenCTM()); if (!q.width || k.b || k.a <= 0) continue;
+      const a = k.a * q.x + k.e, z = k.a * (q.x + q.width) + k.e, d = a < L ? L - a : z > R ? R - z : 0;
+      if (d) t.setAttribute("x", +t.getAttribute("x") + d / k.a);
+    }
+  };
+  const fitSoon = fig => {
+    const go = () => requestAnimationFrame(() => { if (fig.isConnected && !fig._anims) fit(fig); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  };
   let io = null;
   const mount = root => {
     const figs = [...root.querySelectorAll(".sc-fig:not([data-m])")];
     for (const fig of figs) {
-      fig.dataset.m = "1";
+      fig.dataset.m = "1"; fitSoon(fig);
       if (RM.matches || !fig.animate) { fig.classList.add("still"); continue; }
       setBtn(fig, "done");
       fig.querySelector("[data-sc-btn]").addEventListener("click", e => { e.stopPropagation(); toggle(fig); });

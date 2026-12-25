@@ -2856,7 +2856,7 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .dl-wcol li b{display:block;font-size:14px;line-height:1.35}
 .dl-wcol li p{margin:2px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
 .dl-rh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
-.dl-rh>div{padding:12px 14px;border-radius:18px;background:var(--card2)}
+.dl-rh>div{padding:12px 14px;border-radius:18px;border:1px solid var(--line2);background:var(--paper)}
 .dl-rh b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .dl-rh p{margin:4px 0 0;font-size:14px;line-height:1.5}
 .dl-q{margin-top:24px;padding:18px;border-radius:18px;border:1px solid var(--line2);background:var(--paper)}

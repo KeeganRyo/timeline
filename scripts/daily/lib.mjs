@@ -45,6 +45,17 @@ export function appContext(W) {
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const isStr = (s, max) => typeof s === "string" && s.trim().length > 0 && (!max || s.length <= max);
 
+// halaman yang isinya berganti-ganti (pencarian, indeks, tag, beranda) tidak bisa jadi sumber: pembaca tidak akan
+// menemukan faktanya di sana, dan isinya biasanya cuma judul dan ringkasan
+const LISTING = /^(cari|search|pencarian|hasil-pencarian|indeks|index|tags?|topik|topics?|kategori|category|home|beranda|berita|news|default)(\.\w+)?$/i;
+export function listingPage(url) {
+  let u; try { u = new URL(url); } catch { return true; }
+  const seg = u.pathname.split("/").filter(Boolean);
+  if (!seg.length || LISTING.test(seg[seg.length - 1])) return true;
+  if (/^(cari|search|pencarian|tags?|topik|topics?|indeks)$/i.test(seg[0])) return true;
+  return ["q", "s", "search", "keyword", "query"].some(k => u.searchParams.has(k));
+}
+
 // periksa satu berita; mengembalikan daftar masalah (kosong = lolos). Foto wajib, kecuali di tahap tulis (foto dipilih sesudahnya)
 export function checkEntry(d, C, { photo = true } = {}) {
   const bad = [], at = d && d.id ? d.id : "(tanpa id)";
@@ -74,6 +85,7 @@ export function checkEntry(d, C, { photo = true } = {}) {
   const q = d.q || {};
   need(isStr(q.q, 160) && Array.isArray(q.opts) && q.opts.length === 3 && q.opts.every(o => isStr(o, 160)) && Number.isInteger(q.ok) && q.ok >= 0 && q.ok < 3 && isStr(q.why, 320), "q harus punya pertanyaan, 3 pilihan, ok 0-2, dan why");
   need(Array.isArray(d.src) && d.src.length >= 1 && d.src.every(s => Array.isArray(s) && s.length === 2 && isStr(s[0], 120) && /^https:\/\/[^\s]+$/.test(s[1])), "src harus 1+ pasangan [nama sumber, URL https]");
+  for (const s of Array.isArray(d.src) ? d.src : []) if (Array.isArray(s) && listingPage(s[1])) bad.push(`${at}: sumber ${s[1]} adalah halaman pencarian, daftar, atau beranda; pakai halaman beritanya sendiri`);
   if (d.en != null) bad.push(...checkEn(d, d.en));
   if (photo || d.photo != null) need(d.photo && ["src", "alt", "artist", "license", "page"].every(k => isStr(d.photo[k])) && /^images\/[\w./-]+\.jpg$/.test(d.photo.src) && /^https:\/\//.test(d.photo.page), "setiap berita wajib punya foto lengkap: src (images/….jpg), alt, artist, license, page");
   return bad;

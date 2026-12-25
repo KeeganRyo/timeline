@@ -16,7 +16,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { LIBRARY, findCandidates, fromLibrary } from "./photo.mjs";
-import { ROOT, loadApp, appContext, checkEntry, checkEn, insertEntry } from "./lib.mjs";
+import { ROOT, loadApp, appContext, checkEntry, checkEn, insertEntry, listingPage } from "./lib.mjs";
 import { writePages } from "./pages.mjs";
 
 const MODEL = "claude-opus-5-5";
@@ -67,7 +67,9 @@ Cari SATU berita ekonomi Indonesia dari 3 hari terakhir yang terasa langsung ole
 Langkah:
 1. Cari beberapa kandidat, pilih satu yang paling penting dan paling bisa dijelaskan ke pemula.
 2. Buka halaman sumbernya dengan web_fetch. Kalau ada sumber resmi (situs .go.id atau idx.co.id), buka juga dan cocokkan angkanya.
-3. Hindari topik yang sudah dibahas belakangan ini:
+3. Yang dibuka harus halaman beritanya sendiri. Halaman pencarian, daftar berita, dan beranda tidak dihitung sebagai sumber. Kalau halaman resminya tidak bisa dibuka, cari rincian yang sama di media dan cocokkan minimal dua sumber.
+4. Pastikan hal yang paling ingin diketahui pembaca sudah ketemu: berapa besarnya, mulai dan sampai kapan, dan siapa yang kena. Kalau belum ada di halaman pertama, cari lagi; sering kali rinciannya sudah diumumkan lebih dulu di tempat lain. Kalau tetap tidak lengkap, pilih berita lain.
+5. Hindari topik yang sudah dibahas belakangan ini:
 ${recent || "- (belum ada)"}
 
 Tulis hasil riset dalam bahasa Indonesia dengan bagian ini:
@@ -76,7 +78,7 @@ LATAR: konteks singkat kenapa ini terjadi, hanya yang disebut sumber.
 BELUM PASTI: hal yang sumbernya tidak jelas, berbeda-beda, atau masih perkiraan.
 SUMBER: daftar URL yang benar-benar kamu buka, satu per baris, dengan nama lembaga atau medianya.
 
-Kalau tidak ada berita yang cocok dan terverifikasi, tulis hanya: TIDAK ADA`;
+Kalau tidak ada berita yang cocok, terverifikasi, dan lengkap rinciannya, tulis hanya: TIDAK ADA. Lebih baik tidak ada berita daripada berita yang isinya "belum diketahui".`;
 
 // skema keluaran tahap tulis. Kosong ("") berarti tidak dipakai.
 const str = { type: "string" };
@@ -138,7 +140,7 @@ Ubah riset itu menjadi SATU berita Today's Read. Ketentuan tiap bagian:
 - next: 2-4 langkah berurutan "apa yang terjadi sesudahnya". tone "key" untuk langkah utama, "good"/"bad" kalau jelas baik/buruk, selain itu "".
 - rhyme: kejadian sejarah dari daftar Timeline yang polanya mirip (ev = judul PERSIS), same = apa yang sama, diff = apa yang berbeda. Kalau tidak ada yang benar-benar mirip, isi semua dengan "".
 - q: satu pertanyaan cek pemahaman, tepat 3 pilihan, ok = nomor pilihan benar (0-2), why = penjelasan singkat. Pilihan salah harus masuk akal, bukan lelucon.
-- src: sumber yang dipakai (nama lembaga/media + tanggal, URL). Hanya URL yang ada di bagian SUMBER riset.
+- src: sumber yang dipakai (nama lembaga/media + tanggal, URL). Hanya URL yang ada di bagian SUMBER riset, minimal satu yang benar-benar dibuka saat riset, dan bukan halaman pencarian, daftar berita, atau beranda.
 - photo: queries = 3 kata kunci pendek (2-4 kata, campur bahasa Indonesia dan Inggris) untuk mencari foto benda atau tempat yang nyata di Wikimedia Commons, misalnya "SPBU Pertamina" atau "rice market Indonesia". Mulai dari yang paling pas dengan berita, lalu yang lebih umum. Jangan nama orang. topic = topik foto cadangan yang paling dekat.
 - checks: 2-5 hal paling penting yang harus dicek manusia sebelum tayang (angka, tanggal, klaim sebab-akibat).
 
@@ -208,6 +210,8 @@ function problemsOf(e, o, R) {
   const bad = checkEntry(e, C, { photo: false });
   const seen = new Set([...R.seen].map(norm));
   for (const [, url] of e.src || []) if (!seen.has(norm(url))) bad.push(`sumber ${url} tidak ada di hasil riset; pakai hanya URL dari bagian SUMBER`);
+  const opened = new Set([...R.fetched].map(norm));
+  if (!(e.src || []).some(([, url]) => opened.has(norm(url)) && !listingPage(url))) bad.push("sumber: minimal satu harus halaman berita yang benar-benar dibuka saat riset");
   if (o.checks.length < 2) bad.push("checks harus berisi 2-5 hal untuk dicek manusia");
   if (/—/.test(JSON.stringify(e))) bad.push("jangan pakai tanda pisah panjang (—)");
   return bad;
@@ -349,6 +353,8 @@ try {
   } else {
     R = await research();
     if (/^TIDAK ADA\b/.test(R.brief) || !R.brief) { console.log("Tidak ada berita yang cocok hari ini; tidak ada draf."); process.exit(0); }
+    // tanpa satu pun halaman berita yang terbuka, faktanya cuma dari judul dan ringkasan: jangan lanjut menulis
+    if (![...R.fetched].some(u => !listingPage(u))) { console.log("Tidak ada halaman berita yang berhasil dibuka saat riset; tidak ada draf hari ini."); process.exit(0); }
     out = await write(R);
     ph = await choosePhoto(out.e, out.o.photo); out.e.photo = ph.photo;
     console.log(`Foto: ${ph.photo.src} · ${ph.note}`);

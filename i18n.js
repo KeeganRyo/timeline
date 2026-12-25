@@ -204,14 +204,14 @@
   // teks di ilustrasi bergerak (anim.js) yang dipakai di pelajaran inti
   Object.assign(D, {
     "Gambarannya": "The picture", "Ingat lagi": "Remember", "Jeda animasi": "Pause animation", "Putar ulang animasi": "Replay animation", "Putar animasi": "Play animation",
-    "Cabai mahal lagi": "Chilies pricey again", "Harga": "Prices", "Rupiah melemah": "Rupiah weakens", "Dunia": "World", "BI naikkan bunga": "BI raises rates", "Bunga": "Interest",
+    "Cabai mahal lagi": "Chilies cost more", "Harga": "Prices", "Rupiah melemah": "Rupiah weakens", "Dunia": "World", "BI naikkan bunga": "BI raises rates", "Bunga": "Rates",
     "Berita rumit = beberapa ide yang sama": "Complex news = a few of the same ideas", "Berita ekonomi yang terdengar rumit biasanya cerita dari beberapa ide yang sama.": "Economic news that sounds complicated is usually a story told with a few of the same ideas.",
     "Tujuh ide, satu pertanyaan: siapa yang kena?": "Seven ideas, one question: who is affected?", "Tujuh ide yang saling terhubung, dengan satu pertanyaan di tengah: siapa yang kena?": "Seven connected ideas, with one question in the middle: who is affected?",
     "Langsung": "Right away", "Belakangan": "Later", "Satu keputusan, dampaknya menjalar": "One decision, ripples spread", "Satu keputusan seperti batu di kolam: ada yang kena langsung, ada yang kena belakangan.": "One decision is like a stone in a pond: some are hit right away, others later.",
     "Pembeli": "Buyers", "Barang": "Goods", "Pembeli rebutan, harga naik": "Buyers compete, the price rises", "Pembeli bertambah, barang berkurang: harga terdorong naik.": "More buyers, fewer goods: the price is pushed up.",
     "Harga cabai": "Chili price", "Petani menanam": "Farmers plant", "Pasokan": "Supply", "Harga tinggi memanggil penjual, lalu turun": "High prices call in sellers, then fall",
     "Harga tinggi memanggil penjual: petani menanam lebih banyak, pedagang mendatangkan pasokan. Lalu harganya turun lagi.": "High prices call in sellers: farmers plant more and traders bring in supply. Then the price falls again.",
-    "Harga dipatok": "Price capped", "HABIS": "SOLD OUT", "Rak toko": "Store shelf", "Antrean": "Queue", "Harga ditahan murah, barang malah hilang": "Price held down, goods disappear",
+    "Harga dipatok": "Price capped", "HABIS": "GONE", "Rak toko": "Store shelf", "Antrean": "Queue", "Harga ditahan murah, barang malah hilang": "Price held down, goods disappear",
     "Harga ditahan di bawah pasar: pembeli menyerbu, rak kosong, antrean memanjang.": "Price held below the market: buyers rush in, shelves empty, queues grow.",
     "Harga cabai naik": "Chili prices rise", "Petani": "Farmers", "untung": "gain", "Ibu & warung": "Households", "dompet menipis": "wallets thin out",
     "Harga naik: ada yang untung, ada yang menanggung": "Prices rise: some gain, some pay", "Harga cabai naik: petani yang panennya selamat untung, ibu rumah tangga dan warung makan yang menanggung.": "Chili prices rise: farmers whose harvest survived gain, while home cooks and small eateries pay.",
@@ -291,7 +291,7 @@
     "Mesin tenun membuat kain jauh lebih murah, tapi penenun lama kehilangan pekerjaan dan upah.": "Weaving machines made cloth far cheaper, but the old weavers lost their jobs and wages.",
     "Ban berjalan, 1913": "Assembly line, 1913", "Upah $5 sehari, 1914": "$5 a day, 1914", "buruh bisa membeli mobil": "workers can buy cars", "Ban berjalan: mobil murah, upah naik": "Assembly line: cheap cars, higher wages",
     "Ban berjalan memangkas waktu merakit mobil. Ford lalu menggandakan upah jadi $5 sehari, dan buruhnya sanggup membeli mobil buatan mereka sendiri.": "The assembly line cut the time to build a car. Ford then doubled pay to $5 a day, and workers could afford the cars they built.",
-    "Seberapa cepat menyebar": "How fast it spread", "Mesin uap": "Steam engine", "puluhan tahun": "decades", "± 100 juta pengguna, 2 bulan": "± 100 million users, 2 months", "Teknologi baru menyebar makin cepat": "New technology spreads ever faster",
+    "Seberapa cepat menyebar": "How fast it spread", "Mesin uap": "Steam", "puluhan tahun": "decades", "± 100 juta pengguna, 2 bulan": "± 100 million users, 2 months", "Teknologi baru menyebar makin cepat": "New technology spreads ever faster",
     "Teknologi baru menyebar makin cepat: mesin uap butuh puluhan tahun, ChatGPT mencapai sekitar 100 juta pengguna dalam dua bulan.": "New technology spreads ever faster: the steam engine took decades, ChatGPT reached about 100 million users in two months.",
     "Menanjak karena produktivitas": "Uphill thanks to productivity", "guncangan": "bumps", "Produktivitas menentukan arah jangka panjang": "Productivity sets the long-run direction",
     "Ekonomi seperti jalan menanjak: kemiringannya ditentukan produktivitas, guncangannya datang dari harga, uang, bunga, utang, negara, dan dunia.": "The economy is like an uphill road: productivity sets the slope, and the bumps come from prices, money, interest, debt, government and the world."
