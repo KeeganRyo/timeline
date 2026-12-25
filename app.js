@@ -2663,7 +2663,7 @@
       const faces = []; const seen = new Set();
       for (const it of list) { const k = it.photo && it.photo.src; if (!k || seen.has(k)) continue; seen.add(k); faces.push(it); if (faces.length === 4) break; } // satu foto cukup sekali di sampul
       return `<article class="col">
-        <div class="cfaces">${faces.map(it => `<img src="${esc(it.photo.src)}" alt="" loading="lazy" decoding="async">`).join("") || `<span>${esc(c.title[0])}</span>`}</div>
+        <div class="cfaces">${faces.map(it => `<img src="${esc(it.photo.src)}" alt="" loading="lazy" decoding="async"${it.photo.pos != null ? ` style="object-position:${+it.photo.pos}% 50%"` : ""}>`).join("") || `<span>${esc(c.title[0])}</span>`}</div>
         <div class="cbody">
           <h3>${esc(c.title)}</h3>
           <p class="cdesc">${esc(c.desc || "")}</p>
