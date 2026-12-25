@@ -5,7 +5,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "images")
-UA = {"User-Agent": "random-timeline/1.0 (personal project)"}
+UA = {"User-Agent": "random-timeline/1.0 (https://github.com/KeeganRyo/timeline)"}
 
 # key (nama di data.js) -> judul artikel Wikipedia (en, lalu id)
 WIKI = {

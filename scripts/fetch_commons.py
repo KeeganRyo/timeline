@@ -6,7 +6,7 @@ import html, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.req
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = {"User-Agent": "random-timeline/1.0 (personal project)"}
+UA = {"User-Agent": "random-timeline/1.0 (https://github.com/KeeganRyo/timeline)"}
 FREE = ("public domain", "cc0", "cc by", "cc-by", "pd", "attribution")
 
 def get(url, tries=6, pause=4):
