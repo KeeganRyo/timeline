@@ -804,7 +804,6 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.03em}
 }
 .readout .who{margin:0;padding:0;border:0}
 @media(max-width:480px){.tbact .pill{display:none}}
-.rnav .btn:last-child{background:var(--ink);color:var(--bg)}.rnav .btn:last-child:hover{background:var(--ink2)}
 
 /* ---- ikon ---- */
 .ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
@@ -851,7 +850,7 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.03em}
 /* ---- belajar: pemutar pelajaran ---- */
 .le-ov{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .le-ov[hidden]{display:none}
-.le-top{width:100%;max-width:800px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:max(16px,env(safe-area-inset-top)) 20px 8px}
+.le-top{width:100%;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:max(16px,env(safe-area-inset-top)) 20px 8px}
 .le-top .ibtn .ic{width:24px;height:24px;color:var(--faint)}
 .le-bar{flex:1;height:14px;border-radius:99px;background:var(--soft);overflow:hidden}
 .le-bar i{position:relative;display:block;height:100%;border-radius:99px;background:var(--flame);transition:width .45s cubic-bezier(.3,1.4,.5,1)}
@@ -932,7 +931,7 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.03em}
 .le-foot{border-top:2px solid var(--line);padding:18px 20px max(18px,env(safe-area-inset-bottom));transition:background .2s}
 .le-foot.ok{background:var(--okbg);border-top-color:var(--okbg)}
 .le-foot.bad{background:var(--badbg);border-top-color:var(--badbg)}
-.le-fin{max-width:800px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.le-fin{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .le-go{min-width:180px;justify-content:center;margin-left:auto}
 .le-fb{display:flex;align-items:flex-start;gap:12px;max-width:520px}
 .le-fb>.ic{width:34px;height:34px}
@@ -1147,7 +1146,7 @@ html.tswitch *,html.tswitch *::before,html.tswitch *::after{transition:backgroun
 .svside h3{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 8px}
 .svside h3 .ic{color:var(--acc-ink)}
 .svside>p{margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)}
-.svbtns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.svbtns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
 .svimp{position:relative;cursor:pointer}
 .svimp:focus-within{outline:2px solid var(--acc-ink);outline-offset:2px}
 @media(max-width:860px){.svgrid{grid-template-columns:minmax(0,1fr)}}
@@ -1203,7 +1202,7 @@ html.tswitch *,html.tswitch *::before,html.tswitch *::after{transition:backgroun
 .qhero .qwho,.qhero .ibtn{color:#fff}
 .qhero .ibtn:hover{background:rgba(255,255,255,.1)}
 .qtext{margin:0}
-.qtext p{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:19px;line-height:1.45;text-wrap:pretty}
+.qtext p{margin:0;font-family:var(--serif);font-size:18px;line-height:1.45;text-wrap:pretty}
 .qtext p::before{content:"“"}.qtext p::after{content:"”"}
 .qorig{margin:0;font-size:13.5px;line-height:1.5;font-style:italic;color:var(--muted)}
 .qnote{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--muted)}
@@ -1654,7 +1653,7 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--acc-ink);box-shadow:0 
 .qchips.gcat{margin:12px 0 14px}
 .le-gh{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .le-gh b{font-weight:600}
-.le-gh span{flex-basis:100%;font-size:13px;letter-spacing:0;text-transform:none;color:var(--faint)}
+.le-gh span{flex-basis:100%;font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted)}
 .le-goal,.le-kw,.le-recap{margin:0 0 14px;padding:16px 18px;border-radius:18px;background:var(--paper)}
 .le-goal{border-left:4px solid var(--acc-ink)}
 .le-goal>p:last-child{margin:0;font:600 clamp(18px,2.4vw,21px)/1.45 var(--serif);letter-spacing:-.01em}
@@ -2745,7 +2744,7 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .le-calc .good dd{color:var(--ok)}
 .le-calc .bad dd{color:var(--bad)}
 .le-calc dt{flex:1}
-.le-calc dt small{display:block;margin-top:1px;font-size:13px;color:var(--faint)}
+.le-calc dt small{display:block;margin-top:1px;font-size:13px;color:var(--muted)}
 .le-calc .sum dt small{font-weight:400}
 .le-num{font-weight:700}
 /* pelajaran berikutnya, paling atas di panel belajar */
@@ -2920,10 +2919,10 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 /* kartu kutipan di ponsel: tombol "Kutipan lain" selebar isinya, tombol salin tetap di samping nama (hero dan kartu Quotes) */
 @media(max-width:560px){
   .qhtop .qnext{width:auto;margin-left:0;min-height:40px}
-  .qfoot:has(>.qcopy){flex-direction:row;flex-wrap:nowrap;align-items:center}
-  .qfoot:has(>.qcopy) .qwho{min-width:0}
-  .qfoot>.qcopy{flex:none}
 }
+.qfoot:has(>.qcopy){flex-direction:row;flex-wrap:nowrap;align-items:center}
+.qfoot:has(>.qcopy) .qwho{min-width:0}
+.qfoot>.qcopy{flex:none}
 
 /* iOS: kalau layar yang terlihat bergeser dari dasar elemen fixed/sticky (lihat vvSync di app.js), bar dan lapisan penuh digeser balik */
 .vvfix .topbar{translate:0 var(--vvt,0px)}
@@ -3199,10 +3198,10 @@ html,body{background:var(--canvas)}
 :root[data-theme] .sd.now span{background:transparent!important;box-shadow:inset 0 0 0 2px var(--sw-day)}
 :root[data-theme] .sd.now em{color:var(--hink)!important}
 :root[data-theme] .sw-chip.wk em.up{color:#166534}
-.sw-acts{margin-top:4px}
+.sw-acts{margin:0}
 @media (max-width:560px){
   .sw-foot .pill{flex:1 0 100%;justify-content:center;margin:6px 0 0}
-  .sw-acts{margin-top:8px}
+  .sw-acts{order:1;flex:1 0 100%}
   .sw-act{flex:1;justify-content:center}
 }
 /* pilihan jawaban Quiz: kata panjang turun baris, tidak menempel ke tepi */
@@ -3349,7 +3348,11 @@ html,body{background:var(--canvas)}
 .ob-road li{display:flex;align-items:center;gap:12px}
 .ob-road .gnum{width:32px;height:32px}
 .ob-road .more{color:var(--muted);font-weight:500}
-.ob-opts.gopts+.ob-act{position:sticky;bottom:0;z-index:2;margin:0 -4px;padding:12px 4px calc(12px + env(safe-area-inset-bottom));background:var(--canvas)}
+/* tombolnya menempel di bawah layar. Latarnya selalu sama dengan permukaan di belakangnya (--obbg) dan selebar permukaan itu
+   (--obp), supaya tidak pernah tampak sebagai kotak tersendiri: di HP halaman polos, di layar lebar kartunya */
+.ob-in{--obp:clamp(20px,4vw,32px);--obbg:var(--gl3)}
+.ob-opts.gopts{margin-bottom:0;padding-bottom:18px}
+.ob-opts.gopts+.ob-act{position:sticky;z-index:2;margin:0 calc(2px - var(--obp)) calc(2px - var(--obp));padding:12px calc(var(--obp) - 2px) calc(var(--obp) - 2px);background:var(--obbg);border-radius:0 0 22px 22px}
 .tpgridc.mine .tpc{grid-column:auto}
 .tpgridc.mine .tpc:last-child:nth-child(odd){grid-column:1/-1}
 @media (min-width:760px){.tpgridc.mine .tpc:last-child:nth-child(odd){grid-column:auto}}
@@ -3397,7 +3400,59 @@ html,body{background:var(--canvas)}
 /* Tombol utama yang belum aktif: abu-abu datar tanpa bayangan, supaya jelas belum bisa ditekan */
 :root[data-theme] :is(.pill,.btn):is(.flame,.dark):disabled,:root[data-theme] :is(.pill,.btn):is(.flame,.dark):disabled:hover{background:var(--line)!important;color:var(--muted)!important;box-shadow:none!important;opacity:1;cursor:not-allowed}
 /* Tombol onboarding menempel sampai tepi bawah layar, tidak ada kartu yang mengintip di bawahnya */
-.ob-opts.gopts+.ob-act{bottom:calc(-1 * max(3vh,12px));padding-bottom:max(3vh,12px,env(safe-area-inset-bottom))}
+.ob-opts.gopts+.ob-act{bottom:calc(-1 * max(3vh,12px))}
+@media (max-width:560px){
+  .ob-in{--obp:8px;--obbg:var(--canvas)}
+  .ob-opts.gopts+.ob-act{margin-bottom:-12px;padding-bottom:max(3vh,12px,env(safe-area-inset-bottom));border-radius:0}
+}
+/* kartu sambutan rata seperti kartu lain, tanpa bayangan besar di atas latar polos */
+@media (min-width:561px){:root[data-theme] .ob-in{box-shadow:inset 0 0 0 2px var(--gl-line)}}
+#ob-h{outline:0}
+.ob-lang{display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
+.ob-lang .ic{width:16px;height:16px}
+.ob-lc{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font:700 13px/1 var(--sans,inherit);font-style:normal;letter-spacing:.02em;background:color-mix(in srgb,var(--acc-ink) 12%,transparent);color:var(--acc-ink)}
+.ob-note{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+/* layar lebar: 13 topik dalam tiga kolom, supaya semuanya terlihat tanpa menggulir */
+@media (min-width:860px){
+  .ob-in.wide{width:min(760px,100%)}
+  .ob-in.wide .ob-opts.gopts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* garis fokus hanya untuk yang memakai keyboard (data-kb diatur di app.js). Kolom isian tetap selalu punya tanda fokus */
+:root:not([data-kb]) :focus-visible:not(input,textarea,select){outline:none!important}
+
+/* Story Mode: foto tidak terpotong di layar pendek, dan teks panjang memudar di tepi bawah tanda masih bisa digulir */
+.rstage{padding-bottom:28px;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+@media (min-width:761px){.spic{position:sticky;top:0;align-self:start;width:100%;max-height:min(72vh,100dvh - 190px)}}
+@media (max-width:600px){.rtitle{flex:1 0 100%}.rcount{margin-right:auto}}
+/* gambar melebar ditampilkan utuh (kelasnya dipasang app.js saat gambar termuat), bukan dipotong jadi tegak */
+.spic.land{aspect-ratio:auto;background:none}
+.spic.land img{height:auto;max-height:inherit;object-fit:contain;border-radius:12px}
+
+/* desktop: daftar istilah ikut menempel selagi kolom Quick Primer digulir, tepi bawahnya memudar */
+@media (min-width:900px){
+  .kgrid>:first-child{min-width:0}
+  .glist{position:sticky;top:calc(var(--navh) + 72px);max-height:calc(100vh - var(--navh) - 96px);padding-bottom:28px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+}
+/* desktop: tautan lompat ke keluarga turun baris, karena tetikus tidak bisa menggeser daftar tanpa bilah gulir */
+@media (min-width:760px){.famjump{flex-wrap:wrap;overflow:visible}}
+/* deretan tanggal Today's Read: panah kiri dan kanan untuk tetikus, di layar sentuh cukup digeser */
+.hs{position:relative}
+.hs-b{display:none}
+@media (hover:hover) and (pointer:fine){
+  .hs-b{position:absolute;z-index:2;top:26px;translate:0 -50%;width:36px;height:36px;padding:0;place-items:center;border:0;border-radius:50%;background:var(--gl-solid);color:var(--ink);box-shadow:0 0 0 2px var(--line2),0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+  .hs-b .ic{width:18px;height:18px}
+  .hs-b:hover{background:var(--hover)}
+  .hs.l .hs-b.l,.hs.r .hs-b.r{display:grid}
+  .hs{--hl:0px;--hr:0px}.hs.l{--hl:44px}.hs.r{--hr:44px}
+  .hs .dl-days{-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--hl),#000 calc(100% - var(--hr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--hl),#000 calc(100% - var(--hr)),transparent)}
+  .hs-b.l{left:-10px}.hs-b.r{right:-10px}
+}
+/* History Rhymes: semua kartu selebar isinya dengan jarak dalam yang sama */
+.rintro{max-width:none;padding:22px 24px}
+.rintro .rinote{max-width:86ch}
+@media (min-width:601px){.rhead{padding:26px 24px}}
+.sw-msg{max-width:44ch}
 
 /* ---- Today's Read: "Jelasin ke temen" */
 .dl-tell{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;margin-top:12px;padding:18px;border-radius:18px;border:1px solid var(--line2);background:var(--paper)}

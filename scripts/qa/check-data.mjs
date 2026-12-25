@@ -46,6 +46,15 @@ for (const p of T.people) {
   if (p.born && okDate(p.born, "people", `${p.name} lahir`) && p.died && okDate(p.died, "people", `${p.name} wafat`) && num(p.died) < num(p.born)) err("people", `${p.name}: wafat sebelum lahir`);
 }
 
+// wilayah dan bidang harus ada di filter Timeline (GROUPS di app.js). Kalau tidak, isinya tidak pernah tampil di mana pun
+const app = read("app.js"), group = k => new Set([...(app.match(new RegExp(`key: "${k}", label: "[^"]+", opts: \\{([^}]*)\\}`)) || [, ""])[1].matchAll(/(\w+):/g)].map(m => m[1]));
+const REGIONS = group("region"), FIELDS = group("field");
+if (!REGIONS.size || !FIELDS.size) err("data", "daftar wilayah atau bidang di app.js tidak terbaca");
+for (const x of [...T.people, ...T.events]) {
+  if (!REGIONS.has(x.region)) err("data", `${x.name || x.title}: wilayah "${x.region}" tidak ada di filter Timeline`);
+  if (!FIELDS.has(x.field)) err("data", `${x.name || x.title}: bidang "${x.field}" tidak ada di filter Timeline`);
+}
+
 // ---- kejadian
 const events = new Map();
 for (const e of T.events) {

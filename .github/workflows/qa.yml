@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [360, 390, 1280] # 360 gelap, 390 versi Inggris, 1280 terang
+        width: [360, 390, 1280, 1536] # 360 gelap, 390 versi Inggris, 1280 terang, 1536 laptop gelap dan terang
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

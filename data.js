@@ -6194,7 +6194,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Mansa Musa naik haji", checked: true, region: "global", field: "ekonomi",
+      title: "Mansa Musa naik haji", checked: true, region: "dunia", field: "ekonomi",
       date: "1324", sources: ["https://en.wikipedia.org/wiki/Mansa_Musa"],
       context: "Mansa Musa, penguasa Kekaisaran Mali yang menguasai sebagian besar emas Afrika Barat, melewati Kairo dalam perjalanan haji dengan kafilah raksasa. Ia membagikan begitu banyak emas sampai harga emas di Kairo jatuh selama bertahun-tahun.",
       facts: [
@@ -6452,7 +6452,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Franc CFA lahir", checked: true, region: "global", field: "ekonomi",
+      title: "Franc CFA lahir", checked: true, region: "dunia", field: "ekonomi",
       date: "1945-12-26", sources: ["https://en.wikipedia.org/wiki/CFA_franc"],
       context: "Saat meratifikasi Bretton Woods, Prancis membuat franc khusus untuk koloni-koloninya di Afrika, franc CFA, yang dipatok ke franc Prancis. Setelah merdeka, belasan negara Afrika tetap memakainya.",
       facts: [
@@ -6558,7 +6558,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "SDR diciptakan IMF", checked: true, region: "global", field: "ekonomi",
+      title: "SDR diciptakan IMF", checked: true, region: "dunia", field: "ekonomi",
       date: "1969-07-28", sources: ["https://en.wikipedia.org/wiki/Special_drawing_rights"],
       context: "Dunia butuh makin banyak dolar untuk berdagang, tapi makin banyak dolar beredar, makin kecil kemungkinan Amerika sanggup menukarnya dengan emas (dilema Triffin). IMF menciptakan SDR, aset cadangan berupa keranjang mata uang, sebagai tambahan.",
       facts: [
@@ -6595,7 +6595,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Era kurs mengambang dimulai", checked: true, region: "global", field: "ekonomi",
+      title: "Era kurs mengambang dimulai", checked: true, region: "dunia", field: "ekonomi",
       date: "1973-03", note: "Maret 1973", sources: ["https://en.wikipedia.org/wiki/Smithsonian_Agreement", "https://en.wikipedia.org/wiki/Floating_exchange_rate"],
       context: "Setelah Nixon menutup jendela emas, negara-negara kaya mencoba kurs tetap baru lewat Perjanjian Smithsonian (Desember 1971). Upaya itu gagal. Pada Maret 1973 mata uang utama dunia dibiarkan mengambang, ditentukan pasar.",
       facts: [
@@ -6725,7 +6725,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tether (USDT) lahir", checked: true, region: "global", field: "ekonomi",
+      title: "Tether (USDT) lahir", checked: true, region: "dunia", field: "ekonomi",
       date: "2014", note: "2014", sources: ["https://en.wikipedia.org/wiki/Tether_(cryptocurrency)"],
       context: "Tether meluncurkan token kripto yang diklaim dijamin satu banding satu oleh dolar, stablecoin besar pertama. Pedagang kripto bisa 'memarkir' uang dalam dolar digital tanpa lewat bank.",
       facts: [
@@ -6806,7 +6806,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Facebook mengumumkan Libra", checked: true, region: "global", field: "ekonomi",
+      title: "Facebook mengumumkan Libra", checked: true, region: "dunia", field: "ekonomi",
       date: "2019-06-18", sources: ["https://en.wikipedia.org/wiki/Diem_(digital_currency)"],
       context: "Facebook mengumumkan rencana stablecoin global bernama Libra untuk miliaran penggunanya. Bank sentral dan regulator di seluruh dunia khawatir perusahaan swasta mengambil alih peran mencetak uang. Mitra-mitranya mundur, dan proyek itu dijual pada 2022.",
       facts: [
@@ -6866,7 +6866,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Terra-LUNA runtuh", checked: true, region: "global", field: "ekonomi",
+      title: "Terra-LUNA runtuh", checked: true, region: "dunia", field: "ekonomi",
       date: "2022-05-09", sources: ["https://en.wikipedia.org/wiki/Terra_(blockchain)", "https://en.wikipedia.org/wiki/Do_Kwon"],
       context: "UST adalah stablecoin 'algoritmik': nilainya dijaga satu dolar bukan dengan cadangan dolar, tapi lewat pertukaran dengan token LUNA. Saat UST lepas dari satu dolar, penjualan panik menghancurkan keduanya dalam beberapa hari.",
       facts: [
@@ -6890,7 +6890,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "FTX bangkrut", checked: true, region: "global", field: "ekonomi",
+      title: "FTX bangkrut", checked: true, region: "dunia", field: "ekonomi",
       date: "2022-11-11", sources: ["https://en.wikipedia.org/wiki/Bankruptcy_of_FTX", "https://en.wikipedia.org/wiki/Sam_Bankman-Fried"],
       context: "FTX, salah satu bursa kripto terbesar, ternyata memakai uang nasabah untuk perusahaan dagang saudaranya, Alameda Research. Setelah sebuah laporan membongkar keuangan Alameda, nasabah berebut menarik dana dan FTX ambruk dalam beberapa hari.",
       facts: [
@@ -6923,7 +6923,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Zimbabwe meluncurkan ZiG", checked: true, region: "global", field: "ekonomi",
+      title: "Zimbabwe meluncurkan ZiG", checked: true, region: "dunia", field: "ekonomi",
       date: "2024-04-05", sources: ["https://en.wikipedia.org/wiki/Zimbabwe_Gold"],
       context: "Setelah hiperinflasi 2008, Zimbabwe memakai dolar Amerika dan mata uang asing lain. Dolar Zimbabwe yang dihidupkan lagi pada 2019 kembali runtuh, sampai sekitar 30.000 per dolar Amerika. Pemerintah meluncurkan ZiG (Zimbabwe Gold) yang diklaim dijamin emas dan devisa.",
       facts: [
@@ -6965,7 +6965,7 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Harga minyak anjlok 2014", checked: true, region: "global", field: "ekonomi",
+      title: "Harga minyak anjlok 2014", checked: true, region: "dunia", field: "ekonomi",
       date: "2014-11-27", sources: ["https://en.wikipedia.org/wiki/2010s_oil_glut"],
       context: "Produksi minyak serpih (shale) Amerika melonjak, sementara permintaan Tiongkok melambat. Pada 27 November 2014 OPEC yang dipimpin Arab Saudi memutuskan tidak memangkas produksi demi mempertahankan pangsa pasar. Harga minyak jatuh dari sekitar 115 dolar per barel pada pertengahan 2014 menjadi di bawah 30 dolar pada awal 2016.",
       facts: [
@@ -8431,7 +8431,7 @@ window.TIMELINE = {
     },
     {
       title: "Kesepakatan pajak minimum global 15 persen", checked: true,
-      region: "global",
+      region: "dunia",
       field: "ekonomi",
       date: "2021-10-08",
       sources: ["https://en.wikipedia.org/wiki/Global_minimum_corporate_tax_rate"],

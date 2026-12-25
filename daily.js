@@ -469,11 +469,18 @@ window.DAILY = [
         <p class="dsub" id="dlcount"></p>
       </div>
       <p class="intro">${LL("Satu berita ekonomi, dibaca sekitar dua menit, lalu dibedah pakai tujuh ide yang sama: apa yang terjadi, siapa yang kena, dan apa sesudahnya.", "One economic story, about two minutes to read, unpacked with the same seven ideas: what happened, who is affected, and what comes next.")}</p>
-      <div class="dl-days" role="group" aria-label="${LL("Pilih berita", "Choose a story")}">${D.map((d, i) => `<button type="button" class="chip" data-dday="${i}" aria-pressed="${i === cur}">${i ? esc(fmt(d.date)) : LL("Terbaru", "Latest")}<span>${esc(d.title.length > 34 ? d.title.slice(0, 32) + "…" : d.title)}</span></button>`).join("")}</div>
+      <div class="hs"><div class="dl-days" role="group" aria-label="${LL("Pilih berita", "Choose a story")}">${D.map((d, i) => `<button type="button" class="chip" data-dday="${i}" aria-pressed="${i === cur}">${i ? esc(fmt(d.date)) : LL("Terbaru", "Latest")}<span>${esc(d.title.length > 34 ? d.title.slice(0, 32) + "…" : d.title)}</span></button>`).join("")}</div>
+        <button type="button" class="hs-b l" data-hs="-1" tabindex="-1" aria-hidden="true">${IC("chevron-left")}</button><button type="button" class="hs-b r" data-hs="1" tabindex="-1" aria-hidden="true">${IC("chevron-right")}</button></div>
       <div id="dlbody"></div>
     </div>`;
   root.querySelectorAll("[data-ic]").forEach(el => { el.outerHTML = IC(el.dataset.ic); });
   render();
+  // panah deretan tanggal (hanya untuk tetikus): tampil di sisi yang masih ada isinya
+  const days = root.querySelector(".dl-days"), hs = days.parentElement;
+  const arrows = () => { hs.classList.toggle("l", days.scrollLeft > 4); hs.classList.toggle("r", days.scrollLeft + days.clientWidth < days.scrollWidth - 4); };
+  hs.addEventListener("click", ev => { const b = ev.target.closest("[data-hs]"); if (b) days.scrollBy({ left: +b.dataset.hs * days.clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); });
+  days.addEventListener("scroll", arrows, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(arrows).observe(days); else { arrows(); window.addEventListener("resize", arrows); }
 
   // link ke satu berita: #baca-<id>. Dari halaman kecil di baca/ dan read/ yang dibagikan ke teman.
   const fromLink = () => {

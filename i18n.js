@@ -24,6 +24,9 @@
   }
   window.TL_LANG = lang;
   document.documentElement.lang = lang;
+  // true kalau pengunjung pernah memilih bahasanya sendiri (tombol di bar atas atau langkah pertama sambutan), bukan hasil
+  // tebakan atau bawaan link. Penyimpanan diblokir: pilihannya dibawa di alamat, jadi ?lang= dihitung sebagai pilihan.
+  try { window.TL_LANGOK = localStorage.getItem("tl.langok") === "true"; } catch (e) { window.TL_LANGOK = /[?&]lang=(en|id)\b/.test(location.search); }
   // dipakai file lain untuk teks dan angka yang ditulis langsung di kode: LL("teks Indonesia", "English text")
   const EN = lang === "en";
   window.LL = (id, en) => (EN ? en : id);
@@ -38,7 +41,7 @@
   // replace() hanya meloncat di halaman yang sama dan bahasanya tidak berubah.
   window.TL_SETLANG = l => {
     let saved = false;
-    try { localStorage.setItem("tl.lang", JSON.stringify(l)); saved = JSON.parse(localStorage.getItem("tl.lang")) === l; } catch (e) {}
+    try { localStorage.setItem("tl.langok", "true"); localStorage.setItem("tl.lang", JSON.stringify(l)); saved = JSON.parse(localStorage.getItem("tl.lang")) === l; } catch (e) {}
     const u = new URL(location.href);
     if (saved) u.searchParams.delete("lang"); else u.searchParams.set("lang", l); // penyimpanan diblokir: bahasa dibawa di alamat
     history.replaceState(null, "", u.toString()); location.reload();
@@ -314,7 +317,7 @@
     "Siapa belajar dari siapa, dari Adam Smith sampai Buffett.": "Who learned from whom, from Adam Smith to Buffett.",
     "Dinasti bisnis dari Medici sampai konglomerat Indonesia.": "Business dynasties from the Medici to Indonesia's conglomerates.",
     "Garis hidup para tokoh, berdampingan dalam satu skala waktu.": "The lifelines of key figures, side by side on one timeline.",
-    "Kejadian yang lu tandai dan catatan lu sendiri. Semuanya tersimpan di perangkat ini saja, termasuk progres Belajar dan Kuis.": "Events you've starred and your own notes. Everything is stored on this device only, including your Learn and Quiz progress.",
+    "Kejadian yang kamu tandai dan catatanmu sendiri. Semuanya tersimpan di perangkat ini saja, termasuk progres Belajar dan Kuis.": "Events you've starred and your own notes. Everything is stored on this device only, including your Learn and Quiz progress.",
     "Buka kejadian di Timeline, lalu ketuk": "Open an event in the Timeline, then tap", "Simpan": "Save", "atau": "or", "Catatan": "Note", ". Semuanya muncul di sini.": ". Everything shows up here.",
     "Nothing saved yet.": "Nothing saved yet."
   });
@@ -440,6 +443,7 @@
     [/^(\d+) kejadian, (.+) sampai (.+)$/, (m, n, a, b) => `${n} events, ${a.replace(/ SM$/, " BC")} to ${b.replace(/ SM$/, " BC")}`],
     [/^(\d+) hubungan$/, (m, n) => `${n} connections`],
     [/^(\d+) kejadian dan (\d+) tokoh, dari (.+) sampai (.+)\. Cari, saring, atau putar Story Mode untuk menelusurinya seperti cerita\.$/, (m, a, b, c, d) => `${a} events and ${b} people, from ${c.replace(/ SM$/, " BC")} to ${d}. Search, filter, or play Story Mode to explore them like a story.`],
+    [/^Menampilkan semua (\d+) kejadian\.$/, (m, a) => `Showing all ${a} events.`],
     [/^Menampilkan (\d+) dari (\d+) kejadian\.$/, (m, a, b) => `Showing ${a} of ${b} events.`],
     [/^Konteks & (\d+) fakta lainnya$/, (m, n) => `Context & ${n} more ${n === "1" ? "fact" : "facts"}`],
     [/^(\d+) fakta lainnya$/, (m, n) => `${n} more ${n === "1" ? "fact" : "facts"}`],
@@ -498,7 +502,7 @@
     "Ketuk untuk melihat arti dan asal namanya": "Tap to see the meaning and where the name comes from",
     "Lebih suka membaca daripada mengerjakan soal? Langkah-langkah singkat ini merangkum dasarnya. Kata bergaris titik di mana pun bisa diketuk untuk melihat artinya, lengkap dengan asal-usul namanya.": "Prefer reading to answering questions? These short steps sum up the basics. Tap any dotted word, anywhere, to see what it means and where the name comes from.",
     "Dari emas dan obligasi sampai saham, reksa dana, properti, sukuk, dana pensiun, derivatif, P2P lending, kripto, hedge fund, private equity, dan venture capital. Apa bedanya, siapa yang boleh ikut, seberapa berisiko, dan kapan masing-masing lahir. Ketuk satu jenis untuk melihat isinya, atau cek dulu profil risikomu.": "From gold and bonds to shares, mutual funds, property, sukuk, pension funds, derivatives, P2P lending, crypto, hedge funds, private equity and venture capital. How they differ, who can join, how risky they are and when each one was born. Tap one to look inside, or check your risk profile first.",
-    "Profil risiko gua cocok investasi apa?": "Which investments fit my risk profile?",
+    "Investasi apa yang cocok dengan profil risikomu?": "Which investments fit my risk profile?",
     "7 pertanyaan, kurang dari semenit": "7 questions, under a minute",
     "Pilih jenis investasi": "Choose a type of investment",
     "Pilih pertanyaan": "Choose a question",

@@ -122,18 +122,56 @@ function invisibleControls() {
   return [...new Set(out)];
 }
 
+// kotak yang warnanya beda sendiri: elemen bersudut siku dengan latar beda dari permukaan di belakangnya, padahal tidak selebar permukaan itu.
+// Contoh nyata: bilah tombol di sambutan versi desktop (warna halaman di atas kartu).
+function oddBoxes() {
+  const P = s => { const m = (s.match(/[\d.]+/g) || []).map(Number); return /^color\(srgb/.test(s) ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : /^rgb/.test(s) ? [m[0], m[1], m[2], m[3] ?? 1] : [0, 0, 0, 0]; };
+  const over = (f, g) => [0, 1, 2].map(i => f[i] * f[3] + g[i] * (1 - f[3])).concat(1);
+  const back = e => { const st = []; for (let a = e; a; a = a.parentElement) { const c = getComputedStyle(a); if (/url\((?!"?data:)/.test(c.backgroundImage)) return null; const k = P(c.backgroundColor); if (k[3] > 0) st.push(k); if (k[3] >= 1) break; } return st.reverse().reduce((r, k) => over(k, r), [255, 255, 255, 1]); };
+  const name = e => e.tagName.toLowerCase() + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).join(".") : "") + (e.id ? "#" + e.id : "");
+  const out = [];
+  for (const e of document.querySelectorAll("body *")) {
+    if (e.closest("svg,.leaflet-container,script,style,canvas,mark,abbr,.sr") || /^(IMG|I|B|EM|SPAN|HR|INPUT|PROGRESS|CANVAS|VIDEO|IFRAME)$/.test(e.tagName)) continue;
+    if (!e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+    const c = getComputedStyle(e), bg = P(c.backgroundColor); if (bg[3] === 0) continue;
+    const r = e.getBoundingClientRect(); if (r.width < 60 || r.height < 20) continue;
+    const pb = back(e.parentElement); if (!pb) continue; const me = over(bg, pb);
+    if (Math.max(...[0, 1, 2].map(i => Math.abs(me[i] - pb[i]))) <= 2) continue;
+    if (Math.max(...["TopLeft", "TopRight", "BottomLeft", "BottomRight"].map(k => parseFloat(c[`border${k}Radius`]) || 0)) >= 6) continue;
+    let s = e.parentElement; while (s && s !== document.documentElement && P(getComputedStyle(s).backgroundColor)[3] === 0 && !/auto|scroll|hidden|clip/.test(getComputedStyle(s).overflowX)) s = s.parentElement;
+    const sc = getComputedStyle(s), q = s === document.documentElement || s === document.body ? { left: 0, right: document.documentElement.clientWidth, top: -1e9, bottom: 1e9 } : s.getBoundingClientRect();
+    const bw = parseFloat(sc.borderLeftWidth) || 0;
+    if (r.left - q.left <= bw + 2 && q.right - r.right <= bw + 18) { // selebar permukaannya: cukup pastikan sudut membulatnya tidak bocor
+      const rad = parseFloat(sc.borderBottomLeftRadius) || 0, clip = /hidden|clip|auto|scroll/.test(sc.overflowX);
+      if (rad >= 8 && !clip && (Math.abs(r.top - q.top) < 3 || Math.abs(r.bottom - q.bottom) < 3)) out.push(`sudut siku ${name(e)} keluar dari sudut bulat ${name(s)}`);
+      continue;
+    }
+    out.push(`kotak beda warna ${name(e)} di atas ${name(s)} (${Math.round(r.width)}x${Math.round(r.height)}, ${me.slice(0, 3).map(Math.round)} vs ${pb.slice(0, 3).map(Math.round)})`);
+  }
+  return [...new Set(out)];
+}
+
+// tombol yang tampak terpilih padahal cuma menerima fokus dari dialog yang baru dibuka (garis fokus tanpa keyboard)
+function fakeFocus() {
+  const e = document.activeElement; if (!e || e === document.body || document.documentElement.dataset.kb || /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) return [];
+  const c = getComputedStyle(e);
+  return c.outlineStyle !== "none" && parseFloat(c.outlineWidth) > 0 ? [`garis fokus tanpa keyboard di "${(e.textContent.trim() || e.getAttribute("aria-label") || e.className).slice(0, 30)}"`] : [];
+}
+
 // teks yang nyaris tidak terbaca: kontras di bawah 3:1 terhadap warna latar terdekat (latar bergambar dilewati)
 function lowContrast() {
   const c = s => { const m = (s.match(/[\d.]+/g) || []).map(Number); return /^color\(srgb/.test(s) ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : [m[0], m[1], m[2], m[3] ?? 1]; };
   const over = (f, g) => [0, 1, 2].map(i => f[i] * f[3] + g[i] * (1 - f[3])).concat(1);
   const lum = k => { const [r, g, b] = k.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  // kilau tipis (gradien yang hampir bening) bukan latar sungguhan: warna di bawahnya tetap diperiksa
+  const sheen = s => !/url\(/.test(s) && (s.match(/(?:rgba?|color)\([^)]*\)/g) || []).every(k => c(k)[3] <= .25);
   const page = document.documentElement.dataset.theme === "dark" ? [20, 18, 28, 1] : [255, 255, 255, 1], out = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) {
     const e = n.parentElement; if (!n.nodeValue.trim() || !e.offsetParent || e.closest("svg,script,style,.leaflet-container,[disabled]")) continue;
     const cs = getComputedStyle(e); if (cs.visibility === "hidden") continue;
     const st = []; let img = false;
-    for (let q = e; q; q = q.parentElement) { const s = getComputedStyle(q); if (s.backgroundImage !== "none") { img = true; break; } const k = c(s.backgroundColor); if (k[3] > 0) st.push(k); if (k[3] === 1) break; }
+    for (let q = e; q; q = q.parentElement) { const s = getComputedStyle(q); if (s.backgroundImage !== "none" && !sheen(s.backgroundImage)) { img = true; break; } const k = c(s.backgroundColor); if (k[3] > 0) st.push(k); if (k[3] === 1) break; }
     const solid = st.length && st[st.length - 1][3] === 1; if (img && !solid) continue;
     let g = solid ? st.pop() : page; while (st.length) g = over(st.pop(), g);
     const a = lum(over(c(cs.color), g)), d = lum(g), cr = (Math.max(a, d) + .05) / (Math.min(a, d) + .05);
@@ -192,7 +230,7 @@ for (const m of MODES) {
   p.on("pageerror", e => add(`error JS: ${e.message}`));
   p.on("console", x => { if (x.type() === "error" && !/Failed to load resource|ERR_|net::/i.test(x.text())) add(`console error: ${x.text().slice(0, 160)}`); });
   const check = async at => {
-    where = at; for (const msg of await p.evaluate(detect)) add(msg, at);
+    where = at; for (const f of [detect, oddBoxes, fakeFocus]) for (const msg of await p.evaluate(f)) add(msg, at);
     if (m.lang === "en") { const left = await p.evaluate(() => { const ov = document.getElementById("lesson"); const t = ov && !ov.hidden ? ov.innerText : ""; const hit = t.replace(/[^.\n]*\bshort for\b[^.\n]*/gi, "").match(/[^.\n]*\b(yang|dengan|untuk|tidak|adalah|sudah|belum|kalimat|pelajaran|kata|kunci|artinya|jawaban|pilih|ketuk|soal|benar|berapa|kenapa|nama|harga|bulan|tahun)\b[^.\n]*/i); return hit ? hit[0].trim().slice(0, 90) : ""; }); if (left) add(`teks Indonesia di versi Inggris: "${left}"`, at); }
   };
   const fresh = async hash => { await p.goto("about:blank"); await p.goto(`${BASE}#${hash}`); await p.waitForTimeout(700); };
@@ -347,6 +385,7 @@ for (const m of MODES) {
     await fresh("linimasa"); const b = p.locator(`#${id}:visible`);
     if (!(await b.count())) continue;
     await b.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(400);
+    if (id === "tbstory") for (const msg of await p.evaluate(lowContrast)) add(msg, `overlay #${id}`);
     if (id === "tbsearch") { await p.keyboard.type("medici"); await p.waitForTimeout(400); }
     await check(`overlay #${id}`);
   }
@@ -428,6 +467,62 @@ for (const m of MODES) {
   }
   await ctx.close();
 }
+
+// ---- layar laptop yang pendek (1536x720), terang dan gelap: semua halaman, sambutan dengan pilihan bahasa, Story Mode, pelajaran, dan game.
+// Kombinasi desktop + gelap ini dulu tidak pernah dites, padahal banyak dipakai.
+if (!process.env.QA_WIDTH || +process.env.QA_WIDTH === 1536) await Promise.all(["dark", "light"].map(async theme => {
+  const add = (msg, at) => { const k = `1536px ${theme} · ${msg}`; if (!problems.has(k)) problems.set(k, at); };
+  const open = async (o = {}, init = {}) => {
+    const ctx = await browser.newContext({ viewport: { width: 1536, height: 720 }, colorScheme: theme, locale: "id-ID", timezoneId: "Asia/Jakarta", ...o });
+    await ctx.addInitScript(i => { try { if (sessionStorage.qa) return; sessionStorage.qa = 1; for (const [k, v] of Object.entries(i)) localStorage.setItem("tl." + k, JSON.stringify(v)); } catch {} }, { theme, sound: false, ...init });
+    await ctx.route(/tile\.openstreetmap|cartocdn|youtube|wikimedia|gc\.zgo|goatcounter/, r => r.abort());
+    const p = await ctx.newPage(); p.on("pageerror", e => add(`error JS: ${e.message}`, p.url()));
+    const check = async at => { for (const f of [detect, oddBoxes, fakeFocus, lowContrast, invisibleControls]) for (const msg of await p.evaluate(f)) add(msg, at); };
+    // ganti bahasa memuat ulang halaman: tunggu sampai sambutannya tampil lagi
+    const step = async want => { let st = ""; for (const end = Date.now() + 20000; Date.now() < end; await p.waitForTimeout(120)) { st = await p.evaluate(() => document.readyState === "complete" ? `${document.documentElement.lang} ${document.querySelector(".obdlg")?.dataset.step ?? "-"}` : "").catch(() => ""); if (st === want) break; } if (st !== want) add(`sambutan: seharusnya "${want}", ternyata "${st}"`, "pilihan bahasa"); return st === want; };
+    return { p, check, step, close: () => ctx.close() };
+  };
+  const steps = [
+    ...[0, 1, 2].map(k => async () => {
+      const { p, check, close } = await open({}, { ob: "done", lang: "id" });
+      for (const pane of [...PANES, "harian"].filter((_, i) => i % 3 === k)) { await p.goto("about:blank"); await p.goto(`${BASE}#${pane}`); await p.waitForTimeout(600); await check(`halaman #${pane}`); }
+      await close();
+    }),
+    async () => { // pengunjung baru: bahasa dulu, lalu seluruh sambutan. Bahasanya bisa diganti lagi dari layar sapaan
+      const { p, check, step, close } = await open();
+      await p.goto(BASE); if (!await step("id lang")) return close();
+      await p.waitForTimeout(200); await check("sambutan: pilih bahasa");
+      await p.click("[data-oblang=id]"); if (!await step("id 0")) return close();
+      await check("sambutan: sapaan"); await p.click("[data-ob=lang]"); await step("id lang"); await p.click("[data-oblang=en]"); if (!await step("en 0")) return close();
+      await check("sambutan: sapaan (en)"); await p.reload(); await step("en 0"); // bahasa sudah dipilih: tidak ditanya lagi
+      await p.click("[data-ob=next]"); await p.waitForTimeout(200); await check("sambutan: topik");
+      const cut = await p.evaluate(() => { const d = document.querySelector(".obdlg"); return d.scrollHeight - d.clientHeight; });
+      if (cut > 1) add(`pilihan topik tidak muat satu layar (${cut}px terpotong)`, "sambutan: topik");
+      await p.click("[data-obg=stocks]"); await check("sambutan: topik terpilih"); await p.click("[data-ob=next]");
+      for (const k of ["level", "mins"]) { await p.waitForTimeout(150); await check(`sambutan: ${k}`); await p.click(`[data-obv^="${k}:"]`); await p.waitForTimeout(350); }
+      await check("sambutan: rencana siap"); await close();
+    },
+    async () => { // tebakan bahasa salah (peramban Inggris) lalu memilih Indonesia; dan pengguna lama tidak ditanya
+      const a = await open({ locale: "en-US", timezoneId: "America/New_York" });
+      await a.p.goto(BASE); if (await a.step("en lang")) { await a.p.click("[data-oblang=id]"); await a.step("id 0"); } await a.close();
+      const b = await open({}, { learn: { done: { u40l1: { at: "2026-01-01", best: 100 } } } });
+      await b.p.goto(BASE); await b.p.waitForTimeout(900); if (await b.p.$(".obdlg")) add("sambutan muncul untuk pengguna lama", "pilihan bahasa"); await b.close();
+    },
+    async () => { // Story Mode, pencarian, pelajaran, dan layar awal game
+      const { p, check, close } = await open({}, { ob: "done", lang: "id" });
+      await p.goto(`${BASE}#linimasa`); await p.waitForTimeout(700); await p.click("#storybtn"); await p.waitForTimeout(500); await check("Story Mode");
+      for (let i = 1; i < 4; i++) { await p.click(".rnext"); await p.waitForTimeout(500); await check(`Story Mode, cerita ${i + 1}`); }
+      await p.click(".rclose"); const n = await p.evaluate(() => document.querySelector("#linimasa").innerText.match(/Menampilkan (?!semua)[^\n]*/)?.[0]);
+      if (n) add(`Timeline tanpa filter tidak menampilkan semuanya: "${n}"`, "halaman #linimasa");
+      await p.evaluate(() => { location.hash = "#belajar"; }); await p.waitForTimeout(500);
+      await p.evaluate(() => window.__learn.start("lesson", "u40l1")); await p.waitForTimeout(600); await check("pelajaran: pembuka");
+      await p.click(".le-go"); await p.waitForTimeout(900); await check("pelajaran: kartu");
+      for (const g of ["susun", "tahun", "rima", "siapa", "bank"]) { await p.goto("about:blank"); await p.goto(`${BASE}#main`); await p.waitForTimeout(500); await p.click(`[data-game="${g}"]`); await p.waitForTimeout(300); await check(`game ${g}`); await p.evaluate(() => document.querySelector("[data-gplay]")?.click()); await p.waitForTimeout(400); await check(`game ${g}, main`); }
+      await close();
+    },
+  ];
+  await Promise.all(steps.map(f => f().catch(e => add(`tes berhenti: ${e.message.split("\n")[0]}`, "desktop"))));
+}));
 await browser.close(); server.close();
 
 if (problems.size) {
@@ -435,4 +530,4 @@ if (problems.size) {
   for (const [k, at] of problems) console.error(`  ${k}\n      di ${at}`);
   process.exit(1);
 }
-console.log(`Semua cek tampilan lulus (${PANES.length} halaman, game, overlay, tutor, pelajaran; 360px gelap, 1280px terang, dan versi Inggris).`);
+console.log(`Semua cek tampilan lulus (${PANES.length} halaman, game, overlay, tutor, pelajaran; 360px gelap, 1280px terang, 1536px gelap dan terang, dan versi Inggris).`);

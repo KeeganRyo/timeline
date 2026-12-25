@@ -277,6 +277,10 @@
 
   const sfx = (n, a) => window.SFX && window.SFX.play(n, a);
   // ---- state
+  // garis fokus hanya tampil selagi keyboard dipakai: dialog yang memindahkan fokus sendiri tidak membuat tombol pertama tampak terpilih
+  const kb = on => { if (on) document.documentElement.dataset.kb = "1"; else delete document.documentElement.dataset.kb; };
+  document.addEventListener("keydown", ev => { if (!ev.metaKey && !ev.ctrlKey && !ev.altKey) kb(true); }, true);
+  document.addEventListener("pointerdown", () => kb(false), true);
   const store = {
     get(k, d) { try { const v = localStorage.getItem("tl." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem("tl." + k, JSON.stringify(v)); } catch {} }
@@ -1924,13 +1928,13 @@
           <span class="sw-chip frz" title="Streak Freeze menjaga streak kalau kamu absen sehari. Dapat satu tiap 7 hari beruntun, maksimal 2.">${GIC("freeze")}${L.freeze.n} Streak Freeze</span>
           ${Math.max(L.streak.best || 0, n) ? `<span class="sw-chip">${GIC("trophy")}Terbaik ${Math.max(L.streak.best || 0, n)} hari</span>` : ""}
           ${weekChip()}
+          <div class="sw-acts">
+            <button type="button" class="sw-act" data-sw="remind" aria-expanded="false">${IC("bell")}Pengingat</button>
+            ${n || L.xp ? `<button type="button" class="sw-act" data-sw="share">${IC("share-2")}Bagikan</button>` : ""}
+          </div>
           ${doneToday
             ? `<button type="button" class="pill light sm" data-sw="go">${more}</button>`
             : `<button type="button" class="pill flame sm" data-sw="go">${IC("play")}${n ? "Jaga streak" : "Mulai"}</button>`}
-        </div>
-        <div class="sw-acts">
-          <button type="button" class="sw-act" data-sw="remind" aria-expanded="false">${IC("bell")}Pengingat</button>
-          ${n || L.xp ? `<button type="button" class="sw-act" data-sw="share">${IC("share-2")}Bagikan</button>` : ""}
         </div>
         <div class="sw-rem" hidden>
           <p>Pasang pengingat harian di kalender HP-mu. Pilih jamnya:</p>
@@ -1977,6 +1981,25 @@
       store.set("ob", done ? "done" : "skip");
       obEl.remove(); obEl = null; document.body.classList.remove("lock");
     };
+    // langkah nol, khusus kunjungan pertama: pilih bahasa. Teksnya dua bahasa karena bahasanya belum diketahui (data-noi18n: jangan diterjemahkan)
+    const renderLang = () => {
+      const one = (l, name, sub) => `<button type="button" class="tp-opt ob-opt" data-oblang="${l}" lang="${l}"><i class="ob-lc" aria-hidden="true">${l.toUpperCase()}</i><span><b>${name}</b><em>${sub}</em></span></button>`;
+      obEl.querySelector(".ob-in").innerHTML = `<div data-noi18n><img class="wz wz-ob" src="icons/wizi-hi.svg" alt="" width="104" height="104">
+          <h2 id="ob-h" tabindex="-1">Pilih bahasa</h2><p class="ob-sub" lang="en">Choose your language</p>
+          <div class="ob-opts">${one("id", "Bahasa Indonesia", "Penjelasan dalam bahasa Indonesia")}${one("en", "English", "Everything in English")}</div>
+          <p class="ob-note">Bisa diganti kapan saja di bar atas.<br><span lang="en">You can change it anytime in the top bar.</span></p></div>`;
+      obEl.querySelector(".ob-in").classList.remove("wide"); obEl.dataset.step = "lang"; obEl.scrollTop = 0;
+      obEl.querySelector("#ob-h").focus({ preventScroll: true });
+    };
+    const pickLang = b => {
+      const l = b.dataset.oblang; store.set("langok", true);
+      if (l === window.TL_LANG) { store.set("lang", l); return renderOb(0, { goals: [], level: "", mins: 0 }); }
+      // bahasa lain: halaman dimuat ulang, lalu sambutannya dibuka lagi dari sapaan
+      try { sessionStorage.setItem("tl.obgo", "1"); } catch {}
+      obEl.querySelectorAll("button").forEach(x => { x.disabled = true; });
+      b.querySelector("em").textContent = l === "en" ? "Loading…" : "Memuat…";
+      window.TL_SETLANG(l);
+    };
     const renderOb = (step, ans) => {
       const dots = `<ol class="ob-dots" aria-label="Langkah ${step + 1} dari 5">${[0, 1, 2, 3, 4].map(i => `<li class="${i < step ? "on" : i === step ? "now" : ""}"></li>`).join("")}</ol>`;
       const skip = `<button type="button" class="ob-skip" data-ob="skip">Lewati</button>`;
@@ -1984,7 +2007,7 @@
       if (step === 0) {
         body = `<img class="wz wz-ob" src="icons/wizi-hi.svg" alt="" width="104" height="104">
           <p class="ob-k">Halo, aku Wizlet!</p>
-          <h2 id="ob-h">Gambaran besar ekonomi, tanpa pusing.</h2>
+          <h2 id="ob-h" tabindex="-1">Gambaran besar ekonomi, tanpa pusing.</h2>
           <p class="ob-sub">Tidak perlu latar belakang ekonomi atau keuangan. Kamu cukup penasaran.</p>
           <ul class="ob-feat">
             <li>${IC("compass")}<span><b>${LL("Pilih topikmu", "Pick your topic")}</b>${LL("Saham, uang pribadi, krisis, pajak, dan lainnya.", "Stocks, your money, crises, taxes and more.")}</span></li>
@@ -1995,22 +2018,27 @@
       } else if (step <= 3) {
         const [key, q, sub, opts] = OB_Q[step - 1];
         body = `<p class="ob-k">${IC("compass")}Tutor · ${step}/3</p>
-          <h2 id="ob-h">${esc(q)}</h2><p class="ob-sub" aria-live="polite">${opts ? esc(sub) : goalHint(ans.goals)}</p>
+          <h2 id="ob-h" tabindex="-1">${esc(q)}</h2><p class="ob-sub" aria-live="polite">${opts ? esc(sub) : goalHint(ans.goals)}</p>
           <div class="ob-opts${opts ? "" : " gopts"}">${!opts ? goalOpts(ans.goals, k => `data-obg="${k}"`, "ob-opt") : opts().map(([v, lab, em, ic]) => `<button type="button" class="tp-opt ob-opt" data-obv="${key}:${v}" aria-pressed="${String(ans[key]) === v}">${ic ? IC(ic) : ""}<span><b>${esc(lab)}</b>${em ? `<em>${esc(em)}</em>` : ""}</span></button>`).join("")}</div>
           <div class="ob-act${opts ? "" : " ob-two"}"><button type="button" class="pill outline${opts ? " sm" : ""}" data-ob="back">${IC("arrow-left")}Kembali</button>${opts ? "" : `<button type="button" class="pill flame" data-ob="next" ${ans.goals.length ? "" : "disabled"}>Lanjut</button>`}</div>`;
       } else {
         const n = nextNode(), ap = activePath(), three = seqOf(ap).filter(x => x.kind === "lesson" && !L.done[x.id]).slice(0, 3), left = progOf(ap)[1] - progOf(ap)[0] - three.length;
         body = `<p class="ob-k">${IC("calendar-check")}Rencanamu siap</p>
-          <h2 id="ob-h">${LL(`Kita mulai dari ${esc(ap.title)}.`, `We start with ${esc(ap.title)}.`)}</h2>
+          <h2 id="ob-h" tabindex="-1">${LL(`Kita mulai dari ${esc(ap.title)}.`, `We start with ${esc(ap.title)}.`)}</h2>
           <p class="ob-sub">${LL("Pelajaranmu tersusun berurutan. Cukup satu sehari.", "Your lessons are lined up in order. One a day is enough.")}</p>
           <ol class="ob-road">${three.map((x, i) => `<li><i class="gnum${i ? "" : " on"}" aria-hidden="true">${i + 1}</i><span>${esc(TLT(x.title))}</span></li>`).join("")}${left > 0 ? `<li class="more"><i class="gnum" aria-hidden="true">+</i><span>${LL(`${left} pelajaran lagi sampai tamat`, `${left} more to finish the topic`)}</span></li>` : ""}</ol>
           ${ans.goals.length > 1 ? `<p class="ob-sub">${LL("Setelah itu", "After that")}: <b>${ans.goals.slice(1).map(k => esc(goalName(k))).join(LL(", lalu ", ", then "))}</b>.</p>` : ""}
           <div class="ob-act">${n ? `<button type="button" class="pill flame" data-ob="go">${IC("play")}Mulai pelajaran</button>` : ""}<button type="button" class="pill outline" data-ob="done">Nanti saja</button></div>`;
       }
-      obEl.querySelector(".ob-in").innerHTML = `<div class="ob-top">${dots}${step && step < 4 ? skip : ""}</div>${body}`;
+      const lang = `<button type="button" class="ob-skip ob-lang" data-ob="lang" data-noi18n aria-label="${LL("Ganti bahasa. Sekarang: Bahasa Indonesia", "Change language. Current: English")}">${IC("globe")}${LL("Bahasa Indonesia", "English")}</button>`;
+      const box = obEl.querySelector(".ob-in"), same = obEl.dataset.step === String(step);
+      box.innerHTML = `<div class="ob-top">${dots}${!step ? lang : step < 4 ? skip : ""}</div>${body}`;
+      box.classList.toggle("wide", step === 1); // pilihan topik: di layar lebar kartunya melebar supaya semuanya muat tanpa menggulir
       obEl.dataset.step = step;
-      (obEl.querySelector(".ob-opt[aria-pressed=true]") || obEl.querySelector(".ob-opt, [data-ob=next], [data-ob=go], [data-ob=done]"))?.focus({ preventScroll: true });
+      // pindah langkah: fokus ke judulnya (dibacakan pembaca layar), bukan ke pilihan pertama, supaya tidak ada yang tampak sudah terpilih
+      if (!same) { obEl.scrollTop = 0; obEl.querySelector("#ob-h").focus({ preventScroll: true }); }
     };
+    const fresh = () => !store.get("ob", "") && !L.prof && !Object.keys(L.done).length; // belum pernah memakai app ini
     const openOb = () => {
       if (obEl) return;
       const ans = { goals: [], level: "", mins: 0 };
@@ -2018,9 +2046,11 @@
       obEl.className = "obdlg";
       obEl.innerHTML = `<div class="ob-in phin" role="dialog" aria-modal="true" aria-labelledby="ob-h"></div>`;
       document.body.append(obEl); document.body.classList.add("lock");
-      renderOb(0, ans);
+      if (fresh() && !window.TL_LANGOK) renderLang(); else renderOb(0, ans);
       obEl.addEventListener("click", ev => {
         const b = ev.target.closest("button"); if (!b) return;
+        if (b.dataset.oblang) { sfx("tap"); return pickLang(b); }
+        if (b.dataset.ob === "lang") return renderLang();
         const step = +obEl.dataset.step;
         if (b.dataset.obg) { ans.goals = togGoal(ans.goals, b.dataset.obg); sfx("tap"); renderOb(step, ans); obEl.querySelector(`[data-obg="${b.dataset.obg}"]`)?.focus({ preventScroll: true }); return; }
         if (b.dataset.obv) {
@@ -2045,7 +2075,8 @@
     };
     window.TL_ONBOARD = openOb;
     $("#hstart")?.addEventListener("click", ev => { if (!L.prof && !Object.keys(L.done).length) { ev.preventDefault(); openOb(); } });
-    if (!store.get("ob", "") && !L.prof && !Object.keys(L.done).length && /^#?(beranda|top)?$/.test(location.hash)) setTimeout(openOb, 350);
+    let obgo = false; try { obgo = sessionStorage.getItem("tl.obgo") === "1"; sessionStorage.removeItem("tl.obgo"); } catch {}
+    if (obgo || (fresh() && /^#?(beranda|top)?$/.test(location.hash))) setTimeout(openOb, obgo ? 0 : 350);
     // dari kartu beranda langsung ke titik berikutnya di jalur
     const stepKey = (l, i) => `${l.id}:${i}`;
     const findStep = k => {
@@ -2568,7 +2599,9 @@
   };
   const showSlide = () => {
     const it = story.list[story.i];
-    reel.querySelector(".rstage").innerHTML = slideHtml(it);
+    const stage = reel.querySelector(".rstage"); stage.innerHTML = slideHtml(it); stage.scrollTop = 0;
+    const im = stage.querySelector(".spic img"), land = () => im.naturalWidth > im.naturalHeight * 1.05 && im.parentElement.classList.add("land");
+    if (im) { if (im.complete) land(); else im.addEventListener("load", land, { once: true }); }
     reel.querySelector(".rcount").textContent = `${story.i + 1} / ${story.list.length}`;
     reel.querySelector(".rbar i").style.width = ((story.i + 1) / story.list.length * 100) + "%";
     reel.querySelector(".rprev").disabled = story.i === 0;
@@ -2589,7 +2622,7 @@
     reel.innerHTML = `<div class="rtop"><p class="rtitle">${esc(title)}</p><p class="rcount"></p><button class="btn rplay" type="button">${IC("play")}Putar otomatis</button><button class="btn rclose" type="button">${IC("x")}Tutup</button></div>
       <div class="rbar"><i></i></div>
       <div class="rstage" aria-live="polite"></div>
-      <div class="rnav"><button class="btn rprev" type="button">${IC("chevron-left")}Sebelumnya</button><button class="btn rnext" type="button">Berikutnya${IC("chevron-right")}</button></div>`;
+      <div class="rnav"><button class="btn rprev" type="button">${IC("chevron-left")}Sebelumnya</button><button class="btn dark rnext" type="button">Berikutnya${IC("chevron-right")}</button></div>`;
     sfx("open"); reel.hidden = false; document.body.classList.add("lock");
     showSlide();
     reel.querySelector(".rnext").focus();
