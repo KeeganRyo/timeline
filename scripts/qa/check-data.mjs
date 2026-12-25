@@ -236,6 +236,7 @@ for (const [k, v] of Object.entries(W.IMAGES || {})) {
   T.g.forEach((g, i) => { if (!Array.isArray(g) || !g[0] || !g[2]) err("inggris", `tools.en.js g[${i}] tidak lengkap`); });
   // pengantar koleksi dicari lewat judul koleksi; kalau judulnya diganti tanpa mengganti kuncinya, pengantarnya diam-diam hilang
   const cols = new Set(W.TIMELINE.collections.map(c => c.title));
+  for (const k of cols) if (!E.W.EXPLAIN.stories[k]) err("koleksi", `koleksi "${k}" belum punya pengantar di explain.js`);
   for (const [k, ps] of Object.entries(E.W.EXPLAIN.stories)) {
     if (!cols.has(k)) err("koleksi", `pengantar "${k}" di explain.js tidak punya koleksi dengan judul itu`);
     for (const p of ps) if (!T.s[p]) err("inggris", `tools.en.js: pengantar "${k}" belum diterjemahkan: ${p.slice(0, 50)}`);

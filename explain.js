@@ -286,6 +286,38 @@ stories: {
 "Legendary Investors": [
   "Banyak investor di sini saling terhubung. Buffett belajar langsung dari Benjamin Graham di Columbia, Druckenmiller dan Bessent pernah bekerja untuk Soros, dan Templeton memilih Mobius untuk pasar negara berkembang.",
   "Gayanya beda-beda: ada yang membeli bisnis di bawah nilainya, bertaruh pada kurs, atau membeli seluruh pasar. Cerita ini untuk dipahami, bukan ditiru: di krisis yang sama, banyak orang lain kehilangan uangnya."
+],
+"Business Dynasties": [
+  "Membangun kekayaan itu sulit, menjaganya juga. Bank Medici runtuh pada 1494, dan Fugger terpukul saat raja Spanyol berhenti membayar utang pada 1557. Salah satu sebabnya sama: terlalu banyak meminjamkan uang ke penguasa.",
+  "Ada juga yang bertahan. Di grup Tata dan Wallenberg, pemegang saham terbesar perusahaan induknya adalah yayasan yang didirikan keluarganya. Coba cari: apa yang membuat satu keluarga jatuh, dan yang lain bertahan?"
+],
+"Great Economists": [
+  "Ekonom sering berangkat dari pertanyaan sederhana. Kenapa sebuah negara bisa makmur? Itu pertanyaan Adam Smith. Kenapa banyak orang menganggur saat krisis? Itu Keynes. Kenapa kita begitu takut rugi? Itu Kahneman dan Tversky.",
+  "Sebagian gagasan itu dijalankan presiden, menteri, dan bank sentral, lalu terasa sampai ke rumah orang. Di Indonesia, Widjojo Nitisastro ikut merancang ekonomi Orde Baru. Perhatikan: siapa yang hidupnya membaik, dan siapa yang menanggung biayanya?"
+],
+"Economic Systems": [
+  "Tiap masyarakat harus menjawab pertanyaan yang sama: siapa memiliki apa, dan siapa yang menentukan harga? Uni Soviet menyerahkannya ke negara, Amerika lebih banyak ke pasar, dan Swedia memakai pasar sambil membantu pekerja yang kehilangan pekerjaan.",
+  "Kebanyakan negara sekarang memakai campuran. Indonesia juga: Pasal 33 memberi negara peran besar di bidang yang penting, dan usaha swasta tetap jalan. Coba bandingkan: apa yang berhasil, dan siapa yang tertinggal?"
+],
+"Taxes Through History": [
+  "Pajak membayar jalan dan sekolah, tapi juga perang. Kalau terasa tidak adil, orang melawan. Pada 1773, pemrotes di Boston membuang teh ke pelabuhan karena dipajaki tanpa punya wakil di parlemen Inggris.",
+  "Inggris memungut pajak penghasilan pada 1799 untuk membiayai perang, dan Raffles memperkenalkan pajak tanah di Jawa. Sekarang banyak negara menyepakati pajak minimum 15 persen untuk perusahaan multinasional besar. Indonesia menerapkannya mulai 2025."
+],
+"Indonesian Malls": [
+  "Sarinah, gagasan Sukarno, dibuka pada 1966, antara lain supaya harga barang tetap terjangkau. Setelah itu, mal besar kebanyakan dibangun pengembang swasta, sering satu kawasan dengan kantor, hotel, dan apartemen.",
+  "Perhatikan tahunnya. Krisis 1997 menunda beberapa proyek sampai bertahun-tahun, lalu banyak mal baru dibuka mulai pertengahan 2000-an. Coba tebak: siapa pemilik mal yang sering kamu datangi?"
+],
+"Schools of Thought": [
+  "Para ekonom sering tidak sepakat, dan itu wajar. Adam Smith percaya pada persaingan, Marx melihat pekerja diperas, Keynes ingin negara turun tangan saat krisis, dan Friedman menyalahkan uang yang terlalu banyak saat harga naik.",
+  "Kejadian nyata lalu menguji mereka. Great Depression mengangkat nama Keynes, inflasi 1970-an mengangkat Friedman, dan krisis 2008 membuat gagasan Keynes dipakai lagi. Tidak ada satu aliran yang selalu benar."
+],
+"Private Equity & Private Markets": [
+  "Private equity membeli perusahaan, sering dengan banyak utang, memperbaikinya, lalu menjualnya lagi. Utang itu biasanya ditanggung perusahaan yang dibeli, jadi kalau gagal, karyawannya ikut kena.",
+  "Dulu yang ramai dibicarakan adalah pembelian raksasa, seperti RJR Nabisco pada 1988 senilai 25 miliar dolar. Sekarang ada juga private credit, pinjaman dari luar bank, yang sudah melewati 2 triliun dolar. Karena tidak diperdagangkan di bursa, risikonya lebih sulit dilihat."
+],
+"Types of Investments": [
+  "Banyak jenis investasi lahir untuk memecahkan masalah. VOC butuh modal besar, jadi menjual saham ke publik. Venesia butuh uang untuk perang, jadi warga kaya diwajibkan meminjamkannya. Index fund lahir supaya orang biasa bisa memiliki banyak saham dengan biaya murah.",
+  "Tiap jenis punya risikonya sendiri. Bahkan dana pasar uang, yang terasa seaman tabungan, pernah ada yang nilainya turun pada 2008. Koleksi ini untuk dipahami, bukan saran untuk membeli."
 ]
 },
 
