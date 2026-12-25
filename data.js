@@ -3451,11 +3451,12 @@ window.TIMELINE = {
       who: ["Scott Bessent"],
       effects: [["Harga emas menembus 4.000 dolar", "Perang tarif menambah ketidakpastian; investor dan bank sentral lari ke emas."]],
       context: "Trump menganggap defisit dagang Amerika sebagai kerugian dan ingin memindahkan pabrik kembali ke Amerika. Tarif dihitung dari besarnya defisit dengan tiap negara, sehingga Indonesia yang surplus dagang dengan Amerika ikut terkena tinggi.",
-      date: "2025-04-02", sources: ["https://en.wikipedia.org/wiki/Liberation_Day_tariffs"],
+      date: "2025-04-02", sources: ["https://en.wikipedia.org/wiki/Liberation_Day_tariffs", "https://ekonomi.bisnis.com/read/20260221/9/1954594/tarif-trump-dinyatakan-ilegal-ri-akan-diskusi-lebih-lanjut-dengan-as"],
       facts: [
         "Presiden Donald Trump mengumumkan tarif impor untuk hampir semua negara; Indonesia awalnya dikenai 32 persen.",
         "Bursa dunia anjlok dua hari berturut-turut, IHSG sempat dihentikan perdagangannya saat dibuka setelah libur Lebaran.",
-        "Lewat negosiasi, tarif untuk Indonesia turun menjadi 19 persen pada Juli 2025."
+        "Lewat negosiasi, tarif untuk Indonesia turun menjadi 19 persen pada Juli 2025.",
+        "Februari 2026, Mahkamah Agung Amerika membatalkan tarif ini: presiden tidak berwenang memasangnya dengan undang-undang darurat. Pemerintah Amerika lalu memakai aturan lain."
       ]
     },
     {
@@ -5185,13 +5186,13 @@ window.TIMELINE = {
     },
     {
       title: "Mandatori biodiesel B30", checked: true, region: "indonesia", field: "ekonomi",
-      date: "2019-12-23", sources: ["https://en.tempo.co/read/1286895/jokowi-launches-30-biodiesel-program"],
+      date: "2019-12-23", sources: ["https://en.tempo.co/read/1286895/jokowi-launches-30-biodiesel-program", "https://www.cnbcindonesia.com/news/20260701080925-4-747027/resmi-mandatori-bbm-biodiesel-b50-berlaku-1-juli-2026-ini-aturannya"],
       who: ["Joko Widodo"],
       context: "Solar dicampur 30 persen bahan bakar dari minyak sawit. Tujuannya menghemat impor solar dan menyerap CPO yang ekspornya dihambat Eropa. Selisih harga biodiesel ditutup dana pungutan ekspor sawit yang dikelola BPDPKS.",
       facts: [
         "Diklaim menghemat devisa sekitar Rp63 triliun per tahun.",
         "Penerima terbesar insentif biodiesel adalah produsen sawit besar, termasuk Wilmar.",
-        "Dinaikkan menjadi B35 (2023), lalu B40 (2025)."
+        "Dinaikkan menjadi B35 (2023), B40 (2025), lalu B50 mulai 1 Juli 2026."
       ],
       effects: [
         ["Larangan ekspor minyak goreng dan CPO", "Sawit yang tersedot ke biodiesel ikut mengetatkan pasokan minyak goreng saat harga dunia melonjak."]

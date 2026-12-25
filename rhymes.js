@@ -229,7 +229,7 @@ window.RHYMES = {
         ["Perang dagang Amerika–Tiongkok", "Tarif 25 persen atas barang Tiongkok senilai 34 miliar dolar langsung dibalas; sebagian pabrik pindah ke Vietnam, Meksiko, dan Indonesia.",
           ["Tudingan pencurian teknologi dan surplus dagang Tiongkok", "25 persen atas barang senilai 34 miliar dolar, lalu diperluas", "Tiongkok langsung membalas", "Sebagian pabrik pindah ke negara ketiga"],
           "Sasarannya satu negara, sehingga negara ketiga seperti Vietnam bisa ikut untung.", "Amerika–Tiongkok 2018"],
-        ["Tarif 'Liberation Day' Trump", "Tarif untuk hampir semua negara; Indonesia awalnya dikenai 32 persen, lalu dinegosiasikan menjadi 19 persen.",
+        ["Tarif 'Liberation Day' Trump", "Tarif untuk hampir semua negara; Indonesia awalnya dikenai 32 persen, lalu dinegosiasikan menjadi 19 persen. Februari 2026, Mahkamah Agung Amerika membatalkannya.",
           ["Defisit dagang dianggap kerugian", "Hampir semua negara; Indonesia awalnya 32 persen", "Tiongkok membalas, banyak negara lain memilih bernegosiasi", "Tarif Indonesia turun ke 19 persen (Juli 2025)"],
           "Dipukul rata ke hampir semua negara, termasuk sekutu, dan besarnya dihitung dari defisit dagang tiap negara.", "Amerika 2025"]
       ],

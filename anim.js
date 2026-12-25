@@ -1198,9 +1198,9 @@
     ${I("circle-check", 196, 70, 20, { id: "ck", c: "cu" })}${T(120, 140, "4 tahun lebih cepat", { id: "l2", c: "tb" })}`,
     a: [...draw("ln", .06, .56), ...pop("ck", .56, .66), ...pop("l1", .6, .7), ...fadeIn("l2", .7, .8)] };
 
-  S.guncang = { d: 6, cap: "1998 belum ada penjaminan simpanan, nasabah berebut menarik uang. 2008 sudah ada LPS, jadi nasabah lebih tenang.", svg: () => `
+  S.guncang = { d: 6, cap: "1997 belum ada penjaminan simpanan, nasabah berebut menarik uang. 2008 sudah ada LPS, jadi nasabah lebih tenang.", svg: () => `
     <path class="lm dash" d="M160 14V136"/>
-    ${I("landmark", 18, 30, 40)}${[0, 1, 2].map(n => I("user", 66 + n * 26, 46, 22, { id: "r" + n })).join("")}${T(80, 104, "1998", { c: "tb" })}${T(80, 120, "tanpa jaminan: rush")}
+    ${I("landmark", 18, 30, 40)}${[0, 1, 2].map(n => I("user", 66 + n * 26, 46, 22, { id: "r" + n })).join("")}${T(80, 104, "1997", { c: "tb" })}${T(80, 120, "tanpa jaminan: rush")}
     ${I("landmark", 186, 30, 40)}${I("shield-check", 216, 22, 22, { id: "sh", c: "cu" })}${[0, 1].map(n => I("user", 248 + n * 26, 46, 22)).join("")}${T(240, 104, "2008", { c: "tb" })}${T(240, 120, "ada LPS: lebih tenang")}`,
     a: [...[0, 1, 2].flatMap(n => [K("r" + n, "transform", [[.06 + n * .06, "translateX(80px)"], [.24 + n * .06, "translateX(0px)"]]), ...fadeIn("r" + n, .06 + n * .06, .12 + n * .06)]), ...pop("sh", .5, .6)] };
 
@@ -1410,14 +1410,14 @@
     ${SW.map(([ic, l], n) => `<g data-a="s${n}">${I(ic, 200, 10 + n * 30, 22, { c: "ca" })}${T(228, 26 + n * 30, l, { a: "start" })}</g>`).join("")}`,
     a: SW.flatMap((_, n) => pop("s" + n, .2 + n * .14, .3 + n * .14)) };
 
-  S.biodiesel = { d: 6, cap: "Sejak 2020 solar wajib dicampur biodiesel sawit, dan porsinya terus naik: B30, B35, lalu B40. Tujuannya menghemat impor solar.", svg: () => `
+  S.biodiesel = { d: 6, cap: "Sejak 2020 solar wajib dicampur biodiesel sawit, dan porsinya terus naik: B30, B40, lalu B50. Tujuannya menghemat impor solar.", svg: () => `
     ${I("fuel", 24, 34, 44)}${T(46, 104, "Solar")}
     <rect x="110" y="40" width="180" height="34" rx="8" class="fc"/>
-    <g data-a="fl" style="transform-origin:left;transform:scaleX(.4)"><rect x="110" y="40" width="180" height="34" rx="8" class="fu"/></g>
+    <g data-a="fl" style="transform-origin:left;transform:scaleX(.5)"><rect x="110" y="40" width="180" height="34" rx="8" class="fu"/></g>
     ${T(200, 30, "porsi biodiesel sawit")}
-    ${T(200, 100, "B30 (2020)", { id: "b0", c: "tb", st: "opacity:0" })}${T(200, 100, "B35", { id: "b1", c: "tb", st: "opacity:0" })}${T(200, 100, "B40", { id: "b2", c: "tb" })}
+    ${T(200, 100, "B30 (2020)", { id: "b0", c: "tb", st: "opacity:0" })}${T(200, 100, "B40 (2025)", { id: "b1", c: "tb", st: "opacity:0" })}${T(200, 100, "B50 (2026)", { id: "b2", c: "tb" })}
     ${T(166, 124, "makin banyak sawit, makin sedikit impor solar")}`,
-    a: [K("fl", "transform", [[.06, "scaleX(0)"], [.2, "scaleX(.3)"], [.44, "scaleX(.3)"], [.52, "scaleX(.35)"], [.7, "scaleX(.35)"], [.78, "scaleX(.4)"]]), ...swap(["b0", "b1", "b2"], [.46, .74])] };
+    a: [K("fl", "transform", [[.06, "scaleX(0)"], [.2, "scaleX(.3)"], [.44, "scaleX(.3)"], [.52, "scaleX(.4)"], [.7, "scaleX(.4)"], [.78, "scaleX(.5)"]]), ...swap(["b0", "b1", "b2"], [.46, .74])] };
 
   const GD = [["Konsumsi rumah tangga", 150, "fa"], ["Investasi", 72, "fu"], ["Pemerintah", 26, "fm"], ["Ekspor − impor", 24, "fm"]];
   S.cigx = { d: 6, cap: "PDB dihitung dari belanja semua pihak. Di Indonesia, konsumsi rumah tangga lebih dari separuhnya, jadi daya beli sangat menentukan.", svg: () => { let x = 24; return `
