@@ -4,6 +4,7 @@
 //   - halaman melebar ke samping (scroll horizontal)
 //   - teks keluar dari kartunya
 //   - teks menempel ke tepi kartu (jarak < 8px), seperti label yang menabrak garis
+//   - ilustrasi bergerak yang teksnya sesak, bertumpuk, atau berat sebelah (lihat scenes.mjs)
 // Jalankan: `node scripts/qa/check-ui.mjs` (butuh paket playwright dan Chromium).
 import { createServer } from "node:http";
 import { readdirSync } from "node:fs";
@@ -11,6 +12,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { auditScenes } from "./scenes.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -435,6 +437,8 @@ for (const m of MODES) {
     await p.click("[data-tp=edit]"); await p.waitForTimeout(200); await idn("#tplan", "ubah rencana (en)"); await check("ubah rencana (en)");
   }
   await fresh("belajar");
+  // semua ilustrasi bergerak, dua bahasa: bingkai akhir dan di tengah gerakan
+  if (m.w < 1000) for (const x of await auditScenes(p, [.08, .16, .24, .32, .4, .48, .56, .64, .72, .8, .9, .98])) { const [k, jenis, teks, d] = x.split(" | "); if (jenis !== "ukur") add(`ilustrasi ${k.split("@")[0]}: ${jenis}, "${teks}" (${d})`, `ilustrasi ${k}`); }
   if (m.lang) await check("belajar (en)");
   if (m.lang === "en") { const l = await p.evaluate(() => (document.querySelector("#belajar").innerText.match(/[^\n]*\b(satu|pelajaran|yang|dari|bagian|topikmu|sampai|kamu)\b[^\n]*/i) || [""])[0]); if (l) add(`teks Indonesia di versi Inggris: "${l.slice(0, 90)}"`, "#belajar"); }
   // QA_LESSONS=all memainkan SEMUA pelajaran (lama), QA_LESSONS=u20l1,u12l1 hanya pelajaran itu; bawaan hanya beberapa contoh plus pelajaran yang punya kartu vs dan soal pasangkan.

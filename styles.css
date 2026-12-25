@@ -1345,8 +1345,8 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--acc-ink);box-shadow:0 
 .dhead .dday,.dhead .btn,.dhead .dsub{margin-bottom:10px}
 
 /* ---- kartu kaca */
-:root[data-theme] :is(.tcard,.fam,.qcard,.essay,.lcard,.pstep,.plate,.simple,.fx,.cform,.cbars li,.svl li,.svside,.kqcard,.le-stat,.le-box,.sc,.fabout,.col .cfaces,.map){background:var(--gl);border:0;box-shadow:inset 0 1px 0 var(--gl-edge),0 0 0 1px var(--gl-ring),var(--gl-sh)}
-:root[data-theme] :is(.tcard,.sc):hover{background:var(--hover)}
+:root[data-theme] :is(.tcard,.fam,.qcard,.essay,.lcard,.pstep,.plate,.simple,.fx,.cform,.cbars li,.svl li,.svside,.kqcard,.le-stat,.le-box,.fabout,.col .cfaces,.map){background:var(--gl);border:0;box-shadow:inset 0 1px 0 var(--gl-edge),0 0 0 1px var(--gl-ring),var(--gl-sh)}
+:root[data-theme] :is(.tcard):hover{background:var(--hover)}
 :root[data-theme] :is(.tab,.chip,.btn,.iact,.pchip,.pclose,.readout .more){background:var(--gl2);box-shadow:inset 0 1px 0 var(--gl-edge),0 0 0 1px var(--gl-ring)}
 :root[data-theme] :is(.tab,.chip,.btn,.iact,.pchip,.pclose,.readout .more):hover{background:var(--hover)}
 :root[data-theme] :is(.tab[aria-selected=true],.chip[aria-pressed=true],.fxtoggle .tab[aria-pressed=true],.cform .chip[aria-pressed=true]){background:var(--ink);color:var(--bg);box-shadow:none}
@@ -1382,14 +1382,6 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--acc-ink);box-shadow:0 
 .toast{background:color-mix(in srgb,var(--ink) 88%,transparent);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
 
 /* ---- beranda: pintasan */
-.scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
-.sc{display:flex;flex-direction:column;gap:3px;padding:16px 16px 18px;border-radius:20px;text-decoration:none;color:var(--ink);transition:background .2s,transform .2s}
-.sc:hover{transform:translateY(-2px)}
-.scic{display:grid;place-items:center;width:40px;height:40px;margin-bottom:12px;border-radius:13px;background:var(--grad);color:#1e1145}
-.scic .ic{width:20px;height:20px}
-.sc b{font:600 15px/1.25 var(--serif);letter-spacing:-.015em}
-.sc small{font-size:12.5px;line-height:1.4;color:var(--muted)}
-@media(prefers-reduced-motion:reduce){.sc:hover{transform:none}}
 
 /* ---- kaki: satu kartu kecil yang bisa dibuka */
 .foot{border-top:0;padding-block:8px 40px;font-size:14px;color:var(--muted)}
@@ -1758,13 +1750,13 @@ body{background:transparent}
 }
 
 /* ---- kartu kaca: isi tembus + kilau miring + garis tepi terang + sorot atas */
-:root[data-theme] :is(.tcard,.fam,.qcard,.essay,.lcard,.pstep,.plate,.simple,.fx,.cform,.svside,.kqcard,.le-stat,.le-box,.sc,.fabout,.fpanel,.map){
+:root[data-theme] :is(.tcard,.fam,.qcard,.essay,.lcard,.pstep,.plate,.simple,.fx,.cform,.svside,.kqcard,.le-stat,.le-box,.fabout,.fpanel,.map){
   background:var(--gl-sheen),var(--gl);
   box-shadow:inset 0 1px 0 var(--gl-edge),inset 0 0 0 2px var(--gl-line),var(--gl-sh)}
 :root[data-theme] :is(.cbars li,.svl li){background:var(--gl-sheen),var(--gl)}
-:root[data-theme] :is(.tcard,.sc):hover{background:var(--gl-sheen),var(--hover)}
+:root[data-theme] :is(.tcard):hover{background:var(--gl-sheen),var(--hover)}
 /* blur asli hanya untuk kartu yang jumlahnya sedikit per layar */
-:root[data-theme] :is(.tcard,.qcard,.essay,.lcard,.pstep,.plate,.fx,.cform,.svside,.le-stat,.le-box,.sc,.fabout,.fpanel){-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
+:root[data-theme] :is(.tcard,.qcard,.essay,.lcard,.pstep,.plate,.fx,.cform,.svside,.le-stat,.le-box,.fabout,.fpanel){-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
 /* daftar panjang: kaca palsu, sedikit lebih pekat supaya bentuk di belakang tidak tembus tajam */
 :root[data-theme] :is(.simple,.kqcard,.fam){background:var(--gl-sheen),var(--gl-solid)}
 
@@ -1806,7 +1798,6 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--seg-ink)}
 /* ikon judul bagian & pintasan */
 .sic{background:var(--gl-sheen),var(--gl2);box-shadow:inset 0 1px 0 var(--gl-edge),inset 0 0 0 2px var(--gl-line)}
 :root[data-theme=dark] .sic{background:var(--gl-sheen),var(--gl2)}
-.scic{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 18px -8px rgba(167,139,250,.6)}
 
 /* popup & lembar: kaca lebih pekat dengan blur kuat */
 :root[data-theme] :is(.gpop,.fxtip,.leaflet-popup-content-wrapper,.leaflet-popup-tip){background:var(--gl-sheen),var(--gl3)}

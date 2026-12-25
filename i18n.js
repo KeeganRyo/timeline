@@ -477,7 +477,7 @@
   ];
   const T = s => {
     const k = s.replace(/\s+/g, " ").trim();
-    if (!k || !/[A-Za-z]/.test(k)) return null;
+    if (!k || !/[A-Za-z]/.test(k) && !D[k]) return null;
     if (D[k]) return D[k] === k ? null : D[k];
     if (!/\d|·|:|\. |Fokus|Selamat|Today|inti|Lihat profil|^Profil |foto|Catatan untuk|sekitar|kini/.test(k)) return null;
     for (const [re, f] of P) { const m = k.match(re); if (m) { const r = f(...m); if (r !== k) return r; } }

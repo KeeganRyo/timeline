@@ -51,7 +51,7 @@
     ${T(64, 90, "Harga dipatok")}
     <rect x="128" y="22" width="78" height="100" rx="8" class="fc"/><path class="lm" d="M128 72H206"/>
     ${I("droplets", 136, 42, 24, { id: "d1", c: "ca", st: "opacity:0" })}${I("droplets", 170, 42, 24, { id: "d2", c: "ca", st: "opacity:0" })}${I("droplets", 136, 92, 24, { id: "d3", c: "ca", st: "opacity:0" })}${I("droplets", 170, 92, 24, { id: "d4", c: "ca", st: "opacity:0" })}
-    ${T(167, 76, "HABIS", { id: "hb", c: "tb td" })}${T(167, 146, "Rak toko")}
+    ${T(167, 52, "HABIS", { id: "hb", c: "tb td" })}${T(167, 146, "Rak toko")}
     ${I("user", 220, 70, 24, { id: "q1" })}${I("user", 244, 70, 24, { id: "q2" })}${I("user", 268, 70, 24, { id: "q3" })}${I("user", 292, 70, 24, { id: "q4" })}
     ${T(258, 146, "Antrean")}${ground(128)}`,
     a: [...pop("lk", .04, .14), ...fadeOut("d4", .26, .34), ...fadeOut("d3", .36, .44), ...fadeOut("d2", .46, .54), ...fadeOut("d1", .56, .64), ...pop("hb", .66, .76),
@@ -98,7 +98,7 @@
     ${BH.map((h, n) => `<g data-a="b${n}" style="transform-origin:bottom"><rect x="${34 + n * 33}" y="${126 - h}" width="22" height="${h}" rx="4" class="fa"/><rect x="${34 + n * 33}" y="114" width="22" height="12" class="fm"/></g>`).join("")}
     ${I("sprout", 263, 14, 22, { id: "sp", c: "cu" })}
     ${T(45, 144, "Awal")}${T(276, 144, "Puluhan tahun")}
-    <rect x="34" y="8" width="10" height="10" rx="2" class="fm"/>${T(50, 17, "pokok", { a: "start" })}<rect x="96" y="8" width="10" height="10" rx="2" class="fa"/>${T(112, 17, "bunga", { a: "start" })}`,
+    <rect x="34" y="8" width="10" height="10" rx="2" class="fm"/>${T(50, 17, "pokok", { a: "start" })}<rect x="116" y="8" width="10" height="10" rx="2" class="fa"/>${T(132, 17, "bunga", { a: "start" })}`,
     a: [...BH.flatMap((h, n) => [K("b" + n, "transform", [[.04 + n * .075, "scaleY(0)"], [.12 + n * .075, "scaleY(1)"]])]), ...pop("sp", .7, .8)] };
 
   S.r72 = { d: 6, cap: "Aturan 72: 72 dibagi persen bunga per tahun = kira-kira berapa tahun sampai uang jadi dua kali lipat.", svg: () => `
@@ -125,20 +125,20 @@
     <path class="lm thick" d="M26 104A52 52 0 0 1 130 104"/><path class="lbad thick" d="M108 64A52 52 0 0 1 130 104"/>
     <g data-a="nd" style="transform-box:view-box;transform-origin:78px 104px;transform:rotate(55deg)"><path class="ln" d="M78 104V60"/></g><circle cx="78" cy="104" r="6" class="dot"/>
     ${T(78, 138, "Suku bunga", { c: "tb" })}${T(26, 120, "rendah", { a: "start" })}${T(130, 120, "tinggi", { a: "end" })}
-    ${["Kredit", "Belanja", "Inflasi"].map((l, n) => `<g data-a="s${n}" style="transform-origin:bottom;transform:scaleY(.45)"><rect x="${170 + n * 46}" y="34" width="28" height="74" rx="5" class="fa"/></g>${T(184 + n * 46, 128, l)}`).join("")}
-    ${I("trending-down", 214, 6, 22, { id: "dn", c: "cd" })}${ground(108)}`,
+    ${["Kredit", "Belanja", "Inflasi"].map((l, n) => `<g data-a="s${n}" style="transform-origin:bottom;transform:scaleY(.45)"><rect x="${163 + n * 52}" y="34" width="28" height="74" rx="5" class="fa"/></g>${T(177 + n * 52, 128, l)}`).join("")}
+    ${I("trending-down", 218, 8, 22, { id: "dn", c: "cd" })}${ground(108)}`,
     a: [K("nd", "transform", [[.12, "rotate(-55deg)"], [.4, "rotate(55deg)"]]), ...[0, 1, 2].flatMap(n => [K("s" + n, "transform", [[.36 + n * .06, "scaleY(1)"], [.66 + n * .06, "scaleY(.45)"]])]), ...pop("dn", .74, .84)] };
 
   S.kaca = { d: 6, cap: "Uang muka 20%, sisanya utang. Harga rumah naik 10%: modalmu naik 50%. Turun 20%: modalmu habis.", svg: () => `
-    <rect x="58" y="48" width="56" height="78" class="fm"/><rect x="58" y="30" width="56" height="18" class="fa"/>
-    <g data-a="gn" style="transform-origin:bottom"><rect x="58" y="21" width="56" height="9" class="fu"/></g>
-    ${T(86, 14, "Harga +10%", { c: "tb" })}${T(86, 144, "Modal +50%", { id: "l1", c: "tu tb" })}
-    <rect x="206" y="48" width="56" height="78" class="fm"/>
-    <g data-a="ls" style="transform-origin:bottom;transform:scaleY(0)"><rect x="206" y="30" width="56" height="18" class="fa"/></g>
-    <rect x="206" y="30" width="56" height="18" class="ghost"/>
-    ${T(234, 14, "Harga −20%", { c: "tb" })}${T(234, 144, "Modal habis", { id: "l2", c: "td tb" })}
-    <rect x="138" y="62" width="10" height="10" rx="2" class="fa"/>${T(154, 71, "modalmu", { a: "start" })}
-    <rect x="138" y="84" width="10" height="10" rx="2" class="fm"/>${T(154, 93, "utang KPR", { a: "start" })}`,
+    <rect x="34" y="48" width="56" height="78" class="fm"/><rect x="34" y="30" width="56" height="18" class="fa"/>
+    <g data-a="gn" style="transform-origin:bottom"><rect x="34" y="21" width="56" height="9" class="fu"/></g>
+    ${T(62, 14, "Harga +10%", { c: "tb" })}${T(62, 144, "Modal +50%", { id: "l1", c: "tu tb" })}
+    <rect x="230" y="48" width="56" height="78" class="fm"/>
+    <g data-a="ls" style="transform-origin:bottom;transform:scaleY(0)"><rect x="230" y="30" width="56" height="18" class="fa"/></g>
+    <rect x="230" y="30" width="56" height="18" class="ghost"/>
+    ${T(258, 14, "Harga −20%", { c: "tb" })}${T(258, 144, "Modal habis", { id: "l2", c: "td tb" })}
+    <rect x="116" y="62" width="10" height="10" rx="2" class="fa"/>${T(132, 71, "modalmu", { a: "start" })}
+    <rect x="116" y="84" width="10" height="10" rx="2" class="fm"/>${T(132, 93, "utang KPR", { a: "start" })}`,
     a: [K("gn", "transform", [[.2, "scaleY(0)"], [.46, "scaleY(1)"]]), K("ls", "transform", [[.2, "scaleY(1)"], [.46, "scaleY(0)"]]), ...pop("l1", .52, .62), ...pop("l2", .58, .68)] };
 
   const BC = [[152, 96], [242, 34], [242, 50], [242, 98]]; // posisi akhir koin: brankas, KPR, KPR, usaha
@@ -161,7 +161,7 @@
 
   S.siklus = { d: 6, cap: "Optimisme, utang menumpuk, lalu krisis. Wujudnya berganti, iramanya berulang.", svg: () => `
     <path class="lm" d="M20 74H300"/>
-    <path data-a="wv" class="ln lacc thick" ${DR} d="M20 90C45 90 55 34 85 34S125 112 150 112 195 34 220 34 260 112 285 112 300 100 300 100"/>
+    <path data-a="wv" class="ln lacc thick" ${DR} d="M20 90C45 90 55 34 85 34S125 112 150 112 195 34 220 34 260 112 285 112C292 112 298 105 302 96"/>
     ${T(85, 22, "Boom", { id: "t1", c: "tu tb" })}${T(150, 134, "Krisis", { id: "t2", c: "td tb" })}${T(220, 22, "Boom", { id: "t3", c: "tu tb" })}${T(285, 134, "Krisis", { id: "t4", c: "td tb" })}`,
     a: [...draw("wv", .04, .86), ...pop("t1", .2, .28), ...pop("t2", .4, .48), ...pop("t3", .6, .68), ...pop("t4", .8, .88)] };
 
@@ -202,7 +202,7 @@
     ${I("store", 12, 62, 32)}${T(10, 132, "Negara asal", { a: "start" })}${I("store", 274, 62, 32)}${T(310, 132, "Negaramu", { a: "end" })}
     <g data-a="sh">${I("ship", 186, 66, 36, { c: "ca" })}</g>
     <g data-a="gt"><rect x="240" y="48" width="9" height="60" rx="3" class="fd"/></g>${T(245, 40, "Tarif", { id: "tl", c: "td tb" })}
-    <g data-a="pt"><rect x="166" y="20" width="76" height="26" rx="8" class="tagb"/>${T(204, 38, "lebih mahal", { c: "td tb" })}</g>`,
+    <g data-a="pt"><rect x="126" y="20" width="88" height="26" rx="8" class="tagb"/>${T(170, 38, "lebih mahal", { c: "td tb" })}</g>`,
     a: [K("sh", "transform", [[.06, "translateX(-140px)"], [.48, "translateX(0px)"]]), K("gt", "transform", [[.3, "translateY(-70px)"], [.42, "translateY(0px)"]], BOUNCE), ...fadeIn("gt", .3, .34), ...pop("tl", .4, .48), ...pop("pt", .56, .66)] };
 
   S.produktif = { d: 5, cap: "Jam kerjanya sama, alatnya berbeda: hasilnya berlipat. Itulah produktivitas.", svg: () => `
@@ -232,9 +232,9 @@
 
   const RP = [[108, "Langsung"], [176, ""], [236, ""], [290, "Belakangan"]];
   S.riak = { d: 5, cap: "Satu keputusan seperti batu di kolam: ada yang kena langsung, ada yang kena belakangan.", svg: () => `
-    ${[38, 100, 160, 220].map((r, n) => `<circle data-a="r${n}" cx="58" cy="78" r="${r}" class="ring"/>`).join("")}
+    <svg x="0" y="0" width="320" height="120" viewBox="0 0 320 120">${[38, 100, 160, 220].map((r, n) => `<circle data-a="r${n}" cx="58" cy="78" r="${r}" class="ring"/>`).join("")}</svg>
     <circle data-a="st" cx="58" cy="78" r="8" class="dot"/>
-    ${RP.map(([x, l], n) => I("user", x - 13, 62, 26, { id: "p" + n, c: "ca" }) + (l ? T(x, 112, l) : "")).join("")}`,
+    ${RP.map(([x, l], n) => I("user", x - 13, 62, 26, { id: "p" + n, c: "ca" }) + (l ? T(n === 3 ? 276 : x, 138, l) : "")).join("")}`,
     a: [K("st", "transform", [[0, "translateY(-70px)"], [.14, "translateY(0px)"]], "cubic-bezier(.5,0,1,1)"), ...[0, 1, 2, 3].flatMap(n => [K("r" + n, "transform", [[.14 + n * .1, "scale(0)"], [.4 + n * .12, "scale(1)"]]), K("r" + n, "opacity", [[.14 + n * .1, 1], [.4 + n * .12, .35]])]),
       ...RP.flatMap((_, n) => [K("p" + n, "opacity", [[.22 + n * .14, .2], [.3 + n * .14, 1]])])] };
 
@@ -257,8 +257,8 @@
   S.jerat = { d: 6, cap: "Bunga, denda, dan pinjaman baru menempel di utang lama: bolanya membesar sendiri.", svg: () => `
     <path class="lm thick" d="M8 40 300 128"/>
     <g data-a="ball"><circle cx="262" cy="94" r="24" class="fa"/>${T(262, 100, "Utang", { c: "tb dark" })}</g>
-    ${T(70, 40, "+ bunga", { id: "t1", c: "td tb" })}${T(140, 62, "+ denda", { id: "t2", c: "td tb" })}${T(196, 78, "+ pinjam lagi", { id: "t3", c: "td tb" })}`,
-    a: [K("ball", "transform", [[.04, "translate(-222px,-66px) scale(.3) rotate(-540deg)"], [.76, "translate(0px,0px) scale(1) rotate(0deg)"]], "cubic-bezier(.4,0,.6,1)"), ...pop("t1", .2, .28), ...pop("t2", .4, .48), ...pop("t3", .58, .66)] };
+    ${T(66, 36, "+ bunga", { id: "t1", c: "td tb" })}${T(130, 55, "+ denda", { id: "t2", c: "td tb" })}${T(232, 72, "+ pinjam lagi", { a: "end", id: "t3", c: "td tb" })}`,
+    a: [K("ball", "transform", [[.04, "translate(-222px,-66px) scale(.3) rotate(-540deg)"], [.76, "translate(0px,0px) scale(1) rotate(0deg)"]], "cubic-bezier(.4,0,.6,1)"), ...pop("t1", .3, .38), ...pop("t2", .46, .54), ...pop("t3", .62, .7)] };
 
   S.pajak = { d: 5, cap: "Setiap belanja, sebagian harga mengalir ke kas negara lewat pajak.", svg: () => `
     <rect x="22" y="10" width="100" height="132" rx="10" class="fc"/>
@@ -276,12 +276,55 @@
     a: [K("sl", "transform", [[.12, "translate(0px,0px)"], [.42, "translate(100px,8px)"]]), K("dv", "transform", [[.56, "translate(-120px,-40px)"], [.76, "translate(0px,0px)"]]), ...fadeIn("dv", .56, .6), ...pop("dl", .76, .84)] };
 
   S.obligasi = { d: 6, cap: "Obligasi: kamu meminjamkan uang, dibayar bunga (kupon) rutin, dan pokoknya kembali di akhir.", svg: () => `
-    ${I("user", 16, 46, 36)}${T(34, 104, "Kamu")}${I("landmark", 248, 40, 46)}${T(314, 104, "Negara / perusahaan", { a: "end" })}
-    <path class="lm dash" d="M64 62H236"/>
-    <g data-a="pk"><rect x="58" y="112" width="44" height="22" rx="6" class="fa"/>${T(80, 128, "Pokok", { c: "tb dark" })}</g>
-    ${[0, 1, 2].map(n => coin(120 + n * 20, 123, 7, { id: "k" + n })).join("")}${T(160, 146, "kupon", { id: "kl" })}`,
-    a: [K("pk", "transform", [[.04, "translate(0px,0px)"], [.2, "translate(176px,-60px)"], [.78, "translate(176px,-60px)"], [.94, "translate(0px,0px)"]]),
-      ...[0, 1, 2].flatMap(n => [K("k" + n, "transform", [[.3 + n * .14, `translate(${150 - n * 20}px,-60px)`], [.42 + n * .14, "translate(0px,0px)"]]), ...fadeIn("k" + n, .3 + n * .14, .34 + n * .14)]), ...pop("kl", .34, .42)] };
+    ${I("user", 16, 18, 38)}${T(35, 74, "Kamu")}${I("landmark", 246, 14, 44)}${T(314, 74, "Negara / perusahaan", { a: "end" })}
+    <path class="lm dash" d="M66 38H234"/>
+    <g data-a="pk"><rect x="20" y="96" width="82" height="28" rx="8" class="fa"/>${T(61, 114.5, "Pokok", { c: "tb dark" })}</g>
+    ${[0, 1, 2].map(n => coin(124 + n * 24, 104, 9, { id: "k" + n })).join("")}${T(148, 132, "kupon", { id: "kl" })}`,
+    a: [K("pk", "transform", [[.02, "translate(46px,-72px)"], [.18, "translate(128px,-72px)"], [.72, "translate(128px,-72px)"], [.92, "translate(0px,0px)"]]), K("pk", "opacity", [[.17, 1], [.22, 0], [.7, 0], [.74, 1]]),
+      ...[0, 1, 2].flatMap(n => [K("k" + n, "transform", [[.26 + n * .13, `translate(${98 - n * 24}px,-66px)`], [.32 + n * .13, "translate(0px,-66px)"], [.4 + n * .13, "translate(0px,0px)"]]), ...fadeIn("k" + n, .26 + n * .13, .29 + n * .13)]), ...pop("kl", .38, .46)] };
+
+  S.iou = { d: 6, cap: "Kamu meminjamkan uang, temanmu memberi catatan: aku utang kamu Rp50.000. Catatan itu namanya IOU.", svg: () => `
+    ${I("user", 16, 46, 40)}${T(36, 104, "Kamu")}${I("user", 264, 46, 40, { c: "ca" })}${T(284, 104, "Temanmu")}
+    <path class="lm dash" d="M70 38H210"/>${bill(218, 29, { id: "bl" })}
+    <g data-a="nt"><rect x="70" y="66" width="122" height="52" rx="8" class="tagb"/>${T(131, 87, "Aku utang kamu", { c: "tb" })}${T(131, 106, "Rp50.000")}</g>`,
+    a: [K("bl", "transform", [[.06, "translateX(-146px)"], [.34, "translateX(0px)"]]), ...fadeIn("bl", .04, .1), K("nt", "transform", [[.44, "translateX(58px)"], [.74, "translateX(0px)"]]), ...fadeIn("nt", .44, .52)] };
+
+  S.pecah = { d: 6, cap: "Negara butuh Rp1 triliun. Utangnya dibagi jadi 1 juta surat seharga Rp1 juta, jadi banyak orang bisa ikut meminjamkan.", svg: () => `
+    ${I("landmark", 38, 26, 44)}${T(60, 90, "Negara", { c: "tb" })}${T(60, 106, "butuh Rp1 triliun", { c: "td" })}${I("circle-check", 80, 18, 20, { id: "ok", c: "cu" })}
+    ${[...Array(8)].map((_, n) => { const x = 136 + (n % 4) * 45, y = 18 + (n >> 2) * 44; return `${I("user", x, y, 24)}${I("file-text", x + 24, y + 9, 15, { id: "n" + n, c: "ca" })}`; }).join("")}
+    ${T(223, 116, "1 juta surat utang", { c: "tb" })}${T(223, 132, "masing-masing Rp1 juta")}`,
+    a: [...[...Array(8)].flatMap((_, n) => { const x = 136 + (n % 4) * 45, y = 18 + (n >> 2) * 44; return [K("n" + n, "transform", [[.08 + n * .06, `translate(${92 - x - 24}px,${50 - y - 9}px)`], [.26 + n * .06, "translate(0px,0px)"]]), ...fadeIn("n" + n, .08 + n * .06, .13 + n * .06)]; }), ...pop("ok", .74, .84)] };
+
+  S.ikat = { d: 5, cap: "Bond artinya ikatan. Peminjam terikat pada janjinya untuk membayar.", svg: () => `
+    ${T(160, 26, "bond = ikatan", { c: "tb" })}
+    ${I("landmark", 30, 48, 48)}${T(54, 116, "Peminjam", { c: "tb" })}${I("file-text", 242, 48, 48, { c: "ca" })}${T(266, 116, "Janji membayar", { c: "tb" })}
+    <path data-a="l1" class="ln lacc" ${DR} d="M88 72H136"/><path data-a="l2" class="ln lacc" ${DR} d="M232 72H184"/>
+    ${I("link", 144, 56, 32, { id: "lk", c: "ca" })}`,
+    a: [...draw("l1", .1, .4), ...draw("l2", .1, .4), ...pop("lk", .4, .54)] };
+
+  S.tempo = { d: 7, cap: "Hari ini kamu meminjamkan Rp1 juta. Setiap tahun kamu menerima kupon, dan di tahun ke-3 pokoknya kembali.", svg: () => `
+    <path class="lm" d="M20 88H300"/>${[0, 1, 2, 3].map(n => `<circle cx="${50 + n * 74}" cy="88" r="4" class="dot"/>`).join("")}
+    ${T(50, 110, "Hari ini", { c: "tb" })}${[1, 2, 3].map(n => T(50 + n * 74, 110, "Tahun " + n, { c: "tb" })).join("")}
+    ${T(50, 128, "kamu pinjamkan")}${T(272, 128, "pokok kembali", { id: "pl", c: "tu tb" })}
+    <g data-a="p0"><rect x="10" y="44" width="80" height="26" rx="8" class="tagb"/>${T(50, 61.5, "Rp1 juta", { c: "tb" })}</g>
+    ${[1, 2, 3].map(n => coin(50 + n * 74, 62, 10, { id: "c" + n })).join("")}${[1, 2].map(n => T(50 + n * 74, 128, "kupon", { id: "t" + n })).join("")}
+    <g data-a="p1"><rect x="232" y="16" width="80" height="26" rx="8" class="fa"/>${T(272, 33.5, "Rp1 juta", { c: "tb dark" })}</g>`,
+    a: [...pop("p0", .04, .14), ...[1, 2].flatMap(n => [...pop("c" + n, .1 + n * .15, .2 + n * .15), ...fadeIn("t" + n, .14 + n * .15, .2 + n * .15)]), ...pop("c3", .55, .65), ...pop("p1", .68, .78), ...fadeIn("pl", .72, .8)] };
+
+  S.rapor = { d: 6, cap: "Peminjam dengan rapor bagus cukup membayar bunga kecil. Yang rapornya jelek harus menawarkan bunga besar, karena risiko gagal bayarnya lebih tinggi.", svg: () => `
+    ${I("building-2", 60, 16, 40)}${T(80, 76, "Rapor bagus", { c: "tb" })}${I("circle-check", 102, 10, 20, { id: "ok", c: "cu" })}
+    ${coin(80, 98, 9, { id: "a" })}${T(80, 128, "bunga kecil", { id: "la", c: "tu" })}
+    <path class="lm dash" d="M160 14V132"/>
+    ${I("building-2", 220, 16, 40)}${T(240, 76, "Rapor jelek", { c: "tb" })}${I("triangle-alert", 262, 10, 20, { id: "no", c: "cd" })}
+    ${[0, 1, 2].map(n => coin(216 + n * 24, 98, 9, { id: "b" + n })).join("")}${T(240, 128, "bunga besar", { id: "lb", c: "td tb" })}`,
+    a: [...pop("ok", .08, .16), ...pop("a", .2, .3), ...fadeIn("la", .28, .36), ...pop("no", .42, .5), ...[0, 1, 2].flatMap(n => pop("b" + n, .54 + n * .08, .62 + n * .08)), ...fadeIn("lb", .76, .84)] };
+  S.duluan = { d: 6, cap: "Perusahaan membayar pemegang obligasi lebih dulu. Pemegang saham mendapat sisanya, kalau ada.", svg: () => `
+    ${I("building-2", 22, 46, 48)}${T(46, 112, "Perusahaan", { c: "tb" })}
+    <path class="lm dash" d="M80 62 128 42M80 80 128 100"/>
+    ${I("user", 160, 24, 32, { c: "ca" })}${T(202, 38, "Pemegang obligasi", { a: "start", c: "tb" })}${T(202, 54, "dibayar dulu", { a: "start", id: "l1", c: "tu" })}
+    ${I("user", 160, 84, 32)}${T(202, 98, "Pemegang saham", { a: "start", c: "tb" })}${T(202, 114, "dapat sisanya", { a: "start", id: "l2" })}
+    ${coin(146, 40, 9, { id: "a" })}${coin(146, 102, 9, { id: "b" })}`,
+    a: [K("a", "transform", [[.08, "translate(-64px,26px)"], [.3, "translate(0px,0px)"]]), ...fadeIn("a", .08, .12), ...fadeIn("l1", .3, .38), K("b", "transform", [[.48, "translate(-64px,-26px)"], [.7, "translate(0px,0px)"]]), ...fadeIn("b", .48, .52), ...fadeIn("l2", .7, .78)] };
 
   const PYR = [[1, 8], [2, 36], [4, 64], [7, 92]];
   S.ponzi = { d: 6, cap: "Skema Ponzi: \"untung\" anggota lama dibayar dari uang anggota baru. Begitu anggota baru berhenti datang, semuanya runtuh.", svg: () => `
@@ -382,10 +425,10 @@
 
   S.penabung = { d: 5, cap: "Inflasi 5% setahun menggerus nilai uang: tabungan yang diam menyusut, beban utang yang nilainya tetap juga terasa lebih ringan.", svg: () => `
     ${T(160, 18, "Inflasi 5% setahun", { c: "tb" })}${I("trending-up", 146, 26, 28, { c: "cd" })}
-    ${T(71, 38, "Penabung", { c: "tb" })}<rect x="40" y="46" width="62" height="74" rx="5" class="ghost"/><g data-a="sv" style="transform-origin:bottom;transform:scaleY(.95)"><rect x="40" y="46" width="62" height="74" rx="5" class="fa"/></g>
-    ${T(71, 140, "daya beli ≈ Rp9,5 jt", { id: "l1", c: "td tb" })}
-    ${T(249, 38, "Peminjam", { c: "tb" })}<rect x="218" y="46" width="62" height="74" rx="5" class="ghost"/><g data-a="db" style="transform-origin:bottom;transform:scaleY(.95)"><rect x="218" y="46" width="62" height="74" rx="5" class="fm"/></g>
-    ${T(249, 140, "utang lebih ringan", { id: "l2", c: "tu tb" })}${T(71, 88, "Rp10 jt", { c: "tb dark" })}${T(249, 88, "utang Rp10 jt", { c: "tb" })}${ground(120)}`,
+    ${T(72, 38, "Penabung", { c: "tb" })}<rect x="26" y="46" width="92" height="74" rx="5" class="ghost"/><g data-a="sv" style="transform-origin:bottom;transform:scaleY(.95)"><rect x="26" y="46" width="92" height="74" rx="5" class="fa"/></g>
+    ${T(72, 140, "daya beli ≈ Rp9,5 jt", { id: "l1", c: "td tb" })}
+    ${T(248, 38, "Peminjam", { c: "tb" })}<rect x="202" y="46" width="92" height="74" rx="5" class="ghost"/><g data-a="db" style="transform-origin:bottom;transform:scaleY(.95)"><rect x="202" y="46" width="92" height="74" rx="5" class="fm"/></g>
+    ${T(248, 140, "utang lebih ringan", { id: "l2", c: "tu tb" })}${T(72, 88, "Rp10 jt", { c: "tb dark" })}${T(248, 88, "utang Rp10 jt", { c: "tb" })}${ground(120)}`,
     a: [K("sv", "transform", [[.2, "scaleY(1)"], [.55, "scaleY(.95)"]]), K("db", "transform", [[.2, "scaleY(1)"], [.55, "scaleY(.95)"]]), ...pop("l1", .58, .68), ...pop("l2", .64, .74)] };
 
   S.obat = { d: 6, cap: "Volcker menaikkan suku bunga sampai mendekati 20%. Inflasi patah, tapi Amerika harus melewati resesi. (Gambaran sederhana)", svg: () => `
@@ -399,7 +442,7 @@
 
   S.jamin = { d: 5, cap: "Simpanan dijamin (LPS di Indonesia, FDIC di Amerika). Nasabah tidak perlu berebut menarik uang.", svg: () => `
     ${I("landmark", 176, 34, 52)}${T(202, 106, "Bank", { c: "tb" })}${I("shield-check", 226, 22, 32, { id: "sh", c: "cu" })}
-    <g data-a="pl"><rect x="134" y="116" width="160" height="26" rx="13" class="fa"/>${T(214, 134, "dijamin s.d. Rp2 miliar", { c: "tb dark" })}</g>
+    <g data-a="pl"><rect x="119" y="117" width="190" height="26" rx="13" class="fa"/>${T(214, 134.5, "dijamin s.d. Rp2 miliar", { c: "tb dark" })}</g>
     ${[0, 1, 2, 3].map(n => I("user", 18 + n * 30, 60, 26, { id: "u" + n })).join("")}
     ${T(74, 110, "tidak perlu berebut", { id: "tl", c: "tu tb" })}${ground(90)}`,
     a: [...pop("sh", .12, .22), ...pop("pl", .24, .34), ...[0, 1, 2, 3].flatMap(n => [K("u" + n, "opacity", [[.4 + n * .05, 1], [.56 + n * .05, .35]]), K("u" + n, "transform", [[.4 + n * .05, "translateY(0px)"], [.5 + n * .05, "translateY(-6px)"], [.56 + n * .05, "translateY(0px)"]])]), ...pop("tl", .66, .76)] };
@@ -465,8 +508,8 @@
 
   S.luddite = { d: 6, cap: "Mesin tenun membuat kain jauh lebih murah, tapi penenun lama kehilangan pekerjaan dan upah.", svg: () => `
     <g data-a="wv" style="opacity:.35">${I("user", 14, 40, 36)}</g>${T(32, 98, "Penenun", { c: "tb" })}${T(32, 114, "upah turun", { id: "ut", c: "td tb" })}
-    ${I("factory", 110, 34, 50)}${T(135, 98, "Mesin tenun", { c: "tb" })}
-    ${[0, 1, 2, 3].map(n => I("package", 192 + n * 28, 50, 24, { id: "k" + n, c: "ca" })).join("")}${T(246, 98, "kain makin murah", { id: "km", c: "tu tb" })}${ground(84)}`,
+    ${I("factory", 93, 34, 50)}${T(118, 98, "Mesin tenun", { c: "tb" })}
+    ${[0, 1, 2, 3].map(n => I("package", 192 + n * 28, 50, 24, { id: "k" + n, c: "ca" })).join("")}${T(248, 98, "kain makin murah", { id: "km", c: "tu tb" })}${ground(84)}`,
     a: [...[0, 1, 2, 3].flatMap(n => [K("k" + n, "transform", [[.06 + n * .1, "translateX(-50px) scale(.4)"], [.16 + n * .1, "translateX(0px) scale(1)"]]), ...fadeIn("k" + n, .06 + n * .1, .1 + n * .1)]), K("wv", "opacity", [[.4, 1], [.56, .35]]), ...pop("ut", .56, .64), ...pop("km", .62, .7)] };
 
   S.ford = { d: 6, cap: "Ban berjalan memangkas waktu merakit mobil. Ford lalu menggandakan upah jadi $5 sehari, dan buruhnya sanggup membeli mobil buatan mereka sendiri.", svg: () => `
@@ -491,15 +534,15 @@
     ${T(22, 20, "Menanjak karena produktivitas", { a: "start", c: "tb" })}
     <path data-a="rd" class="lacc thick" ${DR} d="M20 128 60 110 74 120 112 98 152 82 164 96 204 72 244 56 256 68 300 34"/>
     ${[["shopping-cart", 74, 120], ["landmark", 164, 96], ["ship", 256, 68]].map(([ic, x, y], n) => `<g data-a="k${n}"><circle cx="${x}" cy="${y + 20}" r="12" class="fc"/>${I(ic, x - 8, y + 12, 16, { c: "cd" })}</g>`).join("")}
-    ${T(118, 140, "guncangan", { id: "gt", c: "td" })}`,
+    ${T(124, 143, "guncangan", { id: "gt", c: "td" })}`,
     a: [...draw("rd", .04, .74), ...pop("k0", .22, .3), ...pop("k1", .44, .52), ...pop("k2", .62, .7), ...fadeIn("gt", .3, .38)] };
 
   const MN = [["Thailand", 14, "Juli 1997"], ["Indonesia", 116, ""], ["Korea Sel.", 218, ""]];
   S.menular = { d: 6, cap: "Juli 1997 Thailand melepas patokan baht. Investor panik menarik uang dari negara tetangga yang terlihat mirip, dan krisis menjalar.", svg: () => `
     ${MN.map(([l, x, t], n) => `<rect x="${x}" y="44" width="88" height="56" rx="12" class="fc"/><rect data-a="r${n}" x="${x}" y="44" width="88" height="56" rx="12" class="rec"/>${T(x + 44, 77, l, { c: "tb" })}${t ? T(x + 44, 30, t, { c: "tb" }) : ""}
-      ${coin(x + 30, 90, 7, { id: "c" + n, st: "opacity:0" })}${coin(x + 58, 90, 7, { id: "d" + n, st: "opacity:0" })}${I("trending-down", x + 32, 110, 24, { id: "t" + n, c: "cd" })}`).join("")}
+      ${coin(x + 16, 88, 7, { id: "c" + n, st: "opacity:0" })}${coin(x + 72, 88, 7, { id: "d" + n, st: "opacity:0" })}${I("trending-down", x + 32, 110, 24, { id: "t" + n, c: "cd" })}`).join("")}
     <path class="lm dash" d="M104 72H114M206 72H216"/>`,
-    a: MN.flatMap((_, n) => [...fadeIn("r" + n, .1 + n * .24, .2 + n * .24), ...["c", "d"].flatMap((p, j) => [K(p + n, "transform", [[.1 + n * .24 + j * .04, "translateY(0px)"], [.26 + n * .24 + j * .04, "translateY(-70px)"]]), K(p + n, "opacity", [[.1 + n * .24 + j * .04, 0], [.13 + n * .24 + j * .04, 1], [.22 + n * .24 + j * .04, 1], [.26 + n * .24 + j * .04, 0]])]), ...pop("t" + n, .2 + n * .24, .28 + n * .24)]) };
+    a: MN.flatMap((_, n) => [...fadeIn("r" + n, .1 + n * .24, .2 + n * .24), ...["c", "d"].flatMap((p, j) => [K(p + n, "transform", [[.1 + n * .24 + j * .04, "translateY(0px)"], [.26 + n * .24 + j * .04, "translateY(30px)"]]), K(p + n, "opacity", [[.1 + n * .24 + j * .04, 0], [.13 + n * .24 + j * .04, 1], [.22 + n * .24 + j * .04, 1], [.26 + n * .24 + j * .04, 0]])]), ...pop("t" + n, .2 + n * .24, .28 + n * .24)]) };
 
   S.ltcm = { d: 6, cap: "LTCM memakai utang berlipat-lipat dari modalnya. Saat krisis Rusia 1998, guncangan kecil cukup untuk menghapus modal itu: rugi 4,6 miliar dolar.", svg: () => `
     <rect x="132" y="36" width="44" height="90" class="fm"/>
@@ -583,11 +626,11 @@
 
   S.jungkat = { d: 5, cap: "Bunga baru naik, obligasi lama dengan kupon lebih kecil jadi kurang menarik: harganya turun. Seperti jungkat-jungkit.", svg: () => `
     ${ground(128)}<path class="fc" d="M150 128 160 108 170 128Z"/>
-    <g data-a="bm" style="transform-box:view-box;transform-origin:160px 108px;transform:rotate(12deg)">
-      <path class="ln" d="M44 108H276"/><rect x="50" y="84" width="76" height="24" rx="8" class="fa"/>${T(88, 101, "Suku bunga", { c: "tb dark" })}
-      <rect x="194" y="84" width="76" height="24" rx="8" class="fc"/>${T(232, 101, "Harga obligasi", { c: "tb" })}
-    </g>${I("trending-up", 76, 22, 24, { id: "u", c: "cu" })}${I("trending-down", 222, 30, 24, { id: "d", c: "cd" })}`,
-    a: [K("bm", "transform", [[.14, "rotate(0deg)"], [.5, "rotate(12deg)"]]), ...pop("u", .5, .6), ...pop("d", .56, .66)] };
+    <g data-a="bm" style="transform-box:view-box;transform-origin:160px 108px;transform:rotate(9deg)">
+      <path class="ln" d="M38 108H282"/><rect x="42" y="84" width="100" height="24" rx="8" class="fa"/>${T(92, 101, "Suku bunga", { c: "tb dark" })}
+      <rect x="178" y="84" width="100" height="24" rx="8" class="fc"/>${T(228, 101, "Harga obligasi", { c: "tb" })}
+    </g>${I("trending-up", 84, 26, 24, { id: "u", c: "cu" })}${I("trending-down", 220, 46, 24, { id: "d", c: "cd" })}`,
+    a: [K("bm", "transform", [[.14, "rotate(0deg)"], [.5, "rotate(9deg)"]]), ...pop("u", .5, .6), ...pop("d", .56, .66)] };
 
   S.utangdolar = { d: 6, cap: "Utangnya tetap 1 juta dolar, pendapatannya rupiah. Saat dolar naik dari Rp2.400 ke sekitar Rp16.000, utang dalam rupiah membengkak hampir tujuh kali.", svg: () => `
     <rect x="14" y="20" width="98" height="30" rx="10" class="tagb"/>${T(63, 40, "Utang $1 juta", { c: "tb" })}
@@ -642,7 +685,7 @@
     ${T(264, 120, "Demand", { a: "start" })}${T(264, 32, "Supply", { a: "start" })}
     <path data-a="gd" class="lm dash" d="M40 73H160V124"/>
     <g data-a="pt"><circle cx="160" cy="73" r="7" class="ring"/><circle cx="160" cy="73" r="3" class="dot"/></g>
-    ${T(160, 56, "titik temu", { id: "lb", c: "tb" })}`,
+    ${T(160, 46, "titik temu", { id: "lb", c: "tb" })}`,
     a: [...draw("dd", .05, .45), ...draw("ss", .05, .45), ...fadeIn("gd", .5, .6), ...pop("pt", .52, .62), ...pop("lb", .6, .7)] };
 
   S.koinmenipis = { d: 6, cap: "Tahun 301: logam koin dikurangi, harga dipatok. Pedagang menyembunyikan barang dan pasar gelap tumbuh.", svg: () => `
@@ -700,10 +743,10 @@
   S.sunk = { d: 5, cap: "Uang tiket sudah hilang apa pun pilihanmu. Yang masih bisa diputuskan: dua jam ke depan dipakai untuk apa.", svg: () => `
     <g data-a="tk" style="opacity:.45"><rect x="20" y="40" width="80" height="40" rx="6" class="tagb"/>${T(60, 58, "Tiket", { c: "tb" })}${T(60, 72, "bioskop")}</g>
     ${I("circle-x", 88, 28, 22, { id: "cx", c: "cd" })}${T(60, 108, "Sudah keluar,")}${T(60, 122, "tak bisa kembali")}
-    ${I("hourglass", 142, 40, 32)}${T(158, 108, "2 jam")}${T(158, 122, "ke depan")}
-    ${I("frown", 204, 30, 22)}${T(232, 46, "nonton terus", { a: "start" })}
-    ${I("smile", 204, 74, 22, { c: "cu" })}${T(232, 90, "pakai untuk", { a: "start" })}${T(232, 104, "hal lain", { a: "start" })}
-    <rect data-a="rg" x="198" y="68" width="106" height="44" rx="10" class="ring"/>`,
+    ${I("hourglass", 130, 40, 32)}${T(146, 108, "2 jam")}${T(146, 122, "ke depan")}
+    ${I("frown", 198, 30, 22)}${T(226, 46, "nonton terus", { a: "start" })}
+    ${I("smile", 198, 74, 22, { c: "cu" })}${T(226, 90, "pakai untuk", { a: "start" })}${T(226, 104, "hal lain", { a: "start" })}
+    <rect data-a="rg" x="190" y="66" width="122" height="46" rx="10" class="ring"/>`,
     a: [K("tk", "opacity", [[.14, 1], [.32, .45]]), ...pop("cx", .26, .36), ...pop("rg", .62, .74)] };
 
   S.biaya = { d: 6, cap: "Biaya tetap dibayar berapa pun yang terjual. Biaya variabel ikut naik setiap kali produksi bertambah.", svg: () => `
@@ -946,18 +989,18 @@
   S.pasaruang = { d: 6, cap: "1971: reksa dana pasar uang pertama mengumpulkan uang kecil banyak orang, supaya ikut menikmati bunga money market.", svg: () => `
     ${T(160, 16, "1971", { c: "tb" })}
     ${[0, 1, 2].map(n => I("user", 18, 26 + n * 34, 24)).join("")}${T(30, 140, "orang biasa")}
-    <path class="lm dash" d="M46 38 118 62M46 72H118M46 106 118 82"/>
-    <rect x="120" y="48" width="92" height="48" rx="12" class="fa"/>${T(166, 68, "Reksa dana", { c: "tb dark" })}${T(166, 84, "pasar uang", { c: "dark" })}
+    <path class="lm dash" d="M46 38 110 62M46 72H110M46 106 110 82"/>
+    <rect x="113" y="48" width="106" height="48" rx="12" class="fa"/>${T(166, 68, "Reksa dana", { c: "tb dark" })}${T(166, 84, "pasar uang", { c: "dark" })}
     ${T(166, 118, "1 unit dijaga $1", { c: "tb" })}
-    <path class="lm dash" d="M214 72H250"/>${I("landmark", 254, 46, 40)}${T(274, 104, "bunga")}${T(274, 118, "money market")}
-    ${[0, 1, 2].map(n => coin(108, 62 + (n - 1) * 0, 6, { id: "c" + n })).join("")}${I("percent", 280, 26, 18, { id: "pc", c: "cu" })}`,
-    a: [...[0, 1, 2].flatMap(n => [K("c" + n, "transform", [[.06 + n * .1, `translate(-66px,${-24 + n * 34 - 0}px)`], [.2 + n * .1, "translate(0px,0px)"], [.24 + n * .1, "translate(0px,0px)"]]), K("c" + n, "opacity", [[.04 + n * .1, 0], [.08 + n * .1, 1], [.22 + n * .1, 1], [.26 + n * .1, 0]])]), ...pop("pc", .6, .7)] };
+    <path class="lm dash" d="M221 72H250"/>${I("landmark", 254, 46, 40)}${T(274, 104, "bunga")}${T(274, 118, "money market")}
+    ${[0, 1, 2].map(n => coin(101, 62 + (n - 1) * 0, 6, { id: "c" + n })).join("")}${I("percent", 280, 26, 18, { id: "pc", c: "cu" })}`,
+    a: [...[0, 1, 2].flatMap(n => [K("c" + n, "transform", [[.06 + n * .1, `translate(-59px,${-24 + n * 34 - 0}px)`], [.2 + n * .1, "translate(0px,0px)"], [.24 + n * .1, "translate(0px,0px)"]]), K("c" + n, "opacity", [[.04 + n * .1, 0], [.08 + n * .1, 1], [.22 + n * .1, 1], [.26 + n * .1, 0]])]), ...pop("pc", .6, .7)] };
 
   S.jangkar = { d: 5, cap: "Anchoring: terpaku pada harga beli. Rp3.000 terasa murah kalau kamu dulu membeli Rp5.000, padahal pasar tidak peduli harga belimu.", svg: () => `
     <path class="lbad dash" style="stroke-width:2" d="M44 34H292"/>${I("map-pin", 22, 22, 22, { c: "cd" })}${T(48, 26, "harga belimu Rp5.000", { a: "start", c: "td" })}
     <path data-a="ln" class="ln lacc" ${DR} d="M44 34 80 52 120 44 160 78 200 70 250 96 290 102"/><circle data-a="dt" cx="290" cy="102" r="5" class="dot"/>
     ${T(290, 124, "kini Rp3.000", { a: "end", c: "tb", id: "p" })}${T(290, 140, "murah? belum tentu", { a: "end", id: "q" })}
-    ${I("circle-help", 150, 116, 22, { id: "h", c: "ca" })}`,
+    ${I("circle-help", 138, 125, 20, { id: "h", c: "ca" })}`,
     a: [...draw("ln", .06, .56), ...pop("dt", .56, .62), ...pop("p", .6, .68), ...fadeIn("q", .66, .74), ...pop("h", .72, .82)] };
 
   S.pede = { d: 5, cap: "Kebanyakan investor merasa lebih jago dari rata-rata, padahal paling banyak separuh yang bisa di atas rata-rata.", svg: () => `
@@ -986,7 +1029,7 @@
     <rect x="56" y="12" width="208" height="126" rx="10" class="fc"/>${T(160, 34, "Sebelum membeli", { c: "tb" })}
     ${CK.map((l, n) => `<rect x="74" y="${50 + n * 28}" width="16" height="16" rx="4" class="fc"/><path data-a="k${n}" class="lacc" ${DR} d="M77 ${58 + n * 28}l4 4 7-8"/>${T(100, 63 + n * 28, `${n + 1}. ${l}`, { a: "start", c: "tb" })}`).join("")}
     <g data-a="pn">${I("pencil-line", 270, 100, 24, { c: "ca" })}</g>`,
-    a: [...CK.flatMap((_, n) => draw("k" + n, .12 + n * .2, .22 + n * .2)), K("pn", "transform", [[.06, "translate(-100px,-60px)"], [.22, "translate(-100px,-60px)"], [.3, "translate(-100px,-32px)"], [.42, "translate(-100px,-32px)"], [.5, "translate(-100px,-4px)"], [.66, "translate(-100px,-4px)"], [.8, "translate(0px,0px)"]])] };
+    a: [...CK.flatMap((_, n) => draw("k" + n, .12 + n * .2, .22 + n * .2)), K("pn", "transform", [[.06, "translateY(-56px)"], [.22, "translateY(-56px)"], [.3, "translateY(-28px)"], [.42, "translateY(-28px)"], [.5, "translateY(0px)"]])] };
 
   S.neraca = { d: 6, cap: "Neraca selalu seimbang: aset (apa yang dimiliki) = liabilitas (utang) + ekuitas (modal pemilik).", svg: () => `
     ${T(160, 18, "Aset = Liabilitas + Ekuitas", { c: "tb" })}
@@ -1014,7 +1057,7 @@
     a: [...Array.from({ length: 15 }, (_, n) => pop("e" + n, .06 + n * .035, .1 + n * .035)).flat(), ...pop("pe", .66, .76), ...fadeIn("s", .74, .82)] };
 
   S.hedge = { d: 6, cap: "Hedged fund: membeli saham yang dianggap bagus dan short selling yang dianggap jelek. Saat pasar jatuh, rugi satu sisi tertutup untung sisi lain.", svg: () => `
-    ${T(160, 16, "Saat pasar jatuh", { c: "tb" })}${I("trending-down", 214, 2, 18, { c: "cd" })}
+    ${T(150, 16, "Saat pasar jatuh", { c: "tb" })}${I("trending-down", 222, 3, 18, { c: "cd" })}
     <path class="lm" d="M24 76H296"/>
     <g data-a="a" style="transform-origin:top"><rect x="40" y="76" width="44" height="36" rx="4" class="fd"/></g>${T(62, 132, "Beli: rugi", { c: "tb" })}
     <g data-a="b" style="transform-origin:bottom"><rect x="138" y="44" width="44" height="32" rx="4" class="fu"/></g>${T(160, 132, "Short: untung", { c: "tb" })}
@@ -1078,9 +1121,9 @@
     ${I("users", 18, 50, 34)}${T(35, 104, "Penawar lain")}
     ${I("building-2", 136, 48, 48)}${T(160, 116, "RJR Nabisco", { c: "tb" })}${T(160, 130, "rokok dan biskuit")}
     ${I("briefcase", 268, 50, 34, { c: "ca" })}${T(285, 104, "KKR", { c: "tb" })}${I("crown", 274, 26, 22, { id: "cr", c: "ca" })}
-    <rect x="108" y="10" width="104" height="28" rx="10" class="tagb"/>
+    <rect x="98" y="10" width="124" height="28" rx="10" class="tagb"/>
     ${T(160, 29, "tawaran", { id: "t0", c: "tb", st: "opacity:0" })}${T(160, 29, "tawaran naik", { id: "t1", c: "tb", st: "opacity:0" })}${T(160, 29, "25 miliar dolar", { id: "t2", c: "tb" })}
-    ${I("gavel", 216, 6, 22, { id: "gv" })}`,
+    ${I("gavel", 228, 8, 22, { id: "gv" })}`,
     a: [...swap(["t0", "t1", "t2"], [.28, .56]), ...pop("gv", .58, .66), ...pop("cr", .66, .76)] };
 
   const PM = [["piggy-bank", "Dana pensiun"], ["shield-check", "Asuransi"], ["landmark", "Sovereign wealth fund"]];
@@ -1170,17 +1213,17 @@
     ${I("landmark", 34, 26, 40)}${T(54, 84, "APBN", { c: "tb" })}${T(54, 98, "subsidi energi")}${T(54, 112, "Rp500 triliun+", { c: "td tb" })}
     <path class="lm dash" d="M80 46H200"/>${[0, 1, 2].map(n => coin(190, 46, 7, { id: "c" + n })).join("")}
     ${I("fuel", 210, 24, 40)}${T(230, 84, "Pertalite 2022", { c: "tb" })}
-    <rect x="186" y="94" width="96" height="26" rx="8" class="tagb"/>${T(234, 112, "Rp7.650/liter", { id: "p0", c: "tb", st: "opacity:0" })}${T(234, 112, "Rp10.000/liter", { id: "p1", c: "tb td" })}
-    ${I("trending-up", 286, 94, 20, { id: "up", c: "cd" })}`,
+    <rect x="175" y="94" width="110" height="26" rx="8" class="tagb"/>${T(230, 112, "Rp7.650/liter", { id: "p0", c: "tb", st: "opacity:0" })}${T(230, 112, "Rp10.000/liter", { id: "p1", c: "tb td" })}
+    ${I("trending-up", 291, 97, 20, { id: "up", c: "cd" })}`,
     a: [...[0, 1, 2].flatMap(n => [K("c" + n, "transform", [[.06 + n * .1, "translateX(-110px)"], [.24 + n * .1, "translateX(0px)"]]), K("c" + n, "opacity", [[.04 + n * .1, 0], [.08 + n * .1, 1], [.24 + n * .1, 1], [.28 + n * .1, n === 2 ? 1 : 0]])]), ...swap(["p0", "p1"], [.62]), ...pop("up", .66, .76)] };
 
   S.talangan = { d: 6, cap: "Saat utang tak bisa dibayar, negara yang menanggung, dan ujungnya dibayar dari pajak, seperti utang Pertamina 1975 dan obligasi rekap 1999.", svg: () => `
     ${I("receipt", 146, 6, 28)}${T(160, 48, "Pajak", { c: "tb" })}
-    <path class="lm dash" d="M146 40 78 78M174 40 242 78"/>
+    <path class="lm dash" d="M136 46 86 76M184 46 234 76"/>
     ${I("fuel", 54, 80, 30)}${T(70, 126, "Pertamina 1975", { c: "tb" })}${T(70, 140, "±10,5 miliar dolar")}
     ${I("landmark", 226, 80, 30)}${T(242, 126, "Obligasi rekap 1999", { c: "tb" })}${T(242, 140, "±Rp430 triliun")}
     ${coin(84, 74, 7, { id: "a" })}${coin(236, 74, 7, { id: "b" })}`,
-    a: [K("a", "transform", [[.1, "translate(68px,-34px)"], [.34, "translate(0px,0px)"]]), ...fadeIn("a", .1, .16), K("b", "transform", [[.4, "translate(-68px,-34px)"], [.64, "translate(0px,0px)"]]), ...fadeIn("b", .4, .46)] };
+    a: [K("a", "transform", [[.1, "translate(52px,-30px)"], [.34, "translate(0px,0px)"]]), ...fadeIn("a", .1, .16), K("b", "transform", [[.4, "translate(-52px,-30px)"], [.64, "translate(0px,0px)"]]), ...fadeIn("b", .4, .46)] };
 
   S.bonanza = { d: 6, cap: "Embargo minyak 1973 membuat harga minyak naik sekitar empat kali lipat. Indonesia, saat itu pengekspor minyak, mendadak kaya.", svg: () => `
     ${I("fuel", 28, 28, 36)}${T(46, 84, "Harga minyak", { c: "tb" })}
@@ -1205,6 +1248,19 @@
     ${T(37, 92, "biaya", { id: "l0" })}${T(37, 104, "jabatan", { id: "l0b" })}${T(106, 92, "lajang: Rp54 juta", { id: "l1" })}${T(106, 106, "bebas pajak", { id: "l1b" })}${T(229, 92, "baru dikenai tarif", { id: "l2" })}`,
     a: [...fadeIn("s0", .08, .18), ...fadeIn("l0", .12, .2), ...fadeIn("l0b", .12, .2), ...fadeIn("s1", .26, .38), ...fadeIn("t1", .3, .4), ...fadeIn("l1", .32, .42), ...fadeIn("l1b", .36, .46), ...fadeIn("s2", .52, .64), ...fadeIn("t2", .56, .66), ...fadeIn("l2", .6, .7)] };
 
+  S.omzet = { d: 5, cap: "Pajak usaha kecil dihitung dari omzet: 0,5% dari semua penjualan. Tiap Rp1 juta penjualan, pajaknya Rp5.000.", svg: () => `
+    ${I("store", 24, 38, 40)}${T(44, 98, "Warung", { c: "tb" })}
+    <rect x="88" y="36" width="116" height="44" rx="10" class="fc"/>${T(146, 54, "Penjualan")}${T(146, 71, "Rp1 juta", { c: "tb" })}${T(146, 98, "× 0,5%", { id: "x" })}
+    <path class="lm dash" d="M212 58H246"/>${coin(229, 58, 8, { id: "k" })}
+    ${I("landmark", 254, 38, 40)}${T(274, 98, "Negara", { c: "tb" })}${T(274, 114, "+ Rp5.000", { id: "r", c: "tu" })}`,
+    a: [...pop("x", .2, .3), K("k", "transform", [[.4, "translateX(-14px)"], [.66, "translateX(0px)"]]), ...fadeIn("k", .4, .46), ...pop("r", .68, .78)] };
+  S.emas = { d: 6, cap: "Sejak 1944 mata uang dunia dipatok ke dolar, dan dolar dipatok ke emas. Tahun 1971 ikatan dolar ke emas diputus, lalu kurs mengambang.", svg: () => `
+    ${I("banknote", 28, 36, 40)}${T(48, 98, "Mata uang", { c: "tb" })}${T(48, 114, "negara lain")}
+    ${I("circle-dollar-sign", 140, 36, 40)}${T(160, 98, "Dolar", { c: "tb" })}
+    ${I("coins", 252, 36, 40)}${T(272, 98, "Emas", { c: "tb" })}${T(272, 114, "35 dolar per ons")}
+    <path data-a="p1" class="lacc" ${DR} d="M80 56H128"/><path class="lm dash" d="M192 56H240"/><path data-a="p2" class="lacc" ${DR} style="opacity:0" d="M192 56H240"/>
+    ${I("circle-x", 204, 44, 24, { id: "x", c: "cd" })}${T(216, 26, "diputus 1971", { id: "l", c: "td tb" })}`,
+    a: [...draw("p2", .08, .2), K("p2", "opacity", [[.07, 0], [.08, 1], [.56, 1], [.64, 0]]), ...draw("p1", .24, .38), ...pop("x", .58, .68), ...fadeIn("l", .64, .72)] };
   S.umkm500 = { d: 6, cap: "Omzet Rp800 juta setahun: Rp500 juta pertama bebas. Hanya Rp300 juta di atasnya yang kena 0,5%, yaitu Rp1,5 juta.", svg: () => `
     ${T(24, 22, "Omzet Rp800 juta setahun", { a: "start", c: "tb" })}
     <rect x="24" y="36" width="272" height="36" rx="6" class="fc"/>
@@ -1236,14 +1292,14 @@
     ${I("landmark", 60, 82, 36)}${T(78, 136, "APBN: pusat", { c: "tb" })}${I("map", 224, 82, 36)}${T(242, 136, "APBD: daerah", { c: "tb" })}
     ${coin(78, 72, 7, { id: "a" })}${coin(242, 72, 7, { id: "b" })}
     <path class="lm dash" d="M160 14V136"/>`,
-    a: [K("a", "transform", [[.1, "translateY(-30px)"], [.34, "translateY(0px)"]]), ...fadeIn("a", .1, .16), K("b", "transform", [[.4, "translateY(-30px)"], [.64, "translateY(0px)"]]), ...fadeIn("b", .4, .46)] };
+    a: [K("a", "transform", [[.1, "translateY(-10px)"], [.34, "translateY(0px)"]]), ...fadeIn("a", .1, .16), K("b", "transform", [[.4, "translateY(-10px)"], [.64, "translateY(0px)"]]), ...fadeIn("b", .4, .46)] };
 
   S.hindar = { d: 6, cap: "Tax avoidance memanfaatkan celah aturan: legal, tapi sering dianggap tidak etis. Tax evasion menyembunyikan penghasilan: tindak pidana.", svg: () => `
     <path class="lm dash" d="M160 14V136"/>
     <rect x="70" y="30" width="10" height="54" rx="3" class="fm"/><path data-a="pa" class="ln lacc" ${DR} d="M24 80C40 80 50 18 75 18S110 80 130 80"/>
     ${T(76, 104, "Tax avoidance", { c: "tb" })}${T(76, 118, "lewat celah aturan")}${T(76, 132, "legal, tapi tak etis", { id: "l1" })}
     ${I("eye-off", 196, 28, 30)}${coin(246, 50, 9)}${I("gavel", 258, 14, 26, { id: "gv", c: "cd" })}
-    ${T(240, 104, "Tax evasion", { c: "tb" })}${T(240, 118, "menyembunyikan penghasilan")}${T(240, 132, "tindak pidana", { id: "l2", c: "td tb" })}`,
+    ${T(240, 104, "Tax evasion", { c: "tb" })}${T(240, 118, "menutupi penghasilan")}${T(240, 132, "tindak pidana", { id: "l2", c: "td tb" })}`,
     a: [...draw("pa", .06, .4), ...fadeIn("l1", .4, .48), ...pop("gv", .58, .68), ...pop("l2", .66, .76)] };
 
   S.pindahlaba = { d: 6, cap: "Anak usaha di negara bertarif tinggi membayar mahal ke anak usaha di negara bertarif rendah. Labanya seolah pindah ke sana.", svg: () => `
@@ -1263,10 +1319,10 @@
     ${I("trending-down", 284, 30, 22, { id: "dn", c: "cd" })}${ground(124)}`,
     a: [...BL.map((_, n) => K("b" + n, "transform", [[.08 + n * .1, "scaleY(1)"], [.24 + n * .1, "scaleY(.4)"]])), ...pop("dn", .7, .8)] };
 
-  const EM = [["history", "Tradisional", "adat"], ["building-2", "Komando", "negara"], ["store", "Pasar", "harga"], ["combine", "Campuran", "pasar + negara"]];
+  const EM = [["history", "Tradisional", "adat"], ["building-2", "Komando", "negara"], ["store", "Pasar", "harga"], ["combine", "Campuran", "pasar", "+ negara"]];
   S.empat = { d: 6, cap: "Siapa yang memutuskan apa yang dibuat? Adat, negara, harga di pasar, atau gabungan pasar dan negara.", svg: () => `
     ${T(160, 18, "Siapa yang memutuskan?", { c: "tb" })}
-    ${EM.map(([ic, a, b], n) => `<g data-a="e${n}"><rect x="${14 + n * 74}" y="32" width="68" height="104" rx="10" class="fc"/>${I(ic, 34 + n * 74, 44, 28, { c: n === 3 ? "ca" : "" })}${T(48 + n * 74, 100, a, { c: "tb" })}${T(48 + n * 74, 116, b)}</g>`).join("")}`,
+    ${EM.map(([ic, a, b, b2], n) => `<g data-a="e${n}"><rect x="${8 + n * 77}" y="32" width="73" height="104" rx="10" class="fc"/>${I(ic, 30.5 + n * 77, 44, 28, { c: n === 3 ? "ca" : "" })}${T(44.5 + n * 77, 97, a, { c: "tb", st: "font-size:11.5px" })}${T(44.5 + n * 77, 113, b)}${b2 ? T(44.5 + n * 77, 126, b2) : ""}</g>`).join("")}`,
     a: EM.flatMap((_, n) => pop("e" + n, .08 + n * .16, .2 + n * .16)) };
 
   S.informasi = { d: 6, cap: "Perencana pusat harus tahu kebutuhan semua orang, hampir mustahil. Di pasar, harga yang naik memberi tahu produsen bahwa barang kurang.", svg: () => `
@@ -1284,7 +1340,7 @@
     <path class="lm dash" d="M160 14V136"/>
     ${I("vote", 26, 30, 36)}<path class="lm dash" d="M68 48H94"/>${I("hospital", 100, 30, 36, { id: "hs", c: "ca" })}
     ${T(80, 96, "Inggris 1945", { c: "tb" })}${T(80, 112, "menang pemilu,")}${T(80, 126, "layanan kesehatan NHS")}
-    ${I("store", 176, 30, 36)}${T(194, 80, "pasar bebas")}${I("shield-check", 252, 30, 36, { id: "sh", c: "ca" })}${T(270, 80, "jaminan sosial")}
+    ${I("store", 179, 30, 36)}${T(197, 80, "pasar bebas")}${I("shield-check", 256, 30, 36, { id: "sh", c: "ca" })}${T(276, 80, "jaminan sosial")}
     ${T(240, 112, "Swedia dan Nordik", { c: "tb" })}${T(240, 126, "pajak besar")}`,
     a: [...pop("hs", .2, .32), ...pop("sh", .52, .64)] };
 
@@ -1293,7 +1349,7 @@
   const P33 = [["handshake", "Usaha bersama", "kekeluargaan"], ["building-2", "Dikuasai negara", "cabang penting"], ["mountain", "Untuk rakyat", "kekayaan alam"]];
   S.pasal33 = { d: 6, cap: "UUD 1945 Pasal 33: ekonomi sebagai usaha bersama, cabang produksi penting dikuasai negara, kekayaan alam untuk kemakmuran rakyat.", svg: () => `
     ${T(160, 18, "UUD 1945, Pasal 33", { c: "tb" })}
-    ${P33.map(([ic, a, b], n) => `<g data-a="p${n}"><rect x="${11 + n * 101}" y="32" width="96" height="104" rx="10" class="fc"/>${I(ic, 43 + n * 101, 44, 32, { c: "ca" })}${T(59 + n * 101, 100, a, { st: "font-weight:700;fill:var(--ink)" })}${T(59 + n * 101, 116, b)}</g>`).join("")}`,
+    ${P33.map(([ic, a, b], n) => `<g data-a="p${n}"><rect x="${8 + n * 102.5}" y="32" width="99" height="104" rx="10" class="fc"/>${I(ic, 41.5 + n * 102.5, 44, 32, { c: "ca" })}${T(57.5 + n * 102.5, 100, a, { st: "font-size:10.5px;font-weight:700;fill:var(--ink)" })}${T(57.5 + n * 102.5, 116, b)}</g>`).join("")}`,
     a: P33.flatMap((_, n) => pop("p" + n, .08 + n * .2, .2 + n * .2)) };
 
   S.tafsir = tline("Pasal 33 tidak berubah, tapi tiap era membacanya berbeda: dari ekonomi terpimpin sampai BUMN dikelola Danantara.", [["building-2", "Sukarno", "ekonomi", "terpimpin"], ["factory", "Orde Baru", "teknokrat", "dan BUMN"], ["store", "Reformasi", "pasar", "dibuka"], ["landmark", "Kini", "Danantara", "kelola BUMN"]]);
@@ -1374,8 +1430,8 @@
 
   S.nganggur = { d: 6, cap: "Pengangguran terbuka: angkatan kerja yang tidak bekerja tapi sedang mencari kerja. Mahasiswa dan ibu rumah tangga tidak dihitung.", svg: () => `
     <rect x="112" y="16" width="196" height="96" rx="14" class="fc"/>${T(210, 132, "Angkatan kerja", { c: "tb" })}
-    ${[0, 1, 2, 3].map(n => I("user", 126 + n * 30, 30, 24)).join("")}${T(170, 72, "bekerja")}
-    <g data-a="sk">${I("user", 252, 30, 24, { c: "cd" })}${I("search", 278, 22, 16, { c: "cd" })}${T(268, 72, "mencari kerja", { c: "td" })}${T(268, 86, "= menganggur", { c: "td tb" })}</g>
+    ${[0, 1, 2, 3].map(n => I("user", 126 + n * 30, 30, 24)).join("")}${T(180, 72, "bekerja")}
+    <g data-a="sk">${I("user", 246, 30, 24, { c: "cd" })}${I("search", 272, 22, 16, { c: "cd" })}${T(260, 72, "mencari kerja", { c: "td" })}${T(258, 86, "= menganggur", { c: "td tb" })}</g>
     ${I("graduation-cap", 22, 26, 26, { st: "opacity:.5" })}${I("house", 62, 26, 26, { st: "opacity:.5" })}${T(56, 72, "mahasiswa,")}${T(56, 86, "ibu rumah tangga")}${T(56, 104, "tidak dihitung", { id: "nd" })}`,
     a: [...pop("sk", .2, .34), ...fadeIn("nd", .5, .6)] };
 
@@ -1400,9 +1456,9 @@
     a: [K("sr", "transform", [[.2, "translateX(0px)"], [.46, "translateX(-140px)"], [.6, "translateX(0px)"]]), ...pop("x", .5, .6), ...pop("l", .58, .68), ...fadeIn("l2", .66, .76)] };
 
   S.seumur = { d: 6, cap: "Dulu: belajar sekali lalu bekerja 40 tahun dengan keahlian yang sama. Kini keahlian bisa usang dalam beberapa tahun, jadi belajar terus.", svg: () => `
-    ${T(24, 30, "Dulu", { a: "start", c: "tb" })}${I("graduation-cap", 64, 16, 22)}<path class="lm" d="M92 26H292"/>${T(190, 48, "40 tahun, keahlian yang sama")}
-    ${T(24, 96, "Kini", { a: "start", c: "tb" })}<path class="lm" d="M64 86H292"/>
-    ${[0, 1, 2, 3, 4].map(n => I("graduation-cap", 64 + n * 52, 76, 22, { id: "g" + n, c: "ca" })).join("")}${T(178, 124, "belajar lagi berkali-kali", { id: "l" })}`,
+    ${T(24, 30, "Dulu", { a: "start", c: "tb" })}${I("graduation-cap", 78, 16, 22)}<path class="lm" d="M108 26H300"/>${T(204, 48, "40 tahun, keahlian yang sama")}
+    ${T(24, 96, "Kini", { a: "start", c: "tb" })}<path class="lm" d="M78 86H300"/>
+    ${[0, 1, 2, 3, 4].map(n => I("graduation-cap", 78 + n * 50, 76, 22, { id: "g" + n, c: "ca" })).join("")}${T(189, 124, "belajar lagi berkali-kali", { id: "l" })}`,
     a: [...[0, 1, 2, 3, 4].flatMap(n => pop("g" + n, .1 + n * .12, .18 + n * .12)), ...fadeIn("l", .7, .8)] };
 
   const GK = [30, 40, 46, 62, 70, 82, 96, 44];
@@ -1418,7 +1474,7 @@
   S.turun = { d: 6, cap: "Kemiskinan ekstrem di Indonesia (di bawah $2,15 sehari, data Bank Dunia): sekitar 74% pada 1984, naik lagi saat krisis 1998, lalu sekitar 3,5% pada 2021.", svg: () => `
     <path class="lm" d="M24 124H296"/>
     <path data-a="ln" class="ln lacc" ${DR} d="M${PV.map(([y, p]) => `${pvx(y)} ${pvy(p)}`).join(" L")}"/>
-    ${PV.map(([y, p, l], n) => `<g data-a="p${n}"><circle cx="${pvx(y)}" cy="${pvy(p)}" r="4" class="${n === 2 ? "fd" : "dot"}"/>${T(n === 1 ? pvx(y) : pvx(y) + (n === 3 ? -6 : 6), n === 1 ? pvy(p) + 20 : pvy(p) - 8, l, { a: n === 3 ? "end" : n === 1 ? "middle" : "start", c: n === 2 ? "tb td" : "tb" })}${n === 0 || n === 3 ? T(pvx(y), 140, y) : ""}</g>`).join("")}`,
+    ${PV.map(([y, p, l], n) => `<g data-a="p${n}"><circle cx="${pvx(y)}" cy="${pvy(p)}" r="4" class="${n === 2 ? "fd" : "dot"}"/>${T(n === 1 ? pvx(y) : n === 3 ? 310 : pvx(y) + 6, n === 1 ? pvy(p) + 20 : n === 3 ? 88 : pvy(p) - 8, l, { a: n === 3 ? "end" : n === 1 ? "middle" : "start", c: n === 2 ? "tb td" : "tb" })}${n === 0 || n === 3 ? T(pvx(y), 140, y) : ""}</g>`).join("")}`,
     a: [...draw("ln", .06, .8), ...PV.flatMap((_, n) => pop("p" + n, .06 + n * .24, .14 + n * .24))] };
 
   S.kuznets = { d: 6, cap: "Dugaan Kuznets: ketimpangan naik saat industrialisasi lalu turun saat negara makin kaya. Sejak 1980-an, di banyak negara kaya ketimpangan justru naik lagi.", svg: () => `
@@ -1451,7 +1507,7 @@
     <rect x="24" y="58" width="272" height="30" class="rec"/>${T(30, 74, "pendapatan menengah", { a: "start" })}
     <path data-a="a" class="ln lacc" ${DR} d="M30 120C90 116 140 90 170 66S240 20 292 14"/>
     <path data-a="b" class="lbad" ${DR} d="M30 124C90 120 140 96 170 76S240 72 292 72"/>
-    ${T(292, 32, "lolos", { a: "end", c: "tu tb", id: "la" })}${T(292, 104, "tertahan", { a: "end", c: "td tb", id: "lb" })}${T(160, 142, "Waktu")}`,
+    ${T(218, 22, "lolos", { a: "end", c: "tu tb", id: "la" })}${T(292, 104, "tertahan", { a: "end", c: "td tb", id: "lb" })}${T(160, 142, "Waktu")}`,
     a: [...draw("a", .04, .66), ...draw("b", .04, .66), ...pop("la", .66, .74), ...pop("lb", .7, .78)] };
 
   S.pigou = { d: 6, cap: "Pajak Pigou: pencemar membayar setara kerusakan yang ditimbulkannya, supaya biaya itu masuk ke harga dan polusinya berkurang.", svg: () => `
@@ -1477,8 +1533,8 @@
     a: [K("bm", "transform", [[.1, "rotate(14deg)"], [.7, "rotate(-6deg)"]])] };
 
   S.esg = { d: 6, cap: "Investor ESG tidak hanya melihat laba, tapi juga lingkungan (E), perlakuan pada pekerja dan masyarakat (S), dan tata kelola (G).", svg: () => `
-    ${I("building-2", 18, 40, 44)}${T(40, 108, "Perusahaan", { c: "tb" })}
-    ${[["leaf", "E", "lingkungan"], ["users", "S", "sosial"], ["shield-check", "G", "tata kelola"]].map(([ic, l, s], n) => `<g data-a="e${n}"><rect x="${90 + n * 74}" y="30" width="66" height="86" rx="10" class="fc"/>${I(ic, 111 + n * 74, 40, 24, { c: "ca" })}${T(123 + n * 74, 86, l, { c: "tb" })}${T(123 + n * 74, 102, s)}</g>`).join("")}`,
+    ${I("building-2", 17, 40, 44)}${T(39, 108, "Perusahaan", { c: "tb" })}
+    ${[["leaf", "E", "lingkungan"], ["users", "S", "sosial"], ["shield-check", "G", "tata kelola"]].map(([ic, l, s], n) => `<g data-a="e${n}"><rect x="${83 + n * 76}" y="30" width="72" height="86" rx="10" class="fc"/>${I(ic, 107 + n * 76, 40, 24, { c: "ca" })}${T(119 + n * 76, 86, l, { c: "tb" })}${T(119 + n * 76, 102, s, { st: "font-size:10.2px" })}</g>`).join("")}`,
     a: [0, 1, 2].flatMap(n => pop("e" + n, .1 + n * .18, .22 + n * .18)) };
 
   S.gap = { d: 6, cap: "Output gap: selisih produksi nyata dengan kemampuannya. Negatif: pabrik menganggur. Positif: ekonomi terlalu panas dan harga cenderung naik.", svg: () => `
@@ -1502,14 +1558,14 @@
     <path class="lm" d="M34 14V124H292"/>${T(40, 14, "Upah naik", { a: "start" })}${T(170, 142, "Pengangguran")}
     ${PH.map(([x, y], n) => `<circle data-a="d${n}" cx="${x + (n % 2 ? 4 : -4)}" cy="${y + (n % 3) * 4 - 4}" r="3.5" class="fm"/>`).join("")}
     <path data-a="cv" class="ln lacc" ${DR} d="M46 26C90 50 140 76 200 90S260 102 286 104"/>
-    ${T(286, 92, "kurva Phillips", { a: "end", id: "l", c: "tb" })}`,
+    ${T(290, 76, "kurva Phillips", { a: "end", id: "l", c: "tb" })}`,
     a: [...PH.flatMap((_, n) => pop("d" + n, .04 + n * .05, .1 + n * .05)), ...draw("cv", .48, .78), ...fadeIn("l", .78, .86)] };
 
   S.stagflasi = { d: 6, cap: "Friedman dan Phelps: pekerja menyesuaikan diri, jadi menu itu palsu. Tahun 1970-an inflasi dan pengangguran naik bersamaan: stagflasi.", svg: () => `
     <path class="lm" d="M34 14V124H292"/>${T(40, 14, "Inflasi", { a: "start" })}${T(170, 142, "Pengangguran")}
     <path class="ln lmuted" d="M46 30C90 56 140 80 200 92S260 102 286 106"/>${T(286, 120, "menu lama", { a: "end" })}
     <g data-a="pt"><circle cx="230" cy="34" r="7" class="fd"/></g>
-    ${T(222, 30, "1970-an: stagflasi", { a: "end", id: "l", c: "td tb" })}`,
+    ${T(214, 38, "1970-an: stagflasi", { a: "end", id: "l", c: "td tb" })}`,
     a: [K("pt", "transform", [[.08, "translate(-130px,40px)"], [.3, "translate(-130px,40px)"], [.7, "translate(0px,0px)"]]), ...fadeIn("l", .7, .8)] };
 
   const DM = [40, 64, 78, 86, 90];
@@ -1522,7 +1578,7 @@
   S.kejar = { d: 6, cap: "Di negara miskin, tambahan modal masih sangat produktif, jadi bisa tumbuh lebih cepat dan mengejar. Korea Selatan dan Tiongkok melakukannya.", svg: () => `
     <path class="lm" d="M34 14V124H292"/>${T(40, 14, "Pendapatan per orang", { a: "start" })}${T(170, 142, "Waktu")}
     <path data-a="a" class="ln lmuted" ${DR} d="M40 50C120 44 200 38 290 32"/>${T(290, 24, "negara maju", { a: "end", id: "la" })}
-    <path data-a="b" class="ln lacc" ${DR} d="M40 114C120 106 200 72 290 44"/>${T(290, 66, "mengejar", { a: "end", c: "tb", id: "lb" })}`,
+    <path data-a="b" class="ln lacc" ${DR} d="M40 114C120 106 200 72 290 44"/>${T(290, 88, "mengejar", { a: "end", c: "tb", id: "lb" })}`,
     a: [...draw("a", .04, .7), ...draw("b", .04, .7), ...fadeIn("la", .66, .74), ...pop("lb", .7, .8)] };
 
   S.neracabayar = { d: 6, cap: "Neraca pembayaran mencatat uang masuk dan keluar sebuah negara: transaksi berjalan (ekspor-impor, kiriman pekerja) dan neraca modal (investasi, pinjaman).", svg: () => `
@@ -1532,10 +1588,10 @@
     a: [K("a", "transform", [[.06, "translateX(-40px)"], [.3, "translateX(0px)"], [.4, "translateX(0px)"], [.6, "translateX(-40px)"], [.7, "translateX(0px)"]]), K("b", "transform", [[.2, "translateX(-40px)"], [.44, "translateX(0px)"], [.56, "translateX(0px)"], [.76, "translateX(-40px)"], [.86, "translateX(0px)"]])] };
 
   S.trilema = { d: 7, cap: "Trilema: kurs stabil, modal bebas, dan bunga yang diatur sendiri tidak bisa didapat sekaligus. Hong Kong memilih kurs dan modal; Indonesia memilih modal dan bunga.", svg: () => `
-    <path class="lm" d="M160 22 64 116H256Z"/>
-    ${I("lock", 148, 4, 24)}${T(160, 44, "kurs stabil", { c: "tb" })}${I("plane", 40, 104, 24)}${T(52, 142, "modal bebas", { c: "tb" })}${I("percent", 256, 104, 24)}${T(268, 142, "bunga sendiri", { c: "tb" })}
-    <path data-a="hk" class="lacc thick" style="opacity:0" d="M160 30 70 112"/>${T(80, 60, "Hong Kong", { id: "th", a: "end", c: "tb", st: "opacity:0" })}
-    <path data-a="id" class="lacc thick" d="M76 116H244"/>${T(160, 106, "Indonesia", { id: "ti", c: "tb" })}`,
+    <path class="lm" d="M160 32 70 116H250Z"/>
+    ${I("lock", 148, 4, 24)}${T(180, 21, "kurs stabil", { a: "start", c: "tb" })}${I("plane", 40, 104, 24)}${T(52, 142, "modal bebas", { c: "tb" })}${I("percent", 256, 104, 24)}${T(268, 142, "bunga sendiri", { c: "tb" })}
+    <path data-a="hk" class="lacc thick" style="opacity:0" d="M156 40 76 112"/>${T(80, 60, "Hong Kong", { id: "th", a: "end", c: "tb", st: "opacity:0" })}
+    <path data-a="id" class="lacc thick" d="M82 116H238"/>${T(160, 106, "Indonesia", { id: "ti", c: "tb" })}`,
     a: [K("hk", "opacity", [[.08, 0], [.16, 1], [.46, 1], [.52, 0]]), K("th", "opacity", [[.08, 0], [.16, 1], [.46, 1], [.52, 0]]), K("id", "opacity", [[.52, 0], [.6, 1]]), K("ti", "opacity", [[.52, 0], [.6, 1]])] };
 
   S.kutipan = { d: 6, cap: "Kutipan “bunga majemuk keajaiban dunia kedelapan” sering dikaitkan ke Einstein tanpa bukti. Periksa sumber sebelum percaya, terutama di media sosial.", svg: () => `
@@ -1553,8 +1609,8 @@
     a: [...swap(["f0", "f1"], [.5]), ...swap(["p0", "p1"], [.5]), ...fadeIn("l", .6, .7)] };
 
   S.lingkaran = { d: 6, cap: "Circle of competence: berinvestasi hanya di bisnis yang kamu pahami. Ukuran lingkarannya tidak penting; yang penting tahu batasnya.", svg: () => `
-    <circle data-a="cc" cx="110" cy="74" r="56" class="ring" style="stroke-width:3"/>
-    ${I("store", 80, 48, 26)}${I("factory", 112, 74, 26)}${T(110, 140, "yang kamu pahami", { c: "tb" })}
+    <circle data-a="cc" cx="110" cy="66" r="54" class="ring" style="stroke-width:3"/>
+    ${I("store", 80, 40, 26)}${I("factory", 112, 66, 26)}${T(110, 140, "yang kamu pahami", { c: "tb" })}
     ${I("cpu", 214, 26, 26, { st: "opacity:.45" })}${I("bitcoin", 254, 66, 26, { st: "opacity:.45" })}${I("circle-x", 236, 14, 16, { id: "x0", c: "cd" })}${I("circle-x", 276, 56, 16, { id: "x1", c: "cd" })}
     ${T(250, 122, "di luar lingkaran:", { id: "l1" })}${T(250, 136, "jangan bertaruh besar", { id: "l2", c: "td" })}`,
     a: [K("cc", "transform", [[.06, "scale(0)"], [.3, "scale(1)"]], BOUNCE), ...pop("x0", .44, .52), ...pop("x1", .5, .58), ...fadeIn("l1", .6, .68), ...fadeIn("l2", .64, .72)] };
@@ -1562,15 +1618,15 @@
   const BK = [["hand-coins", "Utang berlebihan"], ["umbrella", "Tanpa dana darurat"], ["circle-help", "Beli yang tak dipahami"], ["users-round", "Panik saat turun"]];
   S.balik = { d: 7, cap: "Invert, always invert: daripada bertanya cara sukses, tanya apa yang pasti membuat gagal, lalu hindari semuanya.", svg: () => `
     ${T(160, 18, "Bagaimana supaya sukses?", { id: "q0", c: "tb", st: "opacity:0" })}${T(160, 18, "Apa yang pasti membuatku gagal?", { id: "q1", c: "tb" })}
-    ${BK.map(([ic, l], n) => `${I(ic, 26 + (n % 2) * 146, 36 + Math.floor(n / 2) * 52, 24, { c: "cd" })}${T(58 + (n % 2) * 146, 53 + Math.floor(n / 2) * 52, l, { a: "start" })}<path data-a="x${n}" class="lbad" style="stroke-width:1.5;opacity:.7" ${DR} d="M${22 + (n % 2) * 146} ${48 + Math.floor(n / 2) * 52}H${166 + (n % 2) * 146 - 26}"/>`).join("")}
+    ${BK.map(([ic, l], n) => `${I(ic, 14 + (n % 2) * 160, 38 + Math.floor(n / 2) * 46, 24, { c: "cd" })}${T(50 + (n % 2) * 160, 54 + Math.floor(n / 2) * 46, l, { a: "start" })}${I("circle-x", 30 + (n % 2) * 160, 30 + Math.floor(n / 2) * 46, 14, { id: "x" + n, c: "cd" })}`).join("")}
     ${T(160, 142, "hindari semua, peluang suksesmu membesar", { id: "l", c: "tu" })}`,
-    a: [...swap(["q0", "q1"], [.2]), ...[0, 1, 2, 3].flatMap(n => draw("x" + n, .32 + n * .1, .4 + n * .1)), ...fadeIn("l", .74, .82)] };
+    a: [...swap(["q0", "q1"], [.2]), ...[0, 1, 2, 3].flatMap(n => pop("x" + n, .32 + n * .1, .4 + n * .1)), ...fadeIn("l", .74, .82)] };
 
   S.tikus = { d: 6, cap: "Hanoi, 1902: hadiah per ekor tikus. Warga memotong ekornya lalu melepas tikusnya. Ekor yang diserahkan melonjak, tikusnya tidak berkurang.", svg: () => `
     ${coin(30, 26, 10)}${T(48, 30, "hadiah per ekor tikus", { a: "start", c: "tb" })}
     <path class="lm" d="M24 124H296"/>
-    <path data-a="ek" class="ln lacc" ${DR} d="M30 116C110 110 190 70 290 30"/>${T(290, 50, "ekor diserahkan", { a: "end", c: "tb", id: "a" })}
-    <path data-a="tk" class="lbad" ${DR} d="M30 90C110 88 190 92 290 88"/>${T(290, 108, "jumlah tikus", { a: "end", c: "td tb", id: "b" })}${T(160, 142, "Waktu")}`,
+    <path data-a="ek" class="ln lacc" ${DR} d="M30 116C110 110 190 70 290 30"/>${T(304, 76, "ekor diserahkan", { a: "end", c: "tb", id: "a" })}
+    <path data-a="tk" class="lbad" ${DR} d="M30 90C110 88 190 92 290 88"/>${T(304, 110, "jumlah tikus", { a: "end", c: "td tb", id: "b" })}${T(160, 142, "Waktu")}`,
     a: [...draw("ek", .06, .7), ...draw("tk", .06, .7), ...fadeIn("a", .66, .74), ...fadeIn("b", .7, .78)] };
 
   S.merkantil = { d: 6, cap: "Merkantilisme: negara dianggap kaya kalau emas dan peraknya menumpuk. Caranya ekspor sebanyak-banyaknya, impor sesedikit mungkin, dan kuasai koloni.", svg: () => `
@@ -1604,9 +1660,9 @@
 
   S.keynes = { d: 6, cap: "Keynes: saat semua orang berhenti belanja, ekonomi bisa lesu lama. Pemerintah belanja sendiri untuk menambal permintaan yang hilang, meski harus berutang.", svg: () => `
     ${T(160, 18, "Permintaan dalam ekonomi", { c: "tb" })}
-    <rect x="70" y="40" width="180" height="34" rx="6" class="fc"/><rect x="70" y="40" width="100" height="34" rx="6" class="fa"/>${T(120, 62, "belanja swasta", { c: "tb dark" })}
-    <g data-a="g" style="transform-origin:left"><rect x="172" y="40" width="78" height="34" rx="6" class="fu"/></g>${T(211, 62, "pemerintah", { c: "tb dark", id: "tg" })}
-    ${I("landmark", 196, 92, 30)}${T(211, 140, "belanja, walau berutang")}${T(120, 96, "orang berhenti belanja")}`,
+    <rect x="42" y="40" width="236" height="34" rx="6" class="fc"/><rect x="42" y="40" width="124" height="34" rx="6" class="fa"/>${T(104, 62, "belanja swasta", { c: "tb dark" })}
+    <g data-a="g" style="transform-origin:left"><rect x="168" y="40" width="110" height="34" rx="6" class="fu"/></g>${T(223, 62, "pemerintah", { c: "tb dark", id: "tg" })}
+    ${I("landmark", 208, 92, 30)}${T(223, 140, "belanja, walau berutang")}${T(104, 96, "orang berhenti belanja")}`,
     a: [K("g", "transform", [[.3, "scaleX(0)"], [.66, "scaleX(1)"]]), ...fadeIn("tg", .6, .7)] };
 
   S.bertahan = { d: 6, cap: "Beberapa keluarga menjaga hartanya lintas generasi lewat trust, yayasan, dan holding, ditambah mendidik anak-anaknya bekerja.", svg: () => `
@@ -1624,14 +1680,14 @@
   const PF = [["landmark", "Deposito", "20%"], ["chart-line", "Jual saham", "0,1%"], ["receipt", "Kupon SBN", "10%"], ["coins", "Dividen", "10%*"]];
   S.final = { d: 6, cap: "Pajak final dipotong langsung saat penghasilan diterima dan dianggap selesai. Dividen bisa bebas kalau diinvestasikan kembali di Indonesia sesuai syarat.", svg: () => `
     ${T(160, 18, "Dipotong langsung, selesai", { c: "tb" })}
-    ${PF.map(([ic, l, r], n) => `<g data-a="f${n}"><rect x="${14 + n * 74}" y="30" width="68" height="104" rx="10" class="fc"/>${I(ic, 36 + n * 74, 42, 24, { c: "ca" })}${T(48 + n * 74, 88, l)}${T(48 + n * 74, 114, r, { c: "tb td" })}</g>`).join("")}`,
+    ${PF.map(([ic, l, r], n) => `<g data-a="f${n}"><rect x="${8 + n * 77}" y="30" width="73" height="104" rx="10" class="fc"/>${I(ic, 32.5 + n * 77, 42, 24, { c: "ca" })}${T(44.5 + n * 77, 88, l, { st: "font-size:10.5px" })}${T(44.5 + n * 77, 114, r, { c: "tb td" })}</g>`).join("")}`,
     a: PF.flatMap((_, n) => pop("f" + n, .08 + n * .16, .2 + n * .16)) };
 
   S.lbo = { d: 6, cap: "Beli perusahaan Rp800 miliar: Rp320 miliar uang sendiri, Rp480 miliar utang. Dijual Rp1.000 miliar dan sisa utang Rp400 miliar dilunasi: uang sendiri jadi Rp600 miliar.", svg: () => `
-    <rect x="60" y="44" width="60" height="48" class="fm"/>${T(90, 72, "utang 480")}<rect x="60" y="92" width="60" height="32" class="fa"/>${T(90, 112, "320", { c: "tb dark" })}
+    <rect x="53" y="44" width="74" height="48" class="fm"/>${T(90, 72, "utang 480")}<rect x="53" y="92" width="74" height="32" class="fa"/>${T(90, 112, "320", { c: "tb dark" })}
     ${T(90, 34, "Beli Rp800 M", { c: "tb" })}${T(90, 140, "uang sendiri")}
-    <path class="lm dash" d="M130 84H186"/>
-    <g data-a="sl" style="transform-origin:bottom"><rect x="200" y="24" width="60" height="40" class="fm"/>${T(230, 48, "utang 400")}<rect x="200" y="64" width="60" height="60" class="fu"/>${T(230, 98, "600", { c: "tb dark" })}</g>
+    <path class="lm dash" d="M136 84H184"/>
+    <g data-a="sl" style="transform-origin:bottom"><rect x="193" y="24" width="74" height="40" class="fm"/>${T(230, 48, "utang 400")}<rect x="193" y="64" width="74" height="60" class="fu"/>${T(230, 98, "600", { c: "tb dark" })}</g>
     ${T(230, 16, "Jual Rp1.000 M", { c: "tb", id: "j" })}${T(230, 140, "hampir 2 kali lipat", { c: "tu tb", id: "r" })}${ground(124)}`,
     a: [K("sl", "transform", [[.2, "scaleY(0)"], [.5, "scaleY(1)"]]), ...fadeIn("j", .2, .3), ...pop("r", .6, .7)] };
 
@@ -1676,10 +1732,10 @@
 
   S.umkmmasuk = { d: 6, cap: "UMKM menyerap sebagian besar tenaga kerja Indonesia. Pajak yang ringan dan sederhana mengajak mereka masuk sistem, lalu pintu kredit bank dan pengadaan ikut terbuka.", svg: () => `
     ${T(16, 26, "aturan ringan", { a: "start", c: "tb" })}${T(16, 40, "dan sederhana", { a: "start" })}
-    <rect x="140" y="20" width="168" height="110" rx="14" class="ghost"/>${T(224, 38, "sistem pajak", { c: "tb" })}
-    <g data-a="st">${I("store", 152, 54, 36, { c: "ca" })}${T(170, 106, "UMKM", { c: "tb" })}</g>
-    <g data-a="b1">${I("landmark", 194, 52, 20, { c: "cu" })}${T(218, 66, "kredit bank", { a: "start" })}</g>
-    <g data-a="b2">${I("handshake", 194, 84, 20, { c: "cu" })}${T(218, 98, "ikut pengadaan", { a: "start" })}</g>`,
+    <rect x="125" y="20" width="191" height="110" rx="14" class="ghost"/>${T(220, 38, "sistem pajak", { c: "tb" })}
+    <g data-a="st">${I("store", 144, 54, 36, { c: "ca" })}${T(162, 106, "UMKM", { c: "tb", st: "font-size:11.5px" })}</g>
+    <g data-a="b1">${I("landmark", 202, 52, 20, { c: "cu" })}${T(228, 66, "kredit bank", { a: "start" })}</g>
+    <g data-a="b2">${I("handshake", 202, 84, 20, { c: "cu" })}${T(227, 98, "ikut pengadaan", { a: "start" })}</g>`,
     a: [K("st", "transform", [[.1, "translate(-132px,0px)"], [.42, "translate(0px,0px)"]]), ...pop("b1", .5, .6), ...pop("b2", .64, .74)] };
 
   S.samuelson = { d: 6, cap: "1948 Paul Samuelson menerbitkan buku teks Economics: ilmunya dibagi jadi mikro dan makro, dengan gagasan Keynes soal permintaan agregat. Hampir semua buku pengantar sesudahnya mengikuti susunan ini.", svg: () => `
@@ -1739,7 +1795,7 @@
     ${T(126, 18, "Cap and trade", { a: "start", c: "tb" })}${T(308, 18, "batas total", { a: "end", c: "td" })}
     <path data-a="cp" class="lbad" ${DR} d="M124 28H308"/>
     ${I("factory", 151, 40, 34, { c: "cu" })}${I("factory", 251, 40, 34)}${T(168, 92, "A: mudah pangkas")}${T(268, 92, "B: sulit pangkas")}
-    <g data-a="iz"><rect x="251" y="100" width="34" height="18" rx="4" class="fa"/>${T(268, 113, "izin", { c: "dark" })}</g>
+    <g data-a="iz"><rect x="241" y="100" width="54" height="18" rx="4" class="fa"/>${T(268, 113, "izin", { c: "dark" })}</g>
     ${coin(168, 109, 7, { id: "cn" })}
     ${T(214, 140, "izin emisi bisa dijual-beli", { c: "tb", id: "l3" })}`,
     a: [...pop("rc", .08, .18), ...fadeIn("l1", .14, .22), ...fadeIn("l2", .18, .26), ...draw("cp", .26, .4), K("iz", "transform", [[.44, "translate(-100px,0px)"], [.62, "translate(0px,0px)"]]), K("cn", "transform", [[.5, "translate(100px,0px)"], [.68, "translate(0px,0px)"]]), ...fadeIn("cn", .5, .54), ...fadeIn("l3", .7, .8)] };
@@ -1852,7 +1908,7 @@
   S.barengan = { d: 6, cap: "Krisis datang bersamaan: saat orang kehilangan pekerjaan, harga saham biasanya juga sedang jatuh, seperti 2020. Karena itu dana darurat disimpan di tempat aman dan mudah dicairkan, seperti tabungan atau deposito yang dijamin LPS.", svg: () => `
     ${T(16, 18, "2020", { a: "start", c: "tb" })}
     <g data-a="r1">${I("briefcase", 16, 28, 22, { c: "cd" })}${T(46, 44, "pekerjaan hilang", { a: "start", c: "td" })}</g>
-    <g data-a="r2">${I("chart-line", 16, 62, 22, { c: "cd" })}${T(46, 78, "IHSG anjlok", { a: "start", c: "td" })}</g>
+    <g data-a="r2">${I("chart-line", 16, 62, 22, { c: "cd" })}${T(46, 78, "saham anjlok", { a: "start", c: "td" })}</g>
     <g data-a="br"><path class="lm" d="M146 32H152V78H146"/>${T(158, 60, "bersamaan", { a: "start", c: "tb" })}</g>
     <g data-a="um">${I("umbrella", 256, 26, 36, { c: "ca" })}${T(274, 80, "dana darurat", { c: "tb" })}</g>
     ${T(160, 112, "simpan di tempat aman dan mudah dicairkan", { id: "b1" })}${T(160, 130, "tabungan atau deposito dijamin LPS", { c: "tb", id: "b2" })}`,
@@ -1896,6 +1952,7 @@
   };
   // Kartu Go Deeper: dipilih manual per judul. null = sengaja tanpa adegan (gambarnya tidak akan menambah pemahaman).
   const DEEP = {
+    "Pajak dari omzet": "omzet", "Dulu dipatok ke emas": "emas",
     "Keinginan vs sumber daya": "pilihan", "Harga tersembunyi setiap pilihan": "pilihan", "Langka berarti mahal": "tarik",
     "Demand: sisi pembeli": "tarik", "Supply: sisi penjual": "panggil", "Price ceiling": "patok", "Banyak penjual, satu penjual": "monopoli",
     "Apa, bagaimana, untuk siapa": "sistem", "Kuncinya: siapa pemilik pabrik": "sistem",
@@ -1907,7 +1964,7 @@
     "Satu kode untuk semua": "digital", "Naik-turun yang ekstrem": "bubble", "CBDC": "digital",
     "Harga peradaban": "apbn", "Langsung dan tidak langsung": "pajak", "Tarif berlapis": "lapis", "PPN di setiap struk": "pajak",
     "Memiliki sepotong perusahaan": "saham", "Bubble": "bubble", "Investasi nilai": "aman", "Compound interest": "bunga",
-    "Ingat lagi: sepotong perusahaan": "saham", "Meminjamkan, bukan memiliki": "obligasi", "Harga dan yield bergerak berlawanan": "jungkat", "Junk bond": "risiko",
+    "Ingat lagi: sepotong perusahaan": "saham", "Meminjamkan, bukan memiliki": "duluan", "Harga dan yield bergerak berlawanan": "jungkat", "Junk bond": "rapor",
     "Tidak ada makan siang gratis": "risiko", "Telur dan keranjang": "diversif", "Beli seluruh pasar": "diversif",
     "Rugi lebih sakit": "bias", "Tulip sampai GameStop": "bubble",
     "Dari penjualan ke laba": "laba", "Utang yang terlalu besar": "kaca", "Murah karena alasan": "aman",
@@ -1917,7 +1974,7 @@
     "Satu angka untuk seluruh ekonomi": "pdb", "Siklus bisnis": "siklus",
     "Harga sebuah mata uang": "kurs", "Utang dolar, pendapatan rupiah": "utangdolar",
     "Ekspor dan impor": "tukar", "Ada yang menang, ada yang kalah": "tutup", "Tarif dibayar siapa?": "dagang", "Naik kelas lewat hilirisasi": "hilir",
-    "APBN": "apbn", "Obligasi adalah surat utang": "obligasi",
+    "APBN": "apbn", "Apa itu IOU?": "iou", "Kenapa obligasi diciptakan?": "pecah", "Kenapa namanya bond?": "ikat", "Pokok, kupon, jatuh tempo": "tempo", "Negara juga berutang": "obligasi",
     "Satu negara, satu pasar raksasa": "tarik", "Dua pedal": "rem", "Efek berantai": "riak", "Tiga bahan pertumbuhan": "bahan",
     "Pajak penghasilan untuk perang": "menetap", "Tiga bentuk beban": "lapis",
     "Utang dalam mata uang asing": "utangdolar", "Utang membuat cepat besar": "kaca", "Jungkat-jungkit": "jungkat",
@@ -2159,6 +2216,11 @@
     pajak: "Tiap belanja, sebagian jadi pajak",
     saham: "Saham = sepotong kecil perusahaan",
     obligasi: "Obligasi = meminjamkan uang, dapat bunga",
+    iou: "IOU: catatan utang antar teman",
+    pecah: "Satu utang besar dibagi ke banyak orang",
+    ikat: "Bond = peminjam terikat janji",
+    tempo: "Pinjamkan, terima kupon, lalu uangmu kembali",
+    duluan: "Pemegang obligasi dibayar lebih dulu", rapor: "Rapor jelek, bunganya harus lebih besar",
     ponzi: "Untung lama dibayar uang anggota baru",
     darurat: "Dana darurat: payung sebelum hujan",
     pilihan: "Memilih satu berarti melepas yang lain",
@@ -2275,7 +2337,7 @@
     bonanza: "Harga minyak naik 4x, Indonesia mendadak kaya",
     komoditas: "Harga minyak jatuh, penerimaan negara terpukul",
     ptkp: "Tidak semua gaji kena pajak",
-    umkm500: "Omzet Rp500 juta pertama bebas pajak",
+    umkm500: "Omzet Rp500 juta pertama bebas pajak", omzet: "Pajaknya 0,5% dari semua penjualan", emas: "Ikatan dolar ke emas diputus tahun 1971",
     teh: "Menolak pajak tanpa wakil: Boston 1773",
     duakas: "Pajak pusat ke APBN, pajak daerah ke APBD",
     hindar: "Menghindar itu legal, menggelapkan itu pidana",
@@ -2365,9 +2427,27 @@
   };
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
+  // Geseran tegak tiap adegan supaya ruang kosong di atas dan di bawah isinya sama besar (dihitung dari bingkai akhir kedua bahasa;
+  // gerakannya tetap di dalam gambar). Adegan baru boleh tanpa angka: scripts/qa/scenes.mjs memberi tahu kalau isinya timpang.
+  const GY = {
+    emas: -9, tarik: 4, patok: 9, cetak: 14, percaya: -2, inflasi: 15, r72: 10, risiko: 6, rem: 2, bank: -6, rush: -15, apbn: 3, kurs: 6, modal: -5, dagang: 2,
+    produktif: 3, mesin: 13, peta: -3, riak: -5, diversif: 2, bubble: -3, jerat: 2, saham: 9, pecah: 2, ikat: -7, tempo: -2, duluan: -3, ponzi: 7,
+    pilihan: 5, polusi: 3, timpang: 8, pdb: 3, panggil: 2, duasisi: 2, nol: 3, obat: 4, jamin: 9, publik: 6, blt: 5, menetap: 11, dolar: -3, tukar: -9,
+    tutup: 13, luddite: 3, ford: -11, jalan: 6, monopoli: -5, laba: 6, bias: 7, sistem: -4, generasi: 2, mall: 8, raja: 4, aman: 7, lapis: -5,
+    jungkat: 6, utangdolar: -2, hilir: 5, langka: 8, rumahnegara: 4, koinmenipis: -6, pala: 6, sunk: 2, impas: 3, oligopoli: 2, lemon: 3, kartel: 11,
+    terima: -2, tuas: 6, asetbukan: 3, cbdc: -9, qe: 11, blbi: -6, biayakecil: 3, ponzi2: 8, drawdown: 4, korelasi: 13, alokasi: 11, rebalance: -3,
+    bursa: 8, crash: 2, indeks: 5, jangkar: 6, fomo: -3, kontra: 3, neraca: 4, hedge: -4, gerbang: 4, angel: -13, tahap: -2, trust: -4, gplp: 6,
+    lelang: -4, pemilik: -9, panikmenyebar: -2, awas: 3, minimum: 6, flat: 5, default: 2, evergrande: 5, bonanza: 2, ptkp: -14, umkm500: -10, teh: 5,
+    pindahlaba: 4, empat: -3, pasal33: -3, jungkatkurs: -8, perangdagang: 2, rantai: -5, sawit: -9, cigx: -14, kapita: 13, riil: 2, informal: 2,
+    halusinasi: -8, seumur: -2, turun: 4, institusi: -8, kutukan: -5, jebakan: 3, pigou: -5, paris: 2, batubara: 28, esg: -2, gap: 5, stabil: -3,
+    neracabayar: 4, mrmarket: 10, lingkaran: 2, balik: 2, tikus: 4, merkantil: 3, fisiokrat: -2, bertahan: 9, final: -4, vanderbilt: -2, umkmmasuk: -2,
+    samuelson: 6, graham: 7, lantai: 4, dca: -3, ricardo: 14, vc: 4, amnesti: 3, gorengan: 4, rasio: -5, bungkus: 2, avalanche: 4, barengan: -4
+  };
+  // sama, tapi ke samping: hanya adegan yang isinya jelas berat sebelah
+  const GX = { saham: 17, ponzi: 26, ponzi2: 14, nol: 14, checklist: 14, halusinasi: -16, kutipan: -16, lingkaran: 14, pin: -13, temu: 14, biayakecil: 16, ekspim: 16 };
   const html = (key, label = "") => {
     const sc = S[key]; if (!sc) return "";
-    return `<figure class="sc-fig" data-sc="${key}">${label ? `<b>${esc(label)}</b>` : ""}<svg class="sc" viewBox="0 0 320 150" role="img" aria-label="${esc(sc.cap)}"><g class="sc-stage">${sc.svg()}</g></svg>
+    return `<figure class="sc-fig" data-sc="${key}">${label ? `<b>${esc(label)}</b>` : ""}<svg class="sc" viewBox="${GX[key] || 0} ${GY[key] || 0} 320 150" role="img" aria-label="${esc(sc.cap)}"><g class="sc-stage">${sc.svg()}</g></svg>
       <figcaption><div class="sc-txt">${TL[key] ? `<strong>${esc(TL[key])}</strong>` : ""}<span>${esc(sc.cap)}</span></div><button type="button" class="sc-btn" data-sc-btn aria-label="Jeda animasi">${window.ic ? window.ic("pause") : ""}</button></figcaption></figure>`;
   };
   const setBtn = (fig, state) => {
