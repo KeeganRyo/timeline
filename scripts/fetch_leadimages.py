@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importlib
 A = importlib.import_module(os.environ.get("ARTICLES", "photo_articles")).A
 
-UA = {"User-Agent": "TimelinePersonalProject/1.0 (https://keeganryo.github.io/timeline/)"}
+UA = {"User-Agent": "random-timeline/1.0 (personal project)"}
 FREE = ("public domain", "cc0", "cc by", "cc-by", "pd", "attribution")
 strip = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
 

@@ -2661,7 +2661,7 @@
       const list = [...c.set].filter(it => state.personal || !it.personal).sort((a, b) => a.t - b.t);
       if (!list.length) return "";
       const faces = []; const seen = new Set();
-      for (const it of list) { const k = it.person ? it.person.name : it.title; if (seen.has(k) || !it.photo) continue; seen.add(k); faces.push(it); if (faces.length === 4) break; }
+      for (const it of list) { const k = it.photo && it.photo.src; if (!k || seen.has(k)) continue; seen.add(k); faces.push(it); if (faces.length === 4) break; } // satu foto cukup sekali di sampul
       return `<article class="col">
         <div class="cfaces">${faces.map(it => `<img src="${esc(it.photo.src)}" alt="" loading="lazy" decoding="async">`).join("") || `<span>${esc(c.title[0])}</span>`}</div>
         <div class="cbody">

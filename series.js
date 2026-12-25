@@ -199,7 +199,7 @@ window.SERIES = {
   // Rasio Gini konsumsi, skala 0-100 (BPS menulisnya 0 sampai 1).
   gini: {
     title: "Inequality (Gini Index)",
-    sub: "0 berarti semua orang sama rata, 100 berarti satu orang menguasai semuanya. BPS menulis angka yang sama dalam skala 0 sampai 1, misalnya 0,38.",
+    sub: "0 berarti semua orang sama rata, 100 berarti satu orang menguasai semuanya. BPS menulis angka yang sama dalam skala 0 sampai 1, misalnya 0,37.",
     unit: "",
     kind: "line",
     source: "World Bank Poverty and Inequality Platform, diolah Our World in Data",

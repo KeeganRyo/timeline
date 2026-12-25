@@ -23,7 +23,7 @@
   families: silsilah. ref = nama tokoh di people (foto & tahun diambil otomatis);
     tanpa ref isi name, years, info sendiri. children = anak, spouse = pasangan.
   sources: ["https://..."]  tautan sumber untuk cek fakta (boleh di people atau events).
-  places: lokasi untuk peta, kuncinya judul kejadian ("Soeharto lahir", "Supersemar"):
+  places: lokasi untuk peta, kuncinya judul kejadian ("Soeharto lahir", "VOC didirikan"):
     [lintang, bujur, "nama tempat"]. Hanya kejadian yang tempatnya pasti (lokasi fisik, kantor lembaga yang memutuskan, atau tempat lahir/wafat yang tercatat). Fenomena yang menyebar (krisis, perang besar, kebijakan nasional) sengaja tidak dipetakan.
   collections: koleksi/tema. people = nama tokoh, events = judul peristiwa,
     atau match = { field, region } untuk mengambil semua yang cocok.
@@ -45,52 +45,6 @@ window.TIMELINE = {
   ],
 
   people: [
-    {
-      name: "Alexander Agung", checked: true, region: "eropa", field: "politik",
-      sources: ["https://en.wikipedia.org/wiki/Alexander_the_Great"],
-      context: "Lahir sebagai putra raja Makedonia di masa negara-kota Yunani saling bersaing. Penaklukannya menyebarkan budaya Yunani sampai India dan membuka jalur dagang Timur–Barat.",
-      born: "-356-07-20", died: "-323-06-10",
-      note: "Sumber kuno menyebut 20 atau 21 Juli.",
-      facts: [
-        "Sejak usia 13 tahun dididik langsung oleh filsuf Aristoteles.",
-        "Dalam sekitar 11 tahun ia membangun salah satu kekaisaran terbesar dunia kuno, dari Yunani sampai barat laut India.",
-        "Mendirikan lebih dari selusin kota bernama Alexandria; yang paling terkenal ada di Mesir."
-      ],
-      death: [
-        "Wafat di Babilonia setelah demam beberapa hari; penyebab pastinya masih diperdebatkan.",
-        "Tidak menunjuk pewaris yang jelas, sehingga kekaisarannya pecah di antara para jenderalnya."
-      ]
-    },
-    {
-      name: "Julius Caesar", checked: true, region: "eropa", field: "politik",
-      sources: ["https://en.wikipedia.org/wiki/Julius_Caesar"],
-      context: "Hidup di masa Republik Romawi dilanda perang saudara antara para jenderal dan politisi. Kekuasaannya mengakhiri republik dan membuka jalan bagi Kekaisaran Romawi.",
-      born: "-100-07-12", died: "-44-03-15",
-      note: "Sumber menyebut 12 atau 13 Juli.",
-      facts: [
-        "Bulan Juli dinamai dari namanya.",
-        "Kalender Julian yang ia berlakukan tahun 46 SM menjadi dasar kalender Masehi yang kita pakai sekarang."
-      ],
-      death: [
-        "Dibunuh pada Ides of March oleh sekelompok senator, termasuk Brutus, di Roma.",
-        "Kematiannya memicu perang saudara yang berujung pada berdirinya Kekaisaran Romawi di bawah Augustus, anak angkatnya."
-      ]
-    },
-    {
-      name: "Genghis Khan", checked: true, region: "asia", field: "politik",
-      sources: ["https://en.wikipedia.org/wiki/Genghis_Khan"],
-      context: "Lahir di tengah suku-suku Mongol yang saling berperang di stepa. Ia menyatukan mereka dan membangun kekaisaran darat terbesar sejarah, yang kelak membuat cucunya, Kubilai Khan, menyerang Jawa.",
-      born: "1162", approx: true, died: "1227-08-18",
-      note: "Tahun lahir perkiraan; sumber menyebut antara 1155 dan 1167.",
-      facts: [
-        "Nama aslinya Temüjin; gelar Genghis Khan ia terima tahun 1206 setelah menyatukan suku-suku Mongol.",
-        "Kekaisaran Mongol kelak menjadi kekaisaran daratan bersambung terbesar dalam sejarah."
-      ],
-      death: [
-        "Makamnya sampai sekarang belum pernah ditemukan.",
-        "Cucunya, Kubilai Khan, kelak mengirim pasukan ke Jawa, yang berujung pada berdirinya Majapahit."
-      ]
-    },
     {
       name: "Napoleon Bonaparte", checked: true, region: "eropa", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Napoleon"],
@@ -129,19 +83,6 @@ window.TIMELINE = {
       ],
       death: [
         "Menyumbangkan tanah di Manhattan senilai US$8,5 juta yang kini menjadi markas besar PBB."
-      ]
-    },
-    {
-      name: "Adolf Hitler", checked: true, region: "eropa", field: "politik",
-      sources: ["https://en.wikipedia.org/wiki/Adolf_Hitler"],
-      context: "Naik ke kekuasaan di Jerman yang terpukul kekalahan perang, hiperinflasi 1923, dan Great Depression. Krisis ekonomi itu membuat janji-janji radikalnya didengar jutaan pemilih.",
-      born: "1889-04-20", died: "1945-04-30",
-      facts: [
-        "Lahir di Braunau am Inn, Austria; baru menjadi warga negara Jerman tahun 1932.",
-        "Dua kali ditolak masuk Akademi Seni Rupa Wina, tahun 1907 dan 1908."
-      ],
-      death: [
-        "Bunuh diri di bunker Berlin, delapan hari sebelum Jerman menyerah tanpa syarat pada 8 Mei 1945."
       ]
     },
     {
@@ -1048,17 +989,6 @@ window.TIMELINE = {
         "Sumber berbeda soal tempat lahirnya: Jakarta atau Pontianak."
       ]
     },
-    {
-      name: "H.O.S. Tjokroaminoto", checked: true, region: "indonesia", field: "politik",
-      context: "Pemimpin Sarekat Islam, organisasi massa pertama yang besar di Hindia Belanda. Rumahnya di Surabaya menjadi 'sekolah' bagi pemuda yang kelak memimpin tiga aliran besar: nasionalis, komunis, dan Islam.",
-      born: "1882-08-16", died: "1934-12-17", sources: ["https://en.wikipedia.org/wiki/Oemar_Said_Tjokroaminoto"],
-      facts: [
-        "Dijuluki 'raja Jawa tanpa mahkota' oleh orang Belanda.",
-        "Rumah kosnya di Gang Peneleh, Surabaya, ditinggali Sukarno, Semaoen, Musso, dan Kartosoewirjo.",
-        "Sukarno menikahi putrinya, Siti Oetari, pada 1921.",
-        "Ditetapkan sebagai Pahlawan Nasional pada 1961."
-      ]
-    },
     {"name": "Adam Smith", "checked": true, "region": "eropa", "field": "ekonomi", "born": "1723-06-16", "died": "1790-07-17", "note": "Tanggal lahirnya tidak tercatat; ini tanggal pembaptisannya di Kirkcaldy, Skotlandia.", "context": "Profesor filsafat moral dari Skotlandia yang sering disebut bapak ilmu ekonomi. Ia hidup di masa merkantilisme, saat negara mengira kekayaan berarti menimbun emas, dan ia menjawab bahwa kekayaan bangsa berasal dari kerja dan perdagangan.", "sources": ["https://en.wikipedia.org/wiki/Adam_Smith"], "facts": ["Mengajar filsafat moral di Universitas Glasgow; buku pertamanya, The Theory of Moral Sentiments (1759), membahas simpati dan moral, bukan pasar.", "The Wealth of Nations (1776) membuka dengan contoh pabrik peniti: sepuluh pekerja yang membagi tugas bisa membuat puluhan ribu peniti sehari.", "Istilah 'invisible hand' yang terkenal itu hanya muncul sekali di The Wealth of Nations.", "Di akhir hidupnya ia justru bekerja sebagai komisaris bea cukai di Edinburgh."], "death": ["Wafat di Edinburgh tahun 1790. Sebelum meninggal ia meminta sebagian besar naskahnya yang belum terbit dibakar."]},
     {"name": "David Ricardo", "checked": true, "region": "eropa", "field": "ekonomi", "born": "1772-04-18", "died": "1823-09-11", "context": "Pialang saham London yang kaya raya lalu menjadi ekonom paling berpengaruh setelah Adam Smith. Ia menjelaskan kenapa negara tetap untung berdagang walaupun lebih jago dalam segala hal.", "sources": ["https://en.wikipedia.org/wiki/David_Ricardo"], "facts": ["Anak keluarga Yahudi Sefardim asal Belanda; mulai bekerja bersama ayahnya di bursa London umur 14.", "Tertarik ekonomi setelah membaca The Wealth of Nations tahun 1799.", "Principles of Political Economy and Taxation (1817) memakai contoh kain Inggris dan anggur Portugal untuk menjelaskan keunggulan komparatif.", "Menjadi anggota parlemen Inggris sejak 1819 sampai wafat."], "death": ["Wafat tahun 1823 karena infeksi telinga, di usia 51 tahun."]},
     {"name": "Karl Marx", "checked": true, "region": "eropa", "field": "ekonomi", "born": "1818-05-05", "died": "1883-03-14", "context": "Filsuf dan ekonom Jerman yang menyaksikan buruh pabrik bekerja 14 jam sehari di awal Revolusi Industri. Ia meramalkan kapitalisme akan runtuh oleh perjuangan kelas, dan gagasannya kelak dipakai negara-negara komunis.", "sources": ["https://en.wikipedia.org/wiki/Karl_Marx"], "facts": ["Belajar hukum dan filsafat di Bonn dan Berlin, lalu bekerja sebagai jurnalis.", "Diusir dari Prusia, Prancis, dan Belgia, lalu menetap di London sejak 1849.", "Bertahun-tahun meneliti di ruang baca British Museum untuk menulis Das Kapital; jilid pertamanya terbit 1867.", "Hidup sering miskin dan bergantung pada bantuan sahabatnya, Friedrich Engels."], "death": ["Wafat di London tahun 1883 dan dimakamkan di pemakaman Highgate. Jilid kedua dan ketiga Das Kapital disunting Engels setelah ia wafat."]},
@@ -1838,31 +1768,6 @@ window.TIMELINE = {
       facts: ["Kini dimiliki Grup Tata (74,9%) dan Singapore Airlines (25,1%)."]
     },
     {
-      title: "Achilles dan Perang Troya", checked: true, region: "eropa", field: "perang",
-      sources: ["https://en.wikipedia.org/wiki/Trojan_War"],
-      effects: [["Pertempuran Gaugamela", "Aleksander mengidolakan Achilles dan membawa Iliad ke medan perang; ia ingin menjadi Achilles yang baru."]],
-      context: "Perang Troya berada di batas antara mitos dan sejarah. Arkeologi menunjukkan kota Troya memang pernah dihancurkan sekitar abad ke-12 SM, di masa runtuhnya peradaban Zaman Perunggu di Mediterania timur.",
-      date: "-1250", end: "-1180", approx: true,
-      note: "Kisah legenda; tahunnya perkiraan para sejarawan.",
-      facts: [
-        "Kisahnya ditulis Homer dalam Iliad sekitar abad ke-8 SM, ratusan tahun setelah perang itu terjadi.",
-        "Situs kota Troya diyakini berada di Hisarlik, Turki, dan mulai digali Heinrich Schliemann tahun 1870.",
-        "Cerita bahwa titik lemah Achilles ada di tumitnya tidak ada di Iliad; cerita itu baru muncul berabad-abad kemudian."
-      ]
-    },
-    {
-      title: "Berdirinya Majapahit", checked: true, region: "indonesia", field: "politik",
-      sources: ["https://en.wikipedia.org/wiki/Majapahit"],
-      context: "Majapahit lahir dari kekacauan setelah Singhasari runtuh dan Mongol menyerbu Jawa. Kerajaan ini kemudian menguasai jalur dagang rempah Nusantara dan sering dijadikan rujukan wilayah 'Indonesia' sebelum kolonialisme.",
-      date: "1293-11-10",
-      note: "Tanggal tradisional penobatan Raden Wijaya.",
-      facts: [
-        "Raden Wijaya memanfaatkan pasukan Mongol kiriman Kubilai Khan, cucu Genghis Khan, untuk mengalahkan Jayakatwang, lalu berbalik mengusir pasukan Mongol itu.",
-        "Namanya diambil dari buah maja yang terasa pahit.",
-        "Mencapai puncak kejayaan di bawah Hayam Wuruk dan Mahapatih Gajah Mada, pengucap Sumpah Palapa."
-      ]
-    },
-    {
       title: "Singapura merdeka", checked: true, region: "asia", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Proclamation_of_Singapore"],
       effects: [["Temasek didirikan", "Negara kecil yang baru merdeka membangun perusahaan-perusahaan negara, lalu menyatukannya di Temasek."]],
@@ -1875,58 +1780,21 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Gerakan 30 September (G30S/PKI)", checked: true, region: "indonesia", field: "politik",
-      sources: ["https://en.wikipedia.org/wiki/30_September_Movement"],
-      who: ["Soeharto", "Sukarno"],
-      effects: [["Supersemar", "Kekacauan setelah G30S melemahkan Sukarno dan menaikkan posisi Soeharto."]],
-      context: "Di tengah persaingan tajam antara Angkatan Darat dan PKI, ekonomi yang hancur dan inflasi ratusan persen, enam jenderal dibunuh malam itu. Peristiwa ini berujung pembunuhan massal anggota dan simpatisan PKI dan naiknya Soeharto.",
-      date: "1965-09-30",
-      facts: [
-        "Pada malam 30 September menuju 1 Oktober, enam jenderal dan Lettu Pierre Tendean diculik dan dibunuh; jasad mereka ditemukan di Lubang Buaya.",
-        "Soeharto, yang saat itu menjabat Panglima Kostrad, mengambil alih kendali keamanan.",
-        "Peristiwa ini disusul pembunuhan massal 1965–1966 terhadap orang-orang yang dituduh komunis, dengan korban diperkirakan ratusan ribu jiwa."
-      ]
-    },
-    {
-      title: "Supersemar", checked: true, region: "indonesia", field: "politik",
-      sources: ["https://en.wikipedia.org/wiki/Supersemar"],
-      who: ["Soeharto", "Sukarno"],
-      effects: [["IGGI dibentuk", "Pemerintahan baru yang antikomunis cepat mendapat kepercayaan dan pinjaman negara Barat."], ["Soeharto dilantik sebagai Pejabat Presiden", "Wewenang dari Supersemar dipakai Soeharto untuk menyingkirkan lawan-lawan politiknya."], ["UU Penanaman Modal Asing 1967", "Pemerintahan baru berbalik membuka diri bagi modal Barat."]],
-      context: "Setelah G30S, Sukarno masih presiden tapi kekuasaannya melemah. Surat perintah ini menjadi dasar Soeharto membubarkan PKI dan mengambil alih kendali pemerintahan secara bertahap.",
-      date: "1966-03-11",
-      facts: [
-        "Surat Perintah Sebelas Maret dari Presiden Sukarno memberi Soeharto wewenang memulihkan keamanan.",
-        "Sehari kemudian Soeharto memakainya untuk membubarkan PKI.",
-        "Naskah aslinya tidak pernah ditemukan; Arsip Nasional menyimpan beberapa versi yang isinya berbeda."
-      ]
-    },
-    {
       title: "Soeharto dilantik sebagai Pejabat Presiden", checked: true, region: "indonesia", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Transition_to_the_New_Order"],
       who: ["Soeharto"],
-      effects: [["Soeharto dilantik sebagai Presiden penuh", "Setahun menjabat, MPRS mengukuhkannya sebagai presiden."]],
       context: "MPRS mencabut mandat Sukarno setelah pidato pertanggungjawabannya ditolak. Soeharto memimpin dengan dukungan militer dan para ekonom yang merancang pemulihan ekonomi.",
       date: "1967-03-12",
       facts: [
         "Sidang Istimewa MPRS mencabut kekuasaan Sukarno dan mengangkat Soeharto sebagai Pejabat Presiden."
-      ]
-    },
-    {
-      title: "Soeharto dilantik sebagai Presiden penuh", checked: true, region: "indonesia", field: "politik",
-      sources: ["https://en.wikipedia.org/wiki/Suharto", "https://en.wikipedia.org/wiki/Transition_to_the_New_Order"],
-      who: ["Soeharto"],
-      effects: [["Pelita I dimulai", "Soeharto mulai menjalankan pembangunan terencana."]],
-      context: "Setelah setahun sebagai pejabat presiden, Soeharto resmi berkuasa penuh. Inilah awal Orde Baru yang berlangsung 30 tahun, era tumbuhnya konglomerat yang dekat dengan kekuasaan.",
-      date: "1968-03-27",
-      facts: [
-        "Setelah ini Soeharto dipilih kembali oleh MPR enam kali berturut-turut, hingga tahun 1998."
-      ]
+      ],
+      effects: [["Pelita I dimulai", "Soeharto mulai menjalankan pembangunan terencana."]]
     },
     {
       title: "Soeharto lengser", checked: true, region: "indonesia", field: "politik",
       sources: ["https://en.wikipedia.org/wiki/Fall_of_Suharto"],
       who: ["Soeharto", "B. J. Habibie"],
-      effects: [["Referendum Timor Timur", "Habibie, pengganti Soeharto, membuka opsi yang tak terbayangkan di era sebelumnya."], ["Bob Hasan divonis korupsi", "Setelah Soeharto jatuh, kroni-kroninya mulai diadili."], ["Pemilu 1999", "Penggantinya, Habibie, mempercepat pemilu dan membebaskan pendirian partai."], ["Bank Indonesia menjadi independen", "Pemerintahan Habibie mengesahkan UU BI yang baru."]],
+      effects: [["Bob Hasan divonis korupsi", "Setelah Soeharto jatuh, kroni-kroninya mulai diadili."], ["Bank Indonesia menjadi independen", "Pemerintahan Habibie mengesahkan UU BI yang baru."]],
       context: "Krisis moneter, kenaikan harga BBM, penembakan mahasiswa Trisakti, dan kerusuhan Mei membuat dukungan terhadap Soeharto runtuh. Mundurnya Soeharto mengakhiri Orde Baru dan membuka era Reformasi.",
       date: "1998-05-21",
       facts: [
@@ -2953,7 +2821,6 @@ window.TIMELINE = {
         "Lima puluh satu tahun kemudian, lewat Inalum, Indonesia mengambil alih 51 persen sahamnya."
       ],
       effects: [
-        ["Pepera di Papua", "Tambang Ertsberg yang dikontrak tahun 1967 menambah taruhan ekonomi Jakarta untuk memastikan Papua tetap di Indonesia."],
         ["UU Minerba 2009", "Kontrak karya warisan 1967 dianggap terlalu menguntungkan perusahaan asing, sehingga rezimnya diganti."],
         ["Indonesia ambil alih 51% saham Freeport", "Kontrak era 1967 akhirnya dinegosiasi ulang dan sahamnya dibeli negara."]
       ]
@@ -3461,7 +3328,6 @@ window.TIMELINE = {
     },
     {
       title: "Hiperinflasi Jerman", checked: true, region: "eropa", field: "ekonomi",
-      who: ["Adolf Hitler"],
       context: "Jerman kalah perang dan dibebani pampasan besar oleh Perjanjian Versailles. Ketika Prancis menduduki Ruhr karena pembayaran tertunda, pemerintah membayar pekerja yang mogok dengan uang cetakan baru.",
       date: "1923-11-15", sources: ["https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic"],
       note: "Rentenmark diterbitkan",
@@ -3778,66 +3644,6 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Pertempuran Gaugamela", checked: true, region: "asia", field: "perang",
-      effects: [["Caesar menyeberangi Sungai Rubicon", "Caesar konon menangis di depan patung Aleksander karena di usia yang sama belum berbuat apa-apa; ia ingin menyamai sang penakluk."]],
-      date: "-331-10-01", sources: ["https://en.wikipedia.org/wiki/Battle_of_Gaugamela"],
-      who: ["Alexander Agung"],
-      context: "Persia adalah kekaisaran terbesar di dunia saat itu. Alexander, raja muda Makedonia, menyeberang ke Asia dengan alasan membalas invasi Persia ke Yunani satu setengah abad sebelumnya.",
-      facts: [
-        "Pasukan Alexander yang jauh lebih kecil mengalahkan tentara Raja Darius III di dataran dekat Mosul, Irak sekarang.",
-        "Darius melarikan diri lalu dibunuh bawahannya; Kekaisaran Akhemeniyah runtuh dan Alexander menguasai Babilonia, Susa, dan Persepolis."
-      ]
-    },
-    {
-      title: "Caesar menyeberangi Sungai Rubicon", checked: true, region: "eropa", field: "politik",
-      date: "-49-01-10", sources: ["https://en.wikipedia.org/wiki/Crossing_the_Rubicon"],
-      who: ["Julius Caesar"],
-      context: "Senat Roma memerintahkan Caesar membubarkan pasukannya setelah ia menaklukkan Galia. Membawa tentara melewati Sungai Rubicon ke Italia berarti melanggar hukum dan menyatakan perang saudara.",
-      facts: [
-        "Ungkapan 'alea iacta est' (dadu sudah dilempar) dikaitkan dengan momen ini.",
-        "Caesar memenangi perang saudara melawan Pompeius dan menjadi diktator seumur hidup, sampai dibunuh pada Idus Maret 44 SM."
-      ],
-      effects: [
-        ["Augustus menjadi kaisar pertama Romawi", "Pembunuhan Caesar memicu perang saudara baru yang dimenangi anak angkatnya, Oktavianus."]
-      ]
-    },
-    {
-      title: "Augustus menjadi kaisar pertama Romawi", checked: true, region: "eropa", field: "politik",
-      date: "-27-01-16", sources: ["https://en.wikipedia.org/wiki/Augustus"],
-      context: "Setelah Caesar dibunuh, Roma kembali dilanda perang saudara. Pemenangnya, Oktavianus, mengakhiri republik tanpa pernah menyebut dirinya raja.",
-      facts: [
-        "Senat memberinya gelar Augustus; ia memerintah sampai wafat tahun 14 M.",
-        "Masa damai panjang yang disebut Pax Romana dimulai dan berlangsung sekitar dua abad."
-      ]
-    },
-    {
-      title: "Temujin dinobatkan menjadi Genghis Khan", checked: true, region: "asia", field: "politik",
-      date: "1206", sources: ["https://en.wikipedia.org/wiki/Genghis_Khan"],
-      who: ["Genghis Khan"],
-      context: "Suku-suku stepa Mongolia selama berabad-abad saling berperang. Temujin menyatukan mereka lewat aliansi dan penaklukan, lalu memimpin mereka keluar dari stepa.",
-      facts: [
-        "Kurultai (dewan para kepala suku) di hulu Sungai Onon mengangkatnya sebagai Genghis Khan.",
-        "Dari sini lahir Kekaisaran Mongol, kekaisaran darat bersambung terbesar dalam sejarah."
-      ],
-      effects: [
-        ["Kubilai Khan menerbitkan uang kertas chao", "Kekaisaran yang dibangun Genghis diwarisi cucunya, Kubilai, yang menguasai seluruh Tiongkok."],
-        ["Pasukan Mongol menyerbu Jawa", "Cucunya, Kubilai Khan, mewarisi ambisi menundukkan negeri-negeri di selatan, termasuk Jawa."]
-      ]
-    },
-    {
-      title: "Pasukan Mongol menyerbu Jawa", checked: true, region: "indonesia", field: "perang",
-      who: ["Kubilai Khan"],
-      date: "1293", sources: ["https://en.wikipedia.org/wiki/Mongol_invasion_of_Java"],
-      context: "Kubilai Khan marah karena utusannya dilukai Raja Kertanegara dari Singasari. Ia mengirim armada besar ke Jawa, tapi ketika armada tiba, Kertanegara sudah tewas dibunuh Jayakatwang dari Kediri.",
-      facts: [
-        "Raden Wijaya, menantu Kertanegara, bersekutu dengan pasukan Mongol untuk menumbangkan Jayakatwang.",
-        "Setelah Kediri jatuh, Wijaya berbalik menyerang pasukan Mongol hingga mereka pulang ke Tiongkok."
-      ],
-      effects: [
-        ["Berdirinya Majapahit", "Raden Wijaya memakai kekuatan Mongol untuk mengalahkan Kediri, lalu mendirikan Majapahit."]
-      ]
-    },
-    {
       title: "Revolusi Prancis", checked: true, region: "eropa", field: "politik",
       date: "1789-07-14", sources: ["https://en.wikipedia.org/wiki/French_Revolution"],
       context: "Prancis bangkrut setelah membiayai perang, termasuk membantu kemerdekaan Amerika, sementara rakyat kelaparan karena harga roti melambung. Kemarahan pada raja dan kaum bangsawan meledak di Paris.",
@@ -3974,21 +3780,7 @@ window.TIMELINE = {
         "Tiga programnya: irigasi, edukasi, dan emigrasi (transmigrasi).",
         "Sekolah bagi bumiputra bertambah dan melahirkan kaum terpelajar yang kelak memimpin pergerakan nasional."
       ],
-      effects: [
-        ["Budi Utomo didirikan", "Pelajar STOVIA, hasil pendidikan era Politik Etis, mendirikan organisasi modern pertama."]
-      ]
-    },
-    {
-      title: "Budi Utomo didirikan", checked: true, region: "indonesia", field: "politik",
-      date: "1908-05-20", sources: ["https://en.wikipedia.org/wiki/Budi_Utomo"],
-      context: "Pelajar sekolah dokter STOVIA ingin memajukan bangsanya lewat pendidikan dan kebudayaan. Tanggal berdirinya kini diperingati sebagai Hari Kebangkitan Nasional.",
-      facts: [
-        "Didirikan Soetomo dan kawan-kawan di STOVIA, Batavia, terinspirasi dokter Wahidin Sudirohusodo.",
-        "Disusul organisasi lain seperti Sarekat Islam dan Indische Partij."
-      ],
-      effects: [
-        ["Sumpah Pemuda", "Organisasi-organisasi pergerakan melahirkan generasi pemuda yang ingin bersatu sebagai satu bangsa."]
-      ]
+      effects: [["Proklamasi Kemerdekaan Indonesia", "Sekolah melahirkan kaum terpelajar yang kelak memimpin gerakan kemerdekaan."]]
     },
     {
       title: "Standard Oil dipecah", checked: true, region: "amerika", field: "bisnis",
@@ -4054,21 +3846,8 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Sumpah Pemuda", checked: true, region: "indonesia", field: "politik",
-      date: "1928-10-28", sources: ["https://en.wikipedia.org/wiki/Youth_Pledge"],
-      context: "Organisasi pemuda masih terpecah menurut daerah, seperti Jong Java dan Jong Sumatranen Bond. Kongres Pemuda II menyatukan cita-cita satu tanah air, satu bangsa, dan satu bahasa: Indonesia.",
-      facts: [
-        "Diikrarkan di Batavia pada penutupan Kongres Pemuda II.",
-        "Lagu Indonesia Raya karya W.R. Supratman pertama kali diperdengarkan di kongres ini."
-      ],
-      effects: [
-        ["Proklamasi Kemerdekaan Indonesia", "Gagasan satu bangsa Indonesia menjadi dasar negara yang diproklamasikan 17 tahun kemudian."]
-      ]
-    },
-    {
       title: "Hitler menjadi Kanselir Jerman", checked: true, region: "eropa", field: "politik",
       date: "1933-01-30", sources: ["https://en.wikipedia.org/wiki/Adolf_Hitler%27s_rise_to_power"],
-      who: ["Adolf Hitler"],
       context: "Great Depression membuat sekitar enam juta orang Jerman menganggur. Partai Nazi menjadi partai terbesar di parlemen, dan para politisi konservatif mengira bisa mengendalikan Hitler.",
       facts: [
         "Presiden Hindenburg mengangkat Hitler sebagai kanselir.",
@@ -4081,7 +3860,6 @@ window.TIMELINE = {
     {
       title: "Perang Dunia II pecah di Eropa", checked: true, region: "eropa", field: "perang",
       date: "1939-09-01", sources: ["https://en.wikipedia.org/wiki/World_War_II"],
-      who: ["Adolf Hitler"],
       context: "Jerman di bawah Hitler mencaplok Austria dan Cekoslowakia tanpa perlawanan berarti. Saat Jerman menyerbu Polandia, Inggris dan Prancis akhirnya menyatakan perang.",
       facts: [
         "Jerman menyerbu Polandia pada 1 September 1939; Inggris dan Prancis menyatakan perang dua hari kemudian.",
@@ -4134,18 +3912,6 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Bom atom Hiroshima dan Nagasaki", checked: true, region: "asia", field: "perang",
-      date: "1945-08-06", sources: ["https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki"],
-      context: "Amerika ingin mengakhiri perang tanpa menyerbu daratan Jepang, yang diperkirakan menelan banyak korban di kedua pihak.",
-      facts: [
-        "Bom atom dijatuhkan di Hiroshima (6 Agustus) dan Nagasaki (9 Agustus); lebih dari 100 ribu orang tewas seketika.",
-        "Kaisar Hirohito mengumumkan penyerahan Jepang pada 15 Agustus 1945."
-      ],
-      effects: [
-        ["Proklamasi Kemerdekaan Indonesia", "Kekosongan kekuasaan setelah Jepang menyerah dimanfaatkan para pemuda untuk mendesak proklamasi."]
-      ]
-    },
-    {
       title: "Proklamasi Kemerdekaan Indonesia", checked: true, region: "indonesia", field: "politik",
       who: ["Sukarno", "Mohammad Hatta"],
       date: "1945-08-17", sources: ["https://en.wikipedia.org/wiki/Proclamation_of_Indonesian_Independence"],
@@ -4188,7 +3954,6 @@ window.TIMELINE = {
         "Indonesia termasuk negara pertama yang mengakui RRT (1950); hubungan diplomatik dibekukan pada 1967 dan baru dipulihkan pada 1990."
       ],
       effects: [
-        ["Konferensi Asia-Afrika di Bandung", "Zhou Enlai datang ke Bandung; KAA menjadi panggung diplomasi besar pertama RRT di dunia ketiga."],
         ["Lompatan Jauh ke Depan", "Mao ingin membuktikan Tiongkok komunis bisa cepat menyusul negara industri."]
       ]
     },
@@ -4201,19 +3966,7 @@ window.TIMELINE = {
         "Permintaan karet dan timah untuk perang melambungkan harga komoditas; Indonesia menikmati 'bonanza Korea' 1950–1951."
       ],
       effects: [
-        ["Konferensi Asia-Afrika di Bandung", "Perang Korea memperlihatkan bahaya terseret Perang Dingin; negara-negara yang baru merdeka mencari jalan ketiga."],
         ["Kudeta Park Chung-hee dan lahirnya chaebol", "Korea Selatan yang hancur dan miskin setelah perang menjadi latar kudeta militer."]
-      ]
-    },
-    {
-      title: "Konferensi Asia-Afrika di Bandung", checked: true, region: "indonesia", field: "politik",
-      who: ["Sukarno"],
-      effects: [["PP 10/1959 melarang pedagang asing di desa", "Di sela KAA, Indonesia dan RRT meneken perjanjian dwikewarganegaraan; status warga keturunan Tionghoa yang belum jelas inilah yang kemudian disasar PP 10/1959."], ["Indonesia bergabung dengan BRICS", "Solidaritas negara-negara Selatan yang dirintis di Bandung kembali dijadikan rujukan saat Indonesia masuk BRICS."]],
-      date: "1955-04-18", sources: ["https://en.wikipedia.org/wiki/Asian%E2%80%93African_Conference"],
-      context: "Banyak negara Asia dan Afrika baru merdeka dan tak ingin terseret persaingan blok Amerika dan Soviet.",
-      facts: [
-        "Dihadiri 29 negara, antara lain Nehru (India), Zhou Enlai (Tiongkok), dan Nasser (Mesir).",
-        "Dasasila Bandung menjadi cikal bakal Gerakan Non-Blok (1961)."
       ]
     },
     {
@@ -4225,9 +3978,7 @@ window.TIMELINE = {
         "Laporan panen yang dilebih-lebihkan membuat negara menyita gandum terlalu banyak dari desa.",
         "Kelaparan besar yang menyusul menewaskan sekitar 15 sampai 45 juta orang, menurut berbagai perkiraan."
       ],
-      effects: [
-        ["Revolusi Kebudayaan", "Dikritik atas kegagalan ini, Mao melancarkan Revolusi Kebudayaan untuk menyingkirkan lawan-lawannya di partai."]
-      ]
+      effects: [["Deng Xiaoping membuka ekonomi Tiongkok", "Bencana ini jadi pelajaran mahal. Setelah Mao wafat (1976), Deng memilih jalan yang memberi ruang bagi pasar."]]
     },
     {
       title: "Dekret Presiden 5 Juli 1959", checked: true, region: "indonesia", field: "politik",
@@ -4291,19 +4042,6 @@ window.TIMELINE = {
       effects: [
         ["Rupiah khusus Riau dan Irian Barat", "Saat bermusuhan dengan Malaysia, Indonesia tak mau Riau terus memakai dolar Malaya."],
         ["Redenominasi rupiah 1965", "Biaya konfrontasi dibiayai dengan mencetak uang, sehingga inflasi meledak."]
-      ]
-    },
-    {
-      title: "Revolusi Kebudayaan", checked: true, region: "asia", field: "politik",
-      date: "1966-05-16", end: "1976-10-06", sources: ["https://en.wikipedia.org/wiki/Cultural_Revolution"],
-      who: ["Mao Zedong"],
-      context: "Mao merasa tersisih setelah kegagalan Lompatan Jauh ke Depan. Ia menggerakkan kaum muda untuk menyerang 'unsur borjuis' di partai dan masyarakat.",
-      facts: [
-        "Pengawal Merah menyerang guru, intelektual, dan pejabat partai; sekolah dan universitas lumpuh bertahun-tahun.",
-        "Berakhir setelah Mao wafat dan 'Komplotan Empat' ditangkap pada Oktober 1976; Deng Xiaoping sendiri sempat dua kali disingkirkan."
-      ],
-      effects: [
-        ["Deng Xiaoping membuka ekonomi Tiongkok", "Kehancuran ekonomi dan trauma Revolusi Kebudayaan mendorong jalan reformasi yang pragmatis."]
       ]
     },
     {
@@ -4433,32 +4171,6 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Tragedi Trisakti", checked: true, region: "indonesia", field: "politik",
-      date: "1998-05-12", sources: ["https://en.wikipedia.org/wiki/Trisakti_shootings"],
-      context: "Harga-harga melonjak, termasuk BBM yang dinaikkan awal Mei 1998 sesuai program IMF. Mahasiswa di seluruh Indonesia berdemonstrasi menuntut Soeharto mundur.",
-      facts: [
-        "Empat mahasiswa Universitas Trisakti tewas ditembak saat berdemonstrasi di kampus Grogol, Jakarta.",
-        "Sehari kemudian kerusuhan besar meletus di Jakarta dan kota-kota lain."
-      ],
-      effects: [
-        ["Kerusuhan Mei 1998 dan BCA diambil alih negara", "Kematian mahasiswa menyulut kerusuhan besar 13–15 Mei."],
-        ["Soeharto lengser", "Gelombang protes setelah Trisakti membuat Soeharto kehilangan dukungan."]
-      ]
-    },
-    {
-      title: "Pemilu 1999", checked: true, region: "indonesia", field: "politik",
-      who: ["B. J. Habibie"],
-      date: "1999-06-07", sources: ["https://en.wikipedia.org/wiki/1999_Indonesian_legislative_election"],
-      context: "Pemilu bebas pertama sejak 1955, setelah pembatasan partai era Orde Baru dicabut.",
-      facts: [
-        "Diikuti 48 partai; PDI Perjuangan pimpinan Megawati meraih suara terbanyak, sekitar 34 persen.",
-        "MPR kemudian memilih Abdurrahman Wahid (Gus Dur) sebagai presiden pada Oktober 1999."
-      ],
-      effects: [
-        ["Otonomi daerah berlaku", "Pemerintahan hasil pemilu menyerahkan banyak kewenangan ke daerah."]
-      ]
-    },
-    {
       title: "Alfa Minimart pertama dibuka", checked: true, region: "indonesia", field: "bisnis",
       date: "1999-10-18", sources: ["https://en.wikipedia.org/wiki/Alfamart"],
       who: ["Djoko Susanto"],
@@ -4510,17 +4222,7 @@ window.TIMELINE = {
         "Amerika melancarkan 'perang melawan teror' ke Afganistan (2001) dan Irak (2003)."
       ],
       effects: [
-        ["Bom Bali", "Jaringan Jemaah Islamiyah yang terkait al-Qaeda menyasar turis Barat di Asia Tenggara."],
         ["Lehman Brothers bangkrut", "The Fed memangkas bunga tajam setelah 2001; kredit murah ikut menggelembungkan pasar perumahan Amerika."]
-      ]
-    },
-    {
-      title: "Bom Bali", checked: true, region: "indonesia", field: "politik",
-      date: "2002-10-12", sources: ["https://en.wikipedia.org/wiki/2002_Bali_bombings"],
-      context: "Jaringan Jemaah Islamiyah, yang terhubung dengan al-Qaeda, menyasar turis asing di kawasan hiburan Kuta.",
-      facts: [
-        "202 orang tewas, 88 di antaranya warga Australia.",
-        "Pariwisata Bali anjlok; Polri membentuk Detasemen Khusus 88 Antiteror pada 2003."
       ]
     },
     {
@@ -4548,16 +4250,6 @@ window.TIMELINE = {
       effects: [
         ["Harga BBM naik 2005 dan BLT", "Pemerintahan baru memilih memotong subsidi BBM yang membebani anggaran."],
         ["Indonesia melunasi utang IMF", "Pemerintah SBY memilih melunasi pinjaman IMF lebih cepat."]
-      ]
-    },
-    {
-      title: "Tsunami Aceh", checked: true, region: "indonesia", field: "politik",
-      effects: [["Perjanjian damai Helsinki", "Tsunami menewaskan lebih dari 160 ribu orang di Aceh dan memaksa kedua pihak berunding."]],
-      date: "2004-12-26", sources: ["https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami"],
-      context: "Gempa bermagnitudo 9,1 di lepas pantai barat Sumatra memicu tsunami di seluruh Samudra Hindia.",
-      facts: [
-        "Sekitar 230 ribu orang tewas di 14 negara, lebih dari 160 ribu di antaranya di Aceh.",
-        "Bencana ini mempercepat perundingan damai pemerintah dan GAM, yang ditandatangani di Helsinki pada 15 Agustus 2005."
       ]
     },
     {
@@ -4794,19 +4486,6 @@ window.TIMELINE = {
       ]
     },
     {
-      title: "Partai Gerindra didirikan", checked: true, region: "indonesia", field: "politik",
-      date: "2008-02-06", sources: ["https://en.wikipedia.org/wiki/Gerindra_Party"],
-      who: ["Prabowo Subianto", "Hashim Djojohadikusumo"],
-      context: "Prabowo gagal menjadi calon presiden lewat konvensi Golkar 2004. Adiknya, Hashim, ikut mendorong pendirian partai baru sebagai kendaraan politik dan menjadi salah satu pendukung pendanaannya.",
-      facts: [
-        "Hashim disebut mengusulkan kata 'Gerakan' dalam nama Gerakan Indonesia Raya dan membiayai iklan televisinya menjelang Pemilu 2009.",
-        "Gerindra menjadi kendaraan Prabowo dalam pemilu presiden 2014, 2019, dan 2024."
-      ],
-      effects: [
-        ["Prabowo dilantik menjadi presiden", "Lewat Gerindra, Prabowo maju tiga kali sampai akhirnya menang pada 2024."]
-      ]
-    },
-    {
       title: "Bandara Dhoho Kediri beroperasi", checked: true, region: "indonesia", field: "bisnis",
       date: "2024-04-05", sources: ["https://www.cnbcindonesia.com/news/20240405160453-4-528819/bandara-dhoho-kediri-rp-13-t-milik-gudang-garam-akhirnya-beroperasi", "https://ekonomi.bisnis.com/read/20251025/98/1923321/bandara-dhoho-kediri-beroperasi-kembali-10-november-ini-maskapai-dan-rutenya"],
       who: ["Susilo Wonowidjojo"],
@@ -4824,22 +4503,6 @@ window.TIMELINE = {
         "Berakhir dengan Perjanjian Nanking (1842): Hong Kong diserahkan ke Inggris dan lima pelabuhan dibuka untuk dagang asing.",
         "Tiongkok harus membayar ganti rugi 21 juta dolar perak.",
         "Opium juga jadi sumber uang besar di Hindia Belanda lewat sistem pacht (borongan) opium yang dipegang pengusaha Tionghoa, termasuk Oei Tiong Ham di Semarang."
-      ],
-      effects: [
-        ["Pemberontakan Taiping", "Kekalahan perang dan banjir opium melemahkan Qing dan memiskinkan Tiongkok selatan, lahan subur bagi pemberontakan besar."]
-      ]
-    },
-    {
-      title: "Pemberontakan Taiping", checked: true, region: "asia", field: "perang",
-      date: "1850-12", end: "1864-07", sources: ["https://en.wikipedia.org/wiki/Taiping_Rebellion", "https://en.wikipedia.org/wiki/Oei_Tjie_Sien"],
-      context: "Hong Xiuquan, yang mengaku adik Yesus, memimpin pemberontakan melawan Dinasti Qing dari Tiongkok selatan. Perang saudara ini salah satu yang paling mematikan dalam sejarah, dan mendorong gelombang orang Tionghoa merantau ke Asia Tenggara, termasuk ke Jawa.",
-      facts: [
-        "Korban tewas diperkirakan 20 sampai 30 juta orang.",
-        "Kaum Taiping menjadikan Nanjing ibu kota 'Kerajaan Surgawi' selama 11 tahun.",
-        "Oei Tjie Sien, ayah Oei Tiong Ham, ikut dalam pemberontakan ini lalu lari ke Semarang sekitar 1858."
-      ],
-      effects: [
-        ["Kian Gwan didirikan", "Oei Tjie Sien, yang lari dari Tiongkok setelah ikut pemberontakan ini, mendirikan Kian Gwan di Semarang lima tahun kemudian."]
       ]
     },
     {
@@ -4894,23 +4557,7 @@ window.TIMELINE = {
         "Dewan Keamanan PBB turun tangan dan membentuk Komisi Tiga Negara.",
         "Berujung Perjanjian Renville (Januari 1948) yang mempersempit wilayah Republik."
       ],
-      effects: [
-        ["Agresi Militer Belanda II", "Renville gagal dijalankan, Belanda menyerang lagi dan merebut ibu kota Yogyakarta."]
-      ]
-    },
-    {
-      title: "Agresi Militer Belanda II", checked: true, region: "indonesia", field: "perang",
-      date: "1948-12-19", end: "1949-01-05", sources: ["https://en.wikipedia.org/wiki/Operation_Kraai"],
-      who: ["Sukarno", "Mohammad Hatta", "Soeharto", "Sjafruddin Prawiranegara"],
-      context: "Belanda menyerbu Yogyakarta dan menawan Sukarno, Hatta, dan para menteri. Tapi tentara Republik terus bergerilya, dan serangan ini membuat Belanda dikecam dunia, terutama Amerika.",
-      facts: [
-        "Sjafruddin Prawiranegara membentuk Pemerintahan Darurat Republik Indonesia (PDRI) di Sumatra Barat.",
-        "Serangan Umum 1 Maret 1949, dengan Soeharto sebagai salah satu komandan, menduduki Yogyakarta selama enam jam untuk membuktikan Republik masih ada.",
-        "Amerika menghentikan bantuan Marshall Plan untuk Hindia Belanda, dan sebagian senator mengancam bantuan untuk Belanda sendiri."
-      ],
-      effects: [
-        ["Konferensi Meja Bundar", "Tekanan internasional dan perlawanan gerilya memaksa Belanda kembali berunding sampai mengakui kedaulatan."]
-      ]
+      effects: [["Konferensi Meja Bundar", "Belanda menyerang lagi pada Desember 1948. Tekanan PBB dan Amerika akhirnya membawanya ke meja perundingan."]]
     },
     {
       title: "Pemberontakan PRRI/Permesta", checked: true, region: "indonesia", field: "perang",
@@ -4938,32 +4585,8 @@ window.TIMELINE = {
         "Pembelian kapal perang, pesawat, dan senjata Soviet membebani anggaran dan utang luar negeri."
       ],
       effects: [
-        ["Perjanjian New York", "Amerika, khawatir Indonesia condong ke Soviet, menekan Belanda menyerahkan Papua lewat PBB."],
         ["Konfrontasi Indonesia–Malaysia", "Berhasil merebut Papua lewat ancaman militer, Sukarno memakai cara yang sama terhadap pembentukan Malaysia."],
         ["Redenominasi rupiah 1965", "Belanja militer dan utang senjata Soviet ikut membengkakkan defisit yang ditutup dengan mencetak uang."]
-      ]
-    },
-    {
-      title: "Perjanjian New York", checked: true, region: "dunia", field: "politik",
-      date: "1962-08-15", sources: ["https://en.wikipedia.org/wiki/New_York_Agreement"],
-      context: "Ditengahi diplomat Amerika Ellsworth Bunker, Belanda setuju menyerahkan Papua Barat ke pemerintahan sementara PBB, lalu ke Indonesia, dengan syarat rakyat Papua diberi kesempatan menentukan pilihan.",
-      facts: [
-        "UNTEA, pemerintahan sementara PBB, memerintah Papua dari Oktober 1962 sampai Mei 1963.",
-        "Indonesia resmi memerintah Papua mulai 1 Mei 1963.",
-        "Perjanjian mensyaratkan 'tindakan pilih bebas' paling lambat 1969."
-      ],
-      effects: [
-        ["Pepera di Papua", "Syarat penentuan pendapat rakyat dalam perjanjian ini dijalankan tujuh tahun kemudian."]
-      ]
-    },
-    {
-      title: "Pepera di Papua", checked: true, region: "indonesia", field: "politik",
-      date: "1969-07-14", end: "1969-08-02", sources: ["https://en.wikipedia.org/wiki/Act_of_Free_Choice"],
-      context: "Alih-alih satu orang satu suara, Indonesia memilih 1.025 wakil yang lalu bermusyawarah dan sepakat bergabung dengan Indonesia. Hasilnya diterima PBB, tapi sampai sekarang dikritik tidak bebas dan menjadi akar konflik Papua.",
-      facts: [
-        "Diadakan di delapan kabupaten, dari Merauke sampai Jayapura.",
-        "Majelis Umum PBB 'mencatat' hasilnya lewat resolusi November 1969.",
-        "Kontrak Freeport sudah diteken dua tahun sebelumnya, saat status Papua belum final."
       ]
     },
     {
@@ -4978,8 +4601,7 @@ window.TIMELINE = {
       effects: [
         ["Nixon menghentikan konversi dolar ke emas", "Belanja perang membanjiri dunia dengan dolar sampai cadangan emas Amerika tak cukup menjaminnya."],
         ["IGGI dibentuk", "Di tengah perang melawan komunisme di Vietnam, Amerika dan sekutunya bergegas menopang rezim antikomunis Soeharto dengan pinjaman."],
-        ["Operasi Seroja (invasi Timor Timur)", "Setelah Saigon jatuh, Barat takut komunisme menyebar; Presiden Ford dan Kissinger bertemu Soeharto sehari sebelum invasi dan tidak keberatan."]
-      ]
+        ]
     },
     {
       title: "IGGI dibentuk", checked: true, region: "indonesia", field: "ekonomi",
@@ -5005,32 +4627,6 @@ window.TIMELINE = {
         "Menteri Kerja Sama Pembangunan Belanda, Jan Pronk, menjadi sasaran kemarahan Jakarta.",
         "Langkah ini dipuji di dalam negeri sebagai sikap berdaulat, tapi pinjaman donor tetap mengalir lewat CGI.",
         "CGI bertahan sampai 2007, saat pemerintah SBY juga membubarkannya."
-      ]
-    },
-    {
-      title: "Operasi Seroja (invasi Timor Timur)", checked: true, region: "indonesia", field: "perang",
-      date: "1975-12-07", sources: ["https://en.wikipedia.org/wiki/Indonesian_invasion_of_East_Timor", "https://en.wikipedia.org/wiki/Santa_Cruz_massacre"],
-      who: ["Soeharto"],
-      context: "Portugal meninggalkan Timor Timur setelah Revolusi Anyelir 1974, dan Fretilin yang berhaluan kiri memproklamasikan kemerdekaan. Indonesia menyerbu sembilan hari kemudian dan menjadikannya provinsi ke-27 pada 1976.",
-      facts: [
-        "Lebih dari 100 ribu orang diperkirakan tewas akibat konflik dan kelaparan selama pendudukan (1975–1999).",
-        "PBB tidak pernah mengakui aneksasi ini.",
-        "Pembantaian Santa Cruz di Dili (12 November 1991) terekam kamera dan memicu kecaman dunia."
-      ],
-      effects: [
-        ["Soeharto membubarkan IGGI", "Pembantaian Santa Cruz membuat Belanda mengaitkan bantuan dengan HAM; Soeharto membalas dengan membubarkan IGGI."],
-        ["Referendum Timor Timur", "Isu Timor Timur terus membebani diplomasi Indonesia sampai akhirnya diselesaikan lewat referendum."]
-      ]
-    },
-    {
-      title: "Referendum Timor Timur", checked: true, region: "indonesia", field: "politik",
-      date: "1999-08-30", sources: ["https://en.wikipedia.org/wiki/1999_East_Timorese_independence_referendum"],
-      who: ["B. J. Habibie"],
-      context: "Di tengah krisis dan tekanan dunia, Presiden Habibie menawarkan dua pilihan: otonomi khusus atau merdeka. Sebanyak 78,5 persen pemilih memilih merdeka, disusul kekerasan milisi pro-integrasi yang membakar Dili.",
-      facts: [
-        "Diselenggarakan misi PBB, UNAMET; partisipasi pemilih sekitar 98 persen.",
-        "Pasukan perdamaian INTERFET pimpinan Australia masuk pada September 1999.",
-        "Timor Leste resmi merdeka pada 20 Mei 2002."
       ]
     },
     {
@@ -5317,9 +4913,6 @@ window.TIMELINE = {
         "Koin pertama dibuat dari electrum, campuran alami emas dan perak dari Sungai Paktolos.",
         "Raja Kroisos (Croesus) kemudian mencetak koin emas dan perak murni secara terpisah; ungkapan 'sekaya Kroisos' lahir dari sini.",
         "Persia menaklukkan Lydia tahun 546 SM dan meneruskan cara ini dengan koin emas darik."
-      ],
-      effects: [
-        ["Pertempuran Gaugamela", "Koin menyebar ke seluruh Persia; setelah menang di Gaugamela, Aleksander merebut timbunan emas dan perak Persia lalu mencetaknya menjadi koin yang beredar di seluruh kerajaannya."]
       ]
     },
     {
@@ -5346,7 +4939,6 @@ window.TIMELINE = {
         "Membiayai perang dengan mencetak uang membuat inflasi tinggi di akhir Dinasti Yuan."
       ],
       effects: [
-        ["Pasukan Mongol menyerbu Jawa", "Ekspedisi ke Jepang, Vietnam, dan Jawa dibiayai kekaisaran yang makin mengandalkan pencetakan uang kertas."],
         ["Dinasti Ming berdiri", "Inflasi uang kertas, banjir, dan wabah di akhir Dinasti Yuan memicu pemberontakan Sorban Merah yang melahirkan Ming."]
       ]
     },
@@ -6071,7 +5663,6 @@ window.TIMELINE = {
         "Koin burung hantu banyak ditiru sampai ke Arab dan Mesir, tanda koin yang dipercaya menjadi alat bayar lintas negeri."
       ],
       effects: [
-        ["Pertempuran Gaugamela", "Standar koin perak Yunani dipakai Aleksander untuk mencetak harta rampasan Persia, sehingga drakhma menyebar sampai India."],
         ["Dinar emas Abdul Malik", "Nama dirham berasal dari drakhma Yunani, warisan koin perak dari masa ini."]
       ]
     },
@@ -6977,34 +6568,6 @@ window.TIMELINE = {
       effects: [
         ["Venezuela mencoret lima nol", "Minyak hampir satu-satunya sumber dolar Venezuela; saat harganya ambruk, pemerintah menutup kekurangan dengan mencetak uang."],
         ["Pound Lebanon runtuh", "Arus dolar dari warga Lebanon di negara-negara Teluk menyusut setelah harga minyak jatuh, sehingga patokan pound makin sulit dijaga."]
-      ]
-    },
-    {
-      title: "Tjokroaminoto memimpin Sarekat Islam", checked: true, region: "indonesia", field: "politik",
-      date: "1912", sources: ["https://en.wikipedia.org/wiki/Sarekat_Islam", "https://en.wikipedia.org/wiki/Oemar_Said_Tjokroaminoto"],
-      who: ["H.O.S. Tjokroaminoto"],
-      context: "Sarekat Dagang Islam lahir untuk melindungi pedagang batik pribumi dari saingan pedagang Tionghoa dan tekanan Belanda. Setelah Tjokroaminoto masuk dan memimpinnya, organisasi ini berubah menjadi gerakan massa politik pertama di Hindia, dengan ratusan ribu anggota.",
-      facts: [
-        "Anggotanya diperkirakan mencapai sekitar dua juta orang pada akhir 1910-an.",
-        "Pidato Tjokroaminoto dalam bahasa Melayu dan Jawa menarik rakyat kecil di kota dan desa.",
-        "Sarekat Islam kemudian pecah menjadi 'SI Putih' dan 'SI Merah' yang condong ke komunisme."
-      ],
-      effects: [
-        ["Sukarno indekos di rumah Tjokroaminoto", "Rumah pemimpin gerakan terbesar di Hindia menjadi tempat pemuda politik belajar langsung."]
-      ]
-    },
-    {
-      title: "Sukarno indekos di rumah Tjokroaminoto", checked: true, region: "indonesia", field: "politik",
-      date: "1916", note: "sekitar 1916–1921", sources: ["https://en.wikipedia.org/wiki/Oemar_Said_Tjokroaminoto", "https://en.wikipedia.org/wiki/Sukarno"],
-      who: ["H.O.S. Tjokroaminoto", "Sukarno"],
-      context: "Saat bersekolah di HBS Surabaya, Sukarno yang berusia 15 tahun dititipkan di rumah Tjokroaminoto di Gang Peneleh. Di rumah yang sama tinggal pemuda lain yang kelak memilih jalan berbeda: Semaoen dan Musso ke komunisme, Kartosoewirjo ke negara Islam.",
-      facts: [
-        "Sukarno belajar berpidato dengan meniru Tjokroaminoto, konon sambil berlatih di depan cermin.",
-        "Ia menyebut Tjokroaminoto sebagai guru politik pertamanya.",
-        "Musso memimpin pemberontakan Madiun (1948) dan Kartosoewirjo memproklamasikan Negara Islam Indonesia (1949); keduanya ditumpas pemerintah yang dipimpin Sukarno."
-      ],
-      effects: [
-        ["Proklamasi Kemerdekaan Indonesia", "Dari rumah Peneleh, Sukarno membawa bekal berorganisasi dan berpidato yang membuatnya jadi pemimpin pergerakan."]
       ]
     },
     {
@@ -8437,7 +8000,7 @@ window.TIMELINE = {
       date: "2021-10-08",
       sources: ["https://en.wikipedia.org/wiki/Global_minimum_corporate_tax_rate"],
       context: "Perusahaan multinasional bisa memindahkan laba ke negara bertarif pajak rendah, dan banyak negara berlomba menurunkan tarif untuk menarik investasi.",
-      facts: ["Pada 8 Oktober 2021, 136 negara dalam Inclusive Framework OECD/G20 menyetujui pajak minimum global 15 persen; jumlahnya kemudian bertambah.", "Aturan ini berlaku untuk grup multinasional besar. Kalau labanya dipajaki di bawah 15 persen, negara lain boleh memungut kekurangannya.", "Indonesia termasuk negara yang ikut menyetujui kesepakatan ini."]
+      facts: ["Pada 8 Oktober 2021, 136 negara dalam Inclusive Framework OECD/G20 menyetujui pajak minimum global 15 persen; jumlahnya kemudian bertambah.", "Aturan ini berlaku untuk grup multinasional besar. Kalau labanya dipajaki di bawah 15 persen, negara lain boleh memungut kekurangannya.", "Indonesia termasuk negara yang ikut menyetujui kesepakatan ini.", "Pada 5 Januari 2026 kelompok yang sama sepakat membebaskan perusahaan yang induknya di Amerika Serikat dari sebagian besar aturan ini."]
     },
     {
       title: "Kuznets menghitung pendapatan nasional Amerika", checked: true, "who": ["Simon Kuznets"],
@@ -8483,7 +8046,7 @@ window.TIMELINE = {
       sources: ["https://en.wikipedia.org/wiki/Paris_Agreement"],
       context: "Pada konferensi iklim COP21, 195 negara dan Uni Eropa sepakat menahan kenaikan suhu bumi jauh di bawah 2 derajat Celsius.",
       date: "2015-12-12",
-      facts: ["Disepakati secara konsensus 12 Desember 2015 dan mulai berlaku 4 November 2016.", "Tiap negara menetapkan sendiri target pengurangan emisinya.", "Bagi ekonomi, ini berarti batu bara dan minyak berisiko jadi aset terdampar, sementara nikel dan energi terbarukan diburu."]
+      facts: ["Disepakati secara konsensus 12 Desember 2015 dan mulai berlaku 4 November 2016.", "Tiap negara menetapkan sendiri target pengurangan emisinya.", "Amerika Serikat keluar dari perjanjian ini untuk kedua kalinya pada 27 Januari 2026.", "Bagi ekonomi, ini berarti batu bara dan minyak berisiko jadi aset terdampar, sementara nikel dan energi terbarukan diburu."]
     },
     {
       title: "GameStop short squeeze", checked: true,
@@ -8671,10 +8234,6 @@ window.TIMELINE = {
     "Li Lu lahir": [39.63, 118.18, "Tangshan, Tiongkok"],
     "Scott Bessent lahir": [33.84, -79.05, "Conway, South Carolina"],
     "Lo Kheng Hong lahir": [-6.175, 106.827, "Jakarta"],
-    "H.O.S. Tjokroaminoto lahir": [-7.87, 111.46, "Ponorogo"],
-    "H.O.S. Tjokroaminoto wafat": [-7.8, 110.36, "Yogyakarta"],
-    "Tjokroaminoto memimpin Sarekat Islam": [-7.25, 112.74, "Surabaya"],
-    "Sukarno indekos di rumah Tjokroaminoto": [-7.248, 112.738, "Gang Peneleh, Surabaya"],
     "Jesse Livermore bertaruh turun saat Panik 1907": [40.706, -74.009, "Wall Street, New York"],
     "Keynes menulis The Economic Consequences of the Peace": [51.507, -0.128, "London"],
     "Templeton membeli semua saham di bawah 1 dolar": [40.706, -74.009, "Wall Street, New York"],
@@ -8799,19 +8358,13 @@ window.TIMELINE = {
     "B. J. Habibie wafat": [-6.2, 106.83, "Jakarta"],
     "Joko Widodo lahir": [-7.566, 110.817, "Surakarta"],
     "Perang Candu Pertama": [23.13, 113.26, "Kanton (Guangzhou)"],
-    "Pemberontakan Taiping": [32.06, 118.8, "Nanjing"],
     "Terusan Suez dibuka": [30.58, 32.27, "Ismailia, Mesir"],
     "Perang Aceh": [5.55, 95.32, "Banda Aceh"],
     "Koeli Ordonnantie dan poenale sanctie": [3.59, 98.67, "Medan"],
-    "Agresi Militer Belanda II": [-7.8, 110.36, "Yogyakarta"],
     "Pemberontakan PRRI/Permesta": [-0.95, 100.35, "Padang"],
     "Operasi Trikora": [-5.14, 119.42, "Makassar (Komando Mandala)"],
-    "Perjanjian New York": [40.749, -73.968, "Markas PBB, New York"],
-    "Pepera di Papua": [-2.53, 140.72, "Jayapura"],
     "IGGI dibentuk": [52.37, 4.9, "Amsterdam"],
     "Soeharto membubarkan IGGI": [-6.175, 106.827, "Jakarta"],
-    "Operasi Seroja (invasi Timor Timur)": [-8.56, 125.57, "Dili"],
-    "Referendum Timor Timur": [-8.56, 125.57, "Dili"],
     "Gas Arun ditemukan": [5.18, 97.15, "Lhokseumawe"],
     "GAM dideklarasikan": [5.2, 96.0, "Pidie, Aceh"],
     "Perjanjian damai Helsinki": [60.17, 24.94, "Helsinki"],
@@ -8831,12 +8384,7 @@ window.TIMELINE = {
 
     "Tempo Scan Pacific melantai di bursa": [-6.224, 106.809, "Bursa Efek Jakarta"],
     "Triputra Group didirikan": [-6.175, 106.827, "Jakarta"],
-    "Partai Gerindra didirikan": [-6.175, 106.827, "Jakarta"],
     "Bandara Dhoho Kediri beroperasi": [-7.73, 111.98, "Kediri, Jawa Timur"],
-    "Pertempuran Gaugamela": [36.57, 43.43, "Gaugamela, dekat Mosul, Irak"],
-    "Caesar menyeberangi Sungai Rubicon": [44.06, 12.4, "Sungai Rubicon, Italia"],
-    "Augustus menjadi kaisar pertama Romawi": [41.893, 12.483, "Roma"],
-    "Temujin dinobatkan menjadi Genghis Khan": [48.8, 110.5, "Hulu Sungai Onon, Mongolia"],
     "Revolusi Prancis": [48.853, 2.369, "Bastille, Paris"],
     "Daendels menjadi Gubernur Jenderal Hindia Belanda": [-6.135, 106.81, "Batavia"],
     "Inggris merebut Jawa": [-7.27, 110.44, "Tuntang, Jawa Tengah"],
@@ -8845,23 +8393,19 @@ window.TIMELINE = {
     "Perang Diponegoro": [-7.79, 110.36, "Yogyakarta"],
     "Standard Oil didirikan": [41.499, -81.694, "Cleveland, Ohio"],
     "Sumur minyak Telaga Said": [3.97, 98.2, "Telaga Said, Langkat, Sumatra Utara"],
-    "Budi Utomo didirikan": [-6.178, 106.84, "STOVIA, Jakarta Pusat"],
     "Standard Oil dipecah": [38.89, -77.004, "Washington, D.C."],
     "Perang Dunia I pecah": [43.856, 18.413, "Sarajevo"],
     "Tragedi Ludlow": [37.34, -104.58, "Ludlow, Colorado"],
     "Revolusi Bolshevik di Rusia": [59.94, 30.31, "Petrograd (Sankt-Peterburg)"],
     "Perjanjian Versailles": [48.805, 2.12, "Versailles, Prancis"],
-    "Sumpah Pemuda": [-6.183, 106.84, "Jalan Kramat Raya 106, Jakarta"],
     "Hitler menjadi Kanselir Jerman": [52.512, 13.383, "Berlin"],
     "Embargo minyak Amerika terhadap Jepang": [38.89, -77.03, "Washington, D.C."],
     "Serangan Pearl Harbor": [21.364, -157.95, "Pearl Harbor, Hawaii"],
     "Jepang menduduki Hindia Belanda": [-6.53, 107.66, "Kalijati, Subang"],
-    "Bom atom Hiroshima dan Nagasaki": [34.395, 132.454, "Hiroshima"],
     "Proklamasi Kemerdekaan Indonesia": [-6.2, 106.845, "Jalan Pegangsaan Timur 56, Jakarta"],
     "Konferensi Meja Bundar": [52.08, 4.31, "Den Haag, Belanda"],
     "Republik Rakyat Tiongkok berdiri": [39.905, 116.391, "Lapangan Tiananmen, Beijing"],
     "Perang Korea": [37.95, 126.67, "Panmunjom, Korea"],
-    "Konferensi Asia-Afrika di Bandung": [-6.921, 107.609, "Gedung Merdeka, Bandung"],
     "Dekret Presiden 5 Juli 1959": [-6.17, 106.825, "Istana Merdeka, Jakarta"],
     "Economic Development Board Singapura dibentuk": [1.33, 103.72, "Jurong, Singapura"],
     "Ciputra mendirikan Pembangunan Jaya": [-6.123, 106.833, "Ancol, Jakarta Utara"],
@@ -8873,15 +8417,12 @@ window.TIMELINE = {
     "Tembok Berlin runtuh": [52.516, 13.377, "Gerbang Brandenburg, Berlin"],
     "IPO Gudang Garam": [-7.816, 112.012, "Kediri, Jawa Timur"],
     "Bob Hasan menjadi menteri": [-6.17, 106.825, "Istana Merdeka, Jakarta"],
-    "Tragedi Trisakti": [-6.167, 106.79, "Universitas Trisakti, Grogol, Jakarta"],
     "Alfa Minimart pertama dibuka": [-6.22, 106.6, "Karawaci, Tangerang"],
     "James Riady mengaku bersalah soal dana kampanye AS": [38.89, -77.03, "Washington, D.C."],
     "Bob Hasan divonis korupsi": [-6.17, 106.84, "Jakarta Pusat"],
     "Serangan 11 September": [40.712, -74.013, "New York"],
-    "Bom Bali": [-8.717, 115.17, "Kuta, Bali"],
     "KPK dibentuk": [-6.214, 106.835, "Gedung Merah Putih KPK, Jakarta"],
     "SBY dilantik, presiden pilihan langsung pertama": [-6.17, 106.825, "Jakarta"],
-    "Tsunami Aceh": [5.55, 95.32, "Banda Aceh"],
     "iPhone diluncurkan": [37.784, -122.401, "San Francisco"],
     "Bayan Resources melantai di bursa": [-6.224, 106.809, "Bursa Efek Indonesia, Jakarta"],
     "Kasus pajak Asian Agri": [-6.175, 106.827, "Jakarta"],
@@ -9005,18 +8546,12 @@ window.TIMELINE = {
     "Kerusuhan Mei 1998 dan BCA diambil alih negara": [-6.196, 106.823, "Jakarta"],
     "Semburan lumpur Lapindo": [-7.527, 112.711, "Porong, Sidoarjo"],
     "Bos Texmaco ditangkap saat hendak kabur": [0.97, 110.37, "Entikong, Kalimantan Barat"],
-    "Alexander Agung lahir": [40.755, 22.524, "Pella, Makedonia"],
-    "Alexander Agung wafat": [32.536, 44.421, "Babilonia, kini Irak"],
-    "Julius Caesar lahir": [41.893, 12.483, "Roma"],
-    "Julius Caesar wafat": [41.8955, 12.4768, "Teater Pompeius, Roma"],
     "Napoleon Bonaparte lahir": [41.919, 8.738, "Ajaccio, Korsika"],
     "Napoleon Bonaparte wafat": [-15.965, -5.708, "Pulau Saint Helena"],
     "John D. Rockefeller Sr. lahir": [42.35, -76.2, "Richford, New York"],
     "John D. Rockefeller Sr. wafat": [29.285, -81.056, "Ormond Beach, Florida"],
     "John D. Rockefeller Jr. lahir": [41.4993, -81.6944, "Cleveland, Ohio"],
     "John D. Rockefeller Jr. wafat": [32.2226, -110.9747, "Tucson, Arizona"],
-    "Adolf Hitler lahir": [48.256, 13.043, "Braunau am Inn, Austria"],
-    "Adolf Hitler wafat": [52.5125, 13.381, "Führerbunker, Berlin"],
     "Mao Zedong lahir": [27.915, 112.527, "Shaoshan, Hunan"],
     "Mao Zedong wafat": [39.9042, 116.4074, "Beijing"],
     "Sudono Salim lahir": [25.72, 119.38, "Fuqing, Fujian"],
@@ -9033,13 +8568,8 @@ window.TIMELINE = {
     "Low Tuck Kwong lahir": [1.3521, 103.8198, "Singapura"],
     "Prabowo Subianto lahir": [-6.2, 106.845, "Jakarta"],
     "Tomy Winata lahir": [-0.0263, 109.3425, "Pontianak"],
-    "Achilles dan Perang Troya": [39.957, 26.239, "Hisarlik (Troya), Turki"],
-    "Berdirinya Majapahit": [-7.558, 112.381, "Trowulan, Mojokerto"],
     "Singapura merdeka": [1.2897, 103.8501, "Singapura"],
-    "Gerakan 30 September (G30S/PKI)": [-6.295, 106.905, "Lubang Buaya, Jakarta"],
-    "Supersemar": [-6.598, 106.799, "Istana Bogor"],
     "Soeharto dilantik sebagai Pejabat Presiden": [-6.21, 106.8, "Gedung MPR, Jakarta"],
-    "Soeharto dilantik sebagai Presiden penuh": [-6.21, 106.8, "Gedung MPR, Jakarta"],
     "Soeharto lengser": [-6.17, 106.824, "Istana Merdeka, Jakarta"]
   },
 
@@ -9072,10 +8602,6 @@ window.TIMELINE = {
     ["Julian Robertson", "Chase Coleman", "bos", "Mantan analis Tiger yang mendirikan Tiger Global, investor besar perusahaan teknologi."],
     ["Julian Robertson", "Lee Ainslie", "bos", "Mantan analis Tiger yang mendirikan Maverick Capital (1993)."],
     ["Alfred Marshall", "John Maynard Keynes", "guru", "Marshall membujuk Keynes muda belajar ekonomi di Cambridge."],
-    ["H.O.S. Tjokroaminoto", "Sukarno", "guru", "Sukarno indekos di rumahnya di Surabaya (1916–1921), belajar politik dan berpidato, lalu menikahi putrinya."],
-    ["H.O.S. Tjokroaminoto", "Semaoen", "guru", "Penghuni rumah Peneleh yang kemudian memimpin Partai Komunis Indonesia pertama (1920)."],
-    ["H.O.S. Tjokroaminoto", "Musso", "guru", "Penghuni rumah Peneleh; kelak memimpin pemberontakan PKI di Madiun (1948)."],
-    ["H.O.S. Tjokroaminoto", "Kartosoewirjo", "guru", "Murid dan sekretaris pribadi Tjokroaminoto; kelak memproklamasikan Negara Islam Indonesia (1949)."],
     ["Sukarno", "Mohammad Hatta", "mitra", "Dwitunggal proklamator; berpisah jalan saat Hatta mundur sebagai wakil presiden (1956)."],
     ["Sumitro Djojohadikusumo", "Widjojo Nitisastro", "guru", "Sebagai dekan Fakultas Ekonomi UI, Sumitro membimbing Widjojo dan mengirimnya belajar ke Berkeley."],
     ["Widjojo Nitisastro", "Ali Wardhana", "guru", "Anggota 'Mafia Berkeley' didikan Widjojo; Menteri Keuangan 1968–1983."],
@@ -9084,7 +8610,6 @@ window.TIMELINE = {
     ["Sudono Salim", "Mochtar Riady", "mitra", "Salim mengajak Mochtar memimpin BCA (1975–1990); Mochtar membesarkan bank itu, lalu membangun Lippo."],
     ["Burhan Uray", "Prajogo Pangestu", "bos", "Prajogo memulai karier kayu di grup Djajanti milik Burhan Uray sebelum membangun Barito Pacific."],
     ["Gatot Subroto", "Bob Hasan", "guru", "Jenderal yang mengangkat Bob Hasan sebagai anak asuh dan mengenalkannya pada Soeharto."],
-    ["Aristoteles", "Alexander Agung", "guru", "Mengajar Alexander sejak usia 13 tahun di Mieza, Makedonia."],
     ["Isaac Barrow", "Isaac Newton", "guru", "Guru matematika Newton di Cambridge yang menyerahkan jabatan profesornya kepada Newton (1669)."],
     ["Li Dazhao", "Mao Zedong", "bos", "Kepala perpustakaan Universitas Peking tempat Mao bekerja (1918); mengenalkannya pada Marxisme."],
     ["Junius Spencer Morgan", "J. P. Morgan", "guru", "Ayah dan guru bisnis yang membuka jalan J. P. Morgan di dunia perbankan London dan New York."],
@@ -9104,7 +8629,6 @@ window.TIMELINE = {
     {"title": "Tiger Cubs", "root": "Julian Robertson", "desc": "Anak didik Tiger Management yang membuka dana sendiri, dari raksasa teknologi sampai keruntuhan Archegos."},
     {"title": "Emerging Markets", "root": "John Templeton", "desc": "Beli saat orang lain pesimis, di negara yang dianggap terlalu berisiko."},
     {"title": "Index Funds", "root": "Walter Morgan", "desc": "Dari dana tertua Amerika ke gagasan beli seluruh pasar dengan biaya serendah mungkin."},
-    {"title": "Rumah Peneleh", "root": "H.O.S. Tjokroaminoto", "desc": "Satu rumah kos di Surabaya melahirkan pemimpin tiga aliran besar: nasionalis, komunis, dan Islam."},
     {"title": "Economic Technocrats", "root": "Sumitro Djojohadikusumo", "desc": "Fakultas Ekonomi UI yang menyiapkan para perancang ekonomi Orde Baru."}
   ],
 
@@ -9133,37 +8657,34 @@ window.TIMELINE = {
     { title: "Indonesian Banks", desc: "Dari duit tembaga VOC dan Javasche Bank sampai BLBI, Mandiri, QRIS, bank emas, dan Rp200 triliun di bank BUMN.",
       events: ["Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Belanda dan Hindia beralih ke standar emas", "Cikal bakal BRI berdiri di Purwokerto", "Uang pendudukan Jepang beredar", "BNI didirikan sebagai bank sentral Republik", "Oeang Republik Indonesia (ORI) diterbitkan", "Nasionalisasi De Javasche Bank", "Bank Indonesia berdiri", "BCA berdiri", "Paket Oktober 1988 (Pakto 88)", "Skandal valas Bank Duta", "Bank Summa dilikuidasi", "Skandal Bapindo (Eddy Tansil)", "16 bank dilikuidasi", "Bank Indonesia mengucurkan BLBI", "Bank Mandiri didirikan", "Obligasi rekap perbankan diterbitkan", "Bank Indonesia menjadi independen", "LPS mulai menjamin simpanan", "Bank Century diselamatkan", "OJK dibentuk", "QRIS diluncurkan", "Bank emas Pegadaian dan BSI diresmikan", "Purbaya menggantikan Sri Mulyani", "Penempatan dana Rp200 triliun di bank Himbara"] },
     { title: "War & Public Finance", desc: "Bagaimana perang mengosongkan kas, memicu inflasi, embargo, dan kebijakan baru: dari Perang Candu sampai Gaza.",
-      events: ["Kemerdekaan Amerika Serikat", "Nathan Rothschild membiayai pasukan Wellington", "Greenback dicetak untuk Perang Saudara Amerika", "Perang Prancis–Prusia", "Aset bank sentral Rusia dibekukan", "Perang Candu Pertama", "Pemberontakan Taiping", "Kian Gwan didirikan", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Perang Aceh", "Politik Etis", "Perang Dunia I pecah", "Perjanjian Versailles", "Hiperinflasi Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Agresi Militer Belanda I", "Agresi Militer Belanda II", "Marshall Plan", "Konferensi Meja Bundar", "Perang Korea", "Kudeta Park Chung-hee dan lahirnya chaebol", "Pemberontakan PRRI/Permesta", "Operasi Trikora", "Konfrontasi Indonesia–Malaysia", "Redenominasi rupiah 1965", "Perang Vietnam", "Nixon menghentikan konversi dolar ke emas", "IGGI dibentuk", "Perang Yom Kippur", "Embargo minyak 1973", "Revolusi Iran dan guncangan minyak kedua", "Perang Teluk", "India membuka ekonominya", "Perang Kongo Kedua", "Hiperinflasi Zimbabwe", "Invasi Amerika ke Irak", "Harga BBM naik 2005 dan BLT", "Rusia menginvasi Ukraina", "Larangan ekspor minyak goreng dan CPO", "Harga BBM subsidi naik 2022", "The Fed menaikkan bunga tercepat dalam 40 tahun", "Perang Israel–Hamas pecah", "Gelombang boikot produk terafiliasi Israel"] },
+      events: ["Kemerdekaan Amerika Serikat", "Nathan Rothschild membiayai pasukan Wellington", "Greenback dicetak untuk Perang Saudara Amerika", "Perang Prancis–Prusia", "Aset bank sentral Rusia dibekukan", "Perang Candu Pertama", "Kian Gwan didirikan", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Perang Aceh", "Politik Etis", "Perang Dunia I pecah", "Perjanjian Versailles", "Hiperinflasi Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Agresi Militer Belanda I", "Marshall Plan", "Konferensi Meja Bundar", "Perang Korea", "Kudeta Park Chung-hee dan lahirnya chaebol", "Pemberontakan PRRI/Permesta", "Operasi Trikora", "Konfrontasi Indonesia–Malaysia", "Redenominasi rupiah 1965", "Perang Vietnam", "Nixon menghentikan konversi dolar ke emas", "IGGI dibentuk", "Perang Yom Kippur", "Embargo minyak 1973", "Revolusi Iran dan guncangan minyak kedua", "Perang Teluk", "India membuka ekonominya", "Perang Kongo Kedua", "Hiperinflasi Zimbabwe", "Invasi Amerika ke Irak", "Harga BBM naik 2005 dan BLT", "Rusia menginvasi Ukraina", "Larangan ekspor minyak goreng dan CPO", "Harga BBM subsidi naik 2022", "The Fed menaikkan bunga tercepat dalam 40 tahun", "Perang Israel–Hamas pecah", "Gelombang boikot produk terafiliasi Israel"] },
     { title: "Incentives & Policy", desc: "Kebijakan yang mengubah perilaku pengusaha: monopoli, lisensi, deregulasi, larangan ekspor, potongan pajak, dan akibatnya bertahun-tahun kemudian.",
       events: ["Tanam Paksa (Cultuurstelsel) dimulai", "Undang-Undang Agraria 1870", "Koeli Ordonnantie dan poenale sanctie", "Program Benteng", "PP 10/1959 melarang pedagang asing di desa", "UU Penanaman Modal Asing 1967", "IGGI dibentuk", "Pelita I dimulai", "Devaluasi Kenop 15", "Paket Juni 1983 (Pakjun 83)", "Paket Oktober 1988 (Pakto 88)", "Gebrakan Sumarlin: uang ketat 1991", "Mobil nasional Timor", "WTO memutus sengketa mobil nasional", "Bank Indonesia mengucurkan BLBI", "Obligasi rekap perbankan diterbitkan", "LPS mulai menjamin simpanan", "Harga BBM naik 2005 dan BLT", "UU Minerba 2009", "Larangan ekspor mineral mentah 2014", "Tax amnesty Indonesia", "Mandatori biodiesel B30", "Larangan ekspor bijih nikel", "UU Cipta Kerja disahkan", "Larangan ekspor minyak goreng dan CPO", "Insentif PPN mobil listrik", "Pabrik sel baterai Hyundai–LG diresmikan", "UU P2SK disahkan", "PIK 2 Tropical Coastland jadi Proyek Strategis Nasional", "Danantara diluncurkan", "Program Makan Bergizi Gratis dimulai", "PPN 12 persen untuk barang mewah"] },
-    { title: "Regional Conflict & Natural Resources", desc: "Aceh, Papua, Timor Timur, dan PRRI: ketika hasil bumi dan cara membaginya memicu perang dan perjanjian.",
-      events: ["Perang Aceh", "Pemberontakan PRRI/Permesta", "Operasi Trikora", "Perjanjian New York", "Kontrak Karya Freeport", "Pepera di Papua", "Gas Arun ditemukan", "GAM dideklarasikan", "Operasi Seroja (invasi Timor Timur)", "Soeharto membubarkan IGGI", "Referendum Timor Timur", "Otonomi daerah berlaku", "Tsunami Aceh", "Perjanjian damai Helsinki", "UU Minerba 2009", "Indonesia ambil alih 51% saham Freeport", "Kasus korupsi tata niaga timah"] },
+    { title: "Regional Conflict & Natural Resources", desc: "Aceh, Papua, dan PRRI: ketika hasil bumi dan cara membaginya memicu perang dan perjanjian.",
+      events: ["Perang Aceh", "Pemberontakan PRRI/Permesta", "Operasi Trikora", "Kontrak Karya Freeport", "Gas Arun ditemukan", "GAM dideklarasikan", "Soeharto membubarkan IGGI", "Otonomi daerah berlaku", "Perjanjian damai Helsinki", "UU Minerba 2009", "Indonesia ambil alih 51% saham Freeport", "Kasus korupsi tata niaga timah"] },
     { title: "From Trading Company to Independence", desc: "Rantai panjang dari Revolusi Prancis, Daendels, tanam paksa, dan Perang Dunia sampai proklamasi dan pengakuan kedaulatan.",
-      events: ["Marco Polo singgah di Sumatra", "Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Jardine Matheson didirikan", "Cikal bakal BRI berdiri di Purwokerto", "Royal Dutch didirikan untuk minyak Sumatra", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "BNI didirikan sebagai bank sentral Republik", "Perang Candu Pertama", "Pemberontakan Taiping", "Terusan Suez dibuka", "Perang Aceh", "Koeli Ordonnantie dan poenale sanctie", "Agresi Militer Belanda I", "Agresi Militer Belanda II", "VOC didirikan", "Revolusi Prancis", "VOC bangkrut dan dibubarkan", "Daendels menjadi Gubernur Jenderal Hindia Belanda", "Inggris merebut Jawa", "Pertempuran Waterloo", "Hindia Belanda dikembalikan ke Belanda", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Undang-Undang Agraria 1870", "Sumur minyak Telaga Said", "Politik Etis", "Budi Utomo didirikan", "Sumpah Pemuda", "Malaise melanda Hindia Belanda", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Proklamasi Kemerdekaan Indonesia", "Oeang Republik Indonesia (ORI) diterbitkan", "Konferensi Meja Bundar"] },
+      events: ["Marco Polo singgah di Sumatra", "Duit tembaga VOC beredar di Hindia", "Javasche Bank didirikan", "Jardine Matheson didirikan", "Cikal bakal BRI berdiri di Purwokerto", "Royal Dutch didirikan untuk minyak Sumatra", "Belanda keluar dari standar emas", "Uang pendudukan Jepang beredar", "BNI didirikan sebagai bank sentral Republik", "Perang Candu Pertama", "Terusan Suez dibuka", "Perang Aceh", "Koeli Ordonnantie dan poenale sanctie", "Agresi Militer Belanda I", "VOC didirikan", "Revolusi Prancis", "VOC bangkrut dan dibubarkan", "Daendels menjadi Gubernur Jenderal Hindia Belanda", "Inggris merebut Jawa", "Pertempuran Waterloo", "Hindia Belanda dikembalikan ke Belanda", "Perang Diponegoro", "Tanam Paksa (Cultuurstelsel) dimulai", "Undang-Undang Agraria 1870", "Sumur minyak Telaga Said", "Politik Etis", "Malaise melanda Hindia Belanda", "Embargo minyak Amerika terhadap Jepang", "Jepang menduduki Hindia Belanda", "Proklamasi Kemerdekaan Indonesia", "Oeang Republik Indonesia (ORI) diterbitkan", "Konferensi Meja Bundar"] },
     { title: "Two World Wars & Oil", desc: "Bagaimana Versailles, Great Depression, dan perebutan minyak menyeret dunia, dan Hindia Belanda, ke dalam perang.",
-      people: ["John D. Rockefeller Sr.", "Adolf Hitler"],
-      events: ["Royal Dutch dan Shell bergabung", "Inggris keluar dari standar emas", "Standard Oil didirikan", "Sumur minyak Telaga Said", "Standard Oil dipecah", "Perang Dunia I pecah", "Revolusi Bolshevik di Rusia", "Perjanjian Versailles", "Hiperinflasi Jerman", "Crash Wall Street dan awal Great Depression", "Hitler menjadi Kanselir Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Serangan Pearl Harbor", "Jepang menduduki Hindia Belanda", "Bom atom Hiroshima dan Nagasaki", "Konferensi Bretton Woods", "Marshall Plan"] },
-    { title: "Reformasi & After", desc: "Dari peluru di Trisakti sampai pemilu langsung, KPK, otonomi daerah, dan tiga presiden pilihan rakyat.",
+      people: ["John D. Rockefeller Sr."],
+      events: ["Royal Dutch dan Shell bergabung", "Inggris keluar dari standar emas", "Standard Oil didirikan", "Sumur minyak Telaga Said", "Standard Oil dipecah", "Perang Dunia I pecah", "Revolusi Bolshevik di Rusia", "Perjanjian Versailles", "Hiperinflasi Jerman", "Crash Wall Street dan awal Great Depression", "Hitler menjadi Kanselir Jerman", "Perang Dunia II pecah di Eropa", "Embargo minyak Amerika terhadap Jepang", "Serangan Pearl Harbor", "Jepang menduduki Hindia Belanda", "Konferensi Bretton Woods", "Marshall Plan"] },
+    { title: "Reformasi & After", desc: "Dari krisis 1998 sampai pemilu langsung, KPK, otonomi daerah, dan tiga presiden pilihan rakyat.",
       people: ["Prabowo Subianto", "Hashim Djojohadikusumo"],
-      events: ["Demo Agustus 2025", "Purbaya menggantikan Sri Mulyani", "Tragedi Trisakti", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Pemilu 1999", "Bank Indonesia menjadi independen", "Otonomi daerah berlaku", "KPK dibentuk", "Bom Bali", "SBY dilantik, presiden pilihan langsung pertama", "Tsunami Aceh", "Partai Gerindra didirikan", "Jokowi dilantik menjadi presiden", "UU Cipta Kerja disahkan", "UU Ibu Kota Negara disahkan", "Prabowo dilantik menjadi presiden", "Program Makan Bergizi Gratis dimulai", "Danantara diluncurkan"] },
+      events: ["Demo Agustus 2025", "Purbaya menggantikan Sri Mulyani", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Bank Indonesia menjadi independen", "Otonomi daerah berlaku", "KPK dibentuk", "SBY dilantik, presiden pilihan langsung pertama", "Jokowi dilantik menjadi presiden", "UU Cipta Kerja disahkan", "UU Ibu Kota Negara disahkan", "Prabowo dilantik menjadi presiden", "Program Makan Bergizi Gratis dimulai", "Danantara diluncurkan"] },
     { title: "Downstreaming, China & Commodities", desc: "Batu bara, nikel, sawit: bagaimana permintaan Tiongkok dan larangan ekspor mengubah peta kekayaan Indonesia.",
       people: ["Low Tuck Kwong", "Prajogo Pangestu", "Garibaldi Thohir"],
       events: ["UU Minerba 2009", "Mandatori biodiesel B30", "Insentif PPN mobil listrik", "Pabrik sel baterai Hyundai–LG diresmikan", "Tiongkok menerapkan 'tiga garis merah'", "Deng Xiaoping membuka ekonomi Tiongkok", "Tiongkok masuk WTO", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bayan Resources melantai di bursa", "Tiongkok menyalip Jepang", "Tiongkok meluncurkan Belt and Road", "Larangan ekspor mineral mentah 2014", "Smelter nikel Morowali diresmikan", "Larangan ekspor bijih nikel", "Larangan ekspor batu bara sebulan", "Larangan ekspor minyak goreng dan CPO", "Kereta Cepat Whoosh diresmikan", "Prajogo Pangestu jadi orang terkaya Indonesia", "Haji Isam membeli 30% saham Bayan"] },
     { title: "National Economy: Cause & Effect", desc: "Dari tulip mania sampai tarif Trump: krisis, kebijakan, dan keputusan yang saling memicu, dan dampaknya ke Indonesia.",
       match: { field: "ekonomi" },
       events: ["VOC didirikan", "VOC bangkrut dan dibubarkan", "Krisis utang Pertamina", "Paket Oktober 1988 (Pakto 88)", "16 bank dilikuidasi", "Kerusuhan Mei 1998 dan BCA diambil alih negara", "Soeharto lengser", "Mobil nasional Timor", "Peristiwa Malari", "Runtuhnya Uni Soviet", "KTT G20 Bali", "Rusia menginvasi Ukraina", "Bakrie membeli Kaltim Prima Coal", "IPO Adaro Energy", "Bank Century diselamatkan", "Djarum membeli BCA", "Sjamsul Nursalim jadi tersangka BLBI", "Indonesia ambil alih 51% saham Freeport", "Sritex dinyatakan pailit", "Danantara diluncurkan", "Bursa Efek Jakarta diaktifkan kembali"] },
-    { title: "The New Order (Orde Baru)", desc: "Dari malam 30 September sampai lengsernya Soeharto, dan orang-orang di sekitarnya.",
+    { title: "The New Order (Orde Baru)", desc: "Dari naiknya Soeharto pada 1967 sampai lengsernya pada 1998, dan orang-orang di sekitarnya.",
       people: ["Soeharto", "Prabowo Subianto", "Sudono Salim"],
-      events: ["Shell menjual aset Indonesia ke Permina", "Pertamina dibentuk", "Skandal valas Bank Duta", "IGGI dibentuk", "Operasi Seroja (invasi Timor Timur)", "Gebrakan Sumarlin: uang ketat 1991", "Soeharto membubarkan IGGI", "Gerakan 30 September (G30S/PKI)", "Supersemar", "Soeharto dilantik sebagai Pejabat Presiden", "UU Penanaman Modal Asing 1967", "Soeharto dilantik sebagai Presiden penuh", "Pelita I dimulai", "Peristiwa Malari", "Indonesia swasembada beras", "Bob Hasan menjadi menteri", "Tragedi Trisakti", "Soeharto lengser"] },
+      events: ["Shell menjual aset Indonesia ke Permina", "Pertamina dibentuk", "Skandal valas Bank Duta", "IGGI dibentuk", "Gebrakan Sumarlin: uang ketat 1991", "Soeharto membubarkan IGGI", "Soeharto dilantik sebagai Pejabat Presiden", "UU Penanaman Modal Asing 1967", "Pelita I dimulai", "Peristiwa Malari", "Indonesia swasembada beras", "Bob Hasan menjadi menteri", "Soeharto lengser"] },
     {"title": "Indonesian Malls", "desc": "Dari Sarinah gagasan Sukarno sampai superblok Pakuwon dan Agung Podomoro: kapan mal-mal besar Indonesia dibuka, siapa pengembangnya, dan konglomerat mana di baliknya.", "events": ["Sarinah, toserba pertama Indonesia, dibuka", "Summarecon Agung didirikan", "Ratu Plaza dibuka", "Gajah Mada Plaza dibuka", "Pakuwon Jati didirikan", "Tunjungan Plaza dibuka", "Plaza Indonesia dibuka", "Mal Kelapa Gading dibuka", "Blok M Plaza dibuka", "Pondok Indah Mall dibuka", "Lippo Supermal diresmikan", "Galaxy Mall Surabaya dibuka", "Plaza Senayan dibuka", "Pluit Village dibuka", "Mal Taman Anggrek dibuka", "Agung Podomoro Land didirikan", "Mangga Dua Square dibuka", "Margo City dibuka", "Ambarrukmo Plaza dibuka", "Senayan City dibuka", "Grand Indonesia dibuka", "Pacific Place Jakarta dibuka", "Mall of Indonesia dibuka", "Emporium Pluit Mall dibuka", "Central Park Jakarta dibuka", "Thamrin City dibuka", "Gandaria City dibuka", "Living World Alam Sutera dibuka", "Trans Studio Bandung dibuka", "Ciputra World Surabaya diresmikan", "Kota Kasablanka dibuka", "Kerusuhan Mei 1998 dan BCA diambil alih negara"], "people": ["Sukarno", "Murdaya Poo", "Budi Hartono", "Michael Hartono", "Aguan", "Chairul Tanjung", "Ciputra", "Mochtar Riady"]},
     { title: "Indonesian Tycoons", desc: "Dari VOC dan raja gula sampai unicorn: para pendiri dan pewaris kerajaan bisnis terbesar di Indonesia.",
       match: { field: "bisnis", region: "indonesia" } },
-    { title: "World Conquerors", desc: "Empat orang yang membangun kekaisaran raksasa lewat perang.",
-      people: ["Alexander Agung", "Julius Caesar", "Genghis Khan", "Napoleon Bonaparte"],
-      events: ["Kubilai Khan menerbitkan uang kertas chao", "Pertempuran Gaugamela", "Caesar menyeberangi Sungai Rubicon", "Augustus menjadi kaisar pertama Romawi", "Temujin dinobatkan menjadi Genghis Khan", "Pasukan Mongol menyerbu Jawa", "Berdirinya Majapahit", "Revolusi Prancis", "Pertempuran Waterloo"] },
     { title: "20th-Century Asia", desc: "Pemimpin yang membentuk Asia modern, dari Beijing sampai Singapura.",
       people: ["Mao Zedong", "Lee Kuan Yew", "Soeharto"],
-      events: ["Republik Rakyat Tiongkok berdiri", "Perang Korea", "Konferensi Asia-Afrika di Bandung", "Lompatan Jauh ke Depan", "Economic Development Board Singapura dibentuk", "Singapura merdeka", "Konfrontasi Indonesia–Malaysia", "Revolusi Kebudayaan", "Temasek didirikan", "Deng Xiaoping membuka ekonomi Tiongkok", "Pelita I dimulai", "Indonesia swasembada beras"] },
+      events: ["Republik Rakyat Tiongkok berdiri", "Perang Korea", "Lompatan Jauh ke Depan", "Economic Development Board Singapura dibentuk", "Singapura merdeka", "Konfrontasi Indonesia–Malaysia", "Temasek didirikan", "Deng Xiaoping membuka ekonomi Tiongkok", "Pelita I dimulai", "Indonesia swasembada beras"] },
     { title: "Crises, Scandals & BLBI", desc: "Bank ambruk, utang raksasa, buronan, dan bencana: sisi gelap para konglomerat.",
       events: ["Skandal valas Bank Duta", "Bank Mandiri didirikan", "Kasus korupsi Asabri", "Perseteruan Bakrie–Rothschild di Bumi plc", "Gebrakan Sumarlin: uang ketat 1991", "Bank Indonesia mengucurkan BLBI", "Obligasi rekap perbankan diterbitkan", "WTO memutus sengketa mobil nasional", "Jiwasraya gagal bayar polis", "UU P2SK disahkan", "Kasus korupsi tata niaga timah", "Bank Summa dilikuidasi", "Skandal Bapindo (Eddy Tansil)", "Eddy Tansil kabur dari LP Cipinang", "Kerusuhan Mei 1998 dan BCA diambil alih negara",
         "Asia Pulp & Paper berhenti membayar utang", "Semburan lumpur Lapindo", "Sjamsul Nursalim jadi tersangka BLBI", "Bos Texmaco ditangkap saat hendak kabur", "Soeharto lengser",
@@ -9565,20 +9086,6 @@ window.TIMELINE = {
         { pt: "PT Rajawali Nusantara Indonesia", info: "BUMN penerus aset OTHC; kini ID FOOD", products: ["Gula", "Kina", "Rajawali"] } ] }
     },
     {"name": "Rockefeller Family", "group": "dunia", "role": {"era": "1870–kini", "base": "Cleveland, lalu New York", "sector": "Minyak, bank, filantropi", "summary": "Standard Oil menguasai sekitar 90 persen pengilangan minyak Amerika sampai dipecah Mahkamah Agung pada 1911. Keluarga ini lalu menjadi contoh bagaimana harta monopoli diubah menjadi yayasan, universitas, dan pengaruh politik selama lima generasi.", "how": ["Efisiensi dan skala: kilang besar, potongan tarif rahasia dengan perusahaan kereta, dan membeli pesaing yang kalah.", "Trust dan holding untuk mengendalikan puluhan perusahaan lintas negara bagian.", "Setelah dipecah, saham pecahan Standard Oil justru naik dan Rockefeller makin kaya."], "end": "Harta dikunci dalam trust keluarga 1934 dan 1952 serta yayasan. Generasi ketiga menjadi Wakil Presiden, gubernur, dan bankir Chase Manhattan; generasi berikutnya malah melepas saham energi fosil.", "lesson": "Monopoli memang mendatangkan kekayaan, tapi juga undang-undang yang membatasinya. Filantropi besar dan pendidikan anak-anak menjaga nama dan pengaruh keluarga lebih lama daripada hartanya."}, "tree": {"name": "William Avery Rockefeller Sr.", "years": "1810–1906", "spouse": {"name": "Eliza Davison"}, "children": [{"ref": "John D. Rockefeller Sr.", "spouse": {"name": "Laura Spelman", "info": "nama Spelman College diambil darinya"}, "children": [{"ref": "John D. Rockefeller Jr.", "spouse": {"name": "Abby Aldrich", "info": "salah satu pendiri MoMA"}, "children": [{"name": "Abby Rockefeller", "years": "1903–1976"}, {"name": "John D. Rockefeller III", "years": "1906–1978", "info": "Lincoln Center"}, {"name": "Nelson Rockefeller", "years": "1908–1979", "info": "Gubernur New York; Wakil Presiden AS 1974–1977"}, {"name": "Laurance Rockefeller", "years": "1910–2004", "info": "pemodal ventura dan konservasionis"}, {"name": "Winthrop Rockefeller", "years": "1912–1973", "info": "Gubernur Arkansas"}, {"name": "David Rockefeller", "years": "1915–2017", "info": "pemimpin Chase Manhattan Bank"}]}]}, {"name": "William A. Rockefeller Jr.", "years": "1841–1922", "info": "ikut mendirikan Standard Oil"}]}, "biz": {"group": "Standard Oil dan warisannya", "companies": [{"pt": "Standard Oil", "info": "didirikan 1870, dipecah Mahkamah Agung AS 1911", "past": true, "products": ["kini ExxonMobil", "Chevron", "Marathon"]}, {"pt": "Chase Manhattan Bank", "info": "lama dikendalikan keluarga; kini bagian JPMorgan Chase", "past": true}, {"pt": "Rockefeller Foundation", "info": "New York, 1913"}, {"pt": "Universitas Chicago", "info": "didanai Rockefeller, 1890"}, {"pt": "Rockefeller Center", "info": "New York, dibangun Jr. 1930-an"}]}},
-    {
-      name: "Bonaparte Family",
-      role: {"era": "1790-an–1870", "base": "Korsika, Paris, Belanda", "sector": "Kekuasaan politik dan militer", "summary": "Napoleon Bonaparte naik dari kekacauan Revolusi Prancis menjadi kaisar, lalu menempatkan saudara-saudaranya di takhta Eropa. Adiknya, Louis, menjadi Raja Belanda dan mengangkat Daendels sebagai Gubernur Jenderal Hindia Belanda. Keponakannya menjadi Kaisar Napoleon III.", "how": ["Kemenangan militer sebagai sumber kekuasaan.", "Membangun lembaga yang bertahan lama: Banque de France (1800), franc germinal (1803), dan Code Napoléon.", "Menempatkan keluarga di takhta negara taklukan."], "end": "Napoleon kalah di Waterloo (1815) dan wafat di pengasingan. Napoleon III jatuh tahun 1870 setelah kalah perang dari Prusia.", "lesson": "Penaklukan cepat runtuh, tapi lembaga yang dibangun bertahan: hukum perdata Indonesia masih berakar pada Code Napoléon."}, group: "dunia",
-      tree: { name: "Carlo Buonaparte", years: "1746–1785",
-        children: [ { ref: "Napoleon Bonaparte" },
-          { name: "Louis Bonaparte", info: "Raja Belanda 1806–1810", children: [ { name: "Napoleon III", info: "Kaisar Prancis 1852–1870" } ] } ] }
-    },
-    {
-      name: "Genghis Khan Family",
-      role: {"era": "1206–1368", "base": "Stepa Mongolia, lalu Khanbaliq (Beijing)", "sector": "Penaklukan dan kekaisaran", "summary": "Temujin menyatukan suku-suku Mongol dan dinobatkan sebagai Genghis Khan tahun 1206. Cucunya, Kubilai Khan, mendirikan Dinasti Yuan, menjadikan uang kertas alat bayar utama, dan mengirim armada ke Jawa tahun 1293.", "how": ["Menyatukan suku-suku lewat aliansi dan penaklukan.", "Membangun kekaisaran daratan bersambung terbesar dalam sejarah.", "Memakai uang kertas (chao) untuk menyatukan ekonomi kekaisaran."], "end": "Kekaisaran terpecah di antara keturunannya. Di akhir Dinasti Yuan, uang yang terus dicetak untuk membiayai perang memicu inflasi; bersama banjir dan wabah, ini mendorong pemberontakan yang melahirkan Dinasti Ming.", "lesson": "Ekspedisi Kubilai ke Jawa malah dimanfaatkan Raden Wijaya untuk mendirikan Majapahit: kekuatan besar tidak selalu bisa mengendalikan hasilnya."}, group: "dunia",
-      tree: { ref: "Genghis Khan",
-        children: [ { name: "Tolui", info: "putra bungsu",
-          children: [ { ref: "Kubilai Khan", info: "Pendiri Dinasti Yuan; mengirim pasukan ke Jawa 1292–1293" } ] } ] }
-    },
     {
       name: "Rothschild Family",
       group: "dunia",

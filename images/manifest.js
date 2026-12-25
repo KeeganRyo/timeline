@@ -1,11 +1,5 @@
 // Dibuat oleh scripts/fetch_images.py. Foto dari Wikimedia Commons.
 window.IMAGES = {
- "Julius Caesar": {
-  "src": "images/julius-caesar.jpg",
-  "artist": "Ángel M. Felicísimo from Mérida, España",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_%2826724093101%29_%28cropped%29.jpg"
- },
  "John D. Rockefeller Sr.": {
   "src": "images/john-d-rockefeller-sr.jpg",
   "artist": "Published by Scientific American Compiling Dep't, New York. 1907.",
@@ -17,12 +11,6 @@ window.IMAGES = {
   "artist": "Underwood & Underwood",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:John_D._Rockefeller_Jr._cph.3a03736_%28cropped%29.jpg"
- },
- "Adolf Hitler": {
-  "src": "images/adolf-hitler.jpg",
-  "artist": "Heinrich Hoffmann",
-  "license": "CC BY-SA 3.0 de",
-  "page": "https://commons.wikimedia.org/wiki/File:Hitler_portrait_crop_%28cropped%29%282%29.jpg"
  },
  "Mao Zedong": {
   "src": "images/mao-zedong.jpg",
@@ -42,12 +30,6 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Hashim_Djojohadikusumo_%282010s%29.jpg"
  },
- "Achilles dan Perang Troya": {
-  "src": "images/achilles-dan-perang-troya.jpg",
-  "artist": "Sosias (potter, signed). Painting attributed to the Sosias Painter (name piece for Beazley, overriding attribution) or t",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Akhilleus_Patroklos_Antikensammlung_Berlin_F2278.jpg"
- },
  "Soeharto dilantik sebagai Pejabat Presiden": {
   "src": "images/soeharto-dilantik-sebagai-pejabat-presiden.jpg",
   "artist": "Photo's copyright information attributes to Department of Information of the Republic of Indonesia, dated October 2, 196",
@@ -60,35 +42,11 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Suharto_resigns.jpg"
  },
- "Alexander Agung": {
-  "src": "images/alexander-agung.jpg",
-  "artist": "Tidak diketahui",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Alexander_Mosaic_detail_of_Alexander_the_Great_%283x4_cropped%29.jpg"
- },
  "Prabowo Subianto": {
   "src": "images/prabowo-subianto.jpg",
   "artist": "Darwis Triadi & Ministry of State Secretariat",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Prabowo_Subianto_2024_official_portrait.jpg"
- },
- "Berdirinya Majapahit": {
-  "src": "images/berdirinya-majapahit.jpg",
-  "artist": "source: BP47Dhorifah, svg: Puck04",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Naval_flag_of_Majapahit_Kingdom.svg"
- },
- "Gerakan 30 September (G30S/PKI)": {
-  "src": "images/gerakan-30-september-g30s-pki.jpg",
-  "artist": "Si Gam",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Monumen_Pancasila_Sakti.jpg"
- },
- "Genghis Khan": {
-  "src": "images/genghis-khan.jpg",
-  "artist": "AnonymousUnknown author court painter, The Yuan Dynasty (1279–1368)",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File%3AGenghis_Khan.jpg"
  },
  "Budi Hartono": {
   "src": "images/budi-hartono.jpg",
@@ -305,18 +263,6 @@ window.IMAGES = {
   "artist": "Department of Foreign Affairs and Trade",
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Eddy_Kusnadi_Sariaatmadja.jpg"
- },
- "Supersemar": {
-  "src": "images/supersemar.jpg",
-  "artist": "davidelit",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Supersemar_I.JPG"
- },
- "Soeharto dilantik sebagai Presiden penuh": {
-  "src": "images/soeharto-dilantik-sebagai-presiden-penuh.jpg",
-  "artist": "Pusat Sejarah dan Tradisi ABRI Markas Besar Angkatan Bersenjata Republik Indonesia",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Suharto_1978.jpg"
  },
  "HM Sampoerna didirikan": {
   "src": "images/hm-sampoerna-didirikan.jpg",
@@ -918,36 +864,6 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Ministry_of_Finance_of_the_Republic_of_Indonesia.svg"
  },
- "Pertempuran Gaugamela": {
-  "src": "images/pertempuran-gaugamela.jpg",
-  "artist": "Pietro da Cortona",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Pietro_da_Cortona_-_Battle_of_Alexander_versus_Darius_-_Google_Art_Project.jpg"
- },
- "Caesar menyeberangi Sungai Rubicon": {
-  "src": "images/caesar-menyeberangi-sungai-rubicon.jpg",
-  "artist": "Jacob Abbott",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Crossing_the_Rubicon.jpg"
- },
- "Augustus menjadi kaisar pertama Romawi": {
-  "src": "images/augustus-menjadi-kaisar-pertama-romawi.jpg",
-  "artist": "Justin Benttinen",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Augustus_of_Prima_Porta.jpg"
- },
- "Temujin dinobatkan menjadi Genghis Khan": {
-  "src": "images/temujin-dinobatkan-menjadi-genghis-khan.jpg",
-  "artist": "Vaiz Ha",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Genghis_Khan_Equestrian_Statue,_photo_by_Vaiz_Ha.jpg"
- },
- "Pasukan Mongol menyerbu Jawa": {
-  "src": "images/pasukan-mongol-menyerbu-jawa.jpg",
-  "artist": "Akinneyfluorse",
-  "license": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mongol_invasion_of_java_(map).png"
- },
  "Revolusi Prancis": {
   "src": "images/revolusi-prancis.jpg",
   "artist": "Unidentified painter",
@@ -990,12 +906,6 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Deventer,_C._Th_van.jpg"
  },
- "Budi Utomo didirikan": {
-  "src": "images/budi-utomo-didirikan.jpg",
-  "artist": "ColdCuzAC",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Budi_Utomo.png"
- },
  "Perang Dunia I pecah": {
   "src": "images/perang-dunia-i-pecah.jpg",
   "artist": "Collection DocAnciens/docpix.fr",
@@ -1019,12 +929,6 @@ window.IMAGES = {
   "artist": "David Lloyd George, Woodrow Wilson and Georges Clemenceau",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Treaty_of_Versailles,_English_version.jpg"
- },
- "Sumpah Pemuda": {
-  "src": "images/sumpah-pemuda.jpg",
-  "artist": "Sania Amalia",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Youthpledge.jpg"
  },
  "Hitler menjadi Kanselir Jerman": {
   "src": "images/hitler-menjadi-kanselir-jerman.jpg",
@@ -1050,12 +954,6 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Attack_on_Pearl_Harbor_Japanese_planes_view.jpg"
  },
- "Bom atom Hiroshima dan Nagasaki": {
-  "src": "images/bom-atom-hiroshima-dan-nagasaki.jpg",
-  "artist": "George R. Caron / Charles Levy",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Atomic_bombing_of_Japan.jpg"
- },
  "Konferensi Meja Bundar": {
   "src": "images/konferensi-meja-bundar.jpg",
   "artist": "Daan Noske / Anefo",
@@ -1073,12 +971,6 @@ window.IMAGES = {
   "artist": "Photo by Corporal Peter McDonald, USMC",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Chosin.jpg"
- },
- "Konferensi Asia-Afrika di Bandung": {
-  "src": "images/konferensi-asia-afrika-di-bandung.jpg",
-  "artist": "Foreign Ministry of the Republic of Indonesia",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Plenary_session_during_the_Bandung_Conference.png"
  },
  "Dekret Presiden 5 Juli 1959": {
   "src": "images/dekret-presiden-5-juli-1959.jpg",
@@ -1146,12 +1038,6 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Bob_Hasan.jpg"
  },
- "Pemilu 1999": {
-  "src": "images/pemilu-1999.jpg",
-  "artist": "Twotwofourtysix",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:1999_Indonesian_legislative_election_results_map_by_province.svg"
- },
  "Alfa Minimart pertama dibuka": {
   "src": "images/alfa-minimart-pertama-dibuka.jpg",
   "artist": "Nur Cholis",
@@ -1170,23 +1056,11 @@ window.IMAGES = {
   "license": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:WTC_smoking_on_9-11.jpeg"
  },
- "Bom Bali": {
-  "src": "images/bom-bali.jpg",
-  "artist": "Jonathan Liem",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Bali_memorial.jpg"
- },
  "KPK dibentuk": {
   "src": "images/kpk-dibentuk.jpg",
   "artist": "Gunkarta",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:KPK_Logo.svg"
- },
- "Tsunami Aceh": {
-  "src": "images/tsunami-aceh.jpg",
-  "artist": "U.S. Navy photo by Photographer's Mate 2nd Class Philip A. McDaniel",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:US_Navy_050102-N-9593M-040_A_village_near_the_coast_of_Sumatra_lays_in_ruin_after_the_Tsunami_that_struck_South_East_Asia.jpg"
  },
  "iPhone diluncurkan": {
   "src": "images/iphone-diluncurkan.jpg",
@@ -1326,12 +1200,6 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Ali_Wardhana,_Menkeu_-_Anggota_Kabinet_Pembangunan_II.jpg"
  },
- "Tragedi Trisakti": {
-  "src": "images/tragedi-trisakti.jpg",
-  "artist": "Crisco 1492",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Trisakti_shooting_schematics.png"
- },
  "SBY dilantik, presiden pilihan langsung pertama": {
   "src": "images/sby-dilantik-presiden-pilihan-langsung-pertama.jpg",
   "artist": "Government of Indonesia",
@@ -1397,12 +1265,6 @@ window.IMAGES = {
   "artist": "US Dept of Treasury. Note that while the IMF is independent, at its creation in 1945 it asked the US DoT to create the l",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:IMF-Seal_ENG_RGB.svg"
- },
- "Revolusi Kebudayaan": {
-  "src": "images/revolusi-kebudayaan.jpg",
-  "artist": "Tidak diketahui",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Red_Guards_Armband_Calligraphy.svg"
  },
  "Otonomi daerah berlaku": {
   "src": "images/otonomi-daerah-berlaku.jpg",
@@ -1608,12 +1470,6 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Destroying_Chinese_war_junks,_by_E._Duncan_(1843).jpg"
  },
- "Pemberontakan Taiping": {
-  "src": "images/pemberontakan-taiping.jpg",
-  "artist": "Wu Youru",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Regaining_the_Provincial_City_Anqing2.jpg"
- },
  "Terusan Suez dibuka": {
   "src": "images/terusan-suez-dibuka.jpg",
   "artist": "NASA",
@@ -1625,12 +1481,6 @@ window.IMAGES = {
   "artist": "Geschilderd naar Jules Garnier (Collectie Koninklijk Huisarchief in bruikleen aan museum Bronbeek)",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Samalanga_1878.jpg"
- },
- "Agresi Militer Belanda II": {
-  "src": "images/agresi-militer-belanda-ii.jpg",
-  "artist": "Nationaal Archief",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Nederlandse_troepen_trekken_Djokjakarta_binnen._Links_een_brandende_auto,_Bestanddeelnr_5111.jpg"
  },
  "Operasi Trikora": {
   "src": "images/operasi-trikora.jpg",
@@ -1649,18 +1499,6 @@ window.IMAGES = {
   "artist": "Rob Croes / Anefo",
   "license": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:Minister_Schoo_(Ontwikkelingssamenwerking)_in_gesprek_met_de_delegatieleider_van,_Bestanddeelnr_932-6190.jpg"
- },
- "Operasi Seroja (invasi Timor Timur)": {
-  "src": "images/operasi-seroja-invasi-timor-timur.jpg",
-  "artist": "J. Patrick Fischer and Borysk5",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Timor_-_Indonesian_Invasion.png"
- },
- "Referendum Timor Timur": {
-  "src": "images/referendum-timor-timur.jpg",
-  "artist": "Tidak diketahui",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bulletin_Timor_1999.png"
  },
  "GAM dideklarasikan": {
   "src": "images/gam-dideklarasikan.jpg",
@@ -2280,18 +2118,6 @@ window.IMAGES = {
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent_(borderless)_(cropped).jpg"
  },
- "H.O.S. Tjokroaminoto": {
-  "src": "images/h-o-s-tjokroaminoto.jpg",
-  "artist": "Uncredited.",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:HOS_Tjokroaminoto,_20_Mei_Pelopor_17_Agustus,_p43.jpg"
- },
- "Tjokroaminoto memimpin Sarekat Islam": {
-  "src": "images/tjokroaminoto-memimpin-sarekat-islam.jpg",
-  "artist": "Uncredited.",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:HOS_Tjokroaminoto,_20_Mei_Pelopor_17_Agustus,_p43.jpg"
- },
  "Graham dan Dodd menerbitkan Security Analysis": {
   "src": "images/graham-dan-dodd-menerbitkan-security-analysis.jpg",
   "artist": "(i) Manny Warman or optionally, Emanuel \"Manny\" Warman (1915-1983),Columbia University's official photographer for 37 ye",
@@ -2471,5 +2297,413 @@ window.IMAGES = {
   "artist": "Unknown (Associated Press)",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Simon_Kuznets_1971b.jpg"
+ },
+ "Buffett belajar dari Graham di Columbia": {
+  "src": "images/benjamin-graham.jpg",
+  "artist": "AnonymousUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Graham_(1894-1976)_portrait_on_23_March_1950.jpg"
+ },
+ "Buffett bertemu Charlie Munger": {
+  "src": "images/charlie-munger.jpg",
+  "artist": "Nick",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Charlie_Munger_(cropped).jpg"
+ },
+ "Buffett memenangi taruhan melawan hedge fund": {
+  "src": "images/warren-buffett.jpg",
+  "artist": "USA International Trade Administration",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_(cropped).jpg"
+ },
+ "Berkshire membeli saham lima perusahaan dagang Jepang": {
+  "src": "images/warren-buffett.jpg",
+  "artist": "USA International Trade Administration",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_(cropped).jpg"
+ },
+ "Soros dan Rogers mendirikan Quantum Fund": {
+  "src": "images/jim-rogers.jpg",
+  "artist": "FDV",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jim-rogers-madrid-160610.jpg"
+ },
+ "Druckenmiller bergabung dengan Soros": {
+  "src": "images/george-soros.jpg",
+  "artist": "Aris Oikonomou / European Commission",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:George_Soros,_Founder_and_Chairman_of_the_Open_Society_Foundations,_visits_the_EC_(3x4_cropped).jpg"
+ },
+ "Ray Dalio mendirikan Bridgewater": {
+  "src": "images/ray-dalio.jpg",
+  "artist": "Web Summit",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Forum_-_Day_2,_November_7_HM1_7481_(44858045925).jpg"
+ },
+ "Bogle meluncurkan index fund pertama": {
+  "src": "images/john-bogle.jpg",
+  "artist": "BillCramer",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Photo_of_a_John_C._Bogle_By_Bill_Cramer.jpg"
+ },
+ "Howard Marks menulis memo bubble.com": {
+  "src": "images/howard-marks.jpg",
+  "artist": "kellywritershouse",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Howard_Marks_2.17.12_(cropped).jpg"
+ },
+ "The Intelligent Investor terbit": {
+  "src": "images/benjamin-graham.jpg",
+  "artist": "AnonymousUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Graham_(1894-1976)_portrait_on_23_March_1950.jpg"
+ },
+ "Keynes menerbitkan The General Theory": {
+  "src": "images/john-maynard-keynes.jpg",
+  "artist": "Unknown, dedicated to Bettmann Archive",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Maynard_Keynes_(1929).jpg"
+ },
+ "Keynes menulis The Economic Consequences of the Peace": {
+  "src": "images/john-maynard-keynes.jpg",
+  "artist": "Unknown, dedicated to Bettmann Archive",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Maynard_Keynes_(1929).jpg"
+ },
+ "Kuznets menghitung pendapatan nasional Amerika": {
+  "src": "images/simon-kuznets.jpg",
+  "artist": "Unknown (Associated Press)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Simon_Kuznets_1971b.jpg"
+ },
+ "Kahneman dan Tversky menerbitkan teori prospek": {
+  "src": "images/daniel-kahneman.jpg",
+  "artist": "nrkbeta",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Daniel_Kahneman_(3283955327)_(cropped).jpg"
+ },
+ "Bob Hasan divonis korupsi": {
+  "src": "images/bob-hasan.jpg",
+  "artist": "Bengkalis Regency Communication and Information Office, Riau Province, Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bob_Hasan.jpg"
+ },
+ "Oei Tiong Ham Concern disita negara": {
+  "src": "images/oei-tiong-ham.jpg",
+  "artist": "Tidak diketahui",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Oei_Tiong_Ham.jpg"
+ },
+ "Soeharto membubarkan IGGI": {
+  "src": "images/soeharto.jpg",
+  "artist": "State Secretariat of the Republic of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:President_Suharto,_1993.jpg"
+ },
+ "Napoleon mendirikan Banque de France": {
+  "src": "images/napoleon-bonaparte.jpg",
+  "artist": "Jacques-Louis David",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg"
+ },
+ "Mayer Amschel Rothschild menjadi agen istana Hesse": {
+  "src": "images/mayer-amschel-rothschild.jpg",
+  "artist": "Elbert Hubbard - no picture credit",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mayer_Amschel_Rothschild.jpg"
+ },
+ "Universitas Chicago didirikan dengan dana Rockefeller": {
+  "src": "images/john-d-rockefeller-sr.jpg",
+  "artist": "Published by Scientific American Compiling Dep't, New York. 1907.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_J._D._Rockefeller.jpg"
+ },
+ "Rockefeller Foundation didirikan": {
+  "src": "images/john-d-rockefeller-jr.jpg",
+  "artist": "Underwood & Underwood",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:John_D._Rockefeller_Jr._cph.3a03736_%28cropped%29.jpg"
+ },
+ "Standard Oil Trust dibentuk": {
+  "src": "images/john-d-rockefeller-sr.jpg",
+  "artist": "Published by Scientific American Compiling Dep't, New York. 1907.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_J._D._Rockefeller.jpg"
+ },
+ "US Steel didirikan": {
+  "src": "images/j-p-morgan.jpg",
+  "artist": "Tidak diketahui",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:J.P._Morgan_(cropped).jpg"
+ },
+ "Hayek menerbitkan The Road to Serfdom": {
+  "src": "images/friedrich-hayek.jpg",
+  "artist": "The original uploader was DickClarkMises at English Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Friedrich_Hayek_portrait.jpg"
+ },
+ "Friedman dan Schwartz menerbitkan A Monetary History": {
+  "src": "images/milton-friedman.jpg",
+  "artist": "Bachrach Studios",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Milton_Friedman_(4x5_cropped).jpg"
+ },
+ "Marx menerbitkan Das Kapital": {
+  "src": "images/karl-marx.jpg",
+  "artist": "John Jabez Edwin Mayall",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png"
+ },
+ "Manifesto Komunis terbit": {
+  "src": "images/friedrich-engels.jpg",
+  "artist": "William Hall (1826–ca. 1898) (cropped and sepia tone removed)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Friedrich_Engels_portrait_(cropped).jpg"
+ },
+ "Ricardo menjelaskan keunggulan komparatif": {
+  "src": "images/david-ricardo.jpg",
+  "artist": "Thomas Phillips",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_David_Ricardo_by_Thomas_Phillips.jpg"
+ },
+ "Lenin memperkenalkan NEP": {
+  "src": "images/vladimir-lenin.jpg",
+  "artist": "Unknown, presumably official",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lenin_in_1920_(cropped).jpg"
+ },
+ "Bismarck memperkenalkan pensiun negara": {
+  "src": "images/otto-von-bismarck.jpg",
+  "artist": "Tidak diketahui",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Otto_von_Bismarck_1885_(cropped).jpg"
+ },
+ "Perseteruan Bakrie–Rothschild di Bumi plc": {
+  "src": "images/bakrie-dan-rothschild-membentuk-bumi-plc.jpg",
+  "artist": "Lyg 2001",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nat_Rothschild.jpg"
+ },
+ "Eddy Tansil kabur dari LP Cipinang": {
+  "src": "images/skandal-bapindo-eddy-tansil.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plaza_Bapindo_-_panoramio.jpg"
+ },
+ "Tiongkok menerapkan 'tiga garis merah'": {
+  "src": "images/evergrande-gagal-bayar.jpg",
+  "artist": "CRCHF",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Evergrande_Center.jpg"
+ },
+ "OJK mulai mengatur pinjaman P2P": {
+  "src": "images/ojk-dibentuk.jpg",
+  "artist": "Baaqii",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:OJK.jpg"
+ },
+ "Reserve Primary Fund jatuh di bawah 1 dolar": {
+  "src": "images/lehman-brothers-bangkrut.jpg",
+  "artist": "David Shankbone",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lehman_Brothers_Times_Square_by_David_Shankbone.jpg"
+ },
+ "BCA berdiri": {
+  "src": "images/djarum-membeli-bca.jpg",
+  "artist": "Ya, saya inBaliTimur",
+  "license": "CC-BY-SA-2.0",
+  "page": "https://en.wikipedia.org/wiki/File:Menara_BCA.jpg"
+ },
+ "IMF: private credit tembus 2 triliun dolar": {
+  "src": "images/korea-selatan-meminta-bantuan-imf.jpg",
+  "artist": "US Dept of Treasury. Note that while the IMF is independent, at its creation in 1945 it asked the US DoT to create the l",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:IMF-Seal_ENG_RGB.svg"
+ },
+ "UUD 1945 disahkan dengan Pasal 33": {
+  "src": "images/mohammad-hatta.jpg",
+  "artist": "Uncredited, possibly employee(s) of Gunung Agung",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mohammad_Hatta,_Pekan_Buku_Indonesia_1954,_p242.jpg"
+ },
+ "Devaluasi rupiah 1971": {
+  "src": "images/devaluasi-rupiah-1983.jpg",
+  "artist": "Korsps Cacad Veteran Republik Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ali_Wardhana,_Menkeu_-_Anggota_Kabinet_Pembangunan_II.jpg"
+ },
+ "The Fed memulai quantitative easing": {
+  "src": "images/bank-sentral-amerika-the-fed-dibentuk.jpg",
+  "artist": "U.S. Government",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Reserve_System.svg"
+ },
+ "Bank Indonesia mengucurkan BLBI": {
+  "src": "images/16-bank-dilikuidasi.jpg",
+  "artist": "CEphoto, Uwe Aranas",
+  "license": "CC-BY-SA-3.0",
+  "page": "https://en.wikipedia.org/wiki/File:Jakarta_Indonesia_Central-Bank-of-Indonesia-02.jpg"
+ },
+ "Proyek Garuda: rupiah digital": {
+  "src": "images/16-bank-dilikuidasi.jpg",
+  "artist": "CEphoto, Uwe Aranas",
+  "license": "CC-BY-SA-3.0",
+  "page": "https://en.wikipedia.org/wiki/File:Jakarta_Indonesia_Central-Bank-of-Indonesia-02.jpg"
+ },
+ "Indonesia memulai transaksi mata uang lokal": {
+  "src": "images/16-bank-dilikuidasi.jpg",
+  "artist": "CEphoto, Uwe Aranas",
+  "license": "CC-BY-SA-3.0",
+  "page": "https://en.wikipedia.org/wiki/File:Jakarta_Indonesia_Central-Bank-of-Indonesia-02.jpg"
+ },
+ "Mitos Rothschild dan Waterloo lahir": {
+  "src": "images/pertempuran-waterloo.jpg",
+  "artist": "William Sadler",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Waterloo_1815.PNG"
+ },
+ "Era kurs mengambang dimulai": {
+  "src": "images/nixon-menghentikan-konversi-dolar-ke-emas.jpg",
+  "artist": "Oliver F. Atkins",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nixon_30-0316a.jpg"
+ },
+ "Penempatan dana Rp200 triliun di bank Himbara": {
+  "src": "images/purbaya-menggantikan-sri-mulyani.jpg",
+  "artist": "Kementerian Keuangan Republik Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Purbaya_Yudhi_Sadewa,_Menteri_Keuangan_(2025).jpg"
+ },
+ "WTO memutus sengketa mobil nasional": {
+  "src": "images/mobil-nasional-timor.jpg",
+  "artist": "Rudolf Stricker",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kia_Sephia_front_20071205.jpg"
+ },
+ "FDIC dibentuk untuk menjamin simpanan": {
+  "src": "images/new-deal-roosevelt.jpg",
+  "artist": "LordHarris at English Wikipedia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:New_Deal_collage.jpg"
+ },
+ "Goldman Sachs didirikan": {
+  "src": "images/buffett-menanam-5-miliar-dolar-di-goldman-sachs.jpg",
+  "artist": "Ajay Suresh",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Goldman_Sachs_(55312935052).jpg"
+ },
+ "Kesepakatan Buttonwood, cikal bakal Bursa New York": {
+  "src": "images/templeton-membeli-semua-saham-di-bawah-1-dolar.jpg",
+  "artist": "Jeffrey Zeldman from Manhattan, USA",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_Facade_2015.jpg"
+ },
+ "Medici diusir, Bank Medici runtuh": {
+  "src": "images/bank-medici-didirikan.jpg",
+  "artist": "Heralder",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Augmented_Arms_of_Medici.svg"
+ },
+ "SDR diciptakan IMF": {
+  "src": "images/korea-selatan-meminta-bantuan-imf.jpg",
+  "artist": "US Dept of Treasury. Note that while the IMF is independent, at its creation in 1945 it asked the US DoT to create the l",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:IMF-Seal_ENG_RGB.svg"
+ },
+ "Yuan masuk keranjang SDR IMF": {
+  "src": "images/korea-selatan-meminta-bantuan-imf.jpg",
+  "artist": "US Dept of Treasury. Note that while the IMF is independent, at its creation in 1945 it asked the US DoT to create the l",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:IMF-Seal_ENG_RGB.svg"
+ },
+ "Bank of England memonopoli uang kertas": {
+  "src": "images/bank-of-england-didirikan.jpg",
+  "artist": "acediscovery",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bank-of-England.jpg"
+ },
+ "Panik 1825 di London": {
+  "src": "images/bank-of-england-didirikan.jpg",
+  "artist": "acediscovery",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bank-of-England.jpg"
+ },
+ "Vonis skandal Jiwasraya": {
+  "src": "images/bos-texmaco-ditangkap-saat-hendak-kabur.jpg",
+  "artist": "Attorney Office of Indonesia. Vector by RaFaDa20631",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Insignia_of_the_Attorney_Office_of_the_Republic_of_Indonesia.svg"
+ },
+ "Kasus korupsi Asabri": {
+  "src": "images/bos-texmaco-ditangkap-saat-hendak-kabur.jpg",
+  "artist": "Attorney Office of Indonesia. Vector by RaFaDa20631",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Insignia_of_the_Attorney_Office_of_the_Republic_of_Indonesia.svg"
+ },
+ "Kasus korupsi tata niaga timah": {
+  "src": "images/bos-texmaco-ditangkap-saat-hendak-kabur.jpg",
+  "artist": "Attorney Office of Indonesia. Vector by RaFaDa20631",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Insignia_of_the_Attorney_Office_of_the_Republic_of_Indonesia.svg"
+ },
+ "Harga minyak anjlok 2014": {
+  "src": "images/opec-didirikan.jpg",
+  "artist": "Zscout370",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_OPEC.svg"
+ },
+ "Harga BBM naik 2005 dan BLT": {
+  "src": "images/harga-bbm-subsidi-naik-2022.jpg",
+  "artist": "NaidNdeso",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PertaminaHO1.jpg"
+ },
+ "Batavia didirikan di atas Jayakarta": {
+  "src": "images/voc-didirikan.jpg",
+  "artist": "Himasaram",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dutch_East_India_Company.svg"
+ },
+ "Duit tembaga VOC beredar di Hindia": {
+  "src": "images/voc-didirikan.jpg",
+  "artist": "Himasaram",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dutch_East_India_Company.svg"
+ },
+ "Bitcoin dipakai membeli pizza": {
+  "src": "images/bitcoin-lahir.jpg",
+  "artist": "Grayliptrot",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bitcoin.svg"
+ },
+ "ETF Bitcoin disetujui di Amerika": {
+  "src": "images/bitcoin-lahir.jpg",
+  "artist": "Grayliptrot",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Bitcoin.svg"
+ },
+ "Fixing harga emas London dimulai": {
+  "src": "images/harga-emas-menembus-4-000-dolar.jpg",
+  "artist": "Szaaman",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gold_bullion_2.jpg"
+ },
+ "Bank emas Pegadaian dan BSI diresmikan": {
+  "src": "images/harga-emas-menembus-4-000-dolar.jpg",
+  "artist": "Szaaman",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gold_bullion_2.jpg"
+ },
+ "UU Minerba 2009": {
+  "src": "images/sby-dilantik-presiden-pilihan-langsung-pertama.jpg",
+  "artist": "Government of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Susilo_Bambang_Yudhoyono,_official_presidential_portrait_(2009).jpg"
+ },
+ "UU Mata Uang 2011": {
+  "src": "images/sby-dilantik-presiden-pilihan-langsung-pertama.jpg",
+  "artist": "Government of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Susilo_Bambang_Yudhoyono,_official_presidential_portrait_(2009).jpg"
  }
 };

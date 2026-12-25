@@ -317,7 +317,7 @@
     "Kumpulan kejadian dengan satu tema. Putar sebagai cerita, satu kejadian per layar, atau tampilkan saja di Timeline.": "Events grouped by theme. Play them as a story, one event per screen, or just show them in the Timeline.",
     "Baca pengantarnya": "Read the intro", "Pengantar cerita": "Story intro",
     "Putar cerita": "Play story", "Putar rantai sebab-akibat": "Play the chain",
-    "Siapa belajar dari siapa. Ilmu, cara berpikir, dan jaringan diwariskan seperti silsilah keluarga: dari ruang kelas Benjamin Graham, rumah kos Tjokroaminoto, sampai meja Soros. Nama bergaris bawah membuka profilnya.": "Who learned from whom. Knowledge, ways of thinking and networks are passed down like a family tree: from Benjamin Graham's classroom and Tjokroaminoto's boarding house to Soros's desk. Underlined names open a profile.",
+    "Siapa belajar dari siapa. Ilmu, cara berpikir, dan jaringan diwariskan seperti silsilah keluarga: dari ruang kelas Benjamin Graham sampai meja Soros. Nama bergaris bawah membuka profilnya.": "Who learned from whom. Knowledge, ways of thinking and networks are passed down like a family tree: from Benjamin Graham's classroom to Soros's desk. Underlined names open a profile.",
     "Murid": "Student", "Mitra:": "Partner:", "Anak didik": "Protégé", "Terinspirasi olehnya": "Inspired by their example",
     "Guru, atasan, dan mitra yang membentuk tokoh-tokoh lain di Timeline.": "Teachers, bosses and partners who shaped other people in the Timeline.",
     "Guru": "Teacher", "Panutan, lewat buku atau teladan": "Role model, through books or example", "Atasan dan mentor": "Boss and mentor", "Mitra": "Partner", "bermitra dengan": "partnered with",

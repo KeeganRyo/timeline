@@ -263,7 +263,7 @@
   draw();
 })();
 
-// Mode UMKM: PPh final 0,5% dari omzet (PP 55/2022) untuk omzet sampai Rp4,8 miliar setahun;
+// Mode UMKM: PPh final 0,5% dari omzet (PP 55/2022, diubah PP 20/2026) untuk omzet sampai Rp4,8 miliar setahun;
 // orang pribadi tidak dikenai pajak atas omzet sampai Rp500 juta setahun (UU HPP).
 // Kalkulator PPh 21 setahun untuk karyawan tetap (perkiraan), mengikuti UU HPP:
 // bruto setahun - biaya jabatan (5%, maks Rp6 juta) - iuran JHT/JP karyawan - PTKP = PKP (dibulatkan ke ribuan),
@@ -302,10 +302,10 @@
     <div class="cin"><b>Rp</b><input id="tomzet" type="text" inputmode="numeric" autocomplete="off" maxlength="14"></div>
     <div class="cpre">${OPRE.map(v => `<button type="button" class="chip" data-to="${v}">${nf(v / 1e6)} ${LL("juta", "million")}</button>`).join("")}</div>
     <div class="cfield cyr"><span>${LL("Bentuk usaha", "Type of business")}</span></div>
-    <div class="cquick" role="group" aria-label="${LL("Bentuk usaha", "Type of business")}"><button type="button" class="chip" data-tj="OP">${LL("Orang pribadi", "Individual")}</button><button type="button" class="chip" data-tj="BD">${LL("PT, CV, koperasi", "Company or cooperative")}</button></div>
+    <div class="cquick" role="group" aria-label="${LL("Bentuk usaha", "Type of business")}"><button type="button" class="chip" data-tj="OP">${LL("Orang pribadi", "Individual")}</button><button type="button" class="chip" data-tj="BD">${LL("PT perorangan, koperasi", "One-person company or cooperative")}</button></div>
     <label class="cfield cyr" for="tmargin"><span>${LL("Perkiraan laba bersih (% dari omzet)", "Estimated net profit (% of sales)")}</span></label>
     <div class="cin"><input id="tmargin" type="text" inputmode="numeric" autocomplete="off" maxlength="2"><b>%</b></div>
-    <p class="lnote">${IC("info")}<span>${LL("Perkiraan PPh final UMKM 0,5% menurut PP 55/2022. Berlaku untuk omzet sampai Rp4,8 miliar setahun dan dalam batas waktu tertentu (7 tahun untuk orang pribadi, lebih singkat untuk badan). Aturan bisa berubah, jadi cek pajak.go.id.", "An estimate of the 0.5% final tax for small businesses under Government Regulation 55/2022. It covers sales up to Rp4.8 billion a year, for a limited time (7 years for individuals, shorter for companies). Rules can change, so check pajak.go.id.")}</span></p>
+    <p class="lnote">${IC("info")}<span>${LL("Perkiraan PPh final UMKM 0,5% menurut PP 20/2026. Berlaku untuk omzet sampai Rp4,8 miliar setahun. CV dan PT biasa yang baru memakai tarif umum. Aturan bisa berubah, jadi cek pajak.go.id.", "An estimate of the 0.5% final tax for small businesses under Government Regulation 20/2026. It covers sales up to Rp4.8 billion a year. New partnerships and regular companies pay the general rate. Rules can change, so check pajak.go.id.")}</span></p>
     </div>`;
   const gIn = $("#tgaji"), bIn = $("#tbonus"), iur = $("#tiur"), oIn = $("#tomzet"), mIn = $("#tmargin");
   let st = { m: "kar", g: 10e6, b: 10e6, s: "TK", n: 0, i: true, o: 50e6, j: "OP", p: 10 };
