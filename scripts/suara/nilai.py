@@ -14,16 +14,19 @@ def nada(x, sr=16000):
     if v.sum() < 6: return None
     st = 12 * np.log2(f[v]); t = p.xs()[v]; m = float(np.median(st)); u = float(st[t > t[-1] - .12].mean()); return m, u - m, u - float(st[t > t[-1] - .7].min()), float(np.percentile(st, 90) - np.percentile(st, 10))
 
+def suku(t, lang): return max(1, len(re.findall(r"[aiueo]" if lang == "id" else r"[aeiouy]+", t.lower())) - (len(re.findall(r"[^aeiouyl]e\b", t.lower())) if lang == "en" else 0))
+SANTAI = {"id": 6.8, "en": 4.9}      # suku kata per detik; versi yang lebih buru-buru dari ini dihindari (dipilih versi lain, bukan dipelankan)
+
 class Telinga:
     def __init__(s, lang, folder, eja, threads=4):
         d = folder.rstrip("/") + "/"; g = lambda p: glob.glob(d + p)[0]
         s.r = sherpa_onnx.OfflineRecognizer.from_transducer(g("encoder*.onnx"), g("decoder*.onnx"), g("joiner*.onnx"), g("tokens.txt"), num_threads=threads, model_type="nemo_transducer") if lang == "en" else sherpa_onnx.OfflineRecognizer.from_omnilingual_asr_ctc(g("model*.onnx"), g("tokens.txt"), num_threads=threads)
-        s.eja = eja                                                    # pendengarnya menulis angka ("$1", "72"), naskahnya kata
+        s.lang = lang; s.eja = eja                                                    # pendengarnya menulis angka ("$1", "72"), naskahnya kata
         s.pusat = 12 * np.log2({"id": 212, "en": 215}[lang])          # nada tengah suara Wizlet
     def dengar(s, x):
         a = s.r.create_stream(); a.accept_waveform(16000, x); s.r.decode_stream(a); return s.eja(re.sub(r"\$\s?([\d.,]*\d)((?: (?:thousand|million|billion|trillion))?)", r"\1\2 dollars", re.sub(r"\$\s?1\b(?![.,]\d)", " one dollar", a.result.text)))
     def nilai(s, x, sr, kalimat):
-        P, n, b, _ = potong(x, sr, kalimat); gagal = dict(skor=-9, utuh=0, terendah=0, dengar="", bunyi=1, jelas=False)
+        P, n, b, _ = potong(x, sr, kalimat); gagal = dict(skor=-9, utuh=0, terendah=0, dengar="", laju=9, jelas=False)
         if P is None: return gagal
         teks = s.dengar(ke16(x, sr)); utuh = mirip(" ".join(kalimat), teks); kal, M, naik, lebar = [], [], 0, []
         for (a, z), k in zip(P, kalimat):
@@ -37,6 +40,7 @@ class Telinga:
                 if not b[i]: d += 1
                 else: jeda += d >= 16; d = 0
         skor = utuh * 4 + min(kal) * 1.5 + naik - jeda * .05
-        if M: skor -= max(0, max(M) - min(M) - 4) * .12 + max(0, abs(np.median(M) - s.pusat) - 1.5) * .15 + max(0, np.mean(lebar) - 9) * .04
-        bunyi = sum(int(b[a:z].sum()) for a, z in P) / 100
-        return dict(skor=round(float(skor), 2), utuh=round(utuh, 3), terendah=round(min(kal), 2), dengar=teks, bunyi=bunyi, jelas=utuh >= .93 and min(kal) >= .85 and (not M or max(M) - min(M) < 8 and abs(np.median(M) - s.pusat) < 5))
+        if M: skor -= max(0, max(M) - min(M) - 4) * .12 + max(0, abs(np.median(M) - s.pusat) - 1.5) * .15
+        # nada yang datar dan bacaan yang buru-buru terdengar seperti mesin
+        bunyi = sum(int(b[a:z].sum()) for a, z in P) / 100; laju = suku(" ".join(kalimat), s.lang) / max(.3, bunyi); skor -= max(0, laju - SANTAI[s.lang]) * .3 + (max(0, 7 - np.mean(lebar)) * .08 if lebar else 0)
+        return dict(skor=round(float(skor), 2), utuh=round(utuh, 3), terendah=round(min(kal), 2), dengar=teks, laju=round(laju, 1), jelas=utuh >= .93 and min(kal) >= .85 and (not M or max(M) - min(M) < 8 and abs(np.median(M) - s.pusat) < 5))

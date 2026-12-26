@@ -5,7 +5,7 @@ Suaranya dibuat dengan AI, memakai VoxCPM2 (OpenBMB, lisensi Apache 2.0), gratis
 acuan/id.flac dan acuan/en.flac. Tiap kartu dibaca sekali tarikan beberapa kali, didengarkan balik oleh nilai.py, lalu dipakai versi yang paling jelas.
 Yang direkam cuma yang baru atau berubah, jadi setelah mengubah mudah.js, wizlet.js, atau naskah.json cukup jalankan ini lagi.
 
-Persiapan (di luar repo ini; butuh ffmpeg dengan rubberband, dan memori 8 GB):
+Persiapan (di luar repo ini; butuh ffmpeg, dan memori 8 GB):
   python3.12 -m venv venv && venv/bin/pip install voxcpm sherpa-onnx praat-parselmouth soundfile
   unduh huggingface.co/openbmb/VoxCPM2 ke satu folder, dan dua model pendengar dari rilis "asr-models" di github.com/k2-fsa/sherpa-onnx:
   omnilingual-asr (ctc, bahasa Indonesia) dan parakeet-tdt (transducer, bahasa Inggris)
@@ -19,9 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; SUARA = Path(__file__).resolve().parent; sys.path.insert(0, str(SUARA))
 # gaya: dibaca modelnya sebagai arahan, tidak ikut diucapkan
-GAYA = {"id": "(ngobrol santai sama teman, logat Jakarta sehari-hari, ringan dan mengalir, tidak kaku)", "en": "(speaking slowly and calmly, relaxed, friendly)"}
-LAJU = {"id": 4.7, "en": 4.1}        # suku kata per detik paling cepat; yang lebih cepat dari ini dipelankan tanpa mengubah nada
-BARENG, VERSI, ULANG = 12, 2, 3      # teks sekaligus, versi per kartu, dan putaran ulang untuk yang belum jelas
+GAYA = {"id": "(speaking slowly and calmly, relaxed, friendly)", "en": "(speaking slowly and calmly, relaxed, friendly)"}
+BARENG, VERSI, ULANG, LANGKAH = 12, 3, 3, 16      # teks sekaligus, versi per kartu, putaran ulang untuk yang belum jelas, dan kehalusan suaranya
 
 SAT = "nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas".split()
 def angka_id(n):
@@ -67,11 +66,9 @@ def lafal(t, lang):
     return t if re.search(r"""[.!?]["']?$""", t) else t.rstrip(" ,;:") + "."
 potong_kalimat = lambda t: re.sub(r"""([.!?…]["”’)]*)\s+(?=[^a-z\s])""", r"\1\n", t).split("\n")     # sama dengan split di wizlet.js
 
-def suku(t, lang): return max(1, len(re.findall(r"[aiueo]" if lang == "id" else r"[aeiouy]+", t.lower())) - (len(re.findall(r"[^aeiouyl]e\b", t.lower())) if lang == "en" else 0))
-
 def simpan(x, sr, path):
     path.parent.mkdir(parents=True, exist_ok=True); tmp = path.with_suffix(".tmp")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-ar", "24000", "-b:a", "32k", "-map_metadata", "-1", "-f", "mp3", str(tmp)], input=x.astype("<f4").tobytes(), check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-ar", "32000", "-b:a", "48k", "-map_metadata", "-1", "-f", "mp3", str(tmp)], input=x.astype("<f4").tobytes(), check=True)
     os.replace(tmp, path)
 
 def main():
@@ -113,14 +110,14 @@ def main():
                         for i in range(0, len(ks), BARENG // v):
                             g = ks[i:i + BARENG // v]; tumpuk.append((n, g, min(4, max(v, 8 // len(g)))))
                     for n, g, v in tumpuk:
-                        w = M.banyak([GAYA[bhs] + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan" / f"{bhs}.flac"), seed=zlib.crc32(f"{g[0]}{ronde}".encode()) % 99991, maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
+                        w = M.banyak([GAYA[bhs] + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan" / f"{bhs}.flac"), seed=zlib.crc32(f"{g[0]}{ronde}".encode()) % 99991, langkah=LANGKAH, maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
                         for i, k in enumerate(k for k in g for _ in range(v)):
                             if w[i] is None: continue
                             q = T.nilai(w[i], M.sr, potong_kalimat(ucap[k]))
                             if k not in terbaik or q["skor"] > terbaik[k][0]["skor"]: terbaik[k] = (q, w[i])
                         for k in g:
                             if k not in terbaik: continue
-                            q, x = terbaik[k]; kal = potong_kalimat(ucap[k]); laju = suku(ucap[k], bhs) / max(.3, q["bunyi"]); y, _ = rapih(x, M.sr, kal, min(1, max(.86, LAJU[bhs] / laju)))
+                            q, x = terbaik[k]; y, _ = rapih(x, M.sr, potong_kalimat(ucap[k]))
                             if y is None or not perlu_ganti(l, k, q): continue
                             simpan(y, M.sr, ke / l / f"{k}.mp3"); ada[l][k] = layar[l][k]; ada["baca"][l][k] = baca[l][k]; ada["nilai"][l][k] = [q["skor"], q["utuh"], q["terendah"], q["dengar"]]
                         selesai += len(g); catat(); print(l, "putaran", ronde, f"{selesai}", f"{(time.time() - t0) / 60:.0f} menit", flush=True)
