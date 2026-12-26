@@ -16,13 +16,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "voice"
-VOICE = 3            # F4: paling tenang dan bersih di dua bahasa
-KECIL = 1.38         # dibuat lebih kecil dan tinggi, seperti anak kecil (1 = suara aslinya)
-TEMPO = .86          # santai; bicara biasa sekitar 1.05
-MODEL = .8           # kecepatan modelnya sendiri. Jangan lebih pelan: di bawah .75 ia mulai mengulang-ulang kata. Sisanya dipelankan ffmpeg
-STEPS = 12
-JEDA = .36           # sunyi di antara kalimat (detik); jeda di dalam kalimat tidak pernah lebih dari NAPAS
-NAPAS = .22
+VOICE = 1            # F2: intonasinya paling hidup di dua bahasa
+KECIL = 1.08         # sedikit lebih kecil dan tinggi (1 = suara aslinya). Jangan jauh-jauh: 1.38 terdengar cempreng dan tidak natural
+TEMPO = .77          # pelan dan santai; bicara biasa sekitar 1.05
+MODEL = .85          # kecepatan modelnya sendiri. Jangan lebih pelan: di bawah .75 ia mulai mengulang-ulang kata. Sisanya dipelankan ffmpeg
+STEPS = 16
+JEDA = .45           # sunyi di antara kalimat (detik); jeda di dalam kalimat tidak pernah lebih dari NAPAS
+NAPAS = .28
 pelan = lambda text: TEMPO * (.95 if len(text.split()) < 4 else 1)
 
 SAT = "nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas".split()
@@ -82,12 +82,12 @@ def buka(folder, threads=2):
     return sherpa_onnx.OfflineTts(c)
 
 def buat(tts, text, lang, steps=STEPS, tempo=None, model=MODEL):
-    """Satu kalimat -> gelombang suara kecil, diamnya di awal dan akhir dipotong, napas panjang di tengah dipendekkan."""
+    """Satu kalimat -> gelombang suara, diamnya di awal dan akhir dipotong, napas panjang di tengah dipendekkan."""
     import numpy as np, sherpa_onnx
     g = sherpa_onnx.GenerationConfig(); g.sid = VOICE; g.num_steps = steps; g.speed = model; g.extra = {"lang": lang}
     a = tts.generate(text, g); x = np.array(a.samples, dtype=np.float32); x *= .5 / max(1e-6, np.abs(x).max()); sr = 24000
     # diputar lebih cepat supaya nadanya naik, lalu temponya dipelankan tanpa mengubah nada
-    af = f"asetrate={int(a.sample_rate * KECIL)},aresample=44100,atempo={(tempo or pelan(text)) / (model * KECIL):.4f},treble=g=-4:f=5000"
+    af = f"asetrate={int(a.sample_rate * KECIL)},aresample=44100,atempo={(tempo or pelan(text)) / (model * KECIL):.4f},treble=g=-4:f=4000"
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(a.sample_rate), "-ac", "1", "-i", "-", "-af", af, "-ar", str(sr), "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True).stdout, dtype="<f4").copy()
     n = sr // 100; e = np.array([np.sqrt((x[i:i + n] ** 2).mean()) for i in range(0, len(x) - n, n)]); bunyi = e > e.max() * .025
     on = np.where(bunyi)[0]; keras = np.sort(e)[-max(1, len(e) // 2):].mean()          # keras rata-rata bagian yang berbunyi

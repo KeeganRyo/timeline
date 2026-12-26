@@ -1,7 +1,7 @@
 // Network first, so a new version shows as soon as it is online; the cache is only a fallback when offline.
-const CACHE = "timeline-v156";
-const SHELL = ["./", "index.html", "styles.css?v=157", "app.js?v=157", "share.js?v=157", "daily.js?v=157",
-  "games.js?v=157", "icons.js?v=157", "anim.js?v=157", "sound.js?v=157", "wizlet.js?v=157", "learn.js?v=157", "learn2.js?v=157", "learn3.js?v=157", "learn4.js?v=157", "asal.js?v=157", "mudah.js?v=157", "sims.js?v=157", "i18n.js?v=157", "ideas.en.js?v=157", "ideas.js?v=157", "paths.js?v=157", "data.js?v=157", "explain.js?v=157", "names.js?v=157", "quotes.js?v=157", "images/manifest.js?v=157", "images/own/index.js", "notion-data.js?v=157", "series.js?v=157", "charts.js?v=157", "schools.js?v=157", "markets.js?v=157", "systems.js?v=157", "buyout.js?v=157", "kalkulator.js?v=157", "rhymes.js?v=157", "sw-register.js?v=157", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.svg", "icons/wizi-party.svg", "icons/wizi-wink.svg", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+const CACHE = "timeline-v157";
+const SHELL = ["./", "index.html", "styles.css?v=158", "app.js?v=158", "share.js?v=158", "daily.js?v=158",
+  "games.js?v=158", "icons.js?v=158", "anim.js?v=158", "sound.js?v=158", "wizlet.js?v=158", "learn.js?v=158", "learn2.js?v=158", "learn3.js?v=158", "learn4.js?v=158", "asal.js?v=158", "mudah.js?v=158", "sims.js?v=158", "i18n.js?v=158", "ideas.en.js?v=158", "ideas.js?v=158", "paths.js?v=158", "data.js?v=158", "explain.js?v=158", "names.js?v=158", "quotes.js?v=158", "images/manifest.js?v=158", "images/own/index.js", "notion-data.js?v=158", "series.js?v=158", "charts.js?v=158", "schools.js?v=158", "markets.js?v=158", "systems.js?v=158", "buyout.js?v=158", "kalkulator.js?v=158", "rhymes.js?v=158", "sw-register.js?v=158", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.svg", "icons/wizi-party.svg", "icons/wizi-wink.svg", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 // hanya file milik situs ini dan font Google yang disimpan untuk offline
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
