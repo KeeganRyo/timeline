@@ -5,7 +5,7 @@ Suaranya dibuat dengan AI, memakai model Supertonic 3 (Supertone Inc., lisensi O
 Yang direkam cuma kalimat yang baru atau berubah, jadi setelah mengubah mudah.js atau wizlet.js cukup jalankan ini lagi.
 
 Persiapan (di luar repo ini):
-  python3 -m venv venv && venv/bin/pip install sherpa-onnx soundfile numpy        (butuh ffmpeg juga)
+  python3 -m venv venv && venv/bin/pip install sherpa-onnx soundfile numpy praat-parselmouth        (butuh ffmpeg juga)
   unduh dan buka sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 dari rilis "tts-models" di github.com/k2-fsa/sherpa-onnx
 Pakai:
   venv/bin/python scripts/suara/rekam.py <folder model>              rekam yang baru atau berubah
@@ -16,13 +16,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "voice"
-VOICE = 1            # F2: intonasinya paling hidup di dua bahasa
-KECIL = 1.08         # sedikit lebih kecil dan tinggi (1 = suara aslinya). Jangan jauh-jauh: 1.38 terdengar cempreng dan tidak natural
-TEMPO = .77          # pelan dan santai; bicara biasa sekitar 1.05
-MODEL = .85          # kecepatan modelnya sendiri. Jangan lebih pelan: di bawah .75 ia mulai mengulang-ulang kata. Sisanya dipelankan ffmpeg
-STEPS = 16
-JEDA = .45           # sunyi di antara kalimat (detik); jeda di dalam kalimat tidak pernah lebih dari NAPAS
-NAPAS = .28
+VOICE = 3            # F4: logatnya paling netral di dua bahasa. F2 (1) naik turun nadanya dua kali lebih lebar, di bahasa Indonesia terdengar medok
+KECIL = 1.12         # sedikit lebih kecil dan tinggi (1 = suara aslinya). Jangan jauh-jauh: 1.38 terdengar cempreng dan tidak natural
+TEMPO = .74          # pelan dan santai; bicara biasa sekitar 1.05. Kurang pelan? Panjangkan jedanya dulu, vokal yang diulur terdengar medok
+MODEL = .92          # kecepatan modelnya sendiri. Jangan lebih pelan: di bawah .75 ia mulai mengulang-ulang kata. Sisanya dipelankan ffmpeg
+STEPS = 12
+JEDA = .55           # sunyi di antara kalimat (detik); jeda di dalam kalimat tidak pernah lebih dari NAPAS
+NAPAS = .36
+TANYA = 5.5          # kalimat tanya berakhir setinggi ini (semitone) di atas nada tengahnya
 pelan = lambda text: TEMPO * (.95 if len(text.split()) < 4 else 1)
 
 SAT = "nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas".split()
@@ -99,12 +100,36 @@ def buat(tts, text, lang, steps=STEPS, tempo=None, model=MODEL):
     x[:k // 2] *= np.linspace(0, 1, k // 2); x[-k:] *= np.linspace(1, 0, k)
     return x, sr
 
+def tanya(x, sr):
+    """Kalimat tanya: nada suku kata terakhirnya dinaikkan sampai TANYA. Mengembalikan gelombang baru dan seberapa jauh nadanya harus digeser."""
+    import numpy as np, parselmouth
+    from parselmouth.praat import call
+    s = parselmouth.Sound(x.astype(np.float64), sr); m = call(s, "To Manipulation", .01, 110, 520); p = s.to_pitch_ac(time_step=.01, pitch_floor=110, pitch_ceiling=520)
+    f = p.selected_array["frequency"]; t = p.xs()[f > 0]; st = 12 * np.log2(f[f > 0])
+    if len(t) < 12: return x, 99
+    mid, end = np.median(st), t[-1]; a = max(t[0], end - .34); ekor = t >= a
+    dari = np.clip(np.interp(a, t, st), mid - 3, mid + 1); u = (t[ekor] - a) / max(.05, end - a)
+    ke = dari + (mid + TANYA - dari) * u * u * (3 - 2 * u); geser = float(np.abs(ke - st[ekor]).max())
+    tier = call(m, "Extract pitch tier"); call(tier, "Remove points between", a, s.xmax)
+    for q, v in zip(t[ekor], ke): call(tier, "Add point", float(q), float(2 ** (v / 12)))
+    call([tier, m], "Replace pitch tier"); return call(m, "Get resynthesis (overlap-add)").values[0].astype(np.float32), geser
+
+def ucap(tts, text, lang, **o):
+    """Satu kalimat jadi. Kalimat tanya dibuat beberapa kali dan dipakai yang nadanya paling sedikit digeser, supaya tetap natural."""
+    if not text.endswith("?"): return buat(tts, text, lang, **o)
+    best = None
+    for _ in range(4):
+        x, sr = buat(tts, text, lang, **o); y, g = tanya(x, sr)
+        if best is None or g < best[1]: best = (y, g)
+        if g < 4: break
+    return best[0], sr
+
 def sambung(tts, parts, lang, **o):
     """Kalimat-kalimat satu balon -> satu rekaman dengan jeda sunyi di antaranya."""
     import numpy as np
     out = []
     for t in parts:
-        x, sr = buat(tts, lafal(t, lang), lang, **o)
+        x, sr = ucap(tts, lafal(t, lang), lang, **o)
         out += ([np.zeros(int(sr * JEDA), dtype=np.float32)] if out else []) + [x]
     x = np.concatenate(out); p = np.abs(x).max()
     return (x * (.95 / p) if p > .95 else x), sr
