@@ -2523,10 +2523,10 @@ window.IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:BCA_(27363040586).jpg"
  },
  "IMF: private credit tembus 2 triliun dolar": {
-  "src": "images/korea-selatan-meminta-bantuan-imf.jpg",
-  "artist": "US Dept of Treasury. Note that while the IMF is independent, at its creation in 1945 it asked the US DoT to create the l",
+  "src": "images/imf-private-credit-tembus-2-triliun-dolar.jpg",
+  "artist": "International Monetary Fund",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:IMF-Seal_ENG_RGB.svg"
+  "page": "https://commons.wikimedia.org/wiki/File:IMF_building_HR.jpg"
  },
  "UUD 1945 disahkan dengan Pasal 33": {
   "src": "images/uud-1945-disahkan-dengan-pasal-33.jpg",
@@ -2535,10 +2535,10 @@ window.IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:PPKI.jpg"
  },
  "Devaluasi rupiah 1971": {
-  "src": "images/devaluasi-rupiah-1983.jpg",
-  "artist": "Korsps Cacad Veteran Republik Indonesia",
+  "src": "images/devaluasi-rupiah-1971.jpg",
+  "artist": "Bank Indonesia",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Ali_Wardhana,_Menkeu_-_Anggota_Kabinet_Pembangunan_II.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Indonesia_1968_1000r_o.jpg"
  },
  "The Fed memulai quantitative easing": {
   "src": "images/the-fed-memulai-quantitative-easing.jpg",
@@ -2686,16 +2686,16 @@ window.IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg"
  },
  "ETF Bitcoin disetujui di Amerika": {
-  "src": "images/bitcoin-lahir.jpg",
-  "artist": "Grayliptrot",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Bitcoin.svg"
+  "src": "images/etf-bitcoin-disetujui-di-amerika.jpg",
+  "artist": "AgnosticPreachersKid",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:U.S._Securities_and_Exchange_Commission_headquarters.JPG"
  },
  "Fixing harga emas London dimulai": {
-  "src": "images/harga-emas-menembus-4-000-dolar.jpg",
+  "src": "images/fixing-harga-emas-london-dimulai.jpg",
   "artist": "Szaaman",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Gold_bullion_2.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Gold_bullion_1.jpg"
  },
  "Bank emas Pegadaian dan BSI diresmikan": {
   "src": "images/bank-emas-pegadaian-dan-bsi-diresmikan.jpg",
@@ -3820,7 +3820,8 @@ window.IMAGES = {
   "src": "images/harry-markowitz.jpg",
   "artist": "Unknown author",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Harry_Markowitz_1945_yearbook_photo.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Harry_Markowitz_1945_yearbook_photo.jpg",
+  "y": 55
  },
  "Friedrich Krupp mendirikan pabrik baja tuang": {
   "src": "images/friedrich-krupp-mendirikan-pabrik-baja-tuang.jpg",
@@ -3856,6 +3857,75 @@ window.IMAGES = {
   "src": "images/markowitz-menerbitkan-portfolio-selection.jpg",
   "artist": "Unknown author",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Harry_Markowitz_1945_yearbook_photo.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Harry_Markowitz_1945_yearbook_photo.jpg",
+  "y": 55
+ },
+ "Demo Agustus 2025": {
+  "src": "images/demo-agustus-2025.jpg",
+  "artist": "Mori505",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Civil_protest_in_Bandung.jpg"
+ },
+ "Swiss melepas batas kurs franc": {
+  "src": "images/swiss-melepas-batas-kurs-franc.jpg",
+  "artist": "Hans Krebs, Comet Photo AG (Zürich)",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Schweiz._Nationalbank_-_Goldreserve_-_ETH-Bibliothek_Com_L24-0011-0004-0005.tif"
+ },
+ "Indeks Dow Jones pertama diterbitkan": {
+  "src": "images/indeks-dow-jones-pertama-diterbitkan.jpg",
+  "artist": "Dow Jones & Company",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Wall_Street_Journal_first_issue.jpg",
+  "y": 0
+ },
+ "Bank Mayapada didirikan": {
+  "src": "images/bank-mayapada-didirikan.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sopas,_Permata_%5E_Mayapada_-_panoramio.jpg"
+ },
+ "Ciputra World Surabaya diresmikan": {
+  "src": "images/ciputra-world-surabaya-diresmikan.jpg",
+  "artist": "Ya, saya inBaliTimur",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ciputra_World_distant_from_Ahmad_Yani_Flyover_2015.jpg"
+ },
+ "Pakuwon Jati didirikan": {
+  "src": "images/pakuwon-jati-didirikan.jpg",
+  "artist": "Fishynila",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pakuwon_Center_dan_Four_Points_via_Jalan_Tunjungan_(2).jpg",
+  "y": 62
+ },
+ "ORIDA, uang daerah Republik": {
+  "src": "images/orida-uang-daerah-republik.jpg",
+  "artist": "Ministry of Education and Culture of the Republic of Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:ORIDAB_25_Rupiah.jpg"
+ },
+ "Pecahan Rp100.000 pertama diterbitkan": {
+  "src": "images/pecahan-rp100-000-pertama-diterbitkan.jpg",
+  "artist": "Bank Indonesia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Indonesia_1999_100000r_o.jpg"
+ },
+ "Tempo Scan Pacific melantai di bursa": {
+  "src": "images/tempo-scan-pacific-melantai-di-bursa.jpg",
+  "artist": "Medelam",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tempo_Scan_Tower_(2025).jpg"
+ },
+ "UU GENIUS mengatur stablecoin": {
+  "src": "images/uu-genius-mengatur-stablecoin.jpg",
+  "artist": "The White House",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:P20250718DT-0574_President_Donald_Trump_signs_S.1852,_The_GENIUS_Act.jpg"
+ },
+ "Arifin Panigoro": {
+  "src": "images/arifin-panigoro.jpg",
+  "artist": "Presidential Advisory Council",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Arifin_Panigoro.png"
  }
 };

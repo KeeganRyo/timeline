@@ -199,6 +199,8 @@
   const fileSlug = v => String(v).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const isPic = v => typeof v === "string" && v.length < 400000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
   const MYPH = (() => { try { const v = JSON.parse(localStorage.getItem("tl.photos") || "{}"); const o = {}; if (v && typeof v === "object" && !Array.isArray(v)) for (const [k, x] of Object.entries(v)) if (isPic(x)) o[k] = x; return o; } catch { return {}; } })();
+  // titik fokus tegak (persen) untuk foto yang isinya tidak di atas, misalnya gedung dengan banyak langit
+  const fokusY = ph => ph.y != null ? ` style="object-position:50% ${+ph.y}%"` : "";
   const photoOf = (key, own) => {
     if (isPic(MYPH[key])) return { src: MYPH[key], mine: true };
     if (own) return { src: own, repo: true };
@@ -272,7 +274,7 @@
       return ed === "btn" ? `<button type="button" class="${cls} nop"${sty}${tag} aria-label="${lab}" title="${lab}">${esc(initials(it.face))}${cam}</button>`
         : `<span class="${cls} nop"${sty}${tag} title="${lab}">${esc(initials(it.face))}${cam}</span>`;
     }
-    return `<span class="${cls}"${sty}${tag}>${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(it.face))}</span>`;
+    return `<span class="${cls}"${sty}${tag}>${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy"${fokusY(ph)}>` : esc(initials(it.face))}</span>`;
   };
 
   const sfx = (n, a) => window.SFX && window.SFX.play(n, a);
@@ -834,7 +836,7 @@
     const used = new Set();
     const ph = it.photo;
     const pic = ph
-      ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}" loading="lazy" decoding="async">`
+      ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}" loading="lazy" decoding="async"${fokusY(ph)}>`
       : it.kind === "event" ? `<span class="bigyr">${esc(fmtWhen(it))}</span>` : `<span class="ini">${esc(initials(it.face))}</span>`;
     const cap = ph && ph.artist ? `<figcaption>Foto: ${esc(ph.artist)}, ${esc(ph.license)}</figcaption>` : "";
     panel.innerHTML = `<article class="plate swap">
@@ -2663,7 +2665,7 @@
       const faces = []; const seen = new Set();
       for (const it of list) { const k = it.photo && it.photo.src; if (!k || seen.has(k)) continue; seen.add(k); faces.push(it); if (faces.length === 4) break; } // satu foto cukup sekali di sampul
       return `<article class="col">
-        <div class="cfaces">${faces.map(it => `<img src="${esc(it.photo.src)}" alt="" loading="lazy" decoding="async"${it.photo.pos != null ? ` style="object-position:${+it.photo.pos}% 50%"` : ""}>`).join("") || `<span>${esc(c.title[0])}</span>`}</div>
+        <div class="cfaces">${faces.map(it => `<img src="${esc(it.photo.src)}" alt="" loading="lazy" decoding="async"${it.photo.pos != null || it.photo.y != null ? ` style="object-position:${+(it.photo.pos ?? 50)}% ${+(it.photo.y ?? 50)}%"` : ""}>`).join("") || `<span>${esc(c.title[0])}</span>`}</div>
         <div class="cbody">
           <h3>${esc(c.title)}</h3>
           <p class="cdesc">${esc(c.desc || "")}</p>
