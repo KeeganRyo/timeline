@@ -241,6 +241,72 @@ if (process.env.QA_ONLY !== "lessons") for (const h of ["", "#belajar", "#linima
   await ctx.close();
 }
 
+// ---- suara Wizlet (sound.js), dengan mesin suara tiruan yang mencatat setiap ucapan: kartu, soal, hasil jawaban, dan cara main dibacakan;
+// ketukan pada Wizlet mengulang; suara dimatikan = diam sampai Wizlet diketuk; keluar dari pelajaran = berhenti
+async function voice(lang) {
+  const at = `suara Wizlet (${lang})`, fail = msg => { if (!problems.has(msg)) problems.set(msg, at); };
+  const open = async ({ sound = true, voices = ["id-ID", "en-US"] } = {}) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "id-ID", timezoneId: "Asia/Jakarta" });
+    await ctx.route(/tile\.openstreetmap|cartocdn|youtube|wikimedia|zgo|goatcounter/, r => r.abort());
+    await ctx.addInitScript(([langs, on]) => {
+      try { localStorage.setItem("tl.ob", JSON.stringify("done")); localStorage.setItem("tl.sound", JSON.stringify(on)); } catch {}
+      const said = window.__said = []; let queue = [];
+      const synth = { speaking: false, pending: false, paused: false, getVoices: () => langs.map(l => ({ name: l, lang: l, localService: true })), addEventListener() {}, resume() {},
+        speak(u) { if (!u.text) return; said.push({ lang: u.lang, text: u.text }); queue.push(u); synth.speaking = true; }, cancel() { queue = []; synth.speaking = false; } };
+      window.__busy = () => synth.speaking;
+      Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+      Object.defineProperty(window, "SpeechSynthesisUtterance", { value: class { constructor(t) { this.text = t; } }, configurable: true });
+    }, [voices, sound]);
+    const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", e => fail(`error JS: ${e.message}`));
+    const go = async h => { await p.goto("about:blank"); await p.goto(`${BASE}${BASE.includes("?") ? "&" : "?"}lang=${lang}#${h}`); await p.waitForTimeout(600); };
+    // semua yang diucapkan sejak pemanggilan terakhir
+    const heard = async (wait = 900, until = false) => { await p.waitForTimeout(wait); for (let i = 0; until && i < 40 && !await p.evaluate(() => window.__said.length); i++) await p.waitForTimeout(100); return p.evaluate(() => { const a = window.__said.splice(0); return { text: a.map(x => x.text).join(" "), langs: [...new Set(a.map(x => x.lang.slice(0, 2)))].join() }; }); };
+    const has = async (what, sel, wait) => { // yang tampil di layar harus ikut terucap
+      const h = await heard(wait, true), want = await p.evaluate(q => { const e = document.querySelector(q); return e ? window.VOICE.clean(e.dataset.v || e.textContent).split(/\s+/).slice(0, 3).join(" ") : null; }, sel);
+      if (want === null) fail(`${what}: ${sel} tidak ada`); else if (!h.text.includes(want)) fail(`${what} tidak dibacakan ("${want}", terdengar "${h.text.slice(0, 60)}")`);
+      if (h.text && h.langs !== lang) fail(`${what} dibacakan dengan bahasa "${h.langs}"`);
+      return h.text;
+    };
+    return { p, go, heard, has, close: () => ctx.close() };
+  };
+  const quiet = async (a, what) => { const h = await a.heard(); if (h.text) fail(`${what}: seharusnya diam, terdengar "${h.text.slice(0, 60)}"`); };
+  await Promise.all([
+    async () => { // pelajaran: pembuka, kartu, soal, hasil jawaban, ulangi, berhenti
+      const a = await open(), { p } = a; await a.go("belajar");
+      await p.evaluate(() => window.__learn.start("lesson", "u0l1")); await a.has("pembuka pelajaran", ".le-in [data-v]");
+      await p.click(".le-go"); await a.has("kartu pelajaran", ".le-in .le-bub[data-v]");
+      const first = await p.evaluate(() => document.querySelector(".le-in .le-bub").textContent); await p.click(".le-in [data-wz]"); const again = await a.has("ketukan pada Wizlet", ".le-in .le-bub[data-v]", 300);
+      if (!first || !again) fail("ketukan pada Wizlet tidak mengulang kartu");
+      for (let i = 0; i < 4 && !await p.$("[data-opt]"); i++) { await p.click(".le-go"); await p.waitForTimeout(300); }
+      await a.has("soal", ".le-in .le-bub[data-v]"); await p.click('[data-opt="0"]'); await p.click(".le-go"); await a.has("hasil jawaban", ".le-fb [data-v]");
+      await p.click(".le-fb [data-wz]"); await a.has("ulangan hasil jawaban", ".le-fb [data-v]", 300);
+      await p.click("[data-le=close]").catch(() => fail("tombol tutup pelajaran tidak ada")); await p.waitForTimeout(400);
+      if (!await p.$(".le-in") && await p.evaluate(() => window.__busy())) fail("Wizlet tetap bicara setelah pelajaran ditutup"); await a.close();
+    },
+    async () => { // game dan Quiz
+      const a = await open(), { p } = a;
+      for (const [g, act] of [["susun", "[data-slot]"], ["tahun", "[data-gsubmit]"], ["rima", "[data-gpick]"], ["siapa", "[data-gwho]"], ["bank", "[data-gd]"]]) {
+        await a.go("main"); await p.click(`[data-game="${g}"]`); await a.has(`cara main ${g}`, ".gilead"); await p.click("[data-gplay]"); await a.has(`soal ${g}`, "#gstage [data-vo] [data-v]");
+        await p.click(act); const after = await a.heard(900, true); if (!after.text) fail(`hasil di game ${g} tidak dibacakan`);
+        await p.click("#gstage [data-wz]"); if (!(await a.heard(300, true)).text) fail(`ketukan pada Wizlet di game ${g} tidak membaca apa pun`);
+      }
+      await a.go("kuis"); await quiet(a, "Quiz baru dibuka"); await p.click("#qcard [data-wz]"); await a.has("soal Quiz", "#qcard .qtext", 300); await p.click(".qopt"); await a.has("hasil Quiz", "#qcard .qexp"); await a.close();
+    },
+    async () => { // Home dan Today's Read: diam sampai diketuk
+      const a = await open(), { p } = a; await a.go("beranda"); await quiet(a, "Home baru dibuka"); await p.click(".hgreet [data-wz]"); await a.has("sapaan Home", ".hq", 300);
+      await a.go("harian"); await quiet(a, "Today's Read baru dibuka"); await p.click(".dl-meta [data-wz]"); await a.has("Today's Read", "#dl-t", 300); await a.close();
+    },
+    async () => { // suara dimatikan: tidak bicara sendiri, tapi ketukan tetap dibaca. Tanpa suara bahasa ini di perangkat: diam dan memberi tahu
+      const a = await open({ sound: false }); await a.go("belajar"); await a.p.evaluate(() => window.__learn.start("lesson", "u0l1")); await quiet(a, "suara dimatikan");
+      await a.p.click(".le-in [data-wz]"); await a.has("ketukan saat suara mati", ".le-in [data-v]", 300); await a.close();
+      const b = await open({ voices: ["fr-FR"] }); await b.go("belajar"); await b.p.evaluate(() => window.__learn.start("lesson", "u0l1")); await quiet(b, "perangkat tanpa suara bahasa ini");
+      await b.p.click(".le-in [data-wz]"); await quiet(b, "ketukan tanpa suara bahasa ini"); if (!await b.p.evaluate(() => /(belum punya suara|has no English voice)/.test(document.body.innerText))) fail("tidak ada pemberitahuan saat perangkat tidak punya suaranya"); await b.close();
+    },
+  ].map(f => f().catch(e => fail(`tes berhenti: ${e.message.split("\n").filter(l => /waiting for|Timeout|intercepts/.test(l)).slice(0, 3).join(" ").trim() || e.message.slice(0, 120)}`))));
+}
+if (process.env.QA_ONLY !== "lessons" && (!process.env.QA_WIDTH || +process.env.QA_WIDTH === 390)) await Promise.all([voice("id"), voice("en")]);
+if (process.env.QA_ONLY === "voice") MODES.length = 0;
+
 for (const m of MODES) {
   const ctx = await browser.newContext({ viewport: { width: m.w, height: m.h } });
   await ctx.addInitScript(([t, lang]) => { try { localStorage.setItem("tl.theme", JSON.stringify(t)); localStorage.setItem("tl.sound", "false"); localStorage.setItem("tl.ob", JSON.stringify("done")); localStorage.setItem("tl.lang", JSON.stringify(lang)); } catch {} }, [m.theme, m.lang || "id"]);
@@ -499,7 +565,7 @@ for (const m of MODES) {
 
 // ---- layar laptop yang pendek (1536x720), terang dan gelap: semua halaman, sambutan dengan pilihan bahasa, Story Mode, pelajaran, dan game.
 // Kombinasi desktop + gelap ini dulu tidak pernah dites, padahal banyak dipakai.
-if (!process.env.QA_WIDTH || +process.env.QA_WIDTH === 1536) await Promise.all(["dark", "light"].map(async theme => {
+if (process.env.QA_ONLY !== "voice" && (!process.env.QA_WIDTH || +process.env.QA_WIDTH === 1536)) await Promise.all(["dark", "light"].map(async theme => {
   const add = (msg, at) => { const k = `1536px ${theme} · ${msg}`; if (!problems.has(k)) problems.set(k, at); };
   const open = async (o = {}, init = {}) => {
     const ctx = await browser.newContext({ viewport: { width: 1536, height: 720 }, colorScheme: theme, locale: "id-ID", timezoneId: "Asia/Jakarta", ...o });

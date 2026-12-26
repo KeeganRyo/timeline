@@ -54,8 +54,8 @@
   const D = {
     // bar atas dan navigasi
     "Wizi, ke beranda": "Wizi, go to home", "Menu utama": "Main menu", "Cari di Timeline": "Search the Timeline", "Cari": "Search",
-    "Matikan efek suara": "Turn off sound effects", "Nyalakan efek suara": "Turn on sound effects", "Suara aktif": "Sound on", "Suara mati": "Sound off",
-    "Efek suara aktif": "Sound effects on", "Efek suara mati": "Sound effects off",
+    "Matikan suara": "Turn sound off", "Nyalakan suara": "Turn sound on", "Dengarkan Wizlet": "Hear Wizlet", "Suara aktif": "Sound on", "Suara mati": "Sound off",
+
     "Ganti ke mode gelap": "Switch to dark mode", "Ganti ke mode terang": "Switch to light mode", "Mode gelap": "Dark mode", "Mode terang": "Light mode",
     "Berita terbaru, dibedah pelan.": "The latest news, unpacked slowly.", "Peta investasi, mazhab, dan sistem ekonomi.": "A map of investments, schools of thought and economic systems.",
     "Coba angkanya sendiri.": "Try the numbers yourself.", "Orang-orang di balik kejadian.": "The people behind the events.",

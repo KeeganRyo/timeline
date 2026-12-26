@@ -3591,3 +3591,49 @@ html,body{background:var(--canvas)}
   .ghead:has(.glives) .glives{grid-area:2/1/3/3;align-self:center}
   .ghead:has(.glives) .gscore{grid-area:2/3;justify-self:end}
 }
+
+/* ==== Suara Wizlet (sound.js): Wizlet yang bisa diketuk untuk mengulang penjelasan ==== */
+.wzb{position:relative;flex:none;display:block;width:max-content;padding:0;border:0;border-radius:24px;background:none;color:inherit;font:inherit;line-height:0;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
+button.wzb{cursor:pointer}
+.wzb>img{display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+/* lencana speaker kecil: tanda bahwa Wizlet bisa diketuk */
+.wzs{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--btn);color:#fff;box-shadow:0 0 0 2px var(--wzr,var(--card))}
+.wzs svg{width:15px;height:15px}
+/* sedang bicara: badannya memantul pelan dan gelombang suaranya berkedip */
+@keyframes wztalk{from{transform:none}to{transform:scale(1.05,.94)}}
+@keyframes wzwave{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes wzhop{0%{transform:none}35%{transform:translateY(-7px) scale(.97,1.04)}100%{transform:none}}
+.wzb.hop>img{animation:wzhop .32s ease-out}
+:root[data-talk=main] [data-vo=main] .wzb>img,:root[data-talk=fb] [data-vo=fb] .wzb>img{transform-origin:50% 100%;animation:wztalk .28s ease-in-out infinite alternate}
+:root[data-talk=main] [data-vo=main] .wzs .w1,:root[data-talk=fb] [data-vo=fb] .wzs .w1{animation:wzwave .7s infinite}
+:root[data-talk=main] [data-vo=main] .wzs .w2,:root[data-talk=fb] [data-vo=fb] .wzs .w2{animation:wzwave .7s .18s infinite}
+@media (prefers-reduced-motion:reduce){.wzb>img,.wzs *{animation:none!important}}
+/* pelajaran dan kuis: Wizlet di sebelah balon */
+.le-say>.wzb{margin:0 -2px -4px -6px}
+.le-say .wz-q{margin:0}
+.le-khead .wz-k{width:72px;height:72px}
+.le-khead>.wzb{margin:-6px 0 -6px -5px}
+.le-khead.sub .wz-k{width:60px;height:60px}.le-khead.sub>.wzb{margin-left:-4px}
+.le-khead.sub .wzs{width:22px;height:22px}.le-khead.sub .wzs svg{width:13px;height:13px}
+.le-fb>.wzb{--wzr:transparent;align-self:flex-start}
+.le-fb .wz-fb{margin:-6px 0 -4px -4px}
+.le-fb .wzs{width:22px;height:22px;right:-4px}.le-fb .wzs svg{width:13px;height:13px}
+.le-end>.wzb,.gend>.wzb{margin:0 auto}
+.gend .wz-end{width:104px;margin:0 auto 8px}
+.le-end .wzs,.gend .wzs{right:4px;bottom:6px}
+.ob-in>.wzb{margin:0 0 10px -8px}.ob-in>.wzb .wz-ob{margin:0}
+.ob-in .wzs{right:4px;bottom:4px;--wzr:var(--bg)}
+.hgreet .wzs{--wzr:var(--hcard,var(--card))}
+/* game: Wizlet berdiri di atas kartu soal */
+.gpr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.gpr>.gk{margin-bottom:10px}
+.gpr>.wzb{z-index:1;margin:-8px 10px -7px 0}
+.wzb .wz-g{width:56px;height:56px}
+.gpr .wzs,.dl-meta .wzs{width:22px;height:22px}.gpr .wzs svg,.dl-meta .wzs svg{width:13px;height:13px}
+.gintro .le-say{margin:0}
+/* Today's Read: Wizlet di ujung baris tanggal */
+.dl-meta{align-items:center}
+.dl-meta .wzb{margin:-12px 0 -8px auto}
+.dl-meta .wzb .wzs{display:grid}
+/* pilihan pertanyaan yang panjang (Economic Systems, Schools of Thought): turun baris di layar sempit, bukan menempel ke tepi */
+.chip[data-mzq]{max-width:100%;height:auto;padding-block:7px;white-space:normal;text-align:left;line-height:1.35}

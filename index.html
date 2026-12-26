@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=154">
+<link rel="stylesheet" href="styles.css?v=155">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
     <div class="tbact">
       <button class="ibtn" id="tbsearch" type="button" aria-label="Cari di Timeline" title="Cari"><i data-ic="search"></i></button>
       <a class="ibtn" id="tbsaved" href="#simpan" aria-label="Saved" title="Saved"><i data-ic="bookmark"></i></a>
-      <button class="ibtn tbsound" id="tbsound" type="button" data-sfx="none" aria-pressed="true" aria-label="Matikan efek suara" title="Suara aktif"><i data-ic="volume-2" class="i-von"></i><i data-ic="volume-x" class="i-voff"></i></button>
+      <button class="ibtn tbsound" id="tbsound" type="button" data-sfx="none" aria-pressed="true" aria-label="Matikan suara" title="Suara aktif"><i data-ic="volume-2" class="i-von"></i><i data-ic="volume-x" class="i-voff"></i></button>
       <button class="ibtn tblang" id="tblang" type="button" data-setlang="en" aria-label="Bahasa: Indonesia. Switch to English" title="English"><span>ID</span></button>
       <button class="ibtn tbtheme" id="tbtheme" type="button" aria-label="Ganti ke mode gelap" title="Mode gelap"><i data-ic="moon" class="i-moon"></i><i data-ic="sun" class="i-sun"></i></button>
       <button class="pill flame" id="tbstory" type="button"><i data-ic="play"></i>Story Mode</button>
@@ -60,9 +60,9 @@
 
 <section class="band hero" id="top" aria-labelledby="hero-h">
   <div class="wrap">
-    <div class="hcard">
+    <div class="hcard" data-vo="main">
       <div class="hl hgreet">
-        <img class="wz wz-hero" src="icons/wizi-hi.svg" alt="Wizlet, penyihir kecil Wizi" width="72" height="72">
+        <button type="button" class="wzb" data-sfx="none" data-wz aria-label="Dengarkan Wizlet" title="Dengarkan Wizlet"><img class="wz-hero" src="icons/wizi-hi.svg" alt="" width="72" height="72"><span class="wzs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 8.5H3v7h3.5L11 19z" fill="currentColor"/><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18 6.4a8 8 0 0 1 0 11.2"/></svg></span></button>
         <div class="hbub"><h1 class="hsr" id="hero-h">The big picture of economics, without the headache.</h1><p class="hsay" id="hsay" aria-live="polite">Halo, aku Wizlet!</p></div>
       </div>
       <div class="hr">
@@ -433,7 +433,7 @@
       <div class="fxtoggle qmode" id="qmode" role="group" aria-label="Jenis soal"></div>
       <dl class="qscore" id="qscore"></dl>
     </div>
-    <div class="qcard" id="qcard" aria-live="polite"></div>
+    <div class="qcard" id="qcard" data-vo="main" aria-live="polite"></div>
   </div>
 </section>
 
@@ -491,36 +491,36 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=154"></script>
-<script src="icons.js?v=154"></script>
-<script src="anim.js?v=154"></script>
-<script src="sound.js?v=154"></script>
-<script src="data.js?v=154"></script>
-<script src="learn.js?v=154"></script>
-<script src="learn2.js?v=154"></script>
-<script src="learn3.js?v=154"></script>
-<script src="ideas.js?v=154"></script>
-<script src="learn4.js?v=154"></script>
-<script src="asal.js?v=154"></script>
-<script src="sims.js?v=154"></script>
-<script src="paths.js?v=154"></script>
-<script src="explain.js?v=154"></script>
-<script src="names.js?v=154"></script>
-<script src="quotes.js?v=154"></script>
-<script src="images/manifest.js?v=154"></script>
+<script src="i18n.js?v=155"></script>
+<script src="icons.js?v=155"></script>
+<script src="anim.js?v=155"></script>
+<script src="sound.js?v=155"></script>
+<script src="data.js?v=155"></script>
+<script src="learn.js?v=155"></script>
+<script src="learn2.js?v=155"></script>
+<script src="learn3.js?v=155"></script>
+<script src="ideas.js?v=155"></script>
+<script src="learn4.js?v=155"></script>
+<script src="asal.js?v=155"></script>
+<script src="sims.js?v=155"></script>
+<script src="paths.js?v=155"></script>
+<script src="explain.js?v=155"></script>
+<script src="names.js?v=155"></script>
+<script src="quotes.js?v=155"></script>
+<script src="images/manifest.js?v=155"></script>
 <script src="images/own/index.js"></script>
-<script src="notion-data.js?v=154"></script>
-<script src="series.js?v=154"></script>
-<script src="rhymes.js?v=154"></script>
-<script src="app.js?v=154"></script>
-<script src="daily.js?v=154"></script>
-<script src="games.js?v=154"></script>
-<script src="charts.js?v=154"></script>
-<script src="schools.js?v=154"></script>
-<script src="markets.js?v=154"></script>
-<script src="systems.js?v=154"></script>
-<script src="buyout.js?v=154"></script>
-<script src="kalkulator.js?v=154"></script>
-<script src="sw-register.js?v=154"></script>
+<script src="notion-data.js?v=155"></script>
+<script src="series.js?v=155"></script>
+<script src="rhymes.js?v=155"></script>
+<script src="app.js?v=155"></script>
+<script src="daily.js?v=155"></script>
+<script src="games.js?v=155"></script>
+<script src="charts.js?v=155"></script>
+<script src="schools.js?v=155"></script>
+<script src="markets.js?v=155"></script>
+<script src="systems.js?v=155"></script>
+<script src="buyout.js?v=155"></script>
+<script src="kalkulator.js?v=155"></script>
+<script src="sw-register.js?v=155"></script>
 </body>
 </html>
