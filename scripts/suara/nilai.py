@@ -22,7 +22,7 @@ class Telinga:
         d = folder.rstrip("/") + "/"; g = lambda p: glob.glob(d + p)[0]
         s.r = sherpa_onnx.OfflineRecognizer.from_transducer(g("encoder*.onnx"), g("decoder*.onnx"), g("joiner*.onnx"), g("tokens.txt"), num_threads=threads, model_type="nemo_transducer") if lang == "en" else sherpa_onnx.OfflineRecognizer.from_omnilingual_asr_ctc(g("model*.onnx"), g("tokens.txt"), num_threads=threads)
         s.lang = lang; s.eja = eja                                                    # pendengarnya menulis angka ("$1", "72"), naskahnya kata
-        s.pusat = 12 * np.log2({"id": 222, "en": 215}[lang])          # nada tengah suara Wizlet
+        s.pusat = 12 * np.log2(209)          # nada tengah suara Wizlet
     def dengar(s, x):
         a = s.r.create_stream(); a.accept_waveform(16000, x); s.r.decode_stream(a); return s.eja(re.sub(r"\$\s?([\d.,]*\d)((?: (?:thousand|million|billion|trillion))?)", r"\1\2 dollars", re.sub(r"\$\s?1\b(?![.,]\d)", " one dollar", a.result.text)))
     def nilai(s, x, sr, kalimat):
