@@ -251,6 +251,15 @@ if (L) {
     }
     for (const f of files) err("suara", `voice/${l}/${f} tidak dipakai`);
   }
+  // naskah.json: cara mengucapkan teks di layar. Kalimatnya harus sejajar dengan yang di layar, karena wizlet.js menyalakan kalimat yang sedang dibaca
+  const naskah = JSON.parse(read("scripts/suara/naskah.json")), tanya = s => /[?…]["”]?$/.test(s);
+  for (const l of ["id", "en"]) for (const [k, t] of Object.entries(naskah[l])) {
+    if (!want[l][k]) { err("naskah", `${l}/${k}: tidak ada di daftar suara`); continue; }
+    const layar = [...split(want[l][k])], baca = [...split(t)];
+    if (layar.length !== baca.length) err("naskah", `${l}/${k}: ${baca.length} kalimat, di layar ${layar.length}`);
+    else layar.forEach((x, i) => { if (tanya(x) !== tanya(baca[i])) err("naskah", `${l}/${k}: kalimat ${i + 1} ${tanya(x) ? "bertanya di layar, tapi tidak di naskah" : "bertanya di naskah, tapi tidak di layar"}`); });
+    if (l === "id" && /\d/.test(t)) err("naskah", `${l}/${k}: tulis angkanya dengan huruf`);
+  }
   // kunci yang dipakai di app harus ada
   const keys = Object.keys(want.id), src = ["app.js", "games.js", "daily.js"].map(read).join("\n");
   for (const [, b] of src.matchAll(/VO\.pick\("([a-z]+)"/g)) if (!keys.some(k => k === `${b}1`)) err("suara", `kelompok "${b}" tidak ada di wizlet.js`);

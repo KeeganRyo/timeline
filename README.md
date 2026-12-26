@@ -53,6 +53,7 @@ Wizlet (`wizlet.js`) membacakan kartu cerita dan cara main game sampai habis; di
 
 - Kartu pelajaran ada di `mudah.js`, dengan ekspresinya di bagian ketiga. Kalimat lain (ajakan, tanggapan, game) ada di `SAY` di `wizlet.js`.
 - Suaranya (natural, logat netral, pelan dan santai) diatur di bagian atas `scripts/suara/rekam.py`: `VOICE`, `KECIL`, `TEMPO`, `JEDA`. Kalimat yang berakhir dengan tanda tanya nadanya dinaikkan di akhir (`TANYA`).
+- `scripts/suara/naskah.json` berisi cara mengucapkan teks di layar (kata sambung lengkap, "gak ya?" di pertanyaan, tanda kutip untuk istilah baru, angka ditulis dengan huruf) dan gaya bicaranya. Teks di layar tidak ikut berubah. Naskah ini untuk rekaman berikutnya; rekaman yang sekarang masih membaca teks di layar.
 - Setelah mengubah kalimat, jalankan `scripts/suara/rekam.py` (cara memasangnya ada di bagian atas berkas itu). Yang direkam cuma yang berubah. Pemeriksa data gagal kalau ada kalimat yang belum direkam.
 
 ## Sinkron dari Notion
