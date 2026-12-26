@@ -12,27 +12,27 @@ def nada(x, sr=16000):
     if len(x) < sr * .15: return None
     p = parselmouth.Sound(x.astype(np.float64), sr).to_pitch_ac(time_step=.01, pitch_floor=75, pitch_ceiling=500); f = p.selected_array["frequency"]; v = f > 0
     if v.sum() < 6: return None
-    st = 12 * np.log2(f[v]); t = p.xs()[v]; m = float(np.median(st)); u = float(st[t > t[-1] - .12].mean()); return m, u - m, u - float(st[t > t[-1] - .7].min()), float(np.percentile(st, 90) - np.percentile(st, 10))
+    st = 12 * np.log2(f[v]); t = p.xs()[v]; m = float(np.median(st)); u = float(st[t > t[-1] - .12].mean()); return m, u - m, u - float(st[t > t[-1] - .7].min()), float(np.percentile(st, 90) - np.percentile(st, 10)), float(np.percentile(st, 95))
 
 def suku(t, lang): return max(1, len(re.findall(r"[aiueo]" if lang == "id" else r"[aeiouy]+", t.lower())) - (len(re.findall(r"[^aeiouyl]e\b", t.lower())) if lang == "en" else 0))
-SANTAI = {"id": 6.8, "en": 4.9}      # suku kata per detik; versi yang lebih buru-buru dari ini dihindari (dipilih versi lain, bukan dipelankan)
+SANTAI = {"id": 6.7, "en": 4.9}      # suku kata per detik; versi yang lebih buru-buru dari ini dihindari (dipilih versi lain, bukan dipelankan)
 
 class Telinga:
     def __init__(s, lang, folder, eja, threads=4):
         d = folder.rstrip("/") + "/"; g = lambda p: glob.glob(d + p)[0]
         s.r = sherpa_onnx.OfflineRecognizer.from_transducer(g("encoder*.onnx"), g("decoder*.onnx"), g("joiner*.onnx"), g("tokens.txt"), num_threads=threads, model_type="nemo_transducer") if lang == "en" else sherpa_onnx.OfflineRecognizer.from_omnilingual_asr_ctc(g("model*.onnx"), g("tokens.txt"), num_threads=threads)
         s.lang = lang; s.eja = eja                                                    # pendengarnya menulis angka ("$1", "72"), naskahnya kata
-        s.pusat = 12 * np.log2(209)          # nada tengah suara Wizlet
+        s.pusat = 12 * np.log2({"id": 200, "en": 209}[lang])          # nada tengah suara Wizlet
     def dengar(s, x):
         a = s.r.create_stream(); a.accept_waveform(16000, x); s.r.decode_stream(a); return s.eja(re.sub(r"\$\s?([\d.,]*\d)((?: (?:thousand|million|billion|trillion))?)", r"\1\2 dollars", re.sub(r"\$\s?1\b(?![.,]\d)", " one dollar", a.result.text)))
     def nilai(s, x, sr, kalimat):
         P, n, b, _ = potong(x, sr, kalimat); gagal = dict(skor=-9, utuh=0, terendah=0, dengar="", laju=9, jelas=False)
         if P is None: return gagal
-        teks = s.dengar(ke16(x, sr)); utuh = mirip(" ".join(kalimat), teks); kal, M, naik, lebar = [], [], 0, []
+        teks = s.dengar(ke16(x, sr)); utuh = mirip(" ".join(kalimat), teks); kal, M, naik, lebar, puncak = [], [], 0, [], []
         for (a, z), k in zip(P, kalimat):
             y = ke16(np.pad(x[max(0, a - 4) * n:(z + 6) * n], int(sr * .15)), sr); q = nada(y); kal.append(mirip(k, s.dengar(y)) if len(k.split()) > 3 else 1)
             if q:
-                M.append(q[0]); lebar.append(q[3])
+                M.append(q[0]); lebar.append(q[3]); puncak.append(q[4])
                 if k.rstrip('"').endswith("?"): naik += .12 * min(3, max(-2, q[1])) + .05 * min(5, q[2])
         jeda = d = 0
         for a, z in P:
@@ -40,7 +40,8 @@ class Telinga:
                 if not b[i]: d += 1
                 else: jeda += d >= 16; d = 0
         skor = utuh * 4 + min(kal) * 1.5 + naik - jeda * .05
-        if M: skor -= max(0, max(M) - min(M) - 4) * .12 + max(0, abs(np.median(M) - s.pusat) - 1) * .25
+        if M: skor -= max(0, max(M) - min(M) - 4) * .12 + max(0, abs(np.median(M) - s.pusat) - 1) * .6
         # nada yang datar dan bacaan yang buru-buru terdengar seperti mesin
-        bunyi = sum(int(b[a:z].sum()) for a, z in P) / 100; laju = suku(" ".join(kalimat), s.lang) / max(.3, bunyi); skor -= max(0, laju - SANTAI[s.lang]) * .3 + (max(0, 7 - np.mean(lebar)) * .08 if lebar else 0)
+        bunyi = sum(int(b[a:z].sum()) for a, z in P) / 100; laju = suku(" ".join(kalimat), s.lang) / max(.3, bunyi); skor -= max(0, laju - SANTAI[s.lang]) * .5 + (max(0, 7 - np.mean(lebar)) * .08 if lebar else 0)
+        if s.lang == "id" and puncak: skor -= max(0, np.mean(puncak) - s.pusat - 6) * .2 + max(0, max(puncak) - s.pusat - 8) * .15      # puncak nada yang tinggi terdengar terlalu semangat
         return dict(skor=round(float(skor), 2), utuh=round(utuh, 3), terendah=round(min(kal), 2), dengar=teks, laju=round(laju, 1), jelas=utuh >= .93 and min(kal) >= .85 and (not M or max(M) - min(M) < 8 and abs(np.median(M) - s.pusat) < 3.5))

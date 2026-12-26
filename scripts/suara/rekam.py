@@ -63,6 +63,7 @@ def lafal(t, lang):
     t = re.sub(r"\d{1,3}(?:[.,]\d{3})+|\d+", lambda m: f(num(m[0])), t)
     for a, b in EJA[lang].items(): t = re.sub(rf"\b{a}\b", b, t)
     t = re.sub(r"[“”]", '"', t).replace("’", "'")
+    if lang == "id": t = t.replace("!", ".")                # tanda seru membuat bacaannya terlalu semangat
     if t.endswith("…"): t = t[:-1] + "?"                    # "Berasnya jadi…" dibaca seperti pertanyaan
     return t if re.search(r"""[.!?]["']?$""", t) else t.rstrip(" ,;:") + "."
 potong_kalimat = lambda t: re.sub(r"""([.!?…]["”’)]*)\s+(?=[^a-z\s])""", r"\1\n", t).split("\n")     # sama dengan split di wizlet.js
