@@ -428,7 +428,7 @@ window.DAILY = [
         <h3 id="dl-t">${esc(d.title)}</h3>
         <p class="dl-lead">${esc(d.lead)}</p>
         <div class="dl-chips">${chips}</div>
-        ${open ? `<div class="dl-full">` : `<button type="button" class="pill light dl-open" data-dopen>${IC("book-open")}${LL(`Baca, ${d.min} menit`, `Read, ${d.min} min`)}</button>`}
+        ${open ? `<div class="dl-full">` : `<button type="button" class="pill flame dl-open" data-dopen>${IC("book-open")}${LL(`Baca, ${d.min} menit`, `Read, ${d.min} min`)}</button>`}
         ${open ? `
 
         <section class="dl-sec"><p class="dl-lab">${IC("info")}${LL("Apa yang terjadi", "What happened")}</p>${d.what.map(p => `<p>${esc(p)}</p>`).join("")}
@@ -459,7 +459,7 @@ window.DAILY = [
       </article>`;
     root.querySelectorAll("[data-dday]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.dday === cur)));
     const nRead = D.filter(x => dn[x.id]).length;
-    root.querySelector("#dlcount").textContent = LL(`${nRead} dari ${D.length} sudah dibaca`, `${nRead} of ${D.length} read`);
+    root.querySelector("#dlcount").textContent = LL(`${nRead} dari ${D.length} dibaca`, `${nRead} of ${D.length} read`);
     if (window.SCENE) window.SCENE.mount(root);
   };
 
@@ -468,7 +468,7 @@ window.DAILY = [
         <h2 class="sec" id="dl-h"><span class="sic"><i data-ic="newspaper"></i></span>Today's Read</h2>
         <p class="dsub" id="dlcount"></p>
       </div>
-      <p class="intro">${LL("Satu berita ekonomi, dibaca sekitar dua menit, lalu dibedah pakai tujuh ide yang sama: apa yang terjadi, siapa yang kena, dan apa sesudahnya.", "One economic story, about two minutes to read, unpacked with the same seven ideas: what happened, who is affected, and what comes next.")}</p>
+      <p class="intro">${LL("Satu berita ekonomi dalam dua menit: apa yang terjadi, siapa yang kena, dan apa sesudahnya.", "One economic story in two minutes: what happened, who is affected, and what comes next.")}</p>
       <div class="hs"><div class="dl-days" role="group" aria-label="${LL("Pilih berita", "Choose a story")}">${D.map((d, i) => `<button type="button" class="chip" data-dday="${i}" aria-pressed="${i === cur}">${i ? esc(fmt(d.date)) : LL("Terbaru", "Latest")}<span>${esc(d.title.length > 34 ? d.title.slice(0, 32) + "…" : d.title)}</span></button>`).join("")}</div>
         <button type="button" class="hs-b l" data-hs="-1" tabindex="-1" aria-hidden="true">${IC("chevron-left")}</button><button type="button" class="hs-b r" data-hs="1" tabindex="-1" aria-hidden="true">${IC("chevron-right")}</button></div>
       <div id="dlbody"></div>

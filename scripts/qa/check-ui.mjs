@@ -4,6 +4,7 @@
 //   - halaman melebar ke samping (scroll horizontal)
 //   - teks keluar dari kartunya
 //   - teks menempel ke tepi kartu (jarak < 8px), seperti label yang menabrak garis
+//   - kartu, kotak, dan label kecil yang gayanya beda sendiri (sudut, jarak isi, ukuran huruf)
 //   - ilustrasi bergerak yang teksnya sesak, bertumpuk, atau berat sebelah (lihat scenes.mjs)
 // Jalankan: `node scripts/qa/check-ui.mjs` (butuh paket playwright dan Chromium).
 import { createServer } from "node:http";
@@ -182,6 +183,24 @@ function lowContrast() {
   return [...new Set(out)].slice(0, 5);
 }
 
+// satu sistem gaya: kartu utama, kartu baris, dan kotak isi punya sudut dan jarak isi yang sama di semua halaman,
+// label kapital satu ukuran, dan tidak ada segitiga bawaan browser di tombol buka-tutup.
+function styleSystem() {
+  const out = [], seen = e => e.getClientRects().length && e.offsetWidth > 40, name = e => "." + String(e.className).trim().split(/\s+/)[0];
+  const pad = getComputedStyle(document.documentElement).getPropertyValue("--pad").trim();
+  const set = (sel, r, p) => { for (const e of document.querySelectorAll(sel)) { if (!seen(e)) continue; const c = getComputedStyle(e);
+    if (c.borderTopLeftRadius !== r) out.push(`sudut ${name(e)} ${c.borderTopLeftRadius}, seharusnya ${r}`);
+    if (p && c.paddingLeft !== p) out.push(`jarak isi ${name(e)} ${c.paddingLeft}, seharusnya ${p}`); } };
+  set(".swidget,.pt-head,.le-box,.gdaily,.gcard,.rintro,.rhead,.rsec,.rbox,.rwatch,.mzcard,.cform,.fx,.essay,.kqcard,.otd,.fam:not(.av),.lcard,.svside,.svempty", "22px", pad);
+  set(".hcard,.pstep,.qcard,.gstage,.mzrail,.nplotw,.qhero,.dl-card,.col .cfaces,.map", "22px");
+  set(".mzans,.lfee>div,.rpnb,.nlesson>p,.hubc,.cbars li,.lbars li", "18px", "18px");
+  set(".pt-st,.rq,.rpick,.fabout,.tsteps,.ntscroll,.tpc button", "18px");
+  set(".mzqa>div,.nmbox,.simple,.ctx,.rhy,.mzleg,.gdb,.rcard,.rlu,.rsrow li,.frlesson", "14px", "16px");
+  for (const e of document.querySelectorAll("summary")) if (seen(e) && getComputedStyle(e).display === "list-item" && getComputedStyle(e).listStyleType !== "none") out.push(`tombol buka-tutup memakai segitiga bawaan browser: "${e.textContent.trim().slice(0, 40)}"`);
+  for (const e of document.querySelectorAll(".band p,.band span,.band em,.band dt,.band h4,.band h5,.band label")) { if (!seen(e) || e.closest("svg,.map") || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) continue; const c = getComputedStyle(e);
+    if (c.textTransform === "uppercase" && (c.fontSize !== "11.5px" || !/^"?Inter/.test(c.fontFamily))) out.push(`label kapital ${name(e)} ${c.fontSize} ${c.fontFamily.split(",")[0]}, seharusnya Inter 11.5px`); }
+  return [...new Set(out)];
+}
 const PANES = "beranda,ide,rencana,belajar,kamus,kuis,main,linimasa,rima,koleksi,peta,jelajah,investasi,mazhab,sistem,hitung,analisis,nabung,pinjam,pajak,buyout,kutipan,kutipan-hari-ini,guru,silsilah,rentang,simpan".split(",");
 // mode ketiga: versi Inggris (hanya Beranda, Learn, dan beberapa pelajaran inti), sekaligus memastikan tidak ada teks Indonesia yang tersisa di pelajaran
 const MODES = [{ w: 360, h: 780, theme: "dark" }, { w: 1280, h: 860, theme: "light" }, { w: 390, h: 844, theme: "light", lang: "en" }].filter(m => !process.env.QA_WIDTH || m.w === +process.env.QA_WIDTH);
@@ -232,7 +251,7 @@ for (const m of MODES) {
   p.on("pageerror", e => add(`error JS: ${e.message}`));
   p.on("console", x => { if (x.type() === "error" && !/Failed to load resource|ERR_|net::/i.test(x.text())) add(`console error: ${x.text().slice(0, 160)}`); });
   const check = async at => {
-    where = at; for (const f of [detect, oddBoxes, fakeFocus]) for (const msg of await p.evaluate(f)) add(msg, at);
+    where = at; for (const f of [detect, oddBoxes, fakeFocus, styleSystem]) for (const msg of await p.evaluate(f)) add(msg, at);
     if (m.lang === "en") { const left = await p.evaluate(() => { const ov = document.getElementById("lesson"); const t = ov && !ov.hidden ? ov.innerText : ""; const hit = t.replace(/[^.\n]*\bshort for\b[^.\n]*/gi, "").match(/[^.\n]*\b(yang|dengan|untuk|tidak|adalah|sudah|belum|kalimat|pelajaran|kata|kunci|artinya|jawaban|pilih|ketuk|soal|benar|berapa|kenapa|nama|harga|bulan|tahun)\b[^.\n]*/i); return hit ? hit[0].trim().slice(0, 90) : ""; }); if (left) add(`teks Indonesia di versi Inggris: "${left}"`, at); }
   };
   const fresh = async hash => { await p.goto("about:blank"); await p.goto(`${BASE}#${hash}`); await p.waitForTimeout(700); };
@@ -487,7 +506,7 @@ if (!process.env.QA_WIDTH || +process.env.QA_WIDTH === 1536) await Promise.all([
     await ctx.addInitScript(i => { try { if (sessionStorage.qa) return; sessionStorage.qa = 1; for (const [k, v] of Object.entries(i)) localStorage.setItem("tl." + k, JSON.stringify(v)); } catch {} }, { theme, sound: false, ...init });
     await ctx.route(/tile\.openstreetmap|cartocdn|youtube|wikimedia|gc\.zgo|goatcounter/, r => r.abort());
     const p = await ctx.newPage(); p.on("pageerror", e => add(`error JS: ${e.message}`, p.url()));
-    const check = async at => { for (const f of [detect, oddBoxes, fakeFocus, lowContrast, invisibleControls]) for (const msg of await p.evaluate(f)) add(msg, at); };
+    const check = async at => { for (const f of [detect, oddBoxes, fakeFocus, lowContrast, invisibleControls, styleSystem]) for (const msg of await p.evaluate(f)) add(msg, at); };
     // ganti bahasa memuat ulang halaman: tunggu sampai sambutannya tampil lagi
     const step = async want => { let st = ""; for (const end = Date.now() + 20000; Date.now() < end; await p.waitForTimeout(120)) { st = await p.evaluate(() => document.readyState === "complete" ? `${document.documentElement.lang} ${document.querySelector(".obdlg")?.dataset.step ?? "-"}` : "").catch(() => ""); if (st === want) break; } if (st !== want) add(`sambutan: seharusnya "${want}", ternyata "${st}"`, "pilihan bahasa"); return st === want; };
     return { p, check, step, close: () => ctx.close() };

@@ -154,7 +154,6 @@ window.mountCompare = (root, cfg) => {
     draw();
     if (b.hasAttribute("data-mzjump") || narrow()) $(".mzcard").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
-  $(".mzcount").textContent = cfg.count(S);
   draw(); drawCmp();
 };
 

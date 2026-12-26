@@ -13,7 +13,7 @@
     { k: "d", lab: LL("Porsi utang (leverage)", "Share of debt (leverage)"), min: 0, max: 85, step: 5, def: 60, fmt: v => v + "%", lo: "0%", hi: "85%" },
     { k: "r", lab: LL("Bunga utang", "Interest on the debt"), min: 3, max: 16, step: 1, def: 9, fmt: v => v + "%", lo: "3%", hi: "16%" },
     { k: "g", lab: LL("EBITDA tumbuh per tahun", "EBITDA growth per year"), min: -15, max: 15, step: 1, def: 6, fmt: v => (v > 0 ? "+" : "") + v + "%", lo: "−15%", hi: "+15%" },
-    { k: "n", lab: "Holding period", min: 3, max: 8, step: 1, def: 5, fmt: v => v + LL(" th", " yrs"), lo: LL("3 tahun", "3 years"), hi: LL("8 tahun", "8 years") },
+    { k: "n", lab: LL("Lama dipegang", "Holding period"), min: 3, max: 8, step: 1, def: 5, fmt: v => v + LL(" th", " yrs"), lo: LL("3 tahun", "3 years"), hi: LL("8 tahun", "8 years") },
     { k: "x", lab: "Exit multiple", min: 5, max: 11, step: 0.5, def: 8, fmt: v => nf(v, v % 1 ? 1 : 0) + "×", lo: "5× EBITDA", hi: "11× EBITDA" }
   ];
   const PRE = [

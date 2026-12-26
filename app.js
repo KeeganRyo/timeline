@@ -838,7 +838,7 @@
     const pic = ph
       ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}" loading="lazy" decoding="async"${fokusY(ph)}>`
       : it.kind === "event" ? `<span class="bigyr">${esc(fmtWhen(it))}</span>` : `<span class="ini">${esc(initials(it.face))}</span>`;
-    const cap = ph && ph.artist ? `<figcaption>Foto: ${esc(ph.artist)}, ${esc(ph.license)}</figcaption>` : "";
+    const cap = ph && ph.artist ? `<figcaption>${LL("Foto", "Photo")}: ${esc(ph.artist)}, ${esc(ph.license)}</figcaption>` : "";
     panel.innerHTML = `<article class="plate swap">
       <figure><div class="pic">${pic}</div>${cap}</figure>
       <div class="pwhen">${esc(fmtWhen(it))}</div>
@@ -1046,7 +1046,6 @@
         const nm = (n, q) => q ? `<button type="button" class="glink strong" data-profile="${q.id}">${esc(n)}</button>` : `<b>${esc(n)}</b>`;
         return `<li class="mpair"><p class="mpn">${nm(m.from, a)} <span class="marr" aria-label="${m.kind === "mitra" ? "bermitra dengan" : "membimbing"}">${m.kind === "mitra" ? "&amp;" : "→"}</span> ${nm(m.to, b)} <span class="lkind k-${esc(m.kind)}">${esc(m.kind === "mitra" ? "Mitra" : KIND_UP[m.kind])}</span></p><p>${esc(m.how)}</p></li>`;
       }).join("")}</ul></article>` : "");
-    $("#lcount").textContent = `${MENT.length} hubungan`;
   }
 
   // ---- today in history and computed trivia
@@ -1345,12 +1344,9 @@
   function renderMyPhotos() {
     if (!myPh) return;
     const keys = Object.keys(MYPH).sort();
-    const pub = new Map();
-    for (const it of items) if (!it.personal && !pub.has(photoKey(it))) pub.set(photoKey(it), it);
-    const missing = [...pub.values()].filter(it => !it.photo).length + extraNames().filter(n => !photoOf(n)).length;
-    myPh.innerHTML = `<p>${keys.length ? `<b>${keys.length} ${LL("foto", keys.length === 1 ? "photo" : "photos")}</b> ${LL("tersimpan di perangkat ini.", "saved on this device.")}` : LL("Belum ada foto buatanmu.", "You haven't added any photos yet.")} ${LL(`${missing} tokoh dan kejadian masih tanpa foto.`, `${missing} people and events still have no photo.`)}</p>
+    myPh.innerHTML = `<p>${keys.length ? `<b>${keys.length} ${LL("foto", keys.length === 1 ? "photo" : "photos")}</b> ${LL("tersimpan di perangkat ini.", "saved on this device.")}` : LL("Belum ada foto buatanmu.", "You haven't added any photos yet.")}</p>
       ${keys.length ? `<ul class="myphl">${keys.map(k => `<li><span class="av chip has"><img src="${esc(MYPH[k])}" alt=""></span><span class="myphn"><b>${esc(k)}</b><code>${esc(fileSlug(k))}.jpg</code></span><button type="button" class="iact" data-myphdl="${esc(k)}" aria-label="Unduh ${esc(k)}">${IC("download")}</button></li>`).join("")}</ul>` : ""}
-      <div class="svbtns"><button type="button" class="pill sm outline" data-myphcsv>${IC("download")}Daftar tanpa foto (CSV)</button></div>`;
+      <div class="svbtns"><button type="button" class="pill sm outline" data-myphcsv>${IC("download")}${LL("Daftar tanpa foto (CSV)", "List without photos (CSV)")}</button></div>`;
   }
   myPh && myPh.addEventListener("click", ev => {
     const d = ev.target.closest("[data-myphdl]");
@@ -1472,7 +1468,7 @@
           <p class="pspan">${esc(span)}</p>
           <p class="page">${esc(ageTxt)}</p>
           <div class="tags"><span class="tag cat-${esc(p.field)}"><i></i>${esc(LABEL[p.field] || p.field)}</span><span class="tag">${esc(LABEL[p.region] || p.region)}</span></div>
-          ${ph && ph.artist ? `<p class="pcred">Foto: ${esc(ph.artist)}, ${esc(ph.license)}</p>` : ""}
+          ${ph && ph.artist ? `<p class="pcred">${LL("Foto", "Photo")}: ${esc(ph.artist)}, ${esc(ph.license)}</p>` : ""}
           <div class="pact"><button class="btn" type="button" data-goto="${born.id}">${IC("list")}Lihat di Timeline</button><button class="btn" type="button" id="pcopy">${IC("link")}<span>Salin link</span></button><button class="btn" type="button" data-photo="${born.id}">${IC("camera")}<span>${ph ? "Ganti foto" : "Tambah foto"}</span></button></div>
         </div>
       </header>
@@ -1643,7 +1639,7 @@
       <p class="qtext">${esc(q.text)}</p>
       ${q.quote ? `<blockquote class="qdef">${esc(q.quote)}</blockquote>` : ""}
       <div class="qopts ${q.opts.length === 2 ? "two" : ""}">${q.opts.map((o, i) => `<button class="qopt${quiz.done ? (o.ok ? " right" : o.pick ? " wrong" : "") : ""}" type="button" data-i="${i}" ${quiz.done ? "disabled" : ""}>${o.it ? avatar(o.it, "qface") : ""}<span>${esc(o.label)}</span></button>`).join("")}</div>
-      <div class="qfoot">${quiz.done ? `<p class="qexp"><b>${q.opts.some(o => o.pick && o.ok) ? LL("Benar.", "Correct.") : LL("Kurang tepat.", "Not quite.")}</b> ${esc(q.explain)}</p><button class="btn qnext" type="button" id="qnext">${LL("Soal berikutnya", "Next question")}${IC("arrow-right")}</button>` : ""}</div>`;
+      <div class="qfoot">${quiz.done ? `<p class="qexp"><b>${q.opts.some(o => o.pick && o.ok) ? LL("Benar.", "Correct.") : LL("Kurang tepat.", "Not quite.")}</b> ${esc(q.explain)}</p><button class="btn dark qnext" type="button" id="qnext">${LL("Soal berikutnya", "Next question")}${IC("arrow-right")}</button>` : ""}</div>`;
   };
   const nextQ = () => { if (quiz.q) remember(quiz.q); quiz.q = makeAny(); quiz.done = false; renderQuiz(); };
   $("#qcard").addEventListener("click", ev => {
@@ -1845,7 +1841,7 @@
       const mastered = Object.values(L.srs).filter(c => isObj(c) && c.b >= 3).length;
       const hr = now.getHours(), hi = hr < 11 ? "Selamat pagi" : hr < 15 ? "Selamat siang" : hr < 19 ? "Selamat sore" : "Selamat malam";
       el.innerHTML = `<div class="tp-head">
-          <div class="tp-hl"><p class="tp-k">${IC("calendar-check")}Today's Plan · ${now.getDate()} ${BULAN_ID[now.getMonth()]}</p>
+          <div class="tp-hl"><p class="tp-k">${IC("calendar-check")}${LL("Rencana hari ini", "Today's Plan")} · ${now.getDate()} ${BULAN_ID[now.getMonth()]}</p>
             <h2 id="plan-h">${hi}. ${doneC === items.length ? "Semua beres hari ini." : `${doneC} dari ${items.length} selesai.`}</h2>
             <p class="tp-sub"><span class="tp-goal">${IC(activePath().icon)}${esc(activePath().title)} · ${L.prof.mins} ${LL("menit sehari", "min a day")}</span><button type="button" class="tp-link" data-tp="edit">Ubah</button></p></div>
           <div class="tp-ring" style="--p:${pct}" role="img" aria-label="${today} dari ${GOAL} XP hari ini"><b>${today}</b><span>/${GOAL} XP</span></div>
@@ -1877,7 +1873,7 @@
       const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = dayKey(d);
         return { k, lab: HARI[d.getDay()], st: (L.days[k] || 0) > 0 ? "on" : used.has(k) ? "frz" : k === t ? "now" : "off" }; });
       const left = 24 - now.getHours();
-      const msg = doneToday ? (n >= 7 ? "Luar biasa. Streak aman, sampai besok! Wizard in progress." : "Streak aman hari ini. One step closer to becoming a financial wizard.")
+      const msg = doneToday ? (n >= 7 ? "Sampai besok! Wizard in progress." : "One step closer to becoming a financial wizard.")
         : L.freeze.saved === t && n ? "Streak Freeze menjaga streak-mu kemarin. Lanjutkan hari ini!"
         : n ? `Belum belajar hari ini. Sisa ${left} jam sebelum streak putus.`
         : L.streak.best ? "Satu pelajaran hari ini sudah cukup untuk mulai lagi."
@@ -2717,7 +2713,7 @@
       const units = p.units.map(id => ({ u: LU.find(x => x.id === id), ui: LU.findIndex(x => x.id === id) })).filter(x => x.u);
       $("#rdet").innerHTML = `
         <header class="rhead">
-          <p class="reyb">${IC(p.icon)}Pattern ${cur + 1} of ${pats.length} · ${esc(span(p))}</p>
+          <p class="reyb">${IC(p.icon)}${LL(`Pola ${cur + 1} dari ${pats.length}`, `Pattern ${cur + 1} of ${pats.length}`)} · ${esc(span(p))}</p>
           <h3 id="rdet-h" tabindex="-1">${esc(p.title)}</h3>
           <p class="rline">${esc(p.line)}</p>
           ${ideaOf(p.idea) ? `<p class="ridea"><a class="idechip ia${p.idea}" href="#bab-${ideaOf(p.idea).id}" data-ridea="${ideaOf(p.idea).id}">${IC(ideaOf(p.idea).icon)}Idea ${p.idea} · ${esc(ideaOf(p.idea).title)}</a><span>${esc(ideaOf(p.idea).line)}</span></p>` : ""}
@@ -2821,7 +2817,7 @@
     if (!map) return;
     const list = shownItems().filter(it => it.place);
     const all = shownItems();
-    $("#mapnote").textContent = `${list.length} dari ${all.length} kejadian yang tampil punya lokasi. Peta mengikuti filter di Timeline. Angka di penanda adalah jumlah kejadian; ketuk untuk memperbesar.`;
+    $("#mapnote").textContent = `${list.length} kejadian punya lokasi. Angka di penanda adalah jumlahnya, ketuk untuk memperbesar.`;
     const gm = new Map();
     for (const it of list) {
       const k = it.place[0].toFixed(2) + "," + it.place[1].toFixed(2);
@@ -2876,7 +2872,9 @@
     }).join("");
     const order = GL.map((g, i) => i).sort((a, b) => GL[a].term.localeCompare(GL[b].term, window.TL_LANG));
     const CATS = window.GLOSS_CAT || [], catOf = new Map(CATS.flatMap(([c, ts]) => ts.map(t => [t, c])));
-    let gcat = "";
+    let gcat = "", glim = 12;
+    const moreGloss = n => { glim += n; $("#gmore").hidden = [...$("#glist").children].filter((el, i) => { el.classList.toggle("gx", i >= glim); return i >= glim; }).length === 0; };
+    $("#gmore").addEventListener("click", () => moreGloss(24));
     const renderCats = () => { $("#gcat").innerHTML = [["", LL("Semua", "All")], ...CATS.map(([c]) => [c, c])].map(([k, lab]) => `<button type="button" class="chip" data-gcat="${esc(k)}" aria-pressed="${k === gcat}">${esc(lab)}</button>`).join(""); };
     const renderGloss = q => {
       q = (q || "").trim().toLowerCase();
@@ -2885,16 +2883,17 @@
       const starts = i => GL[i].term.toLowerCase().startsWith(q);
       const meant = i => (GL[i].plain + " " + (NM[GL[i].term] || "")).toLowerCase().includes(q);
       const hit = (!q ? order : [...order.filter(starts), ...order.filter(i => !starts(i) && named(i)), ...order.filter(i => !named(i) && meant(i))]).filter(inCat);
-      $("#glist").innerHTML = hit.map(i => {
+      $("#gmore").hidden = hit.length <= glim;
+      $("#glist").innerHTML = hit.map((i, n) => {
         const g = GL[i];
-        return `<div class="gitem" id="istilah-${i}"><dt>${esc(g.term)}${catOf.has(g.term) && !gcat ? `<small>${esc(catOf.get(g.term))}</small>` : ""}</dt><dd><p>${gloss(g.plain, new Set([i]))}</p>${g.example ? `<p class="gex">${LL("Contoh", "Example")}: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>${LL("Asal nama", "Name origin")}:</b> ${esc(NM[g.term])}</span></p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">${LL("Cari di Timeline", "Find in the Timeline")}</button>` : ""}</dd></div>`;
+        return `<div class="gitem${n >= glim ? " gx" : ""}" id="istilah-${i}"><dt>${esc(g.term)}${catOf.has(g.term) && !gcat ? `<small>${esc(catOf.get(g.term))}</small>` : ""}</dt><dd><p>${gloss(g.plain, new Set([i]))}</p>${g.example ? `<p class="gex">${LL("Contoh", "Example")}: ${esc(g.example)}</p>` : ""}${NM[g.term] ? `<p class="gname">${IC("book-marked")}<span><b>${LL("Asal nama", "Name origin")}:</b> ${esc(NM[g.term])}</span></p>` : ""}${g.alias.length ? `<button type="button" class="glink" data-gsearch="${i}">${LL("Cari di Timeline", "Find in the Timeline")}</button>` : ""}</dd></div>`;
       }).join("") || `<p class="empty wzempty"><img class="wz" src="icons/wizi-sleepy.svg" alt="" width="72" height="72"><span>${LL('Istilah tidak ditemukan. Coba kata yang lebih umum, misalnya "inflasi" atau "bunga".', 'No match. Try a more common word, like "inflation" or "interest".')}</span></p>`;
       $("#gcount").textContent = LL(`${hit.length} istilah`, `${hit.length} ${hit.length === 1 ? "term" : "terms"}`);
     };
     renderCats();
     renderGloss("");
-    $("#gq").addEventListener("input", ev => renderGloss(ev.target.value));
-    $("#gcat").addEventListener("click", ev => { const b = ev.target.closest("[data-gcat]"); if (!b) return; gcat = b.dataset.gcat; renderCats(); renderGloss($("#gq").value); });
+    $("#gq").addEventListener("input", ev => { glim = 12; renderGloss(ev.target.value); });
+    $("#gcat").addEventListener("click", ev => { const b = ev.target.closest("[data-gcat]"); if (!b) return; gcat = b.dataset.gcat; glim = 12; renderCats(); renderGloss($("#gq").value); });
     kamus.addEventListener("click", ev => {
       const g = ev.target.closest("[data-goto]"); if (g) return jumpTo(g.dataset.goto);
       const s = ev.target.closest("[data-gsearch]"); if (s) searchTerm(+s.dataset.gsearch);
@@ -2942,7 +2941,7 @@
     $("#gq").value = ""; const all = $('#gcat [data-gcat=""]'); if (all && all.getAttribute("aria-pressed") !== "true") all.click(); else renderGlossAll();
     goPane("kamus", { scroll: false });
     const el = document.getElementById("istilah-" + k.dataset.gkamus);
-    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); }
+    if (el) { el.classList.remove("gx"); el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); }
   }, true);
   const renderGlossAll = () => $("#gq").dispatchEvent(new Event("input"));
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !gpop.hidden) { ev.stopImmediatePropagation(); closeGpop(); } }, true);
@@ -3094,7 +3093,7 @@
     let heroI = dayIdx(), heroDay = true;
     const drawHero = () => {
       const q = QT[heroI];
-      qHero.innerHTML = `<div class="qhtop"><p class="qhlab">${IC("quote")}${heroDay ? "Quote of the Day" : "Random Quote"}</p>
+      qHero.innerHTML = `<div class="qhtop"><p class="qhlab">${IC("quote")}${heroDay ? LL("Kutipan hari ini", "Quote of the Day") : LL("Kutipan acak", "Random Quote")}</p>
         <button type="button" class="pill sm ghost qnext" data-qnext>${IC("shuffle")}${LL("Kutipan lain", "Another quote")}</button></div>${body(q, true)}`;
     };
     let tag = "semua";
@@ -3103,7 +3102,6 @@
       qChips.innerHTML = TAGS.map(([k, lab]) => `<button type="button" class="chip" data-qtag="${k}" aria-pressed="${k === tag}">${esc(lab)}<span class="qn">${k === "semua" ? QT.length : QT.filter(q => q.tags.includes(k)).length}</span></button>`).join("");
       qGrid.innerHTML = list.map(q => `<figure class="kqcard"><div class="qtags">${q.tags.map(t => `<span class="qtag">${esc(tagName[t] || t)}</span>`).join("")}</div>${body(q, false)}</figure>`).join("");
     };
-    $("#qtcount").textContent = LL(`${QT.length} kutipan · ${new Set(QT.map(q => q.by)).size} tokoh`, `${QT.length} quotes · ${new Set(QT.map(q => q.by)).size} people`);
     const onQ = ev => {
       const t = ev.target.closest("[data-qtag]"); if (t) { tag = t.dataset.qtag; drawGrid(); return; }
       if (ev.target.closest("[data-qnext]")) { let n; do n = Math.floor(Math.random() * QT.length); while (QT.length > 1 && n === heroI); heroI = n; heroDay = false; drawHero(); return; }

@@ -41,9 +41,9 @@
       desc: LL("Selipkan setiap kejadian di posisi yang benar. Tiga nyawa, berapa yang bisa kamu susun?", "Slip each event into the right spot. Three lives. How many can you place?"), unit: LL("kartu", "cards"), daily: true },
     { id: "tahun", title: "Year Guess", ic: "crosshair", tag: LL("Kejadian", "Events"),
       desc: LL("Tebak tahun dari lima kejadian. Makin dekat, makin besar poinnya.", "Guess the year of five events. The closer you get, the more points you earn."), unit: LL("poin", "points"), daily: true },
-    { id: "rima", title: "Rhyme Detector", ic: "repeat-2", tag: "Rhymes",
+    { id: "rima", title: "Rhyme Detector", ic: "repeat-2", tag: LL("Pola", "Rhymes"),
       desc: LL("Baca situasi karangan, lalu tebak pola sejarah mana yang sedang berulang.", "Read a made-up situation, then guess which pattern from history is repeating."), unit: LL("benar", "correct") },
-    { id: "siapa", title: "Who Said It?", ic: "quote", tag: "Quotes",
+    { id: "siapa", title: "Who Said It?", ic: "quote", tag: LL("Kutipan", "Quotes"),
       desc: LL("Kutipan asli dari investor dan pemikir. Siapa yang mengatakannya?", "Real quotes from investors and thinkers. Who said it?"), unit: LL("benar", "correct") },
     { id: "bank", title: "Central Bank Chair", ic: "landmark", tag: LL("Simulasi", "Simulation"),
       desc: LL("Pegang suku bunga selama tiga tahun. Jaga inflasi dekat target tanpa mematikan ekonomi.", "Run interest rates for three years. Keep inflation near target without killing the economy."), unit: LL("skor", "points") }
@@ -58,7 +58,7 @@
     const t = today(), d = G.daily[t] || {}, n = streakNow();
     const item = id => { const g = gById(id), done = d[id] != null;
       return `<button type="button" class="gdb${done ? " done" : ""}" data-gdaily="${id}">${IC(done ? "circle-check" : g.ic)}<span><b>${esc(g.title)}</b><em>${done ? `${nf(d[id])} ${unitOf(g, d[id])} · ${LL("lihat hasil", "see result")}` : LL("Belum dimainkan", "Not played yet")}</em></span>${IC("arrow-right")}</button>`; };
-    daily.innerHTML = `<div class="gdhead"><p class="gdk">${IC("calendar-check")}Daily Challenge · ${prettyDay(t)}</p><p class="gdstreak" title="${LL("Hari berturut-turut menyelesaikan tantangan harian", "Days in a row you finished the daily challenge")}">${IC("flame")}<b>${n}</b> ${LL("hari", n === 1 ? "day" : "days")}</p></div>
+    daily.innerHTML = `<div class="gdhead"><p class="gdk">${IC("calendar-check")}Daily Challenge · ${prettyDay(t).replace(/ \d+$/, "")}</p><p class="gdstreak" title="${LL("Hari berturut-turut menyelesaikan tantangan harian", "Days in a row you finished the daily challenge")}">${IC("flame")}<b>${n}</b> ${LL("hari", n === 1 ? "day" : "days")}</p></div>
       <p class="gdsub">${LL("Soalnya sama untuk semua orang hari ini. Satu kali main, lalu bagikan hasilnya.", "Same questions for everyone today. One try, then share your result.")}</p>
       <div class="gdrow">${item("susun")}${item("tahun")}</div>`;
   };
