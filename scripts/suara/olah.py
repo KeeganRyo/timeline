@@ -1,6 +1,6 @@
 """Rekaman sekali tarikan -> dipotong per kalimat, jeda antar kalimat disamakan, napas panjang dipendekkan, volumenya disamakan."""
 import subprocess, numpy as np
-JEDA, NAPAS, KERAS = .55, .34, .11
+JEDA, NAPAS, KERAS = .55, .34, .12
 def bunyi(x, sr, ambang=.03):
     n = sr // 100; e = np.array([np.sqrt((x[i:i + n] ** 2).mean()) for i in range(0, len(x) - n, n)]); r = np.sort(e)[-max(1, len(e) // 2):].mean(); return n, e, e > r * ambang, r
 def potong(x, sr, kalimat):

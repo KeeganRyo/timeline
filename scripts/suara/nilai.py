@@ -1,0 +1,42 @@
+"""Mendengarkan balik tiap rekaman: apakah semua katanya terdengar, kalimat tanyanya naik, dan nadanya tidak meloncat antar kalimat."""
+import difflib, glob, re, subprocess
+import numpy as np, parselmouth, sherpa_onnx
+from olah import potong
+
+def ke16(x, sr): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-ar", "16000", "-f", "f32le", "-"], input=x.astype("<f4").tobytes(), capture_output=True, check=True).stdout, dtype="<f4").copy()
+def rata(t):
+    t = re.sub(r"\b(?:nggak|enggak|ngak|ggak)\b", "gak", t.lower()).replace("wang", "uang").replace("wislet", "wizlet").replace("rupee", "rupiah").replace("rupea", "rupiah"); return re.sub(r"[^a-z0-9]", "", t)
+def mirip(a, b): return difflib.SequenceMatcher(None, rata(a), rata(b), autojunk=False).ratio()
+def nada(x, sr=16000):
+    """nada tengah (semiton), tinggi akhir kalimat dibanding tengahnya, dan naiknya dari titik terendah di ujung"""
+    if len(x) < sr * .15: return None
+    p = parselmouth.Sound(x.astype(np.float64), sr).to_pitch_ac(time_step=.01, pitch_floor=75, pitch_ceiling=500); f = p.selected_array["frequency"]; v = f > 0
+    if v.sum() < 6: return None
+    st = 12 * np.log2(f[v]); t = p.xs()[v]; m = float(np.median(st)); u = float(st[t > t[-1] - .12].mean()); return m, u - m, u - float(st[t > t[-1] - .7].min()), float(np.percentile(st, 90) - np.percentile(st, 10))
+
+class Telinga:
+    def __init__(s, lang, folder, eja, threads=4):
+        d = folder.rstrip("/") + "/"; g = lambda p: glob.glob(d + p)[0]
+        s.r = sherpa_onnx.OfflineRecognizer.from_transducer(g("encoder*.onnx"), g("decoder*.onnx"), g("joiner*.onnx"), g("tokens.txt"), num_threads=threads, model_type="nemo_transducer") if lang == "en" else sherpa_onnx.OfflineRecognizer.from_omnilingual_asr_ctc(g("model*.onnx"), g("tokens.txt"), num_threads=threads)
+        s.eja = eja                                                    # pendengarnya menulis angka ("$1", "72"), naskahnya kata
+        s.pusat = 12 * np.log2({"id": 212, "en": 215}[lang])          # nada tengah suara Wizlet
+    def dengar(s, x):
+        a = s.r.create_stream(); a.accept_waveform(16000, x); s.r.decode_stream(a); return s.eja(re.sub(r"\$\s?([\d.,]*\d)((?: (?:thousand|million|billion|trillion))?)", r"\1\2 dollars", re.sub(r"\$\s?1\b(?![.,]\d)", " one dollar", a.result.text)))
+    def nilai(s, x, sr, kalimat):
+        P, n, b, _ = potong(x, sr, kalimat); gagal = dict(skor=-9, utuh=0, terendah=0, dengar="", bunyi=1, jelas=False)
+        if P is None: return gagal
+        teks = s.dengar(ke16(x, sr)); utuh = mirip(" ".join(kalimat), teks); kal, M, naik, lebar = [], [], 0, []
+        for (a, z), k in zip(P, kalimat):
+            y = ke16(np.pad(x[max(0, a - 4) * n:(z + 6) * n], int(sr * .15)), sr); q = nada(y); kal.append(mirip(k, s.dengar(y)) if len(k.split()) > 3 else 1)
+            if q:
+                M.append(q[0]); lebar.append(q[3])
+                if k.rstrip('"').endswith("?"): naik += .12 * min(3, max(-2, q[1])) + .05 * min(5, q[2])
+        jeda = d = 0
+        for a, z in P:
+            for i in range(a, z):
+                if not b[i]: d += 1
+                else: jeda += d >= 16; d = 0
+        skor = utuh * 4 + min(kal) * 1.5 + naik - jeda * .05
+        if M: skor -= max(0, max(M) - min(M) - 4) * .12 + max(0, abs(np.median(M) - s.pusat) - 1.5) * .15 + max(0, np.mean(lebar) - 9) * .04
+        bunyi = sum(int(b[a:z].sum()) for a, z in P) / 100
+        return dict(skor=round(float(skor), 2), utuh=round(utuh, 3), terendah=round(min(kal), 2), dengar=teks, bunyi=bunyi, jelas=utuh >= .93 and min(kal) >= .85 and (not M or max(M) - min(M) < 8 and abs(np.median(M) - s.pusat) < 5))
