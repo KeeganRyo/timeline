@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { loadApp, appContext, checkEntry, checkEn } from "../daily/lib.mjs";
 import { buildPages, pagesOnDisk } from "../daily/pages.mjs";
-import { daftar } from "../suara/daftar.mjs";
+import { daftar, split } from "../suara/daftar.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = f => readFileSync(join(ROOT, f), "utf8");
@@ -168,7 +168,7 @@ if (L) {
   const MU = W.MUDAH || {}, two = (t, at) => {
     const p = String(t).split("¦"), mood = p.pop(); if (p.length !== 2 || p.some(x => !x.trim())) return err("mudah", `${at}: harus dua bahasa`);
     if (!/^(hi|hmm|wow|yay|wink|oops)$/.test(mood)) err("mudah", `${at}: ekspresi "${mood}" tidak dikenal`);
-    for (const x of p) { if (x.replace(/[‹›]/g, "").length > 130) err("mudah", `${at}: lebih dari 130 huruf`); if (!/^[^‹›]*‹[^‹›]+›[^‹›]*$/.test(x)) err("mudah", `${at}: kalimat yang diucapkan belum ditandai ‹ ›`); }
+    for (const x of p) { if (x.length > 130) err("mudah", `${at}: lebih dari 130 huruf`); if (/[‹›]/.test(x)) err("mudah", `${at}: tanda ‹ › tidak dipakai lagi, Wizlet membaca semuanya`); }
   };
   for (const [id, l] of lessons) {
     const want = l.steps.map((s, i) => s.t === "card" ? String(s.k ?? i) : null).filter(Boolean), have = Object.keys(MU[id] || {});
@@ -238,14 +238,14 @@ if (L) {
   }
 }
 
-// ---- suara Wizlet: setiap kalimat pendeknya punya rekaman yang teksnya sama, di dua bahasa (rekam ulang dengan scripts/suara/rekam.py)
+// ---- suara Wizlet: setiap teks yang dibacanya punya rekaman yang teksnya sama persis, sampai habis, di dua bahasa (rekam ulang dengan scripts/suara/rekam.py)
 {
   const want = daftar(), have = existsSync(join(ROOT, "voice/daftar.json")) ? JSON.parse(read("voice/daftar.json")) : { id: {}, en: {} };
   for (const l of ["id", "en"]) {
     const dir = join(ROOT, "voice", l), files = new Set(existsSync(dir) ? readdirSync(dir) : []);
     for (const [k, t] of Object.entries(want[l])) {
       if (!t) { err("suara", `${l}/${k}: kalimatnya kosong`); continue; }
-      if (t.split(/\s+/).length > 16) err("suara", `${l}/${k}: ${t.split(/\s+/).length} kata, Wizlet cukup bilang satu kalimat pendek`);
+      if (t.split(/\s+/).length > 30 || split(t).length > 5) err("suara", `${l}/${k}: ${t.split(/\s+/).length} kata dalam ${split(t).length} kalimat, terlalu panjang untuk didengar`);
       if (have[l][k] !== t) err("suara", `${l}/${k}: ${have[l][k] ? "teksnya sudah berubah" : "belum direkam"}, jalankan scripts/suara/rekam.py`);
       if (!files.delete(`${k}.mp3`)) err("suara", `${l}/${k}.mp3 tidak ada`); else { const n = statSync(join(dir, `${k}.mp3`)).size; if (n < 1500 || n > 60000) err("suara", `${l}/${k}.mp3: ukurannya ${n} byte, tidak wajar`); }
     }

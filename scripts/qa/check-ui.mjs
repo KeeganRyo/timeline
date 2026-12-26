@@ -8,7 +8,7 @@
 //   - ilustrasi bergerak yang teksnya sesak, bertumpuk, atau berat sebelah (lihat scenes.mjs)
 // Jalankan: `node scripts/qa/check-ui.mjs` (butuh paket playwright dan Chromium).
 import { createServer } from "node:http";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, extname, join, normalize } from "node:path";
@@ -241,10 +241,11 @@ if (process.env.QA_ONLY !== "lessons") for (const h of ["", "#belajar", "#linima
   await ctx.close();
 }
 
-// ---- suara Wizlet (wizlet.js), dengan rekaman sungguhan: satu kalimat pendek per layar, mulutnya bergerak mengikuti suara, wajahnya sesuai situasi,
+// ---- suara Wizlet (wizlet.js), dengan rekaman sungguhan: kartu cerita dan cara main dibaca sampai habis (kalimatnya menyala bergantian),
+// soal cuma instruksinya, mulutnya bergerak mengikuti suara, wajahnya sesuai situasi,
 // ketukan mengulang, suara dimatikan = diam sampai Wizlet diketuk, dan keluar dari pelajaran = berhenti
 async function voice(lang) {
-  const at = `suara Wizlet (${lang})`, fail = msg => { if (!problems.has(msg)) problems.set(msg, at); };
+  const spoken = JSON.parse(readFileSync(new URL("../../voice/daftar.json", import.meta.url), "utf8"))[lang], at = `suara Wizlet (${lang})`, fail = msg => { if (!problems.has(msg)) problems.set(msg, at); };
   const open = async ({ sound = true, ob = "done" } = {}) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "id-ID", timezoneId: "Asia/Jakarta" }), clips = [];
     await ctx.route(/tile\.openstreetmap|cartocdn|youtube|wikimedia|zgo|goatcounter/, r => r.abort());
@@ -257,11 +258,11 @@ async function voice(lang) {
     const says = async (what, re) => { const a = await heard(); if (!a.length) fail(`${what}: Wizlet diam`); else if (a.length > 1) fail(`${what}: bicara ${a.length} kali`); else if (!re.test(a[0])) fail(`${what}: mengucapkan "${a[0]}"`); return a[0] || ""; };
     // selama bicara: mulutnya membuka lebar, lalu menutup sampai kurang dari 60% bukaan itu; sesudahnya: diam dan wajahnya kembali
     const mouth = async (what, sel) => {
-      const r = await p.evaluate(async q => { const v = [], t = performance.now(); let lit = false;
-        while (window.VOICE.talking && performance.now() - t < 12000) { const m = document.querySelector(`${q} .wzr.talk .w-mo`), x = m && m.style.transform.match(/scale\([\d.]+,\s*([\d.]+)\)/); if (x) v.push(+x[1]); const s = document.querySelector(`${q} .wzsay`); if (s && getComputedStyle(s).boxShadow !== "none") lit = true; await new Promise(r => setTimeout(r, 40)); }
-        return { n: v.length, lo: Math.min(...v), hi: Math.max(...v), lit, mark: !!document.querySelector(`${q} .wzsay`), left: !!document.querySelector(".wzr.talk"), on: window.VOICE.talking }; }, sel);
+      const r = await p.evaluate(async q => { const v = [], t = performance.now(), lit = [], want = [...document.querySelectorAll(`${q} .wzsay`)].map((_, i) => i).join(), key = window.VOICE.talking; let two = false;
+        while (window.VOICE.talking && performance.now() - t < 20000) { const m = document.querySelector(`${q} .wzr.talk .w-mo`), x = m && m.style.transform.match(/scale\([\d.]+,\s*([\d.]+)\)/); if (x) v.push(+x[1]); const on = [...document.querySelectorAll(`${q} .wzsay`)].map((s, i) => getComputedStyle(s).boxShadow !== "none" && s.classList.contains("on") ? i : -1).filter(i => i >= 0); if (on.length > 1) two = true; if (on.length && on[0] !== lit[lit.length - 1]) lit.push(on[0]); await new Promise(r => setTimeout(r, 40)); }
+        return { n: v.length, lo: Math.min(...v), hi: Math.max(...v), lit: lit.join(), two, want, key, text: [...document.querySelectorAll(`${q} .wzsay`)].map(s => s.textContent).join(" "), left: !!document.querySelector(".wzr.talk, .wzsay.on"), on: window.VOICE.talking }; }, sel);
       if (r.n < 5) fail(`${what}: mulut Wizlet tidak bergerak`); else if (r.hi < .7 || r.lo > r.hi * .6) fail(`${what}: mulut Wizlet hampir tidak bergerak (${r.lo} sampai ${r.hi})`);
-      if (r.mark && !r.lit) fail(`${what}: kalimat yang diucapkan tidak menyala`); if (r.left || r.on) fail(`${what}: mulutnya tidak berhenti setelah selesai bicara`);
+      if (r.lit !== r.want || r.two) fail(`${what}: kalimatnya harus menyala satu per satu sampai habis (${r.want}), yang menyala ${r.lit || "tidak ada"}`); if (r.want && r.text !== spoken[r.key]) fail(`${what}: di layar "${r.text}", yang dibaca "${spoken[r.key]}"`); if (r.left || r.on) fail(`${what}: mulut atau kalimatnya tidak berhenti setelah selesai bicara`);
     };
     const face = sel => p.evaluate(q => document.querySelector(q)?.dataset.mood, sel);
     return { p, go, heard, says, mouth, face, clips, close: () => ctx.close() };
@@ -292,21 +293,21 @@ async function voice(lang) {
     async () => { // game
       const a = await open(), { p } = a;
       for (const [g, act] of [["susun", "[data-slot]"], ["tahun", "[data-gsubmit]"], ["rima", "[data-gpick]"], ["siapa", "[data-gwho]"], ["bank", "[data-gd]"]]) {
-        await a.go("main"); await p.click(`[data-game="${g}"]`); await a.says(`cara main ${g}`, new RegExp(`^g-${g}$`)); await p.click("[data-gplay]"); await a.says(`soal ${g}`, new RegExp(`^p-${g}$`)); await a.mouth(`soal ${g}`, "#gstage");
+        await a.go("main"); await p.click(`[data-game="${g}"]`); await a.says(`cara main ${g}`, new RegExp(`^g-${g}$`)); await a.mouth(`cara main ${g}`, "#gstage"); await p.click("[data-gplay]"); await a.says(`soal ${g}`, new RegExp(`^p-${g}$`)); await a.mouth(`soal ${g}`, "#gstage");
         await p.click(act); await a.says(`hasil di game ${g}`, g === "bank" ? /^[pr]-bank$/ : /^(ok|bad)\d$/); await p.click("#gstage [data-wz]"); await a.says(`ketukan di game ${g}`, g === "bank" ? /^[pr]-bank$/ : /^(ok|bad)\d$/);
       }
       await a.close();
     },
     async () => { // Quiz, Home, dan Today's Read: diam sampai diketuk, dan rekamannya tidak dimuat sebelum perlu
       const a = await open(), { p } = a; await a.go("beranda"); await quiet(a, "Home baru dibuka"); if (a.clips.length) fail(`Home memuat rekaman sebelum diketuk: ${a.clips.join()}`);
-      await p.click(".hgreet [data-wz]"); await a.says("sapaan Home", /^home1$/); await a.mouth("sapaan Home", ".hgreet"); await p.click(".hopt"); await a.says("tebakan di Home", /^(ok\d|bad1)$/);
+      await p.click(".hgreet [data-wz]"); await a.says("sapaan Home", /^tb0$/); await a.mouth("sapaan Home", ".hgreet"); await p.click(".hopt"); await a.says("tebakan di Home", /^(ok\d|bad1)$/);
       await a.go("kuis"); await quiet(a, "Quiz baru dibuka"); await p.click("#qcard [data-wz]"); await a.says("soal Quiz", /^pick\d$/); await p.click(".qopt"); await a.says("hasil Quiz", /^(ok|bad)\d$/); await p.click("#qnext"); await a.says("soal Quiz berikutnya", /^pick\d$/);
       await a.go("harian"); await quiet(a, "Today's Read baru dibuka"); await p.click(".dl-meta [data-wz]"); await a.says("Today's Read", /^daily1$/); await a.close();
     },
     async () => { // sambutan: bahasa yang sama langsung disapa, lalu satu kalimat per langkah
       const a = await open({ ob: "" }), { p } = a; await p.goto(`${BASE}${BASE.includes("?") ? "&" : "?"}lang=${lang}`); await p.waitForSelector(".obdlg"); await p.waitForTimeout(300);
-      if (await p.$("[data-oblang]")) await p.click(`[data-oblang="${lang}"]`); else await p.click(".obdlg [data-wz]"); await a.says("sambutan", /^ob0$/);
-      await p.click('[data-ob="next"]'); await a.says("sambutan: menit", /^ob1$/); await p.click("[data-obm]"); await a.says("sambutan: rencana", /^ob2$/); await a.close();
+      if (await p.$("[data-oblang]")) await p.click(`[data-oblang="${lang}"]`); else await p.click(".obdlg [data-wz]"); await a.says("sambutan", /^ob0$/); await a.mouth("sambutan", ".obdlg");
+      await p.click('[data-ob="next"]'); await a.says("sambutan: menit", /^ob1$/); await p.click("[data-obm]"); await a.says("sambutan: rencana", /^ob2$/); await a.mouth("sambutan: rencana", ".obdlg"); await a.close();
     },
     async () => { // suara dimatikan: tidak bicara sendiri dan tidak memuat rekaman, tapi ketukan tetap berbunyi
       const a = await open({ sound: false }), { p } = a; await a.go("belajar"); await p.click("body", { position: { x: 5, y: 300 } }); await p.evaluate(() => window.__learn.start("lesson", "u0l1")); await quiet(a, "suara dimatikan"); if (a.clips.length) fail("rekaman dimuat padahal suara dimatikan");

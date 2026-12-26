@@ -3660,7 +3660,8 @@ button.wzb{cursor:pointer}
 .wzb:has(.talk) .w1{animation:wzwave .7s infinite}.wzb:has(.talk) .w2{animation:wzwave .7s .18s infinite}
 /* kalimat yang sedang diucapkan menyala */
 .wzsay{border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .2s,box-shadow .2s}
-.le-in:has(.wzr.talk) .wzsay{background:var(--saybg);box-shadow:0 0 0 3px var(--saybg)}
+.wzsay>span{position:relative} /* tulisannya selalu di atas sorotan, juga ekor huruf yang turun ke baris berikutnya */
+.wzsay.on{background:var(--saybg);box-shadow:0 0 0 3px var(--saybg)}
 :root{--saybg:#ede7ff}:root[data-theme=dark]{--saybg:#4a3f72}
 @media (prefers-reduced-motion:reduce){.wzr,.wzr *,.wzs *{animation:none!important;transition:none!important}.wzr.talk .w-all,.wzr.talk .w-hat{transform:none}.w-x-hmm circle,.w-x-love,.w-x-sleepy,.w-tear{opacity:1}}
 /* pelajaran dan kuis: Wizlet di sebelah balon */

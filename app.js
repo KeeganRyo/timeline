@@ -1792,8 +1792,8 @@
       const T = TB[tb.n % TB.length], q = LL(T.q, T.en.q), opts = LL(T.o, T.en.o), why = LL(T.w, T.en.w);
       const cur = nextNode(), fresh = !Object.keys(L.done).length, open = tb.a === null, right = tb.a === T.ok;
       const line = open ? "home1" : right ? VO.pick("ok", tb.n) : "bad1", hz = $(".wz-hero"); if (hz) hz.dataset.mood = open && fresh ? "hi" : VO.mood(line);
-      Object.assign(say.closest("[data-vo]").dataset, { say: line, vk: tb.n });
-      say.innerHTML = `<span class="hlab">${esc(VO.text(line))}</span><b class="hq">${esc(q)}</b>`;
+      Object.assign(say.closest("[data-vo]").dataset, { say: open ? `tb${tb.n % TB.length}` : line, vk: tb.n });
+      say.innerHTML = `<span class="hlab">${open ? VO.html(VO.text(line), esc) : esc(VO.text(line))}</span><b class="hq">${open ? VO.html(q, esc) : esc(q)}</b>`;
       el.innerHTML = `<div class="hopts" role="group" aria-label="${esc(q)}">${opts.map((o, i) => `<button type="button" class="hopt${open ? "" : i === T.ok ? " right" : i === tb.a ? " wrong" : " dim"}" data-tb="${i}"${open ? "" : " disabled"}><span>${esc(o)}</span>${open ? "" : i === T.ok ? IC("check") : i === tb.a ? IC("x") : ""}</button>`).join("")}</div>
         ${open ? "" : `<p class="hwhy">${esc(why)}</p><button type="button" class="pill flame hgo" data-tb="go">${cur ? (fresh ? LL("Mulai pelajaran pertama", "Start the first lesson") : LL("Lanjut belajar", "Keep learning")) : LL("Latihan", "Practice")}${IC("arrow-right")}</button>`}`;
     };
@@ -1972,9 +1972,9 @@
       let body;
       if (step === 0) {
         body = `${WZB("hi", "wz-ob", 104)}
-          <p class="ob-k">Halo, aku Wizlet!</p>
-          <h2 id="ob-h" tabindex="-1">Gambaran besar ekonomi, tanpa pusing.</h2>
-          <p class="ob-sub">${LL("Belum tahu apa-apa? Justru pas. Kita mulai dari nol.", "Know nothing yet? Perfect. We start from zero.")}</p>
+          <p class="ob-k">${VO.html("Halo, aku Wizlet!")}</p>
+          <h2 id="ob-h" tabindex="-1">${VO.html("Gambaran besar ekonomi, tanpa pusing.")}</h2>
+          <p class="ob-sub">${VO.html(LL("Belum tahu apa-apa? Justru pas. Kita mulai dari nol.", "Know nothing yet? Perfect. We start from zero."))}</p>
           <ul class="ob-feat">
             <li>${IC("sprout")}<span><b>${LL("Mulai dari asal-usulnya", "Start with the origins")}</b>${LL("Kenapa ada uang, bank, dan pajak.", "Why money, banks and taxes exist.")}</span></li>
             <li>${IC("route")}<span><b>${LL("Satu jalan, pelan-pelan naik", "One road, step by step")}</b>${LL("Tiap pelajaran memakai yang sebelumnya.", "Each lesson builds on the one before.")}</span></li>
@@ -1983,13 +1983,13 @@
           <div class="ob-act"><button type="button" class="pill flame" data-ob="next">${IC("sparkles")}Mulai</button><button type="button" class="pill outline" data-ob="skip">Lihat-lihat dulu</button></div>`;
       } else if (step === 1) {
         body = `<p class="ob-k">${IC("clock")}${LL("Satu pertanyaan saja", "Just one question")}</p>
-          <div class="le-say">${WZB("hmm")}<h2 id="ob-h" class="le-bub" tabindex="-1">${esc(VO.text("ob1"))}</h2></div><p class="ob-sub">${MINS_SUB}</p>
+          <div class="le-say">${WZB("hmm")}<h2 id="ob-h" class="le-bub" tabindex="-1">${VO.html(VO.text("ob1"))}</h2></div><p class="ob-sub">${MINS_SUB}</p>
           <div class="ob-opts">${MINS_OPT.map(([m, t]) => `<button type="button" class="tp-opt ob-opt" data-obm="${m}" aria-pressed="${!!L.prof && L.prof.mins === m}">${IC("clock")}<span><b>${m} menit</b><em>${t}</em></span></button>`).join("")}</div>
           <div class="ob-act"><button type="button" class="pill outline sm" data-ob="back">${IC("arrow-left")}Kembali</button></div>`;
       } else {
         const n = nextNode(), ap = activePath(), i = SEQ.indexOf(n), three = n ? SEQ.slice(i).filter(x => x.kind === "lesson" && !L.done[x.id]).slice(0, 3) : [], left = progOf(ap)[1] - progOf(ap)[0] - three.length;
         body = `<p class="ob-k">${IC("calendar-check")}${Object.keys(L.done).length ? LL("Kita lanjut dari sini", "We pick up here") : LL("Kita mulai dari nol", "We start from zero")}</p>
-          <div class="le-say">${WZB("yay")}<h2 id="ob-h" class="le-bub" tabindex="-1">${esc(VO.text("ob2")).replace("! ", "!<br>")}</h2></div>
+          <div class="le-say">${WZB("yay")}<h2 id="ob-h" class="le-bub" tabindex="-1">${VO.html(VO.text("ob2")).replace("</span> <span", "</span><br><span")}</h2></div>
           <p class="ob-sub">${LL("Pelajaranmu tersusun berurutan. Cukup satu sehari.", "Your lessons are lined up in order. One a day is enough.")}</p>
           <ol class="ob-road">${three.map((x, i) => `<li><i class="gnum${i ? "" : " on"}" aria-hidden="true">${i + 1}</i><span>${esc(TLT(x.title))}</span></li>`).join("")}${left > 0 ? `<li class="more"><i class="gnum" aria-hidden="true">+</i><span>${LL(`${left} pelajaran lagi di ${ap.title}`, `${left} more lessons in ${ap.title}`)}</span></li>` : ""}</ol>
           <div class="ob-act">${n ? `<button type="button" class="pill flame" data-ob="go">${IC("play")}Mulai pelajaran</button>` : ""}<button type="button" class="pill outline" data-ob="done">Nanti saja</button></div>`;
@@ -2170,9 +2170,8 @@
     const VER = ((document.querySelector('script[src^="app.js"]') || {}).src || "").match(/\?.*$/)?.[0] || "";
     const muatMudah = () => window.MUDAH ? Promise.resolve() : mudahP || (mudahP = new Promise(ok => { const js = document.createElement("script"); js.src = "mudah.js" + VER; js.onload = () => ok(); js.onerror = () => { mudahP = null; js.remove(); ok(); }; document.head.appendChild(js); }));
     const SIDE = window.TL_LANG === "en" ? 1 : 0;
-    // mudah.js: "Indonesia¦English¦ekspresi"; bagian di antara ‹ › diucapkan Wizlet dan menyala selama ia bicara
+    // mudah.js: "Indonesia¦English¦ekspresi"; Wizlet membacakan semuanya, dan kalimat yang sedang dibaca menyala
     const easyOf = (s, n = SIDE) => { const [l, k] = String(s.key || "").split(":"), t = ((window.MUDAH || {})[l] || {})[k]; return t ? t.split("¦")[n] : ""; };
-    const sayMark = html => html.replace("‹", '<span class="wzsay">').replace("›", "</span>");
     // kunci ucapan Wizlet untuk satu langkah: kartu punya kalimatnya sendiri, soal memakai ajakan singkat sesuai jenisnya
     const sayKey = (s, i) => s.t === "card" ? String(s.key || "").replace(":", "-") : VO.pick(s.t, S.vr + i);
     // kata yang mungkin baru: bentuk yang tertulis di layar -> { id, term, arti }
@@ -2344,7 +2343,7 @@
         const ez = easyOf(s);
         if (ez) { rest = s.lead ? [lead, ...rest] : s.text.slice(); }
         const face = easyOf(s, 2) || "hi";
-        const main = ez ? `<div class="le-say le-ez">${WZB(face)}<p class="le-bub">${sayMark(emph(esc(ez)))}</p></div>` : lead ? `<p>${rich(lead, used)}</p>` : "";
+        const main = ez ? `<div class="le-say le-ez">${WZB(face)}<p class="le-bub">${VO.html(ez, x => emph(esc(x)))}</p></div>` : lead ? `<p>${rich(lead, used)}</p>` : "";
         const kata = ez && (S.sub || 0) > 0 ? kataBox(cardKata(s)) : "";
         const used2 = new Set();
         const more = `${rest.map(p => `<p>${rich(p, used2)}</p>`).join("")}${blocksHtml(s, used2)}${s.ex ? `<div class="le-ex"><b>${IC("info")}Contoh</b><p>${rich(s.ex, used2)}</p></div>` : ""}${tipHtml(s, used2)}`;

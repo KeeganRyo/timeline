@@ -49,9 +49,10 @@ Daftar tokoh dan kejadian yang belum punya foto, lengkap dengan nama file yang d
 
 ## Suara Wizlet
 
-Wizlet (`wizlet.js`) bilang satu kalimat pendek di setiap layar, dan mulutnya mengikuti suaranya. Suaranya rekaman di `voice/id` dan `voice/en`, dibuat dengan AI (Supertonic 3, gratis dan tanpa internet).
+Wizlet (`wizlet.js`) membacakan kartu cerita dan cara main game sampai habis; di soal ia cuma menyebut instruksinya. Mulutnya mengikuti suaranya, dan kalimat yang sedang dibaca menyala. Suaranya rekaman di `voice/id` dan `voice/en`, dibuat dengan AI (Supertonic 3, gratis dan tanpa internet).
 
-- Kalimat untuk kartu pelajaran ditandai `‹ ›` di `mudah.js`, dengan ekspresinya di bagian ketiga. Kalimat lain (ajakan, tanggapan, game) ada di `SAY` di `wizlet.js`.
+- Kartu pelajaran ada di `mudah.js`, dengan ekspresinya di bagian ketiga. Kalimat lain (ajakan, tanggapan, game) ada di `SAY` di `wizlet.js`.
+- Suaranya (kecil seperti anak kecil, santai) diatur di bagian atas `scripts/suara/rekam.py`: `KECIL`, `TEMPO`, `JEDA`.
 - Setelah mengubah kalimat, jalankan `scripts/suara/rekam.py` (cara memasangnya ada di bagian atas berkas itu). Yang direkam cuma yang berubah. Pemeriksa data gagal kalau ada kalimat yang belum direkam.
 
 ## Sinkron dari Notion

@@ -161,8 +161,8 @@
   const yearPts = (y, gss) => { const MAX = new Date().getFullYear(); const sc = Math.max(8, (MAX + 4 - y) / 8); const e = Math.abs(y - gss); return e === 0 ? 1000 : Math.round(1000 * Math.exp(-e / sc)); };
 
   const step = (n, title, body) => `<li class="gis"><span class="gisn">${n}</span><div><b>${esc(title)}</b><p>${body}</p></div></li>`;
-  const introWrap = (g, lead, demo, steps, tip) => `<div class="gintro" ${va(`g-${g.id}`)}>
-      <div class="le-say">${TL.WZB(VO.mood(`g-${g.id}`))}<p class="gilead le-bub">${esc(lead)}</p></div>
+  const introWrap = (g, demo, steps, tip) => `<div class="gintro" ${va(`g-${g.id}`)}>
+      <div class="le-say">${TL.WZB(VO.mood(`g-${g.id}`))}<p class="gilead le-bub">${VO.html(VO.text(`g-${g.id}`))}</p></div>
       <figure class="gidemo"><p class="gk">${IC("sparkles")}${LL("Contoh", "Example")}</p>${demo}</figure>
       <ol class="gisteps">${steps}</ol>
       ${tip ? `<p class="gitip">${IC("lightbulb")}<span>${tip}</span></p>` : ""}
@@ -179,7 +179,7 @@
             <li class="gdslot">${IC("arrow-down")}<span>${LL("Taruh di sini: Mal Taman Anggrek dibuka <b>1996</b>, setelah 1990 dan sebelum 2006", "Place it here: Mal Taman Anggrek opened in <b>1996</b>, after 1990 and before 2006")}</span></li>
             <li class="gpl">${evTile(C, true)}</li>
           </ol></div>` : "";
-      return introWrap(g, LL("Susun kejadian sejarah dari yang paling lama ke yang paling baru. Kamu melihat judulnya saja, tanpa tahun.", "Put events from history in order, oldest to newest. You only see the title, not the year."), demo,
+      return introWrap(g, demo,
         step(1, LL("Baca kartu berikutnya", "Read the next card"), LL("Pikirkan: kira-kira terjadi zaman apa? Sebelum atau sesudah kartu yang sudah ada?", "Think: roughly when did it happen? Before or after the cards already on the line?")) +
         step(2, LL("Pilih celah", "Pick a gap"), LL("Tekan <i>Taruh di sini</i> di antara dua kartu. Kartu atas lebih lama, kartu bawah lebih baru.", "Tap <i>Place it here</i> between two cards. Older cards sit higher, newer ones lower.")) +
         step(3, LL("Lihat konteksnya", "See the context"), LL("Benar atau salah, kartu langsung masuk ke tempat yang tepat lengkap dengan tahun dan konteks singkatnya. Salah tiga kali, permainan selesai.", "Right or wrong, the card moves to its correct spot, with the year and a short context. Three mistakes and the game ends.")),
@@ -195,7 +195,7 @@
           <div class="gdends"><span>${lo}</span><span>${hi}</span></div>
         </div>
         <p class="gdres">${LL(`Meleset 4 tahun → <b>+${nf(p)} poin</b>. Tepat → 1.000 poin.`, `Off by 4 years → <b>+${nf(p)} points</b>. Exact → 1,000 points.`)}</p>`;
-      return introWrap(g, LL("Lima kejadian, lima tebakan tahun. Makin dekat tebakanmu, makin besar poinnya.", "Five events, five guesses. The closer your guess, the more points you get."), demo,
+      return introWrap(g, demo,
         step(1, LL("Baca judulnya", "Read the title"), LL("Cari petunjuk di judul: nama tokoh, teknologi, atau negara yang baru ada di zaman tertentu.", "Look for clues: a person, a technology or a country that only existed in a certain era.")) +
         step(2, LL("Geser atau tekan tombol", "Slide or tap"), LL("Geser penggaris tahun, lalu rapikan dengan tombol ±1, ±10, ±100.", "Drag the year slider, then fine-tune with the ±1, ±10 and ±100 buttons.")) +
         step(3, LL("Butuh bantuan? Buka petunjuk", "Need help? Open a hint"), LL("Petunjuk menampilkan potongan konteks kejadian dengan angka tahun disamarkan. Poin maksimal ronde itu jadi 70%.", "The hint shows a bit of context with the years hidden. The most you can score that round drops to 70%.")),
@@ -211,7 +211,7 @@
           <span class="gdarrow">${IC("arrow-down")}</span>
           <div class="gdbox"><p class="gk">${IC("history")}${LL("Pernah terjadi", "It happened before")}</p><div class="gdevs">${ex.map(it => evTile(it, true)).join("")}</div></div>
         </div>` : "";
-      return introWrap(g, LL("Sejarah tidak berulang persis, tapi polanya berima. Baca situasi rekaan, lalu tebak pola lama mana yang sedang terulang.", "History doesn't repeat exactly, but its patterns rhyme. Read a made-up situation, then guess which old pattern is back."), demo,
+      return introWrap(g, demo,
         step(1, LL("Baca situasinya", "Read the situation"), LL("Semua situasi di game ini karangan, bukan berita nyata. Fokus pada sebab dan akibatnya.", "Every situation in this game is made up, not real news. Focus on cause and effect.")) +
         step(2, LL("Pilih polanya", "Pick the pattern"), LL("Empat pilihan pola, misalnya gelembung spekulasi, cetak uang, atau bank run.", "Four patterns to choose from, such as a speculative bubble, printing money or a bank run.")) +
         step(3, LL("Lihat contoh nyatanya", "See the real thing"), LL("Setelah menjawab, kamu melihat kejadian sungguhan dari sejarah yang punya pola sama.", "After you answer, you see real events from history with the same pattern.")), "");
@@ -222,7 +222,7 @@
       const demo = Q ? `<blockquote class="gquote"><p>“${esc(Q.text)}”</p></blockquote>
         <div class="gopts two"><span class="gopt who ok">${face(Q.by)}<span><b>${esc(Q.by)}</b><em>${esc(Q.role || "")}</em></span></span><span class="gopt who">${face("Peter Lynch")}<span><b>Peter Lynch</b><em>${LL("Investor, Amerika", "Investor, America")}</em></span></span></div>
         <p class="gdres">${IC("book-open")}${LL("Sumber", "Source")}: ${esc(Q.src || "")}</p>` : "";
-      return introWrap(g, LL("Delapan kutipan asli dari investor, pengusaha, dan pemikir. Tebak siapa yang mengatakannya.", "Eight real quotes from investors, business owners and thinkers. Guess who said each one."), demo,
+      return introWrap(g, demo,
         step(1, LL("Baca kutipannya", "Read the quote"), LL("Perhatikan gaya dan topiknya: investasi, risiko, kerja keras, atau hidup.", "Notice the style and the topic: investing, risk, hard work or life.")) +
         step(2, LL("Pilih orangnya", "Pick the person"), LL("Pilihan biasanya orang yang mirip, misalnya sesama investor nilai.", "The options are usually similar people, such as fellow value investors.")) +
         step(3, LL("Baca sumber dan profilnya", "Read the source and profile"), LL("Setelah menjawab, kamu melihat kalimat aslinya, sumbernya, dan bisa membuka profil tokohnya.", "After you answer, you see the source and can open the person's profile.")), "");
@@ -230,7 +230,7 @@
     if (g.id === "bank") {
       const V = evT("Volcker menaikkan suku bunga");
       const demo = `${chainHtml(0.25)}${V ? `<p class="gk gexk">${LL("Contoh nyata", "Real example")}</p><button type="button" class="gpbtn" data-ggoto="${esc(V.id)}">${evTile(V, true)}</button>` : ""}`;
-      return introWrap(g, LL("Kamu ketua bank sentral selama 12 kuartal. Jaga inflasi dekat target 2,5% tanpa membuat ekonomi mati.", "You run the central bank for 12 quarters. Keep inflation near the 2.5% target without killing the economy."), demo,
+      return introWrap(g, demo,
         step(1, LL("Baca berita kuartal ini", "Read this quarter's news"), LL("Ada kejutan: harga minyak, wabah, dana asing keluar. Kejutannya mirip kejadian nyata.", "Shocks will hit: oil prices, an outbreak, foreign money leaving. They mirror real events.")) +
         step(2, LL("Pilih suku bunga", "Set the interest rate"), LL("Naikkan untuk mendinginkan harga, turunkan untuk mendorong ekonomi, atau tahan.", "Raise it to cool prices, cut it to boost the economy, or hold.")) +
         step(3, LL("Ingat jedanya", "Remember the delay"), LL("Efek suku bunga baru terasa 1–2 kuartal kemudian, seperti di dunia nyata.", "Rate changes take 1–2 quarters to be felt, just like in real life.")),

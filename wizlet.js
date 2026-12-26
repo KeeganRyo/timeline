@@ -1,9 +1,11 @@
 // Wizlet yang hidup: gambarnya satu boneka SVG yang bisa berkedip, melambai, melompat, dan mulutnya mengikuti suaranya.
-// Ia hanya bilang satu kalimat pendek. Suaranya rekaman (voice/id dan voice/en, dibuat dengan scripts/suara/rekam.py), bukan suara perangkat.
+// Ia membacakan isi balon katanya sampai habis (kartu cerita, cara main), atau cuma instruksinya (soal). Kalimat yang sedang dibaca menyala.
+// Suaranya rekaman (voice/id dan voice/en, dibuat dengan scripts/suara/rekam.py), bukan suara perangkat.
 //   Bagian yang bisa bicara diberi data-vo="main", dan data-say berisi kunci rekamannya, misalnya "ok1" atau "u0l1-0".
 //   data-vk (opsional) penanda isi: kalau berganti, Wizlet bicara lagi walau kuncinya sama.
 //   VOICE.btn(ekspresi, kelas, ukuran)  gambar Wizlet yang bisa diketuk untuk mengulang
 //   VOICE.auto(() => el, jeda)          bicara sendiri saat isinya berganti, kalau suara menyala
+//   VOICE.html(teks, fungsi)            teks balon, tiap kalimat dibungkus supaya bisa menyala bergantian
 //   VOICE.say(kunci), VOICE.stop(), VOICE.text(kunci), VOICE.pick("ok", n) = kunci varian ke-n
 (() => {
   const doc = document.documentElement, en = () => window.TL_LANG === "en", L2 = (id, e) => en() ? e : id;
@@ -27,11 +29,13 @@
     end1: ["yay", "Pelajaran selesai! Keren!", "Lesson complete! Awesome!"], end2: ["yay", "Satu langkah lagi. Hebat!", "One step further. Well done!"],
     perfect1: ["party", "Semua benar! Luar biasa!", "All correct! Amazing!"], out1: ["sad", "Nggak apa-apa. Kita coba lagi, ya.", "That's okay. Let's try again."],
     home1: ["wink", "Tebak dulu, yuk!", "Take a guess first!"],
-    ob0: ["hi", "Halo, aku Wizlet! Kita mulai dari nol, ya.", "Hi, I'm Wizlet! We'll start from zero."],
+    ob0: ["hi", "Halo, aku Wizlet! Gambaran besar ekonomi, tanpa pusing. Belum tahu apa-apa? Justru pas. Kita mulai dari nol.", "Hi, I'm Wizlet! The big picture of economics, without the headache. Know nothing yet? Perfect. We start from zero."],
     ob1: ["hmm", "Mau belajar berapa menit sehari?", "How many minutes a day?"], ob2: ["yay", "Rencanamu siap! Ayo mulai.", "Your plan is ready! Let's start."],
-    "g-susun": ["hi", "Susun dari yang paling lama, ya.", "Put them in order, oldest first."], "g-tahun": ["hi", "Tebak tahunnya. Makin dekat, makin bagus!", "Guess the year. The closer, the better!"],
-    "g-rima": ["hi", "Cari pola lama yang terulang lagi.", "Find the old pattern that's repeating."], "g-siapa": ["hi", "Tebak siapa yang bilang ini.", "Guess who said it."],
-    "g-bank": ["wink", "Kamu yang pegang suku bunga. Siap?", "You set the interest rates. Ready?"],
+    "g-susun": ["hi", "Susun kejadian sejarah dari yang paling lama ke yang paling baru. Kamu melihat judulnya saja, tanpa tahun.", "Put events from history in order, oldest to newest. You only see the title, not the year."],
+    "g-tahun": ["hi", "Lima kejadian, lima tebakan tahun. Makin dekat tebakanmu, makin besar poinnya.", "Five events, five guesses. The closer your guess, the more points you get."],
+    "g-rima": ["hi", "Sejarah tidak berulang persis, tapi polanya berima. Baca situasi rekaan, lalu tebak pola lama mana yang sedang terulang.", "History doesn't repeat exactly, but its patterns rhyme. Read a made-up situation, then guess which old pattern is back."],
+    "g-siapa": ["hi", "Delapan kutipan asli dari investor, pengusaha, dan pemikir. Tebak siapa yang mengatakannya.", "Eight real quotes from investors, business owners and thinkers. Guess who said each one."],
+    "g-bank": ["wink", "Kamu ketua bank sentral selama 12 kuartal. Jaga inflasi dekat target 2,5% tanpa membuat ekonomi mati.", "You run the central bank for 12 quarters. Keep inflation near the 2.5% target without killing the economy."],
     "p-susun": ["hmm", "Taruh di mana, ya?", "Where does it go?"], "p-tahun": ["hmm", "Tahun berapa, ya?", "What year was it?"], "p-rima": ["hmm", "Ini mirip pola yang mana?", "Which pattern does this look like?"],
     "p-siapa": ["hmm", "Siapa, ya, yang bilang ini?", "Hmm, who said this?"], "p-bank": ["hmm", "Naik, tahan, atau turun?", "Raise, hold, or cut?"], "r-bank": ["hi", "Oke, kita lihat efeknya.", "Okay, let's see what happens."],
     gend1: ["yay", "Selesai! Main lagi?", "All done! Play again?"], gend2: ["party", "Rekor baru! Keren!", "New best! Awesome!"],
@@ -40,6 +44,9 @@
   const varOf = {}; for (const k of Object.keys(SAY)) { const m = k.match(/^([a-z]+)\d$/); if (m) (varOf[m[1]] = varOf[m[1]] || []).push(k); }
   const pick = (base, n = Math.floor(Math.random() * 99)) => { const v = varOf[base]; return v ? v[Math.abs(n) % v.length] : base; };
   const text = k => SAY[k] ? SAY[k][en() ? 2 : 1] : "", moodOf = k => SAY[k] ? SAY[k][0] : "hi";
+  // teks -> kalimat-kalimatnya; perekam suara memakai potongan yang sama
+  const split = t => String(t).replace(/([.!?…]["”’)]*)\s+(?=[^a-z\s])/g, "$1\n").split("\n");
+  const html = (t, f = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;")) => split(t).map(x => `<span class="wzsay"><span>${f(x)}</span></span>`).join(" ");
 
   // ---- boneka: semua ekspresi ada di dalam satu gambar, dan styles.css menampilkan bagian yang cocok lewat data-mood
   const INK = "#3b2560", LINE = `fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"`;
@@ -78,7 +85,7 @@
     const c = window.SFX.audio(); if (!c) return Promise.resolve(null);
     const p = fetch(u).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((ok, no) => c.decodeAudioData(b, ok, no))).catch(() => null);
     p.then(b => { if (!b) buf.delete(u); });
-    buf.set(u, p); if (buf.size > 40) buf.delete(buf.keys().next().value);
+    buf.set(u, p); if (buf.size > 16) buf.delete(buf.keys().next().value);
     return p;
   };
   let run = 0, timer = 0, wait = 0, node = null, an = null, raf = 0, last = "", root = null;
@@ -88,7 +95,17 @@
     if (!live.length || seen++ % 15 === 0 || live.some(d => !d.isConnected)) live = [...document.querySelectorAll('[data-vo="main"] .wzr')].filter(e => e.closest("[data-vo]").dataset.say === root);
     return live;
   };
-  const shut = () => { live = []; seen = 0; for (const d of document.querySelectorAll(".wzr.talk")) { d.classList.remove("talk"); d.style.removeProperty("--v"); d.querySelector(".w-mo").style.transform = ""; } };
+  // kalimat mana yang sedang dibaca: rekamannya punya jeda sunyi di antara kalimat, jadi batasnya dicari dari jeda yang paling panjang
+  const marks = (b, n) => {
+    const x = b.getChannelData(0), hop = Math.round(b.sampleRate / 100), gaps = []; let from = -1;
+    for (let i = 0; i + hop <= x.length; i += hop) {
+      let loud = false; for (let j = i; j < i + hop; j += 6) if (x[j] > .006 || x[j] < -.006) { loud = true; break; }
+      if (!loud) { if (from < 0) from = i; } else { if (from > 0 && i - from > b.sampleRate * .12) gaps.push([i - from, i / b.sampleRate - .06]); from = -1; }
+    }
+    return gaps.sort((p, q) => q[0] - p[0]).slice(0, n - 1).map(g => g[1]).sort((p, q) => p - q);
+  };
+  const lines = () => { const r = [...document.querySelectorAll('[data-vo="main"]')].find(e => e.dataset.say === root); return r ? [...r.querySelectorAll(".wzsay")] : []; };
+  const shut = () => { live = []; seen = 0; for (const e of document.querySelectorAll(".wzsay.on")) e.classList.remove("on"); for (const d of document.querySelectorAll(".wzr.talk")) { d.classList.remove("talk"); d.style.removeProperty("--v"); d.querySelector(".w-mo").style.transform = ""; } };
   const mouths = (h, w) => {
     for (const d of dolls()) {
       const m = d.querySelector(".w-mo"); d.classList.add("talk");
@@ -111,6 +128,7 @@
         if (!an) { an = c.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = .25; const g = c.createGain(); g.gain.value = 1; an.connect(g); g.connect(c.destination); }
         node = c.createBufferSource(); node.buffer = b; node.connect(an); node.onended = () => { if (me === run) quiet(); };
         root = k; doc.dataset.talk = k; hist.push(k); if (hist.length > 40) hist.shift(); node.start();
+        let ln = lines(); const cut = ln.length > 1 ? marks(b, ln.length) : [], at = c.currentTime;
         const T = new Uint8Array(an.fftSize), F = new Uint8Array(an.frequencyBinCount), hz = c.sampleRate / an.fftSize; let h = 0, w = 1;
         const sum = (a, z) => { let s = 0, i = Math.round(a / hz), n = Math.round(z / hz); for (; i <= n; i++) s += F[i]; return s / (n - Math.round(a / hz) + 1); };
         const tick = () => {
@@ -120,6 +138,7 @@
           const to = Math.max(0, Math.min(1, (e - .012) * 5.2)), lo = sum(250, 900), hi = sum(1600, 3800);
           const wide = Math.max(.66, Math.min(1.12, .62 + (hi / (lo + 1)) * .62));          // bunyi terang (i, e, s) melebar, bunyi bulat (o, u) menyempit
           h += (to - h) * (to > h ? .55 : .32); w += (wide - w) * .3;
+          if (ln.length) { if (!ln[0].isConnected) ln = lines(); const t = c.currentTime - at, i = cut.filter(x => x <= t).length; ln.forEach((e, n) => e.classList.toggle("on", n === i)); }
           mouths(h, w); raf = requestAnimationFrame(tick);
         };
         tick();
@@ -153,5 +172,5 @@
   for (const i of document.querySelectorAll("img[data-wzr]")) i.outerHTML = svg(i.dataset.wzr, i.className, i.width);
   addEventListener("pagehide", stop); addEventListener("hashchange", reset);
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
-  window.VOICE = { btn, svg, auto, say, stop, reset, prep, pick, text, mood: moodOf, lines: SAY, get talking() { return doc.dataset.talk || ""; }, history: hist };
+  window.VOICE = { btn, svg, html, split, auto, say, stop, reset, prep, pick, text, mood: moodOf, lines: SAY, get talking() { return doc.dataset.talk || ""; }, history: hist };
 })();
