@@ -16,6 +16,7 @@ def nada(x, sr=16000):
 
 def suku(t, lang): return max(1, len(re.findall(r"[aiueo]" if lang == "id" else r"[aeiouy]+", t.lower())) - (len(re.findall(r"[^aeiouyl]e\b", t.lower())) if lang == "en" else 0))
 SANTAI = {"id": 6.7, "en": 4.9}      # suku kata per detik; versi yang lebih buru-buru dari ini dihindari (dipilih versi lain, bukan dipelankan)
+PUNCAK = {"id": (6, 8), "en": (7, 10)}      # seberapa jauh nada boleh naik dari nada tengah (rata-rata kalimat, dan yang tertinggi), menurut contoh yang disetujui
 
 class Telinga:
     def __init__(s, lang, folder, eja, threads=4):
@@ -43,5 +44,5 @@ class Telinga:
         if M: skor -= max(0, max(M) - min(M) - 4) * .12 + max(0, abs(np.median(M) - s.pusat) - 1) * .6
         # nada yang datar dan bacaan yang buru-buru terdengar seperti mesin
         bunyi = sum(int(b[a:z].sum()) for a, z in P) / 100; laju = suku(" ".join(kalimat), s.lang) / max(.3, bunyi); skor -= max(0, laju - SANTAI[s.lang]) * .5 + (max(0, 7 - np.mean(lebar)) * .08 if lebar else 0)
-        if s.lang == "id" and puncak: skor -= max(0, np.mean(puncak) - s.pusat - 6) * .2 + max(0, max(puncak) - s.pusat - 8) * .15      # puncak nada yang tinggi terdengar terlalu semangat
+        if puncak: a, c = PUNCAK[s.lang]; skor -= max(0, np.mean(puncak) - s.pusat - a) * .2 + max(0, max(puncak) - s.pusat - c) * .15      # puncak nada yang tinggi terdengar terlalu semangat
         return dict(skor=round(float(skor), 2), utuh=round(utuh, 3), terendah=round(min(kal), 2), dengar=teks, laju=round(laju, 1), jelas=utuh >= .93 and min(kal) >= .85 and (not M or max(M) - min(M) < 8 and abs(np.median(M) - s.pusat) < 3.5))

@@ -109,9 +109,9 @@ def main():
                     for k in antre: kel[len(M.token(GAYA + ucap[k]))].append(k)
                     tumpuk = []
                     for n, ks in sorted(kel.items()):
-                        v = 3 if ronde else VERSI
+                        v = 6 if len(M.token(ucap[ks[0]])) < 14 else 3 if ronde else VERSI      # kalimat pendek paling mudah melenceng nadanya
                         for i in range(0, len(ks), BARENG // v):
-                            g = ks[i:i + BARENG // v]; tumpuk.append((n, g, min(4, max(v, 8 // len(g)))))
+                            g = ks[i:i + BARENG // v]; tumpuk.append((n, g, max(v, min(4, 8 // len(g)))))
                     for n, g, v in tumpuk:
                         w = M.banyak([GAYA + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan.flac"), seed=zlib.crc32(f"{g[0]}{ronde}".encode()) % 99991, maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
                         baru = {}
