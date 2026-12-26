@@ -1,6 +1,6 @@
-// Efek suara dan suara Wizlet (bagian kedua berkas ini). Semua bunyi disintesis dengan Web Audio (tanpa file audio),
+// Efek suara. Semua bunyi disintesis dengan Web Audio (tanpa file audio); suara Wizlet ada di wizlet.js,
 // memakai nada dari tangga nada pentatonik supaya selalu terdengar selaras.
-// window.SFX.play(nama), SFX.on (boolean), SFX.set(on), SFX.tick(0..1) untuk slider.
+// window.SFX.play(nama), SFX.on (boolean), SFX.set(on), SFX.tick(0..1) untuk slider, SFX.audio() = AudioContext bersama.
 (() => {
   const KEY = "tl.sound";
   let on = true;
@@ -28,7 +28,8 @@
     wet.connect(rev); rev.connect(tone);
     return ctx;
   };
-  const ready = () => { if (!on) return null; const c = init(); if (c && c.state === "suspended") c.resume().catch(() => {}); return c; };
+  const audio = () => { const c = init(); if (c && c.state !== "running") c.resume().catch(() => {}); return c; };
+  const ready = () => on ? audio() : null;
 
   // satu nada: sinus + parsial lembut, serangan cepat, luruh eksponensial
   const note = (f, t, { d = .25, g = .06, type = "sine", h = [[2, .18], [3, .05]], slide = 0, rv = true } = {}) => {
@@ -132,133 +133,5 @@
     play("tick", hi > lo ? (r.value - lo) / (hi - lo) : .5);
   });
 
-  window.SFX = { play: (n, a) => play(n, a), set, get on() { return on; }, names: Object.keys(S), history: hist };
-})();
-
-// ---- Wizlet bersuara: membacakan penjelasan singkat, soal, dan cara main dengan suara bawaan perangkat (Web Speech API).
-// Gratis, tanpa berkas audio, dan mengikuti bahasa app. Tidak ada teks yang dikirim ke server Wizi.
-//   Bagian yang bisa dibaca diberi data-vo (nama bagian). Di dalamnya, data-v menandai teks yang dibaca; kalau atributnya
-//   berisi teks, teks itu yang dibaca (untuk kalimat yang di layar terpecah-pecah).
-//   VOICE.btn(ekspresi)  gambar Wizlet yang bisa diketuk untuk mengulang
-//   VOICE.auto(() => el) dibaca sendiri saat isinya berganti, kalau suara menyala
-//   VOICE.read(el), VOICE.stop(), VOICE.clean(teks)
-(() => {
-  const syn = window.speechSynthesis, U = window.SpeechSynthesisUtterance, ok = !!(syn && U), doc = document.documentElement;
-  const en = () => window.TL_LANG === "en", L2 = (id, e) => en() ? e : id;
-  // singkatan yang diucapkan sebagai kata; selain ini dieja huruf demi huruf
-  const WORDS = new Set("QRIS OPEC FOMO ASEAN NATO ORI SLIK DIRE KUR COVID BRICS UNESCO TIDAK NOT APP DEN SM BC AD CEO".split(" "));
-  const ROMAN = { I: ["satu", "one"], II: ["dua", "two"], III: ["tiga", "three"], IV: ["empat", "four"] };
-  const NUM = "\\d+(?:[.,]\\d+)*", UNIT = "(?:\\s?(?:ribu|juta|miliar|triliun|rb|jt|thousand|million|billion|trillion))?";
-  const RP = new RegExp(`Rp\\s?(${NUM})(${UNIT})`, "g"), USD = new RegExp(`(?:US)?\\$\\s?(${NUM})(${UNIT})`, "g");
-  // tulisan → ucapan: rupiah, persen, tanda hitung, rentang tahun, dan singkatan
-  const clean = str => {
-    let t = String(str || "").replace(/[\u00a0\u202f]/g, " ").replace(/\p{Extended_Pictographic}\uFE0F?/gu, "");
-    t = t.replace(/_{2,}/g, L2(" titik titik ", " blank "));
-    t = t.replace(RP, (m, n, u) => `${n}${u.replace(/\s?rb$/, " ribu").replace(/\s?jt$/, " juta")} rupiah`);
-    t = en() ? t.replace(/US\$/g, "$") : t.replace(USD, (m, n, u) => `${n}${u} dolar`);
-    if (!en()) t = t.replace(/\b\d{1,3}(?:\.\d{3})+\b/g, m => m.replace(/\./g, ""));
-    t = t.replace(/(\d)\s?%/g, `$1 ${L2("persen", "percent")}`)
-      .replace(/(\d)\s?[–-]\s?(?=\d)/g, `$1 ${L2("sampai", "to")} `)
-      .replace(/\s?[×]\s?/g, L2(" kali ", " times ")).replace(/\s?÷\s?/g, L2(" dibagi ", " divided by "))
-      .replace(/\s=\s/g, L2(" sama dengan ", " equals ")).replace(/\s\+\s/g, L2(" ditambah ", " plus "))
-      .replace(/±\s?/g, L2("kurang lebih ", "plus or minus ")).replace(/(^|\s)[−+](?=\d)/g, (m, a) => a + (m.trim() === "+" ? "plus " : "minus "))
-      .replace(/\s?→\s?/g, L2(", lalu ", ", then ")).replace(/\bvs\b\.?/gi, L2("lawan", "versus"))
-      .replace(/S&P/g, "S and P").replace(/\s?&\s?/g, L2(" dan ", " and ")).replace(/\bP\/E\b/g, "P E").replace(/(\p{L})\/(?=\p{L})/gu, `$1 ${L2("atau", "or")} `)
-      .replace(/\b(Perang Dunia|World War|jilid|tahap|bagian|part)\s(I{1,3}|IV)\b/gi, (m, a, r) => `${a} ${ROMAN[r.toUpperCase()][en() ? 1 : 0]}`);
-    if (!en()) t = t.replace(/(\d)\s?SM\b/g, "$1 sebelum Masehi").replace(/(\d)\s?M\b(?!\w)/g, "$1 Masehi");
-    t = t.replace(/\bPPh\b/g, "P P H").replace(/\b[A-Z]{2,6}\b/g, m => WORDS.has(m) ? m : m.split("").join(" "));
-    return t.replace(/["“”‘«»()[\]]/g, " ").replace(/…/g, ".").replace(/\s·\s/g, ", ").replace(/\s+([.,;:!?])/g, "$1").replace(/([.!?])\s*[.,]+/g, "$1").replace(/\s+/g, " ").trim();
-  };
-  // dipotong per kalimat: jedanya lebih alami, dan beberapa browser berhenti sendiri kalau satu ucapan terlalu panjang
-  const cut = parts => parts.flatMap(p => {
-    const out = [];
-    for (const s of clean(p).split(/(?<=[.!?;])\s+/)) {
-      if (!/[\p{L}\d]/u.test(s)) continue;
-      if (s.length <= 200) { out.push(s); continue; }
-      let b = ""; for (const w of s.split(/(?<=[,:])\s+/)) { if (b && (b + w).length > 180) { out.push(b); b = ""; } b += (b ? " " : "") + w; } if (b) out.push(b);
-    }
-    return out;
-  });
-
-  // suara: hanya yang bahasanya cocok. Teks Indonesia yang dibaca suara Inggris tidak bisa dimengerti, jadi lebih baik diam.
-  const pickVoice = () => {
-    let all = []; try { all = syn.getVoices() || []; } catch {}
-    if (!all.length) return undefined;                       // daftarnya belum siap: serahkan ke perangkat lewat kode bahasa
-    const codes = en() ? ["en"] : ["id", "in"], of = v => String(v.lang || "").toLowerCase().split(/[-_]/)[0];
-    let m = all.filter(v => codes.includes(of(v)));
-    if (m.length && navigator.onLine === false) m = m.filter(v => v.localService !== false);
-    if (!m.length) return null;
-    const score = v => (/natural|neural|premium|enhanced|online/i.test(v.name) ? 4 : 0) + (/google|samantha|\bava\b|aria|jenny|allison|damayanti|gadis/i.test(v.name) ? 2 : 0) + (/en[-_]us/i.test(v.lang) ? 1 : 0) + (v.default ? .5 : 0);
-    return m.slice().sort((a, b) => score(b) - score(a))[0];
-  };
-
-  let run = 0, timer = 0, wait = 0, dog = 0, keep = [], last = "", live = null;
-  const hist = [];
-  const quiet = () => { delete doc.dataset.talk; clearInterval(dog); keep = []; live = null; };
-  const stop = () => { run++; clearTimeout(timer); quiet(); if (ok && (syn.speaking || syn.pending)) try { syn.cancel(); } catch {} };
-  const speak = (parts, vo = "main", delay = 60, tap = false) => {
-    stop(); if (!ok) return false;
-    const v = pickVoice(), list = cut(parts), me = run;
-    if (v === null) { if (tap && window.TL && window.TL.toast) window.TL.toast(L2("Perangkat ini belum punya suara Bahasa Indonesia", "This device has no English voice yet")); return false; }
-    if (!list.length) return false;
-    timer = setTimeout(() => {
-      if (me !== run) return;
-      try { if (syn.paused) syn.resume(); } catch {}
-      doc.dataset.talk = vo; live = vo;
-      const end = () => { if (me === run) quiet(); };
-      list.forEach((t, i) => {
-        const u = new U(t); u.lang = L2("id-ID", "en-US"); if (v) { u.voice = v; u.lang = v.lang; }
-        u.rate = .97; u.pitch = 1.18; u.onerror = end; if (i === list.length - 1) u.onend = end;
-        keep.push(u); try { syn.speak(u); } catch { end(); }
-      });
-      hist.push(list.join(" ")); if (hist.length > 30) hist.shift();
-      // jaga-jaga: beberapa perangkat tidak mengabari kalau ucapannya sudah selesai
-      let idle = 0; clearInterval(dog); dog = setInterval(() => { if (me !== run) return clearInterval(dog); idle = syn.speaking || syn.pending ? 0 : idle + 1; if (idle > 2) quiet(); }, 600);
-    }, Math.max(60, delay));
-    return true;
-  };
-
-  // teks dari layar: tombol istilah ikut dibaca, ikon dan nomor pintasan tidak, dan antarkalimat diberi titik
-  const BLOCK = /^(P|LI|DIV|H\d|DT|DD|SMALL|BLOCKQUOTE|OL|UL|DL|SECTION)$/;
-  const textOf = el => {
-    if (el.dataset.v) return el.dataset.v;
-    const walk = n => n.nodeType === 3 ? n.data : n.nodeType !== 1 || n.matches("svg,kbd,.gpop,[aria-hidden=true]") ? "" : (t => BLOCK.test(n.tagName) ? ` ${t.trim()}${/[.!?:]\s*$/.test(t) || !t.trim() ? "" : "."} ` : t)([...n.childNodes].map(walk).join(""));
-    return walk(el);
-  };
-  const partsOf = r => [...r.querySelectorAll("[data-v]")].filter(e => e.closest("[data-vo]") === r).map(textOf).map(t => t.replace(/\s+/g, " ").trim()).filter(Boolean);
-  const read = (r, tap = true) => r ? speak(partsOf(r), r.dataset.vo, 60, tap) : false;
-  // dipanggil setiap kali layar digambar ulang; hanya bicara kalau isinya memang berganti
-  const auto = (f, delay = 260) => {
-    clearTimeout(wait);
-    wait = setTimeout(() => {
-      const r = f(), p = r ? partsOf(r) : [], k = p.join("|");
-      if (k === last) return;
-      last = k; if (!k || !window.SFX.on) return stop();
-      speak(p, r.dataset.vo, delay);
-    }, 0);
-  };
-  const reset = () => { clearTimeout(wait); last = ""; stop(); };
-
-  const WAVE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 8.5H3v7h3.5L11 19z" fill="currentColor"/><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18 6.4a8 8 0 0 1 0 11.2"/></svg>';
-  const label = () => L2("Dengarkan Wizlet lagi", "Hear Wizlet again");
-  const btn = (mood, cls = "", size = 84) => {
-    const img = `<img class="${cls}" src="icons/wizi-${mood}.svg" alt="" width="${size}" height="${size}">`;
-    return ok ? `<button type="button" class="wzb" data-sfx="none" data-wz aria-label="${label()}" title="${label()}">${img}<span class="wzs" aria-hidden="true">${WAVE}</span></button>` : `<span class="wzb">${img}</span>`;
-  };
-  document.addEventListener("click", ev => {
-    const b = ev.target.closest?.("[data-wz]"); if (!b) return;
-    const r = b.closest("[data-vo]"); if (!r) return;
-    // bacaan panjang (Today's Read): ketukan kedua menghentikan
-    if (r.hasAttribute("data-vlong") && live === r.dataset.vo) return stop();
-    b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop");
-    read(r);
-  });
-  if (ok) {
-    // Safari hanya mengizinkan suara setelah dipancing dari ketukan sungguhan, dan Chrome baru memuat daftar suaranya setelah diminta
-    const prime = () => { removeEventListener("click", prime, true); try { syn.getVoices(); if (window.SFX.on && !syn.speaking) { const u = new U(""); u.volume = 0; syn.speak(u); } } catch {} };
-    addEventListener("click", prime, true); try { syn.getVoices(); } catch {}
-    addEventListener("pagehide", stop); addEventListener("hashchange", reset);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
-  }
-  window.VOICE = { ok, btn, auto, read, stop, reset, clean, parts: partsOf, get talking() { return !!doc.dataset.talk; }, history: hist };
+  window.SFX = { play: (n, a) => play(n, a), set, audio, get on() { return on; }, names: Object.keys(S), history: hist };
 })();

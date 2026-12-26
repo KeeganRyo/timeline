@@ -3064,8 +3064,7 @@ html,body{background:var(--canvas)}
 .swidget .sw-rem .chip,:root[data-theme] .swidget .sw-rem .chip{background:#fff!important;color:#1e1145!important;border:0!important;box-shadow:none!important}
 
 /* Wizlet bereaksi di umpan balik soal */
-.le-fb .wz-fb{flex:none;width:52px;height:52px;margin:-6px 0 -4px -4px;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
-@media (prefers-reduced-motion:reduce){.le-fb .wz-fb{animation:none}}
+.le-fb .wz-fb{flex:none;width:64px;height:64px}
 /* tombol bagikan di layar selesai */
 .le-sharec{margin:0 auto 14px}
 .linkbtn{display:inline;padding:0;border:0;background:none;font:inherit;color:var(--acc-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
@@ -3396,8 +3395,8 @@ html,body{background:var(--canvas)}
 .sw-msg{max-width:44ch}
 
 /* ---- Today's Read: "Jelasin ke temen" */
-.dl-tell{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;margin-top:12px;padding:18px;border-radius:18px;border:1px solid var(--line2);background:var(--paper)}
-.dl-tell img{display:block;width:56px;height:56px}
+.dl-tell{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:14px;margin-top:12px;padding:18px;border-radius:18px;border:1px solid var(--line2);background:var(--paper)}
+.dl-tell .wzr{width:64px;height:64px}
 .dl-tell p{margin:0;font:650 17px/1.35 var(--serif);text-wrap:balance}
 .shdlg .phin{width:min(440px,100%);display:flex;flex-direction:column;max-height:calc(100dvh - max(6vh,24px))}
 .shdlg .phin h3{min-height:40px;margin:0 104px 14px 0;padding:0;font-size:20px;line-height:1.2}
@@ -3408,7 +3407,7 @@ html,body{background:var(--canvas)}
 .shbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .shbtns .pill{justify-content:center;gap:8px;min-height:48px;padding:0 12px;font-size:14.5px}
 .shbtns .pill:only-child{grid-column:1/-1}
-@media(max-width:560px){.dl-tell{grid-template-columns:56px minmax(0,1fr)}.dl-tell .pill{grid-column:1/-1;justify-content:center;min-height:48px}}
+@media(max-width:560px){.dl-tell{grid-template-columns:64px minmax(0,1fr)}.dl-tell .pill{grid-column:1/-1;justify-content:center;min-height:48px}}
 /* kalimat sehari-hari dari Wizlet, dan kotak kata baru */
 .le-say.le-ez{margin:0 0 14px}
 .le-say.le-ez .le-bub{font-weight:500;letter-spacing:-.005em}
@@ -3592,43 +3591,100 @@ html,body{background:var(--canvas)}
   .ghead:has(.glives) .gscore{grid-area:2/3;justify-self:end}
 }
 
-/* ==== Suara Wizlet (sound.js): Wizlet yang bisa diketuk untuk mengulang penjelasan ==== */
+/* ==== Wizlet (wizlet.js): boneka SVG yang berkedip, bergerak, dan mulutnya mengikuti suaranya. Ketuk untuk mendengar lagi ==== */
 .wzb{position:relative;flex:none;display:block;width:max-content;padding:0;border:0;border-radius:24px;background:none;color:inherit;font:inherit;line-height:0;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
 button.wzb{cursor:pointer}
-.wzb>img{display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.wzr{display:block;overflow:visible;user-select:none;pointer-events:none}
+.wzr g,.wzr path,.wzr rect,.wzr ellipse,.wzr circle{transform-box:view-box}
 /* lencana speaker kecil: tanda bahwa Wizlet bisa diketuk */
 .wzs{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--btn);color:#fff;box-shadow:0 0 0 2px var(--wzr,var(--card))}
 .wzs svg{width:15px;height:15px}
-/* sedang bicara: badannya memantul pelan dan gelombang suaranya berkedip */
-@keyframes wztalk{from{transform:none}to{transform:scale(1.05,.94)}}
+/* ekspresi: semua bagian ada di gambar, yang tampil dipilih lewat data-mood */
+.w-eh1,.w-eh2,.w-ez,.w-ev,.w-b1,.w-b2,.w-tear,.w-rest>*,.w-mo,.w-x-hmm,.w-x-wink,.w-x-wow,.w-x-love,.w-x-party,.w-x-sleepy{display:none}
+.w-al,.w-ar,.w-e1,.w-e2,.w-b1,.w-b2{transition:transform .25s ease-out}
+.w-al{transform:translate(29px,152px) rotate(58deg)}
+.w-ar{transform:translate(171px,152px) rotate(-58deg)}
+.w-e1{transform-origin:80px 127px;transform:rotate(-8deg)}
+.w-e2{transform-origin:122px 127px;transform:rotate(-8deg)}
+.wzr[data-mood=hi] .w-ar,.wzr:is([data-mood=yay],[data-mood=party],[data-mood=wow],[data-mood=love]) .w-ar{transform:translate(173px,119px) rotate(-42deg)}
+.wzr:is([data-mood=yay],[data-mood=party],[data-mood=wow],[data-mood=love]) .w-al{transform:translate(27px,119px) rotate(42deg)}
+.wzr[data-mood=hi] .w-m-w,.wzr[data-mood=wink] .w-m-s,.wzr[data-mood=love] .w-m-s,.wzr:is([data-mood=yay],[data-mood=party]) .w-m-g,.wzr:is([data-mood=sad],[data-mood=oops]) .w-m-f,.wzr:is([data-mood=wow],[data-mood=hmm],[data-mood=sleepy]) .w-m-o{display:block}
+.wzr:is([data-mood=yay],[data-mood=party]) :is(.w-eh1,.w-eh2),.wzr[data-mood=wink] .w-eh2,.wzr[data-mood=sleepy] .w-ez,.wzr[data-mood=love] .w-ev{display:block}
+.wzr:is([data-mood=yay],[data-mood=party],[data-mood=sleepy],[data-mood=love]) .w-eo,.wzr[data-mood=wink] .w-e2{display:none}
+.wzr:is([data-mood=sad],[data-mood=oops],[data-mood=wow],[data-mood=hmm]) :is(.w-b1,.w-b2){display:block}
+.wzr[data-mood=wow] .w-e1,.wzr[data-mood=wow] .w-e2{transform:translateY(3px) scale(1.12)}
+.wzr[data-mood=wow] .w-m-o{transform:translate(-20.2px,-26px) scale(1.2)}
+.wzr[data-mood=hmm] :is(.w-e1,.w-e2){transform:translate(4px,-2px) rotate(8deg) scale(.93)}
+.wzr[data-mood=hmm] .w-m-o{transform:translate(35px,45px) scale(.7)}
+.wzr[data-mood=hmm] .w-b1{transform:translateY(4px)}
+.wzr[data-mood=hmm] .w-b2{transform:translateY(-3px)}
+.wzr:is([data-mood=sad],[data-mood=oops]) .w-e1{transform:translateY(3px) rotate(6deg) scale(.9)}
+.wzr:is([data-mood=sad],[data-mood=oops]) .w-e2{transform:translateY(3px) rotate(-6deg) scale(.9)}
+.w-b1{transform-origin:79px 105px}.w-b2{transform-origin:123px 105px}
+.wzr:is([data-mood=sad],[data-mood=oops]) .w-b1{transform:translateY(3px) rotate(-20deg)}
+.wzr:is([data-mood=sad],[data-mood=oops]) .w-b2{transform:translateY(3px) rotate(20deg)}
+.wzr[data-mood=sad] .w-tear,.wzr[data-mood=hmm] .w-x-hmm,.wzr[data-mood=wink] .w-x-wink,.wzr[data-mood=wow] .w-x-wow,.wzr[data-mood=love] .w-x-love,.wzr[data-mood=party] .w-x-party,.wzr[data-mood=sleepy] .w-x-sleepy{display:block}
+/* gerak kecil yang terus ada. --bd menyamakan iramanya dengan jam, jadi tidak tersentak saat layar digambar ulang */
+@keyframes wzblink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@keyframes wzbreath{0%,100%{transform:none}50%{transform:scale(1.012,.985)}}
+@keyframes wzwave2{0%,55%,100%{transform:translate(173px,119px) rotate(-42deg)}65%,85%{transform:translate(174px,116px) rotate(-74deg)}75%,95%{transform:translate(173px,120px) rotate(-26deg)}}
+@keyframes wzdots{0%,100%{opacity:.25}40%,70%{opacity:1}}
+@keyframes wztwinkle{0%,100%{transform:none}50%{transform:scale(.72) rotate(18deg)}}
+@keyframes wzrise{0%{transform:translateY(8px);opacity:0}30%,70%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+@keyframes wzdrip{0%{transform:translateY(-6px);opacity:0}25%,60%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+.w-eo{transform-origin:101px 127px;animation:wzblink 4.6s var(--bd,0s) infinite}
+.w-all{transform-origin:100px 184px;animation:wzbreath 3.4s var(--bd,0s) ease-in-out infinite}
+.wzr[data-mood=hi] .w-ar{animation:wzwave2 3.4s var(--bd,0s) ease-in-out infinite}
+.w-x-hmm{transform:translate(-7px,-7px)}
+.w-x-hmm circle{animation:wzdots 1.8s var(--bd,0s) infinite}.w-x-hmm circle:nth-child(2){animation-delay:calc(var(--bd,0s) + .25s)}.w-x-hmm circle:nth-child(3){animation-delay:calc(var(--bd,0s) + .5s)}
+.w-x-wink{transform-origin:176px 63px;animation:wztwinkle 1.6s var(--bd,0s) ease-in-out infinite}
+.w-x-love,.w-x-sleepy{animation:wzrise 2.6s var(--bd,0s) ease-in-out infinite}
+.w-tear{animation:wzdrip 1.7s var(--bd,0s) ease-in infinite}
+/* gerak sekali saat ekspresinya muncul: lompat senang, kaget, atau lesu */
+@keyframes wzjump{0%{transform:none}18%{transform:scale(1.08,.9)}45%{transform:translateY(-22px) scale(.96,1.06)}70%{transform:scale(1.05,.94)}100%{transform:none}}
+@keyframes wzgasp{0%{transform:scale(.94,.96)}45%{transform:translateY(-8px) scale(1.05)}100%{transform:none}}
+@keyframes wzslump{0%{transform:none}25%{transform:translateX(-5px) rotate(-3deg)}50%{transform:translateX(5px) rotate(3deg)}75%{transform:translateY(3px) scale(1.04,.95)}100%{transform:none}}
+.w-in{transform-origin:100px 184px}
+.wzr:is([data-mood=yay],[data-mood=party],[data-mood=love]) .w-in{animation:wzjump .62s ease-out}
+.wzr[data-mood=party] .w-in{animation-iteration-count:3}
+.wzr[data-mood=wow] .w-in{animation:wzgasp .5s ease-out}
+.wzr:is([data-mood=sad],[data-mood=oops]) .w-in{animation:wzslump .6s ease-in-out}
+/* bicara: mulut diatur wizlet.js mengikuti volume suara (--v), badan dan topinya ikut memantul */
+.wzr.talk .w-rest{display:none}.wzr.talk .w-mo{display:block}
+.wzr.talk .w-all{animation:none;transform:translateY(calc(var(--v,0)*-3px)) scale(calc(1 + var(--v,0)*.012),calc(1 - var(--v,0)*.018))}
+.w-hat{transform-origin:101px 86px;transition:transform .08s linear}
+.wzr.talk .w-hat{transform:translateY(calc(var(--v,0)*-6px)) rotate(calc(var(--v,0)*2.5deg))}
 @keyframes wzwave{0%,100%{opacity:1}50%{opacity:.15}}
 @keyframes wzhop{0%{transform:none}35%{transform:translateY(-7px) scale(.97,1.04)}100%{transform:none}}
-.wzb.hop>img{animation:wzhop .32s ease-out}
-:root[data-talk=main] [data-vo=main] .wzb>img,:root[data-talk=fb] [data-vo=fb] .wzb>img{transform-origin:50% 100%;animation:wztalk .28s ease-in-out infinite alternate}
-:root[data-talk=main] [data-vo=main] .wzs .w1,:root[data-talk=fb] [data-vo=fb] .wzs .w1{animation:wzwave .7s infinite}
-:root[data-talk=main] [data-vo=main] .wzs .w2,:root[data-talk=fb] [data-vo=fb] .wzs .w2{animation:wzwave .7s .18s infinite}
-@media (prefers-reduced-motion:reduce){.wzb>img,.wzs *{animation:none!important}}
+.wzb.hop>.wzr{animation:wzhop .32s ease-out}
+.wzb:has(.talk) .w1{animation:wzwave .7s infinite}.wzb:has(.talk) .w2{animation:wzwave .7s .18s infinite}
+/* kalimat yang sedang diucapkan menyala */
+.wzsay{border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .2s,box-shadow .2s}
+.le-in:has(.wzr.talk) .wzsay{background:var(--saybg);box-shadow:0 0 0 3px var(--saybg)}
+:root{--saybg:#ede7ff}:root[data-theme=dark]{--saybg:#4a3f72}
+@media (prefers-reduced-motion:reduce){.wzr,.wzr *,.wzs *{animation:none!important;transition:none!important}.wzr.talk .w-all,.wzr.talk .w-hat{transform:none}.w-x-hmm circle,.w-x-love,.w-x-sleepy,.w-tear{opacity:1}}
 /* pelajaran dan kuis: Wizlet di sebelah balon */
 .le-say>.wzb{margin:0 -2px -4px -6px}
 .le-say .wz-q{margin:0}
+@media (max-width:380px){.le-say .wzs{width:22px;height:22px;right:-4px}.le-say .wzs svg{width:13px;height:13px}}
 .le-khead .wz-k{width:72px;height:72px}
 .le-khead>.wzb{margin:-6px 0 -6px -5px}
 .le-khead.sub .wz-k{width:60px;height:60px}.le-khead.sub>.wzb{margin-left:-4px}
 .le-khead.sub .wzs{width:22px;height:22px}.le-khead.sub .wzs svg{width:13px;height:13px}
 .le-fb>.wzb{--wzr:transparent;align-self:flex-start}
-.le-fb .wz-fb{margin:-6px 0 -4px -4px}
+.le-fb>.wzb{margin:-6px 0 -4px -4px}
 .le-fb .wzs{width:22px;height:22px;right:-4px}.le-fb .wzs svg{width:13px;height:13px}
 .le-end>.wzb,.gend>.wzb{margin:0 auto}
 .gend .wz-end{width:104px;margin:0 auto 8px}
 .le-end .wzs,.gend .wzs{right:4px;bottom:6px}
 .ob-in>.wzb{margin:0 0 10px -8px}.ob-in>.wzb .wz-ob{margin:0}
-.ob-in .wzs{right:4px;bottom:4px;--wzr:var(--bg)}
+.ob-in .wzs{--wzr:var(--bg)}.ob-in>.wzb .wzs{right:4px;bottom:4px}
 .hgreet .wzs{--wzr:var(--hcard,var(--card))}
 /* game: Wizlet berdiri di atas kartu soal */
 .gpr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .gpr>.gk{margin-bottom:10px}
 .gpr>.wzb{z-index:1;margin:-8px 10px -7px 0}
-.wzb .wz-g{width:56px;height:56px}
+.wzb .wz-g{width:64px;height:64px}
 .gpr .wzs,.dl-meta .wzs{width:22px;height:22px}.gpr .wzs svg,.dl-meta .wzs svg{width:13px;height:13px}
 .gintro .le-say{margin:0}
 /* Today's Read: Wizlet di ujung baris tanggal */

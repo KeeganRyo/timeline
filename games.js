@@ -82,9 +82,10 @@
       <div class="ghtx"><p>${IC(g.ic)}${esc(g.tag)}${mode ? ` · ${esc(mode)}` : ""}</p><h3>${esc(g.title)}</h3></div>
       <div class="ghx">${extra}<button type="button" class="ghelp" data-ghelp aria-label="${LL("Cara main", "How to play")} ${esc(g.title)}" title="${LL("Cara main", "How to play")}">${IC("circle-help")}</button></div></div>`;
 
-  // Wizlet berdiri di atas kartu soal: membacakan soal, hasil jawaban, dan cara mainnya. Ketuk untuk mengulang (sound.js).
-  const talk = delay => { if (window.VOICE) window.VOICE.auto(() => stage.hidden ? null : stage.querySelector("[data-vo]"), delay); };
-  const prompt = (label, mood = "hmm", speech = "") => `<div class="gpr"${speech ? ` data-v="${esc(speech)}"` : ""}><p class="gk">${label}</p>${TL.WZB(mood, "wz-g", 56)}</div>`;
+  // Wizlet berdiri di atas kartu soal dan bilang satu kalimat pendek: ajakan menjawab, lalu tanggapannya. Ketuk untuk mengulang (wizlet.js).
+  const VO = window.VOICE, talk = delay => VO.auto(() => stage.hidden ? null : stage.querySelector("[data-vo]"), delay);
+  const va = (line, vk = "") => `data-vo="main" data-say="${line}" data-vk="${esc(String(vk))}"`;
+  const prompt = (label, line, mood = VO.mood(line)) => `<div class="gpr"><p class="gk">${label}</p>${TL.WZB(mood, "wz-g", 64)}</div>`;
 
   const record = (id, score, isDaily, shareText) => {
     const prev = G.best[id]; const best = prev == null || score > prev;
@@ -102,11 +103,11 @@
     catch { toast(LL("Tidak bisa menyalin otomatis", "Couldn't copy automatically")); }
   };
   const endCard = ({ g, score, max, line, isDaily, shareText, newBest, extra = "" }) => `
-    <div class="gend" data-vo="main">
+    <div class="gend" ${va(newBest ? "gend2" : "gend1", g.id)}>
       ${TL.WZB(newBest ? "party" : "yay", "wz-end", 104)}
       <p class="gek">${IC(newBest ? "trophy" : "flag")}${newBest ? LL("Rekor baru!", "New record!") : LL("Selesai", "Done")}</p>
       <p class="gescore"><b>${nf(score)}</b>${max ? `<span>/ ${nf(max)}</span>` : ""} <em>${esc(unitOf(g, score))}</em></p>
-      <p class="geline" data-v>${line}</p>
+      <p class="geline">${line}</p>
       ${extra}
       <div class="geact">
         ${shareText ? `<button type="button" class="btn ghost" data-gshare>${IC("share-2")}${LL("Bagikan", "Share")}</button>` : ""}
@@ -137,7 +138,7 @@
   const showIntro = () => { if (!cur) return; cur.inIntro = true; stage.innerHTML = head(cur.g) + introHtml(cur.g); };
 
   stage.addEventListener("click", ev => {
-    if (ev.target.closest("[data-gback]")) { sfx("close"); showHub(); scrollTop(); if (window.VOICE) window.VOICE.reset(); return; }
+    if (ev.target.closest("[data-gback]")) { sfx("close"); showHub(); scrollTop(); VO.reset(); return; }
     if (ev.target.closest("[data-ghelp]")) { sfx("open"); showIntro(); talk(320); return; }
     if (ev.target.closest("[data-gplay]")) { if (cur) { G.intro[cur.g.id] = 1; save(); cur.inIntro = false; sfx("start"); cur.render(); scrollTop(); talk(420); } return; }
     if (ev.target.closest("[data-gshare]")) { if (cur && cur.shareText) share(cur.shareText); return; }
@@ -156,12 +157,12 @@
   // potongan konteks: kalimat pertama, angka tahun disamarkan kalau diminta (untuk petunjuk)
   const firstSentence = (txt, n = 190) => { const m = String(txt || "").match(/^.+?[.!?](\s|$)/); let x = (m ? m[0] : String(txt || "")).trim(); if (x.length > n) x = x.slice(0, n - 1).replace(/\s+\S*$/, "") + "…"; return x; };
   const maskYears = txt => String(txt).replace(/\b\d{3,4}(-an|s)?\b/g, "····");
-  const ctxLine = (it, label = LL("Konteks", "Context"), v = false) => it && it.context ? `<p class="gctx"${v ? " data-v" : ""}>${IC("lightbulb")}<span><b>${esc(label)}.</b> ${esc(firstSentence(it.context))}</span></p>` : "";
+  const ctxLine = (it, label = LL("Konteks", "Context")) => it && it.context ? `<p class="gctx">${IC("lightbulb")}<span><b>${esc(label)}.</b> ${esc(firstSentence(it.context))}</span></p>` : "";
   const yearPts = (y, gss) => { const MAX = new Date().getFullYear(); const sc = Math.max(8, (MAX + 4 - y) / 8); const e = Math.abs(y - gss); return e === 0 ? 1000 : Math.round(1000 * Math.exp(-e / sc)); };
 
-  const step = (n, title, body) => `<li class="gis"><span class="gisn">${n}</span><div><b data-v>${esc(title)}</b><p>${body}</p></div></li>`;
-  const introWrap = (g, lead, demo, steps, tip) => `<div class="gintro" data-vo="main">
-      <div class="le-say">${TL.WZB("hi")}<p class="gilead le-bub" data-v>${esc(lead)}</p></div>
+  const step = (n, title, body) => `<li class="gis"><span class="gisn">${n}</span><div><b>${esc(title)}</b><p>${body}</p></div></li>`;
+  const introWrap = (g, lead, demo, steps, tip) => `<div class="gintro" ${va(`g-${g.id}`)}>
+      <div class="le-say">${TL.WZB(VO.mood(`g-${g.id}`))}<p class="gilead le-bub">${esc(lead)}</p></div>
       <figure class="gidemo"><p class="gk">${IC("sparkles")}${LL("Contoh", "Example")}</p>${demo}</figure>
       <ol class="gisteps">${steps}</ol>
       ${tip ? `<p class="gitip">${IC("lightbulb")}<span>${tip}</span></p>` : ""}
@@ -264,10 +265,11 @@
       const card = deck[S.i];
       const placed = S.placed;
       const slot = k => `<li class="gslot"><button type="button" class="gsbtn" data-slot="${k}">${IC("plus")}<span>${LL("Taruh di sini", "Place it here")}</span></button></li>`;
-      const fb = S.last ? `<div class="gfbw"><p class="gfb ${S.last.ok ? "ok" : "bad"}" role="status">${IC(S.last.ok ? "circle-check" : "circle-x")}<span>${S.last.ok ? `${LL("Tepat!", "Correct!")} ` : `${LL(LL("Belum tepat.", "Not quite."), "Not quite.")} `}${LL(`<b>${esc(S.last.it.title)}</b> terjadi ${esc(fmtWhen(S.last.it))}.`, `<b>${esc(TLT(S.last.it.title))}</b>: ${esc(TLT(fmtWhen(S.last.it)))}.`)}</span></p>${ctxLine(S.last.it)}</div>` : "";
+      const line = !S.last ? "p-susun" : VO.pick(S.last.ok ? "ok" : "bad", S.i);
+      const fb = S.last ? `<div class="gfbw"><p class="gfb ${S.last.ok ? "ok" : "bad"}" role="status">${IC(S.last.ok ? "circle-check" : "circle-x")}<span>${esc(VO.text(line))} ${LL(`<b>${esc(S.last.it.title)}</b> terjadi ${esc(fmtWhen(S.last.it))}.`, `<b>${esc(TLT(S.last.it.title))}</b>: ${esc(TLT(fmtWhen(S.last.it)))}.`)}</span></p>${ctxLine(S.last.it)}</div>` : "";
       stage.innerHTML = head(g, `${lives(S.life)}<span class="gscore">${IC("layers")}${S.score}</span>`, isDaily ? LL("Harian", "Daily") : "") + `
-        <div class="gsus" data-vo="main">
-          ${prompt(LL("Kartu berikutnya", "Next card"), !S.last ? "hmm" : S.last.ok ? "yay" : "sad", `${S.last ? `${S.last.ok ? LL("Tepat!", "Correct!") : LL("Belum tepat.", "Not quite.")} ${LL(`${S.last.it.title} terjadi ${/^\d+$/.test(fmtWhen(S.last.it)) ? "tahun " : ""}${fmtWhen(S.last.it)}.`, `${TLT(S.last.it.title)}: ${TLT(fmtWhen(S.last.it))}.`)} ` : ""}${LL("Kartu berikutnya", "Next card")}: ${TLT(card.title)}.${S.last ? "" : ` ${LL("Taruh di atas kalau lebih lama, di bawah kalau lebih baru.", "Place it above if it is older, below if it is newer.")}`}`)}
+        <div class="gsus" ${va(line, S.i)}>
+          ${prompt(LL("Kartu berikutnya", "Next card"), line)}
           <div class="gnow">${evTile(card, false)}</div>
           ${fb}
           <p class="gk gk2">${IC("arrow-up")}${LL("Lebih lama", "Older")}</p>
@@ -316,12 +318,12 @@
     const render = () => {
       if (S.i >= rounds.length) return renderEnd();
       const it = rounds[S.i], total = S.res.reduce((a, r) => a + r.p, 0);
-      const r = S.res[S.i];
+      const r = S.res[S.i], line = S.phase === "ask" ? "p-tahun" : r.p >= 700 ? VO.pick("ok", S.i) : r.p >= 300 ? "bad1" : "bad2";
       stage.innerHTML = head(g, `<span class="gscore">${IC("target")}${nf(total)}</span>`, isDaily ? LL("Harian", "Daily") : "") + `
-        <div class="gyear" data-vo="main">
-          ${prompt(LL(`Ronde ${S.i + 1} dari ${rounds.length}`, `Round ${S.i + 1} of ${rounds.length}`), S.phase === "ask" ? "hmm" : r.p >= 700 ? "yay" : r.p >= 300 ? "wink" : "sad", S.phase === "ask" ? `${TLT(it.title)}. ${LL("Tahun berapa?", "What year?")}` : LL(`Jawabannya ${label(r.y)}. ${r.e === 0 ? "Tepat sekali!" : `Kamu meleset ${r.e} tahun.`}`, `The answer is ${label(r.y)}. ${r.e === 0 ? "Spot on!" : `You were off by ${r.e} ${r.e === 1 ? "year" : "years"}.`}`))}
+        <div class="gyear" ${va(line, S.i + S.phase)}>
+          ${prompt(LL(`Ronde ${S.i + 1} dari ${rounds.length}`, `Round ${S.i + 1} of ${rounds.length}`), line)}
           <div class="gnow big">${evTile(it, S.phase !== "ask")}</div>
-          ${S.phase === "ask" ? (S.hint ? (it.context ? `<p class="gctx hint" data-v>${IC("lightbulb")}<span><b>${LL("Petunjuk.", "Hint.")}</b> ${esc(maskYears(firstSentence(it.context, 240)))}</span></p>` : "")
+          ${S.phase === "ask" ? (S.hint ? (it.context ? `<p class="gctx hint">${IC("lightbulb")}<span><b>${LL("Petunjuk.", "Hint.")}</b> ${esc(maskYears(firstSentence(it.context, 240)))}</span></p>` : "")
             : `<button type="button" class="btn ghost ghintb" data-ghint>${IC("lightbulb")}${LL("Lihat petunjuk <em>(poin maks. 70%)</em>", "Show a hint <em>(max 70% of points)</em>")}</button>`) : ""}
           ${S.phase === "ask" ? `
           <div class="gyin">
@@ -336,7 +338,7 @@
             <p class="gyp"><span>${LL("Poin", "Points")}</span><b>+${nf(r.p)}</b></p>
           </div>
           <div class="gymeter" aria-hidden="true"><i style="width:${r.p / 10}%"></i></div>
-          ${ctxLine(it, undefined, true)}
+          ${ctxLine(it)}
           ${(a => a ? `<p class="ganchor">${IC("map-pin")}<span>${LL(`Sebagai patokan: <b>${esc(a.title)}</b> terjadi ${esc(fmtWhen(a))}.`, `For reference: <b>${esc(TLT(a.title))}</b>, ${esc(TLT(fmtWhen(a)))}.`)}</span></p>` : "")(anchorOf(it))}
           <div class="grow2"><button type="button" class="btn ghost" data-ggoto="${esc(it.id)}">${IC("book-open")}${LL("Baca kejadian", "Read the event")}</button><button type="button" class="btn dark" data-gnext>${S.i + 1 < rounds.length ? LL("Ronde berikutnya", "Next round") : LL("Lihat hasil", "See results")}${IC("arrow-right")}</button></div>`}
         </div>`;
@@ -401,14 +403,14 @@
     const S = { i: 0, pick: null, score: 0, marks: [] };
     const render = () => {
       if (S.i >= rounds.length) return renderEnd();
-      const q = rounds[S.i], right = byId(q.id), done = S.pick != null;
+      const q = rounds[S.i], right = byId(q.id), done = S.pick != null, line = !done ? "p-rima" : VO.pick(S.pick === q.id ? "ok" : "bad", S.i);
       stage.innerHTML = head(g, `<span class="gscore">${IC("circle-check")}${S.score}</span>`) + `
-        <div class="grima" data-vo="main">
-          ${prompt(LL(`Situasi ${S.i + 1} dari ${rounds.length} · karangan`, `Situation ${S.i + 1} of ${rounds.length} · made up`), !done ? "hmm" : S.pick === q.id ? "yay" : "sad")}
-          <blockquote class="gscen">${IC("newspaper")}<p${done ? "" : " data-v"}>${esc(q.text)}</p></blockquote>
-          <p class="gq"${done ? "" : " data-v"}>${LL("Pola sejarah mana yang sedang berulang?", "Which pattern from history is repeating?")}</p>
+        <div class="grima" ${va(line, S.i + String(done))}>
+          ${prompt(LL(`Situasi ${S.i + 1} dari ${rounds.length} · karangan`, `Situation ${S.i + 1} of ${rounds.length} · made up`), line)}
+          <blockquote class="gscen">${IC("newspaper")}<p>${esc(q.text)}</p></blockquote>
+          <p class="gq">${LL("Pola sejarah mana yang sedang berulang?", "Which pattern from history is repeating?")}</p>
           <div class="gopts">${q.opts.map(p => `<button type="button" class="gopt${done ? (p.id === q.id ? " ok" : p.id === S.pick ? " bad" : "") : ""}" data-gpick="${p.id}" ${done ? "disabled" : ""}>${IC(p.icon)}<span>${esc(p.title)}</span></button>`).join("")}</div>
-          ${done ? `<div class="gfb2 ${S.pick === q.id ? "ok" : "bad"}"><p data-v><b>${S.pick === q.id ? LL("Tepat.", "Correct.") : LL("Belum tepat.", "Not quite.")}</b> ${LL("Ini mirip", "This looks like")} <b>${esc(right.title)}</b>: ${esc(right.line)}</p>
+          ${done ? `<div class="gfb2 ${S.pick === q.id ? "ok" : "bad"}"><p><b>${esc(VO.text(line))}</b> ${LL("Ini mirip", "This looks like")} <b>${esc(right.title)}</b>: ${esc(right.line)}</p>
             ${(ex => ex.length ? `<p class="gk gexk">${IC("history")}${LL("Contoh nyata dari sejarah", "Real examples from history")}</p><div class="grex">${ex.map(([it, why]) => `<button type="button" class="gpbtn" data-ggoto="${esc(it.id)}">${evTile(it, true)}<span class="grexw">${esc(why)}</span></button>`).join("")}</div>` : "")(
               shuffle(right.events || [], R).map(([t, why]) => [evT(t), why]).filter(x => x[0]).slice(0, 2))}
             <div class="grow2"><button type="button" class="btn ghost" data-rima="${right.id}">${IC("repeat-2")}${LL("Lihat polanya", "See the pattern")}</button><button type="button" class="btn dark" data-gnext>${S.i + 1 < rounds.length ? LL("Berikutnya", "Next") : LL("Lihat hasil", "See results")}${IC("arrow-right")}</button></div></div>` : ""}
@@ -444,13 +446,13 @@
     const S = { i: 0, pick: null, score: 0, marks: [] };
     const render = () => {
       if (S.i >= rounds.length) return renderEnd();
-      const { q, opts } = rounds[S.i], done = S.pick != null;
+      const { q, opts } = rounds[S.i], done = S.pick != null, line = !done ? "p-siapa" : VO.pick(S.pick === q.by ? "ok" : "bad", S.i);
       stage.innerHTML = head(g, `<span class="gscore">${IC("circle-check")}${S.score}</span>`) + `
-        <div class="gsiapa" data-vo="main">
-          ${prompt(LL(`Kutipan ${S.i + 1} dari ${rounds.length}`, `Quote ${S.i + 1} of ${rounds.length}`), !done ? "hmm" : S.pick === q.by ? "yay" : "sad", !done ? `${q.text}${/[.!?]$/.test(q.text) ? "" : "."} ${LL("Siapa yang mengatakannya?", "Who said it?")}` : `${S.pick === q.by ? LL("Benar.", "Correct.") : LL("Belum tepat.", "Not quite.")} ${LL("Ini kata", "Said by")} ${q.by}${q.role ? `, ${q.role}` : ""}.`)}
+        <div class="gsiapa" ${va(line, S.i + String(done))}>
+          ${prompt(LL(`Kutipan ${S.i + 1} dari ${rounds.length}`, `Quote ${S.i + 1} of ${rounds.length}`), line)}
           <blockquote class="gquote"><p>“${esc(q.text)}”</p>${done && q.orig ? `<p class="gorig"${LL("", ' lang="id"')}>“${esc(q.orig)}”</p>` : ""}</blockquote>
           <div class="gopts two">${opts.map(o => `<button type="button" class="gopt who${done ? (o.by === q.by ? " ok" : o.by === S.pick ? " bad" : "") : ""}" data-gwho="${esc(o.by)}" ${done ? "disabled" : ""}>${face(o.by)}<span><b>${esc(o.by)}</b><em>${esc(o.role || "")}</em></span></button>`).join("")}</div>
-          ${done ? `<div class="gfb2 ${S.pick === q.by ? "ok" : "bad"}"><p><b>${S.pick === q.by ? LL("Benar.", "Correct.") : LL("Belum tepat.", "Not quite.")}</b> ${LL("Ini kata", "Said by")} ${esc(q.by)}${q.role ? `, ${esc(q.role)}` : ""}.${q.src ? ` <span class="gsrc">${LL("Sumber", "Source")}: ${esc(q.src)}</span>` : ""}</p>
+          ${done ? `<div class="gfb2 ${S.pick === q.by ? "ok" : "bad"}"><p><b>${esc(VO.text(line))}</b> ${LL("Ini kata", "Said by")} ${esc(q.by)}${q.role ? `, ${esc(q.role)}` : ""}.${q.src ? ` <span class="gsrc">${LL("Sumber", "Source")}: ${esc(q.src)}</span>` : ""}</p>
             ${(p => p && p.person.context ? `<p class="gctx">${face(q.by)}<span>${esc(firstSentence(p.person.context, 220))}</span></p>` : "")(TL.items.find(x => x.kind === "born" && x.person && x.person.name === q.by))}
             <div class="grow2">${(p => p ? `<button type="button" class="btn ghost" data-ggoto="${esc(p.id)}">${IC("user")}${LL("Lihat tokohnya", "See the person")}</button>` : "")(TL.items.find(x => x.kind === "born" && x.person && x.person.name === q.by))}<button type="button" class="btn dark" data-gnext>${S.i + 1 < rounds.length ? LL("Berikutnya", "Next") : LL("Lihat hasil", "See results")}${IC("arrow-right")}</button></div></div>` : ""}
         </div>`;
@@ -551,14 +553,14 @@
     const choices = [[-0.5, "−" + f2(0.5)], [-0.25, "−" + f2(0.25)], [0, LL("Tahan", "Hold")], [0.25, "+" + f2(0.25)], [0.5, "+" + f2(0.5)]];
     const render = () => {
       if (S.q >= QUARTERS) return renderEnd();
-      const nt = S.note;
-      const news = S.q === 0 ? `<div class="gnews start">${IC("landmark")}<div><b data-v>${LL("Hari pertamamu", "Your first day")}: ${esc(st.name)}</b><p data-v>${esc(st.d)} ${LL("Setiap kuartal kamu memilih suku bunga. Efeknya datang terlambat, jadi pikirkan ke depan.", "Every quarter you set the interest rate. It works with a delay, so think ahead.")}</p></div></div>`
-        : `<div class="gnews${nt.sh ? " shock" : ""}">${IC(nt.sh ? "newspaper" : "circle-check")}<div><b data-v>${nt.sh ? esc(nt.sh.h) : LL("Kuartal tanpa kejutan besar", "A quarter with no big shocks")}</b><p data-v>${nt.sh ? esc(nt.sh.d) + " " : ""}${esc(nt.why)}</p>
+      const nt = S.note, line = S.q === 0 || nt.sh ? "p-bank" : "r-bank";
+      const news = S.q === 0 ? `<div class="gnews start">${IC("landmark")}<div><b>${LL("Hari pertamamu", "Your first day")}: ${esc(st.name)}</b><p>${esc(st.d)} ${LL("Setiap kuartal kamu memilih suku bunga. Efeknya datang terlambat, jadi pikirkan ke depan.", "Every quarter you set the interest rate. It works with a delay, so think ahead.")}</p></div></div>`
+        : `<div class="gnews${nt.sh ? " shock" : ""}">${IC(nt.sh ? "newspaper" : "circle-check")}<div><b>${nt.sh ? esc(nt.sh.h) : LL("Kuartal tanpa kejutan besar", "A quarter with no big shocks")}</b><p>${nt.sh ? esc(nt.sh.d) + " " : ""}${esc(nt.why)}</p>
           ${(x => x ? `<p class="gk gexk">${LL("Mirip kejadian nyata", "Like a real event")}</p><button type="button" class="gpbtn" data-ggoto="${esc(x.id)}">${evTile(x, true)}</button>` : "")(nt.sh && nt.sh.ex && evT(nt.sh.ex))}</div></div>
           <details class="gwhy"><summary>${IC("route")}${LL("Apa efek keputusanmu tadi?", "What did your last decision do?")}</summary>${chainHtml(nt.d)}</details>`;
       stage.innerHTML = head(g, `<span class="gscore">${IC("gauge")}${score()}</span>`) + `
-        <div class="gbank" data-vo="main">
-          ${prompt(LL(`Kuartal ${S.q + 1} dari ${QUARTERS} · angka simulasi`, `Quarter ${S.q + 1} of ${QUARTERS} · simulated numbers`), nt && nt.sh ? "hmm" : "wink")}
+        <div class="gbank" ${va(line, line === "p-bank" ? S.q : "")}>
+          ${prompt(LL(`Kuartal ${S.q + 1} dari ${QUARTERS} · angka simulasi`, `Quarter ${S.q + 1} of ${QUARTERS} · simulated numbers`), line, S.q === 0 ? "wink" : nt.sh ? "wow" : "hi")}
           ${news}
           ${stats()}
           ${chart()}

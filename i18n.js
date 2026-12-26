@@ -54,7 +54,7 @@
   const D = {
     // bar atas dan navigasi
     "Wizi, ke beranda": "Wizi, go to home", "Menu utama": "Main menu", "Cari di Timeline": "Search the Timeline", "Cari": "Search",
-    "Matikan suara": "Turn sound off", "Nyalakan suara": "Turn sound on", "Dengarkan Wizlet": "Hear Wizlet", "Suara aktif": "Sound on", "Suara mati": "Sound off",
+    "Matikan suara": "Turn sound off", "Nyalakan suara": "Turn sound on", "Dengarkan Wizlet": "Hear Wizlet", "Dengarkan Wizlet lagi": "Hear Wizlet again", "Suara aktif": "Sound on", "Suara mati": "Sound off",
 
     "Ganti ke mode gelap": "Switch to dark mode", "Ganti ke mode terang": "Switch to light mode", "Mode gelap": "Dark mode", "Mode terang": "Light mode",
     "Berita terbaru, dibedah pelan.": "The latest news, unpacked slowly.", "Peta investasi, mazhab, dan sistem ekonomi.": "A map of investments, schools of thought and economic systems.",
@@ -145,7 +145,7 @@
     "Ketuk kejadian di bawah": "Tap the events below", "Ketuk langkah di bawah": "Tap the steps below", "Susun sebab-akibatnya": "Put cause and effect in order",
     "Gambarannya": "The picture", "Ingat lagi": "Remember", "Contoh": "Example",
     "Periksa": "Check", "Mengerti": "Got it", "Kurang tepat": "Not quite", "Jawaban yang benar:": "Correct answer:",
-    "Bagus!": "Great!", "Tepat!": "Correct!", "Mantap!": "Nice!", "Ez Wizi!": "Ez Wizi!", "Wiz-tastic!": "Wiz-tastic!", "Spell sukses!": "Spell success!",
+    "Bagus!": "Great!", "Tepat!": "Correct!", "Mantap!": "Nice!", "Easy Wizi!": "Easy Wizi!", "Wiz-tastic!": "Wiz-tastic!", "Spell sukses!": "Spell success!",
     "Ada pasangan yang sempat tertukar. Perhatikan nomornya: angka yang sama berarti satu pasangan.": "Some pairs got mixed up. Look at the numbers: the same number means one pair.",
     "Out of hearts": "Out of hearts", "Every wizard starts as a beginner.": "Every wizard starts as a beginner.",
     "Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.": "That's okay, mistakes are part of learning. The questions you missed are saved for practice later.",

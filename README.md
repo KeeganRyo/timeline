@@ -47,6 +47,13 @@ Semua data ada di `data.js`; format lengkapnya dijelaskan di bagian atas file it
 
 Daftar tokoh dan kejadian yang belum punya foto, lengkap dengan nama file yang diharapkan, bisa diunduh sebagai CSV dari bagian **Saved**. Urutan prioritas foto: foto di perangkat, `photo:` di `data.js`, file di `images/own`, lalu Wikimedia. Kalau mengunggah dari komputer sendiri, jalankan `node scripts/build_own_images.mjs` sebelum commit.
 
+## Suara Wizlet
+
+Wizlet (`wizlet.js`) bilang satu kalimat pendek di setiap layar, dan mulutnya mengikuti suaranya. Suaranya rekaman di `voice/id` dan `voice/en`, dibuat dengan AI (Supertonic 3, gratis dan tanpa internet).
+
+- Kalimat untuk kartu pelajaran ditandai `‹ ›` di `mudah.js`, dengan ekspresinya di bagian ketiga. Kalimat lain (ajakan, tanggapan, game) ada di `SAY` di `wizlet.js`.
+- Setelah mengubah kalimat, jalankan `scripts/suara/rekam.py` (cara memasangnya ada di bagian atas berkas itu). Yang direkam cuma yang berubah. Pemeriksa data gagal kalau ada kalimat yang belum direkam.
+
 ## Sinkron dari Notion
 
 Kejadian baru di database Notion *Random Timeline* otomatis masuk ke webapp tiap jam lewat GitHub Actions (`.github/workflows/sync-notion.yml`).

@@ -241,66 +241,76 @@ if (process.env.QA_ONLY !== "lessons") for (const h of ["", "#belajar", "#linima
   await ctx.close();
 }
 
-// ---- suara Wizlet (sound.js), dengan mesin suara tiruan yang mencatat setiap ucapan: kartu, soal, hasil jawaban, dan cara main dibacakan;
-// ketukan pada Wizlet mengulang; suara dimatikan = diam sampai Wizlet diketuk; keluar dari pelajaran = berhenti
+// ---- suara Wizlet (wizlet.js), dengan rekaman sungguhan: satu kalimat pendek per layar, mulutnya bergerak mengikuti suara, wajahnya sesuai situasi,
+// ketukan mengulang, suara dimatikan = diam sampai Wizlet diketuk, dan keluar dari pelajaran = berhenti
 async function voice(lang) {
   const at = `suara Wizlet (${lang})`, fail = msg => { if (!problems.has(msg)) problems.set(msg, at); };
-  const open = async ({ sound = true, voices = ["id-ID", "en-US"] } = {}) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "id-ID", timezoneId: "Asia/Jakarta" });
+  const open = async ({ sound = true, ob = "done" } = {}) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "id-ID", timezoneId: "Asia/Jakarta" }), clips = [];
     await ctx.route(/tile\.openstreetmap|cartocdn|youtube|wikimedia|zgo|goatcounter/, r => r.abort());
-    await ctx.addInitScript(([langs, on]) => {
-      try { localStorage.setItem("tl.ob", JSON.stringify("done")); localStorage.setItem("tl.sound", JSON.stringify(on)); } catch {}
-      const said = window.__said = []; let queue = [];
-      const synth = { speaking: false, pending: false, paused: false, getVoices: () => langs.map(l => ({ name: l, lang: l, localService: true })), addEventListener() {}, resume() {},
-        speak(u) { if (!u.text) return; said.push({ lang: u.lang, text: u.text }); queue.push(u); synth.speaking = true; }, cancel() { queue = []; synth.speaking = false; } };
-      window.__busy = () => synth.speaking;
-      Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
-      Object.defineProperty(window, "SpeechSynthesisUtterance", { value: class { constructor(t) { this.text = t; } }, configurable: true });
-    }, [voices, sound]);
+    await ctx.addInitScript(([on, o]) => { try { if (o) localStorage.setItem("tl.ob", JSON.stringify(o)); localStorage.setItem("tl.sound", JSON.stringify(on)); } catch {} }, [sound, ob]);
     const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", e => fail(`error JS: ${e.message}`));
+    p.on("response", r => { const m = r.url().match(/\/voice\/(\w+)\/([\w-]+)\.mp3/); if (!m) return; clips.push(m[2]); if (m[1] !== lang) fail(`memutar suara bahasa "${m[1]}"`); if (!r.ok()) fail(`rekaman ${m[2]} gagal dimuat (${r.status()})`); });
     const go = async h => { await p.goto("about:blank"); await p.goto(`${BASE}${BASE.includes("?") ? "&" : "?"}lang=${lang}#${h}`); await p.waitForTimeout(600); };
-    // semua yang diucapkan sejak pemanggilan terakhir
-    const heard = async (wait = 900, until = false) => { await p.waitForTimeout(wait); for (let i = 0; until && i < 40 && !await p.evaluate(() => window.__said.length); i++) await p.waitForTimeout(100); return p.evaluate(() => { const a = window.__said.splice(0); return { text: a.map(x => x.text).join(" "), langs: [...new Set(a.map(x => x.lang.slice(0, 2)))].join() }; }); };
-    const has = async (what, sel, wait) => { // yang tampil di layar harus ikut terucap
-      const h = await heard(wait, true), want = await p.evaluate(q => { const e = document.querySelector(q); return e ? window.VOICE.clean(e.dataset.v || e.textContent).split(/\s+/).slice(0, 3).join(" ") : null; }, sel);
-      if (want === null) fail(`${what}: ${sel} tidak ada`); else if (!h.text.includes(want)) fail(`${what} tidak dibacakan ("${want}", terdengar "${h.text.slice(0, 60)}")`);
-      if (h.text && h.langs !== lang) fail(`${what} dibacakan dengan bahasa "${h.langs}"`);
-      return h.text;
+    // tunggu Wizlet mulai bicara; hasilnya kunci rekaman yang diputar
+    const heard = async (ms = 5000) => { const t = Date.now(); let a = []; while (Date.now() - t < ms && !(a = await p.evaluate(() => window.VOICE.history.splice(0))).length) await p.waitForTimeout(60); return a; };
+    const says = async (what, re) => { const a = await heard(); if (!a.length) fail(`${what}: Wizlet diam`); else if (a.length > 1) fail(`${what}: bicara ${a.length} kali`); else if (!re.test(a[0])) fail(`${what}: mengucapkan "${a[0]}"`); return a[0] || ""; };
+    // selama bicara: mulutnya membuka lebar, lalu menutup sampai kurang dari 60% bukaan itu; sesudahnya: diam dan wajahnya kembali
+    const mouth = async (what, sel) => {
+      const r = await p.evaluate(async q => { const v = [], t = performance.now(); let lit = false;
+        while (window.VOICE.talking && performance.now() - t < 12000) { const m = document.querySelector(`${q} .wzr.talk .w-mo`), x = m && m.style.transform.match(/scale\([\d.]+,\s*([\d.]+)\)/); if (x) v.push(+x[1]); const s = document.querySelector(`${q} .wzsay`); if (s && getComputedStyle(s).boxShadow !== "none") lit = true; await new Promise(r => setTimeout(r, 40)); }
+        return { n: v.length, lo: Math.min(...v), hi: Math.max(...v), lit, mark: !!document.querySelector(`${q} .wzsay`), left: !!document.querySelector(".wzr.talk"), on: window.VOICE.talking }; }, sel);
+      if (r.n < 5) fail(`${what}: mulut Wizlet tidak bergerak`); else if (r.hi < .7 || r.lo > r.hi * .6) fail(`${what}: mulut Wizlet hampir tidak bergerak (${r.lo} sampai ${r.hi})`);
+      if (r.mark && !r.lit) fail(`${what}: kalimat yang diucapkan tidak menyala`); if (r.left || r.on) fail(`${what}: mulutnya tidak berhenti setelah selesai bicara`);
     };
-    return { p, go, heard, has, close: () => ctx.close() };
+    const face = sel => p.evaluate(q => document.querySelector(q)?.dataset.mood, sel);
+    return { p, go, heard, says, mouth, face, clips, close: () => ctx.close() };
   };
-  const quiet = async (a, what) => { const h = await a.heard(); if (h.text) fail(`${what}: seharusnya diam, terdengar "${h.text.slice(0, 60)}"`); };
+  const quiet = async (a, what) => { const h = await a.heard(1100); if (h.length) fail(`${what}: seharusnya diam, terdengar "${h[0]}"`); };
   await Promise.all([
-    async () => { // pelajaran: pembuka, kartu, soal, hasil jawaban, ulangi, berhenti
+    async () => { // pelajaran: pembuka, kartu, rincian, soal, tanggapan benar dan salah, ulangi, berhenti
       const a = await open(), { p } = a; await a.go("belajar");
-      await p.evaluate(() => window.__learn.start("lesson", "u0l1")); await a.has("pembuka pelajaran", ".le-in [data-v]");
-      await p.click(".le-go"); await a.has("kartu pelajaran", ".le-in .le-bub[data-v]");
-      const first = await p.evaluate(() => document.querySelector(".le-in .le-bub").textContent); await p.click(".le-in [data-wz]"); const again = await a.has("ketukan pada Wizlet", ".le-in .le-bub[data-v]", 300);
-      if (!first || !again) fail("ketukan pada Wizlet tidak mengulang kartu");
-      for (let i = 0; i < 4 && !await p.$("[data-opt]"); i++) { await p.click(".le-go"); await p.waitForTimeout(300); }
-      await a.has("soal", ".le-in .le-bub[data-v]"); await p.click('[data-opt="0"]'); await p.click(".le-go"); await a.has("hasil jawaban", ".le-fb [data-v]");
-      await p.click(".le-fb [data-wz]"); await a.has("ulangan hasil jawaban", ".le-fb [data-v]", 300);
-      await p.click("[data-le=close]").catch(() => fail("tombol tutup pelajaran tidak ada")); await p.waitForTimeout(400);
-      if (!await p.$(".le-in") && await p.evaluate(() => window.__busy())) fail("Wizlet tetap bicara setelah pelajaran ditutup"); await a.close();
+      await p.evaluate(() => window.__learn.start("lesson", "u0l1")); await p.click(".le-top"); await a.says("pembuka pelajaran", /^start\d$/); await p.click(".le-in [data-wz]"); await a.says("ketukan di pembuka", /^start\d$/);
+      await p.click(".le-go"); await a.says("kartu pelajaran", /^u0l1-0$/); await a.mouth("kartu pelajaran", ".le-in");
+      if (!/^(hi|hmm|wow|yay|wink|oops)$/.test(await a.face(".le-in .wzr"))) fail("kartu pelajaran: ekspresi Wizlet tidak dikenal");
+      await p.click(".le-in [data-wz]"); await a.says("ketukan pada Wizlet", /^u0l1-0$/);
+      await p.click(".le-go"); await quiet(a, "halaman rincian"); await p.click(".le-in [data-wz]"); await a.says("ketukan di halaman rincian", /^u0l1-0$/);
+      for (const good of [true, false]) {
+        for (let i = 0; i < 6 && !await p.$("[data-opt]"); i++) { await p.click(".le-go"); await p.waitForTimeout(150); }
+        // kartu yang dilewati cepat boleh sempat bicara; yang harus terdengar terakhir adalah ajakan menjawab
+        const q = []; for (let i = 0; i < 4 && !/^(pick|tf|blank|when)\d$/.test(q[q.length - 1] || ""); i++) q.push(...await a.heard(3000)); if (!/^(pick|tf|blank|when)\d$/.test(q[q.length - 1] || "")) fail(`soal: mengucapkan "${q.join()}"`);
+        const i = await p.evaluate(g => { const S = window.__learn.S; return S.queue[S.i].opts.findIndex(o => !!o.ok === g); }, good);
+        await p.click(`[data-opt="${i}"]`); await quiet(a, "memilih jawaban"); await p.click(".le-go");
+        const k = await a.says(good ? "jawaban benar" : "jawaban salah", good ? /^ok\d$/ : /^(bad|again)\d$/), m = await a.face(".le-fb .wzr");
+        if (good ? !/^(yay|love|wink)$/.test(m) : !/^(oops|sad)$/.test(m)) fail(`ekspresi setelah jawaban ${good ? "benar" : "salah"}: "${m}"`);
+        if (!await p.evaluate(x => document.querySelector(".le-fb b").textContent === window.VOICE.text(x), k)) fail("judul tanggapan berbeda dengan yang diucapkan");
+        await p.click(".le-fb [data-wz]"); await a.says("ulangan tanggapan", new RegExp(`^${k}$`)); await p.click(".le-go");
+      }
+      await a.heard(900); await p.click(".le-in [data-wz]"); await a.heard(); await p.click("[data-le=close]"); await p.waitForTimeout(200);
+      if (await p.evaluate(() => window.VOICE.talking)) fail("Wizlet tetap bicara setelah pelajaran ditutup"); await a.close();
     },
-    async () => { // game dan Quiz
+    async () => { // game
       const a = await open(), { p } = a;
       for (const [g, act] of [["susun", "[data-slot]"], ["tahun", "[data-gsubmit]"], ["rima", "[data-gpick]"], ["siapa", "[data-gwho]"], ["bank", "[data-gd]"]]) {
-        await a.go("main"); await p.click(`[data-game="${g}"]`); await a.has(`cara main ${g}`, ".gilead"); await p.click("[data-gplay]"); await a.has(`soal ${g}`, "#gstage [data-vo] [data-v]");
-        await p.click(act); const after = await a.heard(900, true); if (!after.text) fail(`hasil di game ${g} tidak dibacakan`);
-        await p.click("#gstage [data-wz]"); if (!(await a.heard(300, true)).text) fail(`ketukan pada Wizlet di game ${g} tidak membaca apa pun`);
+        await a.go("main"); await p.click(`[data-game="${g}"]`); await a.says(`cara main ${g}`, new RegExp(`^g-${g}$`)); await p.click("[data-gplay]"); await a.says(`soal ${g}`, new RegExp(`^p-${g}$`)); await a.mouth(`soal ${g}`, "#gstage");
+        await p.click(act); await a.says(`hasil di game ${g}`, g === "bank" ? /^[pr]-bank$/ : /^(ok|bad)\d$/); await p.click("#gstage [data-wz]"); await a.says(`ketukan di game ${g}`, g === "bank" ? /^[pr]-bank$/ : /^(ok|bad)\d$/);
       }
-      await a.go("kuis"); await quiet(a, "Quiz baru dibuka"); await p.click("#qcard [data-wz]"); await a.has("soal Quiz", "#qcard .qtext", 300); await p.click(".qopt"); await a.has("hasil Quiz", "#qcard .qexp"); await a.close();
+      await a.close();
     },
-    async () => { // Home dan Today's Read: diam sampai diketuk
-      const a = await open(), { p } = a; await a.go("beranda"); await quiet(a, "Home baru dibuka"); await p.click(".hgreet [data-wz]"); await a.has("sapaan Home", ".hq", 300);
-      await a.go("harian"); await quiet(a, "Today's Read baru dibuka"); await p.click(".dl-meta [data-wz]"); await a.has("Today's Read", "#dl-t", 300); await a.close();
+    async () => { // Quiz, Home, dan Today's Read: diam sampai diketuk, dan rekamannya tidak dimuat sebelum perlu
+      const a = await open(), { p } = a; await a.go("beranda"); await quiet(a, "Home baru dibuka"); if (a.clips.length) fail(`Home memuat rekaman sebelum diketuk: ${a.clips.join()}`);
+      await p.click(".hgreet [data-wz]"); await a.says("sapaan Home", /^home1$/); await a.mouth("sapaan Home", ".hgreet"); await p.click(".hopt"); await a.says("tebakan di Home", /^(ok\d|bad1)$/);
+      await a.go("kuis"); await quiet(a, "Quiz baru dibuka"); await p.click("#qcard [data-wz]"); await a.says("soal Quiz", /^pick\d$/); await p.click(".qopt"); await a.says("hasil Quiz", /^(ok|bad)\d$/); await p.click("#qnext"); await a.says("soal Quiz berikutnya", /^pick\d$/);
+      await a.go("harian"); await quiet(a, "Today's Read baru dibuka"); await p.click(".dl-meta [data-wz]"); await a.says("Today's Read", /^daily1$/); await a.close();
     },
-    async () => { // suara dimatikan: tidak bicara sendiri, tapi ketukan tetap dibaca. Tanpa suara bahasa ini di perangkat: diam dan memberi tahu
-      const a = await open({ sound: false }); await a.go("belajar"); await a.p.evaluate(() => window.__learn.start("lesson", "u0l1")); await quiet(a, "suara dimatikan");
-      await a.p.click(".le-in [data-wz]"); await a.has("ketukan saat suara mati", ".le-in [data-v]", 300); await a.close();
-      const b = await open({ voices: ["fr-FR"] }); await b.go("belajar"); await b.p.evaluate(() => window.__learn.start("lesson", "u0l1")); await quiet(b, "perangkat tanpa suara bahasa ini");
-      await b.p.click(".le-in [data-wz]"); await quiet(b, "ketukan tanpa suara bahasa ini"); if (!await b.p.evaluate(() => /(belum punya suara|has no English voice)/.test(document.body.innerText))) fail("tidak ada pemberitahuan saat perangkat tidak punya suaranya"); await b.close();
+    async () => { // sambutan: bahasa yang sama langsung disapa, lalu satu kalimat per langkah
+      const a = await open({ ob: "" }), { p } = a; await p.goto(`${BASE}${BASE.includes("?") ? "&" : "?"}lang=${lang}`); await p.waitForSelector(".obdlg"); await p.waitForTimeout(300);
+      if (await p.$("[data-oblang]")) await p.click(`[data-oblang="${lang}"]`); else await p.click(".obdlg [data-wz]"); await a.says("sambutan", /^ob0$/);
+      await p.click('[data-ob="next"]'); await a.says("sambutan: menit", /^ob1$/); await p.click("[data-obm]"); await a.says("sambutan: rencana", /^ob2$/); await a.close();
+    },
+    async () => { // suara dimatikan: tidak bicara sendiri dan tidak memuat rekaman, tapi ketukan tetap berbunyi
+      const a = await open({ sound: false }), { p } = a; await a.go("belajar"); await p.click("body", { position: { x: 5, y: 300 } }); await p.evaluate(() => window.__learn.start("lesson", "u0l1")); await quiet(a, "suara dimatikan"); if (a.clips.length) fail("rekaman dimuat padahal suara dimatikan");
+      await p.click(".le-in [data-wz]"); await a.says("ketukan saat suara mati", /^start\d$/); await a.close();
     },
   ].map(f => f().catch(e => fail(`tes berhenti: ${e.message.split("\n").filter(l => /waiting for|Timeout|intercepts/.test(l)).slice(0, 3).join(" ").trim() || e.message.slice(0, 120)}`))));
 }

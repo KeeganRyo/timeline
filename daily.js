@@ -415,39 +415,40 @@ window.DAILY = [
     s.onload = () => ok(window.DAILY_SHARE); s.onerror = () => { shareP = null; s.remove(); no(new Error("share.js")); };
     document.head.appendChild(s);
   });
+  const talk = () => window.VOICE.auto(() => root.querySelector(".dl-card"), 320);
   const render = () => {
     if (open) loadShare().catch(() => {});
     const d = D[cur], dn = done();
     const chips = d.ideas.map(n => IDL.find(x => x.n === n)).filter(Boolean)
       .map(x => `<a class="idechip dl-idea ia${x.n}" href="#belajar" data-didea="${x.id}">${IC(x.icon)}Idea ${x.n} · ${esc(x.title)}</a>`).join("");
     root.querySelector("#dlbody").innerHTML = `
-      <article class="dl-card${open ? " open" : ""}${d.photo ? " has-ph" : ""}" aria-labelledby="dl-t" data-vo="main" data-vlong>
+      <article class="dl-card${open ? " open" : ""}${d.photo ? " has-ph" : ""}" aria-labelledby="dl-t" data-vo="main" data-say="${dn[d.id] ? "daily2" : "daily1"}" data-vk="${esc(d.id)}">
         ${d.photo ? `<figure class="dl-ph"><img src="${esc(d.photo.src)}" alt="${esc(d.photo.alt)}" loading="lazy"><figcaption>${LL("Foto", "Photo")}: <a href="${esc(d.photo.page)}" target="_blank" rel="noopener noreferrer">${esc(d.photo.artist)}</a>, ${esc(d.photo.license)}, Wikimedia Commons, ${LL("dipotong", "cropped")}</figcaption></figure>` : ""}
         <div class="dl-body">
-        <p class="dl-meta"><span>${IC("newspaper")}${esc(fmt(d.date))}</span><span>${IC("clock")}${d.min} ${LL("menit", "min")}</span>${dn[d.id] ? `<span class="dl-read">${IC("circle-check")}${LL("Sudah dibaca", "Already read")}</span>` : ""}${TL.WZB("hi", "wz-g", 56)}</p>
-        <h3 id="dl-t" data-v>${esc(d.title)}</h3>
-        <p class="dl-lead" data-v>${esc(d.lead)}</p>
+        <p class="dl-meta"><span>${IC("newspaper")}${esc(fmt(d.date))}</span><span>${IC("clock")}${d.min} ${LL("menit", "min")}</span>${dn[d.id] ? `<span class="dl-read">${IC("circle-check")}${LL("Sudah dibaca", "Already read")}</span>` : ""}${TL.WZB(dn[d.id] ? "love" : "hi", "wz-g", 64)}</p>
+        <h3 id="dl-t">${esc(d.title)}</h3>
+        <p class="dl-lead">${esc(d.lead)}</p>
         <div class="dl-chips">${chips}</div>
         ${open ? `<div class="dl-full">` : `<button type="button" class="pill flame dl-open" data-dopen>${IC("book-open")}${LL(`Baca, ${d.min} menit`, `Read, ${d.min} min`)}</button>`}
         ${open ? `
 
-        <section class="dl-sec"><p class="dl-lab">${IC("info")}${LL("Apa yang terjadi", "What happened")}</p>${d.what.map(p => `<p data-v>${esc(p)}</p>`).join("")}
+        <section class="dl-sec"><p class="dl-lab">${IC("info")}${LL("Apa yang terjadi", "What happened")}</p>${d.what.map(p => `<p>${esc(p)}</p>`).join("")}
           ${d.ctx ? evBtn(d.ctx, LL("Latar belakangnya", "The background")) : ""}</section>
 
-        <section class="dl-sec"><p class="dl-lab">${IC("lightbulb")}<span data-v>${esc(d.why.h)}</span></p><p data-v>${esc(d.why.t)}</p>${sceneHtml(d.why.scene)}</section>
+        <section class="dl-sec"><p class="dl-lab">${IC("lightbulb")}<span>${esc(d.why.h)}</span></p><p>${esc(d.why.t)}</p>${sceneHtml(d.why.scene)}</section>
 
         <section class="dl-sec"><p class="dl-lab">${IC("users")}${LL("Siapa yang kena?", "Who is affected?")}</p>
           <div class="dl-who">${who(d.who.win, "win", LL("Diuntungkan", "Better off"), "trending-up")}${who(d.who.lose, "lose", LL("Dirugikan", "Worse off"), "trending-down")}</div></section>
 
         <section class="dl-sec"><p class="dl-lab">${IC("arrow-right")}${LL("Apa sesudahnya?", "What happens next?")}</p>
-          <div class="le-blk le-flow"><ol>${d.next.map(([ic, t, tone], n) => `<li class="${tone || ""}" style="--i:${n}"><span class="le-fic" aria-hidden="true">${IC(ic)}</span><p data-v>${esc(t)}</p></li>`).join("")}</ol></div></section>
+          <div class="le-blk le-flow"><ol>${d.next.map(([ic, t, tone], n) => `<li class="${tone || ""}" style="--i:${n}"><span class="le-fic" aria-hidden="true">${IC(ic)}</span><p>${esc(t)}</p></li>`).join("")}</ol></div></section>
 
         ${d.rhyme ? `<section class="dl-sec"><p class="dl-lab">${IC("repeat")}${LL("Pernah terjadi", "It happened before")}</p>${evBtn(d.rhyme.ev, LL("Rimanya", "The rhyme"))}
           <div class="dl-rh"><div><b>${LL("Yang sama", "What's the same")}</b><p>${esc(d.rhyme.same)}</p></div><div><b>${LL("Bedanya", "What's different")}</b><p>${esc(d.rhyme.diff)}</p></div></div></section>` : ""}
 
         ${quiz(d)}
 
-        <div class="dl-tell"><img src="icons/wizi-wink.svg" alt="" width="56" height="56"><p>${LL("Udah ngerti ceritanya?", "Does it make sense now?")}</p>
+        <div class="dl-tell">${window.VOICE.svg("wink", "", 64)}<p>${LL("Udah ngerti ceritanya?", "Does it make sense now?")}</p>
           <button type="button" class="pill flame" data-dshare>${IC("share-2")}${LL("Jelasin ke temen", "Explain it to a friend")}</button></div>
         </div>` : ""}
 
@@ -505,14 +506,14 @@ window.DAILY = [
       if (location.hash.startsWith("#baca-")) history.replaceState(null, "", `#baca-${D[cur].id}`);
       render(); root.querySelector(".dl-card")?.scrollIntoView({ block: "nearest" }); return;
     }
-    if (ev.target.closest("[data-dopen]")) { open = true; render(); return; }
+    if (ev.target.closest("[data-dopen]")) { open = true; render(); talk(); return; }
     const o = ev.target.closest("[data-dopt]");
     if (o && !o.disabled) {
       const d = D[cur], v = done(); picked = +o.dataset.dopt;
       v[d.id] = { pick: picked, ok: picked === d.q.ok, at: new Date().toISOString().slice(0, 10) };
       store.set("daily", v);
       if (TL.sfx) TL.sfx(picked === d.q.ok ? "ok" : "bad");
-      render(); root.querySelector(".dl-q")?.scrollIntoView({ block: "nearest" }); return;
+      render(); root.querySelector(".dl-q")?.scrollIntoView({ block: "nearest" }); talk(); return;
     }
     const g = ev.target.closest("[data-goto]"); if (g) { jumpTo(g.dataset.goto); return; }
     const idea = ev.target.closest("[data-didea]");

@@ -1,12 +1,13 @@
 // Pemeriksa kesehatan data: jalankan `node scripts/qa/check-data.mjs`.
 // Gagal (exit 1) kalau ada referensi rusak, tanggal salah format, file hilang, atau versi cache tidak sinkron.
 // Tidak butuh paket apa pun, cukup Node 18+.
-import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { loadApp, appContext, checkEntry, checkEn } from "../daily/lib.mjs";
 import { buildPages, pagesOnDisk } from "../daily/pages.mjs";
+import { daftar } from "../suara/daftar.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const read = f => readFileSync(join(ROOT, f), "utf8");
@@ -164,7 +165,11 @@ if (L) {
   }
   // mudah.js: setiap kartu punya satu kalimat sehari-hari, dua bahasa, pendek; kata baru punya arti yang pendek
   vm.runInContext(read("mudah.js"), ctx);
-  const MU = W.MUDAH || {}, two = (t, at) => { const p = String(t).split("¦"); if (p.length !== 2 || p.some(x => !x.trim())) err("mudah", `${at}: harus dua bahasa`); else for (const x of p) if (x.length > 130) err("mudah", `${at}: lebih dari 130 huruf`); };
+  const MU = W.MUDAH || {}, two = (t, at) => {
+    const p = String(t).split("¦"), mood = p.pop(); if (p.length !== 2 || p.some(x => !x.trim())) return err("mudah", `${at}: harus dua bahasa`);
+    if (!/^(hi|hmm|wow|yay|wink|oops)$/.test(mood)) err("mudah", `${at}: ekspresi "${mood}" tidak dikenal`);
+    for (const x of p) { if (x.replace(/[‹›]/g, "").length > 130) err("mudah", `${at}: lebih dari 130 huruf`); if (!/^[^‹›]*‹[^‹›]+›[^‹›]*$/.test(x)) err("mudah", `${at}: kalimat yang diucapkan belum ditandai ‹ ›`); }
+  };
   for (const [id, l] of lessons) {
     const want = l.steps.map((s, i) => s.t === "card" ? String(s.k ?? i) : null).filter(Boolean), have = Object.keys(MU[id] || {});
     for (const k of want) if (!have.includes(k)) err("mudah", `${id}:${k}: kartu tanpa kalimat sehari-hari`); else two(MU[id][k], `${id}:${k}`);
@@ -231,6 +236,26 @@ if (L) {
     }
     for (const p of (W.RHYMES || {}).patterns || []) if (!IDS.list.some(d => d.n === p.idea)) err("rhymes", `pola ${p.id}: idea ${p.idea} tidak dikenal`);
   }
+}
+
+// ---- suara Wizlet: setiap kalimat pendeknya punya rekaman yang teksnya sama, di dua bahasa (rekam ulang dengan scripts/suara/rekam.py)
+{
+  const want = daftar(), have = existsSync(join(ROOT, "voice/daftar.json")) ? JSON.parse(read("voice/daftar.json")) : { id: {}, en: {} };
+  for (const l of ["id", "en"]) {
+    const dir = join(ROOT, "voice", l), files = new Set(existsSync(dir) ? readdirSync(dir) : []);
+    for (const [k, t] of Object.entries(want[l])) {
+      if (!t) { err("suara", `${l}/${k}: kalimatnya kosong`); continue; }
+      if (t.split(/\s+/).length > 16) err("suara", `${l}/${k}: ${t.split(/\s+/).length} kata, Wizlet cukup bilang satu kalimat pendek`);
+      if (have[l][k] !== t) err("suara", `${l}/${k}: ${have[l][k] ? "teksnya sudah berubah" : "belum direkam"}, jalankan scripts/suara/rekam.py`);
+      if (!files.delete(`${k}.mp3`)) err("suara", `${l}/${k}.mp3 tidak ada`); else { const n = statSync(join(dir, `${k}.mp3`)).size; if (n < 1500 || n > 60000) err("suara", `${l}/${k}.mp3: ukurannya ${n} byte, tidak wajar`); }
+    }
+    for (const f of files) err("suara", `voice/${l}/${f} tidak dipakai`);
+  }
+  // kunci yang dipakai di app harus ada
+  const keys = Object.keys(want.id), src = ["app.js", "games.js", "daily.js"].map(read).join("\n");
+  for (const [, b] of src.matchAll(/VO\.pick\("([a-z]+)"/g)) if (!keys.some(k => k === `${b}1`)) err("suara", `kelompok "${b}" tidak ada di wizlet.js`);
+  for (const [, k] of src.matchAll(/"((?:[pgr]-(?:susun|tahun|rima|siapa|bank))|(?:home|gend|daily|again|perfect|out|sim|bad)\d)"/g)) if (!keys.includes(k)) err("suara", `kalimat "${k}" tidak ada di wizlet.js`);
+  for (const l of ctx.window.LEARN.units.flatMap(u => u.lessons)) for (const s of l.steps) if (s.t !== "card" && !keys.includes(`${s.t}1`)) err("suara", `${l.id}: soal jenis "${s.t}" belum punya ajakan dari Wizlet`);
 }
 
 // ---- foto
