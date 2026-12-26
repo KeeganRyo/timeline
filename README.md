@@ -53,7 +53,7 @@ Wizlet (`wizlet.js`) membacakan kartu cerita dan cara main game sampai habis; di
 
 - Kartu pelajaran ada di `mudah.js`, dengan ekspresinya di bagian ketiga. Kalimat lain (ajakan, tanggapan, game) ada di `SAY` di `wizlet.js`.
 - `scripts/suara/naskah.json` berisi cara mengucapkan teks di layar, ditulis seperti orang ngobrol ("gak", "udah", "kayak", koma hanya di tempat orang berhenti, angka ditulis dengan huruf). Teks di layar tidak ikut berubah.
-- Suara barunya dibuat dengan VoxCPM2 (OpenBMB, lisensi Apache 2.0, gratis dan tanpa internet), rancangan sendiri dan bukan tiruan suara orang: `scripts/suara/acuan/`. `rekam.py` membaca tiap kartu beberapa kali (`mesin.py`), mendengarkannya balik (`nilai.py`), memilih yang paling jelas, lalu merapikan jeda dan volumenya (`olah.py`). Rekaman yang tayang sekarang masih suara lama sampai semuanya selesai direkam.
+- Suara barunya dibuat dengan VoxCPM2 (OpenBMB, lisensi Apache 2.0, gratis dan tanpa internet), rancangan sendiri dan bukan tiruan suara orang: `scripts/suara/acuan/`. `rekam.py` membaca tiap kartu beberapa kali (`mesin.py`), mendengarkannya balik (`nilai.py`), memilih yang paling jelas, lalu merapikan jeda, volume, dan bunyi S yang terlalu tajam (`olah.py`). Suaranya tidak pernah dipelankan secara digital dan tidak dikompres terlalu kecil, karena dua-duanya membuatnya terdengar seperti robot. Rekaman yang tayang sekarang masih suara lama sampai semuanya selesai direkam.
 - Setelah mengubah kalimat, jalankan `scripts/suara/rekam.py` (cara memasangnya ada di bagian atas berkas itu). Yang direkam cuma yang berubah. Pemeriksa data gagal kalau ada kalimat yang belum direkam.
 
 ## Sinkron dari Notion

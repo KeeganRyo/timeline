@@ -19,8 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; SUARA = Path(__file__).resolve().parent; sys.path.insert(0, str(SUARA))
 # gaya: dibaca modelnya sebagai arahan, tidak ikut diucapkan
-GAYA = {"id": "(speaking slowly and calmly, relaxed, friendly)", "en": "(speaking slowly and calmly, relaxed, friendly)"}
-BARENG, VERSI, ULANG, LANGKAH = 12, 3, 3, 16      # teks sekaligus, versi per kartu, putaran ulang untuk yang belum jelas, dan kehalusan suaranya
+GAYA = {"id": "(ngobrol santai dan pelan sama teman, hangat, ekspresif, logat Jakarta sehari-hari)", "en": "(speaking slowly and calmly, relaxed, friendly)"}
+BARENG, VERSI, ULANG = 12, 3, 3      # teks sekaligus, versi per kartu, dan putaran ulang untuk yang belum jelas
+LANGKAH, PATUH = 12, {"id": 1.6, "en": 2.0}      # kehalusan suaranya, dan seberapa ketat mengikuti acuan (lebih kecil: lebih santai)
 
 SAT = "nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas".split()
 def angka_id(n):
@@ -67,8 +68,9 @@ def lafal(t, lang):
 potong_kalimat = lambda t: re.sub(r"""([.!?…]["”’)]*)\s+(?=[^a-z\s])""", r"\1\n", t).split("\n")     # sama dengan split di wizlet.js
 
 def simpan(x, sr, path):
+    # kompresi yang lebih kecil dari ini melubangi bunyi S, jadi terdengar berdering dan seperti robot
     path.parent.mkdir(parents=True, exist_ok=True); tmp = path.with_suffix(".tmp")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-ar", "32000", "-b:a", "48k", "-map_metadata", "-1", "-f", "mp3", str(tmp)], input=x.astype("<f4").tobytes(), check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-ar", "44100", "-q:a", "4", "-map_metadata", "-1", "-f", "mp3", str(tmp)], input=x.astype("<f4").tobytes(), check=True)
     os.replace(tmp, path)
 
 def main():
@@ -110,7 +112,7 @@ def main():
                         for i in range(0, len(ks), BARENG // v):
                             g = ks[i:i + BARENG // v]; tumpuk.append((n, g, min(4, max(v, 8 // len(g)))))
                     for n, g, v in tumpuk:
-                        w = M.banyak([GAYA[bhs] + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan" / f"{bhs}.flac"), seed=zlib.crc32(f"{g[0]}{ronde}".encode()) % 99991, langkah=LANGKAH, maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
+                        w = M.banyak([GAYA[bhs] + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan" / f"{bhs}.flac"), seed=zlib.crc32(f"{g[0]}{ronde}".encode()) % 99991, langkah=LANGKAH, cfg=PATUH[bhs], maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
                         for i, k in enumerate(k for k in g for _ in range(v)):
                             if w[i] is None: continue
                             q = T.nilai(w[i], M.sr, potong_kalimat(ucap[k]))

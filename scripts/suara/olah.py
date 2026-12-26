@@ -21,12 +21,21 @@ def potong(x, sr, kalimat):
     p = min(M[-1])[1]
     if len(p) < N - 1: return None, n, b, r
     B = [a] + [v for j in p for v in g[j]] + [z]; return [(B[i], B[i + 1]) for i in range(0, 2 * N, 2)], n, b, r
+def lembut(x, sr, batas=-11.0, rasio=3.5):
+    """Bunyi S yang terlalu keras diturunkan sampai wajar dibanding vokalnya. Cuma desisnya (di atas 4 kHz), cuma saat desis itu bunyi."""
+    n = 2 * (sr // 94); h = n // 4; w = np.hanning(n + 1)[:n]; F = np.fft.rfftfreq(n, 1 / sr); y = np.pad(x.astype(np.float64), (n, 2 * n))
+    X = np.array([np.fft.rfft(y[i:i + n] * w) for i in range(0, len(y) - n, h)]); E = np.abs(X) ** 2; hi = E[:, F >= 4000].sum(1); lo = E[:, (F > 100) & (F < 3000)].sum(1); T = E.sum(1)
+    vokal = lo[(lo > hi * 8) & (T > np.sort(T)[-len(T) // 3:].mean() * .2)].mean(); L = 10 * np.log10(hi / vokal + 1e-12)
+    g = np.where(hi > lo * .5, np.maximum(0, L - batas) * (1 - 1 / rasio), 0); g = np.convolve(np.pad(g, 2, "edge"), np.array([1, 2, 3, 2, 1]) / 9, "valid")
+    X *= 10 ** (-g[:, None] * np.clip((F - 3200) / 1600, 0, 1)[None] / 20); o = np.zeros(len(y)); b = np.zeros(len(y))
+    for k, i in enumerate(range(0, len(y) - n, h)): o[i:i + n] += np.fft.irfft(X[k], n) * w; b[i:i + n] += w * w
+    return (o / np.maximum(b, 1e-3))[n:n + len(x)].astype(np.float32)
 def jeda(kalimat):
     """Orang berhenti sedikit lebih lama sesudah bertanya, dan lebih cepat lanjut sesudah seruan pendek."""
     return .72 if kalimat.rstrip('"').endswith("?") else .5 if len(kalimat.split()) < 4 else .6
 def rapih(x, sr, kalimat):
-    """Suaranya sendiri tidak disentuh (dipelankan atau dinaikkan nadanya secara digital membuatnya seperti robot): cuma jeda dan volume."""
-    P, n, b, r = potong(x, sr, kalimat)
+    """Suaranya sendiri tidak disentuh (dipelankan atau dinaikkan nadanya secara digital membuatnya seperti robot): cuma jeda, volume, dan S yang terlalu tajam."""
+    x = lembut(x, sr); P, n, b, r = potong(x, sr, kalimat)
     if P is None: return None, None
     seg = []
     for a, z in P:
