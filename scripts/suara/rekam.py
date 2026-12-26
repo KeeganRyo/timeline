@@ -97,6 +97,7 @@ def main():
         from nilai import Telinga
         from olah import rapih
         M = Mesin(a.model); t0 = time.time()
+        acak = str(time.time()) if a.kunci else ""      # rekam lagi harus menghasilkan versi yang lain, bukan yang sama persis
         for l, sisa in kerja.items():
             if not sisa: continue
             # "Easy Wizi!" sama persis di dua bahasa: dibaca dengan suara Inggris
@@ -113,7 +114,7 @@ def main():
                         for i in range(0, len(ks), BARENG // v):
                             g = ks[i:i + BARENG // v]; tumpuk.append((n, g, max(v, min(4, 8 // len(g)))))
                     for n, g, v in tumpuk:
-                        w = M.banyak([GAYA + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan.flac"), seed=zlib.crc32(f"{g[0]}{ronde}".encode()) % 99991, maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
+                        w = M.banyak([GAYA + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan.flac"), seed=zlib.crc32(f"{g[0]}{ronde}{acak}".encode()) % 99991, maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
                         baru = {}
                         for i, k in enumerate(k for k in g for _ in range(v)):
                             if w[i] is None: continue
