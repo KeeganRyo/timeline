@@ -613,9 +613,20 @@ for (const m of MODES) {
       if (s.t === "build") { for (let i = 0; i < s.nw; i++) { await p.click(`[data-bw="P:${i}"]`); if (i === 1) await check(`pelajaran ${id}: susun sebagian`); } await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: susun dijawab`); await p.click(".le-go"); continue; }
       if (s.t === "order") { for (const i of s.its.sort((a, b) => a[1] - b[1]).map(x => x[0])) await p.click(`[data-ord="P:${i}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: order dijawab`); await p.click(".le-go"); continue; }
       let pick = s.ok; if (wrong && s.n > 1) { pick = (s.ok + 1) % s.n; wrong = false; }
-      await p.click(`[data-opt="${pick}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: ${s.t} dijawab`); await p.click(".le-go");
+      const salah = pick !== s.ok;
+      await p.click(`[data-opt="${pick}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: ${s.t} dijawab`);
+      if (salah && await p.evaluate(() => { const q = window.__learn.S.queue, d = q.findIndex(x => x.dunia); return d >= 0 && q.length - 1 - d > 1; })) add("soal ulangan muncul sesudah kartu negara lain", id);
+      await p.click(".le-go");
     }
     await p.click(".le-go").catch(() => {}); await p.waitForTimeout(100);
+  }
+  // kartu "Di negara lain" di semua pelajaran inti: muat satu layar di HP, tiga batang dengan panjang yang sesuai angkanya, dan sumbernya bisa dibuka
+  for (const id of await p.evaluate(() => Object.keys(window.DUNIA))) {
+    await p.evaluate(id => { const L = window.__learn; L.start("lesson", id); const S = L.S; S.phase = "ask"; S.i = S.queue.findIndex(x => x.dunia); L.draw(); }, id); await p.waitForTimeout(120);
+    const d = await p.evaluate(id => { const e = document.querySelector("#lesson .le-dn"), st = document.querySelector("#lesson .le-stage"); if (!e) return "kartunya tidak tampil";
+      const b = [...e.querySelectorAll(".sim-b")], v = window.DUNIA[id].rows.map(r => r[2]), w = b.map(x => parseFloat(x.querySelector(".sim-t i").style.width));
+      return b.length !== 3 || !b[0].classList.contains("id") ? "barisnya tidak tiga atau Indonesia bukan yang pertama" : v.some((x, i) => v.some((y, j) => x > y && w[i] < w[j])) ? "panjang batang tidak sesuai angkanya" : !e.querySelector(".le-cn a[href^=https]") ? "tidak ada sumber" : !document.querySelector("#lesson .le-ez .le-bub")?.textContent.trim() ? "Wizlet diam" : innerHeight >= 800 && st.scrollHeight - st.clientHeight > 1 ? "tidak muat satu layar" : ""; }, id);
+    if (d) add(`negara lain: ${d}`, id); await check(`negara lain ${id}`);
   }
   await ctx.close();
 }

@@ -17,7 +17,7 @@ const warn = (area, msg) => warns.push(`[${area}] ${msg}`);
 
 // muat semua skrip data seperti di browser, dengan urutan yang sama dengan index.html
 const html = read("index.html");
-const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|asal|explain|names|quotes|notion-data|series|rhymes|ideas|paths|sims)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
+const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|asal|dunia|explain|names|quotes|notion-data|series|rhymes|ideas|paths|sims)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
 const ctx = { window: {}, console };
 ctx.window.window = ctx.window; vm.createContext(ctx);
 for (const f of scripts) {
@@ -109,7 +109,7 @@ if (L) {
       const at = `${l.id}#${i}`;
       if (s.see && !events.has(s.see)) err("learn", `${at}: see "${s.see}" tidak ada`);
       if (s.t === "card") {
-        if (!Array.isArray(s.text) || !(s.text.length || s.list || s.flow || s.calc || s.vs || s.sim)) err("learn", `${at}: kartu tanpa isi`);
+        if (!Array.isArray(s.text) || !(s.text.length || s.list || s.flow || s.calc || s.vs || s.sim || s.dunia)) err("learn", `${at}: kartu tanpa isi`);
         if (s.sim && !(W.SIM && W.SIM.has(s.sim))) err("learn", `${at}: sim "${s.sim}" tidak ada di sims.js`);
         if (s.art) icOk(s.art, at);
         for (const x of s.list || []) { icOk(x[0], at); if (!x[1]) err("learn", `${at}: item daftar tanpa judul`); }
@@ -140,7 +140,7 @@ if (L) {
     if (p.length !== 2 || !p[0].trim() || !p[1].trim()) err("learn", `${f}: teks dua bahasa tidak lengkap "${m[1].slice(0, 60)}"`);
     else if (p[0] === p[1]) err("learn", `${f}: kedua bahasa sama persis "${p[0].slice(0, 60)}"`);
   }
-  if (JSON.stringify(L.units).includes("¦")) err("learn", "tanda ¦ belum dipisah per bahasa");
+  if (JSON.stringify(L.units, (k, v) => k === "say" ? undefined : v).includes("¦")) err("learn", "tanda ¦ belum dipisah per bahasa");
   for (const u of L.units) if (u.fresh) for (const l of u.lessons) {
     const m = (L.meta || {})[l.id] || {}; if (!m.goal || !m.recap || !m.why) err("learn", `${l.id}: goal/recap/why belum lengkap`);
     if (l.steps.filter(s => s.t !== "card").length < 3) err("learn", `${l.id}: soal kurang dari 3`);
@@ -157,7 +157,7 @@ if (L) {
     const l = lessons.get(a.id), at = `asal ${a.id}`; if (!l) { err("asal", `${at}: pelajaran tidak ada`); continue; }
     const ks = l.steps.map(s => s.k), old = ks.filter(k => typeof k === "number"), i = ks.indexOf("a0");
     if (i !== a.at || ks[i + 1] !== "a1") err("asal", `${at}: kartu atau soalnya tidak di tempatnya`);
-    if (old.some((k, n) => k !== n) || old.length !== l.steps.length - 2) err("asal", `${at}: nomor langkah lama berubah`);
+    if (old.some((k, n) => k !== n) || old.length !== l.steps.filter(s => !s.dunia).length - 2) err("asal", `${at}: nomor langkah lama berubah`);
     if (!a.card.lead || a.card.lead.length > 130) err("asal", `${at}: kalimat pembuka kosong atau lebih dari 130 huruf`);
     if (!a.q.why || (a.q.opts && new Set(a.q.opts).size !== a.q.opts.length)) err("asal", `${at}: soal tanpa penjelasan atau pilihannya ganda`);
     if (!a.when || !a.head || a.pic.length !== 3) err("asal", `${at}: gambar belum lengkap`);
@@ -171,11 +171,24 @@ if (L) {
     for (const x of p) { if (x.length > 130) err("mudah", `${at}: lebih dari 130 huruf`); if (/[‹›]/.test(x)) err("mudah", `${at}: tanda ‹ › tidak dipakai lagi, Wizlet membaca semuanya`); }
   };
   for (const [id, l] of lessons) {
-    const want = l.steps.map((s, i) => s.t === "card" ? String(s.k ?? i) : null).filter(Boolean), have = Object.keys(MU[id] || {});
+    const want = l.steps.map((s, i) => s.t === "card" && !s.dunia ? String(s.k ?? i) : null).filter(Boolean), have = Object.keys(MU[id] || {});
     for (const k of want) if (!have.includes(k)) err("mudah", `${id}:${k}: kartu tanpa kalimat sehari-hari`); else two(MU[id][k], `${id}:${k}`);
     for (const k of have) if (!want.includes(k)) err("mudah", `${id}:${k}: kalimat sehari-hari tanpa kartu`);
   }
   for (const id of Object.keys(MU)) if (!lessons.has(id)) err("mudah", `${id}: pelajaran tidak ada`);
+  // Di negara lain (dunia.js): setiap pelajaran inti ditutup satu kartu, Indonesia di baris pertama, tiga negara, dua bahasa, ada sumbernya, nomor langkah lama tidak bergeser
+  { const DU = W.DUNIA || {}, core = L.units.filter(u => u.core).flatMap(u => u.lessons).map(l => l.id);
+    for (const id of core) if (!DU[id]) err("dunia", `${id}: pelajaran inti belum punya kartu negara lain`);
+    for (const [id, d] of Object.entries(DU)) {
+      const l = lessons.get(id), at = `dunia ${id}`; if (!l) { err("dunia", `${at}: pelajaran tidak ada`); continue; }
+      const ks = l.steps.map(s => s.k), old = ks.filter(k => typeof k === "number");
+      if (ks.filter(k => k === "d").length !== 1 || old.some((k, n) => k !== n)) err("dunia", `${at}: kartunya tidak terpasang sekali atau nomor langkah lama berubah`);
+      const isi = (t, max, wajib = true) => { const p = String(t).split("¦"); if (p.length > 2 || p.some(x => !x.trim()) && wajib || (wajib && p.length < 2 && /\s/.test(t) && !/^[A-Z\d]/.test(t))) err("dunia", `${at}: "${String(t).slice(0, 40)}" harus dua bahasa`); for (const x of p) if (x.length > max) err("dunia", `${at}: lebih dari ${max} huruf: "${x.slice(0, 50)}"`); };
+      two(d.say, at); if (d.title.split("¦").length !== 2 || d.h.split("¦").length !== 2) err("dunia", `${at}: judul dan keterangannya harus dua bahasa`); isi(d.title, 40); isi(d.h, 70);
+      if (d.rows.length !== 3 || d.rows[0][0] !== "Indonesia") err("dunia", `${at}: harus tiga baris, Indonesia yang pertama`);
+      for (const [n, t, v, w] of d.rows) { isi(n, 16); isi(t, 28, false); isi(w, 18); if (!(v > 0) || (d.max && v > d.max)) err("dunia", `${at}: angka "${n}" tidak sah`); }
+      if (!d.src.length || d.src.some(([n, u]) => !n || !/^https:\/\//.test(u))) err("dunia", `${at}: sumber belum lengkap`);
+    } }
   // Versi Inggris dibaca orang yang belum tentu kenal Indonesia: contoh sehari-hari memakai dolar. Rupiah hanya untuk kejadian atau aturan nyata di Indonesia,
   // di pelajaran-pelajaran ini, dan pelajarannya harus menyebut Indonesia atau rupiah.
   const RP_EN = new Set("u2l3 u3l2 u4l1 u4l2 u4l3 u6l2 u7l1 u9l3 u23l2 u23l3 u31l3 u45l2 u46l1 u47l3 u50l1 u54l1 u56l3".split(" "));
@@ -228,6 +241,8 @@ if (L) {
     const re = new RegExp("(?<![\\p{L}\\d])(" + [...form.keys()].sort((x, y) => y.length - x.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(s|es)?(?![\\p{L}\\d])", "giu");
     const teks = v => typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(teks) : [], kata = t => new Set([...teks(t).join(" \n ").matchAll(re)].map(m => form.get(m[1].toLowerCase())));
     for (const id of road) (by.get(id) || { steps: [] }).steps.forEach((s, i) => {
+      // kartu negara lain menutup pelajaran: tidak boleh membawa istilah baru
+      if (s.dunia) { const { src, ...isi } = s.dunia; for (const x of kata([s.title, s.say.split("¦")[side], isi])) if (!seen.has(x)) err("kata", `${id} negara lain (${en ? "EN" : "ID"}): memakai "${x}" yang belum diajarkan`); return; }
       if (s.t === "card") { const { art, anim, see, sim, k, t, ...isi } = s; for (const x of kata([isi, String((MU[id] || {})[s.k ?? i] || "").split("¦")[side] || ""])) seen.add(x); return; }
       for (const x of kata([s.q, s.opts, s.pairs, s.chain, s.items, s.a, s.x, s.why])) if (!seen.has(x)) { err("kata", `${id}#${s.k ?? i} (${en ? "EN" : "ID"}): soal memakai "${x}" yang belum muncul di kartu mana pun sebelumnya`); seen.add(x); }
     });

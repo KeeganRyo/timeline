@@ -2219,6 +2219,8 @@
       return s._kata = def ? [] : showKata(kataIn(s.q).filter(isNew).filter(x => !leak(x)).slice(0, 2));
     };
     window.TL_KATA = term => (S && window.KATA ? (window.KATA.find(k => k[SIDE] === term) || [])[2 + SIDE] || "" : "");
+    // soal yang salah diulang di akhir pelajaran, tetapi sebelum kartu penutupnya
+    const ulang = st => { const q = S.queue; let z = q.length; while (z - 1 > S.i && q[z - 1].t === "card") z--; q.splice(z, 0, st); };
     const lessonSteps = l => l.steps.map((s, i) => ({ ...s, key: stepKey(l, i), _src: s }));
     const start = (kind, id) => {
       let steps = [], title = "", xp = 10, node = null;
@@ -2285,8 +2287,13 @@
       return `<div class="le-blk le-split"><div class="le-koin" aria-hidden="true">${sp.rows.flatMap(([role, , , , c]) => Array.from({ length: c }, () => `<i class="pr-${role}" style="--i:${n++}"></i>`)).join("")}</div>
         <ul>${sp.rows.map(([role, ic, b, t, c], k) => `<li style="--i:${k}"><span class="le-lic pr-${role}" aria-hidden="true">${IC(ic)}</span><div><b>${esc(b)}</b><span>${esc(t)}</span></div><strong>${c}<small>${LL("koin", c === 1 ? "coin" : "coins")}</small></strong></li>`).join("")}</ul>
         <p class="le-note">${esc(sp.note)}</p></div>`; };
+    // Kartu penutup pelajaran inti (dunia.js): Indonesia dan dua negara lain sebagai batang angka
+    const duniaHtml = d => { const top = d.max || Math.max(...d.rows.map(r => r[2]));
+      return `<div class="le-dn"><p class="le-bh">${esc(d.h)}</p><div class="sim-bars">${d.rows.map(([b, t, n, v], k) => `<div class="sim-b${k ? "" : " id"}" style="--i:${k}"><span class="sim-l"><b>${esc(b)}</b>${t ? `<small>${esc(t)}</small>` : ""}</span><span class="sim-v">${esc(v)}</span><span class="sim-t" aria-hidden="true"><i style="width:${Math.max(2, Math.round(n / top * 100))}%"></i></span></div>`).join("")}</div>
+        <p class="le-cn">${d.note ? `${esc(d.note)} ` : ""}${d.year ? `${esc(d.year)}. ` : ""}${LL("Sumber", "Source")}: ${d.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(", ")}</p></div>`; };
     const blocksHtml = (s, used) => {
       let h = "";
+      if (s.dunia) h += duniaHtml(s.dunia);
       if (s.list) h += `<ul class="le-list${s.list.every(x => !x[2]) ? " mini" : s.list.length > 5 ? " tight" : ""}">${s.list.map(([ic, b, t], n) => `<li style="--i:${n}"><span class="le-lic" aria-hidden="true">${IC(ic)}${s.num ? `<i>${n + 1}</i>` : ""}</span><div><b>${esc(b)}</b>${t ? `<span>${rich(t, used)}</span>` : ""}</div></li>`).join("")}</ul>`;
       if (s.split) h += splitHtml(s.split);
       if (s.flow) h += `<div class="le-blk le-flow">${s.flow.h ? `<p class="le-bh">${esc(s.flow.h)}</p>` : ""}<ol>${s.flow.s.map(([ic, t, tone], n) => `<li class="${tone || ""}" style="--i:${n}"><span class="le-fic" aria-hidden="true">${IC(ic)}</span><p>${rich(t, used)}</p></li>`).join("")}</ol></div>`;
@@ -2297,7 +2304,8 @@
     };
     const cardPos = s => {
       if (S.kind !== "lesson") return "";
-      const cs = S.node.l.steps.filter(x => x.t === "card"), n = cs.findIndex(x => x.title === s.title);
+      if (s.dunia) return LL("Di negara lain", "In other countries");
+      const cs = S.node.l.steps.filter(x => x.t === "card" && !x.dunia), n = cs.findIndex(x => x.title === s.title);
       return n < 0 ? "" : `Konsep ${n + 1} dari ${cs.length}`;
     };
     // ilustrasi bergerak (anim.js): kartu memakai adegannya sendiri, kecuali sudah tampil di kartu sebelumnya dalam pelajaran yang sama;
@@ -2358,12 +2366,12 @@
         // sim: ilustrasi yang bisa digeser, halaman sendiri setelah rincian.
         const sc = sceneCard(s), sim = s.sim && window.SIM ? SIM.html(s.sim) : "";
         S.pages = ["main", ...(main && more ? ["more"] : []), ...(sim ? ["sim"] : [])];
-        if (S.story) S.pages = ["main"]; // cerita harga: kalimat Wizlet dan gambarnya cukup di satu halaman
+        const one = S.story || s.dunia; if (one) S.pages = ["main"]; // cerita harga dan kartu negara lain: kalimat Wizlet dan gambarnya cukup di satu halaman
         S.more = (S.sub || 0) < S.pages.length - 1; const pg = S.pages[S.sub || 0]; if (pg === "sim") line = "sim1";
         const pos = S.story ? esc(S.title) : cardPos(s) || "Konsep baru";
         const kindOf = { more: ` · Rinciannya`, sim: ` · Coba sendiri` };
         const head = sub => `<div class="le-khead${sub ? " sub" : ""}">${sub || !ez ? WZB(sub === "sim" ? "wink" : face, "wz-k", 72) : ""}<div><p class="le-kind">${pos}${kindOf[sub] || ""}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>`;
-        body = S.story ? `${head("")}${main}<div class="le-card">${blocksHtml(s, used)}</div>`
+        body = one ? `${head("")}${main}<div class="le-card">${blocksHtml(s, used)}</div>`
           : pg === "more" ? `${head("more")}${kata}<div class="le-card">${more}</div>`
           : pg === "sim" ? `${head("sim")}${sim}`
           : `${head("")}${ez ? main : `<div class="le-card le-main">${main || more}</div>`}<div class="le-sc1">${sc}</div>`;
@@ -2441,7 +2449,7 @@
       if (s.guess) { S.asked++; S.prog++; S.phase = ok ? "ok" : "see"; sfx(ok ? "ok" : "tap"); drawStep(); ov.querySelector(".le-go")?.focus(); return; }
       if (S.story) {
         S.asked++; S.phase = ok ? "ok" : "bad"; S.again = false; sfx(ok ? "ok" : "bad");
-        if (ok) S.prog++; else { S.mistakes++; if (!S.requeued.has(s.key)) { S.again = true; S.requeued.add(s.key); S.queue.push(prep(s._src)); } else S.prog++; }
+        if (ok) S.prog++; else { S.mistakes++; if (!S.requeued.has(s.key)) { S.again = true; S.requeued.add(s.key); ulang(prep(s._src)); } else S.prog++; }
         drawStep(); ov.querySelector(".le-go")?.focus(); return;
       }
       S.asked++;
@@ -2452,7 +2460,7 @@
       else {
         S.mistakes++; S.hearts--;
         if (!L.miss.includes(s.key)) L.miss.push(s.key);
-        if (!S.requeued.has(s.key) && S.hearts > 0) { S.again = true; S.requeued.add(s.key); S.queue.push(prep(findStep(s.key) || s)); }
+        if (!S.requeued.has(s.key) && S.hearts > 0) { S.again = true; S.requeued.add(s.key); ulang(prep(findStep(s.key) || s)); }
         else S.prog++;
         if (navigator.vibrate) try { navigator.vibrate(60); } catch {}
       }

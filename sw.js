@@ -1,7 +1,7 @@
 // Network first, so a new version shows as soon as it is online; the cache is only a fallback when offline.
-const CACHE = "timeline-v164";
-const SHELL = ["./", "index.html", "styles.css?v=165", "app.js?v=165", "share.js?v=165", "daily.js?v=165", "barang.js?v=165",
-  "games.js?v=165", "icons.js?v=165", "anim.js?v=165", "sound.js?v=165", "wizlet.js?v=165", "learn.js?v=165", "learn2.js?v=165", "learn3.js?v=165", "learn4.js?v=165", "asal.js?v=165", "mudah.js?v=165", "sims.js?v=165", "i18n.js?v=165", "ideas.en.js?v=165", "ideas.js?v=165", "paths.js?v=165", "data.js?v=165", "explain.js?v=165", "names.js?v=165", "quotes.js?v=165", "images/manifest.js?v=165", "images/own/index.js", "notion-data.js?v=165", "series.js?v=165", "charts.js?v=165", "schools.js?v=165", "markets.js?v=165", "systems.js?v=165", "buyout.js?v=165", "kalkulator.js?v=165", "rhymes.js?v=165", "sw-register.js?v=165", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.svg", "icons/wizi-party.svg", "icons/wizi-wink.svg", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+const CACHE = "timeline-v165";
+const SHELL = ["./", "index.html", "styles.css?v=166", "app.js?v=166", "share.js?v=166", "daily.js?v=166", "barang.js?v=166",
+  "games.js?v=166", "icons.js?v=166", "anim.js?v=166", "sound.js?v=166", "wizlet.js?v=166", "learn.js?v=166", "learn2.js?v=166", "learn3.js?v=166", "learn4.js?v=166", "asal.js?v=166", "dunia.js?v=166", "mudah.js?v=166", "sims.js?v=166", "i18n.js?v=166", "ideas.en.js?v=166", "ideas.js?v=166", "paths.js?v=166", "data.js?v=166", "explain.js?v=166", "names.js?v=166", "quotes.js?v=166", "images/manifest.js?v=166", "images/own/index.js", "notion-data.js?v=166", "series.js?v=166", "charts.js?v=166", "schools.js?v=166", "markets.js?v=166", "systems.js?v=166", "buyout.js?v=166", "kalkulator.js?v=166", "rhymes.js?v=166", "sw-register.js?v=166", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.svg", "icons/wizi-party.svg", "icons/wizi-wink.svg", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 // hanya file milik situs ini dan font Google yang disimpan untuk offline
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
