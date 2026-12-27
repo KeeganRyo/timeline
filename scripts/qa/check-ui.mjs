@@ -575,6 +575,17 @@ for (const m of MODES) {
   if (m.w < 1000) for (const x of await auditScenes(p, [.08, .16, .24, .32, .4, .48, .56, .64, .72, .8, .9, .98])) { const [k, jenis, teks, d] = x.split(" | "); if (jenis !== "ukur") add(`ilustrasi ${k.split("@")[0]}: ${jenis}, "${teks}" (${d})`, `ilustrasi ${k}`); }
   if (m.lang) await check("belajar (en)");
   if (m.lang === "en") { const l = await p.evaluate(() => (document.querySelector("#belajar").innerText.match(/[^\n]*\b(satu|pelajaran|yang|dari|bagian|tingkat|sampai|kamu)\b[^\n]*/i) || [""])[0]); if (l) add(`teks Indonesia di versi Inggris: "${l.slice(0, 90)}"`, "#belajar"); }
+  // semua kartu dan soal di semua pelajaran digambar sekali: tidak ada teks yang keluar dari kotaknya atau menyentuh tepi layar
+  if (m.w < 500) { await p.evaluate(() => window.__learn.easy());
+    for (const x of await p.evaluate(async () => { const L = window.__learn, out = []; let n = 0;
+      for (const node of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", node.id); const S = L.S;
+        for (let i = 0; i < S.queue.length; i++) for (let sub = 0; sub < 3; sub++) { S.phase = "ask"; S.i = i; S.sub = sub; L.draw(); if (n++ % 8 === 0) await new Promise(ok => setTimeout(ok)); else await null;
+          const R = document.querySelector("#lesson .le-stage").getBoundingClientRect();
+          for (const e of document.querySelectorAll("#lesson .le-in :is(p,span,b,small,h2,li,div,dd,dt,button)")) { const q = e.getBoundingClientRect(); if (!q.width || !e.textContent.trim() || e.closest("svg,.wzb,.wz,.gone")) continue;
+            const c = getComputedStyle(e); if (q.right > R.right - 19 || q.left < R.left + 19 || (c.display !== "inline" && c.overflow !== "hidden" && e.scrollWidth > e.clientWidth + 1)) { out.push([`${node.id}#${i}${sub ? ` halaman ${sub + 1}` : ""}`, e.textContent.trim().slice(0, 50)]); break; } }
+          if (S.queue[i].t !== "card" || sub >= S.pages.length - 1) break; } }
+      return out; })) add(`teks keluar dari kotaknya: "${x[1]}"`, `pelajaran ${x[0]}`);
+    await fresh("belajar"); }
   // QA_LESSONS=all memainkan SEMUA pelajaran (lama), QA_LESSONS=u20l1,u12l1 hanya pelajaran itu; bawaan hanya beberapa contoh plus pelajaran yang punya kartu vs dan soal pasangkan.
   const nodes = await p.evaluate(all => { const n = window.__learn.nodes; if (all === "all") return n.map(x => [x.kind, x.id]); if (all) return n.filter(x => all.split(",").includes(x.id)).map(x => [x.kind, x.id]); const pick = [...n.slice(0, 3), n[n.length - 2]]; for (const want of ["u43l1", "u40l1", "u50l2", "u53l4", "u55l1"]) { const x = n.find(y => y.id === want); if (x) pick.push(x); } return [...new Set(pick.filter(Boolean))].map(x => [x.kind, x.id]); }, process.env.QA_LESSONS || (m.lang ? "u40l1,u41l3,u42l2,u44l1,u46l3,u25l2,u29l5,u33l4" : ""));
   for (const [kind, id] of nodes) {

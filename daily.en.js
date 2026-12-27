@@ -5,17 +5,17 @@
 window.DAILY_EN = {
   "d20261225-diskon-tiket": {
     alt: "A ferry docked at Merak Port, seen from the deck of another ship",
-    title: "Train, ship and plane tickets are discounted until early January",
+    title: "In Indonesia, train, ship and plane tickets are discounted until early January",
     lead: "Holiday travel gets cheaper, and the state pays for most of the difference.",
-    card: { what: "Non-subsidized economy trains and Pelni ships are 30% off, and flights about 11 to 12%. The state pays for most of the difference.", next: "Train discounts end January 4 and the others January 10. After that, prices go back to normal." },
+    card: { what: "Many trains and Pelni passenger ships are 30% off, and flights about 11 to 12%. The state pays for most of the difference.", next: "Train discounts end January 4 and the others January 10. After that, prices go back to normal." },
     what: [
-      "Over the Christmas 2026 and New Year 2027 holidays, the government is discounting four kinds of transport: trains, Pelni passenger ships, ferries and domestic flights. About Rp883 billion has been set aside.",
+      "Over the Christmas 2026 and New Year 2027 holidays, Indonesia's government is discounting four kinds of transport: trains, Pelni passenger ships, ferries and domestic flights. About Rp883 billion (about $48 million) has been set aside.",
       "Commercial economy trains (not the trains whose fares are already subsidized) are 30% off for trips from December 22 to January 4. Economy class on Pelni ships is also 30% off the base fare, for trips from December 17 to January 10.",
       "For trips from December 22 to January 10, economy plane tickets are expected to cost about 11 to 12% less. On 7 ferry routes the port fee is waived, so tickets cost about 21% less."
     ],
     why: {
       h: "If tickets are cheaper, who pays the difference?",
-      t: "Mostly the state, through a budget funded mainly by taxes. A plane ticket normally includes VAT, a tax the buyer pays as part of the price. During the discount period, the government covers that tax. Of the roughly Rp883 billion, Rp722 billion is set aside for flights and the rest for trains and ships. The government says the goals are to protect purchasing power (people's ability to buy goods and services) and to boost regional economies."
+      t: "Mostly the state, through a budget funded mainly by taxes. A plane ticket normally includes VAT, a kind of sales tax that is part of the price. During the discount period, the government covers that tax. Of the roughly Rp883 billion, Rp722 billion is set aside for flights and the rest for trains and ships. The government says the goals are to protect purchasing power (people's ability to buy goods and services) and to boost regional economies."
     },
     who: {
       win: [
@@ -45,12 +45,12 @@ window.DAILY_EN = {
   },
   "d20261223-harga-cabai": {
     alt: "A chili stall at Pare central market in Kediri, East Java",
-    title: "Chili and rice prices rise before Christmas, but the government says food stocks are enough",
-    lead: "Chili and rice are everyday kitchen staples, so when their prices rise before the Christmas holidays, people feel it right away.",
+    title: "Chili and rice prices rise in Indonesia before Christmas, but officials say stocks are enough",
+    lead: "Most Indonesians eat rice and chili every day, so when prices rise before the holidays, people feel it right away.",
     card: { what: "Large red chili rose 5.49% from Friday to Monday. Enough stock means the goods are there, not that prices stay still.", next: "The government calls it a seasonal cycle. It's not clear yet how long prices will keep rising." },
     what: [
       "In a detikFinance report published on December 21, 2026, Coordinating Minister for Food Zulkifli Hasan said food stocks for Christmas and New Year are safe and sufficient. The minister also acknowledged a small rise in rice and chili prices. The statement came after a limited cabinet meeting in Hambalang, Bogor.",
-      "According to SP2KP, the Trade Ministry's price data, large red chili rose 5.49% between Friday, December 18 and Monday, December 21 to Rp75,518 per kg. Curly red chili rose 2.69% to Rp81,812 per kg, and medium-grade rice rose 0.04% to Rp14,060 per kg.",
+      "According to SP2KP, the Trade Ministry's price data, large red chili rose 5.49% between Friday, December 18 and Monday, December 21 to Rp75,518 per kg (about $4). Curly red chili rose 2.69% to Rp81,812 per kg, and medium-grade rice rose 0.04% to Rp14,060 per kg (about 75 cents).",
       "PIHPS, Bank Indonesia's food price data, quoted by Kontan, shows higher numbers. On December 22, curly red chili cost Rp97,250 per kg, up Rp600 from the day before. Neither source explains how its data is collected, so it's not clear which number is closer to real market prices."
     ],
     why: {
@@ -80,12 +80,12 @@ window.DAILY_EN = {
   },
   "d20261222-harga-bbm": {
     alt: "Pumps for Pertamax, Pertalite and Solar (diesel) fuel at a Pertamina gas station",
-    title: "Pertalite and Solar prices held until the end of 2026, no decision yet for 2027",
+    title: "Indonesia keeps its cheap fuel prices until the end of 2026, no decision yet for 2027",
     lead: "Almost everyone who rides a motorbike, drives or takes public transport feels it if subsidized fuel prices change next year.",
-    card: { what: "Pertalite (subsidized gasoline) stays at Rp10,000 per liter in Jakarta. The state covers the gap with the real cost.", next: "The government is still working out what the budget can afford. The 2027 decision is up to the President." },
+    card: { what: "Subsidized gasoline stays at Rp10,000 (about 54 cents) a liter in Jakarta. The state covers the gap with the real cost.", next: "The government is still working out what the budget can afford. The 2027 decision is up to the President." },
     what: [
       "On December 18, 2026, Energy Minister Bahlil Lahadalia announced that the government will keep subsidized fuel prices from rising until December 31, 2026. For 2027, the minister asked for time, because the Energy Ministry is still working out what the state can afford together with the Finance Ministry.",
-      "According to CNBC Indonesia, prices at Pertamina stations in Jakarta have not changed since December 1, 2026 and still applied on December 22: Pertalite (subsidized gasoline) at Rp10,000 per liter and subsidized Solar (diesel) at Rp6,800. Pertamax, which is not subsidized, costs Rp15,950.",
+      "According to CNBC Indonesia, prices at Pertamina stations in Jakarta have not changed since December 1, 2026 and still applied on December 22: Pertalite (subsidized gasoline) at Rp10,000 per liter (about 54 cents) and subsidized Solar (diesel) at Rp6,800. Pertamax, which is not subsidized, costs Rp15,950 (about 86 cents).",
       "On December 22, 2026, National Energy Council (DEN) member Saleh Abdurrahman said it is not certain that Pertalite will go up in 2027, and that the decision is in the President's hands."
     ],
     why: {
@@ -98,7 +98,7 @@ window.DAILY_EN = {
         ["Drivers and transport businesses", "Subsidized Solar is still Rp6,800 per liter, so fuel costs won't go up before the year ends."]
       ],
       lose: [
-        ["The state budget", "According to CNBC, the government had paid Rp388 trillion in energy subsidies and compensation by November 2026. That money can't be used for anything else."],
+        ["The state budget", "According to CNBC, the government had paid Rp388 trillion (about $21 billion) in energy subsidies and compensation by November 2026. That money can't be used for anything else."],
         ["Households and businesses planning for 2027", "There is no official fuel price yet from January 1, 2027, so next year's costs are still hard to work out."]
       ]
     },
@@ -124,9 +124,9 @@ window.DAILY_EN = {
   },
   "d20261216-birate": {
     alt: "The Bank Indonesia building on Jalan M.H. Thamrin, Jakarta",
-    title: "Bank Indonesia raises its key interest rate to 6.25%",
+    title: "Indonesia's central bank raises its key interest rate to 6.25%",
     lead: "Loan and savings rates could follow over the next few months.",
-    card: { what: "Bank Indonesia raised it from 6.00% to support the rupiah and keep prices under control.", next: "Banks usually raise their own rates step by step, so borrowing money gets more expensive." },
+    card: { what: "Bank Indonesia raised it from 6.00% to support the rupiah, Indonesia's money, and keep prices under control.", next: "Banks usually raise their own rates step by step, so borrowing money gets more expensive." },
     what: [
       "At its board meeting on December 15–16, 2026, Bank Indonesia (BI) raised the BI-Rate by 0.25 percentage points, from 6.00% to 6.25%.",
       "BI's reasons: to strengthen the rupiah amid global uncertainty, and to make sure 2027 inflation stays within the 2.5±1% target."
@@ -163,7 +163,7 @@ window.DAILY_EN = {
   },
   "d20261216-qris": {
     alt: "A food cart with a QRIS code in its window",
-    title: "QRIS can now be used to pay in Hong Kong",
+    title: "Indonesians can now pay with their phone app in Hong Kong",
     lead: "Pay with an app abroad, without having to change cash first.",
     card: { what: "People can pay with a phone app, with no need to exchange cash first.", next: "Uzbekistan is next, in early 2027. If the rupiah weakens, spending abroad still costs more." },
     what: [
@@ -193,7 +193,7 @@ window.DAILY_EN = {
   },
   "d20261201-inflasi": {
     alt: "Sambal and side dishes for sale at a market stall",
-    title: "Inflation was 3.01% in November, but prices dipped slightly this month",
+    title: "Indonesia's inflation was 3.01% in November, but prices dipped slightly that month",
     lead: "Two numbers, two questions: compared with last year, and compared with last month.",
     card: { what: "Prices are up 3.01% from a year ago. Compared with October they fell 0.04%, mostly because chicken got cheaper.", next: "Prices often rise before Christmas and New Year. BPS, the statistics agency, publishes December's figure in early January." },
     what: [

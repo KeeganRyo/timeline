@@ -7,7 +7,7 @@
   const { esc, IC } = TL;
   const $ = s => root.querySelector(s);
   const nf = (v, d = 0) => v.toLocaleString(window.TL_LOC, { maximumFractionDigits: d, minimumFractionDigits: d });
-  const rp = v => "Rp" + nf(Math.round(v)) + LL(" miliar", " billion");
+  const rp = v => LL("Rp", "$") + nf(Math.round(v)) + LL(" miliar", " million"); // versi Inggris: dolar
   const E0 = 100, BUY = 8, CASH = 0.5;
   const F = [
     { k: "d", lab: LL("Porsi utang (leverage)", "Share of debt (leverage)"), min: 0, max: 85, step: 5, def: 60, fmt: v => v + "%", lo: "0%", hi: "85%" },
@@ -30,7 +30,7 @@
     F.map(f => `<div class="lfield"><div class="cfield"><label for="l${f.k}">${esc(f.lab)}</label><output id="l${f.k}v" for="l${f.k}"></output></div>
       <input type="range" id="l${f.k}" data-lk="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}">
       <div class="cscale" aria-hidden="true"><span>${esc(f.lo)}</span><span>${esc(f.hi)}</span></div></div>`).join("") +
-    `<p class="lnote">${IC("info")}<span>${LL(`Perusahaan contoh: EBITDA (laba operasional) Rp${E0} miliar setahun, dibeli seharga ${BUY}× EBITDA (Rp${E0 * BUY} miliar). Setengah laba tiap tahun dipakai membayar bunga dan cicilan utang. Pajak dan biaya transaksi diabaikan.`, `Example company: EBITDA (operating profit) of Rp${E0} billion a year, bought for ${BUY}× EBITDA (Rp${E0 * BUY} billion). Half of each year's profit goes to interest and paying down debt. Taxes and deal costs are ignored.`)}</span></p>`;
+    `<p class="lnote">${IC("info")}<span>${LL(`Perusahaan contoh: EBITDA (laba operasional) Rp${E0} miliar setahun, dibeli seharga ${BUY}× EBITDA (Rp${E0 * BUY} miliar). Setengah laba tiap tahun dipakai membayar bunga dan cicilan utang. Pajak dan biaya transaksi diabaikan.`, `Example company: EBITDA (operating profit) of $${E0} million a year, bought for ${BUY}× EBITDA ($${E0 * BUY} million). Half of each year's profit goes to interest and paying down debt. Taxes and deal costs are ignored.`)}</span></p>`;
 
   // jalankan satu skenario; d = porsi utang (0..1)
   const run = d => {
@@ -72,7 +72,7 @@
         <p class="cbig">${wiped
           ? LL(`Equity <b>${esc(rp(L.eq0))}</b> <b class="hl">habis</b> dalam ${v.n} tahun.`, `Equity of <b>${esc(rp(L.eq0))}</b> is <b class="hl">wiped out</b> in ${v.n} years.`)
           : LL(`Equity <b>${esc(rp(L.eq0))}</b> jadi <b class="hl">${esc(rp(L.eq))}</b>: ${multTxt(L.moic)} dalam ${v.n} tahun.`, `Equity of <b>${esc(rp(L.eq0))}</b> becomes <b class="hl">${esc(rp(L.eq))}</b>: ${multTxt(L.moic)} in ${v.n} years.`)}</p>
-        <p class="csub">${wiped ? "IRR: −100%." : LL(`IRR sekitar <b>${pctTxt(L.irr)} per tahun</b>.`, `IRR of about <b>${pctTxt(L.irr)} a year</b>.`)} ${LL(`Laba perusahaan bergerak dari Rp${E0} miliar ke Rp${nf(L.e)} miliar, lalu dijual ${nf(v.x, v.x % 1 ? 1 : 0)} kali laba: ${esc(rp(L.ev))}.`, `Company profit moves from Rp${E0} billion to Rp${nf(L.e)} billion, then it sells for ${nf(v.x, v.x % 1 ? 1 : 0)} times profit: ${esc(rp(L.ev))}.`)}</p>
+        <p class="csub">${wiped ? "IRR: −100%." : LL(`IRR sekitar <b>${pctTxt(L.irr)} per tahun</b>.`, `IRR of about <b>${pctTxt(L.irr)} a year</b>.`)} ${LL(`Laba perusahaan bergerak dari Rp${E0} miliar ke Rp${nf(L.e)} miliar, lalu dijual ${nf(v.x, v.x % 1 ? 1 : 0)} kali laba: ${esc(rp(L.ev))}.`, `Company profit moves from $${E0} million to $${nf(L.e)} million, then it sells for ${nf(v.x, v.x % 1 ? 1 : 0)} times profit: ${esc(rp(L.ev))}.`)}</p>
       </div>
       <h4 class="ch4">Who Owns the Company</h4>
       <ul class="lbars">

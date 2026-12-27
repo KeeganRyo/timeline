@@ -1025,6 +1025,8 @@ html.tswitch *,html.tswitch *::before,html.tswitch *::after{transition:backgroun
 .cin:focus-within{border-color:var(--acc-ink)}
 .cin b{font:600 18px var(--serif);color:var(--muted);word-spacing:.08em}
 .cin input{flex:1;width:100%;border:0;background:none;outline:none;color:var(--ink);font:600 24px/1 var(--serif);letter-spacing:-.01em;font-variant-numeric:tabular-nums;word-spacing:.08em}
+.cin input{min-width:0}
+.cin .cusd{flex:none;font:500 13px var(--sans,inherit);color:var(--muted);white-space:nowrap}
 .cpre,.cquick{display:flex;flex-wrap:wrap;gap:6px}
 .cform .chip{background:var(--card)}
 .cform .chip:hover{background:var(--hover)}
@@ -2670,6 +2672,7 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .le-vic .ic{width:19px;height:19px}
 .le-vs b{display:block;font:700 15.5px/1.3 var(--serif);word-spacing:.08em}
 .le-vs p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+@media (max-width:380px){.le-vs{gap:22px}.le-vs>div{padding:14px 12px}}
 .le-vsx{position:absolute;z-index:2;left:50%;top:22px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 11px var(--serif);letter-spacing:.02em;word-spacing:.08em}
 /* bahasa gampangnya */
 .le-tip{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--flame) 14%,var(--bg))}
@@ -2716,7 +2719,7 @@ button.av:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .sc .fc{fill:var(--card);stroke:var(--line3);stroke-width:2}
 .sc .fa{fill:var(--flame)}.sc .fm,.sc .fm2{fill:var(--line3)}.sc .fu{fill:var(--ok)}.sc .fd{fill:var(--bad)}
 .sc .tagb{fill:var(--card);stroke:var(--ink);stroke-width:2}
-.sc .coin{fill:#fbbf24;stroke:#b45309;stroke-width:1.5}.sc text.ct{font-weight:800;fill:#78350f}
+.sc .coin{fill:#fbbf24;stroke:#b45309;stroke-width:1.5}.sc text.ct{font-weight:800;fill:#78350f}.sc .coini{fill:none;stroke:#b45309;stroke-width:1.2;opacity:.7}
 .sc .bill{fill:#bbf7d0;stroke:#15803d;stroke-width:1.5}.sc .billc{fill:none;stroke:#15803d;stroke-width:1.5}
 .sc .dot{fill:var(--ink)}
 .sc .ring{fill:none;stroke:var(--sca);stroke-width:2}

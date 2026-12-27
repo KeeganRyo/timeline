@@ -179,7 +179,8 @@
   const { esc, IC } = TL;
   const $ = s => root.querySelector(s);
   const nf = (v, d = 0) => v.toLocaleString(window.TL_LOC, { maximumFractionDigits: d, minimumFractionDigits: 0 });
-  const rp = v => window.TL_RP(v, 2);
+  const EN = window.TL_LANG === "en"; // versi Inggris: pinjaman contoh dalam dolar, supaya angkanya langsung terasa
+  const rp = v => EN ? "$" + (v < 1000 ? v.toFixed(v % 1 ? 2 : 0) : nf(v)) : window.TL_RP(v, 2);
   const pc = v => nf(v, v < 10 ? 2 : 1) + "%";
 
   const annuity = (P, r, n) => r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
@@ -191,21 +192,22 @@
   };
 
   const form = $("#pform"), out = $("#pout");
-  const PRE_A = [1000000, 5000000, 12000000, 50000000], PRE_N = [6, 12, 24, 36], PRE_R = [0.8, 1, 1.5, 3];
+  const PRE_A = EN ? [1000, 5000, 12000, 50000] : [1000000, 5000000, 12000000, 50000000], PRE_N = [6, 12, 24, 36], PRE_R = [0.8, 1, 1.5, 3];
   form.innerHTML = `
     <label class="cfield" for="pamt"><span>${LL("Jumlah pinjaman", "Loan amount")}</span></label>
-    <div class="cin"><b>Rp</b><input id="pamt" type="text" inputmode="numeric" autocomplete="off" maxlength="14"></div>
-    <div class="cpre">${PRE_A.map(v => `<button type="button" class="chip" data-pa="${v}">${nf(v / 1e6)} ${LL("juta", "million")}</button>`).join("")}</div>
+    <div class="cin"><b>${EN ? "$" : "Rp"}</b><input id="pamt" type="text" inputmode="numeric" autocomplete="off" maxlength="14"></div>
+    <div class="cpre">${PRE_A.map(v => `<button type="button" class="chip" data-pa="${v}">${EN ? rp(v) : `${nf(v / 1e6)} juta`}</button>`).join("")}</div>
     <div class="cfield cyr"><label for="pn">${LL("Tenor", "Loan term")}</label><output id="pnv" for="pn"></output></div>
     <input type="range" id="pn" min="3" max="60" step="1">
     <div class="cquick" role="group" aria-label="${LL("Tenor cepat", "Quick terms")}">${PRE_N.map(n => `<button type="button" class="chip" data-pn="${n}">${n} ${LL("bulan", "months")}</button>`).join("")}</div>
     <div class="cfield cyr"><label for="pr">${LL("Bunga per bulan", "Interest per month")}</label><output id="prv" for="pr"></output></div>
     <input type="range" id="pr" min="0.3" max="5" step="0.1">
     <div class="cquick" role="group" aria-label="${LL("Bunga cepat", "Quick rates")}">${PRE_R.map(r => `<button type="button" class="chip" data-pr="${r}">${nf(r, 1)}%</button>`).join("")}</div>
-    <p class="lnote">${IC("info")}<span>${LL("Bunga efektif di sini memakai cicilan tetap (anuitas), cara yang umum dipakai KPR dan kredit bank. Biaya admin, provisi, asuransi, dan denda belum dihitung. Untuk pinjaman daring, cek izin dan batas biayanya di situs resmi OJK.", "Effective interest here uses fixed payments (an annuity), the usual method for mortgages and bank loans. Admin fees, provision, insurance and penalties are not included. For online loans in Indonesia, check the license and fee caps on the official site of OJK, the financial regulator.")}</span></p>`;
+    <p class="lnote">${IC("info")}<span>${LL("Bunga efektif di sini memakai cicilan tetap (anuitas), cara yang umum dipakai KPR dan kredit bank. Biaya admin, provisi, asuransi, dan denda belum dihitung. Untuk pinjaman daring, cek izin dan batas biayanya di situs resmi OJK.", "Effective interest here uses fixed payments (an annuity), the usual method for mortgages and bank loans. Admin fees, provision, insurance and penalties are not included. Before you borrow online, check that the lender is licensed.")}</span></p>`;
   const aIn = $("#pamt"), nIn = $("#pn"), rIn = $("#pr");
-  let st = { a: 12000000, n: 12, r: 1 };
-  try { const s = JSON.parse(localStorage.getItem("tl.pinjam")); if (s && s.a > 0 && s.n >= 3 && s.n <= 60 && s.r > 0 && s.r <= 5) st = s; } catch {}
+  const KEY = EN ? "tl.pinjam.en" : "tl.pinjam";
+  let st = { a: EN ? 12000 : 12000000, n: 12, r: 1 };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.a > 0 && s.n >= 3 && s.n <= 60 && s.r > 0 && s.r <= 5) st = s; } catch {}
   aIn.value = nf(st.a); nIn.value = st.n; rIn.value = st.r;
 
   const draw = () => {
@@ -214,7 +216,7 @@
     form.querySelectorAll("[data-pa]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.pa === P)));
     form.querySelectorAll("[data-pn]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.pn === n)));
     form.querySelectorAll("[data-pr]").forEach(b => b.setAttribute("aria-pressed", String(Math.abs(+b.dataset.pr - rm) < 1e-9)));
-    try { localStorage.setItem("tl.pinjam", JSON.stringify({ a: P, n, r: rm })); } catch {}
+    try { localStorage.setItem(KEY, JSON.stringify({ a: P, n, r: rm })); } catch {}
     if (!P) { out.innerHTML = `<p class="cempty">${LL("Isi jumlah pinjamannya dulu.", "Enter a loan amount first.")}</p>`; $("#ptable").innerHTML = ""; return; }
 
     const flatPay = P / n + P * r, flatTot = flatPay * n;
@@ -414,4 +416,19 @@
   });
   form.addEventListener("submit", ev => ev.preventDefault());
   draw();
+})();
+
+// Versi Inggris: di samping isian rupiah tertulis kira-kira berapa dolarnya, supaya pembaca luar bisa membayangkan besarnya
+(() => {
+  if (window.TL_LANG !== "en") return;
+  const PER = 18500; // kurs kira-kira, akhir 2026
+  for (const box of document.querySelectorAll(".cin")) {
+    const b = box.querySelector("b"), inp = box.querySelector("input"); if (!b || !inp || b.textContent.trim() !== "Rp") continue;
+    const em = document.createElement("em"); em.className = "cusd"; box.append(em);
+    const paint = () => { const v = +inp.value.replace(/\D/g, "") / PER, r = v < 10 ? v : v < 1000 ? Math.round(v) : Number(v.toPrecision(2));
+      em.textContent = v < .05 ? "" : r >= 1e6 ? `≈ $${(r / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 })}m` : `≈ $${v < 10 ? r.toFixed(2) : r.toLocaleString("en-US")}`; if (em.textContent && inp.id === "camt") em.textContent += " now"; };
+    inp.addEventListener("input", paint);
+    const f = box.closest("form"); if (f) f.addEventListener("click", () => setTimeout(paint));
+    paint();
+  }
 })();

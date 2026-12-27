@@ -1550,7 +1550,10 @@
   // ---- quiz
   const TLT = s => (window.TL_T ? window.TL_T(s) : s); // judul dan tanggal di dalam kalimat
   const quiz = { score: 0, streak: 0, best: Math.max(0, Math.floor(+store.get("best", 0)) || 0), q: null, done: false };
-  const pool = () => items.filter(it => state.personal || !it.personal);
+  // Versi Inggris: kejadian yang hanya dikenal orang Indonesia (mal, perusahaan lokal) tidak ditanyakan di kuis dan game; halaman History tetap lengkap
+  const LUAR = /Indonesia|Indies|\bJava|rupiah|IMF|Sukarno|Soekarno|Soeharto/i;
+  const umum = it => window.TL_LANG !== "en" || it.region !== "indonesia" || (it.field !== "bisnis" && LUAR.test(TLT(it.title)));
+  const pool = () => items.filter(it => (state.personal || !it.personal) && umum(it));
   const rand = arr => arr[Math.floor(Math.random() * arr.length)];
   const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
   const near = (v, n, spread, ok) => {
@@ -1570,7 +1573,7 @@
       }
     }
     if (kind === "age") {
-      const p = rand(people.filter(x => x.x && x.b.m && (state.personal || !x.personal)));
+      const p = rand(people.filter(x => x.x && x.b.m && (state.personal || !x.personal) && (window.TL_LANG !== "en" || x.region !== "indonesia" || LUAR.test(x.name))));
       if (p) {
         const v = age(p.b, p.x);
         return { key: "a:" + p.name, about: [p.name], text: LL(`Di usia berapa ${p.name} wafat?`, `How old was ${TLT(p.name)} at death?`), face: bornItem(p), opts: near(v, 4, 12, x => x > 15).map(x => ({ label: LL(`${x} tahun`, `${x} years old`), ok: x === v })),
@@ -3164,7 +3167,7 @@
     drawHero(); drawGrid();
   }
   const openUnit = ui => window.TL_SHOW?.unit(ui);
-  window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast, nameBox, avatar, fmtWhen, yr, goPane, sfx, bingkai, openUnit, openRima: id => openRima(id), reduceMotion, WZB };
+  window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast, nameBox, avatar, fmtWhen, yr, goPane, sfx, bingkai, openUnit, openRima: id => openRima(id), reduceMotion, WZB, umum };
   renderSaved(); renderMyPhotos();
   syncOrder();
   renderDaily();

@@ -30,7 +30,7 @@
   const shuffle = (arr, R = Math.random) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   // ---- kolam kejadian: publik, sudah dicek, judul tidak membocorkan tahun
-  const POOL = TL.items.filter(it => it.kind === "event" && !it.personal && it.date && Number.isFinite(it.t) && !/\d{3,4}/.test(it.title) && !/\d{3,4}/.test(TLT(it.title)) && it.title.length <= 90);
+  const POOL = TL.items.filter(it => it.kind === "event" && !it.personal && TL.umum(it) && it.date && Number.isFinite(it.t) && !/\d{3,4}/.test(it.title) && !/\d{3,4}/.test(TLT(it.title)) && it.title.length <= 90);
   const yearOf = it => it.date.y;
 
   // =====================================================================
@@ -59,7 +59,7 @@
     const item = id => { const g = gById(id), done = d[id] != null;
       return `<button type="button" class="gdb${done ? " done" : ""}" data-gdaily="${id}">${IC(done ? "circle-check" : g.ic)}<span><b>${esc(g.title)}</b><em>${done ? `${nf(d[id])} ${unitOf(g, d[id])} · ${LL("lihat hasil", "see result")}` : LL("Belum dimainkan", "Not played yet")}</em></span>${IC("arrow-right")}</button>`; };
     daily.innerHTML = `<div class="gdhead"><p class="gdk">${IC("calendar-check")}Daily Challenge · ${prettyDay(t).replace(/ \d+$/, "")}</p>${n ? `<p class="gdstreak" title="${LL("Hari berturut-turut menyelesaikan tantangan harian", "Days in a row you finished the daily challenge")}">${IC("flame")}<b>${n}</b> ${LL("hari", n === 1 ? "day" : "days")}</p>` : ""}</div>
-      <p class="gdsub">${LL("Soalnya sama untuk semua orang hari ini. Satu kali main, lalu bagikan hasilnya.", "Same questions for everyone today. One try, then share your result.")}</p>
+      <p class="gdsub">${LL("Hari ini semua pemain versi Indonesia dapat soal yang sama. Satu kali main, lalu bagikan hasilnya.", "Everyone playing in English gets the same questions today. One try, then share your result.")}</p>
       <div class="gdrow">${item("susun")}${item("tahun")}</div>`;
   };
   const paintHub = () => {
@@ -170,23 +170,23 @@
     </div>`;
   const introHtml = g => {
     if (g.id === "susun") {
-      const A = evT("Sarinah, toserba pertama Indonesia, dibuka"), B = evT("Plaza Indonesia dibuka"), C = evT("Grand Indonesia dibuka"), X = evT("Mal Taman Anggrek dibuka");
+      const [A, B, C, X] = LL(["Sarinah, toserba pertama Indonesia, dibuka", "Plaza Indonesia dibuka", "Grand Indonesia dibuka", "Mal Taman Anggrek dibuka"], ["Model T diluncurkan", "Tembok Berlin runtuh", "iPhone diluncurkan", "Euro diluncurkan"]).map(evT);
       const demo = A && B && C && X ? `<div class="gdsus">
           <div class="gnow"><p class="gk">${LL("Kartu berikutnya", "Next card")}</p>${evTile(X, false)}</div>
           <ol class="gline small">
             <li class="gpl">${evTile(A, true)}</li>
             <li class="gpl">${evTile(B, true)}</li>
-            <li class="gdslot">${IC("arrow-down")}<span>${LL("Taruh di sini: Mal Taman Anggrek dibuka <b>1996</b>, setelah 1990 dan sebelum 2006", "Place it here: Mal Taman Anggrek opened in <b>1996</b>, after 1990 and before 2006")}</span></li>
+            <li class="gdslot">${IC("arrow-down")}<span>${LL("Taruh di sini: Mal Taman Anggrek dibuka <b>1996</b>, setelah 1990 dan sebelum 2006", "Place it here: the euro launched in <b>1999</b>, after 1989 and before 2007")}</span></li>
             <li class="gpl">${evTile(C, true)}</li>
           </ol></div>` : "";
       return introWrap(g, demo,
         step(1, LL("Baca kartu berikutnya", "Read the next card"), LL("Pikirkan: kira-kira terjadi zaman apa? Sebelum atau sesudah kartu yang sudah ada?", "Think: roughly when did it happen? Before or after the cards already on the line?")) +
         step(2, LL("Pilih celah", "Pick a gap"), LL("Tekan <i>Taruh di sini</i> di antara dua kartu. Kartu atas lebih lama, kartu bawah lebih baru.", "Tap <i>Place it here</i> between two cards. Older cards sit higher, newer ones lower.")) +
         step(3, LL("Lihat konteksnya", "See the context"), LL("Benar atau salah, kartu langsung masuk ke tempat yang tepat lengkap dengan tahun dan konteks singkatnya. Salah tiga kali, permainan selesai.", "Right or wrong, the card moves to its correct spot, with the year and a short context. Three mistakes and the game ends.")),
-        LL("Pakai patokan yang kamu tahu. Misalnya, kalau sebuah mal dibuka setelah Plaza Indonesia (1990), ia pasti di bawah kartu itu.", "Use what you already know as an anchor. For example, a mall that opened after Plaza Indonesia (1990) must go below that card."));
+        LL("Pakai patokan yang kamu tahu. Misalnya, kalau sebuah mal dibuka setelah Plaza Indonesia (1990), ia pasti di bawah kartu itu.", "Use what you already know as an anchor. The iPhone came after the Berlin Wall fell (1989), so it goes below that card."));
     }
     if (g.id === "tahun") {
-      const E = evT("Djarum membeli BCA"), y = E ? E.date.y : 2002, gs = y - 4, p = yearPts(y, gs), lo = y - 12, hi = y + 8, pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1);
+      const E = evT(LL("Djarum membeli BCA", "Bitcoin lahir")), y = E ? E.date.y : 2002, gs = y - 4, p = yearPts(y, gs), lo = y - 12, hi = y + 8, pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1);
       const demo = `${E ? `<div class="gnow">${evTile(E, false)}</div>` : ""}
         <div class="gdruler" role="img" aria-label="${LL(`Tebakan ${gs}, jawaban ${y}, meleset 4 tahun`, `Guess ${gs}, answer ${y}, off by 4 years`)}">
           <div class="gdbar"><i class="gdgap" style="left:${pos(gs)}%;width:${(pos(y) - pos(gs)).toFixed(1)}%"></i>
@@ -241,7 +241,7 @@
   // rantai sebab-akibat suku bunga, menyala sesuai arah keputusan
   const chainHtml = d => {
     const up = d > 0, dn = d < 0;
-    const steps = up ? [["trending-up", LL("Suku bunga naik", "Interest rate goes up")], ["credit-card", LL("Kredit dan cicilan lebih mahal", "Loans and instalments cost more")], ["shopping-cart", LL("Belanja dan investasi melambat", "Spending and investment slow down")], ["trending-down", LL("Harga mereda", "Prices cool")]]
+    const steps = up ? [["trending-up", LL("Suku bunga naik", "Interest rate goes up")], ["credit-card", LL("Kredit dan cicilan lebih mahal", "Loans and installments cost more")], ["shopping-cart", LL("Belanja dan investasi melambat", "Spending and investment slow down")], ["trending-down", LL("Harga mereda", "Prices cool")]]
       : dn ? [["trending-down", LL("Suku bunga turun", "Interest rate goes down")], ["hand-coins", LL("Kredit lebih murah", "Loans get cheaper")], ["shopping-cart", LL("Belanja dan investasi naik", "Spending and investment rise")], ["trending-up", LL("Ekonomi tumbuh, harga bisa ikut naik", "The economy grows, prices may rise too")]]
       : [["minus", LL("Suku bunga ditahan", "Interest rate stays put")], ["scale", LL("Biaya kredit tetap", "Loan costs stay the same")], ["clock", LL("Efek keputusan sebelumnya masih berjalan", "Earlier decisions are still working through")]];
     return `<div class="gchain ${up ? "up" : dn ? "down" : "hold"}" aria-label="${LL("Rantai efek suku bunga", "How the interest rate works through the economy")}">${steps.map(([i, t], k) => `${k ? `<span class="gcarr">${IC("arrow-right")}</span>` : ""}<span class="gcst">${IC(i)}<b>${esc(t)}</b></span>`).join("")}</div>
@@ -391,7 +391,7 @@
     ["war", "Untuk membiayai perang, Negeri Corvan memperkenalkan pajak penghasilan 'sementara'. Puluhan tahun setelah perang selesai, pajak itu masih ada.", "To pay for a war, the country of Corvan introduces a 'temporary' income tax. Decades after the war ends, the tax is still there."],
     ["war", "Belanja militer melonjak saat perang. Pemerintah meminjam besar-besaran dan setelah perang usai, utangnya baru lunas satu generasi kemudian.", "Military spending soars during a war. The government borrows heavily, and the debt is only paid off a generation after the war ends."],
     ["leverage", "Sebuah dana investasi meminjam 30 kali modalnya untuk bertaruh. Harga bergerak sedikit ke arah yang salah, dan seluruh modalnya habis dalam seminggu.", "An investment fund borrows 30 times its own capital to place a bet. The price moves slightly the wrong way, and all its capital is gone in a week."],
-    ["leverage", "Rumah tangga membeli rumah dengan uang muka nol persen dan cicilan yang naik setiap tahun. Saat harga rumah berhenti naik, gagal bayar menjalar ke bank.", "Households buy homes with zero down payment and instalments that rise every year. When home prices stop rising, defaults spread to the banks."]
+    ["leverage", "Rumah tangga membeli rumah dengan uang muka nol persen dan cicilan yang naik setiap tahun. Saat harga rumah berhenti naik, gagal bayar menjalar ke bank.", "Households buy homes with zero down payment and installments that rise every year. When home prices stop rising, defaults spread to the banks."]
   ].map(([k, id, en]) => [k, LL(id, en)]);
   function gRima(g, R) {
     const P = (window.RHYMES && window.RHYMES.patterns) || [];
@@ -478,7 +478,7 @@
   const SHOCKS = [
     { h: LL("Harga minyak dunia melonjak", "World oil prices surge"), d: LL("Ongkos transportasi dan listrik naik. Harga ikut terdorong naik, sementara usaha melambat.", "Transport and electricity cost more. Prices get pushed up while business slows."), pi: 1.0, g: -0.3, next: { pi: 0.4 }, ex: "Embargo minyak 1973" },
     { h: LL("Gagal panen, harga beras naik", "Failed harvest, rice prices rise"), d: LL("Pangan adalah porsi besar belanja rumah tangga. Inflasi naik untuk sementara.", "Food is a big part of household spending. Inflation rises for a while."), pi: 0.7 },
-    { h: LL("Bunga di Amerika naik, dana asing keluar", "US rates rise, foreign money leaves"), d: LL("Rupiah melemah sehingga barang impor lebih mahal. Kalau bunga di dalam negeri jauh lebih rendah, tekanannya lebih besar.", "The rupiah weakens, so imports cost more. If rates at home are much lower, the pressure is greater."), pi: 0.4, g: -0.3, fx: true, ex: "Taper tantrum" },
+    { h: LL("Bunga di Amerika naik, dana asing keluar", "US rates rise, foreign money leaves"), d: LL("Rupiah melemah sehingga barang impor lebih mahal. Kalau bunga di dalam negeri jauh lebih rendah, tekanannya lebih besar.", "Your country's money loses value, so imports cost more. If rates at home are much lower, the pressure is greater."), pi: 0.4, g: -0.3, fx: true, ex: "Taper tantrum" },
     { h: LL("Kredit properti sedang booming", "Property lending is booming"), d: LL("Bank berlomba memberi KPR. Ekonomi terasa panas, tapi utang menumpuk.", "Banks race to hand out mortgages. The economy feels hot, but debt is piling up."), g: 0.9, next: { g: -0.4 } },
     { h: LL("Krisis keuangan global", "Global financial crisis"), d: LL("Ekspor anjlok dan perusahaan menunda investasi. Permintaan melemah tajam.", "Exports plunge and companies delay investment. Demand weakens sharply."), g: -2.0, pi: -0.4, ex: "Lehman Brothers bangkrut" },
     { h: LL("Harga komoditas ekspor naik", "Export commodity prices rise"), d: LL("Pendapatan dari sawit dan batu bara melonjak. Belanja di dalam negeri ikut naik.", "Income from palm oil and coal soars. Spending at home rises too."), g: 0.7, pi: 0.2 },

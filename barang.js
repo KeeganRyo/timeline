@@ -135,9 +135,9 @@ window.BARANG = [
     },
     hit: {
       title: "Kalau harga bensin naik¦When fuel gets expensive",
-      say: "Kamu nggak punya motor? Tetap kena. Sayur, beras, dan paketmu semuanya naik truk.¦No motorbike? You still feel it. Your vegetables, rice, and packages all ride on trucks.¦oops",
+      say: "Kamu nggak punya motor? Tetap kena. Sayur, beras, dan paketmu semuanya naik truk.¦No car? You still feel it. Your vegetables, rice, and packages all ride on trucks.¦oops",
       s: [
-        ["fuel", "September 2022, Pertalite naik dari Rp7.650 ke Rp10.000. Solar, bahan bakar truk, ikut naik.¦In September 2022, Pertalite gasoline went from Rp7,650 to Rp10,000. Diesel, the fuel for trucks, went up too.", "key"],
+        ["fuel", "September 2022, Pertalite naik dari Rp7.650 ke Rp10.000. Solar, bahan bakar truk, ikut naik.¦In September 2022, Indonesia's cheapest gasoline went from Rp7,650 to Rp10,000 a liter. Diesel, the fuel for trucks, went up too.", "key"],
         ["truck", "Ongkos truk, bus, dan ojek ikut naik.¦Trucks, buses, and motorbike taxis cost more too."],
         ["shopping-cart", "Setahun itu, harga barang-barang naik hampir 6 persen.¦That year, prices in general went up by almost 6 percent.", "bad"],
         ["hand-coins", "Pemerintah membagikan bantuan uang untuk keluarga miskin.¦The government gave cash to poor families.", "good"]

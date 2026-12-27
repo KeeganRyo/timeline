@@ -280,6 +280,7 @@ async function translate(e) {
   const messages = [{ role: "user", content: `Terjemahkan berita Today's Read ini ke bahasa Inggris Amerika yang sederhana, untuk pembaca yang belum pernah belajar ekonomi dan belum tentu kenal Indonesia.
 
 - Kalimat pendek. Isi dan urutannya harus sama persis: jangan menambah, mengurangi, atau menafsirkan fakta. Jumlah baris di setiap daftar harus sama.
+- Judul dan card harus langsung jelas beritanya terjadi di Indonesia (misalnya "Indonesia's inflation…", "In Indonesia, …"). Angka rupiah pertama di tiap bagian diberi kira-kira dolarnya, misalnya Rp10,000 (about 54 cents), Rp883 billion (about $48 million); pakai kurs sekitar Rp18,500 per dolar. Nama merek atau lembaga Indonesia dijelaskan dengan 2-4 kata saat pertama muncul.
 - Format angka Inggris: 6.25%, Rp10,000, Rp388 trillion, December 18, 2026. "triliun" = trillion, "miliar" = billion, "juta" = million.
 - Jelaskan singkatan Indonesia dengan kata biasa saat pertama muncul, misalnya "Statistics Indonesia (BPS)".
 - Jangan menebak jenis kelamin orang: pakai nama, jabatan, atau they.

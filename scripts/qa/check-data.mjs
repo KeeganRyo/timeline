@@ -176,6 +176,15 @@ if (L) {
     for (const k of have) if (!want.includes(k)) err("mudah", `${id}:${k}: kalimat sehari-hari tanpa kartu`);
   }
   for (const id of Object.keys(MU)) if (!lessons.has(id)) err("mudah", `${id}: pelajaran tidak ada`);
+  // Versi Inggris dibaca orang yang belum tentu kenal Indonesia: contoh sehari-hari memakai dolar. Rupiah hanya untuk kejadian atau aturan nyata di Indonesia,
+  // di pelajaran-pelajaran ini, dan pelajarannya harus menyebut Indonesia atau rupiah.
+  const RP_EN = new Set("u2l3 u3l2 u4l1 u4l2 u4l3 u6l2 u7l1 u9l3 u23l2 u23l3 u31l3 u45l2 u46l1 u47l3 u50l1 u54l1 u56l3".split(" "));
+  { const E = loadLang(["ideas.en.js", "learn.en.js"]);
+    for (const l of E.LEARN.units.flatMap(u => u.lessons)) {
+      const t = JSON.stringify([l, (E.LEARN.meta || {})[l.id], Object.values(MU[l.id] || {}).map(x => String(x).split("¦")[1])]);
+      if (/Rp ?\d/.test(t) && !(RP_EN.has(l.id) && /Indonesia|rupiah/i.test(t))) err("inggris", `${l.id}: contoh di versi Inggris memakai rupiah (${(t.match(/.{0,40}Rp ?\d.{0,20}/) || [""])[0]})`);
+    }
+    for (const x of W.TEBAK || []) { const t = JSON.stringify(x.en || ""); if (/Rp ?\d/.test(t) || (/rupiah/i.test(t) && !/Indonesia/.test(t))) err("inggris", `pertanyaan di Home memakai rupiah tanpa konteks: ${(x.en || {}).q}`); } }
   const kid = new Set(); for (const k of W.KATA || []) {
     if (k.length !== 6 || kid.has(k[0])) err("mudah", `kata "${k[0]}": baris tidak lengkap atau ganda`); kid.add(k[0]);
     if (k[0] !== "-lewati") for (const n of [0, 1]) if (k[n] !== "-" && (!k[2 + n] || k[2 + n].length > 70)) err("mudah", `kata "${k[n]}": arti kosong atau lebih dari 70 huruf`);

@@ -57,8 +57,8 @@
 "daily1": "Ini berita hari ini. Baca pelan-pelan, ya.",
 "daily2": "Kamu sudah baca. Mantap!",
 "u0l1-0": "Kamu ingin lima mainan, tapi uangmu cukup untuk satu. Semua orang punya masalah yang sama, termasuk negara.",
-"u0l1-2": "Kalau uangmu cukup untuk satu, kamu harus memilih. Ilmu ekonomi belajar soal memilih seperti itu.",
-"u0l2-0": "Kamu memilih main, jadi tidak ikut jaga toko dan tidak dapat upah. Upah yang kamu lepas itu juga harga dari bermain.",
+"u0l1-2": "Udara ada di mana-mana, jadi gratis. Barang lain terbatas, jadi kita harus memilih. Itu yang dipelajari ekonomi.",
+"u0l2-0": "Sabtu ini kamu bisa jaga toko dan dapat Rp50.000. Kamu pilih main. Jadi harga tersembunyi dari main: Rp50.000.",
 "u0l2-2": "Kartu yang cuma ada satu di dunia pasti mahal. Kartu yang semua orang punya, murah.",
 "u0l2-4": "Dulu Belanda memilih pulau kecil penuh pala dan melepas Manhattan. Waktu itu pala lebih berharga.",
 "u0l3-0": "Ibu mengatur uang belanja supaya cukup sebulan. Itulah arti pertama kata ekonomi: mengurus rumah.",
@@ -87,7 +87,7 @@
 "u4l1-a0": "Setelah merdeka, Indonesia masih memakai uang Jepang dan Belanda. Setahun kemudian barulah punya uang sendiri.",
 "u4l2-0": "Harga uang bisa ditentukan dan dijaga. Bisa juga dibiarkan naik turun seperti harga cabai.",
 "u4l2-3": "Pemerintah sengaja menurunkan nilai rupiah. Barang Indonesia jadi terasa murah bagi pembeli luar negeri.",
-"u4l3-0": "Utangnya dalam dolar, gajinya dalam rupiah. Begitu dolar jadi mahal, utangnya terasa berkali-kali lipat.",
+"u4l3-0": "Banyak perusahaan berutang dolar, tapi penghasilannya rupiah. Begitu dolar mahal, utangnya terasa berkali-kali lipat.",
 "u4l3-3": "Rupiah jatuh, perusahaan tutup, harga naik, orang marah, dan presiden pun turun. Semuanya berantai.",
 "u5l1-0": "Bayangkan warung dipotong jadi seratus bagian kecil. Membeli satu bagian berarti kamu ikut punya warung itu.",
 "u5l1-3": "Kalau mau menjual potonganmu, harus ada tempat bertemu pembelinya. Pasar potongan perusahaan itu namanya bursa.",
@@ -176,7 +176,7 @@
 "u14l3-2": "Bangsawan dulu menitipkan tanahnya ke teman supaya tidak ditagih raja. Dari akal itu lahirlah trust.",
 "u14l3-3": "Satu orang mengumpulkan puluhan perusahaan minyak dalam satu genggaman. Pesaing hampir tidak ada lagi.",
 "u15l1-0": "Kalau es krim diskon, kamu mau beli dua. Kalau mahal, mungkin tidak jadi. Keinginan membeli itu namanya demand.",
-"u15l1-1": "Kalau gelang laku mahal, kamu semangat membuat banyak. Kalau murah, malas. Barang yang mau dijual itu namanya supply.",
+"u15l1-1": "Kalau cabai laku mahal, petani semangat menanam banyak. Kalau murah, malas. Barang yang mau dijual itu namanya supply.",
 "u15l1-3": "Penjual mau Rp10.000, kamu mau Rp6.000. Akhirnya setuju di Rp8.000. Harga pasar lahir dari tawar-menawar seperti itu.",
 "u15l2-0": "Pemerintah berkata: barang ini tidak boleh dijual lebih mahal dari sekian. Batas atas itu namanya price ceiling.",
 "u15l2-1": "Kaisar ini melarang harga naik, tapi koinnya sendiri dibuat dari logam yang makin sedikit. Harganya tetap naik.",
@@ -312,11 +312,11 @@
 "u29l3-0": "Seratus penjual cabai yang sama tidak bisa seenaknya. Kedai kopi bisa sedikit lebih mahal karena rasanya beda.",
 "u29l3-1": "Makin sedikit penjualnya, makin bebas mereka menentukan harga. Kamu tidak punya banyak pilihan.",
 "u29l3-4": "Pertandingan bola butuh wasit supaya tidak ada yang curang. Dunia usaha juga punya wasit, namanya KPPU.",
-"u29l4-0": "Tetangga membakar sampah, asapnya masuk rumahmu. Kamu yang rugi, tapi ia tidak membayar apa-apa.",
+"u29l4-0": "Asap pabrik masuk ke rumah-rumah di sebelahnya. Warga jadi sakit, tapi pabriknya tidak membayar apa-apa.",
 "u29l4-1": "Lampu jalan menerangi semua orang, juga yang tidak ikut bayar. Akhirnya tidak ada yang mau membayar sendiri.",
-"u29l4-3": "Penjual tahu motornya sering mogok, kamu tidak tahu. Karena takut ditipu, kamu cuma mau membayar murah.",
+"u29l4-3": "Penjual tahu mobilnya sering mogok, kamu tidak tahu. Karena takut ditipu, kamu cuma mau membayar murah.",
 "u29l5-0": "Main suit: pilihanmu tergantung tebakanmu soal lawan. Banyak keputusan dagang juga begitu.",
-"u29l5-1": "Dua anak ketahuan memecahkan kaca dan ditanya terpisah. Diam atau mengadu? Nasibmu tergantung pilihan temanmu juga.",
+"u29l5-1": "Dua tersangka ditanya di ruang terpisah. Diam atau mengaku? Hukumannya tergantung pilihan temannya juga.",
 "u29l5-3": "Lima penjual janji tidak menurunkan harga. Satu diam-diam menurunkan supaya laku. Janjinya pun bubar.",
 "u30l1-0": "Bayangkan satu negara sebagai satu pasar besar. Semua yang membeli di satu sisi, semua yang membuat di sisi lain.",
 "u30l1-1": "Ada satu buku pelajaran yang dipakai mahasiswa di seluruh dunia. Dari buku itu kita mengenal gambaran besarnya.",
@@ -376,7 +376,7 @@
 "u40l1-1": "Semua pelajaranmu tadi ternyata cuma tujuh ide. Lihat, kamu sudah kenal semuanya.",
 "u40l1-3": "Kakak dapat kue lebih banyak. Kakak senang, tapi jatah adik berkurang. Jadi selalu tanya: siapa yang kena, lalu apa yang terjadi?",
 "u41l1-0": "Tinggal satu es krim, tapi sepuluh anak mau. Yang berani bayar paling mahal yang dapat. Begitulah harga naik.",
-"u41l1-2": "Kalau es teh laku mahal, besok banyak yang ikut jualan es teh. Penjualnya jadi banyak, harganya turun lagi.",
+"u41l1-2": "Cabai lagi mahal, jadi petani ramai-ramai menanam cabai. Cabainya jadi banyak, harganya turun lagi.",
 "u41l2-0": "Bahan gelangmu Rp5.000, tapi hanya boleh dijual Rp3.000. Kamu pasti berhenti membuatnya, kan?",
 "u41l2-1": "Tahun 2022 pemerintah melarang minyak goreng dijual mahal. Akibatnya, minyak goreng malah susah dicari di toko.",
 "u41l2-3": "Lebih dari 1.700 tahun lalu, kaisar Romawi melarang harga naik. Penjual malah menyembunyikan barangnya.",
@@ -486,7 +486,7 @@
 "u55l1-a0": "Tanpa garam, makanan hambar dan cepat busuk. Semua orang pasti membelinya, jadi raja memungut uang dari garam.",
 "u55l2-0": "Semua petani panen bersamaan, berasnya kebanyakan, harganya jatuh. Pemerintah membeli sebagian supaya petani tidak rugi.",
 "u55l2-2": "Kalau ada yang janji membeli semua kuemu, kamu akan membuat sebanyak mungkin. Akhirnya kue menumpuk.",
-"u55l3-0": "Di bus yang sama, harganya bisa beda. Yang pesan duluan bayar murah, yang mendadak bayar mahal.",
+"u55l3-0": "Di pesawat yang sama, harganya bisa beda. Yang pesan duluan bayar murah, yang mendadak bayar mahal.",
 "u55l3-2": "Pelajar dapat harga murah, yang buru-buru bayar mahal. Penjual menebak seberapa sanggup kamu membayar.",
 "u55l3-a0": "Kelas termurah sengaja dibuat tidak nyaman. Orang yang punya uang jadi mau membayar kelas yang lebih mahal.",
 "u56l1-0": "Negara juga punya celengan untuk keadaan darurat. Isinya dolar, karena penjual luar negeri tidak mau rupiah.",
@@ -634,9 +634,9 @@
 "daily1": "Here's today's story. Take your time.",
 "daily2": "You've read it. Nice!",
 "u0l1-0": "You want five toys but can only afford one. Everyone has this problem, even countries.",
-"u0l1-2": "If you can only afford one, you have to choose. Economics is about choices like that.",
-"u0l2-0": "You choose to play, so you skip the shop job and its pay. The pay you gave up is part of the price of playing.",
-"u0l2-2": "A card with only one copy in the world is expensive. A card everyone has is cheap.",
+"u0l1-2": "Air is everywhere, so it's free. Most things aren't, so we have to choose. Economics is about those choices.",
+"u0l2-0": "This Saturday you could earn $10 helping at a shop. You go play instead. So playing has a hidden price: $10.",
+"u0l2-2": "A trading card with only one copy in the world costs a lot. A card everyone has is cheap.",
 "u0l2-4": "Long ago the Dutch kept a tiny nutmeg island and let go of Manhattan. Back then, nutmeg was worth more.",
 "u0l3-0": "A parent makes the grocery money last all month. That's the first meaning of economy: running a home.",
 "u0l3-2": "A home needs someone to manage its money, and so does a country. Over time, the word grew to cover both.",
@@ -645,37 +645,37 @@
 "u1l2-0": "A sack of coins is heavy. So people left the coins with someone and carried only the paper receipt.",
 "u1l2-1": "Money is just paper. It's worth something because everyone trusts it can be spent.",
 "u1l3-0": "It's like a score in a game: no coins really move, only the numbers change.",
-"u1l3-2": "QRIS pays with your normal rupiah by phone. Bitcoin is a different kind of money that no bank looks after.",
+"u1l3-2": "In Indonesia, one code called QRIS lets you pay any shop by phone. Bitcoin is different: no bank looks after it.",
 "u2l1-0": "A bank is like a friend in the middle: it takes money from people who have extra and lends it to those who need it.",
 "u2l1-2": "Renting a bike costs money. So does borrowing money, and that rent is called interest.",
 "u2l1-a0": "Carrying a bag of coins is heavy and thieves may take it. So people left it with a money changer.",
 "u2l2-0": "Your money is out on loan to someone else. If everyone wants theirs back today, the bank won't have enough.",
-"u2l2-3": "Twice, banks were closed, and savers at other banks got scared too. Fear spreads from person to person.",
+"u2l2-3": "Twice in Indonesia, banks were closed, and savers at other banks got scared too. Fear spreads from person to person.",
 "u2l3-0": "If a bank goes bankrupt, someone pays back your savings. It's like the net under a circus performer.",
 "u2l3-3": "Someone checks whether banks and loan apps play fair. In Indonesia that referee is called OJK.",
-"u3l1-0": "It's still Rp10,000, but it buys fewer meatballs. Prices that keep going up like this are called inflation.",
+"u3l1-0": "It's still $10, but it buys one bowl of soup instead of two. Prices that keep going up are called inflation.",
 "u3l1-3": "When money is everywhere, people spend it easily. Sellers then dare to raise prices.",
-"u3l2-0": "Imagine fried rice costing more every day, even between morning and night. Money becomes almost meaningless.",
+"u3l2-0": "Imagine lunch costing more every day, even between morning and night. Money becomes almost meaningless.",
 "u3l2-2": "This happened in Indonesia in the 1960s. Money kept being printed, and prices kept climbing.",
 "u3l3-0": "A normal bank keeps your money. A central bank looks after all the banks and the value of a country's money.",
 "u3l3-2": "When borrowing costs more, people think twice before spending. A central bank can steer that cost.",
-"u4l1-0": "To shop in America, you first swap your rupiah. How many rupiah for one dollar? That's the exchange rate.",
+"u4l1-0": "Visit Indonesia and you swap dollars for rupiah, its money. How many rupiah per dollar? That's the exchange rate.",
 "u4l1-2": "One dollar used to cost Rp15,000, now it costs Rp17,000. The number went up, so the rupiah got weaker.",
 "u4l1-a0": "After independence, Indonesia still used Japanese and Dutch money. A year later it finally had its own.",
 "u4l2-0": "The price of money can be set and held in place. Or it can go up and down like chili prices.",
 "u4l2-3": "The government lowered the rupiah's value on purpose. That made Indonesian goods feel cheap to buyers abroad.",
-"u4l3-0": "They owed dollars but earned rupiah. When dollars got pricey, the debt felt many times bigger.",
+"u4l3-0": "Indonesian companies owed dollars but earned rupiah. When dollars got pricey, the debt felt many times bigger.",
 "u4l3-3": "The rupiah fell, companies closed, prices rose, people got angry, and the president stepped down. A chain.",
 "u5l1-0": "Imagine a shop cut into a hundred small pieces. Buy one piece and you own a bit of the shop.",
 "u5l1-3": "To sell your piece, you need a place to meet buyers. That market for pieces of companies is a stock exchange.",
 "u5l1-a0": "Buying a ship alone costs too much. So many people paid for it together, then shared the wins and the losses.",
 "u5l2-0": "Everyone fights over the same sticker until its price goes crazy. Then they get bored and nobody wants it.",
 "u5l2-3": "When someone yells \"fire!\", everyone runs for the door. In the stock market, everyone sells at once.",
-"u5l3-0": "A bag worth Rp100,000 is on sale for Rp50,000. If the bag really is good, that's a good time to buy.",
+"u5l3-0": "A $50 bag is on sale for $25. If the bag really is good, that's a good time to buy.",
 "u5l3-2": "A tree gives fruit, you plant the seeds, and soon there are many trees. Money put back to work grows like that.",
 "u5l3-4": "The winner is often not the smartest. It's the one who is patient and doesn't pay too much in fees.",
 "u6l1-0": "A country plans its money in and money out, just like your family. In Indonesia that yearly plan is called APBN.",
-"u6l1-3": "Say fuel should cost Rp12,000 but you pay Rp10,000. The government pays the rest. That's a subsidy.",
+"u6l1-3": "Say a tank of fuel should cost $40 but you pay $30. The government pays the rest. That's a subsidy.",
 "u6l2-0": "Sometimes a country's money isn't enough, so it borrows. The lender can be a bank, or even you.",
 "u6l2-2": "Borrowing is fine if you can pay it back. If you can't, everyone carries the burden for years.",
 "u6l3-0": "Indonesia used to sell a lot of oil. Suddenly its price rose about fourfold, like winning a lottery.",
@@ -687,8 +687,8 @@
 "u7l1-0": "Many companies borrowed American dollars because it was cheap. They forgot the dollar's price could jump.",
 "u7l1-2": "The dollar jumped, debts swelled, and people feared for their banks. One problem set off the next.",
 "u7l2-0": "Many Americans got loans for homes they couldn't afford. When they couldn't pay, banks fell too.",
-"u7l2-2": "A big ship far away tipped over and its waves reached us. But this time, savings were protected.",
-"u7l3-0": "Everyone had to stay home. Shops, buses and cinemas went quiet, so money stopped moving around.",
+"u7l2-2": "A big ship far away tipped over and its waves reached Indonesia. But this time, savings were protected.",
+"u7l3-0": "Everyone had to stay home. Shops, buses and movie theaters went quiet, so money stopped moving around.",
 "u7l3-2": "When an economy shrinks for six months in a row, it's called a recession. Indonesia had one in 2020.",
 "u8l1-0": "A country can also run out of money. Then it says: sorry, I can't pay my debts.",
 "u8l1-2": "You owe your friend their kind of candy, not yours. If their candy gets pricey, your debt gets heavier.",
@@ -702,9 +702,9 @@
 "u9l1-4": "Oil from palm fruit can also fuel trucks. That way Indonesia doesn't have to buy as much diesel.",
 "u9l2-0": "Factories and power plants need coal the way a stove needs gas. Indonesia sells it to many countries.",
 "u9l2-2": "Sell umbrellas as the rain starts and business is great. Two months later it's dry. Timing matters a lot.",
-"u9l2-3": "Your family needs rice, but the neighbor pays more. Who gets it? Coal brings up the same question.",
+"u9l2-3": "Your family needs bread, but the neighbor pays more for it. Who gets it? Coal brings up the same question.",
 "u9l3-0": "Raw potatoes are cheap, chips cost more. Indonesia wants to sell the \"chips\", not the potatoes.",
-"u9l3-2": "Raw nickel rock can no longer be sold abroad. So factories were built here, and sales grew much bigger.",
+"u9l3-2": "Raw nickel rock can no longer be sold abroad. So factories were built in Indonesia, and sales grew much bigger.",
 "u9l3-4": "Digging up the ground makes money, but it can ruin rivers and forests. That has to count too.",
 "u10l1-0": "Keep a little money for a bad day, like when you're sick or your phone breaks. That's an emergency fund.",
 "u10l1-2": "An umbrella must be ready when it rains. Rainy-day money is the same: it must be there when you need it.",
@@ -718,12 +718,12 @@
 "u11l1-0": "Kings once thought the richest country was the one with the most gold. So they piled it up in their vaults.",
 "u11l1-2": "Some said all wealth grows from the soil. Farmers grow it, everyone else just shares it out.",
 "u11l1-3": "Then someone said: not gold, not land. Wealth comes from people working and making things.",
-"u11l2-0": "A worker makes shoes worth Rp100,000 but is paid Rp30,000. Where does the rest go? Marx asked that.",
+"u11l2-0": "A worker makes shoes worth $100 but is paid $30. Where does the rest go? Marx asked that.",
 "u11l2-1": "Water is vital but cheap. Diamonds aren't vital but cost a lot. Why? Because water is plentiful.",
 "u11l2-3": "If everyone is afraid to spend, shops go quiet and people lose jobs. Someone has to start spending.",
 "u11l3-0": "Too much money around makes prices rise. So keep the amount of money under control, says this idea.",
 "u11l3-2": "With lower taxes, people are keener to work. That's the idea, but the government also gets less money.",
-"u11l3-3": "People aren't robots. Losing Rp100,000 hurts more than getting Rp100,000 feels good.",
+"u11l3-3": "People aren't robots. Losing $100 hurts more than getting $100 feels good.",
 "u12l1-0": "Buy an old house, fix it up, sell it for more. Here, instead of houses, they buy whole companies.",
 "u12l1-2": "Some people own the money, others put it to work. Each side has its own name.",
 "u12l1-3": "The people who manage the money get paid twice. There's a yearly fee, plus a share of the profit.",
@@ -738,7 +738,7 @@
 "u13l1-3": "An average grade tells you how a whole class is doing. An index does that for stock prices.",
 "u13l2-0": "Lend a friend money and you're promised it back. Own part of the shop and you win or lose with it.",
 "u13l2-1": "Almost 900 years ago, the city of Venice was already borrowing from its people. It's a very old idea.",
-"u13l2-3": "Your paper pays Rp6 a year. New ones pay Rp8. Yours is less wanted now, so you must sell it for less.",
+"u13l2-3": "Your paper pays $6 a year. New ones pay $8. Yours is less wanted now, so you must sell it for less.",
 "u13l2-5": "One friend often pays you back late. If you still lend to them, you'd want a bigger reward.",
 "u13l3-0": "Lending your bike for a day feels safer than for a year. Here, money is lent only for a short time.",
 "u13l3-2": "It used to be only for the rich. Then someone pooled money from many people so everyone could join.",
@@ -753,14 +753,14 @@
 "u14l3-2": "Nobles once left their land with friends so the king couldn't charge them. That trick became the trust.",
 "u14l3-3": "One man gathered dozens of oil companies in a single hand. There was hardly any rival left.",
 "u15l1-0": "When ice cream is on sale, you want two. When it's pricey, maybe none. That wish to buy is called demand.",
-"u15l1-1": "If bracelets sell for a lot, you'll make many. If they're cheap, you won't bother. What sellers offer is called supply.",
-"u15l1-3": "The seller wants Rp10,000, you want Rp6,000. You settle on Rp8,000. Market prices come from bargains like that.",
+"u15l1-1": "When chilies sell for a lot, farmers grow more. When they're cheap, they don't bother. What sellers offer is called supply.",
+"u15l1-3": "The seller wants $10, you want to pay $6. You settle on $8. Market prices come from bargains like that.",
 "u15l2-0": "The government says: you can't sell this for more than so much. That upper limit is called a price ceiling.",
-"u15l2-1": "This emperor banned price rises while putting less and less metal in his own coins. Prices rose anyway.",
-"u15l2-3": "Cooking oil prices were capped to keep them low. Sellers lost money, so the oil vanished from shelves.",
-"u15l3-0": "If there's only one canteen, it sets any price it likes. If there are ten, they compete for you.",
-"u15l3-1": "The VOC wanted to be the only nutmeg seller in the world. A lone seller can charge whatever it likes.",
-"u15l3-3": "With one canteen you can't go elsewhere. With ten, the sellers have to win you over.",
+"u15l2-1": "A Roman emperor banned price rises, but kept putting less silver in his own coins. Prices rose anyway.",
+"u15l2-3": "In 2022, Indonesia capped the price of cooking oil. Sellers lost money, so the oil vanished from shelves.",
+"u15l3-0": "If your school has one snack stand, it sets any price it likes. If there are ten, they compete for you.",
+"u15l3-1": "The VOC, a Dutch trading company, wanted to be the world's only nutmeg seller. Alone, it could charge anything.",
+"u15l3-3": "With one snack stand, you have nowhere else to go. With ten, each one has to win you over.",
 "u16l1-0": "A village has a little flour. What should they make, who makes it, and who gets to eat it?",
 "u16l1-1": "Who decides? It could be old customs, the government, buyers and sellers, or a mix.",
 "u16l1-3": "One person has to guess everyone's shoe size. Almost impossible. Prices help show what's missing.",
@@ -781,8 +781,8 @@
 "u17l3-3": "Cooking at home every day isn't counted. Cook the same meal in a restaurant and it is. Strange, right?",
 "u18l1-0": "You have lots of mangoes, your neighbor has lots of eggs. Trading is easier than making everything.",
 "u18l1-1": "Your sister is faster at everything. It's still better if she cooks and you wash up. You both finish sooner.",
-"u18l1-4": "Cheap clothes from abroad please shoppers. But they make life hard for tailors here.",
-"u18l2-0": "You sell a neighbor cake for Rp10,000 and buy juice for Rp7,000. The extra Rp3,000 is a surplus.",
+"u18l1-4": "Cheap clothes from abroad please shoppers. But they make life hard for tailors at home.",
+"u18l2-0": "You sell a neighbor cake for $10 and buy juice from them for $7. The extra $3 is a surplus.",
 "u18l2-1": "Goods from abroad pay an extra fee to come in. Usually it's the shoppers in that country who end up paying.",
 "u18l2-3": "Two big kids keep hitting back at each other. The smaller kids nearby get pushed around too.",
 "u18l3-0": "Many countries made your phone. One made the screen, one the chip, and another put it together.",
@@ -795,7 +795,7 @@
 "u19l2-2": "You sell cake to a friend who will pay next month. On paper you made a profit, but your wallet is empty.",
 "u19l2-5": "Borrowing a little can help. Borrowing too much keeps you up at night, especially when sales are slow.",
 "u19l2-a0": "All money comes from somewhere and goes somewhere. Write down both and the two sides will always match.",
-"u19l3-0": "A shop earns Rp1 million a year and costs Rp15 million. It takes 15 years to earn it back. Pricey or cheap?",
+"u19l3-0": "A shop earns $10,000 a year and costs $150,000. It takes 15 years to earn it back. Pricey or cheap?",
 "u19l3-2": "It's like checking a child's height, weight and age. One number alone can't tell you if they're healthy.",
 "u19l3-4": "Some bananas are cheap because they're nearly rotten. Sometimes there's a reason for a low price.",
 "u20l1-0": "A short tree is easy to climb but has little fruit. A tall one has more, but you might fall. Which one?",
@@ -808,7 +808,7 @@
 "u20l3-1": "Spend the same amount every month. When it's cheap you get more, when it's pricey you get less.",
 "u20l3-3": "One plant grows too big and shades the others. Trim it now and then to bring back the balance.",
 "u21l1-0": "Losing a candy feels worse than getting one feels good. That's just how our brains work.",
-"u21l1-2": "A shirt marked down from Rp200,000 to Rp100,000 feels cheap at once. But is it really a good shirt?",
+"u21l1-2": "A shirt marked down from $40 to $20 feels cheap at once. But is it really a good shirt?",
 "u21l1-3": "Almost everyone thinks they're the best at riding a bike. They can't all be right, can they?",
 "u21l2-0": "Everyone is in line, so you join without knowing what's for sale. People have done this for centuries.",
 "u21l2-1": "All your friends have the new toy and you're afraid of missing out. That's not a good reason to buy.",
@@ -818,12 +818,12 @@
 "u22l1-0": "Kings needed money for wars, so banks were set up to lend it. Over time they came to guard the nation's money.",
 "u22l1-1": "Everyone suddenly wants their money back. The bank runs out, so another bank stands ready to help it.",
 "u22l1-3": "This bank used to be Dutch. After independence, Indonesia took it over and it became Bank Indonesia.",
-"u22l2-0": "Bank Indonesia sets one number: how costly borrowing is. Other banks then follow it.",
+"u22l2-0": "The central bank sets one number: how costly borrowing is. Other banks then follow it.",
 "u22l2-2": "It's like bitter medicine: prices stop rising. But business slows and some people lose their jobs.",
-"u22l2-3": "If saving in America pays more, people move their money there. The rupiah then gets weaker.",
+"u22l2-3": "If saving in America pays more, people move their money there. Indonesia's money, the rupiah, then gets weaker.",
 "u22l3-0": "Borrowing was almost free, yet people were still afraid to spend. So the central bank added money another way.",
 "u22l3-2": "If kids set their own allowance, they'd keep asking for more. That's why printing money is kept apart from politicians.",
-"u22l3-3": "In 1998 many banks were about to fail. Bank Indonesia lent them money, but much of it was never paid back.",
+"u22l3-3": "In 1998, many Indonesian banks were about to fail. The central bank lent them money, but much of it never came back.",
 "u23l1-0": "Everyone pays a little for roads, schools and hospitals. What they pay is called tax.",
 "u23l1-1": "Some tax comes out of your pay, some is hidden in the price of things. You often don't notice the second kind.",
 "u23l1-4": "Everyone agrees we need taxes. The argument is over who pays how much, and what the money is for.",
@@ -844,7 +844,7 @@
 "u24l3-2": "The world may stop using coal. Then an expensive mine could become worthless.",
 "u24l3-4": "There's a leaf on the package, but that doesn't make it good for nature. Ask for proof.",
 "u25l1-0": "A credit card is like a friend who pays for you first. You pay back later, and if you're late, you pay extra.",
-"u25l1-1": "You owe Rp1 million but pay only Rp50,000. What's left keeps growing, like a snowball.",
+"u25l1-1": "You owe $1,000 but pay only $50. What's left keeps growing, like a snowball.",
 "u25l1-3": "One small payment feels light. Ten of them at once get heavy, like a bag full of stones.",
 "u25l2-0": "You've paid back half, but you're still charged as if you owe it all. That's flat interest.",
 "u25l2-2": "Some lenders are supervised, others are wild and threaten people. Check the name before you borrow.",
@@ -852,7 +852,7 @@
 "u25l3-0": "Imagine your pay is ten candies. Don't let more than about three go to paying debts.",
 "u25l3-2": "Have several debts? Start with the most expensive one, or with the smallest to keep your spirits up.",
 "u25l3-4": "Too many people got loans for homes they couldn't afford. In the end everyone was hurt.",
-"u26l1-0": "A stall used to stick up many codes for many apps. Now one code works for all of them.",
+"u26l1-0": "In Indonesia, a food stall used to stick up many codes for many apps. Now one code works for all of them.",
 "u26l1-1": "A digital wallet is like a wallet on your phone. A digital bank is a real bank without counters.",
 "u26l1-5": "Handing over cash hurts a little. Tapping a phone doesn't, so it's easy to overspend.",
 "u26l2-0": "Imagine a notebook copied by thousands of people. If one person cheats, everyone else can tell.",
@@ -883,17 +883,17 @@
 "u29l1-0": "Watching one ant up close is micro. Looking at the whole nest from above is macro.",
 "u29l1-2": "You've had two slices of cake. Would one more be nice or make you sick? Only the next slice matters.",
 "u29l1-4": "You bought the ticket and the movie is bad. Staying won't bring the money back, so think only about your time.",
-"u29l2-0": "Selling iced tea: you pay for the table even on a slow day. You only use sugar and tea when someone buys.",
+"u29l2-0": "You sell iced tea. You pay for the table even on a slow day. You only use tea and sugar when someone buys.",
 "u29l2-2": "You spent money on an iced tea kit. Sell enough cups and that money comes back. That moment is break-even.",
 "u29l2-4": "Cooking for one is a lot of work. Cook for a hundred and each plate costs less.",
 "u29l3-0": "A hundred sellers with the same chilies can't charge extra. A coffee shop can, because its taste is different.",
 "u29l3-1": "The fewer sellers there are, the freer they are to set prices. You don't have many other choices.",
-"u29l3-4": "A football match needs a referee so nobody cheats. Business has one too. In Indonesia it's called KPPU.",
-"u29l4-0": "A neighbor burns trash and the smoke fills your house. You suffer, but they pay nothing.",
+"u29l3-4": "A soccer game needs a referee so nobody cheats. Business has one too. In Indonesia it's called KPPU.",
+"u29l4-0": "Smoke from a factory drifts into the homes next door. The neighbors get sick, but the factory pays nothing.",
 "u29l4-1": "A street light shines on everyone, even people who didn't pay. So nobody wants to pay for it alone.",
-"u29l4-3": "The seller knows the motorbike keeps breaking down. You don't. Afraid of being tricked, you offer little.",
+"u29l4-3": "The seller knows the car keeps breaking down. You don't. Afraid of being tricked, you offer little.",
 "u29l5-0": "In rock-paper-scissors, your move depends on what you think the other will do. Business is often like that.",
-"u29l5-1": "Two kids break a window and are asked separately. Stay quiet or tell? Your fate depends on your friend's choice too.",
+"u29l5-1": "Two suspects are questioned in separate rooms. Stay quiet or confess? Your fate depends on the other one, too.",
 "u29l5-3": "Five sellers promise not to cut prices. One quietly does, to sell more. The promise falls apart.",
 "u30l1-0": "Picture a whole country as one big market. Everyone buying is on one side, everyone making is on the other.",
 "u30l1-1": "One textbook was used by students all over the world. It taught many people to see the big picture.",
@@ -916,17 +916,17 @@
 "u31l2-0": "There are two piggy banks: one for the country, one for your region. Different taxes go into each.",
 "u31l2-1": "Motorbike tax and restaurant tax go to your own region. It can use them to fix roads.",
 "u31l2-4": "Luxury cars and goods from abroad pay extra tax. That's on top of the usual one.",
-"u31l3-0": "Small shops don't need hard math. From every Rp1,000 of sales, the tax is only Rp5.",
+"u31l3-0": "Small shops don't need hard math. From every $1,000 of sales, the tax is only $5.",
 "u31l3-1": "If sales are still small, there's no tax at all. It only starts once you pass a certain limit.",
 "u31l3-4": "Most Indonesians work in small businesses. Easy rules make owners willing to join the system.",
-"u31l4-0": "Chipping in Rp10,000 is easy for the rich and hard for the poor. So what does fair mean?",
+"u31l4-0": "Chipping in $10 is easy for the rich and hard for the poor. So what does fair mean?",
 "u31l4-3": "Finding a legal shortcut is different from lying. You can be punished for the second one.",
 "u31l4-4": "A teacher says: own up today and the punishment is small. Many do, but some just wait for the next chance.",
 "u31l5-0": "A company has offices in many countries. Its profit is \"moved\" to the one with the lowest tax.",
 "u31l5-1": "Five stalls keep cutting prices to win customers. In the end none of them earns. Countries do this with taxes.",
 "u31l5-3": "So many countries made a promise. Big companies shouldn't pay less than 15 percent.",
 "u32l1-0": "If a bridge can hold ten trucks, let only five cross. The rest is there just in case.",
-"u32l1-1": "You think something is worth Rp100,000. Buy it only at Rp60,000, in case your guess is wrong.",
+"u32l1-1": "You think something is worth $100. Buy it only at $60, in case your guess is wrong.",
 "u32l1-4": "Leave early so you're not late if there's traffic. Your money needs spare room like that too.",
 "u32l2-0": "Play the games whose rules you understand. In other games you'll lose easily.",
 "u32l2-2": "Want to be healthy? Flip it: what makes you sick? Then avoid that. It's often easier.",
@@ -942,7 +942,7 @@
 "u33l3-1": "When banks were about to fall, one rich man saved them. People thought: we can't always depend on one man.",
 "u33l4-0": "Mall owners don't sell clothes. They rent out space, and it's pricey because many people come.",
 "u33l4-2": "Homes, offices and a mall in one place. The people who live there naturally visit the mall.",
-"u33l4-4": "Building a mall takes years of borrowed money. When the crisis came, many stopped halfway.",
+"u33l4-4": "Building a mall takes years of borrowed money. When the 1997 crisis came, many stopped halfway.",
 "u34l1-0": "Roll a small snowball from the top of a hill. The longer it rolls, the bigger it gets. Patient money too.",
 "u34l1-2": "Many wise sayings online carry a famous name. But that person never said them.",
 "u34l2-0": "Imagine a neighbor who offers to buy or sell a house every day. The price depends on his mood.",
@@ -953,18 +953,18 @@
 "u40l1-1": "All your lessons come down to just seven ideas. Look, you already know every one.",
 "u40l1-3": "Your brother gets more cake. He's happy, but your slice shrinks. So always ask: who is affected, and what happens next?",
 "u41l1-0": "One ice cream left, and ten kids want it. Whoever pays the most gets it. That's how prices go up.",
-"u41l1-2": "If iced tea sells for a lot, more people sell it tomorrow. With more sellers, the price drops again.",
-"u41l2-0": "Your bracelet costs Rp5,000 to make, but you may only sell it for Rp3,000. You'd stop making them, right?",
-"u41l2-1": "In 2022 the government said cooking oil couldn't be sold at a high price. Then cooking oil became hard to find.",
+"u41l1-2": "Chilies get expensive, so farmers rush to plant more. Soon there are plenty, and the price drops again.",
+"u41l2-0": "Your bracelet costs $5 to make, but you may only sell it for $3. You'd stop making them, right?",
+"u41l2-1": "In 2022, Indonesia didn't let stores raise the price of cooking oil. Soon it was hard to find any.",
 "u41l2-3": "Over 1,700 years ago, a Roman emperor banned high prices. Sellers simply hid their goods.",
-"u41l3-0": "Chili prices go up. The sambal seller is sad, the chili farmer is glad. One event, two feelings.",
+"u41l3-0": "Chili prices go up. The hot sauce seller is sad, the chili farmer is glad. One event, two feelings.",
 "u41l3-2": "Knock over one domino and the rest follow. Price rules are like that: some effects only show up later.",
-"u42l1-0": "The rice seller takes your Rp50,000 note because they're sure they can spend it somewhere else.",
+"u42l1-0": "The food seller takes your $10 bill because they're sure they can spend it somewhere else.",
 "u42l1-1": "With money you can buy oranges without needing apples the seller likes.",
 "u42l1-4": "If everyone fears their money will be worthless tomorrow, they rush to spend it today.",
-"u42l2-0": "Rp5,000 used to buy two ice creams, now just one. This slow rise in prices is called inflation.",
+"u42l2-0": "$2 used to buy two ice creams. Now it buys just one. When prices slowly rise like this, it's called inflation.",
 "u42l2-1": "Every kid suddenly has twice the money, but there are still ten ice creams. The price is sure to rise.",
-"u42l2-3": "The government ran out of money, so it printed more. There was too much of it, and prices jumped.",
+"u42l2-3": "In the 1960s, Indonesia's government ran out of money, so it printed more. Soon there was too much, and prices jumped.",
 "u42l3-0": "When prices rise, the money in your piggy bank buys less. For someone in debt, the debt feels lighter.",
 "u42l3-2": "One bank has the job of keeping prices from rising too fast. In Indonesia it's called Bank Indonesia.",
 "u43l1-0": "A friend borrows your money for a year, so you can't use it. It's fair to ask for a little extra when it comes back.",
@@ -981,22 +981,22 @@
 "u44l1-1": "The same magnifying glass works on the way down. The price drops a little and your money can be gone.",
 "u44l1-4": "Even very smart people fall when they owe too much.",
 "u44l2-0": "The bank lends the money you leave there to other people. It keeps only part of it on hand.",
-"u44l2-2": "In 1998 people feared their bank would close and all lined up for their money. Any bank can run out that way.",
+"u44l2-2": "In 1998, Indonesians feared their bank would close and all lined up for their money. Any bank can run out that way.",
 "u44l2-4": "After bad times came a guard: if a bank closes, people get their savings back, up to a limit.",
 "u44l3-0": "Everyone is happy and borrows more, then one small shock makes it all fall. The story often repeats.",
-"u44l3-1": "The government closed 16 banks. People feared theirs was next and all rushed to take out their money.",
+"u44l3-1": "In 1997, Indonesia closed 16 banks. People feared theirs was next and all rushed to take out their money.",
 "u45l1-0": "Each time you shop at a store, a little of your money goes to the government. That's called tax.",
 "u45l1-1": "That money pays for teachers, roads and hospitals. You helped pay for them.",
 "u45l2-0": "Who would build a road for everyone? It's hard to do alone, so the government does it.",
-"u45l2-1": "Fuel prices were raised so the government's money would last. The poorest were helped directly with cash.",
+"u45l2-1": "In 2005, Indonesia raised fuel prices so public money would last. The poorest were helped directly with cash.",
 "u45l3-0": "No one wants higher taxes or less spending. So a government is tempted to print money, and prices rise.",
 "u45l3-1": "This tax was first made only to pay for a war. The war ended, but the tax is still here today.",
-"u46l1-0": "You can buy money too. Say one US dollar costs Rp16,000. That price is called the exchange rate.",
-"u46l1-1": "When many people need dollars, they get expensive. When many bring dollars here, they get cheaper.",
+"u46l1-0": "You can buy money too. Say one dollar costs 16,000 rupiah, Indonesia's money. That price is the exchange rate.",
+"u46l1-1": "When many people need dollars, they get expensive. When many bring dollars in, they get cheaper.",
 "u46l2-0": "Water flows to lower ground. Money flows to wherever it can earn more.",
 "u46l2-1": "One shop in the market goes broke, and people get nervous about the shop next door. Crises spread like that.",
 "u46l3-0": "You're great at drawing and your friend at folding paper. Trade, and you both end up with nice things.",
-"u46l3-1": "Toys from abroad are cheaper, so buyers are happy. But toy makers here may lose their jobs.",
+"u46l3-1": "Toys from abroad are cheaper, so buyers are happy. But toy makers at home may lose their jobs.",
 "u46l3-2": "The US president added an extra charge on goods from other countries. Markets everywhere were shocked.",
 "u47l1-0": "Work a field with a hoe or a tractor? Same time, very different results. That's what makes countries rich.",
 "u47l1-1": "To get more done, people need good tools, good roads and good schools.",
@@ -1004,7 +1004,7 @@
 "u47l2-1": "A car factory got very fast, then raised its workers' pay. They stayed, and could even buy a car themselves.",
 "u47l2-3": "Machines used to help our muscles. Now they're starting to help our brains: writing, counting, answering.",
 "u47l3-0": "Imagine cycling uphill. The road keeps climbing, but now and then a bump shakes you.",
-"u47l3-1": "In 1998 everything bad happened at once. With the seven ideas, you can understand it piece by piece.",
+"u47l3-1": "In 1998, everything bad hit Indonesia at once. With the seven ideas, you can understand it piece by piece.",
 "u47l3-6": "You did it! The basics are done. Now read a news story and guess the idea.",
 "u50l1-0": "A country borrows money too, even from you. It pays you interest each month, then gives your money back.",
 "u50l1-2": "There are four kinds. Two questions tell them apart: can you sell it again, and does it use interest?",
@@ -1024,7 +1024,7 @@
 "u51l3-0": "Buyers write the price they want, and sellers do too. When the two match, the deal is done.",
 "u51l3-1": "More buyers push the price up. More sellers push it down. Slide and see for yourself.",
 "u51l4-0": "Some companies are big and calm. Others are small and growing fast. Their stocks behave differently.",
-"u51l4-2": "When money is tight, you still buy soap but put off the holiday. The companies feel that difference too.",
+"u51l4-2": "When money is tight, you still buy soap but put off the vacation. The companies feel that difference too.",
 "u51l5-0": "Instead of checking hundreds of temperatures, look at one average number. That's what an index is for.",
 "u51l5-1": "When an elephant moves, the boat tips. When an ant moves, nothing happens. Big companies are the elephants.",
 "u51l6-0": "Indonesia's stock market is over a hundred years old. It closed for a long time, then opened again.",
@@ -1063,17 +1063,17 @@
 "u55l1-a0": "Without salt, food is bland and spoils fast. Everyone had to buy it, so kings collected money on it.",
 "u55l2-0": "All farmers harvest at once, there's too much rice, and the price falls. The government buys some to protect them.",
 "u55l2-2": "If someone promised to buy all your cakes, you'd bake as many as you could. The cakes would pile up.",
-"u55l3-0": "On the same bus, people pay different prices. Book early and it's cheap, book late and it isn't.",
+"u55l3-0": "On the same plane, people pay different prices. Book early and it's cheap, book late and it isn't.",
 "u55l3-2": "Students pay less, people in a hurry pay more. Sellers are guessing how much you're able to pay.",
 "u55l3-a0": "The cheapest class was made uncomfortable on purpose. That way, people with money would pay for a better one.",
-"u56l1-0": "Countries keep a piggy bank for emergencies too. It's full of dollars, since sellers abroad don't want rupiah.",
+"u56l1-0": "Countries keep a piggy bank for emergencies too. It's full of dollars, money the whole world accepts.",
 "u56l1-2": "If your income stopped, how many months could your savings feed you? Countries are measured the same way.",
 "u56l1-a0": "In 1997 the piggy bank was too small when the storm hit. After that, many countries saved a lot more.",
 "u56l2-0": "A kite can fly with the wind or be tied to a pole. A country's money is a bit like that.",
 "u56l2-2": "If you ride a friend's bike, you follow their rules. Using another country's money works the same way.",
 "u56l3-0": "The same burger costs different amounts in each country. From that we can guess whose money is cheap.",
 "u56l3-2": "A phone can be shipped anywhere, so prices are similar. A haircut can't, so prices differ a lot.",
-"u57l1-0": "Is a Rp100 million debt heavy or light? It depends on your pay. Countries are measured the same way.",
+"u57l1-0": "Is a $10,000 debt heavy or light? It depends on your pay. Countries are measured the same way.",
 "u57l1-2": "Japan owes a lot, but mostly to its own people and at low interest. That's why it can still manage.",
 "u57l1-a0": "Some countries wanted to share one kind of money. So they agreed that no one should borrow too much.",
 "u57l2-0": "Spend 100 on things. How much more goes to the government? In Singapore 9, in Denmark 25.",
@@ -1084,7 +1084,7 @@
 "u58l1-0": "Borrowing was very easy, so everyone bought land and stocks. Prices flew up, then fell.",
 "u58l1-2": "Home prices fell but the debts stayed. People spent years paying them off, so they rarely spent on other things.",
 "u58l2-0": "Being in a trusted club made borrowing easy for Greece. Its debts turned out far bigger than it had admitted.",
-"u58l2-2": "The rupiah could weaken, making our goods cheap abroad. Greece shared its money with others, so it couldn't.",
+"u58l2-2": "The rupiah could weaken, making Indonesian goods cheap abroad. Greece shared its money with others, so it couldn't.",
 "u58l3-0": "This country needed dollars to buy fuel and medicine. The dollars ran out, so people lined up for hours.",
 "u58l3-2": "The same rain falls on two houses. The one with a strong roof stays dry. Dollar savings are that roof.",
 "u58l4-0": "Before a fever there are signs: feeling weak and shivery. Before a crisis there are signs you can spot too.",
@@ -1096,7 +1096,7 @@
 "u59l3-0": "More grandparents means fewer young people to help. Slide and see how heavy it gets.",
 "u59l3-2": "Japan got rich before its people grew old. Indonesia needs to save while it still has many young people.",
 "u60l1-0": "An ice cream seller earns by selling ice cream. A free app earns from ads. There are many ways.",
-"u60l1-2": "The cinema likes it when you watch a movie, but loves it when you buy popcorn. That's where it earns more.",
+"u60l1-2": "The movie theater likes it when you watch a movie, but loves it when you buy popcorn. That's where it earns more.",
 "u60l1-a0": "This paper was sold very cheaply so many people would read it. Then shops paid the paper to run their ads.",
 "u60l2-0": "You open a coffee stall. Rent is due every month. How many cups must you sell to avoid a loss?",
 "u60l2-2": "You pay rent even when it rains and nobody comes. Cups and coffee are only used when someone buys.",
@@ -1113,27 +1113,27 @@
 "u61l3-0": "A thousand tickets, one winner. If you bought them all, you'd end up with less money.",
 "u61l3-2": "Crossing the road without looking and being fine doesn't make you smart. You were just lucky.",
 "u61l3-a0": "Two friends stop a game halfway. How do you split the prize? The study of chance grew from that question.",
-"tb0": "Take a guess first! You keep Rp100,000 in a drawer for 10 years. Will it buy as much as today?",
+"tb0": "Take a guess first! You keep $100 in a drawer for 10 years. Will it buy as much as today?",
 "tb1": "Take a guess first! Chili prices suddenly double. Who is actually happy?",
 "tb2": "Take a guess first! Every customer withdraws their money on the same day. Can the bank pay everyone?",
-"tb3": "Take a guess first! The rupiah weakens against the dollar. Can instant noodles in Indonesia get pricier too?",
+"tb3": "Take a guess first! Indonesia's money, the rupiah, loses value against the dollar. Can noodles made in Indonesia get pricier?",
 "tb4": "Take a guess first! A country can print money. If it prints twice as much, does everyone get rich?",
 "tb5": "Take a guess first! Someone offers a guaranteed 10 percent profit a month, no risk. What is this a sign of?",
 "tb6": "Take a guess first! The price of rice is fixed far below the market price. Rice becomes…",
 "tb7": "Take a guess first! Your money grows 6 percent a year. Roughly how long until it doubles?",
 "tb8": "Take a guess first! Four years of college with free tuition. So it costs nothing?",
 "tb9": "Take a guess first! Bank interest rates go up. Stock prices usually tend to…",
-"tb10": "Take a guess first! You buy a Rp100 million asset, Rp80 million of it with debt. The price drops 20 percent. What's left of your own money?",
-"tb11": "Take a guess first! Where does most of the Indonesian government's income come from?",
-"tb12": "Take a guess first! Is a Rp100,000 banknote backed by gold in a bank?",
+"tb10": "Take a guess first! You buy something for $100,000, and $80,000 of that is borrowed. The price drops 20 percent. What's left of your own money?",
+"tb11": "Take a guess first! Where does most of the Indonesian government's money come from?",
+"tb12": "Take a guess first! Is a $100 bill backed by gold in a bank?",
 "tb13": "Take a guess first! You get a raise and move into the 15 percent tax bracket. Is all your pay taxed at 15 percent?",
 "tb14": "Take a guess first! Country A sets a high import tariff. Who usually bears most of the cost?",
 "tb15": "Take a guess first! Steam engines, electricity, the internet. New technology more often…",
-"tb16": "Take a guess first! Is a Rp300,000 monthly installment always cheaper than Rp500,000?",
-"tb17": "Take a guess first! Up to how much does Indonesia's deposit insurer (LPS) cover, per customer per bank?",
+"tb16": "Take a guess first! Is a $30 monthly payment always cheaper than a $50 one?",
+"tb17": "Take a guess first! In Indonesia, savings are insured if a bank fails. Up to how much, per person per bank?",
 "tb18": "Take a guess first! The word 'economy' comes from Greek. What did it first mean?",
 "tb19": "Take a guess first! In the long run, countries become prosperous mainly because…",
-"tb20": "Take a guess first! The rupiah weakens against the dollar. Who benefits?",
+"tb20": "Take a guess first! Indonesia's money, the rupiah, loses value against the dollar. Who benefits?",
 "b-kopi-tebak": "You buy a bag of coffee for 100 coins. How many coins reach the farmer?",
 "b-kopi-bagi": "Your coffee money is shared. The farmer, the roaster, the shop, and the government each get a part.",
 "b-kopi-kena": "Bad weather in Brazil can reach your coffee cup. It's a long road, so the price goes up later.",
@@ -1145,7 +1145,7 @@
 "b-beras-kena": "Everyone eats rice. But people with little money feel it most, because most of it goes to food.",
 "b-bensin-tebak": "A liter of fuel costs 100 coins. How many of those coins are tax?",
 "b-bensin-bagi": "Most of it pays for the oil and for getting it to the pump. The rest is tax.",
-"b-bensin-kena": "No motorbike? You still feel it. Your vegetables, rice, and packages all ride on trucks.",
+"b-bensin-kena": "No car? You still feel it. Your vegetables, rice, and packages all ride on trucks.",
 "b-hoodie-tebak": "A hoodie costs 100 coins. How many coins go to all the workers who made it?",
 "b-hoodie-bagi": "All the workers share 9 coins. The brand keeps 19 coins as profit.",
 "b-hoodie-kena": "Even if the workers' pay doubled, the price would only go from 100 to 109 coins.",
@@ -1212,8 +1212,8 @@
 "daily1": "Ini berita hari ini. Bacanya pelan-pelan aja, ya.",
 "daily2": "Kamu udah selesai baca. Mantap!",
 "u0l1-0": "Kamu mau lima mainan, tapi uang kamu cuma cukup untuk satu. Semua orang punya masalah yang sama, lho, termasuk negara.",
-"u0l1-2": "Kalau uang kamu cuma cukup untuk satu, berarti kamu harus memilih. Nah, ilmu ekonomi itu belajar soal memilih kayak gitu.",
-"u0l2-0": "Kamu memilih main, jadi kamu gak ikut jaga toko dan gak dapat upah. Nah, upah yang kamu lepas itu juga termasuk harga dari bermain.",
+"u0l1-2": "Udara itu ada di mana-mana, jadi gratis. Nah, barang lain kan terbatas, jadi kita harus memilih. Itu yang dipelajari di ekonomi.",
+"u0l2-0": "Sabtu ini kamu bisa jaga toko dan dapat lima puluh ribu rupiah. Tapi kamu pilih main. Jadi, harga tersembunyi dari main itu lima puluh ribu rupiah.",
 "u0l2-2": "Kartu yang cuma ada satu di dunia, pasti mahal. Kalau kartu yang semua orang punya, ya murah.",
 "u0l2-4": "Dulu Belanda memilih pulau kecil yang penuh pala dan melepas Manhattan. Soalnya waktu itu pala lebih berharga.",
 "u0l3-0": "Ibu mengatur uang belanja biar cukup untuk sebulan. Nah, itulah arti pertama dari kata \"ekonomi\", yaitu mengurus rumah.",
@@ -1242,7 +1242,7 @@
 "u4l1-a0": "Setelah merdeka, Indonesia masih pakai uang Jepang dan uang Belanda. Setahun kemudian, barulah kita punya uang sendiri.",
 "u4l2-0": "Harga uang itu bisa ditentukan dan dijaga. Bisa juga dibiarkan naik turun kayak harga cabai.",
 "u4l2-3": "Pemerintah sengaja menurunkan nilai rupiah. Jadi barang dari Indonesia terasa murah, bagi pembeli di luar negeri.",
-"u4l3-0": "Utangnya itu dalam dolar, tapi gajinya dalam rupiah. Begitu dolarnya jadi mahal, utangnya terasa berkali-kali lipat.",
+"u4l3-0": "Banyak perusahaan berutang dolar, tapi penghasilannya rupiah. Begitu dolarnya jadi mahal, utangnya terasa berkali-kali lipat.",
 "u4l3-3": "Rupiahnya jatuh, perusahaan tutup, harga naik, orang-orang marah, dan akhirnya presiden pun turun. Semuanya itu berantai.",
 "u5l1-0": "Bayangkan sebuah warung dipotong jadi seratus bagian kecil. Kalau kamu beli satu bagian, berarti kamu ikut punya warung itu.",
 "u5l1-3": "Kalau kamu mau menjual potongan kamu, harus ada tempat untuk bertemu pembelinya. Nah, pasar potongan perusahaan itu namanya \"bursa\".",
@@ -1331,7 +1331,7 @@
 "u14l3-2": "Dulu bangsawan menitipkan tanahnya ke teman biar gak ditagih raja. Dari akal itulah, lahir yang namanya \"trust\".",
 "u14l3-3": "Ada satu orang yang mengumpulkan puluhan perusahaan minyak dalam satu genggaman. Pesaingnya jadi hampir gak ada lagi.",
 "u15l1-0": "Kalau es krimnya diskon, kamu mau beli dua. Kalau mahal, mungkin gak jadi beli. Nah, keinginan beli itu namanya \"demand\".",
-"u15l1-1": "Kalau gelang kamu laku mahal, kamu jadi semangat membuat banyak. Kalau lakunya murah, jadi malas. Nah, barang yang mau dijual itu namanya \"supply\".",
+"u15l1-1": "Kalau cabai lakunya mahal, petani jadi semangat menanam banyak. Kalau lagi murah, jadi malas. Nah, barang yang mau dijual itu namanya \"supply\".",
 "u15l1-3": "Penjualnya mau sepuluh ribu, kamu maunya enam ribu. Akhirnya kalian setuju di delapan ribu. Nah, harga pasar itu lahir dari tawar-menawar kayak gitu.",
 "u15l2-0": "Pemerintah berkata, \"barang ini gak boleh dijual lebih mahal dari sekian\". Nah, batas atas itu namanya \"price ceiling\".",
 "u15l2-1": "Kaisar ini melarang harga naik padahal koinnya sendiri dibuat dari logam yang makin sedikit. Jadi harganya tetap aja naik.",
@@ -1467,11 +1467,11 @@
 "u29l3-0": "Seratus penjual cabai yang sama, gak bisa seenaknya. Kalau kedai kopi, bisa sedikit lebih mahal karena rasanya beda.",
 "u29l3-1": "Makin sedikit penjualnya, makin bebas mereka menentukan harga. Kamu jadi gak punya banyak pilihan.",
 "u29l3-4": "Pertandingan bola itu butuh wasit biar gak ada yang curang. Nah, dunia usaha juga punya wasit, namanya itu \"KPPU\".",
-"u29l4-0": "Tetangga kamu membakar sampah dan asapnya masuk ke rumah kamu. Kamu yang rugi, tapi dia gak membayar apa-apa.",
+"u29l4-0": "Asap pabrik itu masuk ke rumah-rumah di sebelahnya. Warganya jadi sakit, tapi pabriknya gak membayar apa-apa.",
 "u29l4-1": "Lampu jalan itu menerangi semua orang termasuk yang gak ikut bayar. Akhirnya gak ada yang mau membayar sendiri.",
-"u29l4-3": "Penjualnya tahu motornya sering mogok, tapi kamu gak tahu. Karena takut ditipu, kamu cuma mau membayar murah.",
+"u29l4-3": "Penjualnya tahu mobilnya sering mogok, tapi kamu gak tahu. Karena takut ditipu, kamu cuma mau membayar murah.",
 "u29l5-0": "Waktu main suit, pilihan kamu tergantung dari tebakan kamu soal lawan. Nah, banyak keputusan dagang juga gitu.",
-"u29l5-1": "Dua anak ketahuan memecahkan kaca lalu ditanya terpisah. Mau diam atau mengadu ya? Nasib kamu itu tergantung juga dari pilihan teman kamu.",
+"u29l5-1": "Dua tersangka ditanya di ruang yang terpisah. Mau diam, atau mengaku, ya? Hukumannya itu tergantung juga dari pilihan temannya.",
 "u29l5-3": "Lima penjual berjanji gak akan menurunkan harga. Tapi satu orang diam-diam menurunkannya biar laku. Janjinya pun bubar.",
 "u30l1-0": "Bayangkan satu negara itu sebagai satu pasar besar. Semua yang beli ada di satu sisi dan semua yang membuat ada di sisi lain.",
 "u30l1-1": "Ada satu buku pelajaran yang dipakai mahasiswa di seluruh dunia. Dari buku itulah, kita mengenal gambaran besarnya.",
@@ -1531,7 +1531,7 @@
 "u40l1-1": "Semua pelajaran kamu tadi, ternyata cuma tujuh ide. Lihat, kamu udah kenal semuanya.",
 "u40l1-3": "Kakak dapat kue lebih banyak. Kakaknya senang, tapi jatah adik jadi berkurang. Jadi selalu tanya, siapa ya yang kena, lalu apa yang terjadi?",
 "u41l1-0": "Es krimnya tinggal satu, tapi ada sepuluh anak yang mau. Yang berani bayar paling mahal, dia yang dapat. Nah, begitulah harga jadi naik.",
-"u41l1-2": "Kalau es teh laku mahal, besok banyak yang ikut jualan es teh. Penjualnya jadi banyak, jadi harganya turun lagi.",
+"u41l1-2": "Cabai lagi mahal, jadi petani ramai-ramai menanam cabai. Cabainya jadi banyak, terus harganya turun lagi.",
 "u41l2-0": "Bahan gelang kamu itu lima ribu, tapi cuma boleh dijual tiga ribu. Kamu pasti berhenti membuatnya, kan?",
 "u41l2-1": "Di tahun dua ribu dua puluh dua, pemerintah melarang minyak goreng dijual mahal. Akibatnya, minyak goreng malah susah dicari di toko.",
 "u41l2-3": "Lebih dari seribu tujuh ratus tahun lalu, kaisar Romawi melarang harga naik. Eh, penjual malah menyembunyikan barangnya.",
@@ -1641,7 +1641,7 @@
 "u55l1-a0": "Tanpa garam, makanan jadi hambar, dan cepat busuk. Semua orang pasti membelinya, jadi raja memungut uang dari garam.",
 "u55l2-0": "Semua petani panen bersamaan, berasnya jadi kebanyakan lalu harganya jatuh. Jadi pemerintah beli sebagian biar petani gak rugi.",
 "u55l2-2": "Kalau ada yang janji beli semua kue kamu, kamu pasti membuat sebanyak mungkin. Akhirnya kuenya menumpuk.",
-"u55l3-0": "Di bus yang sama, harga tiketnya bisa beda, lho. Yang pesan duluan bayar murah, yang mendadak bayar mahal.",
+"u55l3-0": "Di pesawat yang sama, harga tiketnya bisa beda. Yang pesan duluan bayar murah, yang mendadak bayar mahal.",
 "u55l3-2": "Pelajar dapat harga murah dan yang buru-buru bayar mahal. Jadi penjual itu menebak, seberapa sanggup kamu membayar.",
 "u55l3-a0": "Kelas yang termurah, sengaja dibuat gak nyaman. Biar orang yang punya uang, mau membayar kelas yang lebih mahal.",
 "u56l1-0": "Negara juga punya celengan untuk keadaan darurat. Isinya itu dolar, karena penjual di luar negeri gak mau rupiah.",
@@ -1789,9 +1789,9 @@
 "daily1": "Here's today's story. Take your time.",
 "daily2": "You've read it. Nice!",
 "u0l1-0": "You want five toys, but you can only afford one. Everyone has this problem, even countries.",
-"u0l1-2": "If you can only afford one, you have to choose. Economics is about choices like that.",
-"u0l2-0": "You choose to play, so you skip the shop job, and its pay. The pay you gave up is part of the price of playing.",
-"u0l2-2": "A card with only one copy in the world is expensive. A card everyone has is cheap.",
+"u0l1-2": "Air is everywhere, so it's free. Most things aren't, so we have to choose. Economics is about those choices.",
+"u0l2-0": "This Saturday, you could earn ten dollars helping out at a shop. But you go play instead. So playing has a hidden price, and it's ten dollars.",
+"u0l2-2": "A trading card with only one copy in the world costs a lot. A card everyone has is cheap.",
 "u0l2-4": "Long ago the Dutch kept a tiny nutmeg island and let go of Manhattan. Back then, nutmeg was worth more.",
 "u0l3-0": "A parent makes the grocery money last all month. That's the very first meaning of the word \"economy\": running a home.",
 "u0l3-2": "A home needs someone to manage its money, and so does a country. Over time, the word \"economy\" grew to cover both.",
@@ -1800,37 +1800,37 @@
 "u1l2-0": "A sack of coins is heavy. So people left the coins with someone and carried only the paper receipt.",
 "u1l2-1": "Money is just paper. It's worth something because everyone trusts it can be spent.",
 "u1l3-0": "It's like a score in a game, where no coins really move, and only the numbers change.",
-"u1l3-2": "QRIS pays with your normal rupiah by phone. Bitcoin is a different kind of money that no bank looks after.",
+"u1l3-2": "In Indonesia, one code called QRIS lets you pay any shop by phone. Bitcoin is different: no bank looks after it.",
 "u2l1-0": "A bank is like a friend in the middle, who takes money from people who have extra, and lends it to those who need it.",
 "u2l1-2": "Renting a bike costs money, right. So does borrowing money, and that kind of rent is called \"interest\".",
 "u2l1-a0": "Carrying a bag of coins is heavy and thieves may take it. So people left it with a money changer.",
 "u2l2-0": "Your money is out on loan to someone else. If everyone wants theirs back today, the bank won't have enough.",
-"u2l2-3": "Twice, banks were closed, and savers at other banks got scared too. Fear spreads from person to person.",
+"u2l2-3": "Twice in Indonesia, banks were closed, and savers at other banks got scared too. Fear spreads from person to person.",
 "u2l3-0": "If a bank goes bankrupt, someone pays back your savings. It's like the net under a circus performer.",
 "u2l3-3": "Someone checks whether banks and loan apps play fair. In Indonesia, that referee is called \"OJK\".",
-"u3l1-0": "It's still ten thousand rupiah, but it buys fewer meatballs. When prices keep going up like this, it's called \"inflation\".",
+"u3l1-0": "It's still ten dollars, but now it buys one bowl of soup, not two. When prices keep going up like this, it's called \"inflation\".",
 "u3l1-3": "When money is everywhere, people spend it easily. Sellers then dare to raise prices.",
-"u3l2-0": "Imagine fried rice costing more every day, even between morning and night. Money becomes almost meaningless.",
+"u3l2-0": "Imagine lunch costing more every day, even between morning and night. Money becomes almost meaningless.",
 "u3l2-2": "This happened in Indonesia in the 1960s. Money kept being printed, and prices kept climbing.",
 "u3l3-0": "A normal bank keeps your money. A \"central bank\" looks after all the banks, and the value of a country's money.",
 "u3l3-2": "When borrowing costs more, people think twice before spending. A central bank can steer that cost.",
-"u4l1-0": "To shop in America, you first swap your rupiah. So how many rupiah do you need for one dollar? That's called the \"exchange rate\".",
+"u4l1-0": "When you visit Indonesia, you swap your dollars for rupiah, its money. So how many rupiah do you get for one dollar? That's called the \"exchange rate\".",
 "u4l1-2": "One dollar used to cost Rp15,000, now it costs Rp17,000. The number went up, so the rupiah got weaker.",
 "u4l1-a0": "After independence, Indonesia still used Japanese and Dutch money. A year later it finally had its own.",
 "u4l2-0": "The price of money can be set and held in place. Or it can go up and down like chili prices.",
 "u4l2-3": "The government lowered the rupiah's value on purpose. That made Indonesian goods feel cheap to buyers abroad.",
-"u4l3-0": "They owed dollars but earned rupiah. When dollars got pricey, the debt felt many times bigger.",
+"u4l3-0": "Indonesian companies owed dollars but earned rupiah. When dollars got pricey, the debt felt many times bigger.",
 "u4l3-3": "The rupiah fell, companies closed, prices rose, people got angry, and the president stepped down. It was all one long chain.",
 "u5l1-0": "Imagine a shop cut into a hundred small pieces. Buy one piece and you own a bit of the shop.",
 "u5l1-3": "To sell your piece, you need a place to meet buyers. That market for pieces of companies is called a \"stock exchange\".",
 "u5l1-a0": "Buying a ship alone costs too much. So many people paid for it together, then shared the wins and the losses.",
 "u5l2-0": "Everyone fights over the same sticker until its price goes crazy. Then they get bored and nobody wants it.",
 "u5l2-3": "When someone yells \"fire!\", everyone runs for the door. In the stock market, everyone sells at once.",
-"u5l3-0": "A bag worth Rp100,000 is on sale for Rp50,000. If the bag really is good, that's a good time to buy.",
+"u5l3-0": "A fifty dollar bag is on sale for twenty-five. If the bag really is good, then that's a good time to buy.",
 "u5l3-2": "A tree gives fruit, you plant the seeds, and soon there are many trees. Money put back to work grows like that.",
 "u5l3-4": "The winner is often not the smartest. It's the one who is patient and doesn't pay too much in fees.",
 "u6l1-0": "A country plans its money in and its money out, just like your family. In Indonesia, that yearly plan is called \"APBN\".",
-"u6l1-3": "Say fuel should cost twelve thousand rupiah, but you only pay ten thousand. The government pays the rest. That's called a \"subsidy\".",
+"u6l1-3": "Say a tank of fuel should cost forty dollars, but you only pay thirty. The government pays the rest. That's called a \"subsidy\".",
 "u6l2-0": "Sometimes a country's money isn't enough, so it borrows. The lender can be a bank, or even you.",
 "u6l2-2": "Borrowing is fine if you can pay it back. If you can't, everyone carries the burden for years.",
 "u6l3-0": "Indonesia used to sell a lot of oil. Suddenly its price rose about fourfold, like winning a lottery.",
@@ -1842,8 +1842,8 @@
 "u7l1-0": "Many companies borrowed American dollars because it was cheap. They forgot the dollar's price could jump.",
 "u7l1-2": "The dollar jumped, debts swelled, and people feared for their banks. One problem set off the next.",
 "u7l2-0": "Many Americans got loans for homes they couldn't afford. When they couldn't pay, banks fell too.",
-"u7l2-2": "A big ship far away tipped over and its waves reached us. But this time, savings were protected.",
-"u7l3-0": "Everyone had to stay home. Shops, buses and cinemas went quiet, so money stopped moving around.",
+"u7l2-2": "A big ship far away tipped over and its waves reached Indonesia. But this time, savings were protected.",
+"u7l3-0": "Everyone had to stay home. Shops, buses and movie theaters went quiet, so money stopped moving around.",
 "u7l3-2": "When an economy shrinks for six months in a row, that's called a \"recession\". Indonesia had one in 2020.",
 "u8l1-0": "A country can run out of money too. Then it says, \"sorry, I can't pay my debts\".",
 "u8l1-2": "You owe your friend their kind of candy, not yours. If their candy gets pricey, your debt gets heavier.",
@@ -1857,9 +1857,9 @@
 "u9l1-4": "Oil from palm fruit can also fuel trucks. That way Indonesia doesn't have to buy as much diesel.",
 "u9l2-0": "Factories and power plants need coal the way a stove needs gas. Indonesia sells it to many countries.",
 "u9l2-2": "Sell umbrellas as the rain starts and business is great. Two months later it's dry. Timing matters a lot.",
-"u9l2-3": "Your family needs rice, but the neighbor pays more. So who gets it? Coal brings up the very same question.",
+"u9l2-3": "Your family needs bread, but the neighbor pays more for it. So who gets it? Coal brings up the very same question.",
 "u9l3-0": "Raw potatoes are cheap, but chips cost more. So Indonesia wants to sell the \"chips\", not the potatoes.",
-"u9l3-2": "Raw nickel rock can no longer be sold abroad. So factories were built here, and sales grew much bigger.",
+"u9l3-2": "Raw nickel rock can no longer be sold abroad. So factories were built in Indonesia, and sales grew much bigger.",
 "u9l3-4": "Digging up the ground makes money, but it can ruin rivers and forests. That has to count too.",
 "u10l1-0": "Keep a little money for a bad day, like when you're sick, or your phone breaks. That's called an \"emergency fund\".",
 "u10l1-2": "An umbrella must be ready when it rains. Rainy-day money is the same, because it must be there when you need it.",
@@ -1873,12 +1873,12 @@
 "u11l1-0": "Kings once thought the richest country was the one with the most gold. So they piled it up in their vaults.",
 "u11l1-2": "Some said all wealth grows from the soil. Farmers grow it, everyone else just shares it out.",
 "u11l1-3": "Then someone said, it's not gold, and it's not land. Wealth comes from people working, and making things.",
-"u11l2-0": "A worker makes shoes worth a hundred thousand rupiah, but is only paid thirty thousand. So where does the rest go? That's what Marx asked.",
+"u11l2-0": "A worker makes shoes worth a hundred dollars, but is only paid thirty. So where does the rest go? That's what Marx asked.",
 "u11l2-1": "Water is vital, but cheap. Diamonds aren't vital, but they cost a lot. Why is that? Because water is plentiful.",
 "u11l2-3": "If everyone is afraid to spend, shops go quiet and people lose jobs. Someone has to start spending.",
 "u11l3-0": "Too much money around makes prices rise. So keep the amount of money under control, says this idea.",
 "u11l3-2": "With lower taxes, people are keener to work. That's the idea, but the government also gets less money.",
-"u11l3-3": "People aren't robots. Losing Rp100,000 hurts more than getting Rp100,000 feels good.",
+"u11l3-3": "People aren't robots. Losing a hundred dollars hurts more than getting a hundred dollars feels good.",
 "u12l1-0": "Buy an old house, fix it up, sell it for more. Here, instead of houses, they buy whole companies.",
 "u12l1-2": "Some people own the money, others put it to work. Each side has its own name.",
 "u12l1-3": "The people who manage the money get paid twice. There's a yearly fee, plus a share of the profit.",
@@ -1893,7 +1893,7 @@
 "u13l1-3": "An average grade tells you how a whole class is doing. An \"index\" does that for stock prices.",
 "u13l2-0": "Lend a friend money and you're promised it back. Own part of the shop and you win or lose with it.",
 "u13l2-1": "Almost 900 years ago, the city of Venice was already borrowing from its people. It's a very old idea.",
-"u13l2-3": "Your paper pays Rp6 a year. New ones pay Rp8. Yours is less wanted now, so you must sell it for less.",
+"u13l2-3": "Your paper pays six dollars a year. But new ones pay eight. So yours is less wanted now, and you have to sell it for less.",
 "u13l2-5": "One friend often pays you back late. If you still lend to them, you'd want a bigger reward.",
 "u13l3-0": "Lending your bike for a day feels safer than for a year. Here, money is lent only for a short time.",
 "u13l3-2": "It used to be only for the rich. Then someone pooled money from many people so everyone could join.",
@@ -1908,14 +1908,14 @@
 "u14l3-2": "Nobles once left their land with friends, so the king couldn't charge them. That trick became what we call the \"trust\".",
 "u14l3-3": "One man gathered dozens of oil companies in a single hand. There was hardly any rival left.",
 "u15l1-0": "When ice cream is on sale, you want two. When it's pricey, maybe none. That wish to buy is called \"demand\".",
-"u15l1-1": "If bracelets sell for a lot, you'll make many. If they're cheap, you won't bother. What sellers offer is called \"supply\".",
-"u15l1-3": "The seller wants Rp10,000, you want Rp6,000. You settle on Rp8,000. Market prices come from bargains like that.",
+"u15l1-1": "When chilies sell for a lot, farmers grow more of them. When they're cheap, they don't bother. What sellers offer is called \"supply\".",
+"u15l1-3": "The seller wants ten dollars, but you want to pay six. So you settle on eight. Market prices come from bargains like that.",
 "u15l2-0": "The government says, \"you can't sell this for more than so much\". That upper limit is called a \"price ceiling\".",
-"u15l2-1": "This emperor banned price rises while putting less and less metal in his own coins. Prices rose anyway.",
-"u15l2-3": "Cooking oil prices were capped to keep them low. Sellers lost money, so the oil vanished from shelves.",
-"u15l3-0": "If there's only one canteen, it sets any price it likes. If there are ten, they compete for you.",
-"u15l3-1": "The VOC wanted to be the only nutmeg seller in the world. A lone seller can charge whatever it likes.",
-"u15l3-3": "With one canteen you can't go elsewhere. With ten, the sellers have to win you over.",
+"u15l2-1": "A Roman emperor banned price rises, but kept putting less silver in his own coins. Prices rose anyway.",
+"u15l2-3": "In 2022, Indonesia capped the price of cooking oil. Sellers lost money, so the oil vanished from shelves.",
+"u15l3-0": "If your school has one snack stand, it sets any price it likes. If there are ten, they compete for you.",
+"u15l3-1": "The VOC, a Dutch trading company, wanted to be the world's only nutmeg seller. Alone, it could charge anything.",
+"u15l3-3": "With one snack stand, you have nowhere else to go. With ten, each one has to win you over.",
 "u16l1-0": "A village only has a little flour. So what should they make, who makes it, and who gets to eat it?",
 "u16l1-1": "So who decides? It could be old customs, the government, buyers and sellers, or a mix of them all.",
 "u16l1-3": "One person has to guess everyone's shoe size. Almost impossible. Prices help show what's missing.",
@@ -1936,8 +1936,8 @@
 "u17l3-3": "Cooking at home every day isn't counted. Cook the same meal in a restaurant and it is. Strange, right?",
 "u18l1-0": "You have lots of mangoes, your neighbor has lots of eggs. Trading is easier than making everything.",
 "u18l1-1": "Your sister is faster at everything. It's still better if she cooks and you wash up. You both finish sooner.",
-"u18l1-4": "Cheap clothes from abroad please shoppers. But they make life hard for tailors here.",
-"u18l2-0": "You sell a neighbor cake for ten thousand rupiah, and buy juice for seven thousand. The extra three thousand is called a \"surplus\".",
+"u18l1-4": "Cheap clothes from abroad please shoppers. But they make life hard for tailors at home.",
+"u18l2-0": "You sell a neighbor some cake for ten dollars, and buy juice from them for seven. The extra three dollars is called a \"surplus\".",
 "u18l2-1": "Goods from abroad pay an extra fee to come in. Usually it's the shoppers in that country who end up paying.",
 "u18l2-3": "Two big kids keep hitting back at each other. The smaller kids nearby get pushed around too.",
 "u18l3-0": "Many countries made your phone. One made the screen, one the chip, and another put it together.",
@@ -1950,7 +1950,7 @@
 "u19l2-2": "You sell cake to a friend who will pay next month. On paper you made a profit, but your wallet is empty.",
 "u19l2-5": "Borrowing a little can help. Borrowing too much keeps you up at night, especially when sales are slow.",
 "u19l2-a0": "All money comes from somewhere and goes somewhere. Write down both and the two sides will always match.",
-"u19l3-0": "A shop earns one million rupiah a year, and costs fifteen million. So it takes fifteen years to earn it back. Is that pricey, or cheap?",
+"u19l3-0": "A shop earns ten thousand dollars a year, and costs a hundred and fifty thousand. So it takes fifteen years to earn it back. Is that pricey, or cheap?",
 "u19l3-2": "It's like checking a child's height, weight and age. One number alone can't tell you if they're healthy.",
 "u19l3-4": "Some bananas are cheap because they're nearly rotten. Sometimes there's a reason for a low price.",
 "u20l1-0": "A short tree is easy to climb, but has little fruit. A tall one has more, but you might fall. Which one would you pick?",
@@ -1963,7 +1963,7 @@
 "u20l3-1": "Spend the same amount every month. When it's cheap you get more, when it's pricey you get less.",
 "u20l3-3": "One plant grows too big and shades the others. Trim it now and then to bring back the balance.",
 "u21l1-0": "Losing a candy feels worse than getting one feels good. That's just how our brains work.",
-"u21l1-2": "A shirt marked down from Rp200,000 to Rp100,000 feels cheap at once. But is it really a good shirt?",
+"u21l1-2": "A shirt marked down from forty dollars to twenty feels cheap right away. But is it really a good shirt?",
 "u21l1-3": "Almost everyone thinks they're the best at riding a bike. But they can't all be right, can they?",
 "u21l2-0": "Everyone is in line, so you join without knowing what's for sale. People have done this for centuries.",
 "u21l2-1": "All your friends have the new toy and you're afraid of missing out. That's not a good reason to buy.",
@@ -1973,12 +1973,12 @@
 "u22l1-0": "Kings needed money for wars, so banks were set up to lend it. Over time they came to guard the nation's money.",
 "u22l1-1": "Everyone suddenly wants their money back. The bank runs out, so another bank stands ready to help it.",
 "u22l1-3": "This bank used to be Dutch. After independence, Indonesia took it over and it became Bank Indonesia.",
-"u22l2-0": "Bank Indonesia sets one number, which is how costly borrowing is. Other banks then follow it.",
+"u22l2-0": "The central bank sets one number, which is how costly borrowing is. Other banks then follow it.",
 "u22l2-2": "It's like bitter medicine, because prices do stop rising. But business slows, and some people lose their jobs.",
-"u22l2-3": "If saving in America pays more, people move their money there. The rupiah then gets weaker.",
+"u22l2-3": "If saving in America pays more, people move their money there. Indonesia's money, the rupiah, then gets weaker.",
 "u22l3-0": "Borrowing was almost free, yet people were still afraid to spend. So the central bank added money another way.",
 "u22l3-2": "If kids set their own allowance, they'd keep asking for more. That's why printing money is kept apart from politicians.",
-"u22l3-3": "In 1998 many banks were about to fail. Bank Indonesia lent them money, but much of it was never paid back.",
+"u22l3-3": "In 1998, many Indonesian banks were about to fail. The central bank lent them money, but much of it never came back.",
 "u23l1-0": "Everyone pays a little for roads, schools, and hospitals. What they pay is called \"tax\".",
 "u23l1-1": "Some tax comes out of your pay, some is hidden in the price of things. You often don't notice the second kind.",
 "u23l1-4": "Everyone agrees we need taxes. The argument is over who pays how much, and what the money is for.",
@@ -1999,7 +1999,7 @@
 "u24l3-2": "The world may stop using coal. Then an expensive mine could become worthless.",
 "u24l3-4": "There's a leaf on the package, but that doesn't make it good for nature. Ask for proof.",
 "u25l1-0": "A credit card is like a friend who pays for you first. You pay back later, and if you're late, you pay extra.",
-"u25l1-1": "You owe Rp1 million but pay only Rp50,000. What's left keeps growing, like a snowball.",
+"u25l1-1": "You owe a thousand dollars, but you only pay fifty. What's left keeps growing, like a snowball.",
 "u25l1-3": "One small payment feels light. Ten of them at once get heavy, like a bag full of stones.",
 "u25l2-0": "You've paid back half, but you're still charged as if you owe it all. That's called \"flat interest\".",
 "u25l2-2": "Some lenders are supervised, others are wild and threaten people. Check the name before you borrow.",
@@ -2007,7 +2007,7 @@
 "u25l3-0": "Imagine your pay is ten candies. Don't let more than about three go to paying debts.",
 "u25l3-2": "Have several debts? Start with the most expensive one, or with the smallest to keep your spirits up.",
 "u25l3-4": "Too many people got loans for homes they couldn't afford. In the end everyone was hurt.",
-"u26l1-0": "A stall used to stick up many codes for many apps. Now one code works for all of them.",
+"u26l1-0": "In Indonesia, a food stall used to stick up many codes for many apps. Now one code works for all of them.",
 "u26l1-1": "A digital wallet is like a wallet on your phone. A digital bank is a real bank without counters.",
 "u26l1-5": "Handing over cash hurts a little. Tapping a phone doesn't, so it's easy to overspend.",
 "u26l2-0": "Imagine a notebook copied by thousands of people. If one person cheats, everyone else can tell.",
@@ -2038,17 +2038,17 @@
 "u29l1-0": "Watching one ant up close is called \"micro\". Looking at the whole nest from above is called \"macro\".",
 "u29l1-2": "You've already had two slices of cake. Would one more be nice, or would it make you sick? Only the next slice matters.",
 "u29l1-4": "You bought the ticket and the movie is bad. Staying won't bring the money back, so think only about your time.",
-"u29l2-0": "Say you're selling iced tea, so you pay for the table, even on a slow day. You only use sugar and tea when someone buys.",
+"u29l2-0": "Say you're selling iced tea. You pay for the table, even on a slow day. But you only use tea and sugar when someone buys.",
 "u29l2-2": "You spent money on an iced tea kit. Sell enough cups, and that money comes back. That moment is called \"break-even\".",
 "u29l2-4": "Cooking for one is a lot of work. Cook for a hundred and each plate costs less.",
 "u29l3-0": "A hundred sellers with the same chilies can't charge extra. A coffee shop can, because its taste is different.",
 "u29l3-1": "The fewer sellers there are, the freer they are to set prices. You don't have many other choices.",
-"u29l3-4": "A football match needs a referee, so nobody cheats. Business has one too. In Indonesia, it's called \"KPPU\".",
-"u29l4-0": "A neighbor burns trash and the smoke fills your house. You suffer, but they pay nothing.",
+"u29l3-4": "A soccer game needs a referee, so nobody cheats. Business has one too. In Indonesia, it's called \"KPPU\".",
+"u29l4-0": "Smoke from a factory drifts into the homes next door. The neighbors get sick, but the factory pays nothing.",
 "u29l4-1": "A street light shines on everyone, even people who didn't pay. So nobody wants to pay for it alone.",
-"u29l4-3": "The seller knows the motorbike keeps breaking down. You don't. Afraid of being tricked, you offer little.",
+"u29l4-3": "The seller knows the car keeps breaking down. You don't. Afraid of being tricked, you offer little.",
 "u29l5-0": "In rock-paper-scissors, your move depends on what you think the other will do. Business is often like that.",
-"u29l5-1": "Two kids break a window, and are asked separately. Should you stay quiet, or tell? Your fate depends on your friend's choice too.",
+"u29l5-1": "Two suspects are questioned in separate rooms. Should they stay quiet, or confess? Your fate depends on the other one's choice, too.",
 "u29l5-3": "Five sellers promise not to cut prices. One quietly does, to sell more. The promise falls apart.",
 "u30l1-0": "Picture a whole country as one big market. Everyone buying is on one side, everyone making is on the other.",
 "u30l1-1": "One textbook was used by students all over the world. It taught many people to see the big picture.",
@@ -2071,17 +2071,17 @@
 "u31l2-0": "There are two piggy banks, one for the country, and one for your region. Different taxes go into each.",
 "u31l2-1": "Motorbike tax and restaurant tax go to your own region. It can use them to fix roads.",
 "u31l2-4": "Luxury cars and goods from abroad pay extra tax. That's on top of the usual one.",
-"u31l3-0": "Small shops don't need hard math. From every Rp1,000 of sales, the tax is only Rp5.",
+"u31l3-0": "Small shops don't need hard math. From every thousand dollars of sales, the tax is only five.",
 "u31l3-1": "If sales are still small, there's no tax at all. It only starts once you pass a certain limit.",
 "u31l3-4": "Most Indonesians work in small businesses. Easy rules make owners willing to join the system.",
-"u31l4-0": "Chipping in ten thousand rupiah is easy for the rich, and hard for the poor. So what does \"fair\" really mean?",
+"u31l4-0": "Chipping in ten dollars is easy for the rich, and hard for the poor. So what does \"fair\" really mean?",
 "u31l4-3": "Finding a legal shortcut is different from lying. You can be punished for the second one.",
 "u31l4-4": "A teacher says, \"own up today, and the punishment is small\". Many do, but some just wait for the next chance.",
 "u31l5-0": "A company has offices in many countries. Its profit is \"moved\" to the one with the lowest tax.",
 "u31l5-1": "Five stalls keep cutting prices to win customers. In the end none of them earns. Countries do this with taxes.",
 "u31l5-3": "So many countries made a promise. Big companies shouldn't pay less than 15 percent.",
 "u32l1-0": "If a bridge can hold ten trucks, let only five cross. The rest is there just in case.",
-"u32l1-1": "You think something is worth Rp100,000. Buy it only at Rp60,000, in case your guess is wrong.",
+"u32l1-1": "You think something is worth a hundred dollars. So buy it only at sixty, in case your guess is wrong.",
 "u32l1-4": "Leave early so you're not late if there's traffic. Your money needs spare room like that too.",
 "u32l2-0": "Play the games whose rules you understand. In other games you'll lose easily.",
 "u32l2-2": "Want to be healthy? Flip it, and ask what makes you sick? Then avoid that. It's often easier.",
@@ -2097,7 +2097,7 @@
 "u33l3-1": "When banks were about to fall, one rich man saved them. Then people thought, we can't always depend on one man.",
 "u33l4-0": "Mall owners don't sell clothes. They rent out space, and it's pricey because many people come.",
 "u33l4-2": "Homes, offices and a mall in one place. The people who live there naturally visit the mall.",
-"u33l4-4": "Building a mall takes years of borrowed money. When the crisis came, many stopped halfway.",
+"u33l4-4": "Building a mall takes years of borrowed money. When the 1997 crisis came, many stopped halfway.",
 "u34l1-0": "Roll a small snowball from the top of a hill. The longer it rolls, the bigger it gets. Patient money too.",
 "u34l1-2": "Many wise sayings online carry a famous name. But that person never said them.",
 "u34l2-0": "Imagine a neighbor who offers to buy or sell a house every day. The price depends on his mood.",
@@ -2108,18 +2108,18 @@
 "u40l1-1": "All your lessons come down to just seven ideas. Look, you already know every one.",
 "u40l1-3": "Your brother gets more cake. He's happy, but your slice shrinks. So always ask, who is affected, and what happens next?",
 "u41l1-0": "One ice cream left, and ten kids want it. Whoever pays the most gets it. That's how prices go up.",
-"u41l1-2": "If iced tea sells for a lot, more people sell it tomorrow. With more sellers, the price drops again.",
-"u41l2-0": "Your bracelet costs Rp5,000 to make, but you may only sell it for Rp3,000. You'd stop making them, right?",
-"u41l2-1": "In 2022 the government said cooking oil couldn't be sold at a high price. Then cooking oil became hard to find.",
+"u41l1-2": "Chilies get expensive, so farmers rush to plant more. Soon there are plenty, and the price drops again.",
+"u41l2-0": "Your bracelet costs five dollars to make, but you're only allowed to sell it for three. You'd stop making them, right?",
+"u41l2-1": "In 2022, Indonesia didn't let stores raise the price of cooking oil. Soon it was hard to find any.",
 "u41l2-3": "Over 1,700 years ago, a Roman emperor banned high prices. Sellers simply hid their goods.",
-"u41l3-0": "Chili prices go up. The sambal seller is sad, but the chili farmer is glad. So it's one event, with two feelings.",
+"u41l3-0": "Chili prices go up. The hot sauce seller is sad, but the chili farmer is glad. So it's one event, with two feelings.",
 "u41l3-2": "Knock over one domino, and the rest follow. Price rules are like that too, because some effects only show up later.",
-"u42l1-0": "The rice seller takes your Rp50,000 note because they're sure they can spend it somewhere else.",
+"u42l1-0": "The food seller takes your ten dollar bill, because they're sure they can spend it somewhere else.",
 "u42l1-1": "With money you can buy oranges without needing apples the seller likes.",
 "u42l1-4": "If everyone fears their money will be worthless tomorrow, they rush to spend it today.",
-"u42l2-0": "Five thousand rupiah used to buy two ice creams, and now just one. This slow rise in prices is called \"inflation\".",
+"u42l2-0": "Two dollars used to buy two ice creams. Now it buys just one. When prices slowly rise like this, it's called \"inflation\".",
 "u42l2-1": "Every kid suddenly has twice the money, but there are still ten ice creams. The price is sure to rise.",
-"u42l2-3": "The government ran out of money, so it printed more. There was too much of it, and prices jumped.",
+"u42l2-3": "In the 1960s, Indonesia's government ran out of money, so it printed more. Soon there was too much, and prices jumped.",
 "u42l3-0": "When prices rise, the money in your piggy bank buys less. For someone in debt, the debt feels lighter.",
 "u42l3-2": "One bank has the job of keeping prices from rising too fast. In Indonesia it's called Bank Indonesia.",
 "u43l1-0": "A friend borrows your money for a year, so you can't use it. It's fair to ask for a little extra when it comes back.",
@@ -2136,22 +2136,22 @@
 "u44l1-1": "The same magnifying glass works on the way down. The price drops a little and your money can be gone.",
 "u44l1-4": "Even very smart people fall when they owe too much.",
 "u44l2-0": "The bank lends the money you leave there to other people. It keeps only part of it on hand.",
-"u44l2-2": "In 1998 people feared their bank would close and all lined up for their money. Any bank can run out that way.",
+"u44l2-2": "In 1998, Indonesians feared their bank would close and all lined up for their money. Any bank can run out that way.",
 "u44l2-4": "After bad times came a guard, so if a bank closes, people get their savings back, up to a limit.",
 "u44l3-0": "Everyone is happy and borrows more, then one small shock makes it all fall. The story often repeats.",
-"u44l3-1": "The government closed 16 banks. People feared theirs was next and all rushed to take out their money.",
+"u44l3-1": "In 1997, Indonesia closed 16 banks. People feared theirs was next and all rushed to take out their money.",
 "u45l1-0": "Each time you shop at a store, a little of your money goes to the government. That's called \"tax\".",
 "u45l1-1": "That money pays for teachers, roads and hospitals. You helped pay for them.",
 "u45l2-0": "Who would build a road for everyone? It's hard to do alone, so the government does it.",
-"u45l2-1": "Fuel prices were raised so the government's money would last. The poorest were helped directly with cash.",
+"u45l2-1": "In 2005, Indonesia raised fuel prices so public money would last. The poorest were helped directly with cash.",
 "u45l3-0": "No one wants higher taxes or less spending. So a government is tempted to print money, and prices rise.",
 "u45l3-1": "This tax was first made only to pay for a war. The war ended, but the tax is still here today.",
-"u46l1-0": "You can buy money too. Say one US dollar costs sixteen thousand rupiah. That price is called the \"exchange rate\".",
-"u46l1-1": "When many people need dollars, they get expensive. When many bring dollars here, they get cheaper.",
+"u46l1-0": "You can buy money, too. Say one dollar costs sixteen thousand rupiah, which is Indonesia's money. That price is called the \"exchange rate\".",
+"u46l1-1": "When many people need dollars, they get expensive. When many bring dollars in, they get cheaper.",
 "u46l2-0": "Water flows to lower ground. Money flows to wherever it can earn more.",
 "u46l2-1": "One shop in the market goes broke, and people get nervous about the shop next door. Crises spread like that.",
 "u46l3-0": "You're great at drawing and your friend at folding paper. Trade, and you both end up with nice things.",
-"u46l3-1": "Toys from abroad are cheaper, so buyers are happy. But toy makers here may lose their jobs.",
+"u46l3-1": "Toys from abroad are cheaper, so buyers are happy. But toy makers at home may lose their jobs.",
 "u46l3-2": "The US president added an extra charge on goods from other countries. Markets everywhere were shocked.",
 "u47l1-0": "Would you work a field with a hoe, or a tractor? It's the same time, but very different results. That's what makes countries rich.",
 "u47l1-1": "To get more done, people need good tools, good roads and good schools.",
@@ -2159,7 +2159,7 @@
 "u47l2-1": "A car factory got very fast, then raised its workers' pay. They stayed, and could even buy a car themselves.",
 "u47l2-3": "Machines used to help our muscles. Now they're starting to help our brains, with writing, counting, and answering.",
 "u47l3-0": "Imagine cycling uphill. The road keeps climbing, but now and then a bump shakes you.",
-"u47l3-1": "In 1998 everything bad happened at once. With the seven ideas, you can understand it piece by piece.",
+"u47l3-1": "In 1998, everything bad hit Indonesia at once. With the seven ideas, you can understand it piece by piece.",
 "u47l3-6": "You did it! The basics are done. Now read a news story and guess the idea.",
 "u50l1-0": "A country borrows money too, even from you. It pays you interest each month, then gives your money back.",
 "u50l1-2": "There are four kinds. Two questions tell them apart, can you sell it again, and does it use interest?",
@@ -2179,7 +2179,7 @@
 "u51l3-0": "Buyers write the price they want, and sellers do too. When the two match, the deal is done.",
 "u51l3-1": "More buyers push the price up. More sellers push it down. Slide and see for yourself.",
 "u51l4-0": "Some companies are big and calm. Others are small and growing fast. Their stocks behave differently.",
-"u51l4-2": "When money is tight, you still buy soap but put off the holiday. The companies feel that difference too.",
+"u51l4-2": "When money is tight, you still buy soap but put off the vacation. The companies feel that difference too.",
 "u51l5-0": "Instead of checking hundreds of temperatures, look at one average number. That's what an \"index\" is for.",
 "u51l5-1": "When an elephant moves, the boat tips. When an ant moves, nothing happens. Big companies are the elephants.",
 "u51l6-0": "Indonesia's stock market is over a hundred years old. It closed for a long time, then opened again.",
@@ -2218,17 +2218,17 @@
 "u55l1-a0": "Without salt, food is bland and spoils fast. Everyone had to buy it, so kings collected money on it.",
 "u55l2-0": "All farmers harvest at once, there's too much rice, and the price falls. The government buys some to protect them.",
 "u55l2-2": "If someone promised to buy all your cakes, you'd bake as many as you could. The cakes would pile up.",
-"u55l3-0": "On the same bus, people pay different prices. Book early and it's cheap, book late and it isn't.",
+"u55l3-0": "On the same plane, people pay different prices. Book early and it's cheap, book late and it isn't.",
 "u55l3-2": "Students pay less, people in a hurry pay more. Sellers are guessing how much you're able to pay.",
 "u55l3-a0": "The cheapest class was made uncomfortable on purpose. That way, people with money would pay for a better one.",
-"u56l1-0": "Countries keep a piggy bank for emergencies too. It's full of dollars, since sellers abroad don't want rupiah.",
+"u56l1-0": "Countries keep a piggy bank for emergencies too. It's full of dollars, money the whole world accepts.",
 "u56l1-2": "If your income stopped, how many months could your savings feed you? Countries are measured the same way.",
 "u56l1-a0": "In 1997 the piggy bank was too small when the storm hit. After that, many countries saved a lot more.",
 "u56l2-0": "A kite can fly with the wind or be tied to a pole. A country's money is a bit like that.",
 "u56l2-2": "If you ride a friend's bike, you follow their rules. Using another country's money works the same way.",
 "u56l3-0": "The same burger costs different amounts in each country. From that we can guess whose money is cheap.",
 "u56l3-2": "A phone can be shipped anywhere, so prices are similar. A haircut can't, so prices differ a lot.",
-"u57l1-0": "Is a hundred million rupiah debt heavy, or light? It depends on your pay. Countries are measured the same way.",
+"u57l1-0": "Is a ten thousand dollar debt heavy, or light? It depends on your pay. Countries are measured the same way.",
 "u57l1-2": "Japan owes a lot, but mostly to its own people and at low interest. That's why it can still manage.",
 "u57l1-a0": "Some countries wanted to share one kind of money. So they agreed that no one should borrow too much.",
 "u57l2-0": "Say you spend one hundred on things. How much more goes to the government? In Singapore it's nine, in Denmark it's twenty-five.",
@@ -2239,7 +2239,7 @@
 "u58l1-0": "Borrowing was very easy, so everyone bought land and stocks. Prices flew up, then fell.",
 "u58l1-2": "Home prices fell but the debts stayed. People spent years paying them off, so they rarely spent on other things.",
 "u58l2-0": "Being in a trusted club made borrowing easy for Greece. Its debts turned out far bigger than it had admitted.",
-"u58l2-2": "The rupiah could weaken, making our goods cheap abroad. Greece shared its money with others, so it couldn't.",
+"u58l2-2": "The rupiah could weaken, making Indonesian goods cheap abroad. Greece shared its money with others, so it couldn't.",
 "u58l3-0": "This country needed dollars to buy fuel and medicine. The dollars ran out, so people lined up for hours.",
 "u58l3-2": "The same rain falls on two houses. The one with a strong roof stays dry. Dollar savings are that roof.",
 "u58l4-0": "Before a fever there are signs, like feeling weak and shivery. Before a crisis, there are signs you can spot too.",
@@ -2251,7 +2251,7 @@
 "u59l3-0": "More grandparents means fewer young people to help. Slide and see how heavy it gets.",
 "u59l3-2": "Japan got rich before its people grew old. Indonesia needs to save while it still has many young people.",
 "u60l1-0": "An ice cream seller earns by selling ice cream. A free app earns from ads. There are many ways.",
-"u60l1-2": "The cinema likes it when you watch a movie, but loves it when you buy popcorn. That's where it earns more.",
+"u60l1-2": "The movie theater likes it when you watch a movie, but loves it when you buy popcorn. That's where it earns more.",
 "u60l1-a0": "This paper was sold very cheaply so many people would read it. Then shops paid the paper to run their ads.",
 "u60l2-0": "You open a coffee stall. Rent is due every month. So how many cups must you sell, to avoid a loss?",
 "u60l2-2": "You pay rent even when it rains and nobody comes. Cups and coffee are only used when someone buys.",
@@ -2268,27 +2268,27 @@
 "u61l3-0": "There are a thousand tickets, but only one winner. If you bought them all, you'd end up with less money.",
 "u61l3-2": "Crossing the road without looking and being fine doesn't make you smart. You were just lucky.",
 "u61l3-a0": "Two friends stop a game halfway. So how do you split the prize? The study of chance grew from that question.",
-"tb0": "Take a guess first! You keep a hundred thousand rupiah in a drawer for ten years. Will it still buy as much as it does today?",
+"tb0": "Take a guess first! You keep a hundred dollars in a drawer for ten years. Will it still buy as much as it does today?",
 "tb1": "Take a guess first! Chili prices suddenly double. So who is actually happy about it?",
 "tb2": "Take a guess first! Every customer withdraws their money on the same day. Can the bank pay everyone back?",
-"tb3": "Take a guess first! The rupiah weakens against the dollar. Can instant noodles in Indonesia get pricier too?",
+"tb3": "Take a guess first! Indonesia's money, the rupiah, loses value against the dollar. Can noodles made in Indonesia get pricier, too?",
 "tb4": "Take a guess first! A country can print money. So if it prints twice as much, does everyone get rich?",
 "tb5": "Take a guess first! Someone offers a guaranteed ten percent profit a month, with no risk. What do you think this is a sign of?",
 "tb6": "Take a guess first! The price of rice is fixed far below the market price. So what happens to the rice?",
 "tb7": "Take a guess first! Your money grows six percent a year. Roughly how long does it take to double?",
 "tb8": "Take a guess first! You get four years of college, with free tuition. So it costs you nothing, right?",
 "tb9": "Take a guess first! Bank interest rates go up. So what do stock prices usually tend to do?",
-"tb10": "Take a guess first! You buy an asset for a hundred million rupiah, and eighty million of it is debt. Then the price drops twenty percent. What's left of your own money?",
-"tb11": "Take a guess first! Where does most of the Indonesian government's income come from?",
-"tb12": "Take a guess first! Is a hundred thousand rupiah banknote backed by gold in a bank?",
+"tb10": "Take a guess first! You buy something for a hundred thousand dollars, and eighty thousand of that is borrowed. Then the price drops twenty percent. So what's left of your own money?",
+"tb11": "Take a guess first! So where does the Indonesian government get most of its money from?",
+"tb12": "Take a guess first! Is a hundred dollar bill backed by gold in a bank?",
 "tb13": "Take a guess first! You get a raise, and move into the fifteen percent tax bracket. Does that mean all your pay is taxed at fifteen percent?",
 "tb14": "Take a guess first! Country A sets a high import tariff. So who usually bears most of the cost?",
 "tb15": "Take a guess first! Think of steam engines, electricity, and the internet. So what does new technology do more often?",
-"tb16": "Take a guess first! Is a three hundred thousand rupiah monthly installment always cheaper than five hundred thousand?",
-"tb17": "Take a guess first! How much does Indonesia's deposit insurer, LPS, cover, for each customer at each bank?",
+"tb16": "Take a guess first! Is a thirty dollar monthly payment always cheaper than a fifty dollar one?",
+"tb17": "Take a guess first! In Indonesia, savings are insured if a bank fails. But up to how much, for each person at each bank?",
 "tb18": "Take a guess first! The word \"economy\" comes from Greek. So what did it first mean?",
 "tb19": "Take a guess first! In the long run, what mainly makes countries prosperous?",
-"tb20": "Take a guess first! The rupiah weakens against the dollar. So who benefits?",
+"tb20": "Take a guess first! Indonesia's money, the rupiah, loses value against the dollar. So who benefits?",
 "b-kopi-tebak": "You buy a bag of coffee for 100 coins. How many coins reach the farmer?",
 "b-kopi-bagi": "Your coffee money is shared. The farmer, the roaster, the shop, and the government each get a part.",
 "b-kopi-kena": "Bad weather in Brazil can reach your coffee cup. It's a long road, so the price goes up later.",
@@ -2300,7 +2300,7 @@
 "b-beras-kena": "Everyone eats rice. But people with little money feel it most, because most of it goes to food.",
 "b-bensin-tebak": "A liter of fuel costs 100 coins. How many of those coins are tax?",
 "b-bensin-bagi": "Most of it pays for the oil and for getting it to the pump. The rest is tax.",
-"b-bensin-kena": "No motorbike? You still feel it. Your vegetables, rice, and packages all ride on trucks.",
+"b-bensin-kena": "No car? You still feel it. Your vegetables, your rice, and your packages all ride on trucks.",
 "b-hoodie-tebak": "A hoodie costs 100 coins. How many coins go to all the workers who made it?",
 "b-hoodie-bagi": "All the workers share 9 coins. The brand keeps 19 coins as profit.",
 "b-hoodie-kena": "Even if the workers' pay doubled, the price would only go from 100 to 109 coins.",
@@ -2654,16 +2654,16 @@
 "kamu mau lima mainan tapi uang kamu cuman cukup untuk satu semua orang punya masalah yang sama loh termasuk negara."
 ],
 "u0l1-2": [
-5.25,
-0.99,
-0.99,
-"kalau uang kamu cuman cukup untuk satu berarti kamu harus memilih nah ilmu ekonomi itu belajar soal memilih kaya gitu."
+4.7,
+0.995,
+0.98,
+"audara itu ada di mana-mana jadi gratis nah barang lainkan terbatas jadi kita harus memilih itu yang dipelajari di ekonomi."
 ],
 "u0l2-0": [
-5.33,
-1.0,
-1.0,
-"kamu memilih main jadi kamu enggak ikut jaga toko dan enggak dapat upah nah upah yang kamu lepas itu juga termasuk harga dari bermain."
+4.39,
+0.996,
+0.97,
+"sabtu ini kamu bisa jaga toko dan dapat lima puluh ribu rupiah tapi kamu pili main jadi harga tersembunyi dari main itu lima puluh riburupiah."
 ],
 "u0l2-2": [
 4.76,
@@ -2834,10 +2834,10 @@
 "pmerintah sengaja menurunkan nilai rupiah jadi barang dari indonesia terasa murah bagi pembeli di luar negeri."
 ],
 "u4l3-0": [
-4.53,
+4.86,
 1.0,
-0.99,
-"utangnya itu dalam dolar tapi gajinya dalam rupiah begitu dolarnya jadi mahal utangnya terasa berkali kali lipat."
+1.0,
+"banyak perusahaan berutang dolar tapi penghasilannya rupiah begitu dolarnya jadi mahal utangnya terasa berkali kali lipat."
 ],
 "u4l3-3": [
 4.33,
@@ -3368,10 +3368,10 @@
 "kalau eskrimnya disekon kamu mau beli dua kalau mahal mungkin gak jadi beli nah keinginan beli itu namanya deman."
 ],
 "u15l1-1": [
-4.74,
+4.65,
 0.974,
 0.92,
-"kalau gelang kamu laku mahal kamu jadi semangat membuat banyak kalau lakunya murah jadi malas nah barang yang mau dijual itu namanya saplai."
+"kalau cabai lakunya mahal petani jadi semangat menanam banyak kalau lagi murah jadi malas nah barang yang mau di jual itu namanya saplai."
 ],
 "u15l1-3": [
 4.83,
@@ -4184,10 +4184,10 @@
 "pertandingan bola itu butuh wasit biar nggak ada yang curang nah dunia usaha juga punya wasit namanya itu kppu."
 ],
 "u29l4-0": [
-4.91,
-0.983,
-0.97,
-"ketangga kamu membakar sampa dan asapnya masuk ke rumah kamu kamu yang rugi tapi dia enggak membayar apa-apa."
+5.01,
+0.994,
+1.0,
+"aasap pabrik itu masuk ke rumah-rumah di sebelahnya warganya jadi sakit tapi pabriknya enggak membayar apa-apa."
 ],
 "u29l4-1": [
 5.45,
@@ -4196,10 +4196,10 @@
 "lampu jalan itu menerangi semua orang termasuk yang ggak ikut bayar akhirnya gak ada yang mau membayar sendiri."
 ],
 "u29l4-3": [
-3.88,
+5.02,
 0.983,
-0.96,
-"benjualnya tahu motornya sering mogok tapi kamu enggak tahu karena takut di tipu kamu cuman mau membayar murah."
+0.98,
+"penjualnya tau mobilnya sering mogok tapi kamu nggak tau karena takut di tipu kamu cuman mau membayar murah."
 ],
 "u29l5-0": [
 4.93,
@@ -4208,10 +4208,10 @@
 "waktu main sut pilihan kamu tergantung dari tebakan kamu soallawan nah banyak keputusan dagang juga gitu."
 ],
 "u29l5-1": [
-4.21,
-0.987,
-0.98,
-"dua anak ketahuan memecahkan kacak lalu di tanya terpisah maudiam atau mengadu ya nasip kamu itu tergantung juga dari pilihan teman kamu."
+5.06,
+1.0,
+1.0,
+"dua tersangka di tanya di ruang yang terpisah maudiam atau mengaku ya hukumannya itu tergantung juga dari pilihan temannya."
 ],
 "u29l5-3": [
 5.28,
@@ -4568,10 +4568,10 @@
 "eskrimnya tinggal satu tapi ada sepuluh anak yang mauh yang berani bayar paling mahal dia yang dapat nah begitulah harga jadi naik."
 ],
 "u41l1-2": [
-5.05,
+4.43,
 1.0,
 1.0,
-"kalau esteh laku mahal besok banyak yang ikut jualan esteh penjualnya jadi banyak jadi harganya turun lagi."
+"cabai lagi mahal jadi petani ramai-ramai menanam cabai cabainya jadi banyak terus harganya turun lagi."
 ],
 "u41l2-0": [
 5.35,
@@ -5228,10 +5228,10 @@
 "kalau ada yang janji beli semua kue kamu kamu pasti membuat sebanyak mungkin akhirnya kuenya menumpuk."
 ],
 "u55l3-0": [
-5.29,
-0.982,
-0.97,
-"di ibus yang sama harga tiketnya bisa beda loh yang pesan duluan bayar murah yang mendadak bayar mahal."
+5.45,
+1.0,
+1.0,
+"di pesawat yang sama harga tiketnya bisa beda yang pesan duluan bayar murah yang mendadak bayar mahal."
 ],
 "u55l3-2": [
 5.32,
@@ -6106,22 +6106,22 @@
 "You want five toys, but you can only afford one. Everyone has this problem, even countries."
 ],
 "u0l1-2": [
-5.27,
+5.42,
 1.0,
 1.0,
-"If you can only afford one, you have to choose. Economics is about choices like that."
+"Air is everywhere, so it's free. Most things aren't, so we have to choose. Economics is about those choices."
 ],
 "u0l2-0": [
-5.5,
+4.56,
 1.0,
 1.0,
-"You choose to play so you skip the shop job and it's pay. The pay you gave up is part of the price of playing."
+"This Saturday you could earnten dollars helping out at a shop. But you go play instead. So playing has a hidden price, and it'sten dollars."
 ],
 "u0l2-2": [
-5.26,
+5.44,
 1.0,
 1.0,
-"A card with only one copy in the world is expensive. A card everyone has is cheap."
+"A trading card with only one copy in the world costs a lot. A card everyone has is cheap."
 ],
 "u0l2-4": [
 5.17,
@@ -6172,10 +6172,10 @@
 "It's like a score in a game where no coins really move and only the numbers change."
 ],
 "u1l3-2": [
-5.32,
-0.977,
-0.94,
-"Chris pays with your normal rupiah by phone. Bitcoin is a different kind of money that no bank looks after."
+4.92,
+0.983,
+0.97,
+"In Indonesia, one code called CRIS lets you pay any shop by phone. Bitcoin is different. No bank looks after it."
 ],
 "u2l1-0": [
 4.22,
@@ -6202,10 +6202,10 @@
 "Your money is out on loan to someone else. If everyone wants theirs back today, the bank won't have enough."
 ],
 "u2l2-3": [
-5.35,
+4.9,
 1.0,
 1.0,
-"Twice, banks were closed, and savers at other banks got scared too. Fear spreads from person to person."
+"Twice in Indonesia, banks were closed and savers at other banks got scared too. Fear spreads from person to person."
 ],
 "u2l3-0": [
 5.22,
@@ -6220,10 +6220,10 @@
 "Someone checks whether banks and loan apps play fair. In Indonesia, that referee is called O J K."
 ],
 "u3l1-0": [
-5.4,
+5.07,
 1.0,
 1.0,
-"It's still ten thousand rupee, but it buys fewer meatballs. When prices keep going up like this, it's called inflation."
+"It's stillten dollars. But now it buys one bowl of soup, not two. When prices keep going up like this, it's called inflation."
 ],
 "u3l1-3": [
 5.29,
@@ -6232,10 +6232,10 @@
 "When money is everywhere, people spend it easily. Sellers then dare to raise prices."
 ],
 "u3l2-0": [
-5.41,
+5.4,
 1.0,
 1.0,
-"Imagine fried rice costing more every day, even between morning and night. Money becomes almost meaningless."
+"Imagine lunch costing more every day. Even between morning and night. Money becomes almost meaningless."
 ],
 "u3l2-2": [
 5.11,
@@ -6256,10 +6256,10 @@
 "When borrowing costs more, people think twice before spending. A central bank can steer that cost."
 ],
 "u4l1-0": [
-4.46,
-1.0,
-1.0,
-"To shop in America, you first swap your rupiah. So how many rupiah do you need for one dollar? That's called the exchange rate."
+5.3,
+0.996,
+0.99,
+"When you visit Indonesia, you swap your dollars for rupiah, it's money. So how many rupia do you get for one dollar? That's called the exchange rate."
 ],
 "u4l1-2": [
 5.01,
@@ -6286,10 +6286,10 @@
 "The government lowered the rupiah's value on purpose. That made Indonesian goods feel cheap to buyers abroad."
 ],
 "u4l3-0": [
-5.45,
+5.25,
 1.0,
 1.0,
-"They owed dollars but earned rupiah when dollars got pricey, the debt felt many times bigger."
+"Indonesian companies owed dollars but earned rupiah when dollars got pricey, the debt felt many times bigger."
 ],
 "u4l3-3": [
 5.18,
@@ -6328,10 +6328,10 @@
 "When someone yells fire, everyone runs for the door. In the stock market, everyone sells at once."
 ],
 "u5l3-0": [
-5.45,
-1.0,
-1.0,
-"A bag worth one hundred thousand rupee is on sale for fifty thousand rupea. If the bag really is good, that's a good time to buy."
+4.98,
+0.934,
+0.86,
+"Uhfifty dollars bag is on sale fortwenty-five dollars. If the bag really is good, then that's a good time to buy."
 ],
 "u5l3-2": [
 5.4,
@@ -6352,10 +6352,10 @@
 "A country plans its money in and its money out, just like your family. In Indonesia, that yearly plan is called a PBN."
 ],
 "u6l1-3": [
-4.8,
-0.986,
-0.97,
-"Safe fuel should cost twelve thousand rupiah, but you only pay ten thousand. The government pays the rest. That's called a subsidy."
+5.27,
+0.966,
+0.94,
+"Say a tank of fuel should costforty dollars, but you only paythirty dollars. The government pays the rest. That's called a subsidy."
 ],
 "u6l2-0": [
 5.03,
@@ -6424,16 +6424,16 @@
 "Many Americans got loans for homes they couldn't afford. When they couldn't pay, banks fell too."
 ],
 "u7l2-2": [
-3.77,
+5.39,
 1.0,
 1.0,
-"A big ship far away tipped over and its waves reached us. But this time, savings were protected."
+"A big ship far away tipped over and its waves reached Indonesia. But this time, savings were protected."
 ],
 "u7l3-0": [
-4.84,
+4.36,
 1.0,
 1.0,
-"Everyone had to stay home. Shops, buses, and cinemas went quiet, so money stopped moving around."
+"Everyone had to stay home. Shops, buses, and movie theaters went quiet, so money stopped moving around."
 ],
 "u7l3-2": [
 5.38,
@@ -6514,10 +6514,10 @@
 "Sell umbrellas as the rain starts and business is great. Two months later, it's dry. Timing matters a lot."
 ],
 "u9l2-3": [
-5.55,
-0.988,
+5.19,
+0.989,
 0.97,
-"Your family needs rice, but the neighbor pays more. So who gets it? Cole brings up the very same question."
+"Your family needs bread, but the neighbor pays more for it. So who gets it? Cole brings up the very same question."
 ],
 "u9l3-0": [
 5.23,
@@ -6526,10 +6526,10 @@
 "Raw potatoes are cheap, but chips cost more. So Indonesia wants to sell the chips, not the potatoes."
 ],
 "u9l3-2": [
-5.45,
+5.34,
 1.0,
 1.0,
-"Raw nickel rock can no longer be sold abroad. So factories were built here, and sales grew much bigger."
+"Raw nickel rock can no longer be sold abroad. So factories were built in Indonesia and sales grew much bigger."
 ],
 "u9l3-4": [
 5.45,
@@ -6610,10 +6610,10 @@
 "Then someone said, it's not gold and it's not land. Wealth comes from people working and making things."
 ],
 "u11l2-0": [
-5.46,
+5.21,
+0.979,
 1.0,
-1.0,
-"A worker makes shoes worth a hundred thousand rupee, but is only paid thirty thousand. So where does the rest go? That's what Marx asked."
+"A worker makes shoes worthone hundred dollars, but is only paid thirty. So where does the rest go? That's what Marx asked."
 ],
 "u11l2-1": [
 5.51,
@@ -6640,10 +6640,10 @@
 "With lower taxes, people are keener to work. That's the idea, but the government also gets less money."
 ],
 "u11l3-3": [
-5.44,
-1.0,
-1,
-"People aren't robots. Losing one hundred thousand rupiah hurts more than getting one hundred thousand rupiah feels good."
+4.69,
+0.952,
+0.94,
+"People aren't robots. Losingone hundred dollars hurts more than gettingone hundred dollars feels good."
 ],
 "u12l1-0": [
 5.3,
@@ -6730,10 +6730,10 @@
 "Almost nine hundred years ago, the city of Venice was already borrowing from its people. It's a very old idea."
 ],
 "u13l2-3": [
-5.05,
-0.956,
-0.95,
-"Your paper pays six rupaya a year, new ones pay eight rupaya. Yours is less wanted now, so you must sell it for less."
+4.79,
+0.964,
+0.91,
+"Your paper payssix dollars a year, but new ones payeight dollars. So yours is less wanted now and you have to sell it for less."
 ],
 "u13l2-5": [
 4.65,
@@ -6820,16 +6820,16 @@
 "When ice cream is on sale, you want to. When it's pricey, maybe none. That wish to buy is called demand."
 ],
 "u15l1-1": [
-4.27,
+5.31,
 1.0,
 1.0,
-"If bracelets sell for a lot, you'll make many. If they're cheap, you won't bother. What sellers offer is called, supply."
+"When chilies sell for a lot, farmers grow more of them. When they're cheap, they don't bother. What sellers offer is called supply."
 ],
 "u15l1-3": [
-4.46,
+5.16,
 1.0,
 1.0,
-"The seller wants ten thousand rupea, you want six thousand rupea, you settle on eight thousand rupea. Market prices come from bargains like that."
+"The seller wantsten dollars but you want to pay six. So you settle on eight. Market prices come from bargains like that."
 ],
 "u15l2-0": [
 5.5,
@@ -6838,34 +6838,34 @@
 "The government says you can't sell this for more than so much. That upper limit is called a price ceiling."
 ],
 "u15l2-1": [
-5.24,
+4.9,
 1.0,
 1.0,
-"This emperor banned price rises while putting less and less metal in his own coins. Prices rose anyway."
+"A Roman emperor banned price rises, but kept putting less silver in his own coins. Prices rose anyway."
 ],
 "u15l2-3": [
-5.5,
+5.14,
 1.0,
 1.0,
-"Cooking oil prices were capped to keep them low. Sellers lost money, so the oil vanished from shelves."
+"In twenty twenty-two, Indonesia capped the price of cooking oil. Sellers lost money, so the oil vanished from shelves."
 ],
 "u15l3-0": [
-5.25,
+5.18,
 1.0,
 1.0,
-"If there's only one canteen, it sets any price it likes. If there are ten, they compete for you."
+"If your school has one snack stand, it sets any price it likes. If there are ten, they compete for you."
 ],
 "u15l3-1": [
-5.03,
-0.988,
-0.97,
-"The VOC wanted to be the only nutmeg seller in the world. A loan seller can charge whatever it likes."
+5.35,
+1.0,
+1.0,
+"The VOC, a Dutch trading company, wanted to be the world's only nutmeg seller. Alone, it could charge anything."
 ],
 "u15l3-3": [
-5.45,
+5.4,
 1.0,
 1.0,
-"With one canteen you can't go elsewhere. With ten, the sellers have to win you over."
+"With one snack stand, you have nowhere else to go. With ten, each one has to win you over."
 ],
 "u16l1-0": [
 5.2,
@@ -6988,16 +6988,16 @@
 "Your sister is faster at everything. It's still better if she cooks and you wash up. You both finish sooner."
 ],
 "u18l1-4": [
-5.2,
+4.36,
 1.0,
 1.0,
-"Cheap clothes from abroad please shoppers, but they make life hard for tailors here."
+"Cheap clothes from abroad please shoppers. But they make life hard for tailors at home."
 ],
 "u18l2-0": [
-5.5,
-1.0,
-1.0,
-"You sell a neighbor cake for ten thousand rupee and buy juice for seven thousand. The extra three thousand is called a surplus."
+4.94,
+0.966,
+0.95,
+"You sell a neighbor some cake forten dollars and buy juice from them forseven dollars. The extrathree dollars is called a surplus."
 ],
 "u18l2-1": [
 5.39,
@@ -7072,10 +7072,10 @@
 "All money comes from somewhere and goes somewhere. Write down both, and the two sides will always match."
 ],
 "u19l3-0": [
-4.94,
-0.981,
-0.96,
-"A shop earns one million rupaya a year and costs fifteen million, so it takes fifteen years to earn it back. Is that pricey or cheap?"
+5.27,
+0.942,
+0.9,
+"A shop earnsten thousand dollars a year and costsone hundred fifty thousand dollars, so it takes fifteen years to earn it back. Is that pricey or cheap?"
 ],
 "u19l3-2": [
 5.45,
@@ -7150,10 +7150,10 @@
 "Losing a candy feels worse than getting one feels good. That's just how our brains work."
 ],
 "u21l1-2": [
-5.41,
-1.0,
-1.0,
-"A shirt marked down from two hundred thousand rupiah to one hundred thousand rupiah feels cheap at once. But is it really a good shirt?"
+5.65,
+0.959,
+0.94,
+"A shirt marked down fromforty dollars totwenty dollars feels cheap right away, but is it really a good shirt?"
 ],
 "u21l1-3": [
 4.71,
@@ -7210,10 +7210,10 @@
 "This bank used to be Dutch. After independence, Indonesia took it over and it became Bank Indonesia."
 ],
 "u22l2-0": [
-4.84,
+5.45,
 1.0,
 1.0,
-"Bank Indonesia sets one number, which is how costly borrowing is. Other banks then follow it."
+"The central bank sets one number, which is how costly borrowing is. Other banks then follow it."
 ],
 "u22l2-2": [
 5.47,
@@ -7222,10 +7222,10 @@
 "It's like bitter medicine because prices do stop rising, but business slows and some people lose their jobs."
 ],
 "u22l2-3": [
-5.32,
+5.35,
 1.0,
-0.91,
-"If saving in America pays more, people move their money there, the rupiah then gets weaker."
+1.0,
+"If saving in America pays more, people move their money there. Indonesia's money, the rupiah, then gets weaker."
 ],
 "u22l3-0": [
 3.88,
@@ -7240,10 +7240,10 @@
 "If kids set their own allowance, they'd keep asking for more. That's why printing money is kept apart from politicians."
 ],
 "u22l3-3": [
-5.4,
+5.38,
 1.0,
 1.0,
-"In nineteen ninety-eight, many banks were about to fail. Bank Indonesia lent them money, but much of it was never paid back."
+"In nineteen ninety-eight, many Indonesian banks were about to fail. The central bank lent them money, but much of it never came back."
 ],
 "u23l1-0": [
 4.11,
@@ -7366,10 +7366,10 @@
 "A credit card is like a friend who pays for you first. You pay back later, and if you're late, you pay extra."
 ],
 "u25l1-1": [
-5.41,
-0.988,
-0.97,
-"You owe one million rupia but pay only fifty thousand rupia. What's left keeps growing, like a snowball."
+4.48,
+1.0,
+1.0,
+"You owe a thousand dollars, but you only pay fifty. What's left keeps growing, like a snowball."
 ],
 "u25l1-3": [
 5.45,
@@ -7414,10 +7414,10 @@
 "Too many people got loans for homes they couldn't afford. In the end, everyone was hurt."
 ],
 "u26l1-0": [
-5.5,
+4.72,
 1.0,
 1.0,
-"A stall used to stick up many codes for many apps. Now one code works for all of them."
+"In Indonesia, a food stall used to stick up many codes for many apps. Now one code works for all of them."
 ],
 "u26l1-1": [
 5.32,
@@ -7600,10 +7600,10 @@
 "You bought the ticket and the movie is bad. Staying won't bring the money back, so think only about your time."
 ],
 "u29l2-0": [
-5.4,
+4.28,
 1.0,
 1.0,
-"Say you're selling iced tea, so you pay for the table, even on a slow day. You only use sugar and tea when someone buys."
+"Say you're selling iced tea. You pay for the table, even on a slow day, but you only use tea and sugar when someone buys."
 ],
 "u29l2-2": [
 4.98,
@@ -7630,16 +7630,16 @@
 "The fewer sellers there are, the freer they are to set prices. You don't have many other choices."
 ],
 "u29l3-4": [
-4.62,
+5.45,
 1.0,
 1.0,
-"A football match needs a referee, so nobody cheats. Business has one too. In Indonesia, it's called K P P U."
+"A soccer game needs a referee, so nobody cheats. Business has one too. In Indonesia, it's called K P P U."
 ],
 "u29l4-0": [
-4.89,
+4.52,
+0.994,
 1.0,
-1.0,
-"A neighbor burns trash and the smoke fills your house. You suffer, but they pay nothing."
+"Smok from a factory drifts into the homes next door. The neighbors get sick, but the factory pays nothing."
 ],
 "u29l4-1": [
 5.27,
@@ -7648,10 +7648,10 @@
 "A streetlight shines on everyone, even people who didn't pay, so nobody wants to pay for it alone."
 ],
 "u29l4-3": [
-5.08,
+5.45,
 1.0,
 1.0,
-"The seller knows the motorbike keeps breaking down. You don't. Afraid of being tricked, you offer little."
+"The seller knows the car keeps breaking down. You don't. Afraid of being tricked. You offer little."
 ],
 "u29l5-0": [
 4.61,
@@ -7660,10 +7660,10 @@
 "In rock, paper, scissors, your move depends on what you think the other will do. Business is often like that."
 ],
 "u29l5-1": [
-6.06,
+4.62,
 1.0,
 1.0,
-"Two kids break a window and are asked separately. Should you stay quiet, or tell? Your fate depends on your friend's choice, too."
+"Two suspects are questioned in separate rooms. Should they stay quiet or confess? Your fate depends on the other one's choice too."
 ],
 "u29l5-3": [
 5.46,
@@ -7798,10 +7798,10 @@
 "Luxury cars and goods from abroad. Pay extra tax. That's on top of the usual one."
 ],
 "u31l3-0": [
-5.39,
+5.4,
 1.0,
-1.0,
-"Small shops don't need hard math. From every one thousand rupea of sales, the tax is only five rupee."
+0.97,
+"Small shops don't need hard math. From every thousand dollars of sales, the tax is only five."
 ],
 "u31l3-1": [
 5.45,
@@ -7816,10 +7816,10 @@
 "Most Indonesians work in small businesses. Easy rules make owners willing to join the system."
 ],
 "u31l4-0": [
-4.02,
+5.04,
 1.0,
 1.0,
-"Chipping in ten thousand rupee is easy for the rich and hard for the poor. So, what does fair really mean?"
+"Chipping inten dollars is easy for the rich and hard for the poor. So what does fair really mean?"
 ],
 "u31l4-3": [
 4.6,
@@ -7858,10 +7858,10 @@
 "If a bridge can hold ten trucks, let only five cross. The rest is there just in case."
 ],
 "u32l1-1": [
-5.43,
-0.995,
+4.66,
 1.0,
-"You think something is worth one hundred thousand rupee? Buy it only at sixty thousand rupeah in case your guess is wrong."
+1.0,
+"You think something is worth a hundred dollars, so buy it only at sixty, in case your guess is wrong."
 ],
 "u32l1-4": [
 5.5,
@@ -7954,10 +7954,10 @@
 "homes, offices, and a mall in one place. The people who live there naturally visit the mall."
 ],
 "u33l4-4": [
-4.32,
+5.16,
 1.0,
 1.0,
-"Building a mall takes years of borrowed money. When the crisis came, many stopped halfway."
+"Building a mall takes years of borrowed money. When the nineteen ninety-seven crisis came, many stopped halfway."
 ],
 "u34l1-0": [
 5.45,
@@ -8020,22 +8020,22 @@
 "One ice cream left and ten kids want it. Whoever pays the most gets it. That's how prices go up."
 ],
 "u41l1-2": [
-4.72,
+5.35,
 1.0,
 1.0,
-"If iced tea sells for a lot, more people sell it tomorrow, with more sellers, the price drops again."
+"Chilies get expensive, so farmers rush to plant more. Soon there are plenty, and the price drops again."
 ],
 "u41l2-0": [
-6.06,
-1.0,
-1.0,
-"Your bracelet costs five thousand rupea to make, but you may only sell it for three thousand rupea. You'd stop making them, right?"
+5.12,
+0.995,
+0.94,
+"Your bracelet costfive dollars to make, but you're only allowed to sell it for three. You'd stop making them, right?"
 ],
 "u41l2-1": [
-4.58,
+4.35,
 1.0,
 1.0,
-"In twenty twenty-two, the government said, cooking oil couldn't be sold at a high price? Then, cooking oil became hard to find."
+"In twenty twenty-two, Indonesia didn't let stores raise the price of cooking oil. Soon it was hard to find any."
 ],
 "u41l2-3": [
 5.29,
@@ -8044,10 +8044,10 @@
 "Over one thousand seven hundred years ago, a Roman emperor banned high prices. Sellers simply hid their goods."
 ],
 "u41l3-0": [
-4.89,
+5.3,
 1.0,
 1.0,
-"Chili prices go up. The sambal seller is sad, but the chili farmer is glad. So it's one event with two feelings."
+"Chili prices go up. The hot sauce seller is sad, but the chili farmer is glad. So it's one event with two feelings."
 ],
 "u41l3-2": [
 5.27,
@@ -8056,10 +8056,10 @@
 "Knock over one domino, and the rest follow. Price rules are like that too. Because some effects only show up later."
 ],
 "u42l1-0": [
-4.44,
-0.989,
+4.87,
+0.994,
 0.99,
-"The rice seller takes your fifty thousand rupaia note because they're sure they can spend it somewhere else."
+"The food seller takes yourten dollars bill because they're sure they can spend it somewhere else."
 ],
 "u42l1-1": [
 4.96,
@@ -8074,10 +8074,10 @@
 "If everyone fears their money will be worthless tomorrow, they rush to spend it today."
 ],
 "u42l2-0": [
-5.41,
-0.994,
-0.99,
-"five thousand rupee I used to buy two ice creams and now just one. This slow rise in prices is called inflation."
+5.4,
+1.0,
+1.0,
+"two dollars used to buy two ice creams. Now it buys just one. When prices slowly rise like this, it's called inflation."
 ],
 "u42l2-1": [
 5.4,
@@ -8086,10 +8086,10 @@
 "Every kid suddenly has twice the money, but there are still ten ice creams. The price is sure to rise."
 ],
 "u42l2-3": [
-5.36,
+5.39,
 1.0,
 1.0,
-"The government ran out of money so it printed more. There was too much of it and prices jumped."
+"In the nineteen sixties, Indonesia's government ran out of money, so it printed more. Soon there was too much, and prices jumped."
 ],
 "u42l3-0": [
 5.24,
@@ -8188,10 +8188,10 @@
 "The bank lends the money you leave there to other people. It keeps only part of it on hand."
 ],
 "u44l2-2": [
-4.44,
+5.4,
 1.0,
 1.0,
-"In nineteen ninety-eight, people feared their bank would close and all lined up for their money. Any bank can run out that way."
+"In nineteen ninety-eight, Indonesians feared their bank would close and all lined up for their money. Any bank can run out that way."
 ],
 "u44l2-4": [
 5.06,
@@ -8206,10 +8206,10 @@
 "Everyone is happy and borrows more, then one small shock makes it all fall. The story often repeats."
 ],
 "u44l3-1": [
-5.08,
+5.5,
 1.0,
 1.0,
-"The government closed sixteen banks. People feared theirs was next, and all rushed to take out their money."
+"In nineteen ninety-seven Indonesia closed sixteen banks. People feared theirs was next and all rushed to take out their money."
 ],
 "u45l1-0": [
 4.49,
@@ -8230,10 +8230,10 @@
 "Who would build a road for everyone? It's hard to do alone, so the government does it."
 ],
 "u45l2-1": [
-4.8,
+5.5,
 1.0,
 1.0,
-"Fuel prices were raised so the government's money would last. The poorest were helped directly with cash."
+"In two thousand five, Indonesia raised fuel prices so public money would last. The poorest were helped directly with cash."
 ],
 "u45l3-0": [
 5.45,
@@ -8248,16 +8248,16 @@
 "This tax was first made only to pay for a war. The war ended, but the tax is still here today."
 ],
 "u46l1-0": [
-5.33,
-1.0,
-1.0,
-"You can buy money too. Say one US dollar costs sixteen thousand rupea. That price is called the exchange rate."
-],
-"u46l1-1": [
 5.4,
 1.0,
 1.0,
-"When many people need dollars, they get expensive. When many bring dollars here, they get cheaper."
+"You can buy money too. Say one dollar costs sixteen thousand rupea, which is Indonesia's money. That price is called the exchange rate."
+],
+"u46l1-1": [
+5.2,
+1.0,
+1.0,
+"When many people need dollars, they get expensive. When many bring dollars in, they get cheaper."
 ],
 "u46l2-0": [
 5.5,
@@ -8278,10 +8278,10 @@
 "You're great at drawing and you're friend at folding paper, trade, and you both end up with nice things."
 ],
 "u46l3-1": [
-5.04,
+4.96,
 1.0,
 1.0,
-"Toys from abroad are cheaper, so buyers are happy. But toymakers here may lose their jobs."
+"Toys from abroad are cheaper, so buyers are happy, but toymakers at home may lose their jobs."
 ],
 "u46l3-2": [
 5.28,
@@ -8326,10 +8326,10 @@
 "Imagine cycling uphill. The road keeps climbing, but now and then a bump shakes you."
 ],
 "u47l3-1": [
-5.4,
+4.97,
 1.0,
 1.0,
-"In nineteen ninety-eight, everything bad happened at once. With the seven ideas, you can understand it piece by piece."
+"In nineteen ninety-eight, everything bad hit Indonesia at once. With the seven ideas, you can understand it piece by piece."
 ],
 "u47l3-6": [
 5.49,
@@ -8446,10 +8446,10 @@
 "Some companies are big and calm. Others are small and growing fast. Their stocks behave differently."
 ],
 "u51l4-2": [
-5.18,
+5.45,
 1.0,
 1.0,
-"When money is tight, you still buy soap but put off the holiday. The companies feel that difference too."
+"When money is tight, you still buy soap but put off the vacation. The companies feel that difference too."
 ],
 "u51l5-0": [
 5.2,
@@ -8680,10 +8680,10 @@
 "If someone promised to buy all your cakes, you'd bake as many as you could, the cakes would pile up."
 ],
 "u55l3-0": [
-5.35,
+4.15,
 1.0,
 1.0,
-"On the same bus, people pay different prices. Book early and it's cheap, book late and it isn't."
+"On the same plane, people pay different prices. Book early, and it's cheap, book late, and it isn't."
 ],
 "u55l3-2": [
 5.28,
@@ -8698,10 +8698,10 @@
 "The cheapest class was made uncomfortable on purpose. That way, people with money would pay for a better one."
 ],
 "u56l1-0": [
-4.5,
+5.45,
 1.0,
 1.0,
-"Countries keep a piggy bank for emergencies too. It's full of dollars, since sellers abroad don't want rupiah."
+"Countries keep a piggy bank for emergencies too? It's full of dollars, money the whole world accepts."
 ],
 "u56l1-2": [
 5.3,
@@ -8740,10 +8740,10 @@
 "A phone can be shipped anywhere so prices are similar. A haircut can't, so prices differ a lot."
 ],
 "u57l1-0": [
-6.01,
-1.0,
-1.0,
-"Is a hundred million rupea debt heavy? Or light? It depends on your pay. Countries are measured the same way."
+5.63,
+0.994,
+0.99,
+"Is aten thousand dollars debt heavy or light? It depends on your pay. Countries are measured the same way."
 ],
 "u57l1-2": [
 4.81,
@@ -8806,10 +8806,10 @@
 "Being in a trusted club made borrowing easy for Greece. Its debts turned out far bigger than it had admitted."
 ],
 "u58l2-2": [
-4.99,
-0.988,
-0.96,
-"The rupaia could weaken, making our goods cheap abroad. Greece shared its money with others, so it couldn't."
+5.34,
+1.0,
+1.0,
+"The rupiah could weaken, making Indonesian goods cheap abroad. Greece shared its money with others, so it couldn't."
 ],
 "u58l3-0": [
 5.21,
@@ -8878,10 +8878,10 @@
 "An ice cream seller earns by selling ice cream. A free app earns from ads. There are many ways."
 ],
 "u60l1-2": [
-5.04,
+4.66,
 1.0,
 1.0,
-"The cinema likes it when you watch a movie, but loves it when you buy popcorn. That's where it earns more."
+"The movie theater likes it when you watch a movie, but loves it when you buy popcorn. That's where it earns more."
 ],
 "u60l1-a0": [
 4.72,
@@ -8980,10 +8980,10 @@
 "Two friends stop a game halfway. So how do you split the prize? The study of chance grew from that question."
 ],
 "tb0": [
-5.22,
-1.0,
-1.0,
-"Take a guess first. You keep a hundred thousand rupiah in a drawer for ten years. Will it still buy as much as it does today?"
+5.65,
+0.978,
+0.95,
+"Take a guess first. You keepone hundred dollars in a drawer for ten years. Will it still buy as much as it does today?"
 ],
 "tb1": [
 5.27,
@@ -8998,10 +8998,10 @@
 "Take a guess first. Every customer withdraws their money on the same day. Can the bank pay everyone back?"
 ],
 "tb3": [
-5.91,
+5.6,
 1.0,
 1.0,
-"Take a guess first. The rupiah weakens against the dollar. Can instant noodles in Indonesia get pricier too?"
+"Take a guess first. Indonesia's money, the rupiah, loses value against the dollar. Can noodles made in Indonesia get pricier too?"
 ],
 "tb4": [
 6.06,
@@ -9040,22 +9040,22 @@
 "Take a guess first. Bank interest rates go up. So what do stock prices usually tend to do?"
 ],
 "tb10": [
-5.41,
-1.0,
-0.97,
-"Take a guess first. You buy an asset for a hundred million rupiah, and eighty million of it is debt. Then the price drops twenty percent. What's left of your own money?"
+4.66,
+0.963,
+0.93,
+"Take a guess first. You buy something forone hundred thousand dollars andeighty thousand dollars of that is borrowed. Then the price drops twenty percent. So what's left of your own money?"
 ],
 "tb11": [
-5.15,
+5.48,
 1.0,
 1.0,
-"Take a guess first. Where does most of the Indonesian government's income come from?"
+"Take a guess first. So where does the Indonesian government get most of its money from?"
 ],
 "tb12": [
-5.72,
-0.992,
-0.99,
-"Take a guess first. Is a hundred thousand rupee a banknote backed by gold in a bank?"
+6.07,
+1.0,
+1.0,
+"Take a guess first. Is a hundred dollar bill backed by gold in a bank?"
 ],
 "tb13": [
 5.61,
@@ -9076,16 +9076,16 @@
 "Take a guess first. Think of steam engines, electricity, and the internet. So what does new technology do more often?"
 ],
 "tb16": [
-5.64,
-0.995,
-0.99,
-"Take a guess first. Is a three hundred thousand rupee a monthly installment always cheaper than five hundred thousand?"
+4.38,
+0.987,
+0.98,
+"Take a guess first. Is athirty dollars monthly payment always cheaper than afifty dollars one?"
 ],
 "tb17": [
-5.25,
+5.19,
 1.0,
 1.0,
-"Take a guess first. How much does Indonesia's deposit insurer L P S cover for each customer at each bank?"
+"Take a guess first. In Indonesia, savings are insured if a bank fails. But up to how much for each person at each bank?"
 ],
 "tb18": [
 5.45,
@@ -9100,10 +9100,10 @@
 "Take a guess first. In the long run, what mainly makes countries prosperous?"
 ],
 "tb20": [
-4.31,
-0.967,
-0.94,
-"Take a guess first! The rupaya weakens against the dollar. So who benefits?"
+5.94,
+1.0,
+1.0,
+"Take a guess first. Indonesia's money, the rupiah, loses value against the dollar. So who benefits?"
 ],
 "b-kopi-tebak": [
 5.32,
@@ -9172,10 +9172,10 @@
 "Most of it pays for the oil and for getting it to the pump. The rest is tax."
 ],
 "b-bensin-kena": [
-5.76,
-1.0,
+5.74,
+0.944,
 1,
-"No motorbike? You still feel it. Your vegetables, rice, and packages all ride on trucks."
+"Bro, Car. You still feel it. Your vegetables, your rice, and your packages, all right on trucks."
 ],
 "b-hoodie-tebak": [
 6.09,

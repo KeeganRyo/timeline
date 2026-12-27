@@ -57,6 +57,7 @@ def lafal(t, lang):
     num = lambda s: int(re.sub(r"[.,]", "", s))
     besar = r"( (?:ribu|juta|miliar|triliun|million|billion|trillion))?"
     t = re.sub(r"Rp(\d{1,3}(?:[.,]\d{3})+|\d+)" + besar, lambda m: f(num(m[1])) + (m[2] or "") + " rupiah", t)
+    t = re.sub(r"\$(\d{1,3}(?:,\d{3})+|\d+)" + besar, lambda m: f(num(m[1])) + (m[2] or "") + (" dolar" if lang == "id" else " dollar" if m[1] == "1" and not m[2] else " dollars"), t)
     t = re.sub(r"(\d+)[.,](\d{1,2})(?!\d)", lambda m: f(int(m[1])) + (" koma " if lang == "id" else " point ") + " ".join(f(int(c)) for c in m[2]), t).replace("%", " persen" if lang == "id" else " percent")
     if lang == "en": t = re.sub(r"\b(1\d)([1-9])0s\b", lambda m: angka_en(int(m[1])) + " " + TEN[int(m[2])][:-1] + "ies", t)
     if lang == "en": t = re.sub(r"\b(1[5-9]\d\d|20\d\d)\b", lambda m: tahun_en(int(m[1])), t)
