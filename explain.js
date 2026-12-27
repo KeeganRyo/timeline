@@ -23,7 +23,7 @@ primer: [
   { title: "Central Banks: Guardians of Money",
     body: [
       "Bank sentral adalah 'bank untuk para bank' yang dimiliki negara. Di Indonesia namanya Bank Indonesia, di Amerika The Fed. Hanya bank sentral yang boleh mencetak uang resmi.",
-      "Tugas utamanya menjaga nilai uang. Alat utamanya suku bunga. Kalau bunga dinaikkan, pinjaman jadi mahal, orang menahan belanja, dan harga berhenti naik. Kalau bunga diturunkan, pinjaman murah dan ekonomi bergairah. Saat bank-bank panik, bank sentral juga bisa menjadi penolong terakhir dengan meminjamkan uang darurat. Itulah yang terjadi dengan BLBI."
+      "Tugas utamanya menjaga nilai uang. Alat utamanya suku bunga. Kalau bunga dinaikkan, pinjaman jadi mahal, orang menahan belanja, dan harga berhenti naik. Kalau bunga diturunkan, pinjaman murah dan ekonomi bergairah. Saat bank-bank panik, bank sentral juga bisa menjadi penolong terakhir dengan meminjamkan uang darurat. Contohnya BLBI saat krisis 1997–1998."
     ],
     see: ["Bank of England didirikan", "Bank sentral Amerika (The Fed) dibentuk", "Bank Indonesia berdiri", "Volcker menaikkan suku bunga"] },
   { title: "Inflation: Too Much Money, Too Few Goods",
@@ -35,7 +35,7 @@ primer: [
   { title: "Exchange Rates: The Rupiah's Price in Dollars",
     body: [
       "Kurs adalah harga satu mata uang dalam mata uang lain, misalnya berapa rupiah untuk satu dolar. Kurs penting karena kita membeli minyak, gandum, dan mesin dari luar negeri dengan dolar, dan banyak perusahaan berutang dalam dolar.",
-      "Kalau rupiah melemah, barang impor jadi mahal dan utang dolar membengkak dalam rupiah. Itulah yang menghancurkan banyak perusahaan pada 1997–1998: utangnya tidak bertambah dalam dolar, tapi dalam rupiah jumlahnya berlipat empat. Sebaliknya, rupiah yang lemah membuat ekspor kita lebih murah di mata pembeli luar negeri."
+      "Kalau rupiah melemah, barang impor jadi mahal dan utang dolar membengkak dalam rupiah. Banyak perusahaan hancur karena ini pada 1997–1998: utang dolarnya tetap, tapi dalam rupiah jumlahnya berlipat empat. Sebaliknya, rupiah yang lemah membuat ekspor kita lebih murah di mata pembeli luar negeri."
     ],
     see: ["Konferensi Bretton Woods", "Nixon menghentikan konversi dolar ke emas", "Devaluasi rupiah 1983", "Rupiah dilepas mengambang"] },
   { title: "The Gold Standard and the Dollar",
@@ -53,19 +53,19 @@ primer: [
   { title: "Stocks and Exchanges",
     body: [
       "Saham adalah potongan kepemilikan sebuah perusahaan. Kalau perusahaan untung, pemegang saham ikut menikmati lewat dividen atau harga saham yang naik. Kalau rugi, harga sahamnya turun.",
-      "Bursa adalah pasar tempat saham diperjualbelikan. Perusahaan yang pertama kali menjual sahamnya ke publik disebut melakukan IPO. Harga saham ditentukan harapan orang tentang masa depan, jadi bisa menggelembung jauh di atas nilai sebenarnya lalu pecah. Itulah yang terjadi dari tulip mania sampai IPO startup."
+      "Bursa adalah pasar tempat saham diperjualbelikan. Perusahaan yang pertama kali menjual sahamnya ke publik disebut melakukan IPO. Harga saham ditentukan harapan orang tentang masa depan, jadi bisa menggelembung jauh di atas nilai sebenarnya lalu pecah. Contohnya ada dari tulip mania sampai IPO startup."
     ],
     see: ["VOC didirikan", "Tulip mania pecah di Belanda", "Crash Wall Street dan awal Great Depression", "IPO GoTo"] },
   { title: "Indonesia Lives on Commodities",
     body: [
       "Sejak zaman VOC, kekayaan Nusantara datang dari menjual hasil bumi: rempah, kopi, gula, karet, lalu minyak, kayu, batu bara, sawit, dan nikel. Barang-barang ini disebut komoditas. Harganya ditentukan pasar dunia dan naik-turun tajam.",
-      "Saat harga komoditas tinggi, negara kebanjiran uang dan pembangunan melesat, seperti boom minyak 1970-an dan batu bara 2000-an. Saat harganya jatuh, anggaran bolong dan rupiah tertekan. Karena itu pemerintah berkali-kali mencoba naik kelas: tidak hanya menjual bahan mentah, tapi mengolahnya sendiri. Itulah yang disebut hilirisasi."
+      "Saat harga komoditas tinggi, negara kebanjiran uang dan pembangunan melesat, seperti boom minyak 1970-an dan batu bara 2000-an. Saat harganya jatuh, anggaran bolong dan rupiah tertekan. Karena itu pemerintah berkali-kali mencoba naik kelas: bahan mentahnya diolah sendiri sebelum dijual. Namanya hilirisasi."
     ],
     see: ["Tanam Paksa (Cultuurstelsel) dimulai", "Embargo minyak 1973", "Harga minyak anjlok 1986", "Larangan ekspor bijih nikel"] },
   { title: "Public Finance: Taxes, Subsidies, and Permits",
     body: [
       "Negara punya dompet bernama APBN. Pemasukannya dari pajak, cukai, dan hasil tambang. Pengeluarannya untuk gaji pegawai, sekolah, jalan, subsidi, dan cicilan utang. Kalau pengeluaran lebih besar dari pemasukan namanya defisit, dan selisihnya ditutup dengan utang.",
-      "Pemerintah juga mengatur siapa boleh berbisnis apa: izin, monopoli, kuota impor, larangan ekspor. Siapa yang dekat dengan kekuasaan sering kebagian izin paling menguntungkan. Inilah salah satu cara konglomerat Indonesia tumbuh, dan juga sumber banyak kasus korupsi."
+      "Pemerintah juga mengatur siapa boleh berbisnis apa: izin, monopoli, kuota impor, larangan ekspor. Siapa yang dekat dengan kekuasaan sering kebagian izin paling menguntungkan. Sebagian konglomerat Indonesia tumbuh lewat jalan ini, dan banyak kasus korupsi berawal dari sini."
     ],
     see: ["UU Penanaman Modal Asing 1967", "Paket Oktober 1988 (Pakto 88)", "Harga BBM subsidi naik 2022", "Tax amnesty Indonesia"] },
   { title: "How to Read This Timeline",
@@ -320,7 +320,7 @@ stories: {
 simple: {}
 };
 Object.assign(window.EXPLAIN.simple, {
-"Koin pertama dicetak di Lydia": "Bayangkan tiap beli sesuatu harus menimbang logam dulu. Koin menyelesaikan itu: keping logam dengan cap raja, jadi semua orang langsung percaya nilainya. Inilah awal 'uang' seperti yang kita kenal.",
+"Koin pertama dicetak di Lydia": "Bayangkan tiap beli sesuatu harus menimbang logam dulu. Koin menyelesaikan itu: keping logam dengan cap raja, jadi semua orang langsung percaya nilainya. Uang logam di dompetmu masih memakai ide yang sama.",
 "Uang kertas jiaozi di Tiongkok": "Koin besi itu berat, jadi pedagang menitipkannya dan membawa 'surat tanda titip'. Pemerintah lalu menerbitkan surat itu sendiri: lahirlah uang kertas. Masalahnya muncul ketika pemerintah mencetak terlalu banyak, nilainya pun jatuh. Pola ini akan terulang berkali-kali dalam sejarah.",
 "Kubilai Khan menerbitkan uang kertas chao": "Kubilai mewajibkan semua orang memakai uang kertas, bukan emas atau perak. Awalnya berhasil, tapi untuk membiayai perang ia terus mencetak uang, harga-harga naik, dan rakyat marah. Ini contoh awal inflasi akibat cetak uang.",
 "Marco Polo singgah di Sumatra": "Seorang pedagang Venesia menulis kesaksian tentang Sumatra dan kekayaan rempah Nusantara. Cerita-cerita seperti ini membuat orang Eropa penasaran dan, dua abad kemudian, berlayar sendiri mencari rempah.",
@@ -328,7 +328,7 @@ Object.assign(window.EXPLAIN.simple, {
 "Bank Medici didirikan": "Keluarga Medici di Italia membuat cara memindahkan uang antarkota cukup dengan surat, tanpa membawa koin. Pembukuan dan surat wesel mereka adalah nenek moyang transfer bank yang kita pakai sekarang.",
 "Ekspedisi Cheng Ho": "Armada raksasa Tiongkok berlayar ke Nusantara, India, dan Afrika jauh sebelum kapal Eropa datang. Tujuannya memamerkan kekuatan dan menjalin dagang. Jejaknya masih ada di Semarang dan Palembang.",
 "Perak Potosí ditemukan": "Spanyol menemukan gunung perak di Amerika Selatan dan mencetaknya menjadi koin yang dipakai di seluruh dunia, termasuk Nusantara. Anggap saja 'dolar' pertama yang mendunia. Harganya mahal: ribuan pekerja paksa tewas di tambang.",
-"Galleon Manila mulai berlayar": "Kapal-kapal Spanyol membawa perak dari Amerika ke Manila untuk ditukar sutra dan porselen Tiongkok. Inilah jalur dagang yang pertama kali menghubungkan Amerika, Asia, dan Eropa secara rutin.",
+"Galleon Manila mulai berlayar": "Kapal-kapal Spanyol membawa perak dari Amerika ke Manila untuk ditukar sutra dan porselen Tiongkok. Ini jalur dagang pertama yang rutin menghubungkan Amerika, Asia, dan Eropa.",
 "VOC didirikan": "Pedagang-pedagang Belanda yang tadinya saling bersaing bergabung menjadi satu perusahaan raksasa, lalu menjual sahamnya ke publik, yang pertama di dunia. VOC diberi hak berperang dan memerintah, sehingga perusahaan dagang ini menjadi awal penjajahan Belanda di Nusantara.",
 "Wisselbank Amsterdam didirikan": "Di Amsterdam beredar ratusan jenis koin, banyak yang palsu. Kota membuat bank tempat orang menyetor koin dan membayar cukup dengan memindahkan saldo. Mirip rekening bank zaman sekarang.",
 "Tulip mania pecah di Belanda": "Harga bunga tulip naik gila-gilaan karena semua orang yakin harganya akan terus naik, lalu tiba-tiba jatuh. Sering dipakai sebagai contoh 'bubble': harga naik karena ikut-ikutan, bukan karena nilai sebenarnya.",
@@ -339,7 +339,7 @@ Object.assign(window.EXPLAIN.simple, {
 "Mayer Amschel Rothschild menjadi agen istana Hesse": "Pedagang koin dari ghetto Yahudi yang penuh larangan mendapat kepercayaan seorang pangeran kaya. Dari situ ia membangun bank keluarga yang tersebar di lima kota Eropa, sesuatu yang belum pernah ada.",
 "Adam Smith menerbitkan The Wealth of Nations": "Dulu orang mengira negara kaya kalau menumpuk emas. Adam Smith bilang yang membuat kaya adalah kerja, keahlian, dan perdagangan yang bebas. Buku ini jadi dasar ilmu ekonomi.",
 "Kemerdekaan Amerika Serikat": "Koloni Inggris di Amerika menolak membayar pajak tanpa punya suara, lalu merdeka. Perangnya dibiayai uang kertas yang akhirnya tak bernilai dan bantuan Prancis, yang ikut membuat Prancis bangkrut.",
-"Revolusi Prancis": "Negara bangkrut karena perang, roti mahal, rakyat lapar, sementara raja dan bangsawan hidup mewah. Rakyat memberontak. Pelajarannya: krisis utang negara bisa berubah menjadi krisis politik.",
+"Revolusi Prancis": "Negara bangkrut karena perang, roti mahal, rakyat lapar, sementara raja dan bangsawan hidup mewah. Rakyat memberontak. Krisis utang negara berubah menjadi krisis politik.",
 "Dolar Amerika lahir lewat Coinage Act": "Amerika membuat mata uang sendiri dan memakai ukuran koin perak Spanyol yang sudah dikenal orang. Dolar yang sekarang menguasai dunia awalnya meniru koin asing.",
 "VOC bangkrut dan dibubarkan": "Perusahaan dagang terbesar dunia itu tenggelam dalam utang karena korupsi dan perang. Negara Belanda mengambil alih wilayahnya, dan Nusantara mulai dijajah langsung oleh pemerintah Belanda.",
 "Napoleon mendirikan Banque de France": "Uang kertas revolusi Prancis hancur karena dicetak terlalu banyak. Napoleon membuat bank sentral untuk mengembalikan kepercayaan pada uang.",
@@ -350,7 +350,7 @@ Object.assign(window.EXPLAIN.simple, {
 "Hindia Belanda dikembalikan ke Belanda": "Setelah Napoleon kalah, Inggris ingin Belanda cukup kuat menjadi penyangga di Eropa, jadi Jawa dikembalikan. Belanda kembali, dengan kas yang kosong.",
 "Inggris menerapkan standar emas": "Artinya: uang kertas pound bisa ditukar emas dengan harga tetap kapan saja. Orang jadi percaya pada pound, dan negara lain meniru. Kelemahannya, jumlah uang terbatas oleh jumlah emas.",
 "Perang Diponegoro": "Pangeran Jawa melawan Belanda karena pajak mencekik dan campur tangan di keraton. Perang lima tahun ini menguras kas Belanda, yang kemudian dibalas dengan Tanam Paksa.",
-"Javasche Bank didirikan": "Bank pertama di Hindia yang boleh mencetak uang kertas. Inilah 'kakek' Bank Indonesia; gedungnya sekarang jadi Museum Bank Indonesia di Kota Tua.",
+"Javasche Bank didirikan": "Bank pertama di Hindia yang boleh mencetak uang kertas. Bank ini 'kakek' Bank Indonesia; gedungnya sekarang jadi Museum Bank Indonesia di Kota Tua.",
 "Tanam Paksa (Cultuurstelsel) dimulai": "Belanda kehabisan uang setelah perang, jadi petani Jawa diwajibkan menanam kopi, gula, dan nila untuk dijual pemerintah. Belanda untung besar, petani Jawa banyak yang kelaparan.",
 "Jardine Matheson didirikan": "Perusahaan dagang Inggris yang kaya dari menjual opium ke Tiongkok, lalu ikut mendorong perang ketika Tiongkok melarangnya. Perusahaan yang sama kini mengendalikan Astra di Indonesia.",
 "Perang Candu Pertama": "Inggris ingin terus menjual narkoba (opium) ke Tiongkok untuk membayar teh. Tiongkok melarang, Inggris menyerang dan menang, lalu mendapat Hong Kong. Contoh perang yang terang-terangan demi dagang.",
@@ -416,7 +416,7 @@ Object.assign(window.EXPLAIN.simple, {
 "Perang Vietnam": "Amerika berperang melawan komunis di Vietnam karena takut negara-negara Asia Tenggara 'jatuh' satu per satu. Biayanya sangat besar dan ikut mengguncang dolar.",
 "Astra didirikan": "Usaha dagang kecil yang kemudian menjadi agen Toyota dan grup otomotif terbesar di Indonesia. Hampir setiap motor dan mobil di jalan punya kaitan dengan Astra.",
 "BCA berdiri": "Bank kecil yang dibesarkan Liem Sioe Liong menjadi bank swasta terbesar. Setelah krisis 1998 jatuh ke tangan negara, lalu dibeli keluarga Hartono (Djarum).",
-"Nasionalisasi perusahaan Belanda": "Ratusan perusahaan Belanda (perkebunan, bank, pelayaran) diambil alih negara. Inilah asal banyak BUMN, tapi karena dikelola dengan buruk, produksi banyak yang merosot.",
+"Nasionalisasi perusahaan Belanda": "Ratusan perusahaan Belanda (perkebunan, bank, pelayaran) diambil alih negara. Banyak BUMN berasal dari sini. Karena dikelola dengan buruk, produksinya banyak yang merosot.",
 "Lompatan Jauh ke Depan": "Mao memaksa petani melebur besi di halaman rumah dan bekerja di komune. Panen gagal, dan puluhan juta orang mati kelaparan. Contoh bencana akibat target ekonomi yang dipaksakan.",
 "Pemberontakan PRRI/Permesta": "Daerah penghasil ekspor merasa hasil kekayaannya disedot ke Jakarta lewat kurs yang dipatok, lalu memberontak. Akar masalahnya, pembagian hasil kekayaan pusat dan daerah, masih diperdebatkan sampai sekarang.",
 "Gudang Garam didirikan": "Surya Wonowidjojo keluar dari pabrik pamannya dan membuat kretek sendiri di Kediri. Kelak menjadi salah satu perusahaan rokok terbesar di Indonesia.",
@@ -481,7 +481,7 @@ Object.assign(window.EXPLAIN.simple, {
 "Danayasa Arthatama didirikan untuk membangun SCBD": "Perusahaan Tomy Winata membangun kawasan bisnis SCBD di Sudirman. Kini menjadi salah satu kawasan perkantoran paling mahal di Jakarta.",
 "Black Monday": "Dalam satu hari bursa saham Amerika jatuh sekitar 22 persen, penurunan harian terbesar dalam sejarah. Kepanikan menular ke bursa seluruh dunia.",
 "Toko Indomaret pertama dibuka": "Salim membuka minimarket untuk menjual produk-produknya sendiri, lalu menyebarkannya ke seluruh Indonesia. Kini hampir di setiap sudut kota ada Indomaret.",
-"Paket Oktober 1988 (Pakto 88)": "Mendirikan bank tiba-tiba jadi sangat mudah. Jumlah bank melonjak, banyak dimiliki grup usaha yang meminjamkan uang nasabah ke perusahaannya sendiri. Inilah bom waktu krisis 1998.",
+"Paket Oktober 1988 (Pakto 88)": "Mendirikan bank tiba-tiba jadi sangat mudah. Jumlah bank melonjak, banyak dimiliki grup usaha yang meminjamkan uang nasabah ke perusahaannya sendiri. Sepuluh tahun kemudian, pinjaman macetnya ikut memperparah krisis 1998.",
 "Lippo Bank lahir": "Mochtar Riady memanfaatkan kemudahan Pakto 88 untuk membangun bank sendiri, pusat Grup Lippo.",
 "RCTI, TV swasta pertama, diresmikan": "Setelah puluhan tahun hanya ada TVRI, lahir TV swasta pertama. Izinnya jatuh ke kelompok yang terkait keluarga Soeharto.",
 "Alfa Toko Gudang Rabat berdiri": "Djoko Susanto dan Sampoerna mendirikan toko grosir, yang kelak menjadi Alfamart, saingan utama Indomaret.",
@@ -554,7 +554,7 @@ Object.assign(window.EXPLAIN.simple, {
 "Harga BBM naik 2005 dan BLT": "Bensin dijual lebih murah dari harga aslinya, dan selisihnya dibayar negara. Saat harga minyak dunia naik, tagihan subsidi ini menelan anggaran. Pemerintah menaikkan harga BBM dan memberi uang tunai ke keluarga miskin supaya mereka tidak terlalu terpukul.",
 "Semburan lumpur Lapindo": "Lumpur panas menyembur dari dalam tanah di Sidoarjo dan menenggelamkan belasan desa. Pertanyaan besarnya: ini salah pengeboran perusahaan atau bencana alam? Jawabannya menentukan siapa yang membayar ganti rugi, perusahaan atau negara.",
 "Indonesia melunasi utang IMF": "Sejak krisis 1998, utang dari IMF datang dengan banyak syarat yang terasa seperti 'didikte'. Begitu ekonomi pulih, Indonesia melunasinya lebih cepat supaya bebas mengatur kebijakan sendiri. Lebih soal harga diri dan kemandirian ketimbang hitung-hitungan bunga.",
-"iPhone diluncurkan": "Ponsel berubah dari alat telepon menjadi komputer saku. Inilah yang belakangan memungkinkan ojek online, belanja daring, dan dompet digital.",
+"iPhone diluncurkan": "Ponsel berubah dari alat telepon menjadi komputer saku. Ojek online dan belanja lewat aplikasi tumbuh dari sini.",
 "BEJ dan BES bergabung menjadi BEI": "Dulu ada dua bursa, satu di Jakarta dan satu di Surabaya. Digabung jadi satu supaya lebih sederhana, murah, dan menarik bagi investor.",
 "IPO Adaro Energy": "Pemilik tambang batu bara menjual sebagian sahamnya ke publik lewat bursa untuk mendapat uang segar. Waktunya pas di puncak harga batu bara, beberapa bulan sebelum krisis global.",
 "Bayan Resources melantai di bursa": "Saat harga batu bara sedang tinggi, pemilik tambang buru-buru menjual saham ke publik karena harganya bisa dijual mahal. Bayan milik Low Tuck Kwong kelak menjadi salah satu tambang paling menguntungkan di dunia.",
@@ -566,7 +566,7 @@ Object.assign(window.EXPLAIN.simple, {
 "Tokopedia didirikan": "Orang dulu takut belanja online karena khawatir ditipu. Tokopedia menahan uang pembeli dulu dan baru meneruskannya ke penjual setelah barang sampai. Cara ini membangun kepercayaan dan membuat jual beli online meledak.",
 "Bentoel dijual ke British American Tobacco": "Perusahaan rokok asing membeli pabrik kretek lokal untuk masuk ke pasar rokok Indonesia yang sangat besar.",
 "Bitcoin lahir": "Setelah krisis 2008 banyak orang marah pada bank. Seseorang bernama samaran Satoshi menciptakan uang digital yang dicatat bersama oleh ribuan komputer, sehingga tidak butuh bank atau pemerintah. Jumlahnya dibatasi 21 juta keping, jadi tidak bisa dicetak sesukanya.",
-"UU Minerba 2009": "Undang-undang ini berkata: jangan lagi jual tanah mentah. Tambang wajib mengolah hasilnya di dalam negeri supaya nilai tambah dan lapangan kerjanya tinggal di Indonesia. Inilah benih kebijakan hilirisasi.",
+"UU Minerba 2009": "Undang-undang ini berkata: jangan lagi jual tanah mentah. Tambang wajib mengolah hasilnya di dalam negeri supaya nilai tambah dan lapangan kerjanya tinggal di Indonesia. Kebijakan hilirisasi berawal dari sini.",
 "Gojek didirikan": "Ojek pangkalan susah dicari dan harganya harus ditawar. Gojek membuat ojek bisa dipesan lewat aplikasi dengan harga jelas. Ojek online lalu jadi sumber nafkah jutaan orang dan pintu masuk pembayaran digital.",
 "Bukalapak didirikan": "Memberi tempat jualan online untuk pedagang kecil yang tidak punya toko.",
 "Krisis utang Yunani": "Begitu memakai euro, Yunani bisa meminjam semurah Jerman, padahal ekonominya jauh lebih lemah. Ia berutang terlalu banyak dan menyembunyikan angkanya. Setelah ketahuan, tidak ada lagi yang mau meminjamkan. Yunani diselamatkan dengan syarat penghematan yang sangat pahit.",
@@ -580,7 +580,7 @@ Object.assign(window.EXPLAIN.simple, {
 "Kasus pajak Asian Agri": "Perusahaan sawit milik Sukanto Tanoto terbukti mengakali pajak. Mahkamah Agung menghukumnya membayar denda sekitar Rp2,5 triliun, rekor waktu itu.",
 "Hartati Murdaya divonis suap Bupati Buol": "Seorang konglomerat menyuap bupati supaya lahan sawitnya mendapat izin. Contoh klasik bagaimana izin lahan bisa 'dibeli'.",
 "Perseteruan Bakrie–Rothschild di Bumi plc": "Kongsi Bakrie dan Rothschild berubah jadi perang terbuka. Rothschild menuduh ada uang yang hilang di Indonesia dan mencoba menguasai dewan direksi, tapi kalah suara. Investor rugi besar, dan kedua pihak akhirnya berpisah.",
-"Taper tantrum": "Setelah 2008 bank sentral Amerika 'mencetak' dolar dan banyak yang mengalir ke negara seperti Indonesia. Saat mereka baru memberi isyarat akan mengurangi, investor buru-buru menarik uangnya. Rupiah dan saham anjlok. Pelajarannya: uang panas bisa pergi secepat datangnya.",
+"Taper tantrum": "Setelah 2008 bank sentral Amerika 'mencetak' dolar dan banyak yang mengalir ke negara seperti Indonesia. Saat mereka baru memberi isyarat akan mengurangi, investor buru-buru menarik uangnya. Rupiah dan saham anjlok. Uang panas pergi secepat datangnya.",
 "Tiongkok meluncurkan Belt and Road": "Tiongkok punya banyak uang, baja, dan perusahaan konstruksi yang menganggur. Jadi ia meminjamkan uang ke negara lain untuk membangun jalan, rel, dan pelabuhan, yang biasanya dikerjakan perusahaan Tiongkok sendiri. Kereta cepat Jakarta–Bandung adalah salah satunya.",
 "Larangan ekspor mineral mentah 2014": "Tenggat lima tahun dari UU Minerba tiba, dan ekspor bijih mentah mulai dilarang. Pesannya untuk perusahaan: kalau mau menjual, bangun dulu pabrik pengolahan (smelter) di sini.",
 "Jokowi dilantik menjadi presiden": "Presiden pertama yang bukan jenderal dan bukan anak elite lama. Ia fokus membangun jalan tol, bendungan, dan pelabuhan, serta mendorong hilirisasi nikel.",
@@ -605,7 +605,7 @@ Object.assign(window.EXPLAIN.simple, {
 "Indonesia resmi resesi": "Ekonomi menyusut dua kuartal berturut-turut karena orang berhenti belanja dan bepergian selama pandemi. Pemerintah berutang lebih banyak untuk bansos, dan Bank Indonesia ikut membeli surat utang pemerintah.",
 "Kasus korupsi Asabri": "Uang pensiun dan asuransi prajurit TNI dan Polri dipakai membeli saham gorengan oleh jaringan yang sama dengan kasus Jiwasraya. Kerugiannya lebih dari Rp22 triliun.",
 "Gojek dan Tokopedia merger menjadi GoTo": "Dua startup terbesar bergabung supaya cukup besar menghadapi Grab dan Shopee dan bisa menjual saham di bursa. Ojek, pesan makanan, belanja, dan pembayaran ada dalam satu grup.",
-"IPO Bukalapak": "Bukalapak menjual saham ke publik dan banyak orang biasa ikut membeli karena tren startup. Harganya kemudian jatuh jauh. Pelajarannya: perusahaan yang ramai belum tentu untung.",
+"IPO Bukalapak": "Bukalapak menjual saham ke publik dan banyak orang biasa ikut membeli karena tren startup. Harganya kemudian jatuh jauh. Perusahaan yang ramai belum tentu untung.",
 "Evergrande gagal bayar": "Pengembang properti paling berutang di Tiongkok, dengan utang lebih dari 300 miliar dolar, tidak sanggup membayar. Jutaan apartemen yang sudah dibayar pembeli belum selesai dibangun. Krisis properti ini membuat ekonomi Tiongkok melambat.",
 "Larangan ekspor batu bara sebulan": "Penambang lebih suka menjual batu bara ke luar negeri karena harganya jauh lebih mahal daripada harga jatah untuk PLN. Akibatnya stok pembangkit listrik menipis. Pemerintah melarang ekspor sebulan supaya lampu di dalam negeri tidak padam.",
 "UU Ibu Kota Negara disahkan": "Jakarta macet, banjir, dan perlahan tenggelam, sementara pembangunan menumpuk di Jawa. Pemerintah memutuskan membangun ibu kota baru di Kalimantan Timur. Biayanya ratusan triliun, dan sebagian diharapkan datang dari investor.",
@@ -656,20 +656,20 @@ Object.assign(window.EXPLAIN.simple, {
 "Perak Laurion membiayai armada Athena": "Athena menemukan tambang perak dan memakainya untuk membangun kapal perang, bukan dibagi-bagi. Kapal itu mengalahkan Persia. Uang yang dipakai untuk membangun kekuatan bisa mengubah sejarah.",
 "Qin Shi Huang menyeragamkan koin": "Kaisar pertama Tiongkok menghapus semua uang daerah dan membuat satu koin untuk seluruh negeri. Uang tunggal adalah alat untuk menyatukan kekuasaan. Bentuk koin bolong tengahnya bertahan 2.000 tahun.",
 "Denarius Romawi pertama dicetak": "Koin perak andalan Romawi. Namanya hidup terus dalam kata 'dinar' dan 'dinero', jadi koin ini nenek moyang banyak mata uang modern.",
-"Koin perak Romawi tinggal sepuhan": "Kaisar butuh uang untuk tentara, jadi peraknya dikurangi diam-diam sampai koin hanya perunggu berlapis tipis perak. Orang sadar, kepercayaan hilang, harga melonjak. Inilah versi kuno dari 'mencetak uang'.",
+"Koin perak Romawi tinggal sepuhan": "Kaisar butuh uang untuk tentara, jadi peraknya dikurangi diam-diam sampai koin hanya perunggu berlapis tipis perak. Orang sadar, kepercayaan hilang, harga melonjak. Begitu cara 'mencetak uang' di zaman kuno.",
 "Dekret harga Diocletianus": "Kaisar melarang harga naik dengan ancaman hukuman mati. Hasilnya barang menghilang dari pasar. Melarang harga naik tanpa membereskan uangnya tidak pernah berhasil.",
 "Solidus emas Konstantinus": "Setelah koin buruk menghancurkan kepercayaan, Konstantinus membuat koin emas yang kadarnya dijaga ketat. Koin ini dipercaya selama 700 tahun. Kepercayaan dibangun dengan konsistensi.",
 "Dinar emas Abdul Malik": "Kekhalifahan Islam berhenti memakai koin bergambar kaisar Bizantium dan membuat dinar dan dirham sendiri. Uang menjadi tanda kedaulatan, dan dirham menyebar sampai ke Viking dan Nusantara.",
 "Koin emas dan perak Mataram Kuno": "Koin pertama di Nusantara: keping emas dan perak kecil dari Jawa abad ke-9. Artinya sudah ada pasar, pajak, dan perdagangan yang cukup ramai untuk butuh uang logam.",
 "Sistem pound, shilling, pence Karel Agung": "Karel Agung membuat aturan: 1 pon = 20 shilling = 240 penny. Inggris memakai hitungan rumit ini sampai 1971, bukti betapa awetnya kebiasaan uang.",
 "Florin emas Firenze": "Koin emas kota Firenze dipercaya di seluruh Eropa karena kadarnya tak pernah diakali dan bankir Firenze ada di mana-mana. Kepercayaan plus jaringan dagang membuat sebuah mata uang menjadi standar.",
-"Mansa Musa naik haji": "Raja Mali membagikan emas begitu banyak di Kairo sampai harga emas di sana jatuh bertahun-tahun. Pelajarannya: kalau sesuatu yang dipakai sebagai uang tiba-tiba melimpah, nilainya turun.",
+"Mansa Musa naik haji": "Raja Mali membagikan emas begitu banyak di Kairo sampai harga emas di sana jatuh bertahun-tahun. Kalau sesuatu yang dipakai sebagai uang tiba-tiba melimpah, nilainya turun.",
 "Kepeng Tiongkok jadi uang Jawa": "Majapahit memakai koin tembaga Tiongkok sebagai uang sehari-hari, mirip sekarang orang memakai dolar. Uang asing dipakai kalau jumlahnya cukup dan orang percaya.",
 "Dirham emas Samudra Pasai": "Kesultanan Islam pertama di Nusantara mencetak koin emas sendiri untuk perdagangan di Selat Malaka. Uang sendiri menandakan kerajaan yang berdaulat dan kaya dari dagang.",
-"Real Spanyol jadi uang dunia": "Koin perak Spanyol dari tambang Amerika dipakai di seluruh dunia, termasuk Nusantara dan Tiongkok. Inilah 'dolar' pertama: mata uang global sebelum ada dolar Amerika. Kata 'ringgit' berasal dari pinggirannya yang bergerigi.",
+"Real Spanyol jadi uang dunia": "Koin perak Spanyol dari tambang Amerika dipakai di seluruh dunia, termasuk Nusantara dan Tiongkok. Koin ini dipakai lintas benua jauh sebelum ada dolar Amerika. Kata 'ringgit' berasal dari pinggirannya yang bergerigi.",
 "Joachimsthaler, cikal bakal nama dolar": "Kata 'dolar' berasal dari nama lembah tambang perak di Ceko: Joachimsthal, jadi thaler, lalu daalder, lalu dollar.",
 "Sher Shah Suri mencetak rupiya perak": "Penguasa India utara membuat koin perak bernama rupiya, dari kata Sanskerta untuk perak. Dari akar kata yang sama lahir rupee India dan rupiah kita.",
-"Henry VIII mengurangi kadar perak koin": "Raja Inggris mengakali koin untuk membiayai perang, sampai hidung potretnya yang aus memperlihatkan tembaga. Orang menimbun koin lama yang bagus dan membelanjakan yang buruk. Itulah 'hukum Gresham'.",
+"Henry VIII mengurangi kadar perak koin": "Raja Inggris mengakali koin untuk membiayai perang, sampai hidung potretnya yang aus memperlihatkan tembaga. Orang menimbun koin lama yang bagus dan membelanjakan yang buruk. Kebiasaan ini disebut 'hukum Gresham'.",
 "Stockholms Banco menerbitkan uang kertas pertama Eropa": "Uang tembaga Swedia berat sekali, jadi sebuah bank mengeluarkan kertas sebagai gantinya. Bank itu lalu mencetak terlalu banyak dan bangkrut. Negara mengambil alih dan lahirlah bank sentral tertua di dunia.",
 "Uang kertas Massachusetts": "Koloni yang tak punya koin membayar tentaranya dengan kertas yang bisa dipakai bayar pajak. Ini uang kertas pemerintah pertama di Barat, dan larangan Inggris atasnya ikut memicu kemarahan koloni.",
 "Newton menetapkan harga emas": "Isaac Newton, si penemu gravitasi, mengurus percetakan uang Inggris. Patokan harga emas yang ia tetapkan sedikit terlalu tinggi, sehingga perak lari ke luar negeri dan Inggris tanpa sengaja beralih ke standar emas.",
@@ -703,7 +703,7 @@ Object.assign(window.EXPLAIN.simple, {
 "Bitcoin dipakai membeli pizza": "Pembelian pertama dengan bitcoin: 10.000 bitcoin untuk dua pizza. Kalau disimpan, kini nilainya bisa miliaran rupiah, bahkan triliunan. Contoh betapa liar naik-turunnya nilai bitcoin.",
 "UU Mata Uang 2011": "Di Indonesia, transaksi wajib memakai rupiah, bukan dolar. Tujuannya mengurangi rebutan dolar di dalam negeri, yang ikut melemahkan rupiah.",
 "Draghi berjanji menyelamatkan euro": "Bos bank sentral Eropa cukup berkata 'kami akan melakukan apa pun yang diperlukan', dan kepanikan pasar mereda. Kata-kata bank sentral yang dipercaya bisa sekuat tindakan.",
-"Tether (USDT) lahir": "Dolar digital di dunia kripto: satu token = satu dolar, dijamin cadangan. Pedagang kripto bisa menyimpan 'dolar' tanpa bank. Ironisnya, stablecoin justru membuat dolar makin menyebar.",
+"Tether (USDT) lahir": "Dolar digital di dunia kripto: satu token = satu dolar, dijamin cadangan. Pedagang kripto bisa menyimpan 'dolar' tanpa bank. Karena dipatok ke dolar, stablecoin justru membuat dolar makin menyebar.",
 "Swiss melepas batas kurs franc": "Swiss menahan francnya supaya tidak terlalu kuat, lalu tiba-tiba berhenti. Franc melonjak 30 persen dalam menit. Patokan kurs bisa dicabut kapan saja.",
 "Yuan masuk keranjang SDR IMF": "IMF mengakui yuan sebagai salah satu mata uang cadangan dunia. Tapi di dunia nyata dolar masih jauh lebih dominan, karena orang belum bebas memindahkan yuan keluar-masuk Tiongkok.",
 "India menarik 86 persen uang tunainya": "India tiba-tiba menyatakan uang 500 dan 1.000 rupee tidak berlaku untuk memburu uang hitam. Hampir semua uang kembali ke bank, jadi uang hitamnya tidak ketemu, tapi pembayaran digital jadi melonjak.",
@@ -757,7 +757,7 @@ window.EXPLAIN.analysis = [
     "Di zaman koin logam, cara curangnya adalah mengurangi kadar. Denarius Romawi awalnya hampir perak murni; sekitar tahun 268 koin perak Romawi isinya tinggal kurang dari 5 persen perak, sisanya perunggu berlapis tipis. Henry VIII melakukan hal yang sama di Inggris pada 1540-an. Kaisar dan raja butuh uang untuk perang dan istana, dan mengurangi logam dalam koin terasa lebih mudah daripada menaikkan pajak.",
     "Uang kertas membuat godaan itu jauh lebih murah. Untuk mencetak satu lembar lagi tak perlu tambang perak, cukup mesin cetak. Continental dollar, assignat Prancis, uang Jerman 1923, dan rupiah 1960-an semuanya lahir dari pemerintah yang membiayai perang atau proyek dengan mencetak uang.",
     "Jangkar seperti standar emas dan Bretton Woods sempat menahan godaan ini, tapi selalu dilepas ketika keadaan darurat datang: perang, depresi, atau beban yang terlalu berat bagi Amerika pada 1971. Sejak itu, penjaganya bukan logam lagi, melainkan lembaga: bank sentral yang independen dan target inflasi.",
-    "Pelajarannya: inflasi rendah bukan keadaan alami. Ia hasil dari aturan yang sengaja dijaga, dan aturan itu bisa dilonggarkan kapan saja ada kebutuhan politik."
+    "Inflasi rendah tidak datang sendiri. Ia hasil dari aturan yang sengaja dijaga, dan aturan itu bisa dilonggarkan kapan saja ada kebutuhan politik."
   ],
   see: ["Koin perak Romawi tinggal sepuhan", "Henry VIII mengurangi kadar perak koin", "Continental dollar dicetak untuk perang kemerdekaan", "Assignat, uang kertas Revolusi Prancis", "Hiperinflasi Jerman", "Redenominasi rupiah 1965", "Nixon menghentikan konversi dolar ke emas", "Bank Indonesia menjadi independen"] },
 
@@ -969,7 +969,7 @@ window.EXPLAIN.glossary.push(
   { term: "Fisiokrat", alias: ["fisiokrat", "fisiokrasi"], plain: "Kelompok ekonom Prancis abad ke-18 yang percaya kekayaan sejati berasal dari tanah dan pertanian, bukan dari emas atau perdagangan.", example: "François Quesnay dan Tableau économique-nya." },
   { term: "Keunggulan komparatif", alias: ["keunggulan komparatif"], plain: "Dua pihak tetap untung berdagang walaupun salah satunya lebih jago dalam segala hal, asalkan masing-masing fokus pada yang paling efisien ia kerjakan dibanding pekerjaan lain.", example: "Dokter yang juga jago mengetik tetap lebih untung menggaji sekretaris dan memakai waktunya untuk mengobati pasien." },
   { term: "Surplus value", alias: ["nilai lebih"], plain: "Istilah Karl Marx untuk selisih antara nilai yang dihasilkan buruh dan upah yang ia terima. Menurut Marx, dari selisih itulah untung pemilik modal berasal.", example: "Buruh menghasilkan barang senilai Rp500 ribu sehari tapi digaji Rp150 ribu." },
-  { term: "Guna marginal", alias: ["guna marginal", "marginal"], plain: "Tambahan manfaat dari satu unit lagi. Harga ditentukan oleh guna unit tambahan ini, bukan guna totalnya. Inilah jawaban kenapa air murah dan berlian mahal.", example: "Gelas air pertama saat haus sangat berharga; gelas kelima nyaris tidak." },
+  { term: "Guna marginal", alias: ["guna marginal", "marginal"], plain: "Tambahan manfaat dari satu unit lagi. Harga ditentukan oleh guna unit tambahan ini, bukan guna totalnya. Karena itu air murah dan berlian mahal.", example: "Gelas air pertama saat haus sangat berharga; gelas kelima nyaris tidak." },
   { term: "Austrian School", alias: ["mazhab austria"], plain: "Aliran ekonomi yang lahir di Wina tahun 1871. Percaya pada pasar bebas, curiga pada bank sentral yang mencetak uang, dan menganggap krisis sering berasal dari kredit murah.", example: "Carl Menger, Ludwig von Mises, Friedrich Hayek." },
   { term: "Keynesian", alias: ["keynesian", "keynesianisme"], plain: "Aliran yang mengikuti Keynes: saat ekonomi lesu dan orang berhenti belanja, pemerintah harus menambal dengan belanja sendiri, meski harus berutang.", example: "Paket stimulus saat krisis 2008 dan pandemi 2020." },
   { term: "Monetarisme", alias: ["monetarisme", "monetaris"], plain: "Aliran Milton Friedman: yang paling menentukan inflasi adalah jumlah uang beredar. Bank sentral cukup menjaga uang tumbuh pelan dan stabil.", example: "Volcker mengerem jumlah uang untuk mematikan inflasi Amerika tahun 1979 sampai 1982." },
@@ -1034,17 +1034,17 @@ window.EXPLAIN.glossary.push(
 );
 
 Object.assign(window.EXPLAIN.simple, {
-  "Venesia menerbitkan prestiti, cikal bakal obligasi negara": "Venesia mewajibkan warga kaya meminjamkan uang ke negara dan membayar mereka bunga. Inilah salah satu leluhur obligasi negara.",
+  "Venesia menerbitkan prestiti, cikal bakal obligasi negara": "Venesia mewajibkan warga kaya meminjamkan uang ke negara dan membayar mereka bunga. Cara ini salah satu leluhur obligasi negara.",
   "Statute of Uses: Henry VIII menertibkan cikal bakal trust": "Bangsawan Inggris menitipkan tanah ke orang lain supaya lolos dari pungutan raja. Raja membatasinya, pengacara mencari celah, dan lahirlah trust modern.",
   "Inggris menerbitkan consol, obligasi tanpa jatuh tempo": "Inggris menyatukan utangnya jadi satu surat utang yang bunganya dibayar selamanya, tanpa tanggal pelunasan.",
-  "Van Ketwich membuat dana investasi pertama": "Setelah krisis, seorang pengusaha Amsterdam mengumpulkan uang banyak investor kecil dan menyebarnya ke banyak investasi. Inilah leluhur reksa dana.",
+  "Van Ketwich membuat dana investasi pertama": "Setelah krisis, seorang pengusaha Amsterdam mengumpulkan uang banyak investor kecil dan menyebarnya ke banyak investasi. Reksa dana zaman sekarang memakai cara yang sama.",
   "Kesepakatan Buttonwood, cikal bakal Bursa New York": "Dua puluh empat broker sepakat hanya berdagang di antara mereka sendiri dengan komisi yang sama. Kelompok kecil ini kelak menjadi Bursa New York.",
   "Goldman Sachs didirikan": "Firma kecil di basement New York merintis surat utang jangka pendek untuk pengusaha, salah satu isi utama money market.",
   "Standard Oil Trust dibentuk": "Rockefeller menyerahkan puluhan perusahaan minyak ke satu kelompok pengelola. Sejak itu kata trust di Amerika identik dengan monopoli.",
   "Indeks Dow Jones pertama diterbitkan": "Seorang wartawan merata-ratakan harga 12 saham besar. Lahirlah indeks saham, satu angka untuk membaca suasana bursa.",
   "Amerika mulai melelang Treasury bills": "Surat utang jangka pendek negara Amerika dijual lewat lelang dan menjadi tempat paling aman menyimpan uang untuk beberapa bulan.",
   "ARD, firma venture capital pertama, berdiri": "Seorang profesor Harvard memimpin firma yang sengaja menanam uang di perusahaan baru yang berisiko. Lahirlah venture capital.",
-  "Alfred Winslow Jones membuat hedge fund pertama": "Membeli saham bagus sambil melakukan short selling pada saham jelek supaya terlindung saat pasar jatuh. Inilah hedge fund pertama.",
+  "Alfred Winslow Jones membuat hedge fund pertama": "Membeli saham bagus sambil melakukan short selling pada saham jelek supaya terlindung saat pasar jatuh. Dana ini dianggap hedge fund pertama.",
   "Reserve Fund, reksa dana pasar uang pertama": "Orang biasa akhirnya bisa ikut menikmati bunga money market lewat reksa dana yang nilainya dijaga tetap 1 dolar.",
   "Istilah angel investor dipakai untuk pemodal startup": "Sebutan untuk pemodal teater Broadway dipakai untuk orang kaya yang mendanai usaha rintisan dengan uang pribadinya.",
   "Drexel Burnham Lambert bangkrut, akhir era junk bond": "Bank yang membesarkan obligasi berbunga tinggi dari perusahaan berisiko tumbang setelah praktik ilegalnya terbongkar.",

@@ -390,7 +390,7 @@ window.DAILY = [
 
   const evBtn = (title, lab) => {
     const it = evByTitle.get(title); if (!it) return "";
-    const ph = it.photo ? `<img class="dl-evph" src="${esc(it.photo.src)}" alt="" loading="lazy">` : "";
+    const ph = it.photo ? `<i class="dl-evph"><img src="${esc(it.photo.src)}" alt="" loading="lazy"${TL.bingkai(it.photo)}></i>` : "";
     return `<button type="button" class="dl-ev${ph ? " ph" : ""}" data-goto="${esc(it.id)}">${ph}<span>${esc(lab)}</span><b>${esc(it.title)}</b><em>${esc(String(it.date.y))}</em>${IC("arrow-right")}</button>`;
   };
   const sceneHtml = k => (window.SCENE && k ? window.SCENE.html(k) : "");
@@ -466,7 +466,7 @@ window.DAILY = [
 
   root.innerHTML = `<div class="wrap">
       <div class="dhead">
-        <h2 class="sec" id="dl-h"><span class="sic"><i data-ic="newspaper"></i></span>Today's Read</h2>
+        <h2 class="sec" id="dl-h">Today's Read</h2>
         <p class="dsub" id="dlcount"></p>
       </div>
       <p class="intro">${LL("Satu berita ekonomi dalam dua menit: apa yang terjadi, siapa yang kena, dan apa sesudahnya.", "One economic story in two minutes: what happened, who is affected, and what comes next.")}</p>

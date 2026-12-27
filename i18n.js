@@ -169,7 +169,7 @@
     "Statistik anonim: nyala. Matikan": "Anonymous stats: on. Turn off", "Statistik anonim: mati. Nyalakan": "Anonymous stats: off. Turn on",
     "Privasi: progres belajarmu hanya tersimpan di perangkat ini. Wizi menghitung kunjungan secara anonim dengan": "Privacy: your learning progress is stored only on this device. Wizi counts visits anonymously with",
     ": tanpa cookie, tanpa nama atau email, dan tidak menghitung sama sekali kalau browsermu meminta tidak dilacak.": ": no cookies, no name or email, and nothing is counted at all if your browser asks not to be tracked.",
-    "pelajaran selesai": "lessons done", "Semua": "All", "Sudah": "Done", "Kamu": "You", "Lihat di Timeline": "See it in the Timeline", "Contohnya di Timeline:": "Examples in the Timeline:",
+    "pelajaran selesai": "lessons done", "Semua": "All", "Sudah": "Done", "Kamu": "You", "Lihat di Timeline": "See it in the Timeline", "Profil": "Profile", "Contohnya di Timeline:": "Examples in the Timeline:",
     "Peta tujuh ide yang dipakai di seluruh app. Sekitar tiga menit.": "The seven-idea map used across the app. About three minutes.",
     "Bab": "Chapter", "Setelah gambaran besarnya terbentuk: makroekonomi yang menyatukan semuanya, prinsip yang tak lekang waktu, mental models, mazhab pemikiran, dan dinasti bisnis.": "Once the big picture is in place: macroeconomics that ties it all together, timeless principles, mental models, schools of thought and business dynasties.", "Tujuan:": "Goal:", "Atur ulang": "Reset",
     ", dan materi lanjutannya didahulukan setelah inti selesai.": ", and their deeper material comes first once the core is done.",
@@ -321,7 +321,7 @@
     "Murid": "Student", "Mitra:": "Partner:", "Anak didik": "Protégé", "Terinspirasi olehnya": "Inspired by their example",
     "Guru, atasan, dan mitra yang membentuk tokoh-tokoh lain di Timeline.": "Teachers, bosses and partners who shaped other people in the Timeline.",
     "Guru": "Teacher", "Panutan, lewat buku atau teladan": "Role model, through books or example", "Atasan dan mentor": "Boss and mentor", "Mitra": "Partner", "bermitra dengan": "partnered with",
-    "Belajar dari": "Learned from", "Murid dan penerus": "Students and successors", "Ganti foto": "Change photo", "Tutup profil": "Close profile",
+    "Belajar dari": "Learned from", "Murid dan penerus": "Students and successors", "Ganti foto": "Change photo", "Tambah foto": "Add photo", "Belum ada foto.": "No photos yet.", "Belum ada foto. Inisial dipakai sebagai gantinya.": "No photo yet. Initials are shown instead.", "Belum ada catatan.": "No notes yet.", "Tokoh terlibat": "People involved", "Tutup profil": "Close profile",
     "Cari kejadian": "Search events", "Tampilkan lagi": "Show more", "Terlama dulu": "Oldest first", "Terbaru dulu": "Newest first", "Konteks & selengkapnya": "Context & more", "Foto": "Photo",
     "Cari tokoh, kejadian, atau fakta": "Search people, events or facts",
     "Wafat": "Deaths", "Wilayah": "Region", "Bidang": "Field", "Perang & legenda": "War & legend", "Abad": "Century", "Cek fakta": "Fact check", "Dicocokkan ke sumber": "Checked against sources", "Draf": "Draft",
@@ -331,7 +331,7 @@
     "Unggah ke folder": "Upload to the folder", "di GitHub dengan nama": "on GitHub with the name", "Salin nama": "Copy name",
     "Selesai. Situs memasang fotonya otomatis dalam beberapa menit, tanpa ubah kode.": "Done. The site adds the photo automatically within a few minutes, with no code changes.", "Buka halaman unggah GitHub": "Open the GitHub upload page",
     "Hapus filter": "Clear filters", "Tidak ada kejadian yang cocok dengan filter ini. Coba kata kunci lain atau pilih \"Semua\".": "No events match these filters. Try another keyword or choose \"All\".",
-    "Ketuk penanda berangka untuk memperbesar, ketuk foto untuk melihat kejadiannya. Geser dengan satu jari, perbesar dengan dua jari. Peta hanya memuat kejadian yang tempatnya pasti; krisis, perang besar, dan kebijakan nasional yang menyebar tidak dipetakan.": "Tap a numbered marker to zoom in, tap a photo to see the event. Drag with one finger, zoom with two. The map only shows events with a definite location; crises, major wars and nationwide policies are not mapped.",
+    "Ketuk penanda berangka untuk memperbesar, ketuk ikon atau foto untuk melihat kejadiannya. Geser dengan satu jari, perbesar dengan dua jari. Peta hanya memuat kejadian yang tempatnya pasti; krisis, perang besar, dan kebijakan nasional yang menyebar tidak dipetakan.": "Tap a numbered marker to zoom in, tap an icon or photo to see the event. Drag with one finger, zoom with two. The map only shows events with a definite location; crises, major wars and nationwide policies are not mapped.",
     "Lompat ke wilayah": "Jump to region", "Peta lokasi kejadian": "Map of event locations",
     "Dinasti bisnis dunia dan keluarga konglomerat Indonesia: dari mana hartanya, dan apa yang terjadi sesudahnya.": "Business dynasties of the world and Indonesia's conglomerate families: where the money came from, and what happened next.",
     "Geser ke kiri dan kanan untuk melihat seluruh silsilah.": "Swipe left and right to see the whole family tree.", "Pilih kelompok keluarga": "Choose a family group", "Lompat ke keluarga": "Jump to a family", "menikah dengan": "married to",
@@ -437,7 +437,8 @@
     [/^Hidup (\d+) tahun, sampai (.+)\.$/, (m, n, y) => `Lived ${n} years, until ${y.replace(/ SM$/, " BC")}.`],
     [/^Hidup (\d+) tahun$/, (m, n) => `Lived ${n} years`],
     [/^Wafat di usia (\d+) tahun\.$/, (m, n) => `Died at age ${n}.`],
-    [/^Kini berusia (\d+) tahun\.$/, (m, n) => `Now ${n} years old.`],
+    [/^Kini berusia (\d+) tahun(\.?)$/, (m, n, z) => `Now ${n} years old${z}`],
+    [/^(.+) – sekarang$/, (m, a) => `${when(a)} – present`],
     [/^Kini sekitar (\d+) tahun\.$/, (m, n) => `Now about ${n} years old.`],
     [/^usia (\d+) tahun$/, (m, n) => `age ${n}`],
     [/^hidup bersamaan (\d+) tahun$/, (m, n) => `alive at the same time for ${n} years`],
@@ -447,7 +448,9 @@
     [/^(.+) wafat hanya (\d+) tahun sebelum (.+) lahir\.$/, (m, a, n, b) => `${tr(a)} died just ${n} ${n === "1" ? "year" : "years"} before ${tr(b)} was born.`],
     [/^Saat (.+) \((.+?)\), (.+) berusia (\d+) tahun\.$/, (m, e, y, b, n) => `${tr(e)} (${when(y)}): ${tr(b)} was ${n} years old.`],
     [/^(l|w)\. (.+)$/, (m, a, x) => `${a === "l" ? "b" : "d"}. ${when(x)}`],
-    [/^Profil ([A-Z].+)$/, (m, x) => `Profile: ${tr(x)}`],
+    [/^(\d+) kejadian di (\d+) tempat$/, (m, a, b) => `${a} events in ${b} places`],
+    [/^(\d+) tempat$/, (m, a) => `${a} places`],
+    [/^Profil (\p{Lu}.+)$/u, (m, x) => `Profile: ${tr(x)}`],
     [/^(Tambah|Ganti) foto (.+)$/, (m, a, x) => `${a === "Tambah" ? "Add" : "Change"} photo: ${tr(x)}`],
     [/^Catatan untuk (.+)$/, (m, x) => `Note on ${tr(x)}`],
     [/^Rantai: (.+)$/, (m, x) => `Chain: ${tr(x)}`],
@@ -464,7 +467,7 @@
     const k = s.replace(/\s+/g, " ").trim();
     if (!k || !/[A-Za-z]/.test(k) && !D[k]) return null;
     if (D[k]) return D[k] === k ? null : D[k];
-    if (!/\d|·|:|\. |Fokus|Selamat|Today|inti|Lihat profil|^Profil |foto|Catatan untuk|sekitar|kini/.test(k)) return null;
+    if (!/\d|·|:|\. |Fokus|Selamat|Today|inti|Lihat profil|^Profil |foto|Catatan untuk|sekitar|kini|sekarang$/.test(k)) return null;
     for (const [re, f] of P) { const m = k.match(re); if (m) { const r = f(...m); if (r !== k) return r; } }
     // beberapa kalimat yang digabung: terjemahkan per kalimat kalau semuanya dikenal
     const ps = k.split(/(?<=[.!?]) (?=[A-Z])/);

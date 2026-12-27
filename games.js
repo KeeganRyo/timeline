@@ -58,7 +58,7 @@
     const t = today(), d = G.daily[t] || {}, n = streakNow();
     const item = id => { const g = gById(id), done = d[id] != null;
       return `<button type="button" class="gdb${done ? " done" : ""}" data-gdaily="${id}">${IC(done ? "circle-check" : g.ic)}<span><b>${esc(g.title)}</b><em>${done ? `${nf(d[id])} ${unitOf(g, d[id])} · ${LL("lihat hasil", "see result")}` : LL("Belum dimainkan", "Not played yet")}</em></span>${IC("arrow-right")}</button>`; };
-    daily.innerHTML = `<div class="gdhead"><p class="gdk">${IC("calendar-check")}Daily Challenge · ${prettyDay(t).replace(/ \d+$/, "")}</p><p class="gdstreak" title="${LL("Hari berturut-turut menyelesaikan tantangan harian", "Days in a row you finished the daily challenge")}">${IC("flame")}<b>${n}</b> ${LL("hari", n === 1 ? "day" : "days")}</p></div>
+    daily.innerHTML = `<div class="gdhead"><p class="gdk">${IC("calendar-check")}Daily Challenge · ${prettyDay(t).replace(/ \d+$/, "")}</p>${n ? `<p class="gdstreak" title="${LL("Hari berturut-turut menyelesaikan tantangan harian", "Days in a row you finished the daily challenge")}">${IC("flame")}<b>${n}</b> ${LL("hari", n === 1 ? "day" : "days")}</p>` : ""}</div>
       <p class="gdsub">${LL("Soalnya sama untuk semua orang hari ini. Satu kali main, lalu bagikan hasilnya.", "Same questions for everyone today. One try, then share your result.")}</p>
       <div class="gdrow">${item("susun")}${item("tahun")}</div>`;
   };

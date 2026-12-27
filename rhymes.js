@@ -73,7 +73,7 @@ window.RHYMES = {
           "Krisis uang ikut meruntuhkan pemerintahan; inflasi baru jinak setelah Orde Baru menjalankan anggaran berimbang.", "Indonesia 1965"],
         ["Hiperinflasi Zimbabwe", "Produksi pangan runtuh dan belanja dibiayai mesin cetak; harga naik dua kali lipat kira-kira setiap hari.",
           ["Produksi pangan runtuh setelah penyitaan lahan pertanian", "Mencetak uang untuk belanja pemerintah", "Inflasi bulanan sekitar 79,6 miliar persen", "Meninggalkan mata uang sendiri dan memakai dolar AS (2009)"],
-          "Jalan keluarnya bukan mata uang baru, tapi menyerah dan memakai uang negara lain.", "Zimbabwe 2008"],
+          "Jalan keluarnya: menyerah dan memakai uang negara lain.", "Zimbabwe 2008"],
         ["Venezuela mencoret lima nol", "Minyak jatuh, harga dikontrol, uang dicetak; lima nol dicoret dari bolivar pada 2018 dan enam nol lagi pada 2021.",
           ["Harga minyak jatuh, padahal minyak hampir satu-satunya sumber devisa", "Mencetak uang, ditambah kontrol harga", "Inflasi 2018 diperkirakan puluhan ribu persen", "Mencoret lima nol (2018), lalu enam nol lagi (2021)"],
           "Mencoret nol dua kali tanpa membereskan anggaran, mengulang pelajaran Indonesia 1959 dan 1965.", "Venezuela 2018"]
@@ -88,7 +88,7 @@ window.RHYMES = {
         "Zimbabwe akhirnya meninggalkan mata uangnya sendiri dan memakai dolar Amerika.",
         "Indonesia mengunci pelajarannya dalam undang-undang: sejak 1999 Bank Indonesia dibuat independen dan dibatasi membiayai pemerintah. Pengecualian sementara dibuat saat pandemi 2020, ketika BI ikut membeli surat utang negara lewat skema berbagi beban."
       ],
-      verdict: "Salah satu rima paling setia dalam sejarah ekonomi: tiga tahap pertama hampir selalu sama. Bedanya ada di tahap terakhir. Yang berhasil keluar selalu membereskan anggarannya, bukan sekadar mengganti uang atau mencoret nol.",
+      verdict: "Tiga tahap pertama hampir selalu sama. Bedanya ada di tahap terakhir: yang berhasil keluar membereskan anggarannya. Mengganti uang atau mencoret nol saja tidak cukup.",
       watch: "Tanda awalnya: bank sentral ditekan untuk membiayai pemerintah, dan inflasi dijawab dengan mematok harga, bukan memperbaiki anggaran.",
       units: ["u42", "u3", "u22"]
     },
@@ -124,7 +124,7 @@ window.RHYMES = {
           "Kursnya sudah mengambang; yang membuatnya parah adalah bank sentral yang tidak boleh menaikkan bunga.", "Turki 2018"],
         ["Indonesia melunasi utang IMF", "Sisa pinjaman sekitar 3,2 miliar dolar dilunasi lebih awal supaya kebijakan ekonomi tak lagi didikte IMF.",
           null,
-          "Bukan krisis, tapi penutupnya: Indonesia memilih lepas dari syarat IMF dan setelah itu menumpuk cadangan devisa.", "Indonesia 2006"]
+          "Kejadian ini penutup krisisnya: Indonesia memilih lepas dari syarat IMF dan setelah itu menumpuk cadangan devisa.", "Indonesia 2006"]
       ],
       same: [
         "Pemicu dari luar sering sama: bunga Amerika yang naik atau harga komoditas yang turun.",
@@ -153,7 +153,7 @@ window.RHYMES = {
           "Penolongnya satu orang swasta, karena Amerika belum punya bank sentral.", "New York 1907"],
         ["Bank sentral Amerika (The Fed) dibentuk", "Penjaga pertama: bank sentral yang bisa meminjamkan uang darurat.",
           null,
-          "Bukan rush, tapi jawabannya. Meski begitu, The Fed tidak mencegah ribuan bank tutup di awal 1930-an.", "The Fed 1913"],
+          "Ini jawaban atas rush. Meski begitu, The Fed tidak mencegah ribuan bank tutup di awal 1930-an.", "The Fed 1913"],
         ["FDIC dibentuk untuk menjamin simpanan", "Penjaga kedua: simpanan dijamin mulai 1934, supaya nasabah tak perlu berebut.",
           ["Ribuan bank kecil tanpa jaminan simpanan", "Satu bank bangkrut memicu rush ke bank lain", "Pemerintah menutup bank sementara dan menata ulang", "Penjaminan simpanan FDIC"],
           "Sekitar 9.000 bank Amerika sudah gagal (1930–1933) sebelum penjaga ini lahir.", "Amerika 1933"],
@@ -197,13 +197,13 @@ window.RHYMES = {
           "Dipasang bersamaan dengan pelepasan dolar dari emas, sehingga pembekuan harga hanya menunda.", "Amerika 1971"],
         ["Harga BBM naik 2005 dan BLT", "Harga BBM ditahan dengan subsidi sampai anggaran tak kuat; bensin premium akhirnya naik dari Rp2.400 ke Rp4.500 dan rakyat miskin diberi bantuan tunai.",
           ["Harga minyak dunia naik, subsidi membengkak", "Harga BBM, lewat subsidi", "Anggaran tersedot", "BBM naik, diganti BLT untuk sekitar 15,5 juta rumah tangga miskin"],
-          "Yang jebol bukan rak toko, tapi anggaran negara; jalan keluarnya bantuan tunai langsung, bukan mematok harga.", "Indonesia 2005"],
+          "Kali ini yang jebol anggaran negara; jalan keluarnya bantuan tunai langsung, bukan mematok harga.", "Indonesia 2005"],
         ["Venezuela mencoret lima nol", "Kontrol harga ditambah pencetakan uang: rak toko kosong dan hiperinflasi.",
           ["Uang terus dicetak", "Harga banyak barang pokok", "Rak toko kosong dan pasar gelap", "Hiperinflasi, dan jutaan warga pindah ke luar negeri"],
           "Kontrol harga dipakai bersamaan dengan mencetak uang, kombinasi yang paling merusak.", "Venezuela"],
         ["Larangan ekspor minyak goreng dan CPO", "Minyak goreng langka di negeri produsen sawit terbesar dunia; ekspor CPO dan minyak goreng sampai dilarang hampir sebulan.",
           ["Harga sawit dunia melonjak setelah perang Ukraina", "Harga eceran tertinggi minyak goreng", "Minyak goreng langka, ekspor dilarang", "Larangan dicabut; korupsi izin ekspor dibongkar"],
-          "Barangnya bukan disembunyikan karena uang rusak, tapi lari ke luar negeri karena harga dunia jauh lebih menarik.", "Indonesia 2022"]
+          "Barangnya lari ke luar negeri karena harga dunia jauh lebih menarik.", "Indonesia 2022"]
       ],
       same: [
         "Gejalanya diobati, penyebabnya dibiarkan: uang beredar, pasokan, atau harga dunia.",
@@ -268,7 +268,7 @@ window.RHYMES = {
           "Kali ini Indonesia sudah pengimpor minyak, jadi harga jatuh justru meringankan anggaran.", "Minyak 2014"],
         ["Larangan ekspor bijih nikel", "Pelajaran lama dicoba dengan cara baru: menjual hasil olahan, bukan bahan mentah.",
           ["Nikel dibutuhkan untuk baterai kendaraan listrik", "Ekspor bijih mentah dilarang", "Smelter dibangun, sebagian besar oleh investor Tiongkok", "Menurut pemerintah, ekspor nikel olahan melonjak menjadi lebih dari 30 miliar dolar per tahun"],
-          "Bukan menunggu harga naik atau turun, tapi mengubah apa yang dijual.", "Nikel 2020"]
+          "Kali ini yang diubah barang jualannya, tanpa menunggu harga.", "Nikel 2020"]
       ],
       same: [
         "Negara paling sering berbenah justru saat harga jatuh, bukan saat sedang kaya.",
@@ -327,7 +327,7 @@ window.RHYMES = {
           "Sebagian besar pekerja selamat; yang berhenti adalah kegiatannya, lalu ditambal stimulus besar.", "Covid 2020"],
         ["The Fed menaikkan bunga tercepat dalam 40 tahun", "Stimulus, rantai pasok yang macet, dan harga energi membuat inflasi Amerika tertinggi sejak 1981.",
           ["Inflasi setelah pandemi", "Harga dan upah naik", "Bunga naik dari hampir nol ke 5,25–5,5 persen", "Dolar menguat; rupiah dan saham teknologi tertekan"],
-          "Penahannya bukan undang-undang upah seperti 1351, tapi suku bunga bank sentral.", "Inflasi 2022"]
+          "Tahun 1351 upah ditahan undang-undang. Kali ini yang menahan suku bunga bank sentral.", "Inflasi 2022"]
       ],
       same: [
         "Guncangan pada tenaga kerja dan pasokan membuat harga dan upah naik.",
@@ -362,7 +362,7 @@ window.RHYMES = {
           "Skala uangnya belum pernah ada sebelumnya, dan pihak yang kalah tak sanggup menanggung tagihannya.", "Perang Dunia I"],
         ["Perang Vietnam", "Belanja perang ikut membuat Amerika defisit, sampai dolar tak bisa lagi ditukar emas tahun 1971.",
           ["Perang di Vietnam", "Defisit anggaran", "Berakhirnya penukaran dolar ke emas (1971)"],
-          "Akibatnya bukan hanya utang Amerika, tapi berakhirnya sistem uang dunia yang berbasis emas.", "Vietnam"]
+          "Utang Amerika membengkak, dan sistem uang dunia yang berbasis emas berakhir.", "Vietnam"]
       ],
       same: [
         "Pajak dan utang 'sementara' untuk perang jarang benar-benar hilang.",
@@ -386,7 +386,7 @@ window.RHYMES = {
           "Gagal bayar satu orang menjalar ke bank lain karena mereka saling meminjamkan.", "London 1772"],
         ["Barings, bank tertua Inggris, runtuh karena satu pedagang", "Nick Leeson menyembunyikan kerugian futures indeks saham Jepang sampai bank berumur lebih dari dua abad runtuh.",
           ["Satu pedagang di Singapura", "Futures indeks saham Jepang", "Gempa Kobe menjatuhkan pasar Jepang", "Barings sendiri; ING membelinya seharga 1 pound"],
-          "Bukan strategi perusahaan, tapi satu orang yang menyembunyikan kerugian; masalahnya pengawasan.", "Barings 1995"],
+          "Satu orang menyembunyikan kerugiannya, dan pengawasnya tidak menangkap itu.", "Barings 1995"],
         ["LTCM runtuh dan diselamatkan 14 bank", "Peraih Nobel, model canggih, dan utang raksasa; rugi 4,6 miliar dolar dalam kurang dari empat bulan.",
           ["Hedge fund berisi para jenius dan peraih Nobel", "Taruhan kecil yang dianggap pasti, dilipatgandakan dengan utang", "Krisis Rusia 1998", "14 bank diminta menyuntik 3,6 miliar dolar"],
           "Pelakunya justru ahli risiko; modelnya tidak memperhitungkan krisis yang jarang terjadi.", "LTCM 1998"],

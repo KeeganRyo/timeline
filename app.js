@@ -201,8 +201,25 @@
   const fileSlug = v => String(v).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const isPic = v => typeof v === "string" && v.length < 400000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
   const MYPH = (() => { try { const v = JSON.parse(localStorage.getItem("tl.photos") || "{}"); const o = {}; if (v && typeof v === "object" && !Array.isArray(v)) for (const [k, x] of Object.entries(v)) if (isPic(x)) o[k] = x; return o; } catch { return {}; } })();
-  // titik fokus tegak (persen) untuk foto yang isinya tidak di atas, misalnya gedung dengan banyak langit
-  const fokusY = ph => ph.y != null ? ` style="object-position:50% ${+ph.y}%"` : "";
+  // Bingkai foto. Tiap foto di manifest punya ukuran (w, h) dan titik fokus (f: x, y, tinggi wajah dalam persen), jadi wajah atau
+  // bagian utamanya selalu masuk. R = lebar banding tinggi bingkai, px = lebar bingkai di layar untuk foto yang wajahnya boleh didekatkan.
+  // Logo, uang, dokumen, dan grafik (fit) ditampilkan utuh di atas warna tepinya.
+  const batas = (v, a, b) => Math.min(Math.max(v, a), b);
+  const bingkai = (ph, R = 1, px = 0) => {
+    if (!ph || !ph.f) return "";
+    if (ph.fit) return ` class="utuh" style="background:${ph.fit}"`;
+    const A = ph.w / ph.h, x = ph.f[0] / 100, y = ph.f[1] / 100, t = (ph.f[2] || 0) / 100, vw = A > R ? R / A : 1, vh = A > R ? 1 : A / R;
+    const z = px && t ? batas(.5 / (t / vh), 1, batas(ph.w * vw / (px * 1.6), 1, 2.4)) : 1, L = batas(x - vw / 2, 0, 1 - vw), T = batas(y - vh * .47, 0, 1 - vh);
+    let s = `object-position:${Math.round(vw < 1 ? L / (1 - vw) * 100 : 50)}% ${Math.round(vh < 1 ? T / (1 - vh) * 100 : 50)}%`;
+    if (z > 1.04) { const l = batas(x - vw / z / 2, 0, 1 - vw / z), u = batas(y - vh / z * .47, 0, 1 - vh / z), o = (d, D, v) => Math.round(batas((d - D) / (v * (1 - 1 / z)), 0, 1) * 100); s += `;transform:scale(${z.toFixed(2)});transform-origin:${o(l, L, vw)}% ${o(u, T, vh)}%`; }
+    return ` style="${s}"`;
+  };
+  // foto besar: bentuk bingkai mengikuti fotonya, dari potret 4:5 sampai lebar 16:9; versi tajam dipakai kalau ada
+  const rasio = (ph, a = .8, b = 1.78) => ph && ph.w ? batas(ph.w / ph.h, a, b) : a;
+  // profil dan cerita di HP: persegi untuk potret (wajah masuk utuh), melebar untuk foto lanskap
+  const lebarFoto = ph => ph && ph.w ? ` style="--rf:${rasio(ph, 1, 1.5).toFixed(3)}"` : "";
+  const sumber = (ph, sizes) => `src="${esc(ph.src)}"${ph.b ? ` srcset="${esc(ph.src)} ${ph.w}w, ${esc(ph.src.replace("images/", "images/b/").replace(/\.\w+$/, ".webp"))} ${ph.b}w" sizes="${sizes}"` : ""}`;
+  const IKON_BIDANG = { politik: "landmark", ekonomi: "chart-line", bisnis: "briefcase", perang: "flag" };
   const photoOf = (key, own) => {
     if (isPic(MYPH[key])) return { src: MYPH[key], mine: true };
     if (own) return { src: own, repo: true };
@@ -267,16 +284,20 @@
   // ed: "in" = wajah di dalam tombol lain (ketuk wajah untuk tambah foto), "btn" = wajah jadi tombol sendiri.
   // Wajah tanpa foto diberi lencana kamera; data-phk dipakai untuk memperbarui wajah begitu fotonya dipasang.
   const avatar = (it, size, ed) => {
-    const ph = it.photo, num = typeof size === "number";
-    const cls = num ? "av" : `av ${size}${ph ? " has" : ""}`, sty = num ? ` style="--s:${size}px"` : "";
+    const ph = it.photo, num = typeof size === "number", ev = it.kind === "event" && !ph;
+    const cls = num ? "av" : `av ${size}${ph ? " has" : ""}`;
     const key = ed ? (it.person ? it.person.name : it.title || it.face) : "";
     const tag = key ? ` data-phk="${esc(key)}" data-phz="${esc(String(size))}" data-phm="${ed}"` : "";
+    const [R, px] = num ? [1, size] : { day: [.8, 64], quiz: [.8, 96], port: [wide.matches ? .8 : 1, 112], qface: [4 / 3, 160], leface: [rasio(ph, 1, 1.78), 0], fam: [1, 88], tri: [1, 64] }[size] || [1, 44];
+    const sty = num ? ` style="--s:${size}px"` : size === "leface" && ph ? ` style="aspect-ratio:${R.toFixed(3)}"` : "";
+    if (ev && size === "port") return `<span class="av port" hidden${tag}></span>`;
+    const isi = ph ? `<img ${size === "leface" ? sumber(ph, "(min-width:760px) 640px, 92vw") : `src="${esc(ph.src)}"`} alt="" loading="lazy"${bingkai(ph, R, it.kind === "event" ? 0 : px)}>` : ev ? IC(IKON_BIDANG[it.field] || "calendar-days") : esc(initials(it.face));
     if (key && !ph) {
-      const lab = `Tambah foto ${esc(key)}`, cam = `<i class="avcam" aria-hidden="true">${IC("camera")}</i>`;
-      return ed === "btn" ? `<button type="button" class="${cls} nop"${sty}${tag} aria-label="${lab}" title="${lab}">${esc(initials(it.face))}${cam}</button>`
-        : `<span class="${cls} nop"${sty}${tag} title="${lab}">${esc(initials(it.face))}${cam}</span>`;
+      const lab = `Tambah foto ${esc(key)}`, cam = ed === "btn" ? `<i class="avcam" aria-hidden="true">${IC("camera")}</i>` : "";
+      return ed === "btn" ? `<button type="button" class="${cls} nop"${sty}${tag} aria-label="${lab}" title="${lab}">${isi}${cam}</button>`
+        : `<span class="${cls} nop"${sty}${tag} title="${lab}">${isi}${cam}</span>`;
     }
-    return `<span class="${cls}"${sty}${tag}>${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy"${fokusY(ph)}>` : esc(initials(it.face))}</span>`;
+    return `<span class="${cls}"${sty}${tag}>${isi}</span>`;
   };
 
   const sfx = (n, a) => window.SFX && window.SFX.play(n, a);
@@ -318,25 +339,6 @@
   };
 
   // ---- hero: tokoh acak, tombol bar atas, penanda bagian aktif
-  const featPool = people.filter(p => !p.personal && (p.field === "bisnis" || p.field === "ekonomi") && photoOf(p.name, p.photo));
-  let featAt = Math.floor(Math.random() * Math.max(1, featPool.length));
-  const renderFeat = (swap) => {
-    const el = $("#feat"); if (!el || !featPool.length) return;
-    const p = featPool[(featAt + featPool.length) % featPool.length];
-    const ph = photoOf(p.name, p.photo);
-    const span = p.x ? `${yr(p.b.y)}–${yr(p.x.y)}` : `Lahir ${yr(p.b.y)}`;
-    el.innerHTML = `<button type="button" class="fcard" data-profile="${p.id}">
-        <span class="fpic"><img src="${esc(ph.src)}" alt="" loading="lazy"></span>
-        <span class="ftext"><span class="flab">Random figure</span><b>${esc(p.name)}</b><span class="fyrs">${esc(span)}</span></span>
-      </button>
-      <div class="fnav"><i></i><button type="button" class="fbtn" data-feat="-1" aria-label="Tokoh sebelumnya">${IC("arrow-left")}</button><button type="button" class="fbtn on" data-feat="1" aria-label="Tokoh berikutnya">${IC("arrow-right")}</button></div>`;
-    if (swap) el.querySelector(".fcard").classList.add("swap");
-  };
-  renderFeat();
-  $("#feat")?.addEventListener("click", ev => {
-    const b = ev.target.closest("[data-feat]"); if (!b) return;
-    featAt += +b.dataset.feat; renderFeat(true);
-  });
   // ---- tema terang / gelap
   const darkMq = matchMedia("(prefers-color-scheme: dark)");
   const setTheme = (t, anim) => {
@@ -626,7 +628,7 @@
       const on = y >= p.b.y && y <= (p.x ? p.x.y : TODAY.y);
       const row = chart.querySelector(`[data-id="${p.id}"]`);
       if (row) row.classList.toggle("off", !on);
-      if (on) alive.push(`<span class="who">${avatar(bornItem(p), 34)}${esc(p.name)} <em>${yearsBetween(p.b, { y })}</em></span>`);
+      if (on) alive.push(`<span class="who">${avatar(bornItem(p), 34)}<span>${esc(p.name)} <em>${yearsBetween(p.b, { y })}</em></span></span>`);
     }
     const near = items.filter(it => it.kind === "event" && (state.personal || !it.personal) &&
       (it.end ? y >= it.date.y && y <= it.end.y : it.date.y === y));
@@ -838,11 +840,11 @@
     const used = new Set();
     const ph = it.photo;
     const pic = ph
-      ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}" loading="lazy" decoding="async"${fokusY(ph)}>`
+      ? `<img ${sumber(ph, "400px")} alt="${esc(it.face)}" loading="lazy" decoding="async"${bingkai(ph, rasio(ph))}>`
       : it.kind === "event" ? `<span class="bigyr">${esc(fmtWhen(it))}</span>` : `<span class="ini">${esc(initials(it.face))}</span>`;
     const cap = ph && ph.artist ? `<figcaption>${LL("Foto", "Photo")}: ${esc(ph.artist)}, ${esc(ph.license)}</figcaption>` : "";
     panel.innerHTML = `<article class="plate swap">
-      <figure><div class="pic">${pic}</div>${cap}</figure>
+      <figure><div class="pic"${ph ? ` style="aspect-ratio:${rasio(ph).toFixed(3)}"` : ""}>${pic}</div>${cap}</figure>
       <div class="pwhen">${esc(fmtWhen(it))}</div>
       <h3>${esc(it.title)}</h3>
       ${it.aka ? `<p class="aka">${esc(it.aka)}</p>` : ""}
@@ -1244,7 +1246,7 @@
     }
     const pic = sheet.hidden ? null : sheet.querySelector(".ppic");
     const pn = sheet.querySelector("#pf-name");
-    if (pic && pn && pn.textContent === key) { const ph = items.find(it => it.person && it.person.name === key)?.photo; pic.innerHTML = ph ? `<img src="${esc(ph.src)}" alt="${esc(key)}">` : `<span>${esc(initials(key))}</span>`; }
+    if (pic && pn && pn.textContent === key) { const ph = items.find(it => it.person && it.person.name === key)?.photo; pic.innerHTML = ph ? `<img src="${esc(ph.src)}" alt="${esc(key)}"${bingkai(ph, .8)}>` : `<span>${esc(initials(key))}</span>`; }
   };
   // kecilkan foto: sisi terpanjang 480px, JPEG. Cukup tajam untuk avatar dan kartu, tetap ringan di localStorage
   const shrink = file => new Promise((ok, no) => {
@@ -1279,7 +1281,7 @@
       <h3 id="ph-h">${IC("camera")}Foto</h3>
       <p class="phkey">${esc(key)}</p>
       <div class="phrow">
-        <div class="phprev">${ph ? `<img src="${esc(ph.src)}" alt="">` : `<span>${esc(initials(it.face))}</span>`}</div>
+        <div class="phprev">${ph ? `<img src="${esc(ph.src)}" alt=""${bingkai(ph, .8)}>` : `<span>${esc(initials(it.face))}</span>`}</div>
         <div class="phside">
           <p class="phsrc">${esc(src)}</p>
           <div class="phbtns">
@@ -1463,7 +1465,7 @@
     sheet.innerHTML = `<div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="pf-name">
       <button class="pclose" type="button" aria-label="Tutup profil">${IC("x")}Tutup</button>
       <header class="phead">
-        <div class="ppic">${ph ? `<img src="${esc(ph.src)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : `<span>${esc(initials(p.name))}</span>`}</div>
+        <div class="ppic"${lebarFoto(ph)}>${ph ? `<img ${sumber(ph, "(min-width:760px) 320px, 92vw")} alt="${esc(p.name)}" loading="lazy" decoding="async"${bingkai(ph, innerWidth <= 760 ? rasio(ph, 1, 1.5) : .8, 0)}>` : `<span>${esc(initials(p.name))}</span>`}</div>
         <div class="pinfo">
           <h2 id="pf-name">${esc(p.name)}</h2>
           ${p.aka ? `<p class="paka">${esc(p.aka)}</p>` : ""}
@@ -1890,6 +1892,12 @@
       // sudah belajar hari ini: tetap ada jalan untuk lanjut, tapi tombolnya tenang karena satu sehari sudah cukup
       const more = !nx ? IC("rotate-ccw") + LL("Latihan sebentar", "Quick practice")
         : IC("play") + (nx.kind === "lesson" ? LL("Lanjut pelajaran berikutnya", "Continue to next lesson") : LL("Lanjut ke ulangan", "Continue to review"));
+      // belum pernah belajar: cukup ajakan dan satu tombol, angka streak dan pengaturannya muncul setelah pelajaran pertama
+      if (!n && !L.streak.best && !L.xp) {
+        el.className = "swidget baru";
+        el.innerHTML = `<div class="sw-main"><p class="sw-say">${esc(say)}</p><p class="sw-msg">${esc(msg)}</p></div><button type="button" class="pill flame sm" data-sw="go">${IC("play")}Mulai</button>`;
+        return;
+      }
       el.className = `swidget${doneToday ? " lit" : ""}`;
       el.innerHTML = `<div class="sw-main">
           <p class="sw-n">${GIC("flame")}<b>${n}</b><span>${window.TL_LANG === "en" ? (n === 1 ? "day" : "days") : "hari"}</span></p>
@@ -2260,19 +2268,6 @@
     };
     // ---- kartu konsep: ilustrasi, angka ditebalkan, dan blok terstruktur (daftar, alur, hitungan, perbandingan)
     // Ilustrasi kartu: s.art kalau ada; kalau tidak, ditebak dari kata kunci judul; terakhir ikon pelajaran atau unit.
-    const ART = [
-      [/cabai|panen|beras|petani|sawah|pangan|gandum/i, "wheat"], [/minyak goreng|sawit|cpo/i, "droplets"], [/bbm|bensin|premium|solar|pertalite/i, "fuel"],
-      [/\bai\b|chatgpt|komputer|\bchip|internet/i, "cpu"], [/mesin|pabrik|ban berjalan|ford|luddite|tenun|\buap\b/i, "factory"], [/traktor|cangkul|\balat\b/i, "tractor"],
-      [/rush|panik|antre|nasabah/i, "users-round"], [/bank|lps|fdic|bank sentral|the fed|\bbi\b/i, "landmark"],
-      [/rumah|kpr|properti/i, "house"], [/utang|pinjam|kredit|leverage/i, "hand-coins"], [/bunga berbunga|compounding/i, "sprout"],
-      [/bunga|suku bunga|imbal hasil|deposito/i, "percent"], [/bodong|ponzi|terlalu bagus|\bluna\b|terra-/i, "triangle-alert"],
-      [/inflasi|harga naik|mahal/i, "trending-up"], [/cetak|mencetak/i, "printer"], [/barter|tukar/i, "arrow-left-right"],
-      [/kurs|dolar|rupiah|devisa|baht/i, "circle-dollar-sign"], [/ekspor|impor|tarif|dagang|berdagang/i, "ship"],
-      [/pajak|ppn|apbn|anggaran/i, "receipt"], [/blt|bantuan|subsidi/i, "hand-helping"], [/perang|romawi|kaisar/i, "swords"],
-      [/krisis|runtuh|hancur|anjlok/i, "trending-down"], [/kertas|\buang\b/i, "banknote"], [/negara|pemerintah/i, "building-2"],
-      [/pertanyaan|siapa yang kena/i, "circle-help"], [/\bpeta\b|\bide\b/i, "map"]
-    ];
-    const artOf = s => s.art || (ART.find(([re]) => re.test(s.title)) || [])[1] || (S.node ? S.node.l.icon || S.node.u.icon : "lightbulb");
     // Angka penting (rupiah, dolar, persen) ditebalkan supaya mata langsung menangkapnya; hanya di teks, tidak di dalam tag.
     const NUMRE = /(Rp\s?\d(?:[.,]?\d)*(?:\s(?:ribu|juta|miliar|triliun|thousand|million|billion|trillion)\b)?|\d(?:[.,]?\d)*(?:–\d(?:[.,]?\d)*)?\s?(?:persen|percent|%)|\d(?:[.,]?\d)*\s(?:juta|miliar|triliun)\s(?:dolar|rupiah))/g;
     const emph = html => html.split(/(<[^>]+>)/).map(x => x.startsWith("<") ? x : x.replace(NUMRE, '<span class="le-num">$1</span>')).join("");
@@ -2353,7 +2348,7 @@
         S.more = (S.sub || 0) < S.pages.length - 1; const pg = S.pages[S.sub || 0]; if (pg === "sim") line = "sim1";
         const pos = cardPos(s) || "Konsep baru";
         const kindOf = { more: ` · Rinciannya`, sim: ` · Coba sendiri` };
-        const head = sub => `<div class="le-khead${sub ? " sub" : ""}">${sub || !ez ? WZB(sub === "sim" ? "wink" : face, "wz-k", 72) : `<span class="le-art" aria-hidden="true">${IC(artOf(s))}</span>`}<div><p class="le-kind">${pos}${kindOf[sub] || ""}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>`;
+        const head = sub => `<div class="le-khead${sub ? " sub" : ""}">${sub || !ez ? WZB(sub === "sim" ? "wink" : face, "wz-k", 72) : ""}<div><p class="le-kind">${pos}${kindOf[sub] || ""}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>`;
         body = pg === "more" ? `${head("more")}${kata}<div class="le-card">${more}</div>`
           : pg === "sim" ? `${head("sim")}${sim}`
           : `${head("")}${ez ? main : `<div class="le-card le-main">${main || more}</div>`}<div class="le-sc1">${sc}</div>`;
@@ -2589,7 +2584,7 @@
     const used = new Set();
     const ph = it.photo;
     return `<div class="slide ${ph ? "" : "nopic"}">
-      <figure class="spic">${ph ? `<img src="${esc(ph.src)}" alt="${esc(it.face)}" decoding="async">` : `<span>${esc(it.kind === "event" ? yr(it.date.y) : initials(it.face))}</span>`}</figure>
+      <figure class="spic"${lebarFoto(ph)}>${ph ? `<img ${sumber(ph, "(min-width:760px) 560px, 92vw")} alt="${esc(it.face)}" decoding="async"${bingkai(ph, innerWidth <= 760 ? rasio(ph, 1, 1.5) : .8, 0)}>` : `<span>${esc(it.kind === "event" ? yr(it.date.y) : initials(it.face))}</span>`}</figure>
       <div class="stext">
         <p class="swhen">${esc(fmtWhen(it))}</p>
         <h2>${esc(it.title)}</h2>
@@ -2684,9 +2679,10 @@
       const list = [...c.set].filter(it => state.personal || !it.personal).sort((a, b) => a.t - b.t);
       if (!list.length) return "";
       const faces = []; const seen = new Set();
-      for (const it of list) { const k = it.photo && it.photo.src; if (!k || seen.has(k)) continue; seen.add(k); faces.push(it); if (faces.length === 4) break; } // satu foto cukup sekali di sampul
+      const nilai = it => (it.photo ? it.photo.fit ? 2 : it.person ? 0 : 1 : 3);
+      for (const it of [...list].sort((a, b) => nilai(a) - nilai(b))) { const k = it.photo && it.photo.src; if (!k || seen.has(k)) continue; seen.add(k); faces.push(it); if (faces.length === 3) break; } // satu foto cukup sekali di sampul
       return `<article class="col">
-        <div class="cfaces">${faces.map(it => `<img src="${esc(it.photo.src)}" alt="" loading="lazy" decoding="async"${it.photo.pos != null || it.photo.y != null ? ` style="object-position:${+(it.photo.pos ?? 50)}% ${+(it.photo.y ?? 50)}%"` : ""}>`).join("") || `<span>${esc(c.title[0])}</span>`}</div>
+        <div class="cfaces n${faces.length}">${faces.map((it, k) => `<img ${sumber(it.photo, k ? "200px" : "(min-width:760px) 400px, 60vw")} alt="" loading="lazy" decoding="async"${bingkai(it.photo, 1.25)}>`).join("") || `<span>${esc(c.title[0])}</span>`}</div>
         <div class="cbody">
           <h3>${esc(c.title)}</h3>
           <p class="cdesc">${esc(c.desc || "")}</p>
@@ -2829,7 +2825,7 @@
       const size = c.n >= 20 ? 54 : c.n >= 5 ? 48 : 42;
       const icon = L.divIcon({
         className: "mk" + (multi ? " grp" : ""), iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2 + 2],
-        html: `<span class="mkf cat-${esc(it.field)}" style="--mk:${size}px">${ph ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : esc(initials(it.face))}</span>${c.n > 1 ? `<b>${c.n}</b>` : ""}`
+        html: c.n > 1 ? `<span class="mkf n" style="--mk:${size}px">${c.n}</span>` : `<span class="mkf cat-${esc(it.field)}" style="--mk:${size}px">${ph && it.person ? `<img src="${esc(ph.src)}" alt="" loading="lazy"${bingkai(ph, 1, size)}>` : IC(IKON_BIDANG[it.field] || "calendar-days")}</span>`
       });
       const m = L.marker(ll, { icon, title: multi ? `${c.n} kejadian di ${c.groups.length} tempat` : items.map(x => x.title).join(", "), keyboard: true, riseOnHover: true });
       if (multi && z < map.getMaxZoom() - 1) {
@@ -3136,7 +3132,7 @@
     drawHero(); drawGrid();
   }
   const openUnit = ui => window.TL_SHOW?.unit(ui);
-  window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast, nameBox, avatar, fmtWhen, yr, goPane, sfx, openUnit, openRima: id => openRima(id), reduceMotion, WZB };
+  window.TL = { jumpTo, evByTitle, items, esc, IC, state, gloss, store, toast, nameBox, avatar, fmtWhen, yr, goPane, sfx, bingkai, openUnit, openRima: id => openRima(id), reduceMotion, WZB };
   renderSaved(); renderMyPhotos();
   syncOrder();
   renderDaily();

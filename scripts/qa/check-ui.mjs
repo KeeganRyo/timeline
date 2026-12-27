@@ -184,21 +184,25 @@ function lowContrast() {
 }
 
 // satu sistem gaya: kartu utama, kartu baris, dan kotak isi punya sudut dan jarak isi yang sama di semua halaman,
-// label kapital satu ukuran, dan tidak ada segitiga bawaan browser di tombol buka-tutup.
+// tidak ada tulisan kapital semua, dan tidak ada segitiga bawaan browser di tombol buka-tutup.
 function styleSystem() {
   const out = [], seen = e => e.getClientRects().length && e.offsetWidth > 40, name = e => "." + String(e.className).trim().split(/\s+/)[0];
   const pad = getComputedStyle(document.documentElement).getPropertyValue("--pad").trim();
   const set = (sel, r, p) => { for (const e of document.querySelectorAll(sel)) { if (!seen(e)) continue; const c = getComputedStyle(e);
     if (c.borderTopLeftRadius !== r) out.push(`sudut ${name(e)} ${c.borderTopLeftRadius}, seharusnya ${r}`);
     if (p && c.paddingLeft !== p) out.push(`jarak isi ${name(e)} ${c.paddingLeft}, seharusnya ${p}`); } };
-  set(".swidget,.pt-head,.le-box,.gdaily,.gcard,.rintro,.rhead,.rsec,.rbox,.rwatch,.mzcard,.cform,.fx,.essay,.kqcard,.otd,.fam:not(.av),.lcard,.svside,.svempty", "22px", pad);
-  set(".hcard,.pstep,.qcard,.gstage,.mzrail,.nplotw,.qhero,.dl-card,.col .cfaces,.map", "22px");
-  set(".mzans,.lfee>div,.rpnb,.nlesson>p,.hubc,.cbars li,.lbars li", "18px", "18px");
-  set(".pt-st,.rq,.rpick,.fabout,.tsteps,.ntscroll,.tpc button", "18px");
-  set(".mzqa>div,.nmbox,.simple,.ctx,.rhy,.mzleg,.gdb,.rcard,.rlu,.rsrow li,.frlesson", "14px", "16px");
+  set(".swidget,.pt-head,.le-box,.gdaily,.gcard,.rintro,.rhead,.rsec,.rbox,.rwatch,.mzcard,.cform,.fx,.essay,.kqcard,.otd,.fam:not(.av),.lcard,.svside,.svempty", "20px", pad);
+  set(".hcard,.pstep,.qcard,.gstage,.mzrail,.nplotw,.qhero,.dl-card,.col .cfaces,.map", "20px");
+  set(".mzans,.lfee>div,.rpnb,.nlesson>p,.hubc,.cbars li,.lbars li", "16px", "18px");
+  set(".pt-st,.rq,.rpick,.fabout,.tsteps,.ntscroll,.tpc button", "16px");
+  set(".mzqa>div,.nmbox,.simple,.ctx,.rhy,.mzleg,.gdb,.rlu,.rsrow li,.frlesson", "12px", "16px");
   for (const e of document.querySelectorAll("summary")) if (seen(e) && getComputedStyle(e).display === "list-item" && getComputedStyle(e).listStyleType !== "none") out.push(`tombol buka-tutup memakai segitiga bawaan browser: "${e.textContent.trim().slice(0, 40)}"`);
-  for (const e of document.querySelectorAll(".band p,.band span,.band em,.band dt,.band h4,.band h5,.band label")) { if (!seen(e) || e.closest("svg,.map") || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) continue; const c = getComputedStyle(e);
-    if (c.textTransform === "uppercase" && (c.fontSize !== "11.5px" || !/^"?Inter/.test(c.fontFamily))) out.push(`label kapital ${name(e)} ${c.fontSize} ${c.fontFamily.split(",")[0]}, seharusnya Inter 11.5px`); }
+  // sudut hanya boleh dari satu skala (sampai 8, lalu 12, 16, 20, atau bulat penuh), tulisan tidak dikapitalkan, foto tidak diwarnai abu-abu
+  const boleh = v => v.endsWith("%") || parseFloat(v) <= 8 || [12, 16, 20].includes(parseFloat(v)) || parseFloat(v) >= 99;
+  for (const e of document.querySelectorAll(".band *,.dlg *,.lesson *")) { if (!e.getClientRects().length || e.closest("svg,.leaflet-control-container")) continue; const c = getComputedStyle(e);
+    const r = c.borderTopLeftRadius.split(" ")[0]; if (!boleh(r)) out.push(`sudut ${name(e)} ${r} di luar skala 8, 12, 16, 20`);
+    if (c.textTransform === "uppercase") out.push(`huruf kapital semua di ${name(e)}`);
+    if (e.tagName === "IMG" && c.filter.includes("grayscale")) out.push(`foto ${name(e.parentElement)} dibuat abu-abu`); }
   return [...new Set(out)];
 }
 const PANES = "beranda,ide,rencana,belajar,kamus,kuis,main,linimasa,rima,koleksi,peta,jelajah,investasi,mazhab,sistem,hitung,analisis,nabung,pinjam,pajak,buyout,kutipan,kutipan-hari-ini,guru,silsilah,rentang,simpan".split(",");
@@ -344,6 +348,17 @@ for (const m of MODES) {
       const left = await p.evaluate(id => { const orig = [...document.querySelectorAll(`#${id} [lang="id"]`)].map(e => e.innerText.trim()); const t = document.getElementById(id).innerText.split("\n").filter(x => !/, (Public domain|CC )|short for|Indonesian word|in Indonesian/i.test(x) && !orig.some(o => o.includes(x.trim()))); return t.filter(x => (x.match(/\b(yang|dengan|untuk|tidak|adalah|karena|menjadi|setelah|sebagai|dari|lahir|wafat|kejadian|tahun|bulan|juta|miliar|triliun|pilih|cari|soal|benar|kutipan|istilah)\b/gi) || []).length >= 1).slice(0, 3); }, pane);
       for (const x of left) add(`teks Indonesia di versi Inggris: "${x.trim().slice(0, 90)}"`, `halaman #${pane}`);
     }
+    // profil semua tokoh dan awal tiap cerita: label dan tanggalnya juga harus Inggris
+    await fresh("guru");
+    const sisa = await p.evaluate(async () => { const BLN = /\b(sekarang|Kini|berusia|tahun|Januari|Februari|Maret|Mei|Juni|Juli|Agustus|Oktober|Desember|Lahir|Wafat|Belum ada|(Tambah|Ganti) foto|Salin|Tutup|Lihat|Profil|Sebelumnya|Berikutnya)\b/, NAMA = /Mei (Fung|Kim)|Juni Setiawati/, out = [], jeda = ms => new Promise(r => setTimeout(r, ms)); let n = 0;
+      const baca = (sel, di) => { const e = document.querySelector(sel), t = e.innerText.split("\n").map(x => x.trim()).filter(Boolean); if (t.length > 3) n++; for (const x of t) if (BLN.test(x) && !NAMA.test(x)) out.push([x.slice(0, 80), di]); };
+      const id = [...new Set([...document.querySelectorAll("[data-profile]")].map(e => e.dataset.profile))];
+      for (const i of id) { document.querySelector(`[data-profile="${i}"]`).click(); await jeda(40); baca("#profile", "profil " + i); document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await jeda(10); }
+      location.hash = "koleksi"; await jeda(500); const c = document.querySelectorAll("#koleksi .col [data-story]");
+      for (const b of c) { b.click(); await jeda(40); for (let k = 0; k < 2; k++) { baca("#reel", "cerita " + b.dataset.story); document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); await jeda(60); } document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await jeda(20); }
+      return { n, harus: id.length + c.length * 2, out }; });
+    if (sisa.n < sisa.harus) add(`hanya ${sisa.n} dari ${sisa.harus} profil dan cerita yang terbaca`, "profil dan cerita (en)");
+    for (const [x, di] of sisa.out.slice(0, 5)) add(`teks Indonesia di versi Inggris: "${x}"`, di);
     for (const g of ["susun", "tahun", "rima", "siapa", "bank"]) {
       await fresh("main"); await p.evaluate(g => document.querySelector(`[data-game="${g}"]`).click(), g); await p.waitForTimeout(300); await check(`game ${g} (en), layar awal`);
       await p.evaluate(() => document.querySelector("[data-gplay]").click()); await p.waitForTimeout(300);
