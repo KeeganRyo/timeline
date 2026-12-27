@@ -247,7 +247,7 @@ if (L) {
       if (!t) { err("suara", `${l}/${k}: kalimatnya kosong`); continue; }
       if (t.split(/\s+/).length > 30 || split(t).length > 5) err("suara", `${l}/${k}: ${t.split(/\s+/).length} kata dalam ${split(t).length} kalimat, terlalu panjang untuk didengar`);
       if (have[l][k] !== t) err("suara", `${l}/${k}: ${have[l][k] ? "teksnya sudah berubah" : "belum direkam"}, jalankan scripts/suara/rekam.py`);
-      if (!files.delete(`${k}.mp3`)) err("suara", `${l}/${k}.mp3 tidak ada`); else { const n = statSync(join(dir, `${k}.mp3`)).size; const [kecil, besar] = l === "id" ? [4000, 260000] : [1500, 60000]; if (n < kecil || n > besar) err("suara", `${l}/${k}.mp3: ukurannya ${n} byte, tidak wajar`); }
+      if (!files.delete(`${k}.mp3`)) err("suara", `${l}/${k}.mp3 tidak ada`); else { const n = statSync(join(dir, `${k}.mp3`)).size; if (n < 4000 || n > 260000) err("suara", `${l}/${k}.mp3: ukurannya ${n} byte, tidak wajar`); }
     }
     for (const f of files) err("suara", `voice/${l}/${f} tidak dipakai`);
   }

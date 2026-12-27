@@ -49,11 +49,11 @@ Daftar tokoh dan kejadian yang belum punya foto, lengkap dengan nama file yang d
 
 ## Suara Wizlet
 
-Wizlet (`wizlet.js`) membacakan kartu cerita dan cara main game sampai habis; di soal ia cuma menyebut instruksinya. Mulutnya mengikuti suaranya, dan kalimat yang sedang dibaca menyala. Suaranya rekaman di `voice/id` dan `voice/en`, dibuat dengan AI (bahasa Indonesia VoxCPM2, bahasa Inggris masih Supertonic 3; dua-duanya gratis dan tanpa internet).
+Wizlet (`wizlet.js`) membacakan kartu cerita dan cara main game sampai habis; di soal ia cuma menyebut instruksinya. Mulutnya mengikuti suaranya, dan kalimat yang sedang dibaca menyala. Suaranya rekaman di `voice/id` dan `voice/en`, dibuat dengan AI (VoxCPM2, gratis dan tanpa internet).
 
 - Kartu pelajaran ada di `mudah.js`, dengan ekspresinya di bagian ketiga. Kalimat lain (ajakan, tanggapan, game) ada di `SAY` di `wizlet.js`.
 - `scripts/suara/naskah.json` berisi cara mengucapkan teks di layar, ditulis seperti orang ngobrol ("gak", "udah", "kayak", koma hanya di tempat orang berhenti, angka ditulis dengan huruf). Teks di layar tidak ikut berubah.
-- Suara barunya dibuat dengan VoxCPM2 (OpenBMB, lisensi Apache 2.0, gratis dan tanpa internet), rancangan sendiri dan bukan tiruan suara orang: `scripts/suara/acuan.flac`. `rekam.py` membaca tiap kartu beberapa kali (`mesin.py`), mendengarkannya balik (`nilai.py`), memilih yang paling jelas, menggambar ulang versi itu dengan detail lebih halus, lalu merapikan jeda, volume, dan bunyi S yang terlalu tajam (`olah.py`). Suaranya tidak pernah dipelankan secara digital dan tidak dikompres terlalu kecil, karena dua-duanya membuatnya terdengar seperti robot. Rekaman bahasa Inggris yang tayang masih suara lama sampai semuanya selesai direkam.
+- Suaranya dibuat dengan VoxCPM2 (OpenBMB, lisensi Apache 2.0, gratis dan tanpa internet), rancangan sendiri dan bukan tiruan suara orang: `scripts/suara/acuan.flac`. `rekam.py` membaca tiap kartu beberapa kali (`mesin.py`), mendengarkannya balik (`nilai.py`), memilih yang paling jelas, menggambar ulang versi itu dengan detail lebih halus, lalu merapikan jeda, volume, dan bunyi S yang terlalu tajam (`olah.py`). Suaranya tidak pernah dipelankan secara digital dan tidak dikompres terlalu kecil, karena dua-duanya membuatnya terdengar seperti robot.
 - Setelah mengubah kalimat, jalankan `scripts/suara/rekam.py` (cara memasangnya ada di bagian atas berkas itu). Yang direkam cuma yang berubah. Pemeriksa data gagal kalau ada kalimat yang belum direkam.
 
 ## Sinkron dari Notion
