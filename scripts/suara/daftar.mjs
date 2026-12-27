@@ -10,7 +10,7 @@ export let split;
 export const daftar = () => {
   const none = () => {}, ctx = { window: {}, addEventListener: none, document: { documentElement: { dataset: {} }, addEventListener: none, querySelectorAll: () => [] } };
   vm.createContext(ctx);
-  for (const f of ["wizlet.js", "mudah.js", "ideas.js"]) vm.runInContext(readFileSync(join(ROOT, f), "utf8"), ctx);
+  for (const f of ["wizlet.js", "mudah.js", "ideas.js", "barang.js"]) vm.runInContext(readFileSync(join(ROOT, f), "utf8"), ctx);
   const out = { id: {}, en: {} };
   for (const [k, [, id, en]] of Object.entries(ctx.window.VOICE.lines)) { out.id[k] = id; out.en[k] = en; }
   for (const [l, o] of Object.entries(ctx.window.MUDAH)) for (const [s, t] of Object.entries(o)) {
@@ -18,6 +18,10 @@ export const daftar = () => {
   }
   // tebakan di Home: sapaan dan pertanyaannya dibaca sampai habis
   ctx.window.TEBAK.forEach((t, i) => { out.id[`tb${i}`] = `${out.id.home1} ${t.q}`; out.en[`tb${i}`] = `${out.en.home1} ${t.en.q}`; });
+  // Price Stories: tebakan dan kedua kartunya dibaca sampai habis
+  for (const b of ctx.window.BARANG) for (const [k, t] of [["tebak", b.guess.q], ["bagi", b.split.say], ["kena", b.hit.say]]) {
+    const [id, en] = t.split("¦"); out.id[`b-${b.id}-${k}`] = id; out.en[`b-${b.id}-${k}`] = en;
+  }
   split = ctx.window.VOICE.split;
   return out;
 };

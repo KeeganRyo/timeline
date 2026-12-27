@@ -36,6 +36,8 @@
 "perfect1": "Semua benar! Luar biasa!",
 "out1": "Nggak apa-apa. Kita coba lagi, ya.",
 "home1": "Tebak dulu, yuk!",
+"tebak1": "Yuk, kita lihat!",
+"cerita1": "Selesai! Sekarang kamu tahu uangnya ke mana.",
 "ob0": "Halo, aku Wizlet! Gambaran besar ekonomi, tanpa pusing. Belum tahu apa-apa? Justru pas. Kita mulai dari nol.",
 "ob1": "Mau belajar berapa menit sehari?",
 "ob2": "Rencanamu siap! Ayo mulai.",
@@ -554,7 +556,25 @@
 "tb17": "Tebak dulu, yuk! Tabungan di bank dijamin LPS sampai berapa, per nasabah per bank?",
 "tb18": "Tebak dulu, yuk! Kata 'ekonomi' dari bahasa Yunani. Arti awalnya apa?",
 "tb19": "Tebak dulu, yuk! Dalam jangka panjang, negara jadi makmur terutama karena…",
-"tb20": "Tebak dulu, yuk! Rupiah melemah terhadap dolar. Siapa yang diuntungkan?"
+"tb20": "Tebak dulu, yuk! Rupiah melemah terhadap dolar. Siapa yang diuntungkan?",
+"b-kopi-tebak": "Kamu beli sebungkus kopi seharga 100 koin. Berapa koin yang sampai ke petaninya?",
+"b-kopi-bagi": "Uang kopimu dibagi ke banyak orang. Petani, penyangrai, toko, dan negara, semuanya dapat bagian.",
+"b-kopi-kena": "Cuaca buruk di Brasil bisa sampai ke cangkir kopimu. Jalannya panjang, jadi naiknya belakangan.",
+"b-cokelat-tebak": "Cokelatmu seharga 100 koin. Menurutmu, siapa yang dapat paling sedikit?",
+"b-cokelat-bagi": "Yang menanam dapat paling sedikit. Yang membuat dan menjual cokelatnya dapat paling banyak.",
+"b-cokelat-kena": "Kadang harganya tetap, tapi batangnya mengecil. Itu juga naik harga, cuma nggak kelihatan.",
+"b-beras-tebak": "Sekilo beras di toko harganya 100 koin. Waktu baru selesai digiling, harganya berapa?",
+"b-beras-bagi": "Petani menjual padi, lalu penggilingan mengupasnya jadi beras. Di sini, sebagian besar harganya sudah ada.",
+"b-beras-kena": "Semua orang makan nasi. Tapi yang uangnya sedikit paling terasa, karena kebanyakan uangnya untuk makan.",
+"b-bensin-tebak": "Seliter bensin harganya 100 koin. Berapa koin yang jadi pajak?",
+"b-bensin-bagi": "Sebagian besar untuk minyaknya dan yang mengantarnya sampai ke pompa. Sisanya pajak.",
+"b-bensin-kena": "Kamu nggak punya motor? Tetap kena. Sayur, beras, dan paketmu semuanya naik truk.",
+"b-hoodie-tebak": "Sebuah hoodie harganya 100 koin. Berapa koin untuk semua pekerja yang membuatnya?",
+"b-hoodie-bagi": "Semua pekerjanya berbagi 9 koin. Mereknya mendapat 19 koin sebagai untung.",
+"b-hoodie-kena": "Walaupun upah pekerjanya jadi dua kali lipat, harganya cuma naik dari 100 ke 109 koin.",
+"b-konser-tebak": "Tiket konser harganya 100 koin. Siapa yang dapat paling banyak?",
+"b-konser-bagi": "Artisnya dapat paling banyak. Tapi dari uang itu dia harus membayar kru, truk, dan penjaga.",
+"b-konser-kena": "Kursinya cuma segitu, yang mau nonton banyak banget. Makanya harganya bisa setinggi itu."
 },
 "en": {
 "ok1": "Great!",
@@ -593,6 +613,8 @@
 "perfect1": "All correct! Amazing!",
 "out1": "That's okay. Let's try again.",
 "home1": "Take a guess first!",
+"tebak1": "Let's take a look!",
+"cerita1": "All done! Now you know where the money goes.",
 "ob0": "Hi, I'm Wizlet! The big picture of economics, without the headache. Know nothing yet? Perfect. We start from zero.",
 "ob1": "How many minutes a day?",
 "ob2": "Your plan is ready! Let's start.",
@@ -1111,7 +1133,25 @@
 "tb17": "Take a guess first! Up to how much does Indonesia's deposit insurer (LPS) cover, per customer per bank?",
 "tb18": "Take a guess first! The word 'economy' comes from Greek. What did it first mean?",
 "tb19": "Take a guess first! In the long run, countries become prosperous mainly because…",
-"tb20": "Take a guess first! The rupiah weakens against the dollar. Who benefits?"
+"tb20": "Take a guess first! The rupiah weakens against the dollar. Who benefits?",
+"b-kopi-tebak": "You buy a bag of coffee for 100 coins. How many coins reach the farmer?",
+"b-kopi-bagi": "Your coffee money is shared. The farmer, the roaster, the shop, and the government each get a part.",
+"b-kopi-kena": "Bad weather in Brazil can reach your coffee cup. It's a long road, so the price goes up later.",
+"b-cokelat-tebak": "Your chocolate bar costs 100 coins. Who do you think gets the least?",
+"b-cokelat-bagi": "The people who grow it get the least. The people who make and sell the chocolate get the most.",
+"b-cokelat-kena": "Sometimes the price stays the same, but the bar gets smaller. That's a price rise too, just hidden.",
+"b-beras-tebak": "A kilo of rice costs 100 coins in the shop. How much did it cost right after milling?",
+"b-beras-bagi": "Farmers sell their grain, and a mill takes off the husks. By then, most of the price is already set.",
+"b-beras-kena": "Everyone eats rice. But people with little money feel it most, because most of it goes to food.",
+"b-bensin-tebak": "A liter of fuel costs 100 coins. How many of those coins are tax?",
+"b-bensin-bagi": "Most of it pays for the oil and for getting it to the pump. The rest is tax.",
+"b-bensin-kena": "No motorbike? You still feel it. Your vegetables, rice, and packages all ride on trucks.",
+"b-hoodie-tebak": "A hoodie costs 100 coins. How many coins go to all the workers who made it?",
+"b-hoodie-bagi": "All the workers share 9 coins. The brand keeps 19 coins as profit.",
+"b-hoodie-kena": "Even if the workers' pay doubled, the price would only go from 100 to 109 coins.",
+"b-konser-tebak": "A concert ticket costs 100 coins. Who gets the most?",
+"b-konser-bagi": "The artist gets the most. But that money also has to pay the crew, the trucks, and the guards.",
+"b-konser-kena": "There are only so many seats, and lots of people want one. That's why the price can go so high."
 },
 "baca": {
 "id": {
@@ -1151,6 +1191,8 @@
 "perfect1": "Semua benar! Luar biasa!",
 "out1": "Nggak apa-apa. Kita coba lagi, ya.",
 "home1": "Tebak dulu, yuk!",
+"tebak1": "Yuk, kita lihat!",
+"cerita1": "Selesai! Sekarang kamu tahu deh uangnya ke mana.",
 "ob0": "Halo, aku Wizlet! Di sini kamu belajar gambaran besar ekonomi, tanpa pusing. Belum tahu apa-apa? Justru pas banget. Kita mulai dari nol, ya.",
 "ob1": "Kamu mau belajar berapa menit sehari?",
 "ob2": "Rencana kamu udah siap! Ayo, kita mulai.",
@@ -1669,7 +1711,25 @@
 "tb17": "Tebak dulu, yuk! Tabungan di bank itu dijamin LPS sampai berapa ya untuk tiap nasabah di tiap bank?",
 "tb18": "Tebak dulu, yuk! Kata \"ekonomi\" itu dari bahasa Yunani. Arti awalnya apa ya?",
 "tb19": "Tebak dulu, yuk! Dalam jangka panjang, negara jadi makmur itu terutama karena apa ya?",
-"tb20": "Tebak dulu, yuk! Rupiah melemah terhadap dolar. Siapa ya yang diuntungkan?"
+"tb20": "Tebak dulu, yuk! Rupiah melemah terhadap dolar. Siapa ya yang diuntungkan?",
+"b-kopi-tebak": "Kamu beli sebungkus kopi, harganya seratus koin. Petaninya dapat berapa koin, ya?",
+"b-kopi-bagi": "Uang kopimu itu dibagi ke banyak orang. Ada petani, penyangrai, toko, sama negara, semuanya dapat bagian.",
+"b-kopi-kena": "Cuaca buruk di Brasil bisa sampai lho ke cangkir kopimu. Tapi jalannya panjang, jadi naiknya belakangan.",
+"b-cokelat-tebak": "Cokelatmu harganya seratus koin. Menurutmu, siapa yang dapat paling sedikit?",
+"b-cokelat-bagi": "Yang menanam justru dapat paling sedikit. Yang membuat dan menjual cokelatnya, dapat paling banyak.",
+"b-cokelat-kena": "Kadang harganya tetap, tapi batangnya mengecil. Nah, itu juga naik harga, cuma nggak kelihatan aja.",
+"b-beras-tebak": "Sekilo beras di toko, harganya seratus koin. Kalau baru selesai digiling, harganya berapa, ya?",
+"b-beras-bagi": "Petani menjual padinya, lalu penggilingan mengupasnya jadi beras. Nah, sampai di sini, sebagian besar harganya sudah ada.",
+"b-beras-kena": "Semua orang kan makan nasi. Tapi yang uangnya sedikit paling terasa, karena kebanyakan uangnya memang untuk makan.",
+"b-bensin-tebak": "Seliter bensin harganya seratus koin. Berapa koin ya, yang jadi pajak?",
+"b-bensin-bagi": "Sebagian besar untuk minyaknya, dan yang mengantarnya sampai ke pompa. Sisanya, pajak.",
+"b-bensin-kena": "Kamu nggak punya motor? Tetap kena, lho. Soalnya sayur, beras, dan paketmu semuanya naik truk.",
+"b-hoodie-tebak": "Sebuah hudi, harganya seratus koin. Kira-kira berapa koin untuk semua pekerjanya, ya?",
+"b-hoodie-bagi": "Semua pekerjanya berbagi sembilan koin. Kalau mereknya, dapat untung sembilan belas koin.",
+"b-hoodie-kena": "Walaupun upah pekerjanya jadi dua kali lipat, harganya cuma naik dari seratus, ke seratus sembilan koin.",
+"b-konser-tebak": "Tiket konser, harganya seratus koin. Menurutmu, siapa yang dapat paling banyak, ya?",
+"b-konser-bagi": "Artisnya memang dapat paling banyak. Tapi dari uang itu, dia harus membayar kru, truk, dan penjaga.",
+"b-konser-kena": "Kursinya cuma segitu, yang mau nonton banyak banget. Makanya, harganya bisa setinggi itu."
 },
 "en": {
 "ok1": "Great!",
@@ -1708,6 +1768,8 @@
 "perfect1": "All correct! Amazing!",
 "out1": "That's okay. Let's try again.",
 "home1": "Take a guess first!",
+"tebak1": "Let's take a look!",
+"cerita1": "All done! Now you know where the money goes.",
 "ob0": "Hi, I'm Wizlet! Here you'll get the big picture of economics, without the headache. Know nothing yet? Perfect. We'll start from zero.",
 "ob1": "How many minutes a day would you like to learn?",
 "ob2": "Your plan is ready! Let's start.",
@@ -2226,7 +2288,25 @@
 "tb17": "Take a guess first! How much does Indonesia's deposit insurer, LPS, cover, for each customer at each bank?",
 "tb18": "Take a guess first! The word \"economy\" comes from Greek. So what did it first mean?",
 "tb19": "Take a guess first! In the long run, what mainly makes countries prosperous?",
-"tb20": "Take a guess first! The rupiah weakens against the dollar. So who benefits?"
+"tb20": "Take a guess first! The rupiah weakens against the dollar. So who benefits?",
+"b-kopi-tebak": "You buy a bag of coffee for 100 coins. How many coins reach the farmer?",
+"b-kopi-bagi": "Your coffee money is shared. The farmer, the roaster, the shop, and the government each get a part.",
+"b-kopi-kena": "Bad weather in Brazil can reach your coffee cup. It's a long road, so the price goes up later.",
+"b-cokelat-tebak": "Your chocolate bar costs 100 coins. Who do you think gets the least?",
+"b-cokelat-bagi": "The people who grow it get the least. The people who make and sell the chocolate get the most.",
+"b-cokelat-kena": "Sometimes the price stays the same, but the bar gets smaller. That's a price rise too, just hidden.",
+"b-beras-tebak": "A kilo of rice costs 100 coins in the shop. How much did it cost right after milling?",
+"b-beras-bagi": "Farmers sell their grain, and a mill takes off the husks. By then, most of the price is already set.",
+"b-beras-kena": "Everyone eats rice. But people with little money feel it most, because most of it goes to food.",
+"b-bensin-tebak": "A liter of fuel costs 100 coins. How many of those coins are tax?",
+"b-bensin-bagi": "Most of it pays for the oil and for getting it to the pump. The rest is tax.",
+"b-bensin-kena": "No motorbike? You still feel it. Your vegetables, rice, and packages all ride on trucks.",
+"b-hoodie-tebak": "A hoodie costs 100 coins. How many coins go to all the workers who made it?",
+"b-hoodie-bagi": "All the workers share 9 coins. The brand keeps 19 coins as profit.",
+"b-hoodie-kena": "Even if the workers' pay doubled, the price would only go from 100 to 109 coins.",
+"b-konser-tebak": "A concert ticket costs 100 coins. Who gets the most?",
+"b-konser-bagi": "The artist gets the most. But that money also has to pay the crew, the trucks, and the guards.",
+"b-konser-kena": "There are only so many seats, and lots of people want one. That's why the price can go so high."
 }
 },
 "nilai": {
@@ -2446,6 +2526,18 @@
 0.957,
 1,
 "te bak dulu yu."
+],
+"tebak1": [
+5.28,
+0.957,
+1,
+"yu kita lihat."
+],
+"cerita1": [
+4.87,
+0.974,
+0.97,
+"selesai sekarang kamu tau deh uangnya kemanah."
 ],
 "ob0": [
 4.42,
@@ -5560,6 +5652,114 @@
 0.975,
 1,
 "tebak dulu yo rupiah melemah terhadap dolar siapa ya yang diuntungkan."
+],
+"b-kopi-tebak": [
+5.13,
+0.992,
+0.99,
+"kakmu beli sebungkus kopi harganya seratus koin petaninya dapat berapa koin ya."
+],
+"b-kopi-bagi": [
+5.39,
+1.0,
+1.0,
+"wangkopimu itu dibagi ke banyak orang ada petani penyangrai toko sama negara semuanya dapat bagian."
+],
+"b-kopi-kena": [
+4.79,
+0.971,
+0.97,
+"kuaca buruk diberhasil bisa sampai lo kecangkir kopimu tapi jalannya panjang jadi naiknya belakangan."
+],
+"b-cokelat-tebak": [
+4.66,
+0.984,
+0.95,
+"kokelatmu harganya seratus koin menurutmu siapa yang dapat paling sedikit."
+],
+"b-cokelat-bagi": [
+5.35,
+1.0,
+1.0,
+"yang menanam justru dapat paling sedikit yang membuat dan menjual cokelatnya dapat paling banyak."
+],
+"b-cokelat-kena": [
+4.99,
+0.987,
+0.99,
+"kadang harganya tetap tapi batangnya mengecil nah itu juga naik harga cuman nggak kelihatan ajah."
+],
+"b-beras-tebak": [
+4.71,
+0.993,
+0.99,
+"sekilo beras ditokok harganya seratus koin kalau baru selesai digiling harganya berapa ya."
+],
+"b-beras-bagi": [
+5.37,
+0.98,
+0.96,
+"batani menjual padinya lalu penggilingan mengupasnya jadi beras nah sampai di sini sebagian besar harganya sudah ada."
+],
+"b-beras-kena": [
+5.05,
+1.0,
+1.0,
+"semua orang kan makan nasi tapi yang uangnya sedikit paling terasa karena kebanyakan uangnya memang untuk makan."
+],
+"b-bensin-tebak": [
+5.69,
+0.991,
+0.96,
+"seliter bensinharganya seratus koin berapa koin yah yang jadi pajak."
+],
+"b-bensin-bagi": [
+5.25,
+1.0,
+0.99,
+"sebagian besar untuk minyaknya dan yang mengantarnya sampai ke pompa sisanya pajak."
+],
+"b-bensin-kena": [
+4.8,
+0.972,
+0.92,
+"kamu ggak punya motor tetap kenak lo soalnya sayur beras dan paket mu semuanya nike truk."
+],
+"b-hoodie-tebak": [
+5.46,
+1.0,
+1.0,
+"sebuah hudi harganya seratus koin kira-kira berapa koin untuk semua pekerjanya ya."
+],
+"b-hoodie-bagi": [
+5.45,
+1.0,
+1.0,
+"semua pekerjanya berbagi sembilan koin kalau mereknya dapat untung sembilan belas koin."
+],
+"b-hoodie-kena": [
+4.54,
+1.0,
+1.0,
+"walaupun upah pekerjanya jadi dua kali lipat harganya cuma naik dari seratus ke seratus sembilan koin."
+],
+"b-konser-tebak": [
+5.64,
+0.993,
+0.98,
+"taiket konser harganya seratus koin menurut mu siapa yang dapat paling banyak ya."
+],
+"b-konser-bagi": [
+5.23,
+0.994,
+0.98,
+"artisnya memang dapat paling banyak tapi dari uang itu dia harus membayar krue truk dan penjaga."
+],
+"b-konser-kena": [
+5.06,
+0.966,
+0.93,
+"kursinya cuma segitu yang genonton banyak banget makanya harganya bisa setinggi itu."
 ]
 },
 "en": {
@@ -5778,6 +5978,18 @@
 1.0,
 1.0,
 "Take a guess first."
+],
+"tebak1": [
+5.49,
+1.0,
+1.0,
+"Let's take a look."
+],
+"cerita1": [
+5.5,
+1.0,
+1,
+"All done. Now you know where the money goes."
 ],
 "ob0": [
 5.78,
@@ -8892,6 +9104,114 @@
 0.967,
 0.94,
 "Take a guess first! The rupaya weakens against the dollar. So who benefits?"
+],
+"b-kopi-tebak": [
+5.32,
+1.0,
+0.96,
+"You buy a bag of coffee for one hundred coins. How many coins reach the farmer?"
+],
+"b-kopi-bagi": [
+5.35,
+1.0,
+1.0,
+"Your coffee money is shared. The farmer, the roaster, the shop, and the government each get a part."
+],
+"b-kopi-kena": [
+5.5,
+1.0,
+1.0,
+"Bad weather in Brazil can reach your coffee cup. It's a long road, so the price goes up later."
+],
+"b-cokelat-tebak": [
+5.49,
+1.0,
+1.0,
+"Your chocolate bar costs one hundred coins. Who do you think gets the least?"
+],
+"b-cokelat-bagi": [
+5.45,
+1.0,
+1.0,
+"The people who grow it get the least. The people who make and sell the chocolate get the most."
+],
+"b-cokelat-kena": [
+5.4,
+1.0,
+1.0,
+"Sometimes the price stays the same, but the bar gets smaller. That's a price rise, too, just hidden."
+],
+"b-beras-tebak": [
+5.51,
+1.0,
+1.0,
+"A kilo of rice costs one hundred coins in the shop. How much did it cost right after milling?"
+],
+"b-beras-bagi": [
+5.4,
+1.0,
+1.0,
+"Farmers sell their grain, and a mill takes off the husks. By then, most of the price is already set."
+],
+"b-beras-kena": [
+5.35,
+1.0,
+1,
+"Everyone eats rice. But people with little money feel it most because most of it goes to food."
+],
+"b-bensin-tebak": [
+5.93,
+1.0,
+1.0,
+"A liter of fuel costs one hundred coins. How many of those coins are tax?"
+],
+"b-bensin-bagi": [
+5.5,
+1.0,
+1.0,
+"Most of it pays for the oil and for getting it to the pump. The rest is tax."
+],
+"b-bensin-kena": [
+5.76,
+1.0,
+1,
+"No motorbike? You still feel it. Your vegetables, rice, and packages all ride on trucks."
+],
+"b-hoodie-tebak": [
+6.09,
+1.0,
+1.0,
+"A hoodie costs one hundred coins. How many coins go to all the workers who made it?"
+],
+"b-hoodie-bagi": [
+5.5,
+1.0,
+1.0,
+"All the workers share nine coins. The brand keeps nineteen coins as profit."
+],
+"b-hoodie-kena": [
+5.38,
+1.0,
+1.0,
+"Even if the workers pay doubled, the price would only go from one hundred to one hundred nine coins."
+],
+"b-konser-tebak": [
+5.51,
+1.0,
+1.0,
+"A concert ticket costs one hundred coins. Who gets the most?"
+],
+"b-konser-bagi": [
+5.45,
+1.0,
+1.0,
+"The artist gets the most. But that money also has to pay the crew, the trucks, and the guards."
+],
+"b-konser-kena": [
+5.45,
+1.0,
+1.0,
+"There are only so many seats, and lots of people want one. That's why the price can go so high."
 ]
 }
 }

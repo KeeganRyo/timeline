@@ -205,7 +205,7 @@ function styleSystem() {
     if (e.tagName === "IMG" && c.filter.includes("grayscale")) out.push(`foto ${name(e.parentElement)} dibuat abu-abu`); }
   return [...new Set(out)];
 }
-const PANES = "beranda,ide,rencana,belajar,kamus,kuis,main,linimasa,rima,koleksi,peta,jelajah,investasi,mazhab,sistem,hitung,analisis,nabung,pinjam,pajak,buyout,kutipan,kutipan-hari-ini,guru,silsilah,rentang,simpan".split(",");
+const PANES = "beranda,ide,rencana,belajar,kamus,kuis,main,linimasa,rima,koleksi,peta,jelajah,investasi,mazhab,sistem,hitung,analisis,nabung,pinjam,pajak,buyout,barang,kutipan,kutipan-hari-ini,guru,silsilah,rentang,simpan".split(",");
 // mode ketiga: versi Inggris (hanya Beranda, Learn, dan beberapa pelajaran inti), sekaligus memastikan tidak ada teks Indonesia yang tersisa di pelajaran
 const MODES = [{ w: 360, h: 780, theme: "dark" }, { w: 1280, h: 860, theme: "light" }, { w: 390, h: 844, theme: "light", lang: "en" }].filter(m => !process.env.QA_WIDTH || m.w === +process.env.QA_WIDTH);
 const problems = new Map(); // pesan -> tempat pertama
@@ -306,6 +306,8 @@ async function voice(lang) {
       const a = await open(), { p } = a; await a.go("beranda"); await quiet(a, "Home baru dibuka"); if (a.clips.length) fail(`Home memuat rekaman sebelum diketuk: ${a.clips.join()}`);
       await p.click(".hgreet [data-wz]"); await a.says("sapaan Home", /^tb0$/); await a.mouth("sapaan Home", ".hgreet"); await p.click(".hopt"); await a.says("tebakan di Home", /^(ok\d|bad1)$/);
       await a.go("kuis"); await quiet(a, "Quiz baru dibuka"); await p.click("#qcard [data-wz]"); await a.says("soal Quiz", /^pick\d$/); await p.click(".qopt"); await a.says("hasil Quiz", /^(ok|bad)\d$/); await p.click("#qnext"); await a.says("soal Quiz berikutnya", /^pick\d$/);
+      await a.go("barang"); await quiet(a, "Price Stories baru dibuka"); await p.click("[data-brg=kopi]"); await a.says("tebakan cerita harga", /^b-kopi-tebak$/); await a.mouth("tebakan cerita harga", ".le-in"); await p.click('[data-opt="0"]'); await p.click(".le-go"); await a.says("hasil tebakan cerita harga", /^(ok\d|tebak1)$/);
+      await p.click(".le-go"); await a.says("pembagian harga", /^b-kopi-bagi$/); await p.click(".le-go"); await a.says("siapa yang kena", /^b-kopi-kena$/); await p.click(".le-go"); await a.says("soal cerita harga", /^tf\d$/);
       await a.go("harian"); await quiet(a, "Today's Read baru dibuka"); await p.click(".dl-meta [data-wz]"); await a.says("Today's Read", /^daily1$/); await a.close();
     },
     async () => { // sambutan: bahasa yang sama langsung disapa, lalu satu kalimat per langkah
@@ -522,6 +524,24 @@ for (const m of MODES) {
       if (im[0] !== 1080 || im[1] < 1000 || !im[2]) add(`gambar tidak utuh: ${im}`, "Jelasin ke temen");
       await p.keyboard.press("Escape"); if (await p.$(".shdlg")) add("Escape tidak menutup dialog", "Jelasin ke temen");
     }
+  }
+
+  // Price Stories: keenam cerita, semua langkah, tebakan salah tidak dihukum, soal salah diulang, dan jalur belajar tidak tersentuh
+  await fresh("barang");
+  for (const id of await p.$$eval("[data-brg]", e => e.map(x => x.dataset.brg))) {
+    const at = `cerita harga ${id}`, before = await p.evaluate(() => JSON.stringify([__learn.L.done, __learn.L.at, __learn.L.last, __learn.L.miss, __learn.L.srs]));
+    await p.click(`[data-brg="${id}"]`); await p.waitForTimeout(250); await check(`${at}: tebak`);
+    const pickIt = ok => p.evaluate(ok => { const S = __learn.S, s = S.queue[S.i]; document.querySelector(`[data-opt="${s.opts.findIndex(o => o.ok === ok)}"]`).click(); }, ok), go = async () => { await p.click(".le-go"); await p.waitForTimeout(120); };
+    await pickIt(false); await go(); if (await p.$(".le-opt.wrong,.le-foot.bad")) add("tebakan pembuka dihukum", at); await check(`${at}: hasil tebakan`);
+    await go(); await p.waitForTimeout(1300); await check(`${at}: 100 koin`); if (await p.$$eval(".le-koin i", e => e.length) !== 100) add("koinnya bukan 100", at);
+    if (!await p.evaluate(() => { const n = [...document.querySelectorAll(".le-koin i")]; return n.length && n.every(i => Math.abs(i.offsetWidth - i.offsetHeight) < 1.5 && getComputedStyle(i).backgroundColor !== "rgba(0, 0, 0, 0)"); })) add("ada koin yang gepeng atau tidak berwarna", at);
+    await go(); await p.waitForTimeout(700); await check(`${at}: siapa yang kena`); await go(); await check(`${at}: soal`);
+    await pickIt(false); await go(); if (!await p.$(".le-foot.bad")) add("jawaban salah tidak ditanggapi", at); if (await p.$(".le-qsc")) add("ilustrasi pelajaran lain muncul di soal", at); await check(`${at}: jawaban salah`);
+    await go(); await pickIt(true); await go(); await check(`${at}: jawaban benar`); await go(); await p.waitForTimeout(500); await check(`${at}: selesai`);
+    if (!await p.$(".le-src a")) add("tidak ada sumber di akhir cerita", at);
+    if (await p.evaluate(() => JSON.stringify([__learn.L.done, __learn.L.at, __learn.L.last, __learn.L.miss, __learn.L.srs])) !== before) add("cerita harga mengubah jalur belajar", at);
+    await p.click('.le-foot [data-le="close"]'); await p.waitForTimeout(150);
+    if (!await p.$(`[data-brg="${id}"] .brg-ok`)) add("cerita yang selesai tidak ditandai", at);
   }
 
   // semua game: layar awal dan beberapa langkah

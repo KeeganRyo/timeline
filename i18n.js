@@ -57,7 +57,7 @@
     "Matikan suara": "Turn sound off", "Nyalakan suara": "Turn sound on", "Dengarkan Wizlet": "Hear Wizlet", "Dengarkan Wizlet lagi": "Hear Wizlet again", "Suara aktif": "Sound on", "Suara mati": "Sound off",
 
     "Ganti ke mode gelap": "Switch to dark mode", "Ganti ke mode terang": "Switch to light mode", "Mode gelap": "Dark mode", "Mode terang": "Light mode",
-    "Berita terbaru, dibedah pelan.": "The latest news, unpacked slowly.", "Peta investasi, mazhab, dan sistem ekonomi.": "A map of investments, schools of thought and economic systems.",
+    "Cerita ekonomi yang dekat sama kamu.": "Economic stories close to home.", "Peta investasi, mazhab, dan sistem ekonomi.": "A map of investments, schools of thought and economic systems.",
     "Coba angkanya sendiri.": "Try the numbers yourself.", "Orang-orang di balik kejadian.": "The people behind the events.",
     // beranda
     "Wizlet, penyihir kecil Wizi": "Wizlet, Wizi's little wizard", "Halo, aku Wizlet!": "Hi, I'm Wizlet!",
@@ -296,6 +296,7 @@
     "Grafik inflasi, BI rate, IHSG, PDB, kemiskinan, dan lainnya.": "Charts of Indonesian inflation, the BI rate, the stock index, GDP, poverty and more.",
     "Simulasi menabung rutin dan bunga berbunga.": "Simulate regular saving and compound interest.",
     "Hitung cicilan dan total bunga sebelum meminjam.": "Work out installments and total interest before you borrow.",
+    "Uangmu jatuh ke siapa saja, dari kopi sampai tiket konser.": "Who gets your money, from coffee to concert tickets.",
     "Berita ekonomi terbaru, dibaca dua menit.": "The latest economic news, in a two-minute read.",
     "Hitung PPh 21 dari gajimu.": "Work out Indonesian income tax (PPh 21) on a salary.",
     "Simulasi membeli perusahaan dengan uang pinjaman.": "Simulate buying a company with borrowed money.",

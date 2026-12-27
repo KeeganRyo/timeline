@@ -3666,3 +3666,35 @@ button.wzb{cursor:pointer}
 .dl-meta .wzb .wzs{display:grid}
 /* pilihan pertanyaan yang panjang (Economic Systems, Schools of Thought): turun baris di layar sempit, bukan menempel ke tepi */
 .chip[data-mzq]{max-width:100%;height:auto;padding-block:7px;white-space:normal;text-align:left;line-height:1.35}
+
+/* ==== Price Stories (barang.js): 100 koin, diwarnai per penerima. Warna peran tetap sama di semua cerita dan tetap kebeda untuk yang buta warna ==== */
+.pr-buat{--pr:#7c5cf0}.pr-kirim{--pr:#7dd3fc}.pr-bahan,.pr-untung{--pr:#facc15}.pr-olah{--pr:#ea8a1f}.pr-jual{--pr:#f472b6}.pr-pajak{--pr:#0f766e}
+:root[data-theme=dark] .pr-pajak{--pr:#1d9a8c}
+.le-split{padding:16px;border-radius:16px;border:1px solid var(--line)}
+.le-koin{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.le-koin i{aspect-ratio:1;border-radius:50%;background:var(--pr);animation:le-koin .3s cubic-bezier(.3,.7,.4,1.4) both;animation-delay:calc(var(--i)*8ms + 150ms)}
+@keyframes le-koin{from{opacity:0;transform:translateY(-8px) scale(.6)}}
+.le-split ul{list-style:none;margin:14px 0 0;padding:0}
+.le-split li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.le-split li:first-child{border-top:0}
+.le-split .le-lic{width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--pr) 24%,var(--card));color:color-mix(in srgb,var(--pr) 58%,var(--ink))}
+.le-split .le-lic .ic{width:18px;height:18px}
+.le-split li>div{flex:1;min-width:0}
+.le-split b{display:block;font-size:15.5px;font-weight:650;line-height:1.3;letter-spacing:-.01em}
+.le-split div>span{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.le-split strong{flex:none;min-width:44px;text-align:right;font-size:22px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.le-split small{display:block;margin-top:4px;font-size:12px;font-weight:500;line-height:1;letter-spacing:0;color:var(--muted)}
+.le-note{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--muted)}
+.le-card .le-split{margin-top:0}
+.le-end .le-recap>p:last-child{margin:0;font-size:16px;line-height:1.5}
+.le-evs,.le-end .le-recap{max-width:520px}
+.le-end>p.le-src{display:flex;gap:8px;max-width:520px;margin:22px auto 0;font-size:12.5px;line-height:1.5;text-align:left}
+.le-src .ic{flex:none;width:15px;height:15px;margin-top:2px}
+.le-src a{color:var(--ink)}
+.brg .hubc{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
+.brg-ok{flex:none;align-self:center;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--okbg);color:var(--ok)}
+.brg-ok .ic{width:14px;height:14px}
+@media (prefers-reduced-motion:reduce){.le-koin i{animation:none}}
+/* tombol di kaki pelajaran: tinggi dan ukuran hurufnya sama, apa pun jenisnya */
+:root[data-theme] .le-fin .pill{height:48px;padding:0 22px;font-size:15px;justify-content:center}
+@media (max-width:600px){.le-fin:has(.outline){flex-direction:column-reverse;gap:12px}}

@@ -267,6 +267,27 @@ if (L) {
   for (const l of ctx.window.LEARN.units.flatMap(u => u.lessons)) for (const s of l.steps) if (s.t !== "card" && !keys.includes(`${s.t}1`)) err("suara", `${l.id}: soal jenis "${s.t}" belum punya ajakan dari Wizlet`);
 }
 
+// ---- Price Stories (barang.js): koinnya 100 dan cocok dengan angka sumbernya, dua bahasa lengkap, kalimatnya pendek, dan ada sumbernya
+{
+  const c = { window: {} }; vm.createContext(c); vm.runInContext(read("barang.js"), c);
+  const ids = new Set(), ROLE = ["buat", "kirim", "bahan", "olah", "jual", "pajak", "untung"];
+  for (const b of c.window.BARANG) {
+    const at = b.id, two = (t, max, n = 2) => { const x = String(t).split("¦"); if (x.length !== n || x.some(y => !y.trim())) return err("barang", `${at}: "${String(t).slice(0, 40)}" harus dua bahasa`); for (const y of x.slice(0, 2)) if (y.length > max) err("barang", `${at}: lebih dari ${max} huruf: "${y.slice(0, 50)}"`); };
+    if (ids.has(at)) err("barang", `${at}: ganda`); ids.add(at);
+    two(b.title, 24); two(b.hook, 56); two(b.core, 100); two(b.split.note, 130); two(b.hit.title, 34);
+    for (const t of [b.guess.q, b.split.say, b.hit.say]) { two(t, 110, 3); if (!/¦(hi|hmm|wow|yay|wink|oops)$/.test(t)) err("barang", `${at}: ekspresi Wizlet tidak dikenal`); }
+    for (const q of [b.guess, b.check]) { two(q.q, 130, q === b.guess ? 3 : 2); two(q.why, 150); if (q.t !== "tf") { if (q.opts.length !== 3) err("barang", `${at}: pilihan harus tiga`); q.opts.forEach(o => two(o, 48)); } else if (typeof q.a !== "boolean") err("barang", `${at}: jawaban benar/salah belum diisi`); }
+    const rows = b.split.rows, coins = rows.reduce((n, r) => n + r[4], 0), raw = rows.reduce((n, r) => n + r[5], 0);
+    if (coins !== 100) err("barang", `${at}: koinnya ${coins}, harus 100`);
+    if (Math.abs(raw - b.split.raw) > b.split.raw * .002) err("barang", `${at}: bagian di sumber berjumlah ${raw}, harganya ${b.split.raw}`);
+    if (new Set(rows.map(r => r[0])).size !== rows.length) err("barang", `${at}: dua bagian memakai warna yang sama`);
+    for (const [role, ic, n, t, co, r] of rows) { if (!ROLE.includes(role)) err("barang", `${at}: peran "${role}" tidak dikenal`); icOk(ic, `barang ${at}`); two(n, 28); two(t, 100); if (Math.abs(co - r / b.split.raw * 100) > .6) err("barang", `${at}: "${n}" ${co} koin, di sumber ${(r / b.split.raw * 100).toFixed(1)}`); }
+    for (const [ic, t, tone] of b.hit.s) { icOk(ic, `barang ${at}`); two(t, 130); if (tone && !["good", "bad", "key"].includes(tone)) err("barang", `${at}: nada "${tone}" tidak dikenal`); }
+    for (const e of b.ev) if (!events.has(e)) err("barang", `${at}: kejadian tidak ada: ${e}`);
+    if (!b.src.length || b.src.some(([n, u]) => !n || !/^https:\/\//.test(u))) err("barang", `${at}: sumber belum lengkap`);
+  }
+}
+
 // ---- foto
 for (const [k, v] of Object.entries(W.IMAGES || {})) {
   if (!v.src || !existsSync(join(ROOT, v.src))) err("images", `${k}: file ${v.src} hilang`);

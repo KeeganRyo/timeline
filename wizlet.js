@@ -29,6 +29,7 @@
     end1: ["yay", "Pelajaran selesai! Keren!", "Lesson complete! Awesome!"], end2: ["yay", "Satu langkah lagi. Hebat!", "One step further. Well done!"],
     perfect1: ["party", "Semua benar! Luar biasa!", "All correct! Amazing!"], out1: ["sad", "Nggak apa-apa. Kita coba lagi, ya.", "That's okay. Let's try again."],
     home1: ["wink", "Tebak dulu, yuk!", "Take a guess first!"],
+    tebak1: ["wink", "Yuk, kita lihat!", "Let's take a look!"], cerita1: ["yay", "Selesai! Sekarang kamu tahu uangnya ke mana.", "All done! Now you know where the money goes."],
     ob0: ["hi", "Halo, aku Wizlet! Gambaran besar ekonomi, tanpa pusing. Belum tahu apa-apa? Justru pas. Kita mulai dari nol.", "Hi, I'm Wizlet! The big picture of economics, without the headache. Know nothing yet? Perfect. We start from zero."],
     ob1: ["hmm", "Mau belajar berapa menit sehari?", "How many minutes a day?"], ob2: ["yay", "Rencanamu siap! Ayo mulai.", "Your plan is ready! Let's start."],
     "g-susun": ["hi", "Susun kejadian sejarah dari yang paling lama ke yang paling baru. Kamu melihat judulnya saja, tanpa tahun.", "Put events from history in order, oldest to newest. You only see the title, not the year."],
