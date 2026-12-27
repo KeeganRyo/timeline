@@ -1112,5 +1112,3900 @@
 "tb18": "Take a guess first! The word 'economy' comes from Greek. What did it first mean?",
 "tb19": "Take a guess first! In the long run, countries become prosperous mainly because…",
 "tb20": "Take a guess first! The rupiah weakens against the dollar. Who benefits?"
+},
+"baca": {
+"id": {
+"ok1": "Bagus!",
+"ok2": "Tepat!",
+"ok3": "Mantap!",
+"ok4": "Easy Wizi!",
+"ok5": "Wiz-tastic!",
+"ok6": "Spell sukses!",
+"ok7": "Wah, kamu cepat belajar!",
+"ok8": "Betul banget!",
+"bad1": "Hampir! Nggak apa-apa, kok.",
+"bad2": "Belum tepat, nih. Yuk, kita lihat jawabannya.",
+"bad3": "Ups! Nah, ini yang benar.",
+"again1": "Tenang aja, nanti kita ulang lagi, ya.",
+"pick1": "Pilih yang tepat, ya.",
+"pick2": "Menurut kamu yang mana ya?",
+"pick3": "Hmm, coba tebak!",
+"pick4": "Ayo, kamu pasti bisa!",
+"tf1": "Ini benar atau salah ya?",
+"tf2": "Hmm, ini benar gak ya?",
+"match1": "Cari pasangannya, yuk!",
+"match2": "Mana ya yang cocok?",
+"build1": "Susun kalimatnya, ya.",
+"build2": "Kata apa ya yang berikutnya?",
+"blank1": "Lengkapi kalimatnya, ya.",
+"blank2": "Kata apa ya yang hilang?",
+"order1": "Urutkan, yuk!",
+"order2": "Mana ya yang lebih dulu?",
+"when1": "Kapan ya ini terjadi?",
+"start1": "Yuk, mulai!",
+"start2": "Udah siap belajar? Ayo!",
+"start3": "Halo lagi! Lanjut belajar, yuk.",
+"sim1": "Coba geser, terus lihat apa yang terjadi!",
+"end1": "Pelajaran selesai! Keren!",
+"end2": "Satu langkah lagi. Hebat!",
+"perfect1": "Semua benar! Luar biasa!",
+"out1": "Nggak apa-apa. Kita coba lagi, ya.",
+"home1": "Tebak dulu, yuk!",
+"ob0": "Halo, aku Wizlet! Di sini kamu belajar gambaran besar ekonomi, tanpa pusing. Belum tahu apa-apa? Justru pas banget. Kita mulai dari nol, ya.",
+"ob1": "Kamu mau belajar berapa menit sehari?",
+"ob2": "Rencana kamu udah siap! Ayo, kita mulai.",
+"g-susun": "Susun kejadian sejarah dari yang paling lama sampai yang paling baru. Kamu cuma melihat judulnya aja tanpa tahunnya.",
+"g-tahun": "Ada lima kejadian dan lima tebakan tahun. Makin dekat tebakan kamu, makin besar poinnya.",
+"g-rima": "Sejarah itu gak berulang persis, tapi polanya mirip-mirip, atau \"berima\". Baca dulu situasi rekaannya lalu tebak, pola lama mana yang sedang terulang.",
+"g-siapa": "Ada delapan kutipan asli dari investor, pengusaha, dan pemikir. Coba tebak, siapa yang mengatakannya.",
+"g-bank": "Kamu jadi ketua bank sentral selama dua belas kuartal. Jaga inflasinya dekat dengan target dua koma lima persen, tapi jangan sampai ekonominya mati.",
+"p-susun": "Yang ini ditaruh di mana ya?",
+"p-tahun": "Ini tahun berapa ya?",
+"p-rima": "Ini mirip pola yang mana ya?",
+"p-siapa": "Siapa ya yang bilang ini?",
+"p-bank": "Mau dinaikkan, ditahan, atau diturunkan?",
+"r-bank": "Oke, kita lihat efeknya, ya.",
+"gend1": "Selesai! Mau main lagi gak?",
+"gend2": "Rekor baru! Keren!",
+"daily1": "Ini berita hari ini. Bacanya pelan-pelan aja, ya.",
+"daily2": "Kamu udah selesai baca. Mantap!",
+"u0l1-0": "Kamu mau lima mainan, tapi uang kamu cuma cukup untuk satu. Semua orang punya masalah yang sama, lho, termasuk negara.",
+"u0l1-2": "Kalau uang kamu cuma cukup untuk satu, berarti kamu harus memilih. Nah, ilmu ekonomi itu belajar soal memilih kayak gitu.",
+"u0l2-0": "Kamu memilih main, jadi kamu gak ikut jaga toko dan gak dapat upah. Nah, upah yang kamu lepas itu juga termasuk harga dari bermain.",
+"u0l2-2": "Kartu yang cuma ada satu di dunia, pasti mahal. Kalau kartu yang semua orang punya, ya murah.",
+"u0l2-4": "Dulu Belanda memilih pulau kecil yang penuh pala dan melepas Manhattan. Soalnya waktu itu pala lebih berharga.",
+"u0l3-0": "Ibu mengatur uang belanja biar cukup untuk sebulan. Nah, itulah arti pertama dari kata \"ekonomi\", yaitu mengurus rumah.",
+"u0l3-2": "Kalau uang di rumah perlu diatur, uang negara juga perlu. Lama-lama kata \"ekonomi\" dipakai juga untuk mengurus negara.",
+"u1l1-0": "Kamu mau menukar stiker dengan kelereng, tapi teman kamu gak mau stiker. Nah, tukar-menukar barang kayak gini namanya itu \"barter\".",
+"u1l1-2": "Dulu orang membayar pakai logam dan logamnya harus ditimbang dulu. Lalu raja ngasih cap di logamnya, jadi gak perlu ditimbang lagi.",
+"u1l2-0": "Koin sekarung itu berat, kan. Jadi koinnya dititipkan, dan yang dibawa cuma kertas tanda titipannya aja.",
+"u1l2-1": "Uang itu sebenarnya cuma kertas biasa. Kertasnya jadi berharga karena semua orang percaya kertas itu bisa dipakai belanja.",
+"u1l3-0": "Ini kayak skor di gim, jadi gak ada koin yang benar-benar pindah, cuma angkanya aja yang berubah.",
+"u1l3-2": "Kalau QRIS, itu uang rupiah kamu yang dibayar lewat HP. Kalau Bitcoin, itu uang lain yang gak dijaga oleh bank mana pun.",
+"u2l1-0": "Bank itu kayak teman bersama, dia menerima uang dari orang yang punya lebih, lalu meminjamkannya ke orang yang butuh.",
+"u2l1-2": "Meminjam sepeda itu harus bayar sewa, kan. Nah, meminjam uang juga gitu, dan sewanya itu disebut \"bunga\".",
+"u2l1-a0": "Membawa sekantong koin itu berat dan rawan dicuri. Jadi orang menitipkannya ke penukar uang.",
+"u2l2-0": "Uang kamu itu sedang dipinjamkan ke orang lain. Jadi kalau semua orang mengambil uangnya hari ini banknya gak punya cukup uang.",
+"u2l2-3": "Dua kali bank ditutup, dan orang yang menabung di bank lain jadi ikut takut. Rasa takut itu memang menular.",
+"u2l3-0": "Kalau banknya bangkrut, ada yang mengganti tabungan kamu. Kayak jaring di bawah pemain sirkus.",
+"u2l3-3": "Ada petugas yang memeriksa, apakah bank dan aplikasi pinjaman itu bermain jujur. Namanya itu \"OJK\".",
+"u3l1-0": "Uangnya tetap sepuluh ribu, tapi baksonya makin sedikit. Nah, harga yang naik terus begini namanya itu \"inflasi\".",
+"u3l1-3": "Kalau uang ada di mana-mana, orang jadi gampang membelanjakannya. Penjual pun jadi berani menaikkan harga.",
+"u3l2-0": "Bayangkan harga nasi goreng naik setiap hari, bahkan pagi dan sore pun beda. Uangnya jadi hampir gak ada artinya.",
+"u3l2-2": "Ini pernah terjadi lho di Indonesia di tahun seribu sembilan ratus enam puluhan. Uangnya terus dicetak, jadi harganya terus naik.",
+"u3l3-0": "Kalau bank biasa, itu menyimpan uang kamu. Kalau \"bank sentral\", itu menjaga semua bank, dan menjaga nilai uang satu negara.",
+"u3l3-2": "Kalau ongkos meminjam uang naik, orang jadi mikir dua kali sebelum belanja. Nah, bank sentral itu bisa mengatur ongkosnya.",
+"u4l1-0": "Kalau mau belanja di Amerika, rupiah kamu harus ditukar dulu. Berapa rupiah ya untuk dapat satu dolar? Nah, itulah yang namanya \"kurs\".",
+"u4l1-2": "Dulu satu dolar itu lima belas ribu rupiah, sekarang jadi tujuh belas ribu. Angkanya naik, tapi artinya rupiahnya justru melemah.",
+"u4l1-a0": "Setelah merdeka, Indonesia masih pakai uang Jepang dan uang Belanda. Setahun kemudian, barulah kita punya uang sendiri.",
+"u4l2-0": "Harga uang itu bisa ditentukan dan dijaga. Bisa juga dibiarkan naik turun kayak harga cabai.",
+"u4l2-3": "Pemerintah sengaja menurunkan nilai rupiah. Jadi barang dari Indonesia terasa murah, bagi pembeli di luar negeri.",
+"u4l3-0": "Utangnya itu dalam dolar, tapi gajinya dalam rupiah. Begitu dolarnya jadi mahal, utangnya terasa berkali-kali lipat.",
+"u4l3-3": "Rupiahnya jatuh, perusahaan tutup, harga naik, orang-orang marah, dan akhirnya presiden pun turun. Semuanya itu berantai.",
+"u5l1-0": "Bayangkan sebuah warung dipotong jadi seratus bagian kecil. Kalau kamu beli satu bagian, berarti kamu ikut punya warung itu.",
+"u5l1-3": "Kalau kamu mau menjual potongan kamu, harus ada tempat untuk bertemu pembelinya. Nah, pasar potongan perusahaan itu namanya \"bursa\".",
+"u5l1-a0": "Beli kapal sendirian itu terlalu mahal. Jadi banyak orang patungan, lalu untung dan ruginya dibagi bersama.",
+"u5l2-0": "Semua orang berebut stiker yang sama sampai harganya jadi gila. Begitu mereka bosan, stikernya gak ada yang mau.",
+"u5l2-3": "Kalau ada satu orang berteriak \"kebakaran!\", semuanya langsung lari ke pintu. Di pasar saham juga gitu, semuanya menjual bersamaan.",
+"u5l3-0": "Ada tas seharga seratus ribu, dijual cuma lima puluh ribu. Kalau tasnya memang bagus, nah, itu saat yang baik untuk beli.",
+"u5l3-2": "Pohonnya berbuah, bijinya ditanam lagi, lama-lama jadi banyak pohon. Nah, uang yang hasilnya ditanam lagi juga gitu.",
+"u5l3-4": "Yang menang itu sering kali bukan yang paling pintar. Yang menang itu yang sabar dan gak boros membayar biaya.",
+"u6l1-0": "Negara punya catatan uang masuk dan uang keluar, sama kayak keluarga kamu. Nah, catatan untuk setahun itu namanya \"APBN\".",
+"u6l1-3": "Harga bensin itu seharusnya dua belas ribu, tapi kamu cuma membayar sepuluh ribu. Sisanya dibayar oleh negara. Nah, itulah yang namanya \"subsidi\".",
+"u6l2-0": "Uang belanja negara itu kadang kurang, jadi negara meminjam. Yang meminjamkan bisa bank, bisa juga kamu, lho.",
+"u6l2-2": "Berutang itu boleh, asal sanggup membayar. Kalau gak sanggup, semua orang ikut menanggungnya sampai bertahun-tahun.",
+"u6l3-0": "Dulu Indonesia menjual banyak minyak. Tiba-tiba harganya naik empat kali lipat, rasanya kayak dapat undian.",
+"u6l3-2": "Kalau warung kamu cuma menjual satu barang dan harganya jatuh, kamu langsung susah. Negara juga gitu.",
+"u6l4-0": "Teman kamu pinjam uang, lalu dia menulis di kertas, \"aku utang kepadamu\". Nah, obligasi itu sebenarnya cuma kertas kayak gitu.",
+"u6l4-2": "Membangun jembatan itu butuh uang yang banyak sekali. Nggak ada satu orang pun yang sanggup, jadi sejuta orang meminjamkan sedikit-sedikit.",
+"u6l4-4": "Janji itu mengikat, kayak tali. Karena itu surat utang dalam bahasa Inggris disebut \"bond\" yang artinya ikatan.",
+"u6l4-6": "Yang perlu kamu ingat itu cuma tiga, yaitu berapa yang kamu pinjamkan, berapa hadiahnya tiap tahun, dan kapan uang kamu kembali.",
+"u7l1-0": "Banyak perusahaan meminjam uang Amerika karena bunganya murah. Tapi mereka lupa, harga dolar itu bisa melonjak.",
+"u7l1-2": "Harga dolar melonjak, utangnya membengkak, dan orang-orang takut banknya tutup. Jadi satu masalah memicu masalah berikutnya.",
+"u7l2-0": "Banyak orang Amerika dipinjami uang untuk beli rumah yang terlalu mahal. Waktu mereka gak sanggup bayar, banknya ikut jatuh.",
+"u7l2-2": "Ada kapal besar di seberang laut yang oleng dan ombaknya sampai ke sini. Tapi kali ini tabungan kita udah ada yang menjamin.",
+"u7l3-0": "Semua orang harus tinggal di rumah. Warung, bus dan bioskop jadi sepi, jadi uangnya berhenti berputar.",
+"u7l3-2": "Kalau ekonomi mengecil selama enam bulan berturut-turut, itu disebut \"resesi\". Indonesia mengalaminya di tahun dua ribu dua puluh.",
+"u8l1-0": "Negara itu juga bisa kehabisan uang, lho. Lalu negaranya berkata, \"maaf, aku belum bisa membayar utangku\".",
+"u8l1-2": "Bayangkan kamu berutang pakai permen teman kamu, bukan permen kamu sendiri. Kalau permennya jadi mahal, utang kamu jadi makin berat.",
+"u8l2-0": "Meminjam uang itu bisa membuat usaha cepat besar. Tapi cicilannya tetap harus dibayar, walaupun jualannya lagi sepi.",
+"u8l2-2": "Ada sebuah perusahaan yang terus meminjam untuk membangun rumah. Begitu gak boleh meminjam lagi, perusahaannya jatuh.",
+"u8l3-0": "Kamu punya tiket yang ngasih tiga permen setahun. Tapi tiket yang baru ngasih lima. Jadi tiket kamu baru laku kalau dijual murah.",
+"u8l3-2": "Ada sebuah bank yang menyimpan banyak \"tiket\" lama dan harganya sedang turun. Begitu orang-orang tahu, semuanya mengambil uangnya lewat HP.",
+"u8l3-4": "Selama kamu masih berutang, yang meminjami bisa ikut mengatur. Setelah lunas, kamu bebas memutuskan sendiri.",
+"u9l1-0": "Minyak goreng di dapur kamu, itu berasal dari buah kelapa sawit. Dan Indonesia yang menghasilkan paling banyak di dunia, lho.",
+"u9l1-2": "Kalau orang luar mau membayar lebih mahal, penjual mengirimnya ke sana. Akibatnya di sini jadi kosong.",
+"u9l1-4": "Minyak dari buah sawit itu juga bisa jadi bahan bakar truk. Jadi Indonesia gak perlu beli solar terlalu banyak.",
+"u9l2-0": "Pabrik dan listrik di negara besar itu butuh batu bara, kayak kompor butuh gas. Nah, Indonesia menjualnya ke mana-mana.",
+"u9l2-2": "Kalau menjual payung waktu mulai hujan, pasti laris. Tapi dua bulan kemudian musim kering, jadi sepi. Waktu itu menentukan banget.",
+"u9l2-3": "Orang di rumah butuh nasi, tapi tetangga membayar lebih mahal. Jadi nasinya dijual ke mana ya? Nah, itu juga soal batu bara.",
+"u9l3-0": "Singkong mentah itu murah, tapi kalau jadi keripik, lebih mahal. Jadi Indonesia mau menjual \"keripiknya\", bukan singkongnya.",
+"u9l3-2": "Batu nikel sekarang gak boleh lagi dijual mentah. Jadi pabriknya dibangun di sini, dan hasil jualannya jauh lebih besar.",
+"u9l3-4": "Menggali tanah itu menghasilkan uang, tapi bisa merusak sungai dan hutan. Nah, itu juga harus dihitung.",
+"u10l1-0": "Simpan sedikit uang untuk hari sial, misalnya waktu kamu sakit atau HP kamu rusak. Itu namanya \"dana darurat\".",
+"u10l1-2": "Payung itu harus siap waktu hujan turun. Uang jaga-jaga juga gitu, harus ada tepat di saat kamu butuh.",
+"u10l1-4": "Uang yang disimpan di bawah kasur itu bisa hilang atau dimakan rayap. Kalau di bank, lebih aman.",
+"u10l2-0": "Uang itu bisa tumbuh kayak tanaman. Mau tahu gak, kapan tingginya jadi dua kali lipat? Caranya tujuh puluh dua dibagi dengan angka tumbuhnya.",
+"u10l2-2": "Trik yang sama juga berlaku untuk harga. Kalau harga naik enam persen setahun, dalam dua belas tahun jadi dua kali lipat.",
+"u10l2-4": "Ember yang bocor kecil, gak akan terasa hari ini. Tapi setelah tiga puluh tahun, airnya hilang banyak. Nah, biaya kecil juga gitu.",
+"u10l3-0": "Ada yang bilang, \"titip uang ke saya, pasti untung besar, gak mungkin rugi\". Hati-hati, itu kalimat khas penipu.",
+"u10l3-2": "Penipu ngasih \"untung\" ke orang pertama, padahal itu uang milik orang kedua. Kalau udah gak ada orang baru, ya habis.",
+"u10l3-4": "Teman kamu yang terkenal pun bisa salah. Jadi nama besar itu gak menjamin uang kamu aman.",
+"u11l1-0": "Dulu raja mengira negara yang paling kaya itu yang emasnya paling banyak. Jadi emasnya ditumpuk di gudang.",
+"u11l1-2": "Ada yang berkata, semua kekayaan itu tumbuh dari tanah. Petani yang menanam dan yang lain cuma membagi hasilnya.",
+"u11l1-3": "Lalu ada yang berkata, bukan emas, bukan juga tanah. Kekayaan itu datang dari orang yang bekerja dan membuat sesuatu.",
+"u11l2-0": "Buruh membuat sepatu seharga seratus ribu, tapi dia cuma dibayar tiga puluh ribu. Sisanya ke mana ya? Nah, itulah yang dipertanyakan oleh Marx.",
+"u11l2-1": "Air itu penting banget, tapi murah. Berlian itu gak penting, tapi mahal. Kenapa ya? Karena airnya ada banyak.",
+"u11l2-3": "Kalau semua orang takut belanja, warung jadi sepi, dan orang kehilangan kerja. Jadi harus ada yang mulai belanja dulu.",
+"u11l3-0": "Uang yang beredar terlalu banyak itu membuat harga naik. Jadi menurut ide ini jumlah uangnya yang harus dijaga.",
+"u11l3-2": "Kalau pajaknya kecil, orang jadi lebih semangat bekerja. Itu idenya, tapi uang negara juga jadi berkurang.",
+"u11l3-3": "Manusia itu bukan robot. Kehilangan seratus ribu, terasa lebih sakit, daripada senangnya mendapat seratus ribu.",
+"u12l1-0": "Ada yang beli rumah tua, memperbaikinya lalu menjualnya lebih mahal. Nah, di sini yang dibeli itu bukan rumah, tapi perusahaan.",
+"u12l1-2": "Ada orang yang punya uang dan ada orang yang mengurusnya. Nah, dua pihak ini punya nama sendiri-sendiri.",
+"u12l1-3": "Orang yang mengurus uang itu dibayar dua kali. Ada upah tiap tahun, lalu ada juga bagian dari untungnya.",
+"u12l2-0": "Kamu beli warung, pakai uang pinjaman. Lalu utangnya dicicil dari hasil jualan warung itu sendiri.",
+"u12l2-1": "Kalau uang kamu sendiri cuma sedikit dan sisanya pinjaman, untung kecil jadi terasa besar. Tapi rugi kecil juga jadi terasa besar.",
+"u12l2-3": "Beberapa orang kaya berebut beli perusahaan raksasa dan sebagian besar pakai uang pinjaman. Harganya jadi terus naik.",
+"u12l3-0": "Bank jadi takut meminjamkan uang ke perusahaan yang berisiko. Lalu datanglah pihak lain yang mau meminjamkan.",
+"u12l3-2": "Uang yang dipinjamkan dengan cara ini udah besar banget. Tapi keadaannya gak mudah dilihat.",
+"u12l3-4": "Ternyata uang itu milik banyak pekerja biasa. Mereka itu sedang menabung untuk masa tuanya.",
+"u13l1-0": "Punya \"saham\" itu kayak punya sepotong kue milik perusahaan. Kalau kuenya membesar, potongan kamu ikut membesar.",
+"u13l1-1": "Orang yang mau menjual dan orang yang mau beli, perlu bertemu di satu tempat, kayak pasar. Nah, begitulah bursa lahir.",
+"u13l1-3": "Nilai rapor rata-rata itu menunjukkan keadaan satu kelas. Nah, \"indeks\" itu melakukan hal yang sama untuk harga saham.",
+"u13l2-0": "Kalau meminjami teman uang, kamu dijanjikan uangnya kembali. Kalau ikut punya warungnya, kamu untung waktu ramai, dan rugi waktu sepi.",
+"u13l2-1": "Hampir sembilan ratus tahun lalu, kota Venesia udah meminjam uang dari warganya. Jadi ide ini udah tua sekali.",
+"u13l2-3": "Kamu punya surat yang membayar enam rupiah. Tapi surat yang baru membayar delapan rupiah. Jadi punya kamu kurang laku dan harus dijual lebih murah.",
+"u13l2-5": "Teman kamu sering telat membayar utang. Kalau kamu tetap mau meminjami dia, pasti kamu minta imbalan yang lebih besar.",
+"u13l3-0": "Meminjamkan sepeda sehari itu lebih tenang daripada setahun. Nah, di sini uangnya cuma dipinjamkan sebentar aja.",
+"u13l3-2": "Dulu cuma orang kaya yang bisa ikut. Lalu ada yang mengumpulkan uang dari banyak orang biar semuanya bisa ikut.",
+"u13l3-3": "Payung yang kuat pun bisa patah kalau kena badai. Jadi tempat uang yang terasa aman juga bisa goyah.",
+"u14l1-0": "Biasanya orang untung kalau harganya naik. Nah, dana jenis ini bisa juga untung kalau harganya turun.",
+"u14l1-2": "Permainan ini berbahaya, lho. Yang boleh ikut cuma orang yang uangnya banyak dan dianggap paham risikonya.",
+"u14l1-3": "Ada orang-orang paling pintar yang meminjam uang banyak banget karena yakin pasti menang. Ternyata mereka salah.",
+"u14l2-0": "Kamu punya ide untuk buka warung, tapi belum punya uang. Lalu paman kamu yang kaya ngasih modal pertama. Nah, itulah yang namanya \"angel\".",
+"u14l2-1": "Coba tanam sepuluh biji. Sembilan mungkin mati, tapi satu bisa jadi pohon raksasa yang menutup semuanya.",
+"u14l2-3": "Dari bayi jadi anak, lalu remaja, lalu dewasa, nah usaha juga tumbuh bertahap kayak gitu. Dan tiap tahap, butuh uang yang lebih banyak.",
+"u14l3-0": "Kakek menitipkan celengannya ke orang yang dipercaya. Lalu isinya diberikan ke cucunya, sedikit demi sedikit.",
+"u14l3-2": "Dulu bangsawan menitipkan tanahnya ke teman biar gak ditagih raja. Dari akal itulah, lahir yang namanya \"trust\".",
+"u14l3-3": "Ada satu orang yang mengumpulkan puluhan perusahaan minyak dalam satu genggaman. Pesaingnya jadi hampir gak ada lagi.",
+"u15l1-0": "Kalau es krimnya diskon, kamu mau beli dua. Kalau mahal, mungkin gak jadi beli. Nah, keinginan beli itu namanya \"demand\".",
+"u15l1-1": "Kalau gelang kamu laku mahal, kamu jadi semangat membuat banyak. Kalau lakunya murah, jadi malas. Nah, barang yang mau dijual itu namanya \"supply\".",
+"u15l1-3": "Penjualnya mau sepuluh ribu, kamu maunya enam ribu. Akhirnya kalian setuju di delapan ribu. Nah, harga pasar itu lahir dari tawar-menawar kayak gitu.",
+"u15l2-0": "Pemerintah berkata, \"barang ini gak boleh dijual lebih mahal dari sekian\". Nah, batas atas itu namanya \"price ceiling\".",
+"u15l2-1": "Kaisar ini melarang harga naik padahal koinnya sendiri dibuat dari logam yang makin sedikit. Jadi harganya tetap aja naik.",
+"u15l2-3": "Harga minyak goreng dibatasi biar murah. Tapi penjualnya rugi, jadi barangnya menghilang dari rak.",
+"u15l3-0": "Kalau kantinnya cuma ada satu, harganya terserah dia. Kalau ada sepuluh, mereka berlomba biar kamu beli.",
+"u15l3-1": "Dulu VOC mau jadi satu-satunya penjual pala. Soalnya kalau penjualnya cuma satu, dia bebas memasang harga mahal.",
+"u15l3-3": "Kalau kantinnya cuma satu, kamu gak bisa pindah. Kalau ada sepuluh, justru penjualnya yang harus merayu kamu.",
+"u16l1-0": "Satu kampung cuma punya sedikit tepung. Jadi mau dibuat apa ya, siapa yang membuat, dan siapa yang makan?",
+"u16l1-1": "Siapa ya yang memutuskan? Bisa kebiasaan lama, bisa pemerintah, bisa pembeli dan penjual, atau bisa juga campuran.",
+"u16l1-3": "Bayangkan satu orang harus menebak ukuran sepatu semua warga. Hampir mustahil, kan. Nah, harga itu membantu ngasih tahu, apa yang kurang.",
+"u16l2-0": "Siapa ya pemilik pabrik rotinya, satu orang, atau semua orang bersama-sama? Nah, jawabannya itulah yang membedakan ketiganya.",
+"u16l2-1": "Ada sebuah buku kecil yang berkata, buruh harus memiliki pabriknya. Puluhan tahun kemudian, Rusia mencobanya.",
+"u16l2-3": "Ada juga negara yang mau lebih merata, tapi tanpa kekerasan. Jadi warganya memilih itu lewat pemilu.",
+"u16l3-0": "Pemerintahnya tetap satu partai, tapi orang boleh berjualan dan boleh membuka pabrik. Tiongkok jadi jauh lebih kaya.",
+"u16l3-2": "Aturan dasar Indonesia menyebut air, tanah, dan kekayaan alam. Semuanya itu dipakai untuk seluruh rakyat.",
+"u16l3-3": "Kalimatnya sama, tapi tiap presiden mengartikannya sendiri-sendiri. Kayak satu resep yang dimasak oleh koki yang berbeda.",
+"u17l1-0": "Coba jumlahkan semua yang dibuat dan dijual satu negara dalam setahun, ada nasi, baju, sampai potong rambut. Nah, itulah yang namanya \"PDB\".",
+"u17l1-1": "Siapa aja ya yang belanja? Ada keluarga, perusahaan, pemerintah, dan orang luar negeri. Lalu jumlahkan semuanya.",
+"u17l1-3": "Kue yang besar kalau untuk banyak orang, potongannya bisa jadi kecil. Karena itu harus dibagi dulu dengan jumlah orangnya.",
+"u17l2-0": "Warungnya menjual jumlah nasi yang sama, tapi harganya naik. Jadi uangnya yang bertambah, bukan nasinya.",
+"u17l2-1": "Ini kayak musim, ada masa ramai, ada masa sepi, lalu ramai lagi. Nah, ekonomi juga berputar kayak gitu.",
+"u17l2-2": "Di tahun dua ribu dua puluh, semua orang di rumah aja, warung dan pabrik tutup. Ekonominya pun mengecil.",
+"u17l3-0": "Nggak bekerja itu belum tentu menganggur, lho. Soalnya yang dihitung cuma orang yang sedang mencari kerja.",
+"u17l3-2": "Orang yang jualan gorengan itu dihitung bekerja, walaupun penghasilannya gak pasti. Jadi angkanya terlihat bagus.",
+"u17l3-3": "Memasak di rumah setiap hari, itu gak dihitung. Tapi memasak hal yang sama di restoran, itu dihitung. Aneh, kan?",
+"u18l1-0": "Kamu punya banyak mangga, tetangga kamu punya banyak telur. Daripada membuat semuanya sendiri, lebih mudah bertukar, kan.",
+"u18l1-1": "Kakak itu lebih cepat dalam segalanya. Tapi tetap lebih baik kakak yang memasak dan kamu yang mencuci piring, biar semuanya cepat selesai.",
+"u18l1-4": "Baju impor yang murah itu memang menyenangkan pembeli. Tapi penjahit di sini jadi susah.",
+"u18l2-0": "Kamu menjual kue sepuluh ribu ke tetangga dan beli jus tujuh ribu dari dia. Nah, lebihnya tiga ribu itu namanya \"surplus\".",
+"u18l2-1": "Barang dari luar negeri itu kena biaya tambahan waktu masuk. Dan biasanya, pembeli di negara itulah yang akhirnya membayar.",
+"u18l2-3": "Dua anak besar saling membalas. Akibatnya anak-anak kecil di sekitarnya ikut terdorong.",
+"u18l3-0": "HP kamu itu dibuat oleh banyak negara, lho. Ada yang membuat layarnya, ada yang membuat chipnya, ada juga yang merakitnya.",
+"u18l3-1": "Ada satu negara yang bisa membuat hampir segalanya dengan murah. Jadi pabrik-pabrik pindah ke sana.",
+"u18l3-3": "Menjual singkong mentah itu murah. Kalau dijadikan keripik, harganya jadi lebih tinggi. Nah, nikel juga gitu.",
+"u19l1-0": "Uang hasil jualan, dikurangi semua biaya, sama dengan untung. Nah, laporan ini cuma menuliskannya dengan rapi.",
+"u19l1-1": "Kedainya menjual kopi, lalu membayar biji kopi, gaji, dan sewa. Nah, yang tersisa di akhir, itulah untungnya.",
+"u19l1-a0": "Kalau kamu ikut patungan membuka warung, kamu berhak tahu, warungnya itu untung atau rugi. Nah, laporan keuangan menjawab itu.",
+"u19l2-0": "Coba foto kamar kamu, apa aja barangnya, dan mana yang masih utang? Nah, \"neraca\" itu foto kayak gitu, tapi untuk perusahaan.",
+"u19l2-2": "Kamu menjual kue ke teman, tapi dia bayarnya bulan depan. Jadi di catatan untung, tapi di dompet kosong.",
+"u19l2-5": "Meminjam sedikit itu bisa membantu. Tapi meminjam terlalu banyak bikin susah tidur, apalagi waktu jualannya sepi.",
+"u19l2-a0": "Setiap uang itu datang dari suatu tempat, dan pergi ke suatu tempat. Jadi kalau dua-duanya dicatat, hasilnya pasti sama.",
+"u19l3-0": "Ada warung yang untungnya satu juta setahun, dijual lima belas juta. Berarti butuh lima belas tahun biar uang kamu kembali. Itu mahal atau murah ya?",
+"u19l3-2": "Ini kayak melihat tinggi, berat, dan umur anak. Kalau cuma satu angka, gak cukup untuk tahu dia sehat atau enggak.",
+"u19l3-4": "Ada pisang yang murah karena udah hampir busuk. Jadi harga yang murah itu kadang memang ada alasannya.",
+"u20l1-0": "Pohon pendek itu mudah dipanjat, tapi buahnya sedikit. Pohon tinggi itu buahnya banyak, tapi kamu bisa jatuh. Kamu pilih yang mana?",
+"u20l1-2": "Dari puncak bukit sampai ke dasar lembah, seberapa jauh ya turunnya? Nah, itu yang dihitung waktu harganya jatuh.",
+"u20l1-3": "Cuaca besok itu sulit ditebak, tapi kalau musim lebih mudah. Saham juga gitu, setahun susah ditebak, tapi puluhan tahun lebih tenang.",
+"u20l2-0": "Kalau semua telur ada di satu keranjang dan keranjangnya jatuh, ya pecah semua. Jadi, bagi ke beberapa keranjang.",
+"u20l2-1": "Bayangkan kamu jualan es dan jualan payung, jadi waktu hujan, esnya sepi tapi payungnya laris. Punya dua-duanya, bikin tenang.",
+"u20l2-3": "Uang di celengan itu dibagi, sebagian untuk aman, dan sebagian untuk tumbuh. Nah, cara membaginya itu yang paling menentukan.",
+"u20l3-0": "Kamu gak perlu menebak, permen mana yang paling enak. Beli aja satu bungkus campur yang isinya semuanya.",
+"u20l3-1": "Setiap bulan, beli dengan jumlah uang yang sama. Kalau sedang murah, dapat banyak, dan kalau sedang mahal, dapat sedikit.",
+"u20l3-3": "Ada tanaman yang tumbuh terlalu besar dan menutupi yang lain. Jadi sekali-sekali dipangkas biar seimbang lagi.",
+"u21l1-0": "Kehilangan permen itu terasa lebih sedih, daripada senangnya mendapat permen. Otak kita memang gitu.",
+"u21l1-2": "Baju yang dicoret dari dua ratus ribu jadi seratus ribu, langsung terasa murah. Padahal belum tentu bajunya bagus.",
+"u21l1-3": "Hampir semua orang merasa dirinya paling jago naik sepeda. Tapi gak mungkin semuanya benar, kan?",
+"u21l2-0": "Semua orang antre lalu kamu ikut antre tanpa tahu apa yang dijual. Hal kayak gini udah terjadi sejak ratusan tahun lalu.",
+"u21l2-1": "Semua teman kamu punya mainan baru dan kamu takut ketinggalan. Hati-hati, itu bukan alasan yang bagus untuk beli.",
+"u21l2-3": "Ada beberapa orang yang pura-pura berebut barang biar kamu ikut beli. Setelah harganya mahal, mereka pergi membawa uang kamu.",
+"u21l3-0": "Waktu semua orang berebut, kamu pelan-pelan aja. Waktu semua orang takut, justru lihat baik-baik.",
+"u21l3-2": "Sebelum ke toko, tulis dulu apa yang mau dibeli. Jadi kamu gak tergoda beli yang aneh-aneh.",
+"u22l1-0": "Raja butuh uang untuk perang, lalu lahirlah bank yang meminjamkannya. Lama-lama bank itu menjaga uang negara.",
+"u22l1-1": "Tiba-tiba semua orang mau mengambil uangnya. Banknya kehabisan, jadi ada bank lain yang siap menolongnya.",
+"u22l1-3": "Dulu bank ini milik Belanda. Setelah Indonesia merdeka, bank ini diambil alih, dan jadi Bank Indonesia.",
+"u22l2-0": "Bank Indonesia menentukan satu angka, yaitu seberapa mahal meminjam uang. Lalu bank-bank lain mengikutinya.",
+"u22l2-2": "Ini kayak obat pahit, harganya memang berhenti naik. Tapi usaha jadi sepi dan sebagian orang kehilangan kerja.",
+"u22l2-3": "Kalau menabung di Amerika lebih menguntungkan, orang memindahkan uangnya ke sana. Akibatnya rupiah jadi melemah.",
+"u22l3-0": "Meminjam uang udah hampir gratis, tapi orang-orang tetap takut belanja. Jadi bank sentral menambah uang dengan cara lain.",
+"u22l3-2": "Kalau anak boleh menentukan uang jajannya sendiri, pasti dia minta terus. Karena itu pencetak uang dipisah dari pemerintah.",
+"u22l3-3": "Di tahun seribu sembilan ratus sembilan puluh delapan, banyak bank yang hampir tutup. Bank Indonesia meminjami mereka uang, tapi banyak yang gak dikembalikan.",
+"u23l1-0": "Semua orang patungan untuk jalan, sekolah, dan rumah sakit. Nah, patungan itu namanya \"pajak\".",
+"u23l1-1": "Ada pajak yang diambil dari gaji, ada juga yang menempel di harga barang. Yang kedua ini sering gak terasa.",
+"u23l1-4": "Semua orang setuju, pajak itu memang perlu. Yang sering diperdebatkan itu siapa bayar berapa, dan dipakai untuk apa.",
+"u23l1-a0": "Dulu petani menyerahkan sebagian panennya ke raja. Kalau sekarang, aturan pajaknya dibuat lewat wakil rakyat.",
+"u23l2-0": "Sebagian gaji kamu itu gak kena pajak sama sekali, biar cukup untuk hidup. Jadi yang dihitung, cuma sisanya.",
+"u23l2-1": "Bayangkan gelas bertingkat, gelas pertama kena pajak kecil, gelas berikutnya lebih besar. Jadi gak semuanya kena yang paling besar.",
+"u23l2-4": "Biasanya kantor udah memotong pajak kamu. Tapi kamu tetap perlu melapor, setahun sekali.",
+"u23l3-0": "Kalau kamu beli minuman sepuluh ribu, sebagian kecilnya itu untuk negara. Dan yang membayar akhirnya, selalu pembeli.",
+"u23l3-1": "Pajak untuk bunga tabungan dan hasil jual saham, itu langsung dipotong. Jadi kamu gak perlu menghitung sendiri.",
+"u23l3-5": "Ada perusahaan yang pura-pura untungnya ada di negara lain. Tujuannya biar bayar pajaknya sedikit.",
+"u23l3-a0": "Dulu barang yang lewat lima penjual, kena pajak lima kali dari harga penuh. Nah, PPN memperbaiki itu.",
+"u24l1-0": "Pabrik membuang kotoran ke sungai, tapi warga yang sakit. Jadi biayanya itu ada, tapi pabriknya gak ikut membayar.",
+"u24l1-2": "Siapa yang mengotori, dia yang membayar. Dengan gitu, orang berpikir dua kali sebelum mengotori.",
+"u24l2-0": "Bumi kita makin panas. Di tahun dua ribu lima belas, hampir semua negara berjanji untuk menahannya bersama-sama.",
+"u24l2-1": "Asapnya dikasih harga. Bisa dengan membayar untuk tiap ton asap, atau beli izin yang jumlahnya dibatasi.",
+"u24l2-3": "Lampu di rumah kamu itu kebanyakan menyala dari batu bara. Menggantinya memang bagus untuk bumi, tapi butuh uang yang banyak.",
+"u24l3-0": "Sekarang orang gak cuma bertanya untungnya berapa. Mereka juga bertanya, caranya baik gak ya?",
+"u24l3-2": "Dunia bisa aja berhenti pakai batu bara. Kalau gitu, tambang yang mahal pun jadi gak berharga.",
+"u24l3-4": "Bungkusnya memang bergambar daun, tapi isinya belum tentu ramah lingkungan. Jadi tanya buktinya, ya.",
+"u25l1-0": "Kartu kredit itu kayak teman yang membayari belanja kamu dulu. Nanti kamu ganti, dan kalau telat, ada tambahannya.",
+"u25l1-1": "Utang kamu satu juta, tapi kamu cuma membayar lima puluh ribu. Sisanya terus bertambah, kayak bola salju.",
+"u25l1-3": "Satu cicilan kecil itu terasa ringan. Tapi sepuluh cicilan kecil bersamaan jadi berat, kayak tas yang isinya batu.",
+"u25l2-0": "Utang kamu udah berkurang separuh, tapi sewanya masih dihitung dari jumlah penuh. Nah, itulah yang namanya \"bunga flat\".",
+"u25l2-2": "Ada tempat meminjam yang diawasi, ada juga yang liar, dan suka meneror. Jadi cek dulu namanya sebelum meminjam.",
+"u25l2-5": "Ini kayak menutup satu lubang dengan menggali lubang lain. Lubangnya gak pernah habis, malah makin dalam.",
+"u25l3-0": "Bayangkan gaji kamu itu sepuluh permen. Nah, jangan sampai lebih dari tiga, habis untuk membayar utang.",
+"u25l3-2": "Kamu punya beberapa utang? Bisa mulai dari yang paling mahal, atau dari yang paling kecil biar semangat.",
+"u25l3-4": "Terlalu banyak orang yang dipinjami uang untuk rumah yang gak sanggup mereka bayar. Akhirnya semuanya ikut kena.",
+"u26l1-0": "Dulu satu warung menempel banyak kode untuk banyak aplikasi. Sekarang satu kode aja cukup untuk semuanya.",
+"u26l1-1": "Dompet digital itu kayak dompet di HP. Kalau bank digital, itu bank sungguhan yang gak punya loket.",
+"u26l1-5": "Memberikan uang kertas itu terasa sayang. Kalau menempelkan HP gak terasa, jadi kita gampang boros.",
+"u26l2-0": "Bayangkan ada buku catatan yang disalin oleh ribuan orang. Kalau satu orang curang, yang lain langsung tahu.",
+"u26l2-1": "Harganya itu kayak roller coaster, bisa naik tinggi sekali, lalu turun tajam. Banyak orang yang rugi karena ini.",
+"u26l2-3": "Di Indonesia, kamu boleh beli dan menjual bitcoin. Tapi kamu gak boleh memakainya untuk membayar bakso.",
+"u26l2-a0": "Biasanya bank yang mencatat uang kamu. Lalu ada seseorang yang mau uangnya dicatat bersama-sama tanpa bank.",
+"u26l3-0": "Ini uang dari negara, sama kayak uang kertas, tapi bentuknya angka di HP. Nah, itulah \"uang digital bank sentral\".",
+"u26l3-1": "Tiongkok udah mencobanya pada banyak orang. Kalau Indonesia masih menyiapkan, dan mulainya dari bank-bank dulu.",
+"u27l1-0": "Ada sepuluh kue untuk sepuluh orang. Dibagi rata atau satu orang mengambil sembilan ya? Nah, ada angka untuk mengukurnya.",
+"u27l1-2": "Berapa ya uang paling sedikit yang dibutuhkan untuk makan dan hidup? Orang yang uangnya di bawah itu disebut miskin.",
+"u27l1-3": "Di tahun seribu sembilan ratus delapan puluh empat, kira-kira tujuh dari sepuluh orang Indonesia miskin banget. Di tahun dua ribu dua puluh satu, udah kurang dari satu dari dua puluh.",
+"u27l1-5": "Ada yang menebak, makin kaya negaranya, akhirnya makin rata. Ternyata gak selalu gitu.",
+"u27l2-0": "Kakeknya hidup susah, tapi cucunya hidup makmur. Korea Selatan dan Singapura, berubah secepat itu, lho.",
+"u27l2-1": "Kamu mau gak menanam pohon kalau buahnya bisa diambil orang kapan aja? Aturan yang adil itu membuat orang mau berusaha.",
+"u27l2-3": "Anak yang dapat uang jajan terlalu banyak, kadang jadi malas belajar. Negara yang kaya tambang juga bisa gitu.",
+"u27l3-0": "Sekarang Indonesia punya banyak orang muda yang bisa bekerja. Kesempatan kayak gini cuma datang sekali.",
+"u27l3-1": "Naik dari kelas satu ke kelas empat itu mudah, lalu tersangkut di sana. Banyak negara yang mengalaminya.",
+"u27l3-3": "Indonesia mau jadi negara maju di tahun dua ribu empat puluh lima. Untuk itu, langkahnya harus lebih cepat dari sekarang.",
+"u28l1-0": "Orang takut pada mesin karena mesin bisa mengambil pekerjaannya. Ketakutan itu udah ada, sejak dua ratus tahun lalu.",
+"u28l1-1": "Dulu hampir semua orang bertani. Sekarang cuma sedikit, dan muncul pekerjaan yang dulu gak terbayangkan.",
+"u28l1-3": "Dengan mesin, satu orang bisa membuat lebih banyak. Pertanyaannya, siapa ya yang menikmati hasilnya?",
+"u28l2-0": "Kamu mengetik pertanyaan lalu komputer menjawab kayak orang. Itu pertama kali terasa nyata di akhir tahun dua ribu dua puluh dua.",
+"u28l2-1": "Dulu robot mengangkat barang di pabrik. Sekarang ada komputer yang bisa membantu menulis surat.",
+"u28l2-3": "AI itu kadang kayak teman yang menjawab dengan yakin, padahal mengarang. Jadi, periksa lagi, ya.",
+"u28l3-0": "Kalkulator itu gak menggantikan guru matematika. Yang untung itu orang yang pandai memakainya.",
+"u28l3-2": "Membuat AI itu mahal banget, jadi cuma beberapa perusahaan yang bisa. Nah, merekalah yang pertama menikmati untungnya.",
+"u28l3-4": "Dulu cukup belajar sekali aja di sekolah. Sekarang lebih baik belajar sedikit setiap hari, kayak yang kamu lakukan ini.",
+"u29l1-0": "Melihat satu semut dari dekat, itu namanya \"mikro\". Melihat seluruh sarangnya dari atas, itu namanya \"makro\".",
+"u29l1-2": "Kamu udah makan dua potong kue. Kalau tambah satu lagi, enak, atau malah mual ya? Nah, yang ditimbang itu cukup satu potong berikutnya.",
+"u29l1-4": "Tiketnya udah dibeli, tapi filmnya jelek. Uangnya gak akan kembali, walaupun kamu bertahan. Jadi pikirkan sisa waktu kamu aja.",
+"u29l2-0": "Kalau jualan es teh, sewa mejanya tetap dibayar, walaupun sepi. Kalau gula dan teh baru keluar kalau ada yang beli.",
+"u29l2-2": "Kamu pinjam uang untuk alat es teh. Setelah cukup banyak gelas terjual, uang alatnya kembali. Nah, itulah yang namanya \"titik impas\".",
+"u29l2-4": "Memasak untuk satu orang itu repot. Tapi kalau memasak untuk seratus orang, tiap porsinya jadi lebih murah.",
+"u29l3-0": "Seratus penjual cabai yang sama, gak bisa seenaknya. Kalau kedai kopi, bisa sedikit lebih mahal karena rasanya beda.",
+"u29l3-1": "Makin sedikit penjualnya, makin bebas mereka menentukan harga. Kamu jadi gak punya banyak pilihan.",
+"u29l3-4": "Pertandingan bola itu butuh wasit biar gak ada yang curang. Nah, dunia usaha juga punya wasit, namanya itu \"KPPU\".",
+"u29l4-0": "Tetangga kamu membakar sampah dan asapnya masuk ke rumah kamu. Kamu yang rugi, tapi dia gak membayar apa-apa.",
+"u29l4-1": "Lampu jalan itu menerangi semua orang termasuk yang gak ikut bayar. Akhirnya gak ada yang mau membayar sendiri.",
+"u29l4-3": "Penjualnya tahu motornya sering mogok, tapi kamu gak tahu. Karena takut ditipu, kamu cuma mau membayar murah.",
+"u29l5-0": "Waktu main suit, pilihan kamu tergantung dari tebakan kamu soal lawan. Nah, banyak keputusan dagang juga gitu.",
+"u29l5-1": "Dua anak ketahuan memecahkan kaca lalu ditanya terpisah. Mau diam atau mengadu ya? Nasib kamu itu tergantung juga dari pilihan teman kamu.",
+"u29l5-3": "Lima penjual berjanji gak akan menurunkan harga. Tapi satu orang diam-diam menurunkannya biar laku. Janjinya pun bubar.",
+"u30l1-0": "Bayangkan satu negara itu sebagai satu pasar besar. Semua yang beli ada di satu sisi dan semua yang membuat ada di sisi lain.",
+"u30l1-1": "Ada satu buku pelajaran yang dipakai mahasiswa di seluruh dunia. Dari buku itulah, kita mengenal gambaran besarnya.",
+"u30l1-3": "Mesin yang jarang dipakai itu sayang. Mesin yang dipaksa terus, bisa kepanasan. Nah, ekonomi juga gitu.",
+"u30l2-0": "Mobil itu punya gas dan rem. Ekonomi juga punya, tapi yang menginjaknya itu dua pihak yang berbeda.",
+"u30l2-2": "Tukangnya dibayar, lalu dia makan di warung. Warungnya lalu belanja ke pasar. Jadi uang yang sama, berputar berkali-kali.",
+"u30l2-3": "Waktu sepi, pajak berkurang dengan sendirinya. Tapi kalau negara meminjam terlalu banyak, usaha lain jadi susah meminjam.",
+"u30l3-0": "Hampir semua orang udah bekerja. Jadi bosnya harus berani membayar lebih biar dapat pekerja.",
+"u30l3-2": "Harga naik terus, lalu pekerja minta gajinya naik juga. Akhirnya dua-duanya saling berkejaran.",
+"u30l3-4": "Kalau semua orang yakin harga gak akan naik, penjual pun gak buru-buru menaikkannya. Jadi rasa percaya itu penting.",
+"u30l4-0": "Mau membuat kue lebih banyak? Bisa tambah orang, tambah oven, atau temukan resep yang lebih pintar.",
+"u30l4-1": "Oven yang pertama itu membantu banget. Tapi oven yang kesepuluh, hampir gak terpakai. Jadi resep baru itu lebih berguna.",
+"u30l4-3": "Yang tertinggal itu bisa mencontek jalan yang udah dibuat orang di depan. Jadi dia bisa berlari lebih cepat.",
+"u30l5-0": "Negara juga punya catatan, lho. Isinya itu uang yang masuk dari luar negeri, dan uang yang keluar.",
+"u30l5-2": "Kalau yang keluar lebih banyak, kekurangannya dipinjam dari luar negeri. Itu aman, selama mereka masih percaya.",
+"u30l5-3": "Kamu mau tiga mainan, tapi cuma boleh membawa dua. Nah, negara juga harus memilih kayak gitu.",
+"u31l1-0": "Kalau kamu disuruh patungan, tapi gak boleh ikut memilih, kesal kan? Nah, orang Amerika dulu juga merasa gitu.",
+"u31l1-1": "Perang itu mahal. Jadi untuk membayarnya, pemerintah mulai mengambil sebagian dari penghasilan orang.",
+"u31l1-3": "Dulu petani di Jawa dipaksa menyerahkan uang atau hasil tanamannya ke penjajah. Mereka yang bekerja, tapi orang lain yang kaya.",
+"u31l2-0": "Ada dua celengan, satu milik negara, dan satu milik daerah kamu. Jadi pajak yang berbeda, masuk ke celengan yang berbeda.",
+"u31l2-1": "Pajak motor dan pajak makan di restoran, itu masuk ke daerah kamu. Misalnya, untuk memperbaiki jalan.",
+"u31l2-4": "Mobil mewah dan barang dari luar negeri, kena pajak tambahan. Jadi itu di atas pajak yang biasa.",
+"u31l3-0": "Warung kecil itu gak perlu menghitung yang rumit. Dari seribu rupiah hasil jualan, pajaknya cuma lima rupiah.",
+"u31l3-1": "Kalau jualannya masih kecil, gak kena pajak sama sekali. Baru dihitung kalau udah lewat batas tertentu.",
+"u31l3-4": "Kebanyakan orang Indonesia itu bekerja di usaha kecil. Nah, aturan yang mudah, membuat mereka mau ikut tercatat.",
+"u31l4-0": "Patungan sepuluh ribu itu terasa ringan bagi yang kaya, tapi berat bagi yang miskin. Jadi, apa ya artinya adil?",
+"u31l4-3": "Mencari jalan pintas yang dibolehkan, itu berbeda dengan berbohong. Yang kedua, bisa dihukum.",
+"u31l4-4": "Guru berkata \"yang mengaku hari ini hukumannya ringan\". Jadi banyak yang mengaku, tapi ada juga yang malah menunggu kesempatan lagi.",
+"u31l5-0": "Ada perusahaan yang punya kantor di banyak negara. Lalu untungnya \"dipindahkan\" ke negara yang pajaknya kecil.",
+"u31l5-1": "Lima warung terus menurunkan harga biar ramai. Akhirnya gak ada yang untung. Nah, pajak antarnegara juga gitu.",
+"u31l5-3": "Lalu banyak negara berjanji bersama. Pajak perusahaan besar, gak boleh lebih rendah dari lima belas persen.",
+"u32l1-0": "Kalau jembatannya kuat untuk sepuluh truk, biarkan lima aja yang lewat. Sisanya untuk jaga-jaga.",
+"u32l1-1": "Kamu kira barang ini nilainya seratus ribu. Beli cuma kalau harganya enam puluh ribu, siapa tahu tebakan kamu salah.",
+"u32l1-4": "Berangkat lebih awal biar gak telat kalau macet. Nah, uang juga butuh sisa kayak gitu.",
+"u32l2-0": "Bermainlah di permainan yang aturannya kamu mengerti. Kalau di permainan lain, kamu gampang kalah.",
+"u32l2-2": "Kamu mau sehat? Coba dibalik, apa ya yang bikin sakit? Lalu hindari itu. Sering kali, cara itu lebih mudah.",
+"u32l3-0": "Kalau merapikan kamar dapat permen, anak-anak pasti merapikan kamar. Orang itu melakukan apa yang ada hadiahnya.",
+"u32l3-1": "Ada hadiah untuk tiap ekor tikus. Eh, orang malah memelihara tikus biar dapat hadiah lebih banyak.",
+"u32l3-3": "Sebelum memutuskan, tanya dulu \"lalu apa?\" Terus tanya sekali lagi. Akibat yang kedua itu sering mengejutkan.",
+"u33l1-0": "Orang yang meminjamkan uang ke raja, jadi ikut berkuasa. Soalnya raja pun butuh dia.",
+"u33l1-2": "Kalau raja gak mau membayar utangnya, kamu mau melapor ke siapa? Hakimnya aja, orangnya raja.",
+"u33l2-0": "Kakek yang menanam pohon, ayah yang merawatnya, lalu cucu yang menebangnya. Kisah kayak gini ada di banyak negara.",
+"u33l2-1": "Keluarga paling kaya di Amerika, membangun rumah kayak istana. Beberapa puluh tahun kemudian, uangnya habis.",
+"u33l2-2": "Biar pohonnya gak ditebang, sebagian keluarga membuat aturan. Buahnya boleh dimakan, tapi pohonnya jangan.",
+"u33l3-0": "Satu orang menguasai hampir semua pabrik minyak. Lalu pemerintah memecahnya jadi banyak bagian.",
+"u33l3-1": "Waktu bank-bank hampir jatuh, ada satu orang kaya yang menolong. Lalu orang berpikir, jangan sampai kita bergantung pada satu orang.",
+"u33l4-0": "Pemilik mal itu gak menjual baju. Dia menyewakan tempat, dan tempatnya mahal karena banyak orang yang datang.",
+"u33l4-2": "Ada rumah, kantor, dan mal di satu tempat. Jadi orang yang tinggal di sana, otomatis jadi pengunjung malnya.",
+"u33l4-4": "Membangun mal itu butuh uang pinjaman bertahun-tahun. Waktu krisis datang, banyak yang berhenti di tengah jalan.",
+"u34l1-0": "Bola salju kecil, digulingkan dari puncak. Makin lama menggelinding, makin besar. Nah, uang yang sabar juga gitu.",
+"u34l1-2": "Banyak kalimat bijak di internet yang ditempeli nama orang terkenal. Padahal dia gak pernah mengatakannya.",
+"u34l2-0": "Bayangkan ada tetangga yang tiap hari mau beli atau menjual rumah. Harganya tergantung suasana hatinya.",
+"u34l2-2": "Waktu semua orang berebut, kamu tenang. Waktu semua orang lari, kamu lihat baik-baik.",
+"u34l3-0": "\"Kali ini pasti beda!\" kata orang, setiap kali. Biasanya ujungnya sama aja.",
+"u34l3-2": "Barangnya ganti-ganti, ada bunga, radio sampai internet. Tapi ceritanya sama, semuanya berebut, lalu semuanya rugi.",
+"u40l1-0": "Kamu ingat gak waktu baru mulai? Sekarang kamu udah tahu banyak sekali, lho. Ayo, kita rapikan.",
+"u40l1-1": "Semua pelajaran kamu tadi, ternyata cuma tujuh ide. Lihat, kamu udah kenal semuanya.",
+"u40l1-3": "Kakak dapat kue lebih banyak. Kakaknya senang, tapi jatah adik jadi berkurang. Jadi selalu tanya, siapa ya yang kena, lalu apa yang terjadi?",
+"u41l1-0": "Es krimnya tinggal satu, tapi ada sepuluh anak yang mau. Yang berani bayar paling mahal, dia yang dapat. Nah, begitulah harga jadi naik.",
+"u41l1-2": "Kalau es teh laku mahal, besok banyak yang ikut jualan es teh. Penjualnya jadi banyak, jadi harganya turun lagi.",
+"u41l2-0": "Bahan gelang kamu itu lima ribu, tapi cuma boleh dijual tiga ribu. Kamu pasti berhenti membuatnya, kan?",
+"u41l2-1": "Di tahun dua ribu dua puluh dua, pemerintah melarang minyak goreng dijual mahal. Akibatnya, minyak goreng malah susah dicari di toko.",
+"u41l2-3": "Lebih dari seribu tujuh ratus tahun lalu, kaisar Romawi melarang harga naik. Eh, penjual malah menyembunyikan barangnya.",
+"u41l3-0": "Harga cabai naik. Penjual sambal jadi sedih, tapi petani cabai senang. Jadi kejadiannya satu, tapi yang dirasakan beda.",
+"u41l3-2": "Kalau kartu domino yang pertama jatuh, yang lain ikut jatuh. Aturan harga juga gitu, ada akibat yang baru terlihat belakangan.",
+"u42l1-0": "Penjual nasi mau menerima kertas lima puluh ribu karena dia yakin, kertas itu bisa dipakai lagi untuk belanja.",
+"u42l1-1": "Dengan uang, kamu bisa beli jeruk tanpa harus punya apel yang disukai penjualnya.",
+"u42l1-4": "Kalau semua orang takut uangnya besok gak laku, hari ini mereka cepat-cepat membelanjakannya.",
+"u42l2-0": "Dulu lima ribu itu dapat dua es krim, sekarang cuma dapat satu. Nah, harga yang naik pelan-pelan kayak gini namanya itu \"inflasi\".",
+"u42l2-1": "Tiba-tiba semua anak punya uang dua kali lipat, tapi es krimnya tetap sepuluh. Harga es krimnya pasti naik.",
+"u42l2-3": "Pemerintah kehabisan uang, lalu mencetak uang baru. Uangnya jadi terlalu banyak dan harganya melonjak.",
+"u42l3-0": "Kalau semua harga naik, uang di celengan jadi bisa beli lebih sedikit. Tapi orang yang punya utang justru terasa lebih ringan.",
+"u42l3-2": "Ada satu bank yang tugasnya itu menjaga biar harga gak naik terlalu cepat. Namanya itu \"Bank Indonesia\".",
+"u43l1-0": "Teman kamu mau pinjam uang selama setahun. Jadi kamu gak bisa jajan dulu. Wajar kan, kalau kamu minta sedikit lebih waktu dikembalikan.",
+"u43l1-2": "Bola salju yang menggelinding itu makin lama makin besar. Nah, uang yang bunganya gak diambil juga gitu.",
+"u43l1-4": "Ada trik cepat, yaitu tujuh puluh dua dibagi dengan bunganya. Hasilnya itu kira-kira berapa tahun uang kamu jadi dua kali lipat.",
+"u43l1-a0": "Dulu petani meminjam gandum, lalu mengembalikan sedikit lebih banyak setelah panen. Nah, lebihnya itu namanya \"bunga\".",
+"u43l2-0": "Kalau memanjat pohon tinggi, buahnya memang lebih banyak, tapi jatuhnya lebih sakit. Nah, menaruh uang juga gitu.",
+"u43l2-2": "Ada yang janji, uang kamu pasti jadi dua kali lipat? Coba tanya, kalau benar semudah itu, kenapa ya dia butuh uang kamu?",
+"u43l2-3": "Ada uang digital yang dijanjikan nilainya selalu satu dolar. Begitu orang-orang ragu, nilainya hancur, cuma dalam beberapa hari.",
+"u43l3-0": "Kalau meminjam jadi mahal, orang belanjanya lebih pelan dan harga berhenti berlari. Ini mirip menginjak rem sepeda.",
+"u43l3-1": "Harga di Amerika naik terlalu cepat. Lalu seorang ketua bank mengeremnya, keras banget. Dan itu berhasil, tapi banyak yang kesakitan.",
+"u43l3-3": "Bank sentral Amerika menginjak rem, dan Jakarta ikut terguncang. Jadi uang di dunia itu saling terhubung.",
+"u44l1-0": "Uang kamu sendiri cuma sedikit dan sisanya pinjam. Kalau harga rumahnya naik sedikit, uang kamu terasa naik banyak.",
+"u44l1-1": "Kaca pembesar yang sama juga bekerja waktu turun. Harganya turun sedikit aja, uang kamu bisa habis.",
+"u44l1-4": "Orang yang pintar banget pun bisa jatuh kalau utangnya terlalu besar.",
+"u44l2-0": "Uang yang kamu titipkan itu dipinjamkan bank ke orang lain. Jadi di bank, cuma disisakan sebagian.",
+"u44l2-2": "Di tahun seribu sembilan ratus sembilan puluh delapan, orang takut banknya tutup, lalu semuanya antre mengambil uang. Bank sebesar apa pun bisa kehabisan.",
+"u44l2-4": "Setelah kejadian buruk itu dibuatlah penjaga, jadi kalau banknya tutup, tabungan orang diganti sampai batas tertentu.",
+"u44l3-0": "Semua orang senang, meminjamnya makin banyak, lalu ada kejutan kecil, dan semuanya jatuh. Cerita kayak gini sering berulang.",
+"u44l3-1": "Pemerintah menutup enam belas bank. Orang jadi takut banknya yang berikutnya, lalu semuanya buru-buru mengambil uang.",
+"u45l1-0": "Setiap kamu belanja di minimarket, ada sedikit uang yang masuk ke negara. Nah, itu namanya \"pajak\".",
+"u45l1-1": "Uangnya dipakai untuk membayar guru, membangun jalan, dan rumah sakit. Jadi kamu ikut membayarnya, lho.",
+"u45l2-0": "Siapa ya yang mau membuat jalan untuk semua orang? Kalau sendirian kan sulit, jadi negara yang mengerjakannya.",
+"u45l2-1": "Harga bensin dinaikkan biar uang negara cukup. Lalu yang paling susah, dibantu langsung dengan uang.",
+"u45l3-0": "Nggak mau meminta pajak lebih, tapi juga gak mau berhemat. Akhirnya negara tergoda mencetak uang, dan harga pun naik.",
+"u45l3-1": "Dulu pajak ini dibuat cuma untuk membayar perang. Perangnya udah selesai, tapi pajaknya masih ada sampai sekarang.",
+"u46l1-0": "Uang juga bisa dibeli, lho. Satu dolar Amerika itu harganya sekitar enam belas ribu rupiah. Nah, harga itu namanya \"kurs\".",
+"u46l1-1": "Kalau banyak orang butuh dolar, dolarnya jadi mahal. Kalau banyak yang membawa dolar ke sini, jadi lebih murah.",
+"u46l2-0": "Air itu mengalir ke tempat yang lebih rendah dan uang mengalir ke tempat yang hasilnya lebih bagus.",
+"u46l2-1": "Satu toko di pasar bangkrut lalu orang jadi takut ke toko di sebelahnya. Nah, krisis itu menular kayak gitu.",
+"u46l3-0": "Kamu jago menggambar dan teman kamu jago melipat kertas. Kalau kalian bertukar, dua-duanya dapat hasil yang bagus.",
+"u46l3-1": "Mainan dari luar negeri itu lebih murah, jadi pembeli senang. Tapi pembuat mainan di sini, bisa kehilangan pekerjaan.",
+"u46l3-2": "Presiden Amerika memasang biaya tambahan untuk barang dari negara lain. Pasar di seluruh dunia langsung kaget.",
+"u47l1-0": "Menggali sawah itu pakai cangkul, atau pakai traktor ya? Waktunya sama, tapi hasilnya beda jauh. Nah, itulah yang membuat negara jadi kaya.",
+"u47l1-1": "Biar hasil kerjanya lebih banyak, orang butuh alat yang bagus, jalan yang bagus, dan sekolah yang bagus.",
+"u47l2-0": "Mesin bisa menenun lebih cepat daripada orang. Kainnya jadi murah, tapi para penenun kehilangan pekerjaan.",
+"u47l2-1": "Pabrik mobilnya jadi cepat banget, lalu gaji pekerjanya dinaikkan. Mereka jadi betah, dan bisa ikut beli mobil.",
+"u47l2-3": "Dulu mesin membantu otot kita. Sekarang mesin mulai membantu otak kita untuk menulis, menghitung, dan menjawab.",
+"u47l3-0": "Bayangkan kamu bersepeda di jalan menanjak. Jalannya terus naik, tapi kadang ada lubang yang mengguncang.",
+"u47l3-1": "Di tahun seribu sembilan ratus sembilan puluh delapan, semua hal buruk terjadi bersamaan. Dengan tujuh ide tadi, kamu bisa memahaminya satu per satu.",
+"u47l3-6": "Kamu hebat! Dasarnya udah selesai. Sekarang coba baca satu berita lalu tebak idenya.",
+"u50l1-0": "Negara juga bisa meminjam uang, lho, dan salah satunya dari kamu. Kamu dibayar bunga tiap bulan, lalu uang kamu kembali.",
+"u50l1-2": "Ada empat macam. Untuk membedakannya, cukup dua pertanyaan, yaitu boleh dijual lagi atau enggak, dan pakai bunga atau enggak.",
+"u50l1-a0": "Kalau sejuta orang meminjamkan sedikit-sedikit, jumlahnya jadi besar. Jadi negara pun bisa membangun.",
+"u50l2-0": "Kalau meminjamkan uang, kamu dapat bunga. Kalau ikut punya gedung, kamu dapat uang sewa. Nah, \"sukuk\" itu memilih cara yang kedua.",
+"u50l2-2": "Kamu dan teman-teman, ikut memiliki manfaat dari sebuah gedung. Lalu negara menyewanya dari kalian dan membayar sewanya.",
+"u50l2-a0": "Ada orang yang keyakinannya melarang bunga. Jadi \"sukuk\" dibuat biar mereka juga bisa ikut membantu mendanai.",
+"u50l3-0": "Teman yang rajin mengembalikan pinjaman, dapat nilai A. Yang sering lupa, dapat nilai jelek. Nah, negara juga dinilai kayak gitu.",
+"u50l3-2": "Guru pun bisa salah ngasih nilai. Di tahun dua ribu delapan, banyak utang berbahaya yang dikasih nilai paling bagus.",
+"u50l3-a0": "Terlalu banyak orang yang mau meminjam uang. Lalu ada yang membuat rapor biar kita tahu, siapa yang bisa dipercaya.",
+"u50l4-0": "Sebelum meminjami teman, kamu pasti menimbang dulu, dia bisa dipercaya gak ya? Terus nanti, uangnya masih cukup buat jajan gak ya?",
+"u50l4-2": "Di Jepang, harga lama sekali gak naik. Jadi orang mau meminjamkan uang dengan bunga yang hampir nol.",
+"u51l1-0": "Ada warung keluarga yang mau buka seratus cabang. Uangnya didapat dengan menjual sebagian kepemilikannya ke banyak orang.",
+"u51l1-2": "Kamu beli sepeda bekas dari tetangga. Uangnya itu ke tetangga kamu, bukan ke pabrik sepedanya. Nah, saham juga gitu.",
+"u51l2-0": "Kamu punya pohon mangga. Kamu bisa untung dari buahnya tiap tahun, atau dari menjual pohonnya dengan harga lebih mahal.",
+"u51l2-2": "Waktu kue dibagi, ada yang dapat duluan, tapi gak ikut memilih rasanya. Ada juga yang ikut memilih, tapi dapatnya belakangan.",
+"u51l3-0": "Yang mau beli menulis harganya, yang mau menjual juga. Kalau harganya cocok, jadilah jual beli.",
+"u51l3-1": "Kalau pembelinya lebih banyak, harganya naik. Kalau penjualnya lebih banyak, harganya turun. Coba geser dan lihat sendiri.",
+"u51l4-0": "Ada perusahaan yang udah besar dan tenang, ada juga yang masih kecil, tapi tumbuhnya cepat. Jadi sahamnya pun beda sifat.",
+"u51l4-2": "Waktu uangnya tipis, kamu tetap beli sabun, tapi menunda liburan. Jadi perusahaannya pun merasakan hal yang beda.",
+"u51l5-0": "Daripada memeriksa suhu ratusan orang, cukup lihat satu angka rata-rata. Nah, itulah gunanya \"indeks\".",
+"u51l5-1": "Kalau gajah pindah ke satu sisi perahu, perahunya jadi miring. Kalau semut yang pindah, ya gak terasa. Nah, perusahaan besar itu gajahnya.",
+"u51l6-0": "Pasar saham di Indonesia itu udah ada lebih dari seratus tahun, lho. Pasarnya pernah tutup lama, lalu dibuka lagi.",
+"u51l6-1": "Tiap kota itu punya pasar dengan jagoannya sendiri. Nah, bursa di tiap negara juga punya ciri khas.",
+"u52l1-0": "Kamu dan teman-teman patungan, beli sekeranjang buah. Tiap orang dapat bagian, sesuai uang yang ditaruh.",
+"u52l1-2": "Sopir yang ahli pun bisa kena macet. Jadi uang yang diurus ahlinya juga tetap bisa turun.",
+"u52l1-a0": "Kalau kamu cuma punya satu ayam dan ayamnya sakit, ya udah, habis. Tapi kalau patungan seratus ayam, jadi tenang.",
+"u52l2-0": "Ada kolam dangkal yang tenang, ada juga laut yang berombak. Pilihannya tergantung, seberapa siap kamu terkena ombak.",
+"u52l2-3": "Uangnya mau dipakai minggu depan atau saat kamu udah tua ya? Nah, jawabannya itu menentukan di mana tempat menaruhnya.",
+"u52l3-0": "Ada sekeranjang buah yang bisa kamu beli dan jual kapan aja, selama pasarnya buka. Nah, itulah yang namanya \"ETF\".",
+"u52l3-2": "Tiap tahun, ada yang mengambil sedikit dari celengan kamu. Memang sedikit, tapi lama-lama terasa. Coba geser dan lihat.",
+"u52l3-a0": "Memindahkan buah satu per satu itu repot. Jadi dibuatlah satu keranjang yang bisa dipindahkan sekaligus.",
+"u52l4-0": "Negara juga punya celengan, lho. Uangnya ditanam biar bertambah, dan bisa dipakai nanti.",
+"u52l4-2": "Norwegia dapat banyak uang dari minyak. Tapi yang boleh dipakai cuma sedikit tiap tahun, sisanya untuk cucu mereka.",
+"u53l1-0": "Bayangkan seribu orang masing-masing menyimpan sedikit uang. Kalau rumah satu orang terbakar, uangnya dipakai untuk menolong dia.",
+"u53l1-2": "Kalau yang ikut patungan cuma orang yang sedang sakit, uangnya cepat habis. Jadi yang sehat juga perlu ikut.",
+"u53l1-a0": "Dulu ada satu kebakaran besar yang menghabiskan ribuan rumah di London. Sesudah itu orang mulai patungan untuk berjaga-jaga.",
+"u53l2-0": "Semua orang di Indonesia, ikut patungan untuk berobat. Jadi yang sehat, membantu yang sedang sakit.",
+"u53l2-1": "Dokter itu harus dibayar. Bisa lewat patungan, lewat pajak, atau dari kantong sendiri. Jadi tiap negara memilih caranya.",
+"u53l3-0": "Kalau mulai menabung lebih awal, uangnya punya waktu lebih lama untuk tumbuh. Coba geser umurnya lalu bandingkan.",
+"u53l3-2": "Kita kan suka bilang, \"nanti aja\". Karena itu gaji dipotong sedikit tiap bulan untuk masa tua.",
+"u53l3-a0": "Kakek udah gak kuat bekerja, tapi tetap perlu makan. Karena itulah, ada yang namanya \"uang pensiun\".",
+"u53l4-0": "Makin lama mencicil, tiap bulannya memang terasa ringan, tapi total yang dibayar jadi makin banyak. Coba geser dan lihat.",
+"u53l4-2": "Beberapa tahun pertama, cicilannya murah, lalu tiba-tiba naik. Jadi tanya dulu, berapa cicilannya setelah promonya habis.",
+"u53l4-a0": "Rumah itu terlalu mahal untuk dibayar sekarang. Jadi banknya membayar dulu lalu kamu membayar ke bank, sedikit tiap bulan.",
+"u54l1-0": "Rumah sakit, puskesmas, dan apotek itu sama-sama soal kesehatan, tapi tugasnya beda. Nah, bank juga gitu.",
+"u54l1-2": "Kalau menitipkan sepeda, kamu pasti tanya, siapa yang mengganti kalau hilang. Nah, menitipkan uang juga harus gitu.",
+"u54l1-a0": "Ada warga miskin yang meminjam uang dengan bunga yang berat banget. Lalu seorang pejabat menolong dengan uang kas masjid.",
+"u54l2-0": "Kamu mau motor, tapi uangnya kurang. Jadi bank membelinya dulu, lalu menjualnya ke kamu, sedikit lebih mahal, dan dicicil.",
+"u54l2-2": "Ini kayak menanam pohon bersama. Kalau buahnya banyak, bagian kamu banyak. Kalau buahnya sedikit, bagian kamu juga sedikit.",
+"u54l2-a0": "Sebagian orang gak mau pakai bunga karena keyakinannya. Jadi dibuatlah bank dengan cara yang berbeda.",
+"u54l3-0": "Bayangkan ada satu pintu dengan sepuluh kunci yang berbeda. Sekarang satu kunci bisa membuka semua pintu.",
+"u54l3-2": "India dan Brasil, punya cara membayar lewat HP yang mirip. Uangnya pindah, cuma dalam hitungan detik.",
+"u55l1-0": "Harga permen naik, kamu berhenti beli. Harga beras naik, kamu tetap aja beli. Coba geser dan lihat sendiri.",
+"u55l1-2": "Sebelum menebak, tanya dulu, kalau ini mahal, bisa diganti yang lain gak ya? Kalau gak bisa, orang tetap beli.",
+"u55l1-a0": "Tanpa garam, makanan jadi hambar, dan cepat busuk. Semua orang pasti membelinya, jadi raja memungut uang dari garam.",
+"u55l2-0": "Semua petani panen bersamaan, berasnya jadi kebanyakan lalu harganya jatuh. Jadi pemerintah beli sebagian biar petani gak rugi.",
+"u55l2-2": "Kalau ada yang janji beli semua kue kamu, kamu pasti membuat sebanyak mungkin. Akhirnya kuenya menumpuk.",
+"u55l3-0": "Di bus yang sama, harga tiketnya bisa beda, lho. Yang pesan duluan bayar murah, yang mendadak bayar mahal.",
+"u55l3-2": "Pelajar dapat harga murah dan yang buru-buru bayar mahal. Jadi penjual itu menebak, seberapa sanggup kamu membayar.",
+"u55l3-a0": "Kelas yang termurah, sengaja dibuat gak nyaman. Biar orang yang punya uang, mau membayar kelas yang lebih mahal.",
+"u56l1-0": "Negara juga punya celengan untuk keadaan darurat. Isinya itu dolar, karena penjual di luar negeri gak mau rupiah.",
+"u56l1-2": "Kalau kamu berhenti dapat uang, tabungan kamu cukup untuk makan berapa bulan ya? Nah, negara juga dihitung dengan cara yang sama.",
+"u56l1-a0": "Di tahun seribu sembilan ratus sembilan puluh tujuh, celengannya terlalu kecil waktu badai datang. Sesudah itu, banyak negara menabung lebih banyak.",
+"u56l2-0": "Layangan itu bisa dilepas ikut angin atau diikat ke tiang. Nah, uang sebuah negara juga gitu.",
+"u56l2-2": "Kalau kamu meminjam sepeda teman, kamu ikut aturan dia. Nah, pakai uang negara lain juga gitu.",
+"u56l3-0": "Burger yang sama, harganya beda-beda di tiap negara. Dari situ, kita bisa menebak, uang mana yang sedang murah.",
+"u56l3-2": "HP itu bisa dikirim ke mana aja, jadi harganya mirip. Kalau potong rambut kan gak bisa dikirim, jadi harganya beda jauh.",
+"u57l1-0": "Utang seratus juta itu berat atau ringan ya? Tergantung gaji kamu. Nah, negara juga dihitung gitu.",
+"u57l1-2": "Jepang berutang banyak, tapi sebagian besar ke orangnya sendiri dan bunganya kecil. Karena itu Jepang masih sanggup.",
+"u57l1-a0": "Beberapa negara mau pakai uang yang sama. Jadi mereka sepakat, jangan ada yang berutang terlalu banyak.",
+"u57l2-0": "Kalau belanja seratus ribu, berapa ya tambahannya untuk negara? Di Singapura sembilan ribu, di Denmark dua puluh lima ribu.",
+"u57l2-1": "Kalau iurannya besar, sekolah dan rumah sakit bisa gratis. Kalau iurannya kecil, kamu bayar lebih banyak sendiri.",
+"u57l3-0": "Yang memegang uang kelas, gak boleh memeriksa catatannya sendiri. Jadi harus ada orang lain.",
+"u57l3-2": "Kalau catatan uangnya ditempel di dinding, semua orang bisa bertanya. Kalau disembunyikan, orang jadi curiga.",
+"u57l3-a0": "Waktu itu Indonesia masih berperang, tapi udah menunjuk orang untuk memeriksa uang negara. Sepenting itu, lho.",
+"u58l1-0": "Meminjam uang mudah banget, jadi semua orang beli tanah dan saham. Harganya terbang, lalu jatuh.",
+"u58l1-2": "Harga rumahnya jatuh, tapi utangnya tetap. Orang jadi sibuk membayar utang bertahun-tahun, jadi jarang belanja.",
+"u58l2-0": "Karena ikut klub yang dipercaya, Yunani jadi mudah meminjam uang. Ternyata utangnya jauh lebih besar dari yang diakui.",
+"u58l2-2": "Rupiah itu bisa melemah, jadi barang kita terasa murah di luar negeri. Kalau Yunani pakai uang bersama, jadi gak bisa gitu.",
+"u58l3-0": "Negara ini perlu dolar untuk beli bensin dan obat. Dolarnya habis, jadi orang-orang antre berjam-jam.",
+"u58l3-2": "Ada dua rumah yang kena hujan yang sama. Yang atapnya kuat, gak bocor. Nah, simpanan dolar itu kayak atapnya.",
+"u58l4-0": "Sebelum demam itu ada tandanya kayak lemas dan menggigil. Nah, sebelum krisis juga ada tanda yang bisa dikenali.",
+"u58l4-2": "Tanda yang sama, bisa muncul di dompet kamu. Misalnya, cicilan kamu bertambah lebih cepat daripada gaji.",
+"u59l1-0": "Dulu Korea itu miskin. Lalu mereka naik tangga satu-satu, mulai dari baju, lalu kapal, lalu mobil, lalu HP.",
+"u59l1-2": "Yang gak punya kebun, harus pandai membuat sesuatu. Yang punya kebun luas, sering merasa cukup dengan menjual buahnya.",
+"u59l2-0": "Banyak orang yang bekerja tanpa gaji tetap. Jadi kalau hari ini sakit, hari ini gak dapat uang.",
+"u59l2-2": "Itu bukan karena malas, lho. Mengurus izin itu repot dan mahal, dan pekerjaan di pabrik gak cukup untuk semua orang.",
+"u59l3-0": "Makin banyak kakek dan nenek, makin sedikit anak muda yang membantu. Coba geser dan lihat bebannya.",
+"u59l3-2": "Jepang udah kaya sebelum warganya menua. Jadi Indonesia harus menabung selagi masih banyak anak muda.",
+"u60l1-0": "Tukang es dapat uang dari menjual es. Kalau aplikasi gratis, dapat uangnya dari iklan. Jadi caranya beda-beda.",
+"u60l1-2": "Bioskop senang kalau kamu menonton, tapi lebih senang lagi kalau kamu beli popcorn. Soalnya untungnya lebih banyak di situ.",
+"u60l1-a0": "Koran ini dijual murah banget biar banyak yang baca. Lalu toko-toko membayar koran itu untuk memasang iklan.",
+"u60l2-0": "Kamu membuka kedai kopi. Tiap bulan, ada sewa yang harus dibayar. Jadi berapa gelas ya yang harus laku biar gak rugi?",
+"u60l2-2": "Sewa kedainya tetap dibayar, walaupun hujan dan sepi. Kalau gelas dan kopi, baru terpakai kalau ada pembeli.",
+"u60l3-0": "Aplikasinya ngasih kamu makan murah, padahal dia rugi tiap kali kamu pesan. Coba geser dan lihat ruginya.",
+"u60l3-2": "Ini kayak ngasih es gratis biar semua orang datang ke warung kamu. Nanti, setelah warung lain tutup, harganya baru naik.",
+"u60l3-a0": "Ada dua toko yang sama-sama rugi. Yang satu rugi karena membangun gudang, yang satu lagi karena menjual terlalu murah.",
+"u60l4-0": "Kastil itu punya parit biar musuh sulit masuk. Nah, usaha yang kuat juga punya sesuatu yang sulit ditiru.",
+"u60l4-2": "Dulu Kodak itu rajanya kamera. Dunia berubah, tapi Kodak terlambat ikut berubah, lalu bangkrut.",
+"u61l1-0": "Ayam berkokok, lalu matahari terbit. Apa ayamnya yang membuat matahari terbit? Ya tentu enggak.",
+"u61l1-2": "Sebelum percaya kalau \"A menyebabkan B\", tanya dulu. Jangan-jangan terbalik, atau ada penyebab lain, atau cuma kebetulan ya?",
+"u61l1-a0": "Semua orang mengira, baunya yang bikin sakit. Lalu seorang dokter menggambar peta dan menemukan, ternyata airnya yang kotor.",
+"u61l2-0": "Kita cuma melihat pesawat yang pulang. Pesawat yang jatuh, gak bisa bercerita. Padahal ceritanya itu yang paling penting.",
+"u61l2-2": "Di TV, kamu melihat satu orang yang sukses. Tapi seribu orang yang gagal, gak diundang.",
+"u61l3-0": "Ada seribu tiket, tapi pemenangnya cuma satu. Kalau kamu beli semuanya, uang kamu malah berkurang.",
+"u61l3-2": "Menyeberang tanpa melihat lalu selamat, itu bukan berarti pintar. Itu cuma beruntung.",
+"u61l3-a0": "Dua orang teman sedang bermain lalu berhenti di tengah. Hadiahnya dibagi gimana ya? Nah, dari pertanyaan itulah, lahir ilmu peluang.",
+"tb0": "Tebak dulu, yuk! Uang seratus ribu disimpan di laci selama sepuluh tahun. Nanti bisa beli barang sebanyak sekarang gak ya?",
+"tb1": "Tebak dulu, yuk! Harga cabai tiba-tiba naik dua kali lipat. Siapa ya yang malah senang?",
+"tb2": "Tebak dulu, yuk! Semua nasabah menarik uangnya di hari yang sama. Banknya sanggup gak ya membayar semuanya?",
+"tb3": "Tebak dulu, yuk! Rupiah melemah terhadap dolar. Harga mi instan bisa ikut naik gak ya?",
+"tb4": "Tebak dulu, yuk! Negara itu bisa mencetak uang. Kalau dicetak dua kali lipat, semua orang jadi kaya gak ya?",
+"tb5": "Tebak dulu, yuk! Ada yang menawarkan untung sepuluh persen sebulan, katanya pasti, dan tanpa risiko. Ini tanda apa ya?",
+"tb6": "Tebak dulu, yuk! Harga beras dipatok jauh di bawah harga pasar. Berasnya jadi gimana ya?",
+"tb7": "Tebak dulu, yuk! Uang kamu tumbuh enam persen setahun. Kira-kira berapa lama ya sampai jadi dua kali lipat?",
+"tb8": "Tebak dulu, yuk! Kamu kuliah selama empat tahun dan uang kuliahnya gratis. Berarti gak ada biayanya dong?",
+"tb9": "Tebak dulu, yuk! Suku bunga bank naik. Harga saham biasanya cenderung gimana ya?",
+"tb10": "Tebak dulu, yuk! Kamu beli aset seratus juta dan delapan puluh juta di antaranya itu utang. Lalu harganya turun dua puluh persen. Sisa modal kamu berapa ya?",
+"tb11": "Tebak dulu, yuk! Pendapatan terbesar negara Indonesia itu dari mana ya?",
+"tb12": "Tebak dulu, yuk! Uang kertas seratus ribu itu dijamin dengan emas di bank gak ya?",
+"tb13": "Tebak dulu, yuk! Gaji kamu naik dan masuk ke tarif pajak lima belas persen. Jadi seluruh gaji kamu kena lima belas persen gak ya?",
+"tb14": "Tebak dulu, yuk! Negara A memasang tarif impor yang tinggi. Siapa ya yang biasanya paling banyak menanggung biayanya?",
+"tb15": "Tebak dulu, yuk! Ada mesin uap, listrik lalu internet. Teknologi baru itu lebih sering apa ya?",
+"tb16": "Tebak dulu, yuk! Cicilan tiga ratus ribu sebulan, pasti lebih murah gak ya daripada lima ratus ribu?",
+"tb17": "Tebak dulu, yuk! Tabungan di bank itu dijamin LPS sampai berapa ya untuk tiap nasabah di tiap bank?",
+"tb18": "Tebak dulu, yuk! Kata \"ekonomi\" itu dari bahasa Yunani. Arti awalnya apa ya?",
+"tb19": "Tebak dulu, yuk! Dalam jangka panjang, negara jadi makmur itu terutama karena apa ya?",
+"tb20": "Tebak dulu, yuk! Rupiah melemah terhadap dolar. Siapa ya yang diuntungkan?"
+},
+"en": {}
+},
+"nilai": {
+"id": {
+"ok1": [
+4.99,
+1.0,
+1,
+"bagus."
+],
+"ok2": [
+4.82,
+0.889,
+1,
+"tpat."
+],
+"ok3": [
+5.5,
+1.0,
+1,
+"mantap."
+],
+"ok4": [
+4.32,
+0.706,
+1,
+"Easy Weezy."
+],
+"ok5": [
+5.5,
+1.0,
+1,
+"Wiz tastic."
+],
+"ok6": [
+4.55,
+0.762,
+1,
+"spelsakces."
+],
+"ok7": [
+5.25,
+1.0,
+1.0,
+"wah kamu cepat belajar."
+],
+"ok8": [
+5.08,
+1.0,
+1,
+"betul banget."
+],
+"bad1": [
+5.45,
+1.0,
+1,
+"hampir enggak apa apa kok."
+],
+"bad2": [
+4.69,
+0.941,
+0.98,
+"bilum tepat nih yu kita lihat jawabanya."
+],
+"bad3": [
+3.76,
+0.973,
+0.97,
+"ups naah ini yang benar."
+],
+"again1": [
+4.02,
+0.967,
+0.97,
+"tenang ajah nanti kita ulang lagi yah."
+],
+"pick1": [
+5.11,
+0.938,
+0.94,
+"pili yang tepat yah."
+],
+"pick2": [
+4.53,
+0.977,
+0.98,
+"menurut kamu yang mana yah."
+],
+"pick3": [
+5.02,
+0.909,
+1,
+"h coba tebak."
+],
+"pick4": [
+5.29,
+0.97,
+0.94,
+"ah yo kamu pasti bisa."
+],
+"tf1": [
+5.2,
+1.0,
+1.0,
+"ini benar atau salah ya."
+],
+"tf2": [
+4.53,
+0.933,
+0.93,
+"hini benar enggak ya."
+],
+"match1": [
+5.08,
+0.914,
+1,
+"kari pasangannya yu."
+],
+"match2": [
+5.52,
+1.0,
+1.0,
+"mana ya yang cocok."
+],
+"build1": [
+5.45,
+1.0,
+1,
+"susun kalimatnya ya."
+],
+"build2": [
+4.77,
+1.0,
+1.0,
+"kata apa ya yang berikutnya."
+],
+"blank1": [
+5.4,
+0.976,
+1,
+"leng kapi kalimatnya yah."
+],
+"blank2": [
+5.29,
+1.0,
+1.0,
+"kata apaya yang hilang."
+],
+"order1": [
+5.45,
+1.0,
+1,
+"urutkan yuk."
+],
+"order2": [
+5.81,
+1.0,
+1.0,
+"mana ya yang lebih dulu."
+],
+"when1": [
+5.71,
+1.0,
+1.0,
+"kapan ya ini terjadi."
+],
+"start1": [
+4.41,
+0.875,
+1,
+"yuk molai."
+],
+"start2": [
+5.21,
+0.971,
+1,
+"udah sia belajar ayo."
+],
+"start3": [
+4.75,
+0.958,
+1,
+"halo lagi lanjut belajar yok."
+],
+"sim1": [
+5.3,
+0.985,
+0.95,
+"coba geser terus liat apa yang terjadi."
+],
+"end1": [
+4.66,
+0.976,
+1,
+"pelajaran selesai kren."
+],
+"end2": [
+5.43,
+1.0,
+1,
+"satu langkah lagi hebat."
+],
+"perfect1": [
+5.5,
+1.0,
+1,
+"semua benar luar biasa."
+],
+"out1": [
+3.77,
+0.979,
+0.88,
+"gak apa-apa kita coba lagi yah."
+],
+"home1": [
+5.1,
+0.957,
+1,
+"te bak dulu yu."
+],
+"ob0": [
+4.42,
+0.986,
+1,
+"hello aku wizlet di sini kamu belajar gambaran besar ekonomi tanpa pusing belum tahu apa-apa justru pas banget kita mulai dari nol ya."
+],
+"ob1": [
+5.33,
+0.984,
+1.0,
+"kamu mau blajar berapa menit sehari."
+],
+"ob2": [
+3.02,
+0.933,
+0.89,
+"ren kana kamu dasiap ayo kita mulai."
+],
+"g-susun": [
+4.65,
+0.985,
+0.97,
+"susun kejadian sejarah dari yang paling lamah sampai yang paling baru kamu cuman melihat judulnya ajah tanpa tahunnya."
+],
+"g-tahun": [
+5.22,
+0.993,
+0.99,
+"ada lima kejadian dan lima tebakan tahun makin dekatebakan kamu makin besar poinnya."
+],
+"g-rima": [
+5.09,
+0.983,
+0.97,
+"sejara itu ngga ber ulang persis tapi polanya mirip-mirip atau berima baca dulu situasi rekaannya lalu tebak pola lama mana yang sedang terulang."
+],
+"g-siapa": [
+4.54,
+0.988,
+0.98,
+"adalapan kutipan asli dari investor pengusaha dan pemikir coba tebak siapa yang mengatakannya."
+],
+"g-bank": [
+5.32,
+0.984,
+0.96,
+"kamu jadi ketua benk central selama dua belas kuartal jaga inflasinya dekat dengan target dua koma lima persen tapi jangan sampai ekonominya mati."
+],
+"p-susun": [
+4.57,
+0.955,
+0.98,
+"yang ini ditaru di mana yah."
+],
+"p-tahun": [
+5.48,
+1.0,
+1.0,
+"ini tahun berapa ya."
+],
+"p-rima": [
+4.79,
+0.978,
+0.98,
+"ini mirip pola yang mana yah."
+],
+"p-siapa": [
+5.46,
+1.0,
+1.0,
+"siapa ya yang bilang ini."
+],
+"p-bank": [
+5.25,
+0.985,
+0.98,
+"mau dinaikan ditahan atau diturunkan."
+],
+"r-bank": [
+4.53,
+0.93,
+0.95,
+"oke kita lihat efect nya ya."
+],
+"gend1": [
+4.97,
+1.0,
+1,
+"selesai mau main lagi enggak."
+],
+"gend2": [
+5.33,
+0.963,
+1,
+"rekor baru kren."
+],
+"daily1": [
+4.42,
+1.0,
+1.0,
+"ini berita hari ini bacanya pelan-pelan aja ya."
+],
+"daily2": [
+4.95,
+0.98,
+0.97,
+"kamu udah selesai bacah mantap."
+],
+"u0l1-0": [
+4.84,
+0.984,
+0.98,
+"kamu mau lima mainan tapi uang kamu cuman cukup untuk satu semua orang punya masalah yang sama loh termasuk negara."
+],
+"u0l1-2": [
+5.25,
+0.99,
+0.99,
+"kalau uang kamu cuman cukup untuk satu berarti kamu harus memilih nah ilmu ekonomi itu belajar soal memilih kaya gitu."
+],
+"u0l2-0": [
+5.33,
+1.0,
+1.0,
+"kamu memilih main jadi kamu enggak ikut jaga toko dan enggak dapat upah nah upah yang kamu lepas itu juga termasuk harga dari bermain."
+],
+"u0l2-2": [
+4.76,
+0.973,
+0.95,
+"kaartu yang cuman ada satu di dunia pasti mahal kala kaartu yang semua orang punya ya murah."
+],
+"u0l2-4": [
+5.4,
+0.984,
+0.97,
+"dulu belanda memilih pulau kecil yang penuh pala dan melepas menhatan soalnya waktu itu pala lebih berharga."
+],
+"u0l3-0": [
+5.1,
+0.979,
+0.92,
+"iwo mengatur uang belanja biar cukup untuk sebulan nah itulah arti pertama dari kata ekonomi ya itu mengurus rumah."
+],
+"u0l3-2": [
+4.17,
+0.995,
+0.99,
+"kala uang dirumah perlu diatur wang negara juga perlu lama-lama kata ekonomi dipakai juga untuk mengurus negara."
+],
+"u1l1-0": [
+5.03,
+0.986,
+0.99,
+"kamu mau menukar stiker dengan kelereng tapi teman kamu nggak mau stiker nah tukar menukar barang kaa gini nahmanya itu barter."
+],
+"u1l1-2": [
+5.26,
+0.995,
+0.98,
+"dulu orang membayar pakai logam dan logamnya harus ditimbang dulu lalu raja ngasicap di logamnya jadi enggak perlu di timbang lagi."
+],
+"u1l2-0": [
+4.91,
+0.994,
+0.98,
+"koin sekarung itu berat kan jadi koinnya dititipkan dan yang dibawa cuman kertas tan da titipannya aja."
+],
+"u1l2-1": [
+5.37,
+0.995,
+0.98,
+"wang itu sebenarnya cuman kertas biasa kertasnya jadi berharga karena semua orang percaya kertas itu bisa dipakai belanja."
+],
+"u1l3-0": [
+5.16,
+0.987,
+0.99,
+"ini kaya skor digim jadi enggak da koin yang benar-benar pindah cuma angkanya aja yang berubah."
+],
+"u1l3-2": [
+4.61,
+0.974,
+0.89,
+"kalau kris itu uang rupiah kamu yang dibayar lewat hape kalau bitkoin itu uwang lain yang nggak dijaga oleh bang mana pun."
+],
+"u2l1-0": [
+4.83,
+0.995,
+0.99,
+"bank itu kaya teman bersama dia menerima uang dari orang yang punya lebih lalu meminjamkannya ke orang yang butuh."
+],
+"u2l1-2": [
+4.56,
+0.994,
+0.97,
+"meminjam sepeda itu harus bayar sewa kaan nah meminjam uang juga gitu dan sewanya itu disebut bunga."
+],
+"u2l1-a0": [
+5.41,
+1.0,
+1.0,
+"membawa sekantong koin itu berat dan rawan dicuri jadi orang menitipkannya ke penukar uang."
+],
+"u2l2-0": [
+4.91,
+0.99,
+0.96,
+"uang kamu itu sedang dipinjamkan ke orang lain jadi kalau semua orang mengambil uangnya hari ini bangnya nggak punya cukup uang."
+],
+"u2l2-3": [
+4.45,
+0.971,
+0.96,
+"dua kali bang ditutup dan orang yang menabung di bang lain jadi iku takut rasa takut itu memang menular."
+],
+"u2l3-0": [
+5.28,
+0.987,
+0.98,
+"kalau bangnya bangkrut ada yang mengganti tabungan kamu kayak jaring di bawah pemain sirkus."
+],
+"u2l3-3": [
+5.0,
+1.0,
+0.97,
+"ada petugas yang memeriksa apakah bank dan aplikasi pinjaman itu bermain jujur namanya itu ojeka."
+],
+"u3l1-0": [
+4.68,
+1.0,
+1.0,
+"wangnya tetap sepuluh ribu tapi baksonya makin sedikit nah hargayang naik terus begini namanya itu inflasi."
+],
+"u3l1-3": [
+5.32,
+0.989,
+0.98,
+"kalau uang ada di mana-manah orang jadi gampang membelanjakannya penjual pun jadi berani menaikan harga."
+],
+"u3l2-0": [
+4.75,
+0.984,
+0.97,
+"bayangkan harga nasi goreng naik setiap hari bahkan pagi dan sore pun beda uangnya jadi hampirngga ada artinya."
+],
+"u3l2-2": [
+4.78,
+0.981,
+0.97,
+"ini perna terjadi lo di indonesia ditahun serebu sembilan ratus enam puluhan uangnya terus dicetak jadi harganya terus naik."
+],
+"u3l3-0": [
+5.04,
+1.0,
+0.96,
+"kalau bank biasa itu menyimpan uang kamu kalau bank sentral itu menjaga semua bank dan menjaga nilai uang satu negara."
+],
+"u3l3-2": [
+5.28,
+1.0,
+0.97,
+"kalau ongkos meminjam uang naik orang jadi mikir dua kali sebelum belanja nah bank sentral itu bisa mengatur ongkosnya."
+],
+"u4l1-0": [
+5.42,
+0.986,
+0.98,
+"kalau mo belanja di amerika rupiah kamu harus di tukar dulu berapa rupiah ya untuk dapat satu dolar nah itulah yang namanya kurs."
+],
+"u4l1-2": [
+5.19,
+0.995,
+0.99,
+"dulu satu dolar itu lima belas ribu rupiah sekarang jadi tuju belas ribu angkanya naik tapi artinya rupiahnya justru melemah."
+],
+"u4l1-a0": [
+5.25,
+0.995,
+0.99,
+"setelah merdeka indonesia masih pakai uang jepang dan uang belanda setahun kemudian barulah kitab punya uang sendiri."
+],
+"u4l2-0": [
+5.3,
+0.987,
+0.99,
+"harga uang itu bisa ditentukan dan dijagah bisa juga dibiarkan naik turun kaya harga cabai."
+],
+"u4l2-3": [
+5.41,
+0.995,
+0.99,
+"pmerintah sengaja menurunkan nilai rupiah jadi barang dari indonesia terasa murah bagi pembeli di luar negeri."
+],
+"u4l3-0": [
+4.53,
+1.0,
+0.99,
+"utangnya itu dalam dolar tapi gajinya dalam rupiah begitu dolarnya jadi mahal utangnya terasa berkali kali lipat."
+],
+"u4l3-3": [
+4.33,
+0.99,
+0.99,
+"rupianya jatuh perusahan tutup harga naik orang-orang marah dan akhirnya presiden pun turun semuanya itu berantai."
+],
+"u5l1-0": [
+3.93,
+1.0,
+1.0,
+"bayangkan sebuah warung dipotong jadi seratus bagian kecil kalau kamu beli satu bagian berarti kamu ikut punya warung itu."
+],
+"u5l1-3": [
+5.35,
+1.0,
+1.0,
+"kalau kamu mau menjual potongan kamu harus ada tempat untuk bertemu pembelinya nah pasar potongan perusahaan itu namanya bursa."
+],
+"u5l1-a0": [
+4.94,
+1.0,
+0.99,
+"beli kapal sendirian itu terlalu mahal jadi banyak orang patungan lalu untung dan ruginya dibagi bersama."
+],
+"u5l2-0": [
+5.25,
+0.995,
+0.97,
+"semua orang berbut stiker yang sama sampai harganya jadi gila begitu mereka bosan stikernya enggak ada yang mau."
+],
+"u5l2-3": [
+4.75,
+1.0,
+1.0,
+"kalau ada satu orang berteriak kebakaran semuanya langsung lari kepintu dipasar saham jugagitu semuanya menjual bersamaan."
+],
+"u5l3-0": [
+4.93,
+0.99,
+0.97,
+"ada tas sa harga seratus ribu di jual cuma lima puluh ribu kalau tasnya memang bagus nah itu saat yang baik untuk beli."
+],
+"u5l3-2": [
+5.44,
+1.0,
+1.0,
+"pohonnya berbuah bijinya di tanam lagi lama-lama jadi banyak pohon nah uang yang hasilnya di tanam lagi juga gitu."
+],
+"u5l3-4": [
+4.93,
+1.0,
+1.0,
+"yang menang itu sering kali bukan yang paling pintar yang menang itu yang sabar dan gak boros membayar biaya."
+],
+"u6l1-0": [
+4.92,
+0.98,
+0.93,
+"negara punya katatan uang masuk dan uang keluar sama kayak keluarga kamu nah catatan untuk setahun itu namanya ape bn."
+],
+"u6l1-3": [
+5.42,
+0.996,
+0.99,
+"harga bensin itu seharusnya dua belas ribu tapi kamu cuman membayar sepuluh ribu sisanya di bayar oleh negara nah itulah yang namanya subsidi."
+],
+"u6l2-0": [
+4.39,
+0.983,
+0.96,
+"wang belanja negara itu kadang kurang jadi negara meminjam yang meminjamkan bisa bang bisa juga kamu lo."
+],
+"u6l2-2": [
+4.87,
+1.0,
+1.0,
+"berutang itu boleh asal sanggup membayar kalau nggak sanggup semua orang ikut menanggungnya sampai bertahun tahun."
+],
+"u6l3-0": [
+5.11,
+0.994,
+0.99,
+"dulu indonesia menjual banyak minyak tiba-tiba harganya naik empat kali lipat rasanya kaya dapat undian."
+],
+"u6l3-2": [
+5.31,
+0.994,
+0.99,
+"kalau warung kamu cuman menjual satu barang dan harganya jatuh kamu langsung susah negara juga gitu."
+],
+"u6l4-0": [
+4.88,
+0.975,
+0.94,
+"teman kamu pinjam uang lalu dia menulis dikertas aku utang kepadamu nah obligasi itu sebenarnya cumat kertas kai gitu."
+],
+"u6l4-2": [
+4.51,
+1.0,
+1.0,
+"membangun jembatan itu butuh uang yang banyak sekali enggak ada satu orang pun yang sanggup jadi sejuta orang meminjamkan sedikit-sedikit."
+],
+"u6l4-4": [
+5.22,
+0.989,
+0.98,
+"janji itu mengikat kaya tali karena itu surat utang dalam bahasa inggris disebut bon yang artinya ikatan."
+],
+"u6l4-6": [
+5.0,
+1.0,
+1.0,
+"yang perlu kamu ingat itu cuma tiga yaitu berapa yang kamu pinjamkan berapa hadiahnya tiap tahun dan kapan uang kamu kembali."
+],
+"u7l1-0": [
+5.33,
+1.0,
+1.0,
+"banyak perusahaan meminjam uang amerika karena bunganya murah tapi mereka lupa harga dolar itu bisa melonjak."
+],
+"u7l1-2": [
+4.9,
+0.99,
+0.98,
+"harga dolar melonjak utangnya membengkak dan orang-orang takut bangnya tutup jadi satu masalah memicu masalah berikutnya."
+],
+"u7l2-0": [
+5.29,
+0.985,
+0.96,
+"banyak orang amerika dipinjami uang untuk beli rumah yang terlalu mahal waktu mereka nggak sanggup bayar bangnya ikut jatu."
+],
+"u7l2-2": [
+5.08,
+1.0,
+1.0,
+"ada kapal besar di seberang laut yang oleng dan ombaknya sampai kesini tapi kali ini tabungan kita udah ada yang menjamin."
+],
+"u7l3-0": [
+4.26,
+1.0,
+1.0,
+"semua orang harus tinggal di rumah warung bus dan bioskop jadi sepi jadi uangnya berhenti berputar."
+],
+"u7l3-2": [
+4.99,
+1.0,
+1.0,
+"kalau ekonomi mengecil selama enam bulan berturut-turut itu disebut resesi indonesia mengalaminya di tahun dua ribu dua puluh."
+],
+"u8l1-0": [
+5.22,
+0.982,
+0.95,
+"negara itu juga bisa kehabisan uang lu lalu negaranya berkata maaf aku belum bisa membayar utangku."
+],
+"u8l1-2": [
+4.6,
+0.986,
+0.98,
+"bayangkan kamu berutang pakei permn teman kamu bukan permen kamu sendiri kalau permennya jadi mahal utang kamu jadi makin berat."
+],
+"u8l2-0": [
+4.59,
+0.99,
+0.98,
+"memin jem uang itu bisa membuat usaha cepat besar tapi cicilannya tetap harus dibayar walaupun jualannya lagi sepi."
+],
+"u8l2-2": [
+5.45,
+1.0,
+1.0,
+"ada sebuah perusahaan yang terus meminjam untuk membangun rumah begitu enggak boleh meminjam lagi perusahaannya jatuh."
+],
+"u8l3-0": [
+5.11,
+1.0,
+1.0,
+"kamu punya tiket yang ngasih tiga permen setahun tapi tiket yang baru ngasih lima jadi tiket kamu baru laku kalau dijual murah."
+],
+"u8l3-2": [
+4.78,
+1.0,
+1.0,
+"ada sebuah bank yang menyimpan banyak tiket lama dan harganya sedang turun begitu orang-orang tahu semuanya mengambil uangnya lewat hape."
+],
+"u8l3-4": [
+5.4,
+1.0,
+1.0,
+"selama kamu masih berutang yang meminjami bisa ikut mengatur setelah lunas kamu bebas memutuskan sendiri."
+],
+"u9l1-0": [
+3.65,
+0.985,
+0.98,
+"menyak goreng di dapur kamu itu berasal dari buah kelapa sawit dan indonesia yang menghasilkan paling banyak di dunia lo."
+],
+"u9l1-2": [
+4.32,
+1.0,
+0.99,
+"kalau orang luar mau membayar lebih mahal penjual mengirimnya ke sana akibatnya disini jadi kosong."
+],
+"u9l1-4": [
+4.88,
+1.0,
+1.0,
+"minyak dari buah sawit itu juga bisa jadi bahan bakar truk jadi indonesia enggak perlu beli solar terlalu banyak."
+],
+"u9l2-0": [
+3.96,
+0.99,
+0.97,
+"pabrik dan listrik di negara besar itu butuh batu barak kaya kompor butuh gas nah indonesia menjualnya kemana-mana."
+],
+"u9l2-2": [
+4.67,
+1.0,
+1.0,
+"kalau menjual payung waktu mulai hujan pasti laris tapi dua bulan kemudian musim kering jadi sepi waktu itu menentukan banget."
+],
+"u9l2-3": [
+4.79,
+0.995,
+0.98,
+"orang di rumah butu nasi tapi tetangga membayar lebih mahal jadi nasinya dijual kemana ya nah itu juga soal batu bara."
+],
+"u9l3-0": [
+5.07,
+0.985,
+0.94,
+"singkong mentah itu murah tapi kala jadi kripik lebih mahal jadi indonesia mau menjual kripiknya bukan singkongnya."
+],
+"u9l3-2": [
+4.42,
+0.99,
+0.99,
+"batu nikel sekarang gak bole lagi di jual mentah jadi pabriknya dibangun di sini dan hasil jualannya jau lebih besar."
+],
+"u9l3-4": [
+4.82,
+1.0,
+1.0,
+"menggali tanah itu menghasilkan uang tapi bisa merusak sungai dan hutan nah itu juga harus dihitung."
+],
+"u10l1-0": [
+5.26,
+0.989,
+1.0,
+"sempan sedikit uang untuk hari sial misalnya waktu kamu sakit atau hape kamu rusak itu namanya dana darurat."
+],
+"u10l1-2": [
+5.18,
+0.994,
+0.99,
+"payung itu harus siap waktu hujan turun uang jaga-jaga juga gitu harus ada tepat di saat kamu butu."
+],
+"u10l1-4": [
+5.37,
+0.994,
+1.0,
+"uang yang disimpan di bawah kasur itu bisa hilang atau dimakan rayap kalau dibangk lebih aman."
+],
+"u10l2-0": [
+4.41,
+0.978,
+0.93,
+"uang itu bisa tumbuh kaetan aman mau tau enggak kapan tingginya jadi dua kali lipat caranya tujuh puluh dua dibagi dengan angka tumbuhnya."
+],
+"u10l2-2": [
+3.6,
+0.99,
+0.98,
+"trik yang sama juga berlaku untuk harga kalau harga naik enam persen setahun dalam dua belas setahun jadi dua kali lipat."
+],
+"u10l2-4": [
+4.76,
+0.99,
+1.0,
+"amber yang bocor kecil nggak akan terasa hari ini tapi setelah tiga puluh tahun airnya hilang banyak nah biaya kecil juga gitu."
+],
+"u10l3-0": [
+5.2,
+0.994,
+0.98,
+"ada yang bilang titip wang ke saya pasti untung besar gak mungkin rugi hati-hati itu kalimat has penipu."
+],
+"u10l3-2": [
+4.87,
+0.968,
+0.92,
+"pennipu ngasih untung ke orang pertama padahal itu uang milik orang kedua kalau udaengga ada orang baru ya habis."
+],
+"u10l3-4": [
+5.02,
+0.972,
+0.94,
+"kaman kamu yang terkenal pun bisa salah jadi nama besar itu enggak menjamin uang kamu aman."
+],
+"u11l1-0": [
+5.3,
+1.0,
+1.0,
+"dulu raja mengira negara yang paling kaya itu yang emasnya paling banyak jadi emasnya ditumpuk di gudang."
+],
+"u11l1-2": [
+5.19,
+0.995,
+0.99,
+"ada yang berkata semua kekayaan itu tumbuh dari tanah petani yang menanam dan yang lain cuman membagi hasilnya."
+],
+"u11l1-3": [
+5.01,
+1.0,
+1.0,
+"lalu ada yang berkata bukan emas bukan juga tanah kekayaan itu datang dari orang yang bekerja dan membuat sesuatu."
+],
+"u11l2-0": [
+5.24,
+0.966,
+0.96,
+"beru membuat sepatu seharga seratus ribu tapi dia cuman dibayar tiga puluh ribu sisanya kemana yah nah itulah yang dipertanyakan oleh marks."
+],
+"u11l2-1": [
+5.08,
+0.982,
+0.98,
+"er itu penting banget tapi murah berlian itu enggak penting tapi mahal kenapa ya karena airnya ada banyak."
+],
+"u11l2-3": [
+4.99,
+1.0,
+1.0,
+"kalau semua orang takut belanja warung jadi sepi dan orang kehilangan kerja jadi harus ada yang mulai belanja dulu."
+],
+"u11l3-0": [
+4.98,
+1.0,
+1.0,
+"uang yang beredar terlalu banyak itu membuat harga naik jadi menurut ide ini jumlah uangnya yang harus dijaga."
+],
+"u11l3-2": [
+5.03,
+1.0,
+1.0,
+"kalau pajaknya kecil orang jadi lebih semangat bekerja itu idenya tapi uang negara juga jadi berkurang."
+],
+"u11l3-3": [
+3.65,
+1.0,
+1.0,
+"manusia itu bukan robot kehilangan seratus ribu terasa lebih sakit daripada senangnya mendapat seratus ribu."
+],
+"u12l1-0": [
+5.13,
+1.0,
+1.0,
+"ada yang beli rumah tua memperbaikinya lalu menjualnya lebih mahal nah di sini yang dibeli itu bukan rumah tapi perusahaan."
+],
+"u12l1-2": [
+5.28,
+1.0,
+1.0,
+"ada orang yang punya uang dan ada orang yang mengurusnya nah dua pihak ini punya nama sendiri sendiri."
+],
+"u12l1-3": [
+4.83,
+1.0,
+1.0,
+"orang yang mengurus uang itu di bayar dua kali ada upah tiap tahun lalu ada juga bagian dari untungnya."
+],
+"u12l2-0": [
+5.15,
+1.0,
+1.0,
+"kamu beli warung pakai wang pinjaman lalu utangnya dicicil dari hasil jualan warung itu sendiri."
+],
+"u12l2-1": [
+3.73,
+1.0,
+1.0,
+"kalau uang kamu sendiri cuma sedikit dan sisanya pinjaman untung kecil jadi terasa besar tapi rugi kecil juga jadi terasa besar."
+],
+"u12l2-3": [
+5.26,
+0.985,
+0.93,
+"beberapa orang kaya berebut beli perusahaan raksasah dan sebagian besar pakai uang pinjaman harganya jadi terus nait."
+],
+"u12l3-0": [
+5.48,
+0.995,
+1.0,
+"bank jadi takut meminjamkan uang keperusahaan yang berisiko lalu datang lapihak lain yang mau meminjamkan."
+],
+"u12l3-2": [
+4.82,
+0.993,
+1.0,
+"wang yang dipinjamkan dengan cara ini udah besar banget tapi keadaannya enggak muda dilihat."
+],
+"u12l3-4": [
+4.54,
+0.987,
+0.97,
+"tarnyata uang itu milik banyak pekerja biasa mereka itu sedang menabung untuk masa tuanya."
+],
+"u13l1-0": [
+4.22,
+0.989,
+0.99,
+"punnya saham itu kaya punya sepotong kue milik perusahaan kalau kuenya membesar potongan kamu ikut membesar."
+],
+"u13l1-1": [
+5.04,
+0.989,
+0.99,
+"orang yang mau menjual dan orang yang mau beli perlu bertemu di satu tempat aya pasar nah begitulah bursa lahir."
+],
+"u13l1-3": [
+5.23,
+1.0,
+1.0,
+"nilai rapor rata-rata itu menunjukkan keadaan satu kelas nah indeks itu melakukan hal yang sama untuk harga saham."
+],
+"u13l2-0": [
+5.22,
+1.0,
+1.0,
+"kalau meminjami teman uang kamu dijanjikan uangnya kembali kalau ikut punya warungnya kamu untung waktu ramai dan rugi waktu sepi."
+],
+"u13l2-1": [
+4.86,
+0.994,
+0.98,
+"hampir sembilan ratus tahun lalu kota venesia udah meminjam uang dari warganya jadi idek ini udah tua sekali."
+],
+"u13l2-3": [
+5.26,
+0.996,
+0.99,
+"kamu punya surat yang membayar enam rupiah tapi surat yang baru membayar delapan rupiah jadi punya kamu kurang laku dan harus dijua lebih murah."
+],
+"u13l2-5": [
+5.45,
+1.0,
+1.0,
+"teman kamu sering telat membayar utang kalau kamu tetap mau meminjami dia pasti kamu minta imbalan yang lebih besar."
+],
+"u13l3-0": [
+5.19,
+0.995,
+0.99,
+"meminjamkan sepeda sehari itu lebih tenang daripada setahun nah di sini uangnya cuman dipinjamkan sebentar aja."
+],
+"u13l3-2": [
+4.62,
+0.989,
+1.0,
+"tulu cuma orang kaya yang bisa ikut lalu ada yang mengumpulkan uang dari banyak orang biar semuanya bisa ikut."
+],
+"u13l3-3": [
+5.38,
+1.0,
+1.0,
+"payung yang kuat pun bisa patah kalau kena badai jadi tempat uang yang terasa aman juga bisa goyah."
+],
+"u14l1-0": [
+5.27,
+0.994,
+0.99,
+"bisanya orang untung kalau harganya naik nah dana jenis ini bisa juga untung kalau harganya turun."
+],
+"u14l1-2": [
+5.09,
+0.983,
+0.96,
+"permainan ini berbahaya loh yang boleh ikut cuman orang yang uangnya banyak dan dianggap paham risikonya."
+],
+"u14l1-3": [
+5.44,
+0.989,
+0.99,
+"ada orang-orang paling pinter yang meminjam uang banyak banget karena yakin pasti menang ternyata mereka salah."
+],
+"u14l2-0": [
+5.35,
+0.991,
+0.97,
+"kamu punya ide untuk bukak warung tapi belum punya uang lalu paman kamu yang kaya ngasih modal pertama nah itulah yang namanya anggel."
+],
+"u14l2-1": [
+5.16,
+1.0,
+1.0,
+"coba tanam sepuluh biji sembilan mungkin mati tapi satu bisa jadi pohon raksasa yang menutup semuanya."
+],
+"u14l2-3": [
+5.2,
+0.986,
+0.97,
+"dari bai jadi anak lalu remaja lalu dewasa na usaha juga tumbuh bertahap kaya gitu dan tiap tahap butuh uang yang lebih banyak."
+],
+"u14l3-0": [
+4.22,
+1.0,
+1.0,
+"kakek menitipkan celengannya ke orang yang dipercaya lalu isinya diberikan ke cucunya sedikit demi sedikit."
+],
+"u14l3-2": [
+5.24,
+0.972,
+0.96,
+"dulu bangsawan menitipkan tanahnya ke teman biargak ditagi raja dari akal itulah lahir yang namanya teras."
+],
+"u14l3-3": [
+5.22,
+1.0,
+0.97,
+"ada satu orang yang mengumpulkan puluhan perusahaan minyak dalam satu genggaman pesaingnya jadi hampir gak ada lagi."
+],
+"u15l1-0": [
+4.67,
+0.989,
+0.97,
+"kalau eskrimnya disekon kamu mau beli dua kalau mahal mungkin gak jadi beli nah keinginan beli itu namanya deman."
+],
+"u15l1-1": [
+4.74,
+0.974,
+0.92,
+"kalau gelang kamu laku mahal kamu jadi semangat membuat banyak kalau lakunya murah jadi malas nah barang yang mau dijual itu namanya saplai."
+],
+"u15l1-3": [
+4.83,
+0.992,
+0.99,
+"penjualnya mau sepuluh ribu kamu maunya nam ribu akhirnya kalian setuju di delapan ribu nah harga pasar itu lahir dari tawar menawar kaya gitu."
+],
+"u15l2-0": [
+4.88,
+0.973,
+0.94,
+"pemerintah berkata barang ini enggak boleh dijua lebih mahal dari sekian nah batas atas itu namanya price silling."
+],
+"u15l2-1": [
+5.45,
+1.0,
+1.0,
+"kaisar ini melarang harga naik padahal koinnya sendiri dibuat dari logam yang makin sedikit jadi harganya tetap aja naik."
+],
+"u15l2-3": [
+5.45,
+1.0,
+1.0,
+"harga minyak goreng dibatasi biar murah tapi penjualnya rugi jadi barangnya menghilang dari rak."
+],
+"u15l3-0": [
+4.55,
+0.994,
+0.99,
+"kalau kantinnya cuman ada satu harganya terserah dia kalau ada sepuluh mereka berlomba biar kamu beli."
+],
+"u15l3-1": [
+4.74,
+0.984,
+0.96,
+"dulu vose mau jadi satu satunya penjual palak soalnya kalau penjualnya cuman satu dia bebas memasang harga mahal."
+],
+"u15l3-3": [
+4.8,
+0.994,
+0.97,
+"kalau kantinnya cuman satu kamu nggak bisa pindah kalau ada sepuluh justru penjualnya yang harus merayu kamu."
+],
+"u16l1-0": [
+4.43,
+1.0,
+1.0,
+"satu kampung cuma punya sedikit tepung jadi mau dibuat apaya siapa yang membuat dan siapa yang makan."
+],
+"u16l1-1": [
+5.16,
+1.0,
+1.0,
+"siapa ya yang memutuskan bisa kebiasaan lama bisa pemerintah bisa pembeli dan penjual atau bisa juga campuran."
+],
+"u16l1-3": [
+5.07,
+0.995,
+0.99,
+"bayangkan satu orang harus menebak ukuran sepatu semua warga hampir mustahil kan nah harga itu membantu ngasi tahu apa yang kurang."
+],
+"u16l2-0": [
+5.59,
+0.99,
+0.99,
+"siapa ya pemilik pabrik rotinya satu orang atau semua orang bersama-sama nah jawa banyak itulah yang membedakan ketiganya."
+],
+"u16l2-1": [
+5.34,
+0.994,
+0.99,
+"ada sebuah buku kecil yang berkata buru harus memiliki pabriknya puluhan tahun kemudian rusia mencobanya."
+],
+"u16l2-3": [
+5.15,
+0.994,
+0.99,
+"ada juga negara yang mau lebih meratah tapi tanpa kekerasan jadi warganya memilih itu lewat pemilu."
+],
+"u16l3-0": [
+5.22,
+1.0,
+1.0,
+"pemerintahnya tetap satu partai tapi orang boleh berjualan dan boleh membuka pabrik tiongkok jadi jauh lebih kaya."
+],
+"u16l3-2": [
+5.29,
+1.0,
+1.0,
+"aturan dasar indonesia menyebut air tanah dan kekayaan alam semuanya itu dipakai untuk seluruh rakyat."
+],
+"u16l3-3": [
+4.94,
+0.995,
+0.99,
+"kalimatnya sama tapi tiap presiden mengartikannya sendiri sendiri kaya satu resep yang dimasak oleh koki yang berbeda."
+],
+"u17l1-0": [
+5.31,
+1.0,
+1.0,
+"coba jumlahkan semua yang dibuat dan dijual satu negara dalam setahun ada nasi baju sampai potong rambut nah itulah yang namanya pe debe."
+],
+"u17l1-1": [
+5.9,
+1.0,
+1.0,
+"siapa aja ya yang belanja ada keluarga perusahaan pemerintah dan orang luar negeri lalu jumlahkan semuanya."
+],
+"u17l1-3": [
+4.33,
+0.985,
+0.97,
+"ukue yang besar kalau untuk banyak orang kotongannya bisa jadi kecil karena itu harus dibagi dulu dengan jumlah orangnya."
+],
+"u17l2-0": [
+5.4,
+1.0,
+1.0,
+"warungnya menjual jumlah nasi yang sama tapi harganya naik jadi uangnya yang bertambah bukan nasinya."
+],
+"u17l2-1": [
+5.21,
+0.987,
+0.93,
+"ini kaya musim ada masa ramai ada masa sepi lalu ramai lagi nah ekonomi juga berputar kaya gitu."
+],
+"u17l2-2": [
+4.68,
+0.994,
+0.99,
+"di taun dua ribu dua puluh semua orang di rumah aja warung dan pabrik tutup ekonominya pun mengecil."
+],
+"u17l3-0": [
+5.36,
+0.994,
+0.99,
+"enggak bekerja itu belum tentu menganggurlo soalnya yang dihitung cuma orang yang sedang mencari kerja."
+],
+"u17l3-2": [
+5.37,
+1.0,
+1.0,
+"orang yang jualan gorengan itu dihitung bekerja walaupun penghasilannya nggak pasti jadi angkanya terlihat bagus."
+],
+"u17l3-3": [
+5.18,
+0.989,
+0.96,
+"memasak di rumah setiap hari itu enggak diitung tapi memasak hal yang sama di restoran itu diitung aneh kan."
+],
+"u18l1-0": [
+5.13,
+0.975,
+0.92,
+"kamu punya banyak mangge tetangga kamu punya banyak telor daripada membuat semuanya sendiri lebih mudah bertuka kan."
+],
+"u18l1-1": [
+4.15,
+0.991,
+0.98,
+"kaka itu lebih cepat dalam segalanya tapi tetap lebih baik kaka yang memasak dan kamu yang mencuci piring biar semuanya cepat selesai."
+],
+"u18l1-4": [
+5.1,
+1.0,
+0.98,
+"baju impor yang murah itu memang menyenangkan pembeli tapi penjahit di sini jadi susah."
+],
+"u18l2-0": [
+5.12,
+0.974,
+0.93,
+"kamu menjual kuai sepuluh ribu ke tetangga dan belijustujuh ribu dari dia nah lebihnya tiga ribu itu namanya surplas."
+],
+"u18l2-1": [
+5.34,
+1.0,
+1.0,
+"barang dari luar negeri itu kena biaya tambahan waktu masuk dan biasanya pembeli di negara itulah yang akhirnya membayar."
+],
+"u18l2-3": [
+4.74,
+0.993,
+0.99,
+"dua anak besar saling membalas akibatnya anak-anak kecil di sekitarnya iku terdorong."
+],
+"u18l3-0": [
+5.34,
+0.99,
+0.99,
+"hape kamu itu dibuat oleh banyak negara lo ada yang membuat layarnya ada yang membuat cipnya ada juga yang merakitnya."
+],
+"u18l3-1": [
+5.2,
+1.0,
+1.0,
+"ada satu negara yang bisa membuat hampir segalanya dengan murah jadi pabrik pabrik pindah ke sana."
+],
+"u18l3-3": [
+5.03,
+0.994,
+0.97,
+"menjual singkong mentah itu murah kalau dijadikan kripik harganya jadi lebih tinggi nah nikel juga gitu."
+],
+"u19l1-0": [
+5.28,
+0.994,
+1.0,
+"wuang hasil jualan dikurangi semua biaya sama dengan untung nah laporan ini cuma menuliskannya dengan rapi."
+],
+"u19l1-1": [
+4.95,
+1.0,
+1.0,
+"kedainya menjual kopi lalu membayar biji kopi gaji dan sewa nah yang tersisa diakhir itulah untungnya."
+],
+"u19l1-a0": [
+5.07,
+1.0,
+1.0,
+"kalau kamu ikut patungan membuka warung kamu berhak tahu warungnya itu untung atau rugi nah laporan kewangan menjawab itu."
+],
+"u19l2-0": [
+5.84,
+0.969,
+0.9,
+"cobah foto kamar kamu apa aja barangnya dan mana yang masih utang naah neraca itu foto kai gitu tapi untuk perusahaan."
+],
+"u19l2-2": [
+4.98,
+1.0,
+1.0,
+"kamu menjual kue keteman tapi dia bayarnya bulan depan jadi dicatatan untung tapi didompet kosong."
+],
+"u19l2-5": [
+5.38,
+1.0,
+1.0,
+"meminjam sedikit itu bisa membantu tapi meminjam terlalu banyak bikin susah tidur apalagi waktu jualannya sepi."
+],
+"u19l2-a0": [
+4.69,
+1.0,
+1.0,
+"setiap uang itu datang dari suatu tempat dan pergi ke suatu tempat jadi kalau dua-duanya dicatat hasilnya pasti sama."
+],
+"u19l3-0": [
+5.2,
+0.987,
+0.98,
+"ada warung yang untungnya satu juta se taun di jual lima belas juta berarti butu lima belas taun biar uang kamu kembali itu mahal atau murah ya."
+],
+"u19l3-2": [
+4.68,
+0.983,
+0.98,
+"ini kaya melihat tinggi berat dan umur anak kalau cuman satu angkah enggak cukup untuk tahu dia sehat atau enggak."
+],
+"u19l3-4": [
+5.45,
+1.0,
+1.0,
+"ada pisang yang murah karena udah hampir busuk jadi harga yang murah itu kadang memang ada alasannya."
+],
+"u20l1-0": [
+5.19,
+1.0,
+0.97,
+"pohon pendek itu mudah di panjat tapi buahnya sedikit pohon tinggi itu buahnya banyak tapi kamu bisa jatuh kamu pilih yang mana."
+],
+"u20l1-2": [
+4.96,
+1.0,
+1.0,
+"dari puncak bukit sampai ke dasar lembah seberapa jauh ya turunnya nah itu yang dihitung waktu harganya jatuh."
+],
+"u20l1-3": [
+5.0,
+0.981,
+0.96,
+"kuaka besok itu sulit ditebak tapi kalau musim lebih mudah saham juga gitu setahun susah ditebak tapi puluhan tahun lebih tenang."
+],
+"u20l2-0": [
+5.19,
+0.995,
+0.99,
+"kalau semua telur ada di satu keranjang dan keranjangnya jatu ya pecah semua jadi bagi ke beberapa keranjang."
+],
+"u20l2-1": [
+5.09,
+1.0,
+1.0,
+"bayangkan kamu jualan es dan jualan payung jadi waktu hujan esnya sepi tapi payungnya laris punya dua-duanya bikin tenang."
+],
+"u20l2-3": [
+5.11,
+1.0,
+1.0,
+"wang dicelengan itu dibagi sebagian untuk aman dan sebagian untuk tumbuh nah cara membaginya itu yang paling menentukan."
+],
+"u20l3-0": [
+4.81,
+1.0,
+1.0,
+"kamu enggak perlu menebak permenmana yang paling enak beli aja satu bungkus campur yang isinya semuanya."
+],
+"u20l3-1": [
+5.3,
+1.0,
+1.0,
+"setiap bulan beli dengan jumlah uang yang sama kalau sedang murah dapat banyak dan kalau sedang mahal dapat sedikit."
+],
+"u20l3-3": [
+5.42,
+0.995,
+0.99,
+"ah datanaman yang tumbuh terlalu besar dan menutupi yang lain jadi sekali sekali dipangkas biar seimbang lagi."
+],
+"u21l1-0": [
+4.09,
+0.994,
+0.97,
+"kehilangan permen itu terasa lebih sedih daripada senangnya mendapat permen ota kita memang gitu."
+],
+"u21l1-2": [
+5.28,
+1.0,
+1.0,
+"baju yang dicoret dari dua ratus ribu jadi seratus ribu langsung terasa murah padahal belum tentu bajunya bagus."
+],
+"u21l1-3": [
+6.11,
+1.0,
+1.0,
+"hampir semua orang merasa dirinya paling jago naik sepeda tapi enggak mungkin semuanya benar kan."
+],
+"u21l2-0": [
+5.2,
+0.995,
+0.99,
+"semua orang antre lalu kamu ikut antre tanpa tahu apa yang dijual hal kaya gini udah terjadi sejak ratusan tahun lalu."
+],
+"u21l2-1": [
+5.34,
+1.0,
+1.0,
+"semua teman kamu punya mainan baru dan kamu takut ketinggalan hati-hati itu bukan alasan yang bagus untuk beli."
+],
+"u21l2-3": [
+5.12,
+0.995,
+0.99,
+"ada beberapa orang yang pura-pura berbut barang biar kamu ikut beli setelah harganya mahal mereka pergi membawa uang kamu."
+],
+"u21l3-0": [
+4.13,
+1.0,
+0.99,
+"waktu semua orang berebut kamu pelan-pelan aja waktu semua orang takut justru lihat baik baik."
+],
+"u21l3-2": [
+5.16,
+1.0,
+1.0,
+"sebelum ketoko tulis dulu apa yang mau di beli jadi kamu nggak tergoda beli yang aneh aneh."
+],
+"u22l1-0": [
+5.35,
+1.0,
+1.0,
+"raja butuh uang untuk perang lalu lahirlah bank yang meminjamkannya lama-lama bank itu menjaga uang negara."
+],
+"u22l1-1": [
+5.32,
+1.0,
+1.0,
+"tiba tiba semua orang mau mengambil uangnya banknya kehabisan jadi ada bank lain yang siap menolongnya."
+],
+"u22l1-3": [
+5.37,
+1.0,
+0.98,
+"dulu bank ini milik belanda setelah indonesia merdeka bank ini diambil alih dan jadi bank indonesia."
+],
+"u22l2-0": [
+5.28,
+1.0,
+1.0,
+"bank indonesia menentukan satu angka yaitu seberapa mahal meminjam uang lalu bank-bank lain mengikutinya."
+],
+"u22l2-2": [
+4.6,
+0.994,
+0.99,
+"ini kaya obat pahit harganya memang berhenti naik tapi usaha jadi sepi dan sebagian orang kehilangan kerja."
+],
+"u22l2-3": [
+5.16,
+1.0,
+1.0,
+"kalau menabung di amerika lebih menguntungkan orang memindahkan uangnya kesana akibatnya rupiah jadi melemah."
+],
+"u22l3-0": [
+4.54,
+0.98,
+0.99,
+"meminjam uang udah hampir geratis tapi orang-orang tetap takut belanja jadi benk sentral menamba uang dengan cara lain."
+],
+"u22l3-2": [
+4.5,
+0.981,
+0.98,
+"kalo anak boleh menentukan uang jajannya sendiri pasti dia mintak terus karena itu pencetak uang dipisah dari pemerintah."
+],
+"u22l3-3": [
+5.08,
+0.992,
+0.99,
+"di tahun serbu sembilan ratu sembilan puluh delapan banyak bank yang hampir tutup bank indonesia meminjami mereka uang tapi banyak yang enggak dikembalikan."
+],
+"u23l1-0": [
+5.32,
+1.0,
+1.0,
+"semua orang patungan untuk jalan sekolah dan rumah sakit nah patungan itu namanya pajak."
+],
+"u23l1-1": [
+5.45,
+1.0,
+1.0,
+"ada pajak yang diambil dari gaji ada juga yang menempel di harga barang yang kedua ini sering gak terasa."
+],
+"u23l1-4": [
+4.46,
+1.0,
+1.0,
+"semua orang setuju pajak itu memang perlu yang sering diperdebatkan itu siapa bayar berapa dan dipakai untuk apa."
+],
+"u23l1-a0": [
+4.66,
+1.0,
+1.0,
+"dulu petani menyerahkan sebagian panennya keraja kalau sekarang aturan pajaknya dibuat lewat wakil rakyat."
+],
+"u23l2-0": [
+4.93,
+0.989,
+0.98,
+"sebagian gaji kamu itu enggak kerna pajak sama sekali biar cukup untuk hidup jadi yang dihitung cumat sisanya."
+],
+"u23l2-1": [
+5.44,
+0.991,
+0.99,
+"bayangkan gelas bertingkat gelas pertama kenak pajak kecil gelas berikutnya lebih besar jadi gak semuanya kenak yang paling besar."
+],
+"u23l2-4": [
+4.65,
+0.993,
+0.99,
+"biasanya kantor udah memotong pajak kamu tapi kamu tetap perlu melapor setaun sekali."
+],
+"u23l3-0": [
+5.32,
+1.0,
+1.0,
+"kalau kamu beli minuman sepuluh ribu sebagian kecilnya itu untuk negara dan yang membayar akhirnya selalu pembeli."
+],
+"u23l3-1": [
+5.24,
+1.0,
+1.0,
+"pajak untuk bunga tabungan dan hasil jual saham itu langsung dipotong jadi kamu ggak perlu menghitung sendiri."
+],
+"u23l3-5": [
+4.86,
+0.982,
+0.97,
+"oda perusahan yang pura-pura untungnya ada di negara lain tujuannya biar bayar pajaknya sedikit."
+],
+"u23l3-a0": [
+5.19,
+0.982,
+0.91,
+"dulu barang yang lewat lima penjual kena pajak lima kali dari harga penuh nah ppn memperbaiki itu."
+],
+"u24l1-0": [
+4.45,
+1.0,
+0.96,
+"pabrik membuang kotoran kesungai tapi warga yang sakit jadi biayanya itu ada tapi pabriknya enggak ikut membayar."
+],
+"u24l1-2": [
+4.81,
+1.0,
+1.0,
+"siapa yang mengotori dia yang membayar dengan gitu orang berpikir dua kali sebelum mengotori."
+],
+"u24l2-0": [
+5.13,
+1.0,
+1.0,
+"bumi kita makin panas di tahun dua ribu lima belas hampir semua negara berjanji untuk menahannya bersama-sama."
+],
+"u24l2-1": [
+4.55,
+0.994,
+1,
+"asapnya dikasi harga bisa dengan membayar untuk tiap ton asap atau beli izin yang jumlahnya dibatasi."
+],
+"u24l2-3": [
+4.38,
+1.0,
+1.0,
+"lampu di rumah kamu itu kebanyakan menyala dari batu bara menggantinya memang bagus untuk bumi tapi butuh uang yang banyak."
+],
+"u24l3-0": [
+4.16,
+0.98,
+0.93,
+"sekarang orang ga cuman bertanya untungnya berapa mereka juga bertanya caranya baik gaya."
+],
+"u24l3-2": [
+5.3,
+0.993,
+0.99,
+"dunia bisa aja berhenti pakai batu barah kalau gitu tambang yang mahal pun jadi enggak berharga."
+],
+"u24l3-4": [
+5.33,
+0.988,
+0.98,
+"bengkusnya memang bergambar daun tapi isinya belum tentu ramah lingkungan jadi tanya buktinya ya."
+],
+"u25l1-0": [
+4.66,
+1.0,
+0.99,
+"kartu kredit itu kayak teman yang membayari belanja kamu dulu nanti kamu ganti dan kalau telat ada tambahannya."
+],
+"u25l1-1": [
+5.34,
+0.988,
+0.99,
+"utang kamu satu juta tapi kamu cuman membayar lima puluh ribu sisanya terus bertambah kayak bolas salju."
+],
+"u25l1-3": [
+4.45,
+0.995,
+0.99,
+"satu cicilan kecil itu terasaringan tapi sepuluh cicilan kecil bersamaan jadi berat kaya tas yang isinya batu."
+],
+"u25l2-0": [
+5.11,
+0.984,
+0.97,
+"utang kamu uda berkurang separuh tapi sewanya masih dihitung dari jumlah penuh nah itulah yang namanya bunga flet."
+],
+"u25l2-2": [
+5.31,
+1.0,
+1.0,
+"ada tempat meminjam yang diawasi ada juga yang liar dan suka meneror jadi cek dulu namanya sebelum meminjam."
+],
+"u25l2-5": [
+5.41,
+0.994,
+0.99,
+"ini kaya menutup satu lubang dengan menggali lubang lain lubangnya enggak pernah habis malah makin dalam."
+],
+"u25l3-0": [
+5.41,
+0.994,
+0.99,
+"bayangkan gaji kamu itu sepuluh permen nah jangan sampai lebih dari tigak habis untuk membayar utang."
+],
+"u25l3-2": [
+5.29,
+1.0,
+1.0,
+"kamu punya beberapa utang bisa mulai dari yang paling mahal atau dari yang paling kecil biar semangat."
+],
+"u25l3-4": [
+4.6,
+0.984,
+0.98,
+"terlu banyak orang yang dipinjami uang untuk rumah yang gak sanggup mereka bayar akhirnya semuanya ikut kenak."
+],
+"u26l1-0": [
+5.02,
+1.0,
+1.0,
+"dulu satu warung menempel banyak kode untuk banyak aplikasi sekarang satu kode aja cukup untuk semuanya."
+],
+"u26l1-1": [
+5.09,
+0.976,
+0.92,
+"dompet digital itu kayak dompet dia peh kalau bank digital itu bang sungguhan yang gak punya loket."
+],
+"u26l1-5": [
+5.31,
+0.982,
+0.98,
+"memberikan uang kertas itu trasa sayang kalau menempelkan hapeng nggak terasa jadi kita gampang boros."
+],
+"u26l2-0": [
+5.32,
+1.0,
+0.99,
+"bayangkan ada buku catatan yang disalin oleh ribuan orang kalau satu orang curang yang lain langsung tahu."
+],
+"u26l2-1": [
+5.11,
+0.955,
+0.95,
+"harganya itu kae roler koster bisa naik tinggi sekali lalu turun tajam banyak orang yang rugi karena ini."
+],
+"u26l2-3": [
+5.29,
+0.982,
+0.98,
+"di indonesia kamu bole beli dan menjual bitkoin tapi kamu nggak boleh memakainya untuk membayar bakso."
+],
+"u26l2-a0": [
+5.5,
+1.0,
+1.0,
+"biasanya bank yang mencatat uang kamu lalu ada seseorang yang mau uangnya dicatat bersama-sama tanpa bank."
+],
+"u26l3-0": [
+5.21,
+0.972,
+0.97,
+"ini uang dari negara sama kaya uang kertas tapi bentuknya angkadihpek nah itulah uang digital bank central."
+],
+"u26l3-1": [
+4.54,
+0.951,
+0.95,
+"songko udah mencobanyak pada banyak orang kalau indonesia masih menyiapkan dan mulainya dari bang-bang dulu."
+],
+"u27l1-0": [
+5.76,
+1.0,
+1.0,
+"ada sepuluh kue untuk sepuluh orang dibagi rata atau satu orang mengambil sembilan ya nah ada angka untuk mengukurnya."
+],
+"u27l1-2": [
+4.62,
+1.0,
+1.0,
+"berapa ya uang paling sedikit yang dibutuhkan untuk makan dan hidup orang yang uangnya dibawah itu disebut miskin."
+],
+"u27l1-3": [
+4.3,
+0.993,
+0.99,
+"di tahun seribu sembilan ratus delapan pulu empat kira kira tuju dari sepuluh orang indonesia miskin banget di tahun dua ribu dua puluh satu udah kurang dari satu dari dua puluh."
+],
+"u27l1-5": [
+5.13,
+1.0,
+1.0,
+"ada yang menebak makin kaya negaranya akhirnya makin rata ternyata nggak selalu gitu."
+],
+"u27l2-0": [
+3.7,
+0.988,
+0.97,
+"kakeknya hidup susah tapi cucunya hidup makmur korea selatan dan singapurah berubah secepat itu lo."
+],
+"u27l2-1": [
+5.37,
+1.0,
+0.99,
+"kamu mau nggak menanam pohon kalau buahnya bisa diambil orang kapan aja aturan yang adil itu membuat orang mau berusaha."
+],
+"u27l2-3": [
+5.29,
+1.0,
+1.0,
+"anak yang dapat uang jajan terlalu banyak kadang jadi malas belajar negara yang kaya tambang juga bisa gitu."
+],
+"u27l3-0": [
+4.94,
+0.994,
+0.99,
+"sekarang indonesia punya banyak orang muda yang bisa bekerja kesempatan kaya gini cuma datang sekali."
+],
+"u27l3-1": [
+4.36,
+1.0,
+1.0,
+"naik dari kelas satu ke kelas empat itu mudah lalu tersangkut di sana banyak negara yang mengalaminya."
+],
+"u27l3-3": [
+5.25,
+1.0,
+1.0,
+"indonesia mau jadi negara maju di tahun dua ribu empat puluh lima untuk itu langkahnya harus lebih cepat dari sekarang."
+],
+"u28l1-0": [
+4.13,
+1.0,
+1.0,
+"orang takut pada mesin karena mesin bisa mengambil pekerjaannya ketakutan itu udah ada sejak dua ratus tahun lalu."
+],
+"u28l1-1": [
+5.06,
+1.0,
+1.0,
+"dulu hampir semua orang bertani sekarang cuma sedikit dan muncul pekerjaan yang dulu enggak terbayangkan."
+],
+"u28l1-3": [
+5.18,
+1.0,
+1.0,
+"dengan mesin satu orang bisa membuat lebih banyak pertanyaannya siapaya yang menikmati hasilnya."
+],
+"u28l2-0": [
+5.08,
+0.995,
+0.99,
+"kamu mengetik pertanyaan lalu komputer menjawab kaya orang itu pertama kali terasa nyata di akhir tahun dua ribu dua puluh dua."
+],
+"u28l2-1": [
+5.36,
+0.988,
+0.98,
+"dulu robot mengangkat barang di pabrik sekarang ada komputer yang bisa membantu menulih surat."
+],
+"u28l2-3": [
+5.07,
+0.981,
+0.94,
+"eh ai itu kadang kaya teman yang menjawab dengan yakin padahal mengarang jadi periksa lagi ya."
+],
+"u28l3-0": [
+5.35,
+1.0,
+1.0,
+"kalkulator itu nggak menggantikan guru matematika yang untung itu orang yang pandai memakainya."
+],
+"u28l3-2": [
+4.52,
+0.985,
+0.98,
+"membuat ea itu mahal banget jadi cumam beberapa perusahaan yang bisa nah merekalah yang pertama menikmati untungnya."
+],
+"u28l3-4": [
+4.73,
+0.995,
+0.99,
+"dulu cukup belajar sekali aja di sekolah sekarang lebih baik belajar sedikit setiap hari kaya yang kamu lakukan ini."
+],
+"u29l1-0": [
+5.04,
+1.0,
+1.0,
+"melihat satu semut dari dekat itu namanya mikro melihat seluruh sarangnya dari atas itu namanya makro."
+],
+"u29l1-2": [
+5.76,
+0.977,
+0.96,
+"kamu uda makan dua potong kueh kalo tambah satu lagi enak atau malah mual ya nah yang ditimbang itu cukup satu potong berikutnya."
+],
+"u29l1-4": [
+4.93,
+0.99,
+0.97,
+"taketnya udah dibeli tapi filmnya jelek wangnya nggak akan kembali walaupun kamu bertahan jadi pikirkan sisa waktu kamu aja."
+],
+"u29l2-0": [
+4.95,
+0.989,
+0.99,
+"kalau jualan esteh sewa mejanyat tetap dibayar walaupun sepi kalau gula dan te baru keluar kalau ada yang beli."
+],
+"u29l2-2": [
+5.45,
+1.0,
+1.0,
+"kamu pinjam uang untuk alat esteh setelah cukup banyak gelas terjual uang alatnya kembali nah itulah yang namanya titik impas."
+],
+"u29l2-4": [
+5.27,
+1.0,
+1.0,
+"memasak untuk satu orang itu repot tapi kalau memasak untuk seratus orang tiap porsinya jadi lebih murah."
+],
+"u29l3-0": [
+4.33,
+0.995,
+0.99,
+"seratus penjual caba yang sama nggak bisa seenaknya kalau ke dai kopi bisa sedikit lebih mahal karena rasanya beda."
+],
+"u29l3-1": [
+4.98,
+0.988,
+0.93,
+"mekin sedikit penjualnya makin bebas mereka menentukan harga kamu jadi enggak punya banyak pilihan."
+],
+"u29l3-4": [
+4.3,
+0.984,
+0.97,
+"pertandingan bola itu butuh wasit biar nggak ada yang curang nah dunia usaha juga punya wasit namanya itu kppu."
+],
+"u29l4-0": [
+4.91,
+0.983,
+0.97,
+"ketangga kamu membakar sampa dan asapnya masuk ke rumah kamu kamu yang rugi tapi dia enggak membayar apa-apa."
+],
+"u29l4-1": [
+5.45,
+1.0,
+1.0,
+"lampu jalan itu menerangi semua orang termasuk yang ggak ikut bayar akhirnya gak ada yang mau membayar sendiri."
+],
+"u29l4-3": [
+3.88,
+0.983,
+0.96,
+"benjualnya tahu motornya sering mogok tapi kamu enggak tahu karena takut di tipu kamu cuman mau membayar murah."
+],
+"u29l5-0": [
+4.93,
+0.994,
+0.99,
+"waktu main sut pilihan kamu tergantung dari tebakan kamu soallawan nah banyak keputusan dagang juga gitu."
+],
+"u29l5-1": [
+4.21,
+0.987,
+0.98,
+"dua anak ketahuan memecahkan kacak lalu di tanya terpisah maudiam atau mengadu ya nasip kamu itu tergantung juga dari pilihan teman kamu."
+],
+"u29l5-3": [
+5.28,
+1.0,
+1.0,
+"lima penjual berjanji enggak akan menurunkan harga tapi satu orang diam diam menurunkannya biar laku janjinya pun bubar."
+],
+"u30l1-0": [
+5.3,
+1.0,
+1.0,
+"bayangkan satu negara itu sebagai satu pasar besar semua yang beli ada di satu sisi dan semua yang membuat ada di sisi lain."
+],
+"u30l1-1": [
+5.45,
+1.0,
+1.0,
+"ada satu buku pelajaran yang dipakai mahasiswa di seluruh dunia dari buku itulah kita mengenal gambaran besarnya."
+],
+"u30l1-3": [
+5.4,
+1.0,
+1.0,
+"mesin yang jarang dipakai itu sayang mesin yang dipaksa terus bisa kepanasan nah ekonomi juga gitu."
+],
+"u30l2-0": [
+3.97,
+1.0,
+1.0,
+"mobil itu punya gas dan rem ekonomi juga punya tapi yang menginjaknya itu dua pihak yang berbeda."
+],
+"u30l2-2": [
+5.08,
+1.0,
+1.0,
+"tukangnya dibayar lalu dia makan di warung warungnya lalu belanja ke pasar jadi uang yang sama berputar berkali-kali."
+],
+"u30l2-3": [
+4.22,
+1.0,
+1.0,
+"waktu sepi pajak berkurang dengan sendirinya tapi kalau negara meminjam terlalu banyak usaha lain jadi susah meminjam."
+],
+"u30l3-0": [
+5.34,
+0.987,
+1.0,
+"hampir semua orang udah bekerja jadi bosnya harus berani membayar lebih biar dapat bekerja."
+],
+"u30l3-2": [
+5.43,
+1.0,
+1.0,
+"harga naik terus lalu pekerja minta gajinya naik juga akhirnya dua-duanya saling berkejaran."
+],
+"u30l3-4": [
+5.37,
+0.995,
+0.99,
+"kalau semua orang yakin harga nggak akan naik penjual pun nggak buru-buru menaikannya jadi rasa percaya itu penting."
+],
+"u30l4-0": [
+4.78,
+0.987,
+0.96,
+"mau membuat kue lebih banyak bisa tamba orang tamba oven atau temukan resep yang lebih pintar."
+],
+"u30l4-1": [
+5.03,
+0.969,
+0.95,
+"owen yang pertama itu membantu banget tapi awen yang kesepuluh hampir nggak terpakai jadi resep baru itu lebih berguna."
+],
+"u30l4-3": [
+4.39,
+1.0,
+1.0,
+"yang tertinggal itu bisa mencontek jalan yang udah dibuat orang di depan jadi dia bisa berlari lebih cepat."
+],
+"u30l5-0": [
+3.98,
+0.994,
+0.98,
+"negara juga punya catatanlo isinya itu uang yang masuk dari luar negeri dan uang yang keluar."
+],
+"u30l5-2": [
+5.04,
+1.0,
+1.0,
+"kalau yang keluar lebih banyak kekurangannya dipinjam dari luar negeri itu aman selama mereka masih percaya."
+],
+"u30l5-3": [
+4.67,
+0.973,
+0.96,
+"kamu mau tiga mainan tapi cuma bole membawa dua nah negara juga harus memilih kaye gitu."
+],
+"u31l1-0": [
+5.19,
+0.994,
+0.98,
+"kalau kamu disuruh patungan tapi enggak bole ikut memilih kesal kan nah orang amerika dulu juga merasa gitu."
+],
+"u31l1-1": [
+5.24,
+1.0,
+1,
+"perang itu mahal jadi untuk membayarnya pemerintah mulai mengambil sebagian dari penghasilan orang."
+],
+"u31l1-3": [
+5.05,
+0.99,
+0.99,
+"lulu petani dijawa di paksa menyerahkan uang atau hasil tanamannya ke penjajah mereka yang bekerja tapi orang lain yang kaya."
+],
+"u31l2-0": [
+5.35,
+1.0,
+1.0,
+"ada dua celengan satu milik negara dan satu milik daerah kamu jadi pajak yang berbeda masuk kecelengan yang berbeda."
+],
+"u31l2-1": [
+4.94,
+1.0,
+1.0,
+"pajak motor dan pajak makan di restoran itu masuk ke daerah kamu misalnya untuk memperbaiki jalan."
+],
+"u31l2-4": [
+4.84,
+1.0,
+1.0,
+"mobil mewah dan barang dari luar negeri kena pajak tambahan jadi itu di atas pajak yang biasa."
+],
+"u31l3-0": [
+5.3,
+0.989,
+0.98,
+"warung kecil itu enggak perlu menghitung yang rumit dari seribu rupiah hasil jualan pajaknya cuman lima rupia."
+],
+"u31l3-1": [
+5.09,
+1.0,
+0.99,
+"kalau jualannya masih kecil enggak kena pajak sama sekali baru dihitung kalau udah lewat batas tertentu."
+],
+"u31l3-4": [
+4.83,
+0.995,
+0.99,
+"kebanyakan orang indonesia itu bekerja di usaha kecil nah aturan yang mudah membuat mereka mau iku tercatat."
+],
+"u31l4-0": [
+4.97,
+0.989,
+0.99,
+"patungan sepuluh ribu itu trasaringan bagi yang kayah tapi berat bagi yang miskin jadi apa ya artinya adil."
+],
+"u31l4-3": [
+5.3,
+1.0,
+1.0,
+"mencari jalan pintas yang dibolehkan itu berbeda dengan berbohong yang kedua bisa dihukum."
+],
+"u31l4-4": [
+5.4,
+1.0,
+1.0,
+"guru berkata yang mengaku hari ini hukumannya ringan jadi banyak yang mengaku tapi ada juga yang malah menunggu kesempatan lagi."
+],
+"u31l5-0": [
+5.43,
+1.0,
+1.0,
+"ada perusahaan yang punya kantor dibanyak negara lalu untungnya dipindahkan ke negara yang pajaknya kecil."
+],
+"u31l5-1": [
+5.04,
+1.0,
+1.0,
+"lima warung terus menurunkan harga biar ramai akhirnya enggak ada yang untung nah pajak antar negara juga gitu."
+],
+"u31l5-3": [
+5.42,
+1.0,
+1.0,
+"lalu banyak negara berjanji bersama pajak perusahaan besar nggak boleh lebih rendah dari lima belas persen."
+],
+"u32l1-0": [
+5.04,
+1.0,
+1.0,
+"kalau jembatannya kuat untuk sepuluh truk biarkan lima aja yang lewat sisanya untuk jaga-jaga."
+],
+"u32l1-1": [
+5.11,
+0.995,
+0.99,
+"kamu kira barang ini nilainya seratus ribu beli cuman kalau harganya enam puluh ribu siapa tahu tebakan kamu salah."
+],
+"u32l1-4": [
+3.89,
+0.933,
+0.91,
+"berangkat lebih awal biar ngga telat kala macet nah wang juga butu sisa kai gitu."
+],
+"u32l2-0": [
+5.07,
+1.0,
+1.0,
+"bermainlah dipermainan yang aturannya kamu mengerti kalau dipermainan lain kamu gampang kalah."
+],
+"u32l2-2": [
+6.54,
+1.0,
+1,
+"kamu mau sehat coba dibalik apa ya yang bikin sakit lalu hindari itu sering kali cara itu lebih mudah."
+],
+"u32l3-0": [
+5.17,
+1.0,
+1.0,
+"kalau merapikan kamar dapat permen anak-anak pasti merapikan kamar orang itu melakukan apa yang ada hadiahnya."
+],
+"u32l3-1": [
+5.05,
+0.994,
+1.0,
+"ada hadiah untuk tiap ekor tikus eh orang mala memelihara tikus biar dapat hadiah lebih banyak."
+],
+"u32l3-3": [
+4.99,
+1.0,
+0.89,
+"sebelum memutuskan tanya dulu lalu apa terus tanya sekali lagi akibat yang kedua itu sering mengejutkan."
+],
+"u33l1-0": [
+5.38,
+1.0,
+1.0,
+"orang yang meminjamkan uang keraja jadi ikut berkuasa soalnya raja pun butuh dia."
+],
+"u33l1-2": [
+5.52,
+0.973,
+0.96,
+"kalau raja enggak mau mbayar utangnya kamu mau melapor kesih apa hakimnya ajah orangnya raja."
+],
+"u33l2-0": [
+5.26,
+0.989,
+0.98,
+"kake yang menanam pohon ayah yang merawatnya lalu cucu yang menebangnya kisah kaya gini ada di banyak negara."
+],
+"u33l2-1": [
+4.77,
+0.989,
+0.99,
+"keluarga paling kaya di amerika membangun rumah kaya istana beberapa pulu tahun kemudian uangnya habis."
+],
+"u33l2-2": [
+5.03,
+0.978,
+0.97,
+"biar pohonnya enggadi tebang sebagian keluarga membuat aturan buahnya boleh dimakan tapi pohonnya jangan."
+],
+"u33l3-0": [
+5.5,
+1.0,
+1.0,
+"satu orang menguasai hampir semua pabrik minyak lalu pemerintah memecahnya jadi banyak bagian."
+],
+"u33l3-1": [
+5.07,
+1.0,
+1.0,
+"waktu bank bank hampir jatuh ada satu orang kaya yang menolong lalu orang berpikir jangan sampai kita bergantung pada satu orang."
+],
+"u33l4-0": [
+5.38,
+0.989,
+0.96,
+"temilikmal itu enggak menjual baju dia menyewakan tempat dan tempatnya mahal karena banyak orang yang datang."
+],
+"u33l4-2": [
+5.33,
+1.0,
+1.0,
+"ada rumah kantor dan mal di satu tempat jadi orang yang tinggal di sana otomatis jadi pengunjung malnya."
+],
+"u33l4-4": [
+4.58,
+1.0,
+1.0,
+"membangun mal itu butuh uang pinjaman bertahun tahun waktu krisis datang banyak yang berhenti di tengah jalan."
+],
+"u34l1-0": [
+4.94,
+0.989,
+1.0,
+"bela salju kecil digulingkan dari puncak makin lama menggelinding makin besar nah uang yang sabar juga gitu."
+],
+"u34l1-2": [
+5.35,
+1.0,
+1.0,
+"banyak kalimat bijak di internet yang ditempeli nama orang terkenal padahal dia enggak pernah mengatakannya."
+],
+"u34l2-0": [
+4.58,
+1.0,
+1.0,
+"bayangkan ada tetangga yang tiap hari mau beli atau menjual rumah harganya tergantung suasana hatinya."
+],
+"u34l2-2": [
+4.27,
+1.0,
+1.0,
+"waktu semua orang berebut kamu tenang waktu semua orang lari kamu lihat baik baik."
+],
+"u34l3-0": [
+4.94,
+0.991,
+0.98,
+"kali ini pasti beda kata orang setiap kali biasanya ujungnya sama ajah."
+],
+"u34l3-2": [
+5.26,
+0.995,
+0.99,
+"barangnya ganti-ganti ada bungah radio sampai internet tapi ceritanya sama semuanya berebut lalu semuanya rugi."
+],
+"u40l1-0": [
+4.9,
+0.98,
+0.94,
+"kamu ingat gak waktu baru mulai sekarang kamu uda tau banyak sekali lo ayo kita rapikan."
+],
+"u40l1-1": [
+5.28,
+0.993,
+0.98,
+"semua pelajaran kamu tadi ternyata cuma tuju ide lihat kamu udah kenal semuanya."
+],
+"u40l1-3": [
+4.85,
+0.987,
+0.99,
+"kakak dapat kue lebih banyak kakaknya senang tapi jata adik jadi berkurang jadi selalu tanyak siapa ya yang kenak lalu apa yang terjadi."
+],
+"u41l1-0": [
+5.32,
+0.995,
+0.99,
+"eskrimnya tinggal satu tapi ada sepuluh anak yang mauh yang berani bayar paling mahal dia yang dapat nah begitulah harga jadi naik."
+],
+"u41l1-2": [
+5.05,
+1.0,
+1.0,
+"kalau esteh laku mahal besok banyak yang ikut jualan esteh penjualnya jadi banyak jadi harganya turun lagi."
+],
+"u41l2-0": [
+5.35,
+0.994,
+0.99,
+"bahan gelang kamu itu lima ribu tapi cuman boleh dijual tiga ribu kamu pasti berhenti membuatnyakan."
+],
+"u41l2-1": [
+5.01,
+0.905,
+0.99,
+"di tahun pemerintah melarang minyak goreng di jual makhal akibatnya minyak goreng malah susah dicari di toko."
+],
+"u41l2-3": [
+4.85,
+0.995,
+1.0,
+"lebih dari seribu tujuh atus tahun lalu kaisar romawi melarang harga naik eh penjual malah menyembunyikan barangnya."
+],
+"u41l3-0": [
+4.72,
+1.0,
+1,
+"harga cabai naik penjual sambal jadi sedih tapi petani cabai senang jadi kejadiannya satu tapi yang dirasakan beda."
+],
+"u41l3-2": [
+4.9,
+1.0,
+0.99,
+"kalau kartu domino yang pertama jatuh yang lain ikut jatuh aturan harga juga gitu ada akibat yang baru terlihat belakangan."
+],
+"u42l1-0": [
+5.02,
+0.923,
+0.98,
+"penjual nasi mau menerima kertas karena diayakin kertas itu bisa dipakai lagi untuk belanja."
+],
+"u42l1-1": [
+4.95,
+1.0,
+0.99,
+"dengan wang kamu bisa beli jeruk tanpa harus punya apel yang disukai penjualnya."
+],
+"u42l1-4": [
+4.56,
+1.0,
+1.0,
+"kalau semua orang takut uangnya besok enggak laku hari ini mereka cepat-cepat membelanjakannya."
+],
+"u42l2-0": [
+5.32,
+0.97,
+0.96,
+"dulu lima ribu itu dapat dua eskrem sekarang cuma dapat satu nah harga yang naik pelan pelan kai gini namanya itu inflasi."
+],
+"u42l2-1": [
+3.91,
+1.0,
+1.0,
+"tiba-tiba semua anak punya uang dua kali lipat tapi eskrimnya tetap sepuluh harga eskrimnya pasti naik."
+],
+"u42l2-3": [
+5.24,
+0.982,
+0.94,
+"temerinta kehabisan uang lalu mencetak uang baru uangnya jadi terlalu banyak dan harganya melonjak."
+],
+"u42l3-0": [
+5.12,
+1.0,
+1.0,
+"kalau semua harga naik uang dicelengan jadi bisa beli lebih sedikit tapi orang yang punya utang justru terasa lebih ringan."
+],
+"u42l3-2": [
+5.4,
+1.0,
+0.98,
+"ada satu bank yang tugasnya itu menjaga biar harga nggak naik terlalu cepat namanya itu bank indonesia."
+],
+"u43l1-0": [
+3.62,
+0.977,
+0.91,
+"teman kamu mau pinjam uang selama setaun jadi kamu enggk bisa jajan dulu wajar kan kalau kamu minta sedikit lebih waktu dikembalikan."
+],
+"u43l1-2": [
+5.33,
+1.0,
+1.0,
+"bola sal ju yang menggelinding itu makin lama makin besar nah wang yang bunganya enggak diambil juga gitu."
+],
+"u43l1-4": [
+4.11,
+0.99,
+0.98,
+"ada triksepat yaitu tujuh puluh dua dibagi dengan bunganya hasilnya itu kira-kira berapa tahun uang kamu jadi dua kali lipat."
+],
+"u43l1-a0": [
+4.64,
+1.0,
+0.98,
+"dulu petani meminjam gandum lalu mengembalikan sedikit lebih banyak setelah panen nah lebihnya itu namanya bunga."
+],
+"u43l2-0": [
+4.51,
+1.0,
+1.0,
+"kalau memanjat pohon tinggi buahnya memang lebih banyak tapi jatuhnya lebih sakit nah menaruh uang juga gitu."
+],
+"u43l2-2": [
+6.18,
+1.0,
+1.0,
+"ada yang janji uang kamu pasti jadi dua kali lipat cobatanya kalau benar semudah itu kenapa ya dia butuh uang kamu."
+],
+"u43l2-3": [
+4.23,
+1.0,
+0.98,
+"ada wang digital yang dijanjikan nilainya selalu satu dolar begitu orang-orang ragu nilainya hancur cuma dalam beberapa hari."
+],
+"u43l3-0": [
+4.55,
+1.0,
+1.0,
+"kalau meminjam jadi mahal orang belanjanya lebih pelan dan harga berhenti berlari ini mirip menginjak rem sepeda."
+],
+"u43l3-1": [
+5.23,
+1.0,
+1.0,
+"harga di amerika naik terlalu cepat lalu seorang ketua bank mengeremnya keras banget dan itu berhasil tapi banyak yang kesakitan."
+],
+"u43l3-3": [
+5.37,
+0.977,
+0.97,
+"benk central amerika menginjak rem dan jakarta ikut terguncang jadi uang di dunia itu saling terhubung."
+],
+"u44l1-0": [
+5.14,
+0.995,
+0.99,
+"uang kamu sendiri cuman sedikit dan sisanya pinjam kalau harga rumahnya naik sedikit uang kamu terasa naik banyak."
+],
+"u44l1-1": [
+5.17,
+0.994,
+1.0,
+"kaca pembesar yang sama juga bekerja waktu turun harganya turun sedikit ajah uang kamu bisa habis."
+],
+"u44l1-4": [
+5.25,
+1.0,
+1.0,
+"orang yang pintar banget pun bisa jatuh kalau utangnya terlalu besar."
+],
+"u44l2-0": [
+4.33,
+0.994,
+0.97,
+"ewang yang kamu titipkan itu dipinjamkan bank ke orang lain jadi dibank cuma disisakan sebagian."
+],
+"u44l2-2": [
+5.29,
+0.984,
+0.99,
+"di tahun seribu sembilan ratus sembilan puluh delapan orang takut bangnya tutup lalu semuanya antre mengambil uang bang sebesar apa pun bisa kehabisan."
+],
+"u44l2-4": [
+3.67,
+0.99,
+0.99,
+"setelah kejadian buruk itu dibuatlah penjaga jadi kalau benknya tutup tabungan orang diganti sampai batas tertentu."
+],
+"u44l3-0": [
+4.89,
+0.995,
+0.99,
+"semua orang senang meminjamnya makin banyak lalu ada kejutan kecil dan semuanya jatu cerita kayak gini sering berulang."
+],
+"u44l3-1": [
+5.36,
+0.995,
+0.99,
+"pemerintah menutup enambelas bank orang jadi takut bangknya yang berikutnya lalu semuanya buru-buru mengambil uang."
+],
+"u45l1-0": [
+4.95,
+1.0,
+1.0,
+"setiap kamu belanja di mini market ada sedikit uang yang masuk ke negara nah itu namanya pajak."
+],
+"u45l1-1": [
+5.4,
+0.994,
+0.98,
+"uangnya dipakai untuk membayar guru membangun jalan dan rumah sakit jadi kamu ikut membayarnya lo."
+],
+"u45l2-0": [
+4.75,
+1.0,
+1.0,
+"siapa ya yang mau membuat jalan untuk semua orang kalau sendiriankan sulit jadi negara yang mengerjakannya."
+],
+"u45l2-1": [
+5.21,
+1.0,
+0.99,
+"harga bensin dinaikkan biar uang negara cukup lalu yang paling susah dibantu langsung dengan uang."
+],
+"u45l3-0": [
+4.73,
+0.963,
+0.92,
+"ngga mau meminta pajak lebih tapi juga engga mau berhemat akhirnya negara tergoda mencetak uang dan harga pun naik."
+],
+"u45l3-1": [
+4.89,
+1.0,
+0.98,
+"dulu pajak ini dibuat cuma untuk membayar perang perangnya udah selesai tapi pajaknya masih ada sampai sekarang."
+],
+"u46l1-0": [
+5.21,
+0.995,
+0.98,
+"wang juga bisa dibelilo satu dolar amerika itu harganya sekitar enam belas ribu rupiah nah harga itu namanya kurs."
+],
+"u46l1-1": [
+5.13,
+0.994,
+0.99,
+"kalau banyak orang butu dolar dolarnya jadi mahal kalau banyak yang membawa dolar ke sini jadi lebih murah."
+],
+"u46l2-0": [
+4.92,
+0.994,
+0.99,
+"ar itu mengalir ke tempat yang lebih rendah dan uang mengalir ke tempat yang hasilnya lebih bagus."
+],
+"u46l2-1": [
+5.07,
+0.977,
+0.98,
+"satu toko dipasar bangkrut lalu orang jadi takut ke toko di sebelahnya nah krisis itu menular kai gitu."
+],
+"u46l3-0": [
+5.02,
+1.0,
+1.0,
+"kamu jago menggambar dan teman kamu jago melipat kertas kalau kalian bertukar dua-duanya dapat hasil yang bagus."
+],
+"u46l3-1": [
+5.0,
+1.0,
+1.0,
+"mainan dari luar negeri itu lebih murah jadi pembeli senang tapi pembuat mainan di sini bisa kehilangan pekerjaan."
+],
+"u46l3-2": [
+4.93,
+1.0,
+1.0,
+"presiden amerika memasang biaya tambahan untuk barang dari negara lain pasar di seluruh dunia langsung kaget."
+],
+"u47l1-0": [
+5.76,
+0.991,
+0.97,
+"manggali sawah itu pakai cangkul atau pakai traktor ya waktunya sama tapi hasilnya beda jauh nah itulah yang membuat negara jadi kaya."
+],
+"u47l1-1": [
+5.18,
+0.976,
+0.98,
+"bayar hasil kerjanya lebih banyak orang butu alat yang bagus jalan yang bagus dan sekolah yang bagus."
+],
+"u47l2-0": [
+5.37,
+1.0,
+0.99,
+"mesin bisa menenun lebih cepat daripada orang kainnya jadi murah tapi para penenun kehilangan pekerjaan."
+],
+"u47l2-1": [
+4.33,
+0.989,
+1.0,
+"fabrik mobilnya jadi cepat banget lalu gaji pekerjanya dinaikkan mereka jadi betah dan bisa ikut beli mobil."
+],
+"u47l2-3": [
+5.3,
+0.989,
+0.99,
+"dulu mesin membantu otot kita sekarang mesin mulai membantu otat kita untuk menulis menghitung dan menjawab."
+],
+"u47l3-0": [
+5.35,
+1.0,
+1.0,
+"bayangkan kamu bersepeda di jalan menanjak jalannya terus naik tapi kadang ada lubang yang mengguncang."
+],
+"u47l3-1": [
+5.28,
+0.984,
+0.99,
+"di tahun seribu sembilan ratu sembilan puluh delapan semua hal buruk terjadi bersamaan dengan tuju aidtadi kamu bisa memahaminya satu persatu."
+],
+"u47l3-6": [
+4.89,
+0.986,
+0.98,
+"kamu hebat dasarnya udah selesai sekarang coba baca satu berita lalu tebak idinya."
+],
+"u50l1-0": [
+4.58,
+0.99,
+0.98,
+"negara juga bisa meminjam uanglah dan salah satunya dari kamu kamu dibayar bunga tiap bulan lalu uang kamu kembali."
+],
+"u50l1-2": [
+4.59,
+0.99,
+0.99,
+"ada empat macam untuk membedakannya cukup dua pertanyaan yaitu boleh dijual lagi atau enggak dan pakei bunga atau enggak."
+],
+"u50l1-a0": [
+5.45,
+1.0,
+1.0,
+"kalau sejuta orang meminjamkan sedikit- sedikit jumlahnya jadi besar jadi negara pun bisa membangun."
+],
+"u50l2-0": [
+4.34,
+1.0,
+0.99,
+"kalau meminjamkan uang kamu dapat bunga kalau ikut punya gedung kamu dapat uang sewa nah sukuk itu memilih cara yang kedua."
+],
+"u50l2-2": [
+5.37,
+1.0,
+1.0,
+"kamu dan teman-teman ikut memiliki manfaat dari sebuah gedung lalu negara menyewanya dari kalian dan membayar sewanya."
+],
+"u50l2-a0": [
+5.12,
+0.994,
+0.99,
+"ada orang yang keyakinannya melarang bungah jadi sukuk dibuat biar mereka juga bisa ikut membantu mendanai."
+],
+"u50l3-0": [
+5.04,
+0.99,
+0.98,
+"teman yang rajin mengembalikan pinjaman dapat nilai ah yang sering lupa dapat nilai jelek nah negara juga dinilai kaya gitu."
+],
+"u50l3-2": [
+4.41,
+0.978,
+0.95,
+"guru pun bisa salah ngasi nilai di tahun dua ribu dapan banyak utang berbahaya yang dikasi nilai paling bagus."
+],
+"u50l3-a0": [
+4.71,
+1.0,
+1.0,
+"terlalu banyak orang yang mau meminjam uang lalu ada yang membuat rapor biar kita tahu siapa yang bisa dipercaya."
+],
+"u50l4-0": [
+5.94,
+1.0,
+1.0,
+"sebelum meminjami teman kamu pasti menimbang dulu dia bisa dipercaya nggak ya terus nanti uangnya masih cukup buat jajan nggak ya."
+],
+"u50l4-2": [
+4.33,
+0.994,
+1.0,
+"di jepang harga lama skali nggak naik jadi orang mau meminjamkan uang dengan bunga yang hampirnol."
+],
+"u51l1-0": [
+4.82,
+1.0,
+1.0,
+"ada warung keluarga yang mau buka seratus cabang uangnya didapat dengan menjual sebagian ke pemilikannya ke banyak orang."
+],
+"u51l1-2": [
+5.18,
+0.989,
+0.94,
+"kamu beli sepeda bekas dari tetanggah uangnya itu ke tetanggah kamu bukan ke pabrik sepedanya nah saham juga gitu."
+],
+"u51l2-0": [
+5.38,
+0.995,
+0.98,
+"kamu punya pohon manggah kamu bisa untung dari buahnya tiap tahun atau dari menjual pohonnya dengan harga lebih mahal."
+],
+"u51l2-2": [
+5.29,
+1.0,
+1.0,
+"waktu kue dibagi ada yang dapat duluan tapi enggak ikut memilih rasanya ada juga yang ikut memilih tapi dapatnya belakangan."
+],
+"u51l3-0": [
+4.12,
+1.0,
+1.0,
+"yang mau beli menulis harganya yang mau menjual juga kalau harganya cocok jadilah jual beli."
+],
+"u51l3-1": [
+4.76,
+1.0,
+1.0,
+"kalau pembelinya lebih banyak harganya naik kalau penjualnya lebih banyak harganya turun coba geser dan lihat sendiri."
+],
+"u51l4-0": [
+4.75,
+0.99,
+0.99,
+"da perusahan yang udah besar dan tenang ada juga yang masih kecil tapi tumbuhnya cepat jadi sahamnya pun beda sifat."
+],
+"u51l4-2": [
+5.4,
+1.0,
+1.0,
+"waktu uangnya tipis kamu tetap beli sabun tapi menunda liburan jadi perusahaannya pun merasakan hal yang beda."
+],
+"u51l5-0": [
+4.71,
+1.0,
+1.0,
+"daripada memeriksa suhu ratusan orang cukup lihat satu angka rata-rata nah itulah gunanya indeks."
+],
+"u51l5-1": [
+4.76,
+0.991,
+0.98,
+"kalau gajah pindah ke satu sisi perahu perahunya jadi miring kalau semut yang pindah yang nggak terasa nah perusahaan besar itu gajahnya."
+],
+"u51l6-0": [
+4.88,
+0.995,
+0.99,
+"pasar saham di indonesia itu udah ada lebih dari seratus tahun lo pasarnya pernah tutup lama lalu dibuka lagi."
+],
+"u51l6-1": [
+5.31,
+0.969,
+0.95,
+"tiap kota itu punya pasar dengan jaguannya sendiri nahah bursa di tiap negara juga punya cirihas."
+],
+"u52l1-0": [
+5.31,
+1.0,
+1.0,
+"kamu dan teman-teman patungan beli sekeranjang buah tiap orang dapat bagian sesuai uang yang ditaruh."
+],
+"u52l1-2": [
+5.19,
+1.0,
+1.0,
+"sopir yang ahli pun bisa kena macet jadi uang yang diurus ahlinya juga tetap bisa turun."
+],
+"u52l1-a0": [
+4.73,
+1.0,
+1.0,
+"kalau kamu cuma punya satu ayam dan ayamnya sakit ya udah habis tapi kalau patungan seratus ayam jadi tenang."
+],
+"u52l2-0": [
+5.36,
+0.995,
+0.99,
+"ada kolam dangkal yang tenang ada juga laut yang berombak pilihannya tergantung seberapa siap kamu terkenak ombak."
+],
+"u52l2-3": [
+5.31,
+0.99,
+0.99,
+"uangnya mau dipakai minggu depan atau saat kamu udah tua yah nah jawabanya itu menentukan di mana tempat menaruhnya."
+],
+"u52l3-0": [
+5.03,
+0.978,
+0.92,
+"ada sekeranjang buah yang bisa kamu beli dan jual kapan aja selama pasarnya buka nah itulah yang namanya etf."
+],
+"u52l3-2": [
+4.86,
+1.0,
+1.0,
+"tiap tahun ada yang mengambil sedikit dari celengan kamu memang sedikit tapi lama-lama terasa cobageser dan lihat."
+],
+"u52l3-a0": [
+5.1,
+0.965,
+0.91,
+"memankan bua satu persatu itu repot jadi dibuatlah satu keranjang yang bisa dipindahkan sekali gus."
+],
+"u52l4-0": [
+4.1,
+0.993,
+0.98,
+"negara juga punya celengan lo wangnya ditanam biar bertambah dan bisa dipakai nanti."
+],
+"u52l4-2": [
+5.1,
+1.0,
+1.0,
+"norwegia dapat banyak uang dari minyak tapi yang boleh dipakai cuma sedikit tiap tahun sisanya untuk cucu mereka."
+],
+"u53l1-0": [
+4.25,
+1.0,
+1.0,
+"bayangkan seribu orang masing-masing menyimpan sedikit uang kalau rumah satu orang terbakar uangnya dipakai untuk menolong dia."
+],
+"u53l1-2": [
+5.02,
+0.994,
+0.99,
+"kalau yang ikut patungan cuman orang yang sedang sakit uangnya cepat habis jadi yang sehat juga perlu ikut."
+],
+"u53l1-a0": [
+5.44,
+0.99,
+0.98,
+"dulu ada satu kebakaran besar yang menghabiskan ribuan rumah di londen sesudah itu orang mulai patungan untuk berjaga-jaga."
+],
+"u53l2-0": [
+5.24,
+1.0,
+1.0,
+"semua orang di indonesia ikut patungan untuk berobat jadi yang sehat membantu yang sedang sakit."
+],
+"u53l2-1": [
+3.71,
+1.0,
+0.95,
+"dokter itu harus dibayar bisa lewat patungan lewat pajak atau dari kantong sendiri jadi tiap negara memilih caranya."
+],
+"u53l3-0": [
+5.19,
+0.995,
+0.98,
+"kalau mulai menabung lebih awal wangnya punya waktu lebih lama untuk tumbuh cobak geser umurnya lalu bandingkan."
+],
+"u53l3-2": [
+4.89,
+1.0,
+1.0,
+"kitakan suka bilang nanti aja karena itu gaji dipotong sedikit tiap bulan untuk masa tua."
+],
+"u53l3-a0": [
+4.77,
+0.994,
+0.98,
+"kake udah enggak kuat bekerja tapi tetap perlumakan karena itulah ada yang namanya uang pensiun."
+],
+"u53l4-0": [
+4.6,
+0.98,
+0.98,
+"meken lama mencicil tiap bulannya memang terasa ringan tapi total yang dibayar jadi makin banyak coba geser dan lihat."
+],
+"u53l4-2": [
+4.52,
+0.98,
+0.99,
+"beberapa taun pertama cicilanya murah lalu tiba-tiba naik jadi tanya dulu berapa cicilanya setelah promohnya habis."
+],
+"u53l4-a0": [
+5.19,
+0.99,
+0.98,
+"rumah itu terlalu mahal untuk dibayar sekarang jadi banknya membayar dulu lalu kamu membayar kebang sedikit tiap bulan."
+],
+"u54l1-0": [
+5.35,
+1.0,
+1.0,
+"rumah sakit puskesmas dan apotek itu sama-sama-soal kesehatan tapi tugasnya beda nah bank juga gitu."
+],
+"u54l1-2": [
+5.16,
+1.0,
+0.97,
+"kalau menitipkan sepeda kamu pasti tanya siapa yang mengganti kalau hilang nah menitipkan uang juga harus gitu."
+],
+"u54l1-a0": [
+5.4,
+1.0,
+1.0,
+"ada warga miskin yang meminjam uang dengan bunga yang berat banget lalu seorang pejabat menolong dengan uang kas masjid."
+],
+"u54l2-0": [
+5.3,
+1.0,
+1.0,
+"kamu mau motor tapi uangnya kurang jadi bank membelinya dulu lalu menjualnya ke kamu sedikit lebih mahal dan dicicil."
+],
+"u54l2-2": [
+4.52,
+0.99,
+0.98,
+"ini kaya menanam pohon bersamah kalau buahnya banyak bagian kamu banyak kalau buahnya sedikit bagian kamu juga sedikit."
+],
+"u54l2-a0": [
+4.61,
+0.971,
+0.96,
+"seybagian orang nggak maupake bunga karena keyakinannya jadi dibuatlah bangk dengan cara yang berbeda."
+],
+"u54l3-0": [
+4.83,
+0.994,
+1.0,
+"mbayangkan ada satu pintu dengan sepuluh kunci yang berbeda sekarang satu kunci bisa membuka semua pintu."
+],
+"u54l3-2": [
+4.36,
+1.0,
+1.0,
+"india dan brasil punya cara membayar lewat hape yang mirip uangnya pindah cuma dalam hitungan detik."
+],
+"u55l1-0": [
+5.19,
+0.994,
+0.95,
+"harga permen naik kamu berenti beli harga beras naik kamu tetap aja beli coba geser dan lihat sendiri."
+],
+"u55l1-2": [
+3.86,
+0.988,
+0.94,
+"sey belu menebak tanya dulu kalau ini mahal bisa diganti yang lain gak ya kalau enggak bisa orang tetap beli."
+],
+"u55l1-a0": [
+4.88,
+1.0,
+0.99,
+"tanpa garam makanan jadi hambar dan cepat busuk semua orang pasti membelinya jadi raja memungut uang dari garam."
+],
+"u55l2-0": [
+5.35,
+1.0,
+0.97,
+"semua petani panen bersamaan berasnya jadi kebanyakan lalu harganya jatuh jadi pemerintah beli sebagian biar petani enggak rugi."
+],
+"u55l2-2": [
+5.15,
+1.0,
+1.0,
+"kalau ada yang janji beli semua kue kamu kamu pasti membuat sebanyak mungkin akhirnya kuenya menumpuk."
+],
+"u55l3-0": [
+5.29,
+0.982,
+0.97,
+"di ibus yang sama harga tiketnya bisa beda loh yang pesan duluan bayar murah yang mendadak bayar mahal."
+],
+"u55l3-2": [
+5.32,
+0.989,
+0.98,
+"telajar dapat hargamurah dan yang buru-buru bayar mahal jadi penjual itu menebak seberapa sanggup kamu membayar."
+],
+"u55l3-a0": [
+4.48,
+1.0,
+1.0,
+"kelas yang termurah sengaja di buat gak nyaman biar orang yang punya uang mau membayar kelas yang lebih mahal."
+],
+"u56l1-0": [
+4.97,
+1.0,
+1.0,
+"negara juga punya celengan untuk keadaan darurat isinya itu dolar karena penjual di luar negeri enggak mau rupiah."
+],
+"u56l1-2": [
+4.94,
+1.0,
+1.0,
+"kalau kamu berhenti dapat uang tabungan kamu cukup untuk makan berapa bulan ya nah negara juga dihitung dengan cara yang sama."
+],
+"u56l1-a0": [
+5.35,
+0.996,
+1.0,
+"di tahun seribu sembilan ratus sembilan puluh tuju celengannya terlalu kecil waktu badai datang sesudah itu banyak negara menabung lebih banyak."
+],
+"u56l2-0": [
+5.18,
+1.0,
+0.99,
+"layangan itu bisa dilepas ikut angin atau diikat ke tiang nah uang sebuah negara juga gitu."
+],
+"u56l2-2": [
+5.41,
+1.0,
+1.0,
+"kalau kamu meminjam sepeda teman kamu ikut aturan dia nah pakai uang negara lain juga gitu."
+],
+"u56l3-0": [
+5.21,
+0.989,
+0.98,
+"berger yang sama harganya beda-beda ditiap negara dari situ kita bisa menebak uang mana yang sedang murah."
+],
+"u56l3-2": [
+4.8,
+1.0,
+1.0,
+"hape itu bisa dikirim ke mana aja jadi harganya mirip kalau potong rambut kan enggak bisa dikirim jadi harganya beda jauh."
+],
+"u57l1-0": [
+5.69,
+1.0,
+1.0,
+"utang seratus juta itu berat atau ringan ya tergantung gaji kamu nah negara juga dihitung gitu."
+],
+"u57l1-2": [
+4.8,
+0.99,
+0.98,
+"jepang berutang banyak tapi sebagian besar ke orang nyang sendiri dan bunganya kecil karena itu jepang masih sanggup."
+],
+"u57l1-a0": [
+4.85,
+1.0,
+0.93,
+"beberapa negara mau pakai uang yang sama jadi mereka sepakat jangan ada yang berutang terlalu banyak."
+],
+"u57l2-0": [
+5.41,
+1.0,
+1.0,
+"kalau belanja seratus ribu berapa ya tambahannya untuk negara di singapura sembilan ribu di denmark dua puluh lima ribu."
+],
+"u57l2-1": [
+5.14,
+1.0,
+0.99,
+"kalau iurannya besar sekolah dan rumah sakit bisa gratis kalau iurannya kecil kamu bayar lebih banyak sendiri."
+],
+"u57l3-0": [
+4.93,
+0.993,
+1.0,
+"yang memegang uang kelas enggak bole memeriksa catatannya sendiri jadi harus ada orang lain."
+],
+"u57l3-2": [
+5.3,
+1.0,
+1.0,
+"kalau catatan uangnya di tempel di dinding semua orang bisa bertanya kalau disembunyikan orang jadi curiga."
+],
+"u57l3-a0": [
+4.67,
+0.983,
+1.0,
+"waktu itu indonesia masih berperang tapi udah menunjuk orang untuk memeriksa uang negara sepenting itu lu."
+],
+"u58l1-0": [
+5.09,
+0.987,
+0.98,
+"meminjem wang mudah banget jadi semua orang beli tanah dan saham harganya terbang lalu jatuh."
+],
+"u58l1-2": [
+5.41,
+0.995,
+0.99,
+"harga rumahnya jatu tapi utangnya tetap orang jadi sibuk membayar utang bertahun tahun jadi jarang belanja."
+],
+"u58l2-0": [
+5.19,
+0.99,
+0.99,
+"karena ikut kelub yang dipercaya yunani jadi mudah meminjam uang ternya tautangnya jau lebih besar dari yang diakui."
+],
+"u58l2-2": [
+5.33,
+0.995,
+0.99,
+"rupia itu bisa melemah jadi barang kita terasa murah di luar negeri kalau yunani pakai uang bersama jadi enggak bisa gitu."
+],
+"u58l3-0": [
+4.4,
+1.0,
+1.0,
+"negara ini perlu dolar untuk belibensin dan obat dolarnya habis jadi orang-orang antre berjam-jam."
+],
+"u58l3-2": [
+5.13,
+0.994,
+0.88,
+"ada dua rumah yang kenahujan yang sama yang atapnya kuat nggak bocor nah simpanan dolar itu kaya atapnya."
+],
+"u58l4-0": [
+4.99,
+0.989,
+0.98,
+"sebelum demam itu ada tandanya kayat lemas dan menggigil nah sebelum krisis juga ada tanda yang bisa dikenali."
+],
+"u58l4-2": [
+4.89,
+1.0,
+1.0,
+"tanda yang sama bisa muncul di dompet kamu misalnya cicilan kamu bertambah lebih cepat daripada gaji."
+],
+"u59l1-0": [
+4.76,
+1.0,
+0.94,
+"dulu korea itu miskin lalu mereka naik tangga satu satu mulai dari baju lalu kapal lalu mobil lalu hape."
+],
+"u59l1-2": [
+4.69,
+1.0,
+0.99,
+"yanggak punya kebun harus pandai membuat sesuatu yang punya kebun luas sering merasa cukup dengan menjual buahnya."
+],
+"u59l2-0": [
+4.62,
+1.0,
+1.0,
+"banyak orang yang bekerjatan pagaji tetap jadi kalau hari ini sakit hari ini enggak dapat uang."
+],
+"u59l2-2": [
+5.39,
+0.995,
+0.98,
+"itu bukan karena malas lo mengurus izin itu repot dan mahal dan pekerjaan di pabrik nggak cukup untuk semua orang."
+],
+"u59l3-0": [
+5.18,
+0.963,
+0.95,
+"meiken banyak kakek dan nenek makin sedikit anak mudah yang membantu coba geser dan lihat bebannya."
+],
+"u59l3-2": [
+5.25,
+0.994,
+0.99,
+"jepang udah kaya sebelum warganya menuah jadi indonesia harus menabung selagi masih banyak anak muda."
+],
+"u60l1-0": [
+5.12,
+0.994,
+0.98,
+"tukang es dapat uang dari menjual es kalau aplikasi geratis dapat uangnya dari iklan jadi caranya beda-beda."
+],
+"u60l1-2": [
+4.79,
+0.971,
+0.93,
+"bayoskop senang kalau kamu menonton tapi lebih senang lagi kalau kamu beli popkor soalnya untungnya lebih banyak di situ."
+],
+"u60l1-a0": [
+4.2,
+1.0,
+1.0,
+"koran ini dijual murah banget biar banyak yang baca lalu toko-toko membayar koran itu untuk memasang iklan."
+],
+"u60l2-0": [
+5.35,
+0.984,
+1.0,
+"kamu membuka ke dai kopi tiap bulan ada sewa yang harus dibayar jadi berapa gelasia yang harus laku biarga rugi."
+],
+"u60l2-2": [
+4.41,
+0.989,
+0.98,
+"siwa kedainya tetap dibayar walaupun hujan dan sepi kalau gelas dan kopi baru terpakai kalau ada pembeli."
+],
+"u60l3-0": [
+5.19,
+1.0,
+0.99,
+"aplikasinya ngasih kamu makan murah padahal dia rugi tiap kali kamu pesan coba geser dan lihat ruginya."
+],
+"u60l3-2": [
+5.37,
+0.995,
+0.99,
+"ini kaya ngasih es gratis biar semua orang datang ke warung kamu nanti setelah warung lain tutup harganya baru naik."
+],
+"u60l3-a0": [
+4.98,
+1.0,
+1.0,
+"ada dua toko yang sama-sama rugi yang satu rugi karena membangun gudang yang satu lagi karena menjual terlalu murah."
+],
+"u60l4-0": [
+5.45,
+0.994,
+0.99,
+"kastil itu punya parit biar musu sulit masuk nah usaha yang kuat juga punya sesuatu yang sulit di tiru."
+],
+"u60l4-2": [
+5.31,
+0.994,
+0.98,
+"dulu kodak itu rajanya kamerah dunia berubah tapi kodak terlambat ikut berubah lalu bangkrut."
+],
+"u61l1-0": [
+3.72,
+0.96,
+0.93,
+"ayam berkoko lalu mata hari terbit apa ayamnya yang membuat mata hari terbit ya tan tungga."
+],
+"u61l1-2": [
+5.28,
+0.995,
+0.99,
+"sebelum percaya kalau a menyebabkan bi tanya dulu jangan-jangan terbalik atau ada penyebab lain atau cuma kebetulan ya."
+],
+"u61l1-a0": [
+5.15,
+0.995,
+0.99,
+"semua orang mengirah baunya yang bikin sakit lalu seorang dokter menggambar peta dan menemukan ternyata airnya yang kotor."
+],
+"u61l2-0": [
+4.74,
+0.995,
+0.98,
+"kita cuma melihat pesawat yang pulang pesawat yang jatu ggak bisa bercerita padahal ceritanya itu yang paling penting."
+],
+"u61l2-2": [
+5.04,
+0.978,
+0.96,
+"dtv kamu melihat satu orang yang sukses tapi seribu orang yang gagal nggak diundang."
+],
+"u61l3-0": [
+4.73,
+1.0,
+1.0,
+"ada seribu tiket tapi pemenangnya cuma satu kalau kamu beli semuanya wang kamu malah berkurang."
+],
+"u61l3-2": [
+4.86,
+0.993,
+1.0,
+"menyeberang tanpa melihat lalu selamat itu bukan berarti pintar itu cuman beruntung."
+],
+"u61l3-a0": [
+5.13,
+1.0,
+0.98,
+"dua orang teman sedang bermain lalu berhenti di tengah hadiahnya dibagi gi mana ya nah dari pertanyaan itulah lahir ilmu peluang."
+],
+"tb0": [
+4.63,
+0.995,
+0.99,
+"tebak dulu yu uang seratus ribu di simpan di laci selama sepuluh tahun nanti bisa beli barang sebanyak sekarang gakya."
+],
+"tb1": [
+3.98,
+0.955,
+0.97,
+"dabak dulu yu harga cabai tiba-tiba naik dua kali lipat siapa ya yang mala senang."
+],
+"tb2": [
+5.49,
+0.983,
+0.97,
+"tebak dulu yu semuana sabah menarik uangnya di hari yang sama bangnya sanggup gak ya membayar semuanya."
+],
+"tb3": [
+5.34,
+0.978,
+0.97,
+"tebak dulu yo rupiah melemah terhadap dolar har gami instan bisa ikut naik gak ya."
+],
+"tb4": [
+3.71,
+0.988,
+0.96,
+"tebak dulu yu negara itu bisa mencetak uang kalau dicetak dua kali lipat semua orang jadi kayag nggak ya."
+],
+"tb5": [
+3.88,
+0.995,
+0.96,
+"tebak dulu yu ada yang menawarkan untung sepuluh persen sebulan katanya pasti dan tanpa risiko ini tanda apa ya."
+],
+"tb6": [
+5.25,
+0.978,
+0.97,
+"tebak dulu yu harga-beras dipatok jau di bawa harga pasar berasnya jadi gimana ya."
+],
+"tb7": [
+4.4,
+0.964,
+0.93,
+"kebak dulu yu wang kamu tumbu nam persen setaun kira-kira berapa lama ya sampai jadi dua kali lipat."
+],
+"tb8": [
+3.96,
+0.933,
+0.9,
+"tebak dulu yu kamu kulia selama mpa taun dan uang kulianya gratis berati engga ada biayanya dong."
+],
+"tb9": [
+5.39,
+0.945,
+0.88,
+"tebak dulu yo seku bunga bang naik harga saham biasanya cenderung gimana ya."
+],
+"tb10": [
+4.62,
+0.988,
+1,
+"tebak dulu yo kamu beli aset seratus juta dan delapan puluh juta di antaranya itu utang lalu harganya turun dua puluh persen sisa modal kamu berapa ya."
+],
+"tb11": [
+4.99,
+0.966,
+0.99,
+"tabak dulu yu pendapatan terbesar negara indonesia itu dari mana yah."
+],
+"tb12": [
+4.62,
+0.961,
+0.98,
+"tebak dulu yo uang kertas seratus ribu itu dijamin dengan emas di banggak ya."
+],
+"tb13": [
+4.42,
+0.985,
+0.99,
+"tebak duluyu gaji kamu nai dan masuk ke tarif pajak lima belas persen jadi seluruh gaji kamu kenal lima belas persen gak ya."
+],
+"tb14": [
+4.52,
+0.995,
+1,
+"tebak dulu yu negara a memasang tarif impor yang tinggi siapa ya yang biasanya paling banyak menanggung biayanya."
+],
+"tb15": [
+4.76,
+0.98,
+1,
+"tebak lulu yu ada mesin uap listrik lalu internet teknologi baru itu lebih sering apa ya."
+],
+"tb16": [
+5.34,
+0.994,
+0.98,
+"tebak dulu yuk cici lan tiga ratus ribu sebulan pasi lebih murah enggak ya daripada lima ratus ribu."
+],
+"tb17": [
+4.58,
+0.932,
+0.97,
+"tebak dulu yok tabungan di bang itu di jamin lp es sampei berapa ya untuk tiap nasaba di tiap bang."
+],
+"tb18": [
+3.61,
+0.966,
+0.97,
+"tebak dulu yo kata ekonomi itu dari bahasa yunani arti awalnya apa yah."
+],
+"tb19": [
+5.21,
+0.978,
+1,
+"tebak dulu yo dalam jangka panjang negara jadi makmur itu terutama karena apa ya."
+],
+"tb20": [
+3.75,
+0.975,
+1,
+"tebak dulu yo rupiah melemah terhadap dolar siapa ya yang diuntungkan."
+]
+},
+"en": {}
 }
 }
