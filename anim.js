@@ -263,8 +263,8 @@
   S.pajak = { d: 5, cap: "Setiap belanja, sebagian harga mengalir ke kas negara lewat pajak.", svg: () => `
     <rect x="22" y="10" width="100" height="132" rx="10" class="fc"/>
     ${T(72, 32, "Harga barang")}${T(72, 52, "Rp 100rb", { c: "tb" })}<path class="lm dash" d="M34 64H110M34 112H110"/>${T(72, 130, "Bayar Rp 111rb", { c: "tb" })}
-    <g data-a="ch"><rect x="224" y="94" width="80" height="26" rx="13" class="fa"/>${T(264, 112, "PPN Rp 11rb", { c: "tb dark" })}</g>
-    ${I("building-2", 240, 28, 48)}${T(264, 20, "Negara", { c: "tb" })}<path class="lm dash" d="M130 98H214"/>`,
+    <g data-a="ch"><rect x="220" y="94" width="88" height="26" rx="13" class="fa"/>${T(264, 112, "PPN Rp 11rb", { c: "tb dark" })}</g>
+    ${I("building-2", 240, 28, 48)}${T(264, 20, "Negara", { c: "tb" })}<path class="lm dash" d="M130 98H210"/>`,
     a: [K("ch", "transform", [[.2, "translate(-192px,-20px)"], [.56, "translate(0px,0px)"]]), ...fadeIn("ch", .1, .18)] };
 
   S.saham = { d: 6, cap: "Satu lembar saham adalah sepotong kecil perusahaan. Kalau untung, sebagian dibagi sebagai dividen.", svg: () => `
@@ -1694,7 +1694,7 @@
   const PF = [["landmark", "Deposito", "20%"], ["chart-line", "Jual saham", "0,1%"], ["receipt", "Kupon SBN", "10%"], ["coins", "Dividen", "10%*"]];
   S.final = { d: 6, cap: "Pajak final dipotong langsung saat penghasilan diterima dan dianggap selesai. Dividen bisa bebas kalau diinvestasikan kembali di Indonesia sesuai syarat.", svg: () => `
     ${T(160, 18, "Dipotong langsung, selesai", { c: "tb" })}
-    ${PF.map(([ic, l, r], n) => `<g data-a="f${n}"><rect x="${8 + n * 77}" y="30" width="73" height="104" rx="10" class="fc"/>${I(ic, 32.5 + n * 77, 42, 24, { c: "ca" })}${T(44.5 + n * 77, 88, l, { st: "font-size:10.5px" })}${T(44.5 + n * 77, 114, r, { c: "tb td" })}</g>`).join("")}`,
+    ${PF.map(([ic, l, r], n) => `<g data-a="f${n}"><rect x="${5 + n * 78.5}" y="30" width="74.5" height="104" rx="10" class="fc"/>${I(ic, 30.25 + n * 78.5, 42, 24, { c: "ca" })}${T(42.25 + n * 78.5, 88, l, { st: "font-size:10.2px" })}${T(42.25 + n * 78.5, 114, r, { c: "tb td" })}</g>`).join("")}`,
     a: PF.flatMap((_, n) => pop("f" + n, .08 + n * .16, .2 + n * .16)) };
 
   S.lbo = { d: 6, cap: "Beli perusahaan Rp800 miliar: Rp320 miliar uang sendiri, Rp480 miliar utang. Dijual Rp1.000 miliar dan sisa utang Rp400 miliar dilunasi: uang sendiri jadi Rp600 miliar.", svg: () => `
