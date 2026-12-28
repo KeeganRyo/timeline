@@ -265,16 +265,21 @@ if (L) {
 // ---- suara Wizlet: setiap teks yang dibacanya punya rekaman yang teksnya sama persis, sampai habis, di dua bahasa (rekam ulang dengan scripts/suara/rekam.py)
 {
   const want = daftar(), have = existsSync(join(ROOT, "voice/daftar.json")) ? JSON.parse(read("voice/daftar.json")) : { id: {}, en: {} };
-  for (const l of ["id", "en"]) {
+  // bacaan Rinciannya direkam per level: yang diputar app (RINCI di app.js) harus ada rekamannya, sisanya cuma diingatkan
+  const siap = (read("app.js").match(/const RINCI = LL\((\[.*?\]), (\[.*?\])\)/) || []).slice(1).map(x => JSON.parse(x)); if (siap.length !== 2) err("suara", "RINCI tidak ditemukan di app.js");
+  const tingkat = Object.fromEntries(W.PATHS.flatMap(p => p.stages.flatMap(x => x.ls.map(l => [l, p.id])))), antre = { id: 0, en: 0 };
+  for (const [i, l] of ["id", "en"].entries()) {
     const dir = join(ROOT, "voice", l), files = new Set(existsSync(dir) ? readdirSync(dir) : []);
     for (const [k, t] of Object.entries(want[l])) {
       if (!t) { err("suara", `${l}/${k}: kalimatnya kosong`); continue; }
+      if (/^u.*r$/.test(k) && !(siap[i] || []).includes(tingkat[k.split("-")[0]]) && have[l][k] !== t) { antre[l]++; continue; }
       if (t.split(/\s+/).length > 30 || split(t).length > 5) err("suara", `${l}/${k}: ${t.split(/\s+/).length} kata dalam ${split(t).length} kalimat, terlalu panjang untuk didengar`);
       if (have[l][k] !== t) err("suara", `${l}/${k}: ${have[l][k] ? "teksnya sudah berubah" : "belum direkam"}, jalankan scripts/suara/rekam.py`);
       if (!files.delete(`${k}.mp3`)) err("suara", `${l}/${k}.mp3 tidak ada`); else { const n = statSync(join(dir, `${k}.mp3`)).size; if (n < 4000 || n > 260000) err("suara", `${l}/${k}.mp3: ukurannya ${n} byte, tidak wajar`); }
     }
     for (const f of files) err("suara", `voice/${l}/${f} tidak dipakai`);
   }
+  if (antre.id + antre.en) warn("suara", `bacaan Rinciannya menunggu direkam: ${antre.id} Indonesia, ${antre.en} Inggris`);
   // rinci.json: inti halaman Rinciannya, cuma diucapkan. Tiap kunci adalah kartu cerita, cukup satu dua kalimat, dan tidak mengulang kalimat di halaman pertama
   for (const [k, v] of Object.entries(JSON.parse(read("scripts/suara/rinci.json")))) for (const [i, l] of ["id", "en"].entries()) {
     const t = v[i] || "", layar = want[l][k]; if (!layar) { err("rinci", `${l}/${k}: kartunya tidak ada`); continue; }

@@ -20,8 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; SUARA = Path(__file__).resolve().parent; sys.path.insert(0, str(SUARA))
 # gaya: dibaca modelnya sebagai arahan, tidak ikut diucapkan
-GAYA = "(speaking slowly and calmly, relaxed, friendly)"
+GAYA = {"id": "(natural casual Indonesian, flowing sentences, relaxed and calm)", "en": "(speaking slowly and calmly, relaxed, friendly)"}      # "slowly" membuat kalimat pendek Indonesia diseret: "tepaaat, yaaa"
 BARENG, VERSI, ULANG = 12, 3, 3      # teks sekaligus, versi per kartu, dan putaran ulang untuk yang belum jelas
+NAPAS, ANTARA = {"id": .16, "en": .32}, {"id": (.42, .7), "en": (.6, .85)}      # jeda terpanjang di dalam kalimat, dan jeda antar kalimat (detik)
 HALUS = 30      # versi yang terpilih digambar ulang sehalus ini
 
 SAT = "nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas".split()
@@ -90,6 +91,10 @@ def tulis_e(t, salah):
         if (k, "g") in salah: w = re.sub(r"(?<!n)g(?=[ie])", lambda x: x[0] + "h", w, flags=re.I)
         return w
     return re.sub(r"[A-Za-z]+", ganti, t)
+def lancar(t):
+    """Khusus untuk mesinnya: koma yang dilewati saja oleh orang Indonesia waktu ngobrol ("Nah, ini", "tepat, ya"). Mesinnya berhenti di setiap koma."""
+    t = re.sub(r",(?= (?:ya|yuk|lho|kan|kok|dong|deh|nih|sih|dan|itu|atau|namanya|yaitu|sampai|supaya|biar|artinya|kayak|seperti|misalnya)\b)", "", t)
+    return re.sub(r"""(^|[.!?] )(Nah|Jadi|Yuk|Ayo|Oke|Sekarang|Akhirnya|Akibatnya|Makanya|Soalnya|Menurutmu|Dulu),""", r"\1\2", t)
 potong_kalimat = lambda t: re.sub(r"""([.!?…]["”’)]*)\s+(?=[^a-z\s])""", r"\1\n", t).split("\n")     # sama dengan split di wizlet.js
 
 def simpan(x, sr, path):
@@ -134,30 +139,32 @@ def main():
             for bhs in ("id", "en"):
                 antre = [k for k in sisa if ("en" if layar["en"].get(k) == layar["id"].get(k) else l) == bhs]
                 if not antre: continue
-                T = Telinga(bhs, a.dengar_id if bhs == "id" else a.dengar_en, lambda t, b=bhs: lafal(t, b) if t.strip() else ""); terbaik = {}; ucap = {k: lafal(baca[l][k], bhs) for k in antre}; bandel = {k: {(w, "ë") for w in SERING} | {tuple(x) for x in salah0.get(k, [])} for k in antre}; selesai = 0
+                T = Telinga(bhs, a.dengar_id if bhs == "id" else a.dengar_en, lambda t, b=bhs: lafal(t, b) if t.strip() else ""); terbaik = {}; tulis = lambda k, b=bhs: lancar(lafal(baca[l][k], b)) if b == "id" else lafal(baca[l][k], b); ucap = {k: tulis(k) for k in antre}; bandel = {k: {(w, "ë") for w in SERING} | {tuple(x) for x in salah0.get(k, [])} for k in antre}; selesai = 0
                 for ronde in range(1 + ULANG):
                     kel = defaultdict(list)
                     # kata yang pernah salah dibaca ditulis dengan ejaan lain, khusus untuk mesinnya
                     if HE and bhs == "id":
-                        for k in antre: bandel[k] |= {(h[0], h[1]) for h in terbaik[k][0]["e"]} if k in terbaik else set(); ucap[k] = tulis_e(lafal(baca[l][k], bhs), bandel[k])
-                    for k in antre: kel[len(M.token(GAYA + ucap[k]))].append(k)
+                        for k in antre: bandel[k] |= {(h[0], h[1]) for h in terbaik[k][0]["e"]} if k in terbaik else set(); ucap[k] = tulis_e(tulis(k), bandel[k])
+                    for k in antre: kel[len(M.token(GAYA[bhs] + ucap[k]))].append(k)
                     tumpuk = []
                     for n, ks in sorted(kel.items()):
-                        v = 6 if len(M.token(ucap[ks[0]])) < 14 else 3 if ronde else VERSI      # kalimat pendek paling mudah melenceng nadanya
+                        v = 6 if len(M.token(ucap[ks[0]])) < 14 else 4 if bhs == "id" else VERSI      # kalimat pendek paling mudah melenceng nadanya
                         for i in range(0, len(ks), BARENG // v):
                             g = ks[i:i + BARENG // v]; tumpuk.append((n, g, max(v, min(4, 8 // len(g)))))
                     for n, g, v in tumpuk:
-                        w = M.banyak([GAYA + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan.flac"), seed=zlib.crc32(f"{g[0]}{ronde}{acak}".encode()) % 99991, maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
+                        w = M.banyak([GAYA[bhs] + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan.flac"), seed=zlib.crc32(f"{g[0]}{ronde}{acak}".encode()) % 99991, maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
                         baru = {}
                         for i, k in enumerate(k for k in g for _ in range(v)):
                             if w[i] is None: continue
-                            asli = lafal(baca[l][k], bhs); q = T.nilai(w[i], M.sr, potong_kalimat(asli)); q["e"] = HE.salah(ke16(w[i], M.sr), asli) if HE and bhs == "id" else []
-                            q["skor"] = round(q["skor"] - 1.5 * len(q["e"]), 2); q["jelas"] = q["jelas"] and not q["e"]
+                            asli = lafal(baca[l][k], bhs); q = T.nilai(w[i], M.sr, potong_kalimat(asli)); q["e"], denda, wajar = [], 0, True
+                            if HE and bhs == "id":
+                                y = ke16(w[i], M.sr); h = HE.sejajar(y, asli); q["e"] = HE.salah(y, asli, h); denda, wajar = HE.patah(*HE.irama(y, asli, h))
+                            q["skor"] = round(q["skor"] - 1.5 * len(q["e"]) - denda, 2); q["jelas"] = q["jelas"] and not q["e"] and wajar
                             if q["skor"] > max(terbaik[k][0]["skor"] if k in terbaik else -99, baru[k][0]["skor"] if k in baru else -99): baru[k] = (q, i)
                         for k, (q, i) in baru.items(): terbaik[k] = (q, M.haluskan(i, HALUS))
                         for k in g:
                             if k not in baru: continue
-                            q, x = terbaik[k]; y, _ = rapih(x, M.sr, potong_kalimat(lafal(baca[l][k], bhs)))
+                            q, x = terbaik[k]; y, _ = rapih(x, M.sr, potong_kalimat(lafal(baca[l][k], bhs)), napas=NAPAS[bhs], antara=ANTARA[bhs])
                             if y is None or not perlu_ganti(l, k, q): continue
                             bersih |= {k} if not q["e"] else set(); simpan(y, M.sr, ke / l / f"{k}.mp3"); ada[l][k] = layar[l][k]; ada["baca"][l][k] = baca[l][k]; ada["nilai"][l][k] = [q["skor"], q["utuh"], q["terendah"], q["dengar"]]
                         selesai += len(g); catat(); print(l, "putaran", ronde, f"{selesai}", f"{(time.time() - t0) / 60:.0f} menit", flush=True)

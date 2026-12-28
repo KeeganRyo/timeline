@@ -36,7 +36,7 @@ class HurufE:
     def __init__(s, folder):
         d = Path(folder); s.V = json.loads((d / "vocab.json").read_text()); s.nama = {i: k for k, i in s.V.items()}; s.m = Wav2Vec2ForCTC(Wav2Vec2Config.from_pretrained(d))
         s.m.load_state_dict(torch.load(d / "pytorch_model.bin", map_location="cpu", weights_only=True), strict=False); s.m.eval()
-        s.P = {k: [s.V[x] for x in v.split() if x in s.V] for k, v in BUNYI.items()}; s.E, s.ET = ([s.V[x] for x in v.split() if x in s.V] for v in (E, ET))
+        s.P = {k: [s.V[x] for x in v.split() if x in s.V] for k, v in BUNYI.items()}; s.E, s.ET = ([s.V[x] for x in v.split() if x in s.V] for v in (E, ET)); s.VOKAL = {i for k in "aiuoe" for i in s.P[k]}
     def bunyi(s, teks):
         o = []
         for w in re.findall(r"[a-z]+", teks.lower()):
@@ -62,8 +62,36 @@ class HurufE:
         for t in range(T - 1, 0, -1): J[t - 1] = asal[t][J[t]]
         return J
     @torch.inference_mode()
-    def ukur(s, x, teks):
-        o = s.bunyi(teks); x = (x - x.mean()) / np.sqrt(x.var() + 1e-7); L = torch.log_softmax(s.m(torch.from_numpy(x)[None]).logits[0], -1).numpy(); J = s.letak(L, o, s.V["<pad>"])
+    def sejajar(s, x, teks):
+        """bunyi yang seharusnya, peluang tiap bunyi per 20 ms, dan letak tiap bunyi di rekaman"""
+        o = s.bunyi(teks); x = (x - x.mean()) / np.sqrt(x.var() + 1e-7); L = torch.log_softmax(s.m(torch.from_numpy(x)[None]).logits[0], -1).numpy(); return o, L, s.letak(L, o, s.V["<pad>"])
+    def irama(s, x, teks, hasil=None):
+        """x: suara 16 kHz. Jeda di dalam kalimat [(sesudah kata, ms, ada koma)], dan panjang ujung tiap kalimat [(kata, ms)] dari vokal terakhir sampai suaranya habis.
+        Orang yang membaca biasanya lewat saja di tanda koma; yang berhenti di tiap koma dan menarik "yaaa" terdengar seperti mesin."""
+        o, _, J = hasil or s.sejajar(x, teks); pos = [(f[0] * .02, f[-1] * .02 + .02) if len(f := np.where(J == 2 * n + 1)[0]) else None for n in range(len(o))]; kata, i = [], 0
+        for m in re.finditer(r"[A-Za-z]+", teks): n = len(s.bunyi(m[0])); kata.append((m[0], i, i + n, teks[m.end():m.end() + 3])); i += n
+        e = np.array([np.sqrt((x[i:i + 160] ** 2).mean()) for i in range(0, len(x) - 160, 160)]); b = e > np.sort(e)[-max(1, len(e) // 2):].mean() * .05; jeda, ujung = [], []
+        for a, z in zip(kata, kata[1:] + [None]):
+            P = [p for p in pos[a[1]:a[2]] if p]; Q = [p for p in pos[z[1]:z[2]] if p] if z else []
+            if z is None or re.match(r"""["”’)]*[.?!…]""", a[3]):
+                v = [pos[n] for n in range(a[1], a[2]) if pos[n] and s.VOKAL & set(o[n][0])]
+                if v:
+                    i = t = int(v[-1][0] * 100); sepi = 0
+                    while t < len(b) and sepi < 4: sepi = 0 if b[t] else sepi + 1; t += 1
+                    ujung.append((a[0], (t - sepi - i) * 10))
+            elif P and Q:
+                c = m = 0
+                for g in b[int(P[-1][0] * 100):int(Q[0][1] * 100) + 1]: c = 0 if g else c + 1; m = max(m, c)
+                jeda.append((a[0], m * 10, "," in a[3] or ":" in a[3]))
+        return jeda, ujung
+    @staticmethod
+    def patah(jeda, ujung):
+        """denda untuk bacaan yang patah-patah atau diseret, dan apakah iramanya masih wajar"""
+        tengah, koma, ekor = ([m for _, m, k in jeda if not k] or [0]), ([m for _, m, k in jeda if k] or [0]), ([m for _, m in ujung] or [0])
+        denda = sum(.8 + (m - 120) / 200 for m in tengah if m > 120) + sum((m - 200) / 200 for m in koma if m > 200) + sum((m - 260) / 160 for m in ekor if m > 260)
+        return round(float(denda), 2), max(tengah) <= 150 and max(koma) <= 330 and max(ekor) <= 340
+    def ukur(s, x, teks, hasil=None):
+        o, L, J = hasil or s.sejajar(x, teks)
         for n, (P, e) in enumerate(o):
             if not e: continue
             f = np.where(J == 2 * n + 1)[0]
@@ -74,10 +102,10 @@ class HurufE:
     def dengar(s, x, teks):
         """x: suara 16 kHz. Tiap huruf e: (kata, seharusnya, seberapa terdengar ë, seberapa terdengar é, detik)"""
         return [s.e_nya(e, q, d) for _, _, _, e, q, d, _ in s.ukur(x, teks) if e[1] in "éë"]
-    def salah(s, x, teks):
+    def salah(s, x, teks, hasil=None):
         """huruf e yang tertukar, dan huruf lain yang jelas terdengar sebagai bunyi lain: "kuaca", "air" cara Inggris"""
         S = []
-        for n, o, P, e, q, d, ada in s.ukur(x, teks):
+        for n, o, P, e, q, d, ada in s.ukur(x, teks, hasil):
             if e[1] in "éë":
                 h = s.e_nya(e, q, d); mau, lain = (h[2], h[3]) if e[1] == "ë" else (h[3], h[2])
                 if lain > .3 and lain > 1.5 * mau: S.append(h)

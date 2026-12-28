@@ -35,7 +35,7 @@ def ruang(x, sr, basah=-29.0, gema=.2):
     n = int(sr * gema); w = np.random.default_rng(7).standard_normal(n) * 10 ** (-3 * np.arange(n) / n); w[:int(sr * .004)] = 0; F = np.fft.rfftfreq(n, 1 / sr)
     w = np.fft.irfft(np.fft.rfft(w) * np.clip((F - 120) / 200, 0, 1) / (1 + (F / 3500) ** 2), n); w *= 10 ** (basah / 20) / np.sqrt((w ** 2).sum()); w[0] += 1
     L = len(x) + n; return np.fft.irfft(np.fft.rfft(x, L) * np.fft.rfft(w, L), L).astype(np.float32)
-def rapih(x, sr, kalimat, kamar=True):
+def rapih(x, sr, kalimat, kamar=True, napas=NAPAS, antara=(.6, .85)):
     """Suaranya sendiri tidak disentuh (dipelankan atau dinaikkan nadanya secara digital membuatnya seperti robot): cuma jeda, volume, dan S yang terlalu tajam."""
     x = lembut(x, sr); P, n, b, r = potong(x, sr, kalimat)
     if P is None: return None, None
@@ -44,9 +44,9 @@ def rapih(x, sr, kalimat, kamar=True):
         s = np.zeros(len(x), bool); d = 0
         for i in range(max(0, a - 6), min(len(b), z + 14)):
             d = 0 if b[i] or i < a or i >= z else d + 1
-            s[i * n:(i + 1) * n] = d <= NAPAS * 100
+            s[i * n:(i + 1) * n] = d <= napas * 100
         y = x[s].astype(np.float32) * (KERAS / r); m, k = sr // 50, sr // 12; y[:m] *= np.linspace(0, 1, m); y[-k:] *= np.linspace(1, 0, k); seg.append(y)
     o = []
     # jeda antar kalimat mengikuti bacaannya sendiri; cuma dijaga supaya tetap lebih panjang dari napas di tengah kalimat
-    for i, y in enumerate(seg): o += ([np.zeros(int(sr * (min(.85, max(.6, (P[i][0] - P[i - 1][1]) / 100 + .1)) - .2)), np.float32)] if i else []) + [y]
+    for i, y in enumerate(seg): o += ([np.zeros(int(sr * (min(antara[1], max(antara[0], (P[i][0] - P[i - 1][1]) / 100 + .1)) - .2)), np.float32)] if i else []) + [y]
     x = np.concatenate(o + [np.zeros(sr // 20, np.float32)]); x = ruang(x, sr) if kamar else x; p = np.abs(x).max(); return (x * (.95 / p) if p > .95 else x), seg

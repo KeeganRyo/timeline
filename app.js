@@ -2186,8 +2186,8 @@
     const easyOf = (s, n = SIDE) => { if (s.say) return s.say.split("¦")[n]; const [l, k] = String(s.key || "").split(":"), t = ((window.MUDAH || {})[l] || {})[k]; return t ? t.split("¦")[n] : ""; };
     // kunci ucapan Wizlet untuk satu langkah: kartu punya kalimatnya sendiri, soal memakai ajakan singkat sesuai jenisnya
     const sayKey = (s, i) => s.t === "card" || s.guess ? String(s.key || "").replace(":", "-") : VO.pick(s.t, S.vr + i);
-    // halaman Rinciannya: Wizlet menyebut intinya dan nama istilahnya (scripts/suara/rinci.json). Sejauh ini baru direkam untuk level di RINCI.
-    const RINCI = ["beginner"], sayMore = s => RINCI.includes((pathWith(String(s.key || "").split(":")[0]) || {}).id) ? sayKey(s) + "r" : sayKey(s);
+    // halaman Rinciannya: Wizlet menyebut intinya dan nama istilahnya (scripts/suara/rinci.json). RINCI: level yang sudah direkam (Indonesia, Inggris).
+    const RINCI = LL(["beginner"], ["beginner"]), sayMore = s => RINCI.includes((pathWith(String(s.key || "").split(":")[0]) || {}).id) ? sayKey(s) + "r" : sayKey(s);
     // kata yang mungkin baru: bentuk yang tertulis di layar -> { id, term, arti }
     let KT = null;
     const kataAll = () => {
