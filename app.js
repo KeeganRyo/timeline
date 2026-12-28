@@ -1991,7 +1991,9 @@
     });
     addEventListener("tl:sheeton", ({ detail: { id } }) => {
       if (id === "guess") VO.auto(() => $("#sh-guess:not([hidden]) .hcard"), 300);
-      if (id === "units") $("#lunits [aria-current]")?.scrollIntoView({ block: "center" });
+      // menggulir isi lembarnya saja: scrollIntoView di Chrome lama ikut menggeser halaman di belakangnya
+      const c = id === "units" && $("#lunits [aria-current]"), box = c && c.closest(".sht-in");
+      if (c) box.scrollTop += c.getBoundingClientRect().top - box.getBoundingClientRect().top - (box.clientHeight - c.offsetHeight) / 2;
     });
     // ---- sambutan pertama kali: jelaskan app dengan bahasa awam, atur tutor, lalu langsung ke pelajaran pertama
     let obEl = null;
