@@ -248,6 +248,9 @@ if (process.env.QA_ONLY !== "lessons") for (const h of ["", "#belajar", "#linima
 // ---- suara Wizlet (wizlet.js), dengan rekaman sungguhan: kartu cerita dan cara main dibaca sampai habis (kalimatnya menyala bergantian),
 // soal cuma instruksinya, mulutnya bergerak mengikuti suara, wajahnya sesuai situasi,
 // ketukan mengulang, suara dimatikan = diam sampai Wizlet diketuk, dan keluar dari pelajaran = berhenti
+// halamannya dibuka bergantian: dua belas halaman yang dimuat bersamaan membuat mesin CI kehabisan waktu
+let antre = Promise.resolve();
+const buka = (p, url) => { const x = antre.then(() => p.goto(url)); antre = x.catch(() => {}); return x; };
 async function voice(lang) {
   const spoken = JSON.parse(readFileSync(new URL("../../voice/daftar.json", import.meta.url), "utf8"))[lang], at = `suara Wizlet (${lang})`, fail = msg => { if (!problems.has(msg)) problems.set(msg, at); };
   const open = async ({ sound = true, ob = "done" } = {}) => {
@@ -256,7 +259,7 @@ async function voice(lang) {
     await ctx.addInitScript(([on, o]) => { try { if (o) localStorage.setItem("tl.ob", JSON.stringify(o)); localStorage.setItem("tl.sound", JSON.stringify(on)); } catch {} }, [sound, ob]);
     const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", e => fail(`error JS: ${e.message}`));
     p.on("response", r => { const m = r.url().match(/\/voice\/(\w+)\/([\w-]+)\.mp3/); if (!m) return; clips.push(m[2]); if (m[1] !== lang) fail(`memutar suara bahasa "${m[1]}"`); if (!r.ok()) fail(`rekaman ${m[2]} gagal dimuat (${r.status()})`); });
-    const go = async h => { await p.goto("about:blank"); await p.goto(`${BASE}${BASE.includes("?") ? "&" : "?"}lang=${lang}#${h}`); await p.waitForTimeout(600); };
+    const go = async h => { await p.goto("about:blank"); await buka(p, `${BASE}${BASE.includes("?") ? "&" : "?"}lang=${lang}#${h}`); await p.waitForTimeout(600); };
     // tunggu Wizlet mulai bicara; hasilnya kunci rekaman yang diputar
     const heard = async (ms = 5000) => { const t = Date.now(); let a = []; while (Date.now() - t < ms && !(a = await p.evaluate(() => window.VOICE.history.splice(0))).length) await p.waitForTimeout(60); return a; };
     const says = async (what, re) => { const a = await heard(); if (!a.length) fail(`${what}: Wizlet diam`); else if (a.length > 1) fail(`${what}: bicara ${a.length} kali`); else if (!re.test(a[0])) fail(`${what}: mengucapkan "${a[0]}"`); return a[0] || ""; };
@@ -316,7 +319,7 @@ async function voice(lang) {
       await a.go("harian"); await quiet(a, "Today's Read baru dibuka"); await p.click(".dl-meta [data-wz]"); await a.says("Today's Read", /^daily1$/); await a.close();
     },
     async () => { // sambutan: bahasa yang sama langsung disapa, lalu satu kalimat per langkah
-      const a = await open({ ob: "" }), { p } = a; await p.goto(`${BASE}${BASE.includes("?") ? "&" : "?"}lang=${lang}`); await p.waitForSelector(".obdlg"); await p.waitForTimeout(300);
+      const a = await open({ ob: "" }), { p } = a; await buka(p, `${BASE}${BASE.includes("?") ? "&" : "?"}lang=${lang}`); await p.waitForSelector(".obdlg"); await p.waitForTimeout(300);
       if (await p.$("[data-oblang]")) await p.click(`[data-oblang="${lang}"]`); else await p.click(".obdlg [data-wz]"); await a.says("sambutan", /^ob0$/); await a.mouth("sambutan", ".obdlg");
       await p.click('[data-ob="next"]'); await a.says("sambutan: menit", /^ob1$/); await p.click("[data-obm]"); await a.says("sambutan: rencana", /^ob2$/); await a.mouth("sambutan: rencana", ".obdlg"); await a.close();
     },

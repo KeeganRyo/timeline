@@ -1115,7 +1115,7 @@
 "u18l3-3": "Raw potatoes sell for little. Turn them into chips and they sell for more. Nickel works the same way.",
 "u19l1-0": "Money from sales, minus all the costs, equals profit. This report simply writes it down neatly.",
 "u19l1-1": "The shop sells coffee, then pays for beans, wages and rent. Whatever is left at the end is the profit.",
-"u19l1-a0": "If you chip in to open a shop, you deserve to know if it's making money. Financial reports answer that.",
+"u19l1-a0": "If you put money into a shop, you deserve to know if it's making money. Financial reports answer that.",
 "u19l2-0": "Take a photo of your room: what do you own, and what's not paid off yet? A balance sheet does that for a company.",
 "u19l2-2": "You sell cake to a friend who will pay next month. On paper you made a profit, but your wallet is empty.",
 "u19l2-5": "Borrowing a little can help. Borrowing too much keeps you up at night, especially when sales are slow.",
@@ -1235,7 +1235,7 @@
 "u30l5-0": "A country keeps a notebook too. It shows what money comes in from abroad, and what goes out.",
 "u30l5-2": "If more goes out than in, the gap is borrowed from abroad. That's fine as long as they still trust you.",
 "u30l5-3": "You want three toys but may only take two. Countries face a choice like that.",
-"u31l1-0": "If you had to chip in but had no say, you'd be upset. Americans once felt exactly that way.",
+"u31l1-0": "If you had to pay but had no say, you'd be upset. Americans once felt exactly that way.",
 "u31l1-1": "War is expensive. To pay for it, governments began taking part of what people earned.",
 "u31l1-3": "Farmers in Java were forced to hand money or crops to colonial rulers. They did the work, others got rich.",
 "u31l2-0": "There are two piggy banks: one for the country, one for your region. Different taxes go into each.",
@@ -1367,7 +1367,7 @@
 "u53l1-0": "A thousand people each put in a little. If one person's house burns, that money helps them rebuild.",
 "u53l1-2": "If only sick people join, the money runs out fast. Healthy people need to join too.",
 "u53l1-a0": "A great fire once destroyed thousands of homes in London. After that, people each paid a little, just in case.",
-"u53l2-0": "In Indonesia everyone chips in for health care. The healthy help pay for the sick.",
+"u53l2-0": "In Indonesia everyone pays a little for health care. The healthy help pay for the sick.",
 "u53l2-1": "Doctors must be paid: from a shared pool, from taxes, or from your own pocket. Each country picks its way.",
 "u53l3-0": "Start saving earlier and your money has more time to grow. Slide the age and compare.",
 "u53l3-2": "We love to say \"later\". So a little is taken from each paycheck for old age.",
@@ -1468,8 +1468,8 @@
 "u42l2-1r": "There's twice the money, but the same rice. So the price of rice roughly doubles too.",
 "u42l2-3r": "The old notes were swapped for new ones. But the printing went on, so prices kept jumping.",
 "u42l3-0r": "It used to buy ten snacks, and now it buys only eight. Same money, but you get less.",
-"u42l3-2r": "Almost every country has a bank like this. You can't save there. Its job is to look after the value of money.",
-"u3l2-0r": "When prices go wild, it's called hyperinflation. The cause is almost always the same. Someone keeps printing money.",
+"u42l3-2r": "Almost every country has a bank like this. Its job is to look after the value of money.",
+"u3l2-0r": "When prices go wild, it's called hyperinflation. It almost always starts with printing too much money.",
 "u3l2-2r": "Something that cost one thousand rupiah cost about seven thousand just a year later.",
 "u2l1-0r": "Leaving money at a bank is called saving. Then the bank lends it to people who need it.",
 "u2l1-a0r": "Money changers in Italy worked behind a bench. In Italian that's banco, and that's how we got the word bank.",
@@ -1529,7 +1529,7 @@
 "u23l1-4r": "US President Ronald Reagan once cut taxes, most of all for the rich. He hoped the economy would grow faster.",
 "u45l2-0r": "Roads, police and fair rules work better when the government handles them. Because everyone uses them.",
 "u45l2-1r": "In Indonesia, this cash aid is called BLT. Poor families got about ten dollars a month.",
-"u45l3-0r": "Shortcuts come with a cost. Keep printing money, and prices rise. Cap the prices, and goods vanish.",
+"u45l3-0r": "Keep printing money, and prices rise. Cap the prices, and goods vanish.",
 "u45l3-1r": "This is the story of Britain's income tax. Things meant to be temporary sometimes last forever.",
 "u46l3-0r": "Selling to other countries is called exporting. Buying from them is called importing.",
 "u46l3-1r": "That's why some countries set a tariff. A tariff is a tax on goods from abroad.",
@@ -1544,8 +1544,8 @@
 "u47l2-1r": "This is the story of Ford's car factory. It roughly doubled the pay, so the workers stayed.",
 "u47l2-3r": "New machines spread faster and faster. Nobody knows yet how the story ends.",
 "u44l3-0r": "When an economy suddenly falls, it's called a crisis. The steps are almost always the same.",
-"u44l3-1r": "Back then, nobody protected people's savings. So people got scared and rushed to the bank. That's a bank run.",
-"u40l1-0r": "Inflation, interest, exchange rate. They may have sounded strange before. Now you know what they mean.",
+"u44l3-1r": "People got scared and rushed to take their money out. That's called a bank run.",
+"u40l1-0r": "Inflation, interest, exchange rate. Now you know what all three mean.",
 "u40l1-1r": "Here are all seven. Prices, money, interest and risk, debt, government, the world, and productivity.",
 "u40l1-3r": "Take cheap fuel, for example. Drivers are happy at first, but there's less money left for schools and roads.",
 "u47l3-0r": "The better we get at making things, the higher we climb. The bumps are things like price jumps, or panic.",
@@ -1611,7 +1611,197 @@
 "u47l1-d": "If one worker in Indonesia makes 10 cakes, one in Singapore makes 77. They have different tools and skills.",
 "u47l2-d": "Machines do much of the work on farms. In South Korea, only 5 out of 100 workers still farm.",
 "u40l1-d": "Each person in Indonesia now makes eight times what they used to. South Korea climbed even higher.",
-"u47l3-d": "After that crisis, South Korea recovered in two years. Indonesia took eight. They all got back up."
+"u47l3-d": "After that crisis, South Korea recovered in two years. Indonesia took eight. They all got back up.",
+"u15l1-0r": "When the price drops, demand grows. When the price climbs, some people buy something else.",
+"u15l1-1r": "Supply moves the other way from demand. When the price goes up, more people want to make it.",
+"u15l1-3r": "The point where buyers and sellers agree is called equilibrium. It means balance.",
+"u15l2-0r": "Think of a ceiling in a room. If it's too low, sellers lose money, and the shelves go empty.",
+"u15l2-1r": "Traders hid their goods and sold them in secret. That's called a black market.",
+"u15l2-3r": "Cooking oil there is made from palm oil. World prices jumped, but the store price was held down.",
+"u55l2-0r": "The lowest buying price is called a price floor. In Indonesia, the state's rice keeper buys the rice.",
+"u55l2-2r": "This happened in Europe. So much butter piled up in storage that people called it the butter mountain.",
+"u55l3-0r": "People who book early can walk away if it costs too much. Someone with a meeting tomorrow goes anyway.",
+"u55l3-a0r": "Long ago in France, third-class train cars had no roof. And a roof isn't even expensive.",
+"u55l3-2r": "Sellers can't see inside your wallet. So they offer choices, and buyers sort themselves.",
+"u3l1-0r": "How much stuff your money can bring home is called buying power. When prices rise, it drops.",
+"u3l1-3r": "Money grows fast, but goods don't. Another cause is fuel or power getting expensive.",
+"u10l2-0r": "Say your money grows eight percent a year. Seventy-two divided by eight is nine, so it doubles in about nine years.",
+"u10l2-2r": "So money left in a piggy bank buys only half as much twelve years later.",
+"u10l2-4r": "The fee is only two percent a year. But after thirty years, almost half the money is gone.",
+"u26l1-0r": "Indonesia's code is called QRIS. Now it even works in some nearby countries.",
+"u26l1-1r": "Savings in a digital bank can be insured. The money in an e-wallet usually isn't.",
+"u26l1-5r": "Once a month, open your spending history in the app. See where the money went.",
+"u25l2-0r": "Always counting on the full loan is called flat interest. Counting on what's left is called effective interest.",
+"u25l2-2r": "The legal ones have a watchdog and rules. The illegal ones ask for your contacts, then threaten your family.",
+"u25l2-5r": "If it has already happened, stop borrowing first. Write down every debt, then talk to the lender.",
+"u25l3-0r": "So all your payments together shouldn't go over about a third of your pay.",
+"u25l3-2r": "Highest interest first is called the avalanche. Smallest debt first is called the snowball.",
+"u25l3-4r": "This was America in two thousand eight. It all began with ordinary families' home loans.",
+"u53l4-a0r": "A bank loan to buy a home is called a mortgage. In Indonesia, it's called a KPR.",
+"u53l4-0r": "The money you borrow is called the principal. How long you take to pay it back is called the term.",
+"u53l4-2r": "A rate that stays the same is called fixed. A rate that moves up and down is called floating.",
+"u53l2-0r": "In Indonesia, it's called BPJS. Almost everyone is signed up.",
+"u53l2-1r": "In Indonesia, people pay a monthly fee, and in the UK, taxes pay. In the US, many get insurance through work.",
+"u53l3-0r": "The savings are the same, fifty dollars a month. Only the starting age changes.",
+"u53l3-a0r": "Money to live on after you stop working is called a pension. Germany was the first country to set one up for its workers.",
+"u53l3-2r": "In Indonesia it's called JHT, old-age savings. People without a contract have to sign up on their own.",
+"u23l2-0r": "That untaxed part is called a tax-free allowance. With a spouse and kids, it's bigger.",
+"u23l2-1r": "Tax that goes up in steps like this is called a progressive tax.",
+"u23l2-4r": "The form you send in once a year is called a tax return. In Indonesia, you do it online.",
+"u23l3-0r": "The seller hands the tax over, but the buyer pays it. In Indonesia, basics like rice aren't taxed.",
+"u23l3-a0r": "It's called a value-added tax, or VAT. Only the added value gets taxed.",
+"u23l3-1r": "When the tax is taken right away and you're done, it's called a final tax.",
+"u23l3-5r": "There are two tricks. Record the profit in a low-tax country, or sell too cheaply to a company you own.",
+"u60l3-0r": "This is one food order, seen from the app's side.",
+"u60l3-2r": "The money comes from investors. Some businesses make it, and others run out of money along the way.",
+"u60l3-a0r": "One made a little on every item. For the other, the more it sold, the more it lost.",
+"u51l1-0r": "The first time a company offers its stock to everyone, it's called an IPO.",
+"u51l1-2r": "The company gets the money at the IPO. After that, the money goes from one owner to the next.",
+"u51l2-0r": "Shared profit is called a dividend. Selling the stock for more than you paid is called a capital gain.",
+"u51l2-2r": "The one that gets paid first is preferred stock. The one that gets a vote is common stock.",
+"u13l1-0r": "But if the company goes bankrupt, its owners are paid last.",
+"u13l1-1r": "Stock was first traded in Amsterdam. New York started almost two hundred years later.",
+"u13l1-3r": "One number for many stocks is called an index. In America, a famous one is the Dow.",
+"u51l3-0r": "A stock has two lines, buyers and sellers. When one side gives in, that's the price.",
+"u51l3-1r": "Even when a company's profit rises, its price can fall. That's because people hoped for more.",
+"u51l4-0r": "Big, old ones are called blue chips, and fast growers are growth stocks. Cheap ones are value stocks.",
+"u51l4-2r": "Things people always buy are called defensive. Things that can wait are called cyclical.",
+"u51l5-0r": "Each country has its own index. America has the S and P five hundred, and Japan has the Nikkei.",
+"u51l5-1r": "So one big company can pull the whole index up or down.",
+"u51l6-0r": "Today it's called the Indonesia Stock Exchange. It joined the Jakarta and Surabaya exchanges.",
+"u51l6-1r": "The two most famous are in New York. There's the old NYSE, and Nasdaq, full of tech companies.",
+"u20l1-0r": "The gain you hope for is called return. The chance of losing is called risk.",
+"u20l1-2r": "The drop from the highest price to the lowest is called a drawdown.",
+"u20l1-3r": "So first ask, when will you need the money? The longer you can wait, the less the swings matter.",
+"u20l2-0r": "Spreading your money around is called diversification. It means making things varied.",
+"u20l2-1r": "All the places you put your money are called a portfolio. The mix should differ, so it doesn't all fall together.",
+"u20l2-3r": "Deciding how much goes into each kind is called asset allocation.",
+"u5l2-0r": "A price that rises only because people copy each other is called a bubble. Tulip mania was one.",
+"u5l2-3r": "A sudden fall like that is called a crash. It can take years to climb, and one day to fall.",
+"u5l3-0r": "The gap between value and price is called the margin of safety. It's a cushion in case you're wrong.",
+"u5l3-2r": "Remember compound interest? This is the same idea, and time does the work.",
+"u5l3-4r": "Buying a little of every stock at once is called an index fund. It costs very little.",
+"u6l2-0r": "Spending more than you take in is called a deficit. The government fills the gap by selling bonds.",
+"u6l2-2r": "Not paying back a debt on time is called a default. It happened to Indonesia's state oil company.",
+"u50l1-0r": "These are sold to ordinary people, so they're called retail bonds.",
+"u50l1-a0r": "The first one sold was called ORI. Now people can buy it on their phones.",
+"u50l1-2r": "The ones that follow Islamic rules, without interest, are called sukuk. The others are regular bonds.",
+"u50l2-0r": "So behind a sukuk there has to be something real, like a building. You're paid rent, or a share of the profit.",
+"u50l2-a0r": "In Islam, extra charged on a loan is called riba. Sukuk were made to work without it.",
+"u50l2-2r": "So what sukuk holders receive is rent. At the end, the government buys the right back.",
+"u50l3-0r": "The letter grade for borrowers is called a credit rating. Bonds with risky grades are nicknamed junk bonds.",
+"u50l3-a0r": "It was John Moody, in America. His company, Moody's, still hands out grades today.",
+"u50l3-2r": "So a grade is only an opinion. Nobody guarantees it.",
+"u3l3-0r": "Indonesia's is called Bank Indonesia. Even the president can't tell it what to do.",
+"u3l3-2r": "The cost of borrowing is called the interest rate. When prices rise too fast, the rate goes up.",
+"u43l3-0r": "The brake works, but it has a cost. Businesses that live on loans struggle too.",
+"u43l3-1r": "When the economy shrinks, it's called a recession. The man on the brake was Paul Volcker.",
+"u43l3-3r": "America's central bank is called the Fed. When its rate went up, money moved there, and the rupiah weakened.",
+"u13l2-0r": "Bond holders get paid first. Stock owners get paid last, and it depends on profit.",
+"u13l2-1r": "In Venice, rich citizens had to lend the city their money. The city then paid them interest.",
+"u13l2-3r": "A year's interest compared with the price you paid is called the yield. When the price drops, the yield rises.",
+"u13l2-5r": "A bond from a risky borrower is nicknamed a junk bond.",
+"u8l3-0r": "It works like a seesaw. When rates go up, old bond prices go down.",
+"u8l3-2r": "This was Silicon Valley Bank, in America. Customers pulled out forty-two billion dollars in one day.",
+"u8l3-4r": "The body that lends to countries in trouble is called the IMF. Indonesia paid it back four years early.",
+"u50l4-0r": "Lenders weigh three things. Rising prices, the exchange rate, and trust.",
+"u50l4-2r": "Indonesia's bonds pay much more. Prices rise faster there, and the rupiah can weaken.",
+"u13l3-0r": "The place where money is lent for a short time is called the money market.",
+"u13l3-2r": "Pooled money for very short loans is called a money market fund.",
+"u13l3-3r": "When the bank Lehman went bankrupt, the price fell from one dollar to ninety-seven cents. People panicked.",
+"u52l2-0r": "A mutual fund is like a basket. The calmest holds money market loans, and the bumpiest holds stocks.",
+"u52l2-3r": "Don't start with which one earns the most. Start with when you'll need the money.",
+"u52l3-0r": "Unlike a regular fund, an ETF trades on an exchange. Its price moves all day.",
+"u52l3-a0r": "A famous early one in America is called SPY. One share holds about five hundred companies.",
+"u52l3-2r": "This is one thousand dollars kept for thirty years. Only the fee changes.",
+"u20l3-0r": "Buying every stock in an index is called an index fund. Most experts end up behind it.",
+"u20l3-1r": "Buying with the same amount every time is called dollar cost averaging. You don't have to guess the price.",
+"u20l3-3r": "Bringing your mix back to the plan is called rebalancing.",
+"u2l2-0r": "When everyone rushes to take their money out, it's called a bank run. Even a healthy bank can fall.",
+"u2l2-3r": "Bank Summa lent too much to its own group's companies. The loans were never repaid.",
+"u54l1-0r": "The central bank looks after the money, and commercial banks hold your savings. A co-op isn't a bank.",
+"u54l1-a0r": "People who lend at crushing interest are called loan sharks. That little bank later became BRI.",
+"u54l1-2r": "Many countries insure bank savings up to a limit. In Indonesia, money in a co-op isn't insured yet.",
+"u54l2-0r": "This is called murabahah. You're told the profit up front, and the total never changes.",
+"u54l2-a0r": "A bank that doesn't use interest is called an Islamic bank. Indonesia's first was Bank Muamalat.",
+"u54l2-2r": "The way the profit is split is called the nisbah. Forty to sixty, for example.",
+"u54l3-0r": "One code for every app is called QRIS. Even food carts have it.",
+"u54l3-2r": "India's is called UPI. Brazil's is called Pix, and people now use it more often than cards.",
+"u4l1-0r": "The money a country uses is called its currency. The exchange rate moves up and down, like the price of chilies.",
+"u4l1-a0r": "Indonesia's first money was called ORI. On Java, fifty of the old Japanese money got you one.",
+"u4l1-2r": "People who buy from abroad struggle. Exporters, who sell abroad, are happy.",
+"u4l2-0r": "A rate held at one number is called pegged. A rate that moves freely is called floating.",
+"u4l2-3r": "When a government lowers its money's value on purpose, it's called devaluation.",
+"u4l3-0r": "A debt of about two and a half billion rupiah grew to more than sixteen billion. The dollars owed stayed the same.",
+"u4l3-3r": "So be careful about borrowing in money you don't earn.",
+"u56l1-0r": "A country's savings in dollars are called foreign exchange reserves.",
+"u56l1-a0r": "In the crisis, Indonesia's jar held about seventeen billion dollars. By the end of twenty eleven, over one hundred billion.",
+"u56l1-2r": "The old rule of thumb is at least three months of buying from abroad.",
+"u56l3-0r": "Comparing money using a burger is called the Big Mac Index. It began as a funny idea in a magazine.",
+"u56l3-2r": "A burger isn't just meat. Wages and rent are in the price too.",
+"u18l1-0r": "Indonesia sells coal and palm oil. From abroad it buys things like machines and wheat.",
+"u18l1-1r": "This is called comparative advantage. Do what suits you best, and trade for the rest.",
+"u18l1-4r": "Added up, the country gains. But factories that can't match the price may close.",
+"u18l2-0r": "What a country sells minus what it buys is called the trade balance. Buying more than you sell is a deficit.",
+"u18l2-1r": "The importer pays the tariff first. Then the shop price goes up, and shoppers end up paying.",
+"u18l2-3r": "Hitting back and forth with tariffs is called a trade war. Smaller countries get hurt too.",
+"u18l3-0r": "The journey from raw parts to your hands is called a supply chain.",
+"u18l3-1r": "That country is China. After it joined the WTO, many factories moved there.",
+"u18l3-3r": "Processing raw goods before selling them is called downstreaming. The plant that melts the ore is a smelter.",
+"u9l1-0r": "Raw palm oil is called CPO. It turns into cooking oil, soap, and even fuel.",
+"u9l1-2r": "This happened when war broke out in Ukraine. Indonesia banned exports for almost a month.",
+"u9l1-4r": "Fuel made from palm oil is called biodiesel. The aim is to buy less diesel from abroad.",
+"u9l2-0r": "Factories in China and India need huge amounts of coal. Indonesia is one of the biggest sellers.",
+"u9l2-2r": "The coal company Adaro sold its stock when coal prices were high. Two months later, a crisis hit.",
+"u9l2-3r": "Indonesia's power company buys coal at a capped price. Abroad, it can sell for more.",
+"u9l3-0r": "Processing before selling is called downstreaming.",
+"u9l3-2r": "The plants are called smelters. Once they were built, sales grew about ten times.",
+"u9l3-4r": "In one tin mining case, most of the loss was damage to nature. All that money invites corruption too.",
+"u6l3-0r": "Arab countries had stopped selling oil to America. A ban on trading like that is called an embargo.",
+"u6l3-2r": "After oil crashed, Indonesia began selling other things too, like clothes and shoes.",
+"u6l1-0r": "Most of the money in comes from taxes. If more goes out than comes in, it's called a deficit.",
+"u6l1-3r": "Cheap for you, but expensive for the country. In one year, Indonesia paid over thirty billion dollars.",
+"u57l1-0r": "The value of everything a country makes in a year is called GDP. Think of it as the country's income.",
+"u57l1-a0r": "The limit was sixty percent. Europe used it first, when it was getting ready to share one money, the euro.",
+"u57l1-2r": "So don't just look at the size. Look at who is owed, in which money, and how much interest.",
+"u57l3-0r": "Parliament approves the plan. Afterward, an auditor checks how the money was spent.",
+"u57l3-a0r": "Indonesia's auditor began work in nineteen forty-seven, in a small town, with just nine people.",
+"u57l3-2r": "So there are three guards. An auditor, open records, and people who ask questions.",
+"u52l4-0r": "A country's own investment savings are called a sovereign wealth fund. Norway's owns a slice of companies worldwide.",
+"u52l4-2r": "The government may use only about three percent a year. The rest is for later, when the oil runs out.",
+"u17l1-0r": "GDP counts goods, like rice and motorbikes. It counts services too, like haircuts and doctors.",
+"u17l1-1r": "In Indonesia, families are more than half of it. Used houses don't count, because nothing new was made.",
+"u17l1-3r": "GDP divided by the number of people is called GDP per capita. That means per person.",
+"u17l2-0r": "GDP that goes up with prices is called nominal. With price rises taken out, it's called real GDP.",
+"u17l2-1r": "The good season is called expansion, and the slow one is contraction. After that comes recovery.",
+"u17l2-2r": "When the economy shrinks two quarters in a row, it's called a recession. A quarter is three months.",
+"u17l3-0r": "People who want a job but can't find one are unemployed. Students who aren't looking don't count.",
+"u17l3-2r": "Work without a contract or steady pay is called informal. It's more than half of Indonesia's workers.",
+"u17l3-3r": "Cutting down a forest even adds to GDP. So this number can't tell you if people are doing well.",
+"u8l1-0r": "When a country stops paying its debt, it's called a default.",
+"u8l1-2r": "A country can print its own money, but it can't print dollars. That's how Argentina got into trouble.",
+"u8l2-0r": "This is the story of APP, an Indonesian paper company. When the crisis hit, it couldn't pay its dollar debt.",
+"u8l2-2r": "That company was Evergrande, in China. When it fell, Indonesia sold less nickel and coal too.",
+"u7l1-0r": "It started in Thailand. People with money in Asia got scared and pulled it out of Indonesia too.",
+"u7l1-2r": "Indonesia's central bank then gave the banks huge emergency loans.",
+"u7l2-0r": "Loans to people who will struggle to pay are called subprime. They were bundled up and sold around the world.",
+"u7l2-2r": "An agency now guaranteed savings. So people didn't rush to the banks the way they had before.",
+"u7l3-0r": "Earlier crises started with debt and banks. This one started with people having to stay home.",
+"u7l3-2r": "The government spent more to help people. The central bank cut its interest rate.",
+"u59l1-0r": "First, almost every child went to school. Then the things they made got harder and harder.",
+"u59l1-2r": "Korea had almost nothing to mine, so it had to sell skills. Indonesia is rich in natural resources.",
+"u59l2-0r": "Work like this is called informal. In Indonesia, more than half of workers live this way.",
+"u59l2-2r": "It isn't just Indonesia. More than half the world's workers are informal too.",
+"u59l3-0r": "Imagine a country of one hundred people. The elderly here means anyone sixty-five or older.",
+"u59l3-2r": "In Japan, almost three in ten people are elderly. Indonesia still has lots of young people.",
+"u21l1-0r": "This is called loss aversion. It's why people hold on to a stock that keeps falling.",
+"u21l1-2r": "When the first number sticks in your head, it's called anchoring. Think of a ship's anchor.",
+"u21l1-3r": "Being too sure of yourself is called overconfidence. It makes people trade too often.",
+"u21l2-0r": "Long ago, people fought over tulips in the Netherlands. More recently, it was GameStop.",
+"u21l2-1r": "The fear of missing out is called FOMO. It's strongest when the price is already high.",
+"u21l2-3r": "Pushing up a price so others buy, then selling it all, is called a pump and dump.",
+"u21l3-0r": "Someone who goes against the crowd is called a contrarian. But be careful, sometimes the crowd is right.",
+"u21l3-2r": "Write down three things. Why you're buying, how much at most, and when to sell."
 },
 "baca": {
 "id": {
@@ -2730,7 +2920,7 @@
 "u18l3-3": "Raw potatoes sell for little. Turn them into chips and they sell for more. Nickel works the same way.",
 "u19l1-0": "Money from sales, minus all the costs, equals profit. This report simply writes it down neatly.",
 "u19l1-1": "The shop sells coffee, then pays for beans, wages and rent. Whatever is left at the end is the profit.",
-"u19l1-a0": "If you chip in to open a shop, you deserve to know if it's making money. Financial reports answer that.",
+"u19l1-a0": "If you put money into a shop, you deserve to know if it's making money. Financial reports answer that.",
 "u19l2-0": "Take a photo of your room, so what do you own, and what's not paid off yet? A \"balance sheet\" does that for a company.",
 "u19l2-2": "You sell cake to a friend who will pay next month. On paper you made a profit, but your wallet is empty.",
 "u19l2-5": "Borrowing a little can help. Borrowing too much keeps you up at night, especially when sales are slow.",
@@ -2850,7 +3040,7 @@
 "u30l5-0": "A country keeps a notebook too. It shows what money comes in from abroad, and what goes out.",
 "u30l5-2": "If more goes out than in, the gap is borrowed from abroad. That's fine as long as they still trust you.",
 "u30l5-3": "You want three toys but may only take two. Countries face a choice like that.",
-"u31l1-0": "If you had to chip in but had no say, you'd be upset. Americans once felt exactly that way.",
+"u31l1-0": "If you had to pay but had no say, you'd be upset. Americans once felt exactly that way.",
 "u31l1-1": "War is expensive. To pay for it, governments began taking part of what people earned.",
 "u31l1-3": "Farmers in Java were forced to hand money or crops to colonial rulers. They did the work, others got rich.",
 "u31l2-0": "There are two piggy banks, one for the country, and one for your region. Different taxes go into each.",
@@ -2982,7 +3172,7 @@
 "u53l1-0": "A thousand people each put in a little. If one person's house burns, that money helps them rebuild.",
 "u53l1-2": "If only sick people join, the money runs out fast. Healthy people need to join too.",
 "u53l1-a0": "A great fire once destroyed thousands of homes in London. After that, people each paid a little, just in case.",
-"u53l2-0": "In Indonesia everyone chips in for health care. The healthy help pay for the sick.",
+"u53l2-0": "In Indonesia everyone pays a little for health care. The healthy help pay for the sick.",
 "u53l2-1": "Doctors must be paid, whether from a shared pool, from taxes, or from your own pocket. Each country picks its own way.",
 "u53l3-0": "Start saving earlier and your money has more time to grow. Slide the age and compare.",
 "u53l3-2": "We love to say, \"later\". So a little is taken from each paycheck, for old age.",
@@ -3083,8 +3273,8 @@
 "u42l2-1r": "There's twice the money, but the same rice. So the price of rice roughly doubles too.",
 "u42l2-3r": "The old notes were swapped for new ones. But the printing went on, so prices kept jumping.",
 "u42l3-0r": "It used to buy ten snacks, and now it buys only eight. Same money, but you get less.",
-"u42l3-2r": "Almost every country has a bank like this. You can't save there. Its job is to look after the value of money.",
-"u3l2-0r": "When prices go wild, it's called hyperinflation. The cause is almost always the same. Someone keeps printing money.",
+"u42l3-2r": "Almost every country has a bank like this. Its job is to look after the value of money.",
+"u3l2-0r": "When prices go wild, it's called hyperinflation. It almost always starts with printing too much money.",
 "u3l2-2r": "Something that cost one thousand rupiah cost about seven thousand just a year later.",
 "u2l1-0r": "Leaving money at a bank is called saving. Then the bank lends it to people who need it.",
 "u2l1-a0r": "Money changers in Italy worked behind a bench. In Italian that's banco, and that's how we got the word bank.",
@@ -3144,7 +3334,7 @@
 "u23l1-4r": "US President Ronald Reagan once cut taxes, most of all for the rich. He hoped the economy would grow faster.",
 "u45l2-0r": "Roads, police and fair rules work better when the government handles them. Because everyone uses them.",
 "u45l2-1r": "In Indonesia, this cash aid is called BLT. Poor families got about ten dollars a month.",
-"u45l3-0r": "Shortcuts come with a cost. Keep printing money, and prices rise. Cap the prices, and goods vanish.",
+"u45l3-0r": "Keep printing money, and prices rise. Cap the prices, and goods vanish.",
 "u45l3-1r": "This is the story of Britain's income tax. Things meant to be temporary sometimes last forever.",
 "u46l3-0r": "Selling to other countries is called exporting. Buying from them is called importing.",
 "u46l3-1r": "That's why some countries set a tariff. A tariff is a tax on goods from abroad.",
@@ -3159,8 +3349,8 @@
 "u47l2-1r": "This is the story of Ford's car factory. It roughly doubled the pay, so the workers stayed.",
 "u47l2-3r": "New machines spread faster and faster. Nobody knows yet how the story ends.",
 "u44l3-0r": "When an economy suddenly falls, it's called a crisis. The steps are almost always the same.",
-"u44l3-1r": "Back then, nobody protected people's savings. So people got scared and rushed to the bank. That's a bank run.",
-"u40l1-0r": "Inflation, interest, exchange rate. They may have sounded strange before. Now you know what they mean.",
+"u44l3-1r": "People got scared and rushed to take their money out. That's called a bank run.",
+"u40l1-0r": "Inflation, interest, exchange rate. Now you know what all three mean.",
 "u40l1-1r": "Here are all seven. Prices, money, interest and risk, debt, government, the world, and productivity.",
 "u40l1-3r": "Take cheap fuel, for example. Drivers are happy at first, but there's less money left for schools and roads.",
 "u47l3-0r": "The better we get at making things, the higher we climb. The bumps are things like price jumps, or panic.",
@@ -3226,7 +3416,197 @@
 "u47l1-d": "If one worker in Indonesia makes 10 cakes, one in Singapore makes 77. They have different tools and skills.",
 "u47l2-d": "Machines do much of the work on farms. In South Korea, only 5 out of 100 workers still farm.",
 "u40l1-d": "Each person in Indonesia now makes eight times what they used to. South Korea climbed even higher.",
-"u47l3-d": "After that crisis, South Korea recovered in two years. Indonesia took eight. They all got back up."
+"u47l3-d": "After that crisis, South Korea recovered in two years. Indonesia took eight. They all got back up.",
+"u15l1-0r": "When the price drops, demand grows. When the price climbs, some people buy something else.",
+"u15l1-1r": "Supply moves the other way from demand. When the price goes up, more people want to make it.",
+"u15l1-3r": "The point where buyers and sellers agree is called equilibrium. It means balance.",
+"u15l2-0r": "Think of a ceiling in a room. If it's too low, sellers lose money, and the shelves go empty.",
+"u15l2-1r": "Traders hid their goods and sold them in secret. That's called a black market.",
+"u15l2-3r": "Cooking oil there is made from palm oil. World prices jumped, but the store price was held down.",
+"u55l2-0r": "The lowest buying price is called a price floor. In Indonesia, the state's rice keeper buys the rice.",
+"u55l2-2r": "This happened in Europe. So much butter piled up in storage that people called it the butter mountain.",
+"u55l3-0r": "People who book early can walk away if it costs too much. Someone with a meeting tomorrow goes anyway.",
+"u55l3-a0r": "Long ago in France, third-class train cars had no roof. And a roof isn't even expensive.",
+"u55l3-2r": "Sellers can't see inside your wallet. So they offer choices, and buyers sort themselves.",
+"u3l1-0r": "How much stuff your money can bring home is called buying power. When prices rise, it drops.",
+"u3l1-3r": "Money grows fast, but goods don't. Another cause is fuel or power getting expensive.",
+"u10l2-0r": "Say your money grows eight percent a year. Seventy-two divided by eight is nine, so it doubles in about nine years.",
+"u10l2-2r": "So money left in a piggy bank buys only half as much twelve years later.",
+"u10l2-4r": "The fee is only two percent a year. But after thirty years, almost half the money is gone.",
+"u26l1-0r": "Indonesia's code is called QRIS. Now it even works in some nearby countries.",
+"u26l1-1r": "Savings in a digital bank can be insured. The money in an e-wallet usually isn't.",
+"u26l1-5r": "Once a month, open your spending history in the app. See where the money went.",
+"u25l2-0r": "Always counting on the full loan is called flat interest. Counting on what's left is called effective interest.",
+"u25l2-2r": "The legal ones have a watchdog and rules. The illegal ones ask for your contacts, then threaten your family.",
+"u25l2-5r": "If it has already happened, stop borrowing first. Write down every debt, then talk to the lender.",
+"u25l3-0r": "So all your payments together shouldn't go over about a third of your pay.",
+"u25l3-2r": "Highest interest first is called the avalanche. Smallest debt first is called the snowball.",
+"u25l3-4r": "This was America in two thousand eight. It all began with ordinary families' home loans.",
+"u53l4-a0r": "A bank loan to buy a home is called a mortgage. In Indonesia, it's called a KPR.",
+"u53l4-0r": "The money you borrow is called the principal. How long you take to pay it back is called the term.",
+"u53l4-2r": "A rate that stays the same is called fixed. A rate that moves up and down is called floating.",
+"u53l2-0r": "In Indonesia, it's called BPJS. Almost everyone is signed up.",
+"u53l2-1r": "In Indonesia, people pay a monthly fee, and in the UK, taxes pay. In the US, many get insurance through work.",
+"u53l3-0r": "The savings are the same, fifty dollars a month. Only the starting age changes.",
+"u53l3-a0r": "Money to live on after you stop working is called a pension. Germany was the first country to set one up for its workers.",
+"u53l3-2r": "In Indonesia it's called JHT, old-age savings. People without a contract have to sign up on their own.",
+"u23l2-0r": "That untaxed part is called a tax-free allowance. With a spouse and kids, it's bigger.",
+"u23l2-1r": "Tax that goes up in steps like this is called a progressive tax.",
+"u23l2-4r": "The form you send in once a year is called a tax return. In Indonesia, you do it online.",
+"u23l3-0r": "The seller hands the tax over, but the buyer pays it. In Indonesia, basics like rice aren't taxed.",
+"u23l3-a0r": "It's called a value-added tax, or VAT. Only the added value gets taxed.",
+"u23l3-1r": "When the tax is taken right away and you're done, it's called a final tax.",
+"u23l3-5r": "There are two tricks. Record the profit in a low-tax country, or sell too cheaply to a company you own.",
+"u60l3-0r": "This is one food order, seen from the app's side.",
+"u60l3-2r": "The money comes from investors. Some businesses make it, and others run out of money along the way.",
+"u60l3-a0r": "One made a little on every item. For the other, the more it sold, the more it lost.",
+"u51l1-0r": "The first time a company offers its stock to everyone, it's called an IPO.",
+"u51l1-2r": "The company gets the money at the IPO. After that, the money goes from one owner to the next.",
+"u51l2-0r": "Shared profit is called a dividend. Selling the stock for more than you paid is called a capital gain.",
+"u51l2-2r": "The one that gets paid first is preferred stock. The one that gets a vote is common stock.",
+"u13l1-0r": "But if the company goes bankrupt, its owners are paid last.",
+"u13l1-1r": "Stock was first traded in Amsterdam. New York started almost two hundred years later.",
+"u13l1-3r": "One number for many stocks is called an index. In America, a famous one is the Dow.",
+"u51l3-0r": "A stock has two lines, buyers and sellers. When one side gives in, that's the price.",
+"u51l3-1r": "Even when a company's profit rises, its price can fall. That's because people hoped for more.",
+"u51l4-0r": "Big, old ones are called blue chips, and fast growers are growth stocks. Cheap ones are value stocks.",
+"u51l4-2r": "Things people always buy are called defensive. Things that can wait are called cyclical.",
+"u51l5-0r": "Each country has its own index. America has the S and P five hundred, and Japan has the Nikkei.",
+"u51l5-1r": "So one big company can pull the whole index up or down.",
+"u51l6-0r": "Today it's called the Indonesia Stock Exchange. It joined the Jakarta and Surabaya exchanges.",
+"u51l6-1r": "The two most famous are in New York. There's the old NYSE, and Nasdaq, full of tech companies.",
+"u20l1-0r": "The gain you hope for is called return. The chance of losing is called risk.",
+"u20l1-2r": "The drop from the highest price to the lowest is called a drawdown.",
+"u20l1-3r": "So first ask, when will you need the money? The longer you can wait, the less the swings matter.",
+"u20l2-0r": "Spreading your money around is called diversification. It means making things varied.",
+"u20l2-1r": "All the places you put your money are called a portfolio. The mix should differ, so it doesn't all fall together.",
+"u20l2-3r": "Deciding how much goes into each kind is called asset allocation.",
+"u5l2-0r": "A price that rises only because people copy each other is called a bubble. Tulip mania was one.",
+"u5l2-3r": "A sudden fall like that is called a crash. It can take years to climb, and one day to fall.",
+"u5l3-0r": "The gap between value and price is called the margin of safety. It's a cushion in case you're wrong.",
+"u5l3-2r": "Remember compound interest? This is the same idea, and time does the work.",
+"u5l3-4r": "Buying a little of every stock at once is called an index fund. It costs very little.",
+"u6l2-0r": "Spending more than you take in is called a deficit. The government fills the gap by selling bonds.",
+"u6l2-2r": "Not paying back a debt on time is called a default. It happened to Indonesia's state oil company.",
+"u50l1-0r": "These are sold to ordinary people, so they're called retail bonds.",
+"u50l1-a0r": "The first one sold was called ORI. Now people can buy it on their phones.",
+"u50l1-2r": "The ones that follow Islamic rules, without interest, are called sukuk. The others are regular bonds.",
+"u50l2-0r": "So behind a sukuk there has to be something real, like a building. You're paid rent, or a share of the profit.",
+"u50l2-a0r": "In Islam, extra charged on a loan is called riba. Sukuk were made to work without it.",
+"u50l2-2r": "So what sukuk holders receive is rent. At the end, the government buys the right back.",
+"u50l3-0r": "The letter grade for borrowers is called a credit rating. Bonds with risky grades are nicknamed junk bonds.",
+"u50l3-a0r": "It was John Moody, in America. His company, Moody's, still hands out grades today.",
+"u50l3-2r": "So a grade is only an opinion. Nobody guarantees it.",
+"u3l3-0r": "Indonesia's is called Bank Indonesia. Even the president can't tell it what to do.",
+"u3l3-2r": "The cost of borrowing is called the interest rate. When prices rise too fast, the rate goes up.",
+"u43l3-0r": "The brake works, but it has a cost. Businesses that live on loans struggle too.",
+"u43l3-1r": "When the economy shrinks, it's called a recession. The man on the brake was Paul Volcker.",
+"u43l3-3r": "America's central bank is called the Fed. When its rate went up, money moved there, and the rupiah weakened.",
+"u13l2-0r": "Bond holders get paid first. Stock owners get paid last, and it depends on profit.",
+"u13l2-1r": "In Venice, rich citizens had to lend the city their money. The city then paid them interest.",
+"u13l2-3r": "A year's interest compared with the price you paid is called the yield. When the price drops, the yield rises.",
+"u13l2-5r": "A bond from a risky borrower is nicknamed a junk bond.",
+"u8l3-0r": "It works like a seesaw. When rates go up, old bond prices go down.",
+"u8l3-2r": "This was Silicon Valley Bank, in America. Customers pulled out forty-two billion dollars in one day.",
+"u8l3-4r": "The body that lends to countries in trouble is called the IMF. Indonesia paid it back four years early.",
+"u50l4-0r": "Lenders weigh three things. Rising prices, the exchange rate, and trust.",
+"u50l4-2r": "Indonesia's bonds pay much more. Prices rise faster there, and the rupiah can weaken.",
+"u13l3-0r": "The place where money is lent for a short time is called the money market.",
+"u13l3-2r": "Pooled money for very short loans is called a money market fund.",
+"u13l3-3r": "When the bank Lehman went bankrupt, the price fell from one dollar to ninety-seven cents. People panicked.",
+"u52l2-0r": "A mutual fund is like a basket. The calmest holds money market loans, and the bumpiest holds stocks.",
+"u52l2-3r": "Don't start with which one earns the most. Start with when you'll need the money.",
+"u52l3-0r": "Unlike a regular fund, an ETF trades on an exchange. Its price moves all day.",
+"u52l3-a0r": "A famous early one in America is called SPY. One share holds about five hundred companies.",
+"u52l3-2r": "This is one thousand dollars kept for thirty years. Only the fee changes.",
+"u20l3-0r": "Buying every stock in an index is called an index fund. Most experts end up behind it.",
+"u20l3-1r": "Buying with the same amount every time is called dollar cost averaging. You don't have to guess the price.",
+"u20l3-3r": "Bringing your mix back to the plan is called rebalancing.",
+"u2l2-0r": "When everyone rushes to take their money out, it's called a bank run. Even a healthy bank can fall.",
+"u2l2-3r": "Bank Summa lent too much to its own group's companies. The loans were never repaid.",
+"u54l1-0r": "The central bank looks after the money, and commercial banks hold your savings. A co-op isn't a bank.",
+"u54l1-a0r": "People who lend at crushing interest are called loan sharks. That little bank later became BRI.",
+"u54l1-2r": "Many countries insure bank savings up to a limit. In Indonesia, money in a co-op isn't insured yet.",
+"u54l2-0r": "This is called murabahah. You're told the profit up front, and the total never changes.",
+"u54l2-a0r": "A bank that doesn't use interest is called an Islamic bank. Indonesia's first was Bank Muamalat.",
+"u54l2-2r": "The way the profit is split is called the nisbah. Forty to sixty, for example.",
+"u54l3-0r": "One code for every app is called QRIS. Even food carts have it.",
+"u54l3-2r": "India's is called UPI. Brazil's is called Pix, and people now use it more often than cards.",
+"u4l1-0r": "The money a country uses is called its currency. The exchange rate moves up and down, like the price of chilies.",
+"u4l1-a0r": "Indonesia's first money was called ORI. On Java, fifty of the old Japanese money got you one.",
+"u4l1-2r": "People who buy from abroad struggle. Exporters, who sell abroad, are happy.",
+"u4l2-0r": "A rate held at one number is called pegged. A rate that moves freely is called floating.",
+"u4l2-3r": "When a government lowers its money's value on purpose, it's called devaluation.",
+"u4l3-0r": "A debt of about two and a half billion rupiah grew to more than sixteen billion. The dollars owed stayed the same.",
+"u4l3-3r": "So be careful about borrowing in money you don't earn.",
+"u56l1-0r": "A country's savings in dollars are called foreign exchange reserves.",
+"u56l1-a0r": "In the crisis, Indonesia's jar held about seventeen billion dollars. By the end of twenty eleven, over one hundred billion.",
+"u56l1-2r": "The old rule of thumb is at least three months of buying from abroad.",
+"u56l3-0r": "Comparing money using a burger is called the Big Mac Index. It began as a funny idea in a magazine.",
+"u56l3-2r": "A burger isn't just meat. Wages and rent are in the price too.",
+"u18l1-0r": "Indonesia sells coal and palm oil. From abroad it buys things like machines and wheat.",
+"u18l1-1r": "This is called comparative advantage. Do what suits you best, and trade for the rest.",
+"u18l1-4r": "Added up, the country gains. But factories that can't match the price may close.",
+"u18l2-0r": "What a country sells minus what it buys is called the trade balance. Buying more than you sell is a deficit.",
+"u18l2-1r": "The importer pays the tariff first. Then the shop price goes up, and shoppers end up paying.",
+"u18l2-3r": "Hitting back and forth with tariffs is called a trade war. Smaller countries get hurt too.",
+"u18l3-0r": "The journey from raw parts to your hands is called a supply chain.",
+"u18l3-1r": "That country is China. After it joined the WTO, many factories moved there.",
+"u18l3-3r": "Processing raw goods before selling them is called downstreaming. The plant that melts the ore is a smelter.",
+"u9l1-0r": "Raw palm oil is called CPO. It turns into cooking oil, soap, and even fuel.",
+"u9l1-2r": "This happened when war broke out in Ukraine. Indonesia banned exports for almost a month.",
+"u9l1-4r": "Fuel made from palm oil is called biodiesel. The aim is to buy less diesel from abroad.",
+"u9l2-0r": "Factories in China and India need huge amounts of coal. Indonesia is one of the biggest sellers.",
+"u9l2-2r": "The coal company Adaro sold its stock when coal prices were high. Two months later, a crisis hit.",
+"u9l2-3r": "Indonesia's power company buys coal at a capped price. Abroad, it can sell for more.",
+"u9l3-0r": "Processing before selling is called downstreaming.",
+"u9l3-2r": "The plants are called smelters. Once they were built, sales grew about ten times.",
+"u9l3-4r": "In one tin mining case, most of the loss was damage to nature. All that money invites corruption too.",
+"u6l3-0r": "Arab countries had stopped selling oil to America. A ban on trading like that is called an embargo.",
+"u6l3-2r": "After oil crashed, Indonesia began selling other things too, like clothes and shoes.",
+"u6l1-0r": "Most of the money in comes from taxes. If more goes out than comes in, it's called a deficit.",
+"u6l1-3r": "Cheap for you, but expensive for the country. In one year, Indonesia paid over thirty billion dollars.",
+"u57l1-0r": "The value of everything a country makes in a year is called GDP. Think of it as the country's income.",
+"u57l1-a0r": "The limit was sixty percent. Europe used it first, when it was getting ready to share one money, the euro.",
+"u57l1-2r": "So don't just look at the size. Look at who is owed, in which money, and how much interest.",
+"u57l3-0r": "Parliament approves the plan. Afterward, an auditor checks how the money was spent.",
+"u57l3-a0r": "Indonesia's auditor began work in nineteen forty-seven, in a small town, with just nine people.",
+"u57l3-2r": "So there are three guards. An auditor, open records, and people who ask questions.",
+"u52l4-0r": "A country's own investment savings are called a sovereign wealth fund. Norway's owns a slice of companies worldwide.",
+"u52l4-2r": "The government may use only about three percent a year. The rest is for later, when the oil runs out.",
+"u17l1-0r": "GDP counts goods, like rice and motorbikes. It counts services too, like haircuts and doctors.",
+"u17l1-1r": "In Indonesia, families are more than half of it. Used houses don't count, because nothing new was made.",
+"u17l1-3r": "GDP divided by the number of people is called GDP per capita. That means per person.",
+"u17l2-0r": "GDP that goes up with prices is called nominal. With price rises taken out, it's called real GDP.",
+"u17l2-1r": "The good season is called expansion, and the slow one is contraction. After that comes recovery.",
+"u17l2-2r": "When the economy shrinks two quarters in a row, it's called a recession. A quarter is three months.",
+"u17l3-0r": "People who want a job but can't find one are unemployed. Students who aren't looking don't count.",
+"u17l3-2r": "Work without a contract or steady pay is called informal. It's more than half of Indonesia's workers.",
+"u17l3-3r": "Cutting down a forest even adds to GDP. So this number can't tell you if people are doing well.",
+"u8l1-0r": "When a country stops paying its debt, it's called a default.",
+"u8l1-2r": "A country can print its own money, but it can't print dollars. That's how Argentina got into trouble.",
+"u8l2-0r": "This is the story of APP, an Indonesian paper company. When the crisis hit, it couldn't pay its dollar debt.",
+"u8l2-2r": "That company was Evergrande, in China. When it fell, Indonesia sold less nickel and coal too.",
+"u7l1-0r": "It started in Thailand. People with money in Asia got scared and pulled it out of Indonesia too.",
+"u7l1-2r": "Indonesia's central bank then gave the banks huge emergency loans.",
+"u7l2-0r": "Loans to people who will struggle to pay are called subprime. They were bundled up and sold around the world.",
+"u7l2-2r": "An agency now guaranteed savings. So people didn't rush to the banks the way they had before.",
+"u7l3-0r": "Earlier crises started with debt and banks. This one started with people having to stay home.",
+"u7l3-2r": "The government spent more to help people. The central bank cut its interest rate.",
+"u59l1-0r": "First, almost every child went to school. Then the things they made got harder and harder.",
+"u59l1-2r": "Korea had almost nothing to mine, so it had to sell skills. Indonesia is rich in natural resources.",
+"u59l2-0r": "Work like this is called informal. In Indonesia, more than half of workers live this way.",
+"u59l2-2r": "It isn't just Indonesia. More than half the world's workers are informal too.",
+"u59l3-0r": "Imagine a country of one hundred people. The elderly here means anyone sixty-five or older.",
+"u59l3-2r": "In Japan, almost three in ten people are elderly. Indonesia still has lots of young people.",
+"u21l1-0r": "This is called loss aversion. It's why people hold on to a stock that keeps falling.",
+"u21l1-2r": "When the first number sticks in your head, it's called anchoring. Think of a ship's anchor.",
+"u21l1-3r": "Being too sure of yourself is called overconfidence. It makes people trade too often.",
+"u21l2-0r": "Long ago, people fought over tulips in the Netherlands. More recently, it was GameStop.",
+"u21l2-1r": "The fear of missing out is called FOMO. It's strongest when the price is already high.",
+"u21l2-3r": "Pushing up a price so others buy, then selling it all, is called a pump and dump.",
+"u21l3-0r": "Someone who goes against the crowd is called a contrarian. But be careful, sometimes the crowd is right.",
+"u21l3-2r": "Write down three things. Why you're buying, how much at most, and when to sell."
 }
 },
 "nilai": {
@@ -9912,10 +10292,10 @@
 "The shop sells coffee, then pays for beans, wages, and rent. Whatever is left at the end is the profit."
 ],
 "u19l1-a0": [
-5.12,
+5.09,
 1.0,
 1.0,
-"If you chip in to open a shop, you deserve to know if it's making money. Financial reports answer that."
+"If you put money into a shop, you deserve to know if it's making money. Financial reports answer that."
 ],
 "u19l2-0": [
 3.94,
@@ -10632,10 +11012,10 @@
 "You want three toys but may only take two. Countries face a choice like that."
 ],
 "u31l1-0": [
-5.25,
+5.18,
 1.0,
 1.0,
-"If you had to chip in but had no say, you'd be upset. Americans once felt exactly that way."
+"If you had to pay but had no say, you'd be upset. Americans once felt exactly that way."
 ],
 "u31l1-1": [
 5.4,
@@ -11424,10 +11804,10 @@
 "A great fire once destroyed thousands of homes in London. After that, people each paid a little, just in case."
 ],
 "u53l2-0": [
-5.4,
+5.5,
 1.0,
 1.0,
-"In Indonesia, everyone chips in for healthcare. The Healthy Help Pay for the Sick."
+"In Indonesia, everyone pays a little for health care. The healthy help pay for the sick."
 ],
 "u53l2-1": [
 5.3,
@@ -12030,16 +12410,16 @@
 "It used to buy ten snacks and now it buys only eight. Same money, but you get less."
 ],
 "u42l3-2r": [
-5.44,
+5.39,
 1.0,
 1.0,
-"Almost every country has a bank like this. You can't save there. Its job is to look after the value of money."
+"Almost every country has a bank like this. Its job is to look after the value of money."
 ],
 "u3l2-0r": [
-5.4,
+5.26,
 1.0,
 1.0,
-"When prices go wild, it's called hyperinflation. The cause is almost always the same. Someone keeps printing money."
+"When prices go wild, it's called hyperinflation. It almost always starts with printing too much money."
 ],
 "u3l2-2r": [
 4.74,
@@ -12396,10 +12776,10 @@
 "In Indonesia, this cash aid is called B L T. Poor families got aboutten dollars a month."
 ],
 "u45l3-0r": [
-5.09,
+4.92,
 1.0,
 1.0,
-"Shortcuts come with a cost. Keep printing money and prices rise. Cap the prices and goods vanish."
+"Keep printing money and prices rise. Cap the prices and goods vanish."
 ],
 "u45l3-1r": [
 5.5,
@@ -12486,16 +12866,16 @@
 "When an economy suddenly falls, it's called a crisis. The steps are almost always the same."
 ],
 "u44l3-1r": [
-5.19,
+4.23,
 1.0,
 1.0,
-"Back then, nobody protected people's savings. So people got scared and rushed to the bank. That's a bank run."
+"People got scared and rushed to take their money out. That's called a bank run."
 ],
 "u40l1-0r": [
-5.35,
-0.994,
-0.98,
-"Inlation, interest, exchange rate? They may have sounded strange before. Now you know what they mean."
+5.45,
+1.0,
+1.0,
+"Inflation, interest, exchange rate. Now you know what all three mean."
 ],
 "u40l1-1r": [
 5.35,
@@ -12892,6 +13272,1146 @@
 1.0,
 1.0,
 "After that crisis, South Korea recovered in two years. Indonesia took eight. They all got back up."
+],
+"u15l1-0r": [
+5.45,
+1.0,
+1.0,
+"When the price drops, demand grows. When the price climbs, some people buy something else."
+],
+"u15l1-1r": [
+5.45,
+1.0,
+1.0,
+"Supply moves the other way from demand. When the price goes up, more people want to make it."
+],
+"u15l1-3r": [
+5.16,
+1.0,
+1.0,
+"The point where buyers and sellers agree is called equilibrium. It means balance."
+],
+"u15l2-0r": [
+4.88,
+1.0,
+1.0,
+"Think of a ceiling in a room. If it's too low, sellers lose money, and the shelves go empty."
+],
+"u15l2-1r": [
+5.5,
+1.0,
+1.0,
+"Traders hid their goods and sold them in secret. That's called a black market."
+],
+"u15l2-3r": [
+5.29,
+1.0,
+1.0,
+"Cooking oil there is made from palm oil. World prices jumped, but the store price was held down."
+],
+"u55l2-0r": [
+5.21,
+1.0,
+1.0,
+"The lowest buying price is called a price floor. In Indonesia, the state's rice keeper buys the rice."
+],
+"u55l2-2r": [
+4.75,
+1.0,
+1.0,
+"This happened in Europe. So much butter piled up in storage that people called it the butter mountain."
+],
+"u55l3-0r": [
+5.17,
+1.0,
+1.0,
+"People who book early can walk away if it costs too much. Someone with a meeting tomorrow goes anyway."
+],
+"u55l3-a0r": [
+4.22,
+1.0,
+1.0,
+"Long ago in France, third-class train cars had no roof. And a roof isn't even expensive."
+],
+"u55l3-2r": [
+5.2,
+1.0,
+1.0,
+"Sellers can't see inside your wallet. So they offer choices and buyers sort themselves."
+],
+"u3l1-0r": [
+5.5,
+1.0,
+1.0,
+"How much stuff your money can bring home is called buying power. When prices rise, it drops."
+],
+"u3l1-3r": [
+4.69,
+1.0,
+1.0,
+"Money grows fast, but goods don't. Another cause is fuel or power getting expensive."
+],
+"u10l2-0r": [
+5.5,
+1.0,
+1.0,
+"Say your money grows eight percent a year. seventy-two divided by eight is nine, so it doubles in about nine years."
+],
+"u10l2-2r": [
+4.32,
+1.0,
+1.0,
+"So money left in a piggy bank buys only half as much twelve years later."
+],
+"u10l2-4r": [
+5.17,
+1.0,
+1.0,
+"The fee is only two percent a year, but after thirty years almost half the money is gone?"
+],
+"u26l1-0r": [
+5.18,
+0.976,
+0.94,
+"Indonesia's code is called CRIS. Now it even works in some nearby countries."
+],
+"u26l1-1r": [
+5.35,
+1.0,
+1.0,
+"Savings in a digital bank can be insured. The money in an e-wallet usually isn't."
+],
+"u26l1-5r": [
+5.39,
+1.0,
+1.0,
+"Once a month, open your spending history in the app. See where the money went."
+],
+"u25l2-0r": [
+5.45,
+1.0,
+1.0,
+"Always counting on the full loan is called flat interest. Counting on what's left is called effective interest."
+],
+"u25l2-2r": [
+5.44,
+1.0,
+1.0,
+"The legal ones have a watchdog and rules. The illegal ones ask for your contacts, then threaten your family."
+],
+"u25l2-5r": [
+5.5,
+1.0,
+1.0,
+"If it has already happened, stop borrowing first. Write down every debt, then talk to the lender."
+],
+"u25l3-0r": [
+4.86,
+1.0,
+1.0,
+"So all your payments together shouldn't go over about a third of your pay."
+],
+"u25l3-2r": [
+5.45,
+1.0,
+1.0,
+"Highest interest first is called the avalanche. Smallest debt first is called the snowball."
+],
+"u25l3-4r": [
+5.5,
+1.0,
+1.0,
+"This was America in two thousand eight. It all began with ordinary families' home loans."
+],
+"u53l4-a0r": [
+4.5,
+1.0,
+0.96,
+"A bank loan to buy a home is called a mortgage. In Indonesia, it's called a K P R."
+],
+"u53l4-0r": [
+5.41,
+0.987,
+0.97,
+"The money you borrow is called the principle. How long you take to pay it back is called the term."
+],
+"u53l4-2r": [
+5.44,
+1.0,
+1.0,
+"A rate that stays the same is called fixed. A rate that moves up and down is called floating."
+],
+"u53l2-0r": [
+4.94,
+1.0,
+1.0,
+"In Indonesia, it's called B P J S. Almost everyone is signed up."
+],
+"u53l2-1r": [
+5.35,
+1.0,
+1.0,
+"In Indonesia, people pay a monthly fee, and in the UK, taxes pay. In the US, many get insurance through work."
+],
+"u53l3-0r": [
+5.41,
+1.0,
+1.0,
+"The savings are the same,fifty dollars a month, only the starting age changes."
+],
+"u53l3-a0r": [
+5.15,
+1.0,
+1.0,
+"Money to live on after you stop working is called a pension. Germany was the first country to set one up for its workers."
+],
+"u53l3-2r": [
+5.02,
+1.0,
+1.0,
+"In Indonesia, it's called J H T, Old Age Savings. People without a contract have to sign up on their own."
+],
+"u23l2-0r": [
+4.41,
+1.0,
+1.0,
+"That untaxed part is called a tax-free allowance. With a spouse and kids, it's bigger."
+],
+"u23l2-1r": [
+4.5,
+1.0,
+1.0,
+"Tax that goes up in steps like this is called a progressive tax."
+],
+"u23l2-4r": [
+5.02,
+1.0,
+1.0,
+"The form you send in once a year is called a tax return. In Indonesia, you do it online."
+],
+"u23l3-0r": [
+5.32,
+1.0,
+1.0,
+"The seller hands the tax over, but the buyer pays it. In Indonesia, basics like rice aren't taxed."
+],
+"u23l3-a0r": [
+5.1,
+1.0,
+1.0,
+"It's called a value added tax, or VAT. Only the added value gets taxed."
+],
+"u23l3-1r": [
+5.24,
+1.0,
+1.0,
+"When the tax is taken right away and you're done, it's called a final tax."
+],
+"u23l3-5r": [
+5.26,
+1.0,
+1.0,
+"There are two tricks. Record the profit in a low-tax country or sell too cheaply to a company you own."
+],
+"u60l3-0r": [
+4.94,
+0.986,
+0.99,
+"This is one food order seen from the app side."
+],
+"u60l3-2r": [
+5.41,
+1.0,
+1.0,
+"The money comes from investors. Some businesses make it, and others run out of money along the way."
+],
+"u60l3-a0r": [
+5.4,
+1.0,
+1.0,
+"One made a little on every item. For the other, the more it sold, the more it lost."
+],
+"u51l1-0r": [
+4.84,
+1.0,
+1.0,
+"The first time a company offers its stock to everyone, it's called an IPO."
+],
+"u51l1-2r": [
+5.45,
+1.0,
+1.0,
+"The company gets the money at the IPO. After that, the money goes from one owner to the next."
+],
+"u51l2-0r": [
+5.24,
+1.0,
+1.0,
+"Shared profit is called a dividend. Selling the stock for more than you paid is called a capital gain."
+],
+"u51l2-2r": [
+5.5,
+1.0,
+1.0,
+"The one that gets paid first is preferred stock. The one that gets a vote is common stock."
+],
+"u13l1-0r": [
+5.5,
+1.0,
+1.0,
+"But if the company goes bankrupt, its owners are paid last."
+],
+"u13l1-1r": [
+5.5,
+1.0,
+1.0,
+"Stock was first traded in Amsterdam. New York started almost two hundred years later."
+],
+"u13l1-3r": [
+5.17,
+1.0,
+1.0,
+"One number for many stocks is called an index. In America, a famous one is the Dow."
+],
+"u51l3-0r": [
+5.5,
+1.0,
+1.0,
+"A stock has two lines, buyers and sellers. When one side gives in, that's the price."
+],
+"u51l3-1r": [
+4.48,
+1.0,
+1.0,
+"Even when a company's profit rises, its price can fall. That's because people hoped for more."
+],
+"u51l4-0r": [
+4.98,
+1.0,
+1.0,
+"Big old ones are called blue chips, and fast growers are growth stocks. Cheap ones are value stocks."
+],
+"u51l4-2r": [
+4.85,
+1.0,
+1.0,
+"Things people always buy are called defensive. Things that can wait are called cyclical."
+],
+"u51l5-0r": [
+4.73,
+0.993,
+0.99,
+"Each country has its own index. America has the SANP five hundred, and Japan has the Nikkei."
+],
+"u51l5-1r": [
+5.5,
+1.0,
+1.0,
+"So one big company can pull the whole index up or down."
+],
+"u51l6-0r": [
+5.5,
+1.0,
+1.0,
+"Today it's called the Indonesia Stock Exchange. It joined the Jakarta and Surabaya Exchanges."
+],
+"u51l6-1r": [
+4.46,
+1.0,
+1.0,
+"The two most famous are in New York. There's the old N Y S E and NASDAQ, full of tech companies."
+],
+"u20l1-0r": [
+5.27,
+1.0,
+1.0,
+"The gain you hope for is called return. The chance of losing is called risk."
+],
+"u20l1-2r": [
+5.18,
+1.0,
+1.0,
+"The drop from the highest price to the lowest is called a drawdown."
+],
+"u20l1-3r": [
+4.26,
+1.0,
+1.0,
+"So first ask, when will you need the money? The longer you can wait, the less the swings matter."
+],
+"u20l2-0r": [
+5.07,
+1.0,
+1.0,
+"Spreading your money around is called diversification. It means making things varied."
+],
+"u20l2-1r": [
+3.91,
+1.0,
+1.0,
+"All the places you put your money are called a portfolio. The mix should differ so it doesn't all fall together."
+],
+"u20l2-3r": [
+5.27,
+1.0,
+1.0,
+"Deciding how much goes into each kind is called asset allocation."
+],
+"u5l2-0r": [
+4.56,
+1.0,
+1.0,
+"A price that rises only because people copy each other is called a bubble. Tulip Mania was one."
+],
+"u5l2-3r": [
+5.45,
+1.0,
+1.0,
+"A sudden fall like that is called a crash. It can take years to climb, and one day to fall."
+],
+"u5l3-0r": [
+5.5,
+1.0,
+1.0,
+"The gap between value and price is called the margin of safety. It's a cushion in case you're wrong."
+],
+"u5l3-2r": [
+6.06,
+1.0,
+1,
+"Remember compound interest? This is the same idea and time does the work."
+],
+"u5l3-4r": [
+5.23,
+1.0,
+1.0,
+"Buying a little of every stock at once is called an index fund. It costs very little."
+],
+"u6l2-0r": [
+5.36,
+1.0,
+1.0,
+"Spending more than you take in is called a deficit. The government fills the gap by selling bonds."
+],
+"u6l2-2r": [
+5.25,
+1.0,
+1.0,
+"Not paying back a debt on time is called a default. It happened to Indonesia's state oil company."
+],
+"u50l1-0r": [
+4.51,
+1.0,
+1.0,
+"These are sold to ordinary people. So they're called retail bonds."
+],
+"u50l1-a0r": [
+5.06,
+0.974,
+0.98,
+"The first one sold was called Ori. Now people can buy it on their phones."
+],
+"u50l1-2r": [
+5.35,
+1.0,
+1.0,
+"The ones that follow Islamic rules without interest are called sukuk. The others are regular bonds."
+],
+"u50l2-0r": [
+4.68,
+0.994,
+0.98,
+"So behind a sukuk there has to be something real, like a building, your paid rent, or a share of the profit."
+],
+"u50l2-a0r": [
+4.71,
+0.992,
+0.98,
+"In Islam, extra charged on a loan is called Rimba. Sukuk were made to work without it."
+],
+"u50l2-2r": [
+4.89,
+1.0,
+1.0,
+"So what sukuk holders receive is rent. At the end, the government buys the right back."
+],
+"u50l3-0r": [
+5.43,
+0.989,
+1.0,
+"The latter grade for borrowers is called a credit rating. Bonds with risky grades are nicknamed junk bonds."
+],
+"u50l3-a0r": [
+4.8,
+0.992,
+0.99,
+"It was John Moody in America. His company, Moody, still hands out grades today."
+],
+"u50l3-2r": [
+5.38,
+0.988,
+0.98,
+"So grade is only an opinion. Nobody guarantees it."
+],
+"u3l3-0r": [
+5.5,
+1.0,
+1.0,
+"Indonesia's is called Bank Indonesia. Even the president can't tell it what to do."
+],
+"u3l3-2r": [
+5.4,
+1.0,
+1.0,
+"The cost of borrowing is called the interest rate. When prices rise too fast, the rate goes up."
+],
+"u43l3-0r": [
+4.82,
+0.984,
+1.0,
+"The break works, but it has a cost. Businesses that live on loans struggle too."
+],
+"u43l3-1r": [
+5.34,
+0.986,
+0.97,
+"When the economy shrinks, it's called a recession. The man on the break was Paul Volcker."
+],
+"u43l3-3r": [
+5.29,
+0.994,
+0.99,
+"America's central bank is called the Fed. When its rate went up, money moved there and the rupia weakened."
+],
+"u13l2-0r": [
+5.05,
+1.0,
+1.0,
+"Bondholders get paid first. Stock owners get paid last, and it depends on profit."
+],
+"u13l2-1r": [
+5.45,
+1.0,
+1.0,
+"In Venice, rich citizens had to lend the city their money. The city then paid them interest."
+],
+"u13l2-3r": [
+5.4,
+1.0,
+1.0,
+"A year's interest compared with the price you paid is called the yield. When the price drops, the yield rises."
+],
+"u13l2-5r": [
+4.23,
+1.0,
+1.0,
+"A bond from a risky borrower is nicknamed a junk bond."
+],
+"u8l3-0r": [
+5.45,
+1.0,
+1.0,
+"It works like a seesaw. When rates go up, old bond prices go down."
+],
+"u8l3-2r": [
+5.41,
+1.0,
+1.0,
+"This was Silicon Valley Bank in America. Customers pulled outforty-two billion dollars in one day."
+],
+"u8l3-4r": [
+5.43,
+1.0,
+1.0,
+"The body that lends to countries in trouble is called the IMF. Indonesia paid it back four years early."
+],
+"u50l4-0r": [
+5.45,
+1.0,
+1.0,
+"Lenders weigh three things, rising prices, the exchange rate, and trust."
+],
+"u50l4-2r": [
+5.26,
+0.971,
+0.95,
+"Indonesia's bonds pay much more, prices rise faster there, and the rupaya can weaken."
+],
+"u13l3-0r": [
+5.39,
+1.0,
+1.0,
+"The place where money is lent for a short time is called the money market."
+],
+"u13l3-2r": [
+5.5,
+1.0,
+1.0,
+"Pooled money for very short loans is called a money market fund."
+],
+"u13l3-3r": [
+5.45,
+1.0,
+1.0,
+"When the bank Lehman went bankrupt, the price fell from one dollar to ninety-seven cents. People panicked."
+],
+"u52l2-0r": [
+4.75,
+1.0,
+1.0,
+"A mutual fund is like a basket. The calmest holds money market loans and the bumpiest holds stocks."
+],
+"u52l2-3r": [
+5.5,
+1.0,
+1.0,
+"Don't start with which one earns the most. Start with when you'll need the money."
+],
+"u52l3-0r": [
+5.25,
+1.0,
+1.0,
+"Unlike a regular fund, an ETF trades on an exchange. Its price moves all day."
+],
+"u52l3-a0r": [
+5.45,
+1.0,
+1.0,
+"A famous early one in America is called spy. One share holds about five hundred companies."
+],
+"u52l3-2r": [
+5.5,
+1.0,
+1.0,
+"This isone thousand dollars kept for thirty years. Only the fee changes."
+],
+"u20l3-0r": [
+5.49,
+1.0,
+1.0,
+"Buying every stock in an index is called an index fund. Most experts end up behind it."
+],
+"u20l3-1r": [
+5.45,
+1.0,
+1.0,
+"Buying with the same amount every time is called dollar cost averaging. You don't have to guess the price."
+],
+"u20l3-3r": [
+5.45,
+1.0,
+1.0,
+"Bringing your mix back to the plan is called rebalancing."
+],
+"u2l2-0r": [
+5.07,
+1.0,
+1.0,
+"When everyone rushes to take their money out, it's called a bank run. Even a healthy bank can fall."
+],
+"u2l2-3r": [
+5.45,
+0.992,
+0.99,
+"Bank Suma lent too much to its own group's companies. The loans were never repaid."
+],
+"u54l1-0r": [
+5.45,
+1.0,
+1.0,
+"The central bank looks after the money and commercial banks hold your savings. A co-op isn't a bank."
+],
+"u54l1-a0r": [
+5.32,
+0.987,
+0.98,
+"People who lend that crushing interest are called loan sharks. That little bank later became B R I."
+],
+"u54l1-2r": [
+5.4,
+1.0,
+1.0,
+"Many countries insure bank savings up to a limit. In Indonesia, money in a co-op isn't insured yet."
+],
+"u54l2-0r": [
+5.24,
+0.957,
+0.98,
+"This is called murabaha. You're told the prophet up front, and the total never changes."
+],
+"u54l2-a0r": [
+5.18,
+1.0,
+1.0,
+"A bank that doesn't use interest is called an Islamic bank. Indonesia's first was Bank Muamalat."
+],
+"u54l2-2r": [
+4.76,
+0.984,
+0.97,
+"The way the profit is split is called the Nizbah. forty to sixty, for example."
+],
+"u54l3-0r": [
+3.97,
+0.96,
+0.94,
+"One code for every app is called Chris. Even food carts have it."
+],
+"u54l3-2r": [
+5.41,
+1.0,
+0.97,
+"India's is called U P I. Brazil's is called PIX. And people now use it more often than cards."
+],
+"u4l1-0r": [
+5.45,
+1.0,
+1.0,
+"The money a country uses is called its currency. The exchange rate moves up and down, like the price of chilies."
+],
+"u4l1-a0r": [
+5.29,
+0.98,
+0.95,
+"Indonesia's first money was called Ori. On Java fifty of the old Japanese money got you one."
+],
+"u4l1-2r": [
+4.18,
+1.0,
+1.0,
+"People who buy from abroad struggle. Exporters who sell abroad are happy."
+],
+"u4l2-0r": [
+5.25,
+1.0,
+1.0,
+"A rate held at one number is called pegged. A rate that moves freely is called floating."
+],
+"u4l2-3r": [
+5.19,
+1.0,
+1.0,
+"When a government lowers its money's value on purpose, it's called devaluation."
+],
+"u4l3-0r": [
+4.81,
+1.0,
+1.0,
+"A debt of about two and a half billion rupiah grew to more than sixteen billion. The dollars owed stayed the same."
+],
+"u4l3-3r": [
+5.49,
+1.0,
+1.0,
+"So be careful about borrowing in money you don't earn."
+],
+"u56l1-0r": [
+5.4,
+0.974,
+1.0,
+"A country's savings and dollars are called foreign exchange reserves."
+],
+"u56l1-a0r": [
+5.45,
+1.0,
+1.0,
+"In the crisis, Indonesia's jar held aboutseventeen billion dollars. By the end of twenty eleven, over one hundred billion."
+],
+"u56l1-2r": [
+5.38,
+1.0,
+1.0,
+"The old rule of thumb is at least three months of buying from abroad."
+],
+"u56l3-0r": [
+5.33,
+1.0,
+1.0,
+"Comparing money using a burger is called the Big Mac Index. It began as a funny idea in a magazine."
+],
+"u56l3-2r": [
+4.7,
+1.0,
+1.0,
+"A burger isn't just meat. Wages and rent are in the price too."
+],
+"u18l1-0r": [
+5.5,
+1.0,
+1.0,
+"Indonesia sells coal and palm oil. From abroad, it buys things like machines and wheat."
+],
+"u18l1-1r": [
+5.5,
+1.0,
+1.0,
+"This is called comparative advantage. Do what suits you best and trade for the rest."
+],
+"u18l1-4r": [
+4.43,
+1.0,
+0.91,
+"Added up, the country gains. But factories that can't match the price may close."
+],
+"u18l2-0r": [
+5.19,
+1.0,
+1.0,
+"What a country sells minus what it buys is called the trade balance. Buying more than you sell is a deficit."
+],
+"u18l2-1r": [
+5.02,
+1.0,
+0.95,
+"The importer pays the tariff first, then the shop price goes up and shoppers end up paying."
+],
+"u18l2-3r": [
+5.0,
+1.0,
+1.0,
+"Hitting back and forth with tariffs is called a trade war. Smaller countries get hurt too."
+],
+"u18l3-0r": [
+5.5,
+1.0,
+1.0,
+"The journey from raw parts to your hands is called a supply chain."
+],
+"u18l3-1r": [
+4.67,
+1.0,
+1.0,
+"That country is China. After it joined the WTO, many factories moved there."
+],
+"u18l3-3r": [
+5.27,
+1.0,
+1.0,
+"Processing raw goods before selling them is called downstreaming. The plant that melts the ore is a smelter."
+],
+"u9l1-0r": [
+5.36,
+1.0,
+0.97,
+"Raw palm oil is called C P O. It turns into cooking oil, soap and even fuel."
+],
+"u9l1-2r": [
+5.25,
+1.0,
+1.0,
+"This happened when war broke out in Ukraine. Indonesia banned exports for almost a month."
+],
+"u9l1-4r": [
+5.5,
+1.0,
+1.0,
+"Fuel made from palm oil is called biodiesel. The aim is to buy less diesel from abroad."
+],
+"u9l2-0r": [
+5.29,
+1.0,
+1.0,
+"Factories in China and India need huge amounts of coal. Indonesia is one of the biggest sellers."
+],
+"u9l2-2r": [
+4.38,
+1.0,
+1.0,
+"The coal company Adaro sold its stock when coal prices were high. Two months later, a crisis hit."
+],
+"u9l2-3r": [
+5.21,
+0.977,
+0.96,
+"Indonesia's power company buys coal at a cap price. Abroad it can sell for more."
+],
+"u9l3-0r": [
+5.5,
+1.0,
+1.0,
+"Processing before selling is called downstreaming."
+],
+"u9l3-2r": [
+5.4,
+1.0,
+1.0,
+"The plants are called smelters. Once they were built, sales grew about ten times."
+],
+"u9l3-4r": [
+5.07,
+1.0,
+1.0,
+"In one tin mining case, most of the loss was damage to nature. All that money invites corruption too."
+],
+"u6l3-0r": [
+5.45,
+1.0,
+1.0,
+"Arab countries had stopped selling oil to America. A ban on trading like that is called an embargo."
+],
+"u6l3-2r": [
+5.34,
+1.0,
+1.0,
+"After oil crashed, Indonesia began selling other things too, like clothes and shoes."
+],
+"u6l1-0r": [
+5.23,
+1.0,
+1.0,
+"Most of the money incomes from taxes. If more goes out than comes in, it's called a deficit."
+],
+"u6l1-3r": [
+4.34,
+1.0,
+1.0,
+"Cheap for you, but expensive for the country. In one year Indonesia paid overthirty billion dollars."
+],
+"u57l1-0r": [
+5.5,
+1.0,
+1.0,
+"The value of everything a country makes in a year is called GDP. Think of it as the country's income."
+],
+"u57l1-a0r": [
+5.28,
+1.0,
+1.0,
+"The limit was sixty percent. Europe used it first. When it was getting ready to share one money, the Euro."
+],
+"u57l1-2r": [
+5.16,
+1.0,
+1.0,
+"So don't just look at the size. Look at who is owed, in which money, and how much interest."
+],
+"u57l3-0r": [
+5.5,
+1.0,
+1.0,
+"Parliament approves the plan. Afterward, an auditor checks how the money was spent."
+],
+"u57l3-a0r": [
+5.12,
+1.0,
+1.0,
+"Indonesia's auditor began work in nineteen forty-seven in a small town with just nine people."
+],
+"u57l3-2r": [
+4.0,
+1.0,
+1.0,
+"So there are three guards, an auditor, open records, and people who ask questions."
+],
+"u52l4-0r": [
+5.5,
+1.0,
+1.0,
+"A country's own investment savings are called a sovereign wealth fund. Norway's owns a slice of companies worldwide."
+],
+"u52l4-2r": [
+5.06,
+1.0,
+1.0,
+"The government may use only about three percent a year, the rest is for later, when the oil runs out."
+],
+"u17l1-0r": [
+5.35,
+1.0,
+1.0,
+"GDP counts goods like rice and motorbikes. It counts services too, like haircuts and doctors."
+],
+"u17l1-1r": [
+5.4,
+1.0,
+1.0,
+"In Indonesia, families are more than half of it. Used houses don't count because nothing new was made."
+],
+"u17l1-3r": [
+5.4,
+1.0,
+1.0,
+"GDP divided by the number of people is called GDP per capita. That means per person."
+],
+"u17l2-0r": [
+5.35,
+1.0,
+1.0,
+"GDP that goes up with prices is called nominal. With price rises taken out, it's called real GDP."
+],
+"u17l2-1r": [
+4.85,
+1.0,
+1.0,
+"The good season is called expansion and the slow one is contraction. After that comes recovery."
+],
+"u17l2-2r": [
+4.87,
+0.968,
+0.96,
+"And the economy shrinks two quarters in a row. It's called a recession. A quarter is three months."
+],
+"u17l3-0r": [
+5.39,
+1.0,
+1.0,
+"People who want a job but can't find one are unemployed. Students who aren't looking don't count."
+],
+"u17l3-2r": [
+5.5,
+1.0,
+1.0,
+"Work without a contract or steady pay is called informal. It's more than half of Indonesia's workers."
+],
+"u17l3-3r": [
+4.83,
+1.0,
+1.0,
+"Cutting down a forest even adds to GDP. So this number can't tell you if people are doing well."
+],
+"u8l1-0r": [
+4.78,
+1.0,
+1.0,
+"When a country stops paying its debt, it's called a default."
+],
+"u8l1-2r": [
+5.21,
+1.0,
+1.0,
+"A country can print its own money, but it can't print dollars. That's how Argentina got into trouble."
+],
+"u8l2-0r": [
+5.29,
+1.0,
+1.0,
+"This is the story of APP, an Indonesian paper company. When the crisis hit, it couldn't pay its dollar debt."
+],
+"u8l2-2r": [
+4.71,
+0.993,
+0.98,
+"That company was ever-grand in China. When it fell, Indonesia sold less nickel and coal too."
+],
+"u7l1-0r": [
+5.0,
+1.0,
+1.0,
+"It started in Thailand. People with money in Asia got scared and pulled it out of Indonesia too."
+],
+"u7l1-2r": [
+5.39,
+1.0,
+1.0,
+"Indonesia's central bank then gave the banks huge emergency loans."
+],
+"u7l2-0r": [
+5.17,
+1.0,
+1.0,
+"Loans to people who will struggle to pay are called subprime. They were bundled up and sold around the world."
+],
+"u7l2-2r": [
+5.19,
+1.0,
+1.0,
+"An agency now guaranteed savings. So people didn't rush to the banks the way they had before."
+],
+"u7l3-0r": [
+5.08,
+1.0,
+1.0,
+"Earlier crises started with debt and banks. This one started with people having to stay home."
+],
+"u7l3-2r": [
+5.07,
+1.0,
+1.0,
+"The government spent more to help people. The central bank cut its interest rate."
+],
+"u59l1-0r": [
+4.92,
+1.0,
+1.0,
+"First, almost every child went to school, then the things they made got harder and harder."
+],
+"u59l1-2r": [
+4.42,
+1.0,
+1.0,
+"Korea had almost nothing to mine, so it had to sell skills. Indonesia is rich in natural resources."
+],
+"u59l2-0r": [
+5.27,
+1.0,
+1.0,
+"Work like this is called informal. In Indonesia, more than half of workers live this way."
+],
+"u59l2-2r": [
+5.4,
+1.0,
+1.0,
+"It isn't just Indonesia. More than half the world's workers are informal too."
+],
+"u59l3-0r": [
+5.5,
+1.0,
+1.0,
+"Imagine a country of one hundred people. The elderly here means anyone sixty-five or older."
+],
+"u59l3-2r": [
+5.45,
+1.0,
+1.0,
+"In Japan, almost three in ten people are elderly. Indonesia still has lots of young people."
+],
+"u21l1-0r": [
+5.48,
+1.0,
+1.0,
+"This is called loss aversion. It's why people hold on to a stock that keeps falling."
+],
+"u21l1-2r": [
+5.45,
+1.0,
+1.0,
+"When the first number sticks in your head, it's called anchoring. Think of a ship's anchor."
+],
+"u21l1-3r": [
+4.04,
+1.0,
+1.0,
+"Being too sure of yourself is called overconfidence. It makes people trade too often."
+],
+"u21l2-0r": [
+4.18,
+1.0,
+1.0,
+"Long ago, people fought over tulips in the Netherlands. More recently, it was GameStop."
+],
+"u21l2-1r": [
+4.85,
+1.0,
+1.0,
+"The fear of missing out is called fomo, its strongest when the price is already high."
+],
+"u21l2-3r": [
+4.81,
+1.0,
+0.98,
+"Pushing up a price so others buy then selling it all is called a pump and dump."
+],
+"u21l3-0r": [
+4.84,
+1.0,
+1.0,
+"Someone who goes against the crowd is called a contrarian. But be careful, sometimes the crowd is right."
+],
+"u21l3-2r": [
+5.09,
+1.0,
+1.0,
+"Write down three things. Why you're buying, how much at most, and when to sell."
 ]
 }
 }

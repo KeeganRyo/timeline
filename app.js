@@ -2187,7 +2187,7 @@
     // kunci ucapan Wizlet untuk satu langkah: kartu punya kalimatnya sendiri, soal memakai ajakan singkat sesuai jenisnya
     const sayKey = (s, i) => s.t === "card" || s.guess ? String(s.key || "").replace(":", "-") : VO.pick(s.t, S.vr + i);
     // halaman Rinciannya: Wizlet menyebut intinya dan nama istilahnya (scripts/suara/rinci.json). RINCI: level yang sudah direkam (Indonesia, Inggris).
-    const RINCI = LL(["beginner", "intermediate"], ["beginner"]), sayMore = s => RINCI.includes((pathWith(String(s.key || "").split(":")[0]) || {}).id) ? sayKey(s) + "r" : sayKey(s);
+    const RINCI = LL(["beginner", "intermediate"], ["beginner", "intermediate"]), sayMore = s => RINCI.includes((pathWith(String(s.key || "").split(":")[0]) || {}).id) ? sayKey(s) + "r" : sayKey(s);
     // kata yang mungkin baru: bentuk yang tertulis di layar -> { id, term, arti }
     let KT = null;
     const kataAll = () => {
