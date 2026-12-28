@@ -627,7 +627,7 @@
 "u23l1-4r": "Presiden Amerika, Ronald Reagan, pernah menurunkan pajak orang kaya. Harapannya, ekonomi tumbuh lebih cepat.",
 "u45l2-0r": "Jalan, polisi, dan aturan main lebih mudah kalau negara yang mengurus. Karena yang memakai semua orang.",
 "u45l2-1r": "Bantuan uang langsung ini namanya BLT. Keluarga miskin dapat seratus ribu rupiah sebulan.",
-"u45l3-0r": "Jalan pintas itu ada akibatnya. Cetak uang terus, harga naik. Harga dipatok, barangnya hilang.",
+"u45l3-0r": "Cetak uang terus bikin harga naik. Harga yang dipatok bikin barangnya hilang.",
 "u45l3-1r": "Ini cerita pajak gaji di Inggris. Yang katanya cuma sementara, kadang jadi selamanya.",
 "u46l3-0r": "Menjual ke luar negeri itu namanya ekspor. Membeli dari luar negeri namanya impor.",
 "u46l3-1r": "Karena itu ada negara yang memasang tarif. Tarif itu pajak untuk barang dari luar negeri.",
@@ -642,7 +642,7 @@
 "u47l2-1r": "Ini cerita pabrik mobil Ford. Gajinya dinaikkan kira-kira dua kali lipat, jadi pekerjanya bertahan.",
 "u47l2-3r": "Mesin baru menyebar makin cepat. Akhir ceritanya belum ada yang tahu.",
 "u44l3-0r": "Kalau ekonomi tiba-tiba jatuh, itu namanya krisis. Urutannya hampir selalu sama.",
-"u44l3-1r": "Waktu itu belum ada LPS. Jadi orang takut, lalu ramai-ramai mengambil uangnya. Itu namanya rush.",
+"u44l3-1r": "Orang takut, lalu ramai-ramai mengambil uangnya dari bank. Itu namanya rush.",
 "u40l1-0r": "Inflasi, bunga, kurs. Dulu mungkin terdengar aneh, sekarang kamu sudah tahu artinya.",
 "u40l1-1r": "Ini ketujuh idenya. Harga, uang, bunga dan risiko, utang, negara, dunia, dan produktivitas.",
 "u40l1-3r": "Contohnya, bensin dibuat murah. Awalnya senang, tapi uang untuk sekolah dan jalan jadi berkurang.",
@@ -709,7 +709,197 @@
 "u47l1-d": "Kalau satu pekerja di Indonesia membuat 10 kue, satu pekerja di Singapura membuat 77. Alat dan keahliannya beda.",
 "u47l2-d": "Mesin mengerjakan banyak hal di sawah. Di Korea Selatan, dari 100 pekerja tinggal 5 orang yang bertani.",
 "u40l1-d": "Hasil kerja tiap orang Indonesia sekarang delapan kali lipat dibanding dulu. Korea Selatan naik lebih tinggi lagi.",
-"u47l3-d": "Sesudah krisis itu, Korea Selatan pulih dalam dua tahun. Indonesia perlu delapan tahun. Semuanya bangkit lagi."
+"u47l3-d": "Sesudah krisis itu, Korea Selatan pulih dalam dua tahun. Indonesia perlu delapan tahun. Semuanya bangkit lagi.",
+"u15l1-0r": "Dalam bahasa Indonesia, demand itu permintaan. Harga turun, yang mau membeli jadi lebih banyak.",
+"u15l1-1r": "Dalam bahasa Indonesia, supply itu penawaran. Harga naik, yang mau membuatnya jadi lebih banyak.",
+"u15l1-3r": "Titik saat pembeli dan penjual sama-sama setuju itu namanya equilibrium. Artinya seimbang.",
+"u15l2-0r": "Ceiling itu artinya langit-langit. Kalau atapnya terlalu rendah, penjual rugi, dan raknya jadi kosong.",
+"u15l2-1r": "Pedagang menyembunyikan barangnya, lalu menjualnya diam-diam. Itu namanya pasar gelap.",
+"u15l2-3r": "Minyak goreng dibuat dari sawit. Waktu harga sawit dunia melonjak, harga minyak gorengnya malah dibatasi.",
+"u55l2-0r": "Harga beli paling rendah ini namanya harga dasar. Yang membeli berasnya Bulog, pengurus beras negara.",
+"u55l2-2r": "Ini terjadi di Eropa. Menteganya menumpuk di gudang, sampai orang menyebutnya gunung mentega.",
+"u55l3-0r": "Yang pesan jauh hari bisa batal kalau mahal. Yang ada rapat besok pagi, mahal pun tetap berangkat.",
+"u55l3-a0r": "Dulu di Prancis, gerbong kelas tiga gak dikasih atap. Padahal, atapnya gak mahal.",
+"u55l3-2r": "Penjual gak bisa melihat isi dompetmu. Jadi dia kasih pilihan, lalu pembeli memilih sendiri.",
+"u3l1-0r": "Seberapa banyak barang yang bisa kamu bawa pulang, itu namanya daya beli. Waktu inflasi, daya belinya turun.",
+"u3l1-3r": "Uangnya bertambah cepat, barangnya gak. Penyebab lainnya, bensin atau listrik jadi mahal.",
+"u10l2-0r": "Contohnya, uangmu tumbuh delapan persen setahun. Tujuh puluh dua dibagi delapan, jadi sekitar sembilan tahun.",
+"u10l2-2r": "Jadi uang yang cuma disimpan di celengan, dua belas tahun lagi cuma bisa membeli separuhnya.",
+"u10l2-4r": "Biayanya cuma dua persen setahun. Tapi setelah tiga puluh tahun, hampir separuh hasilnya hilang.",
+"u26l1-0r": "Di Indonesia, kode itu namanya QRIS. Sekarang bisa dipakai juga di beberapa negara tetangga.",
+"u26l1-1r": "Tabungan di bank digital bisa dijamin LPS. Kalau isi dompet digital, gak dijamin.",
+"u26l1-5r": "Coba sebulan sekali, buka riwayat belanja di aplikasimu. Lihat uangnya pergi ke mana.",
+"u25l2-0r": "Kalau bunganya dihitung dari sisa utang, namanya bunga efektif. Jadi bunganya ikut turun.",
+"u25l2-2r": "Pinjol itu singkatan dari pinjaman online. Yang legal diawasi OJK, yang ilegal gak ada yang mengawasi.",
+"u25l2-5r": "Kalau sudah terlanjur, berhenti meminjam dulu. Tulis semua utangmu, lalu hubungi yang meminjamkan.",
+"u25l3-0r": "Jadi semua cicilan digabung, jangan lebih dari sekitar sepertiga gaji.",
+"u25l3-2r": "Yang bunganya paling tinggi dulu, namanya avalanche. Yang utangnya paling kecil dulu, namanya snowball.",
+"u25l3-4r": "Ini krisis dua ribu delapan di Amerika. Awalnya cuma utang rumah keluarga biasa.",
+"u53l4-a0r": "Pinjaman bank untuk membeli rumah itu namanya KPR. Kepanjangannya, Kredit Pemilikan Rumah.",
+"u53l4-0r": "Uang yang kamu pinjam namanya pokok. Lamanya mencicil, namanya tenor.",
+"u53l4-2r": "Bunga yang tetap itu namanya fixed. Yang bisa naik turun, namanya floating.",
+"u53l2-0r": "Di Indonesia, namanya BPJS Kesehatan. Hampir semua orang sudah terdaftar.",
+"u53l2-1r": "Di Indonesia lewat iuran, di Inggris lewat pajak. Di Amerika banyak yang lewat asuransi dari kantornya.",
+"u53l3-0r": "Tabungannya sama, lima ratus ribu sebulan. Yang beda cuma umur mulainya.",
+"u53l3-a0r": "Uang untuk hidup setelah berhenti bekerja itu namanya pensiun. Negara pertama yang membuatnya, Jerman.",
+"u53l3-2r": "Di Indonesia namanya JHT, Jaminan Hari Tua. Yang kerja tanpa kontrak, harus mendaftar sendiri.",
+"u23l2-0r": "Bagian gaji yang bebas pajak itu namanya PTKP. Kalau punya pasangan dan anak, bagiannya lebih besar.",
+"u23l2-1r": "Pajak yang bertingkat seperti ini namanya tarif progresif.",
+"u23l2-4r": "Laporan pajak setahun sekali itu namanya SPT. Sekarang mengisinya lewat internet.",
+"u23l3-0r": "Pajak kecil di dalam harga barang itu namanya PPN. Beras dan kebutuhan pokok lain gak kena.",
+"u23l3-a0r": "PPN itu singkatan dari pajak pertambahan nilai. Yang dihitung cuma tambahan nilainya.",
+"u23l3-1r": "Pajak yang langsung dipotong dan urusannya selesai itu namanya pajak final.",
+"u23l3-5r": "Caranya ada dua. Untungnya dicatat di negara yang pajaknya rendah, atau dijual terlalu murah ke perusahaan sendiri.",
+"u60l3-0r": "Ini satu pesanan makanan, dilihat dari sisi aplikasinya.",
+"u60l3-2r": "Yang memberi uangnya investor. Ada usaha yang berhasil, ada juga yang uangnya habis di tengah jalan.",
+"u60l3-a0r": "Yang satu tiap barangnya untung sedikit. Yang satu lagi, makin laku malah makin rugi.",
+"u51l1-0r": "Pertama kali saham sebuah perusahaan ditawarkan ke semua orang, itu namanya IPO.",
+"u51l1-2r": "Perusahaan dapat uangnya waktu IPO. Sesudah itu, uangnya pindah dari pembeli ke penjual sahamnya.",
+"u51l2-0r": "Untung yang dibagikan namanya dividen. Untung dari menjual sahamnya lebih mahal, namanya capital gain.",
+"u51l2-2r": "Yang dapat duluan itu saham preferen. Yang ikut memilih, saham biasa.",
+"u13l1-0r": "Tapi kalau perusahaannya bangkrut, pemilik saham dibayar paling akhir.",
+"u13l1-1r": "Saham pertama dijual beli di Amsterdam. Yang di New York baru mulai hampir dua ratus tahun kemudian.",
+"u13l1-3r": "Satu angka untuk banyak saham itu namanya indeks. Di Indonesia, yang paling sering disebut IHSG.",
+"u51l3-0r": "Saham itu punya dua antrean, antrean beli dan antrean jual. Waktu salah satunya mengalah, itulah harganya.",
+"u51l3-1r": "Perusahaannya untung pun, harga sahamnya bisa turun. Soalnya, orang berharap lebih.",
+"u51l4-0r": "Yang besar dan lama namanya blue chip, yang tumbuh cepat namanya growth. Yang sedang murah namanya value.",
+"u51l4-2r": "Yang tetap dibeli kapan pun itu namanya defensif. Yang ditunda dulu waktu uang tipis, namanya siklikal.",
+"u51l5-0r": "Tiap negara punya indeksnya sendiri. Di Indonesia IHSG, di Jepang Nikkei.",
+"u51l5-1r": "Jadi satu perusahaan besar bisa menarik seluruh indeks naik atau turun.",
+"u51l6-0r": "Sekarang namanya Bursa Efek Indonesia. Itu gabungan bursa Jakarta dan Surabaya.",
+"u51l6-1r": "Dua yang paling terkenal ada di New York. NYSE yang tua, dan Nasdaq yang penuh perusahaan teknologi.",
+"u20l1-0r": "Hasil yang diharapkan itu namanya return. Kemungkinan ruginya, namanya risk.",
+"u20l1-2r": "Turunnya dari harga paling tinggi sampai paling rendah itu namanya drawdown.",
+"u20l1-3r": "Jadi tanya dulu, kapan uangnya dipakai? Makin lama bisa menunggu, makin tenang menghadapi naik turunnya.",
+"u20l2-0r": "Membagi uang ke beberapa tempat itu namanya diversification. Artinya, dibuat beragam.",
+"u20l2-1r": "Semua tempat kamu menaruh uang itu namanya portofolio. Isinya harus beda-beda, supaya gak jatuh bersamaan.",
+"u20l2-3r": "Menentukan berapa bagian untuk tiap aset itu namanya asset allocation.",
+"u5l2-0r": "Harga yang naik cuma karena ikut-ikutan itu namanya bubble, artinya gelembung. Contohnya, demam tulip di Belanda.",
+"u5l2-3r": "Harga yang jatuh tiba-tiba itu namanya crash. Naiknya bertahun-tahun, jatuhnya bisa dalam sehari.",
+"u5l3-0r": "Jarak antara nilai dan harganya itu namanya margin keamanan. Seperti bantal, kalau hitunganmu salah.",
+"u5l3-2r": "Masih ingat bunga berbunga? Bahasa Inggrisnya, compound interest.",
+"u5l3-4r": "Membeli sedikit dari semua saham sekaligus itu namanya index fund. Biayanya murah sekali.",
+"u6l2-0r": "Uang keluar lebih banyak dari uang masuk, itu namanya defisit. Kurangnya ditutup dengan menjual obligasi.",
+"u6l2-2r": "Gak sanggup membayar utang itu namanya gagal bayar. Di Indonesia, Pertamina pernah mengalaminya.",
+"u50l1-0r": "Karena dijual ke warga biasa, namanya obligasi ritel. Ritel itu artinya eceran.",
+"u50l1-a0r": "Yang pertama dijual namanya ORI, Obligasi Negara Ritel. Sekarang bisa dibeli dari HP.",
+"u50l1-2r": "Yang memakai aturan Islam, tanpa bunga, namanya sukuk. Yang lain, obligasi biasa.",
+"u50l2-0r": "Jadi di balik sukuk harus ada barang nyata, misalnya gedung. Bayarannya uang sewa atau bagi hasil.",
+"u50l2-a0r": "Tambahan atas pinjaman itu dalam Islam disebut riba. Sukuk dibuat tanpa itu.",
+"u50l2-2r": "Jadi uang yang diterima pemegang sukuk itu uang sewa. Di akhir, negara membeli kembali haknya.",
+"u50l3-0r": "Nilai huruf untuk peminjam itu namanya peringkat kredit. Yang berisiko dijuluki junk bond.",
+"u50l3-a0r": "Yang membuatnya John Moody, di Amerika. Perusahaannya, Moody's, masih memberi nilai sampai sekarang.",
+"u50l3-2r": "Jadi nilai itu cuma pendapat, bukan jaminan.",
+"u3l3-0r": "Di Indonesia namanya Bank Indonesia. Presiden pun gak boleh memerintahnya.",
+"u3l3-2r": "Ongkos meminjam uang itu namanya suku bunga. Kalau harga naik terlalu cepat, bunganya dinaikkan.",
+"u43l3-0r": "Remnya manjur, tapi ada akibatnya. Usaha yang hidup dari pinjaman ikut susah.",
+"u43l3-1r": "Ekonomi yang mengecil itu namanya resesi. Ketua bank sentral Amerika waktu itu Paul Volcker.",
+"u43l3-3r": "Bank sentral Amerika itu namanya The Fed. Waktu bunganya naik, uang pindah ke sana, dan rupiah melemah.",
+"u13l2-0r": "Pemegang obligasi dibayar duluan. Pemilik saham dibayar belakangan, hasilnya tergantung untung.",
+"u13l2-1r": "Di Venesia, warga kaya diwajibkan meminjamkan uangnya. Kota itu lalu membayar bunganya.",
+"u13l2-3r": "Bunga setahun dibanding harga belinya itu namanya yield. Harga obligasi turun, yield-nya naik.",
+"u13l2-5r": "Obligasi dari peminjam yang berisiko itu julukannya junk bond, atau obligasi sampah.",
+"u8l3-0r": "Ini seperti jungkat-jungkit. Kalau bunga naik, harga obligasi lama turun.",
+"u8l3-2r": "Ini terjadi di Silicon Valley Bank, di Amerika. Dalam sehari, uang yang ditarik empat puluh dua miliar dolar.",
+"u8l3-4r": "Lembaga yang meminjami negara waktu krisis itu namanya IMF. Indonesia melunasinya empat tahun lebih cepat.",
+"u50l4-0r": "Ada tiga hal yang dihitung. Kenaikan harga, kurs, dan kepercayaan.",
+"u50l4-2r": "Bunga obligasi Indonesia jauh lebih tinggi. Soalnya harga naik lebih cepat, dan rupiah bisa melemah.",
+"u13l3-0r": "Tempat meminjam uang untuk waktu singkat itu namanya money market, atau pasar uang.",
+"u13l3-2r": "Uang patungan untuk pinjaman singkat itu namanya reksa dana pasar uang.",
+"u13l3-3r": "Waktu bank Lehman bangkrut, harganya turun dari satu dolar jadi sembilan puluh tujuh sen. Orang panik.",
+"u52l2-0r": "Reksa dana itu seperti keranjang. Yang paling tenang isinya pasar uang, yang paling bergejolak isinya saham.",
+"u52l2-3r": "Jangan mulai dari mana yang paling untung. Mulai dari kapan uangnya dipakai.",
+"u52l3-0r": "Bedanya sama reksa dana biasa, ETF dijual beli di bursa. Harganya bergerak sepanjang hari.",
+"u52l3-a0r": "ETF terkenal pertama di Amerika namanya SPY. Satu lembarnya berisi sekitar lima ratus perusahaan.",
+"u52l3-2r": "Ini simpanan sepuluh juta selama tiga puluh tahun. Yang beda cuma biayanya.",
+"u20l3-0r": "Membeli semua saham di sebuah indeks itu namanya index fund. Kebanyakan ahli malah kalah dari ini.",
+"u20l3-1r": "Membeli dengan jumlah uang yang sama terus itu namanya DCA. Kamu gak perlu menebak harga.",
+"u20l3-3r": "Mengembalikan bagian-bagiannya ke rencana awal itu namanya rebalancing.",
+"u2l2-0r": "Orang ramai-ramai mengambil uangnya dari bank itu namanya rush. Bank yang sehat pun bisa jatuh.",
+"u2l2-3r": "Bank Summa meminjamkan terlalu banyak ke perusahaan kelompoknya sendiri. Pinjamannya gak kembali.",
+"u54l1-0r": "Bank sentral menjaga nilai uang, bank umum menyimpan tabungan kamu. Kalau koperasi, itu bukan bank.",
+"u54l1-a0r": "Orang yang meminjamkan uang dengan bunga sangat tinggi itu namanya rentenir. Banknya kelak jadi BRI.",
+"u54l1-2r": "Tabungan di bank dijamin LPS sampai dua miliar rupiah. Kalau di koperasi, belum dijamin.",
+"u54l2-0r": "Cara ini namanya murabahah. Untungnya dikasih tahu dari awal, dan totalnya gak berubah.",
+"u54l2-a0r": "Bank yang gak memakai bunga itu namanya bank syariah. Yang pertama di Indonesia, Bank Muamalat.",
+"u54l2-2r": "Cara membagi untungnya itu namanya nisbah. Misalnya, empat puluh banding enam puluh.",
+"u54l3-0r": "Satu kode untuk semua aplikasi itu namanya QRIS. Tukang bakso pun punya.",
+"u54l3-2r": "Di India namanya UPI. Di Brasil namanya Pix, dan sekarang lebih sering dipakai daripada kartu.",
+"u4l1-0r": "Uang yang dipakai sebuah negara itu namanya mata uang. Kursnya naik turun, seperti harga cabai.",
+"u4l1-a0r": "Uang pertama Indonesia namanya ORI, Oeang Republik Indonesia.",
+"u4l1-2r": "Yang membeli barang dari luar negeri jadi susah. Yang menjual ke luar negeri, namanya eksportir, malah senang.",
+"u4l2-0r": "Kurs yang dijaga di satu angka itu namanya dipatok. Yang dibiarkan naik turun, namanya mengambang.",
+"u4l2-3r": "Nilai uang yang sengaja diturunkan pemerintah itu namanya devaluasi.",
+"u4l3-0r": "Utang yang tadinya dua koma empat miliar jadi lebih dari enam belas miliar rupiah. Padahal dolarnya tetap.",
+"u4l3-3r": "Jadi hati-hati berutang dalam uang yang gak kamu hasilkan.",
+"u56l1-0r": "Celengan dolar milik negara itu namanya cadangan devisa.",
+"u56l1-a0r": "Waktu krisis, isinya cuma sekitar tujuh belas miliar dolar. Akhir dua ribu sebelas, sudah lebih dari seratus miliar.",
+"u56l1-2r": "Patokan lamanya, paling sedikit cukup untuk tiga bulan belanja dari luar negeri.",
+"u56l3-0r": "Membandingkan uang memakai burger itu namanya Big Mac Index. Awalnya ide lucu dari sebuah majalah.",
+"u56l3-2r": "Harga burger bukan cuma dagingnya. Ada upah pelayan dan sewa tokonya juga.",
+"u18l1-0r": "Indonesia menjual batu bara dan minyak sawit. Yang dibeli dari luar, misalnya mesin dan gandum.",
+"u18l1-1r": "Nah, ini namanya keunggulan komparatif. Kerjakan yang paling cocok, sisanya bertukar.",
+"u18l1-4r": "Kalau dijumlahkan, negaranya untung. Tapi pabrik yang kalah murah bisa tutup.",
+"u18l2-0r": "Selisih barang yang dijual dan dibeli negara itu namanya neraca dagang. Kalau lebih banyak membeli, namanya defisit.",
+"u18l2-1r": "Yang membayar tarifnya importir. Lalu dia menaikkan harga di toko, dan pembeli yang akhirnya membayar.",
+"u18l2-3r": "Saling membalas tarif seperti ini namanya perang dagang. Indonesia pernah ikut kena.",
+"u18l3-0r": "Perjalanan barang dari bahan sampai ke tanganmu itu namanya rantai pasok.",
+"u18l3-1r": "Negara itu Tiongkok. Sejak ikut WTO, banyak pabrik pindah ke sana.",
+"u18l3-3r": "Mengolah bahan mentah dulu sebelum dijual itu namanya hilirisasi. Pabrik peleburnya namanya smelter.",
+"u9l1-0r": "Minyak sawit mentah itu namanya CPO. Bisa jadi minyak goreng, sabun, sampai bahan bakar.",
+"u9l1-2r": "Ini terjadi waktu perang di Ukraina. Ekspornya sampai dilarang hampir sebulan.",
+"u9l1-4r": "Bahan bakar dari sawit itu namanya biodiesel. Tujuannya supaya gak terlalu banyak membeli solar dari luar negeri.",
+"u9l2-0r": "Pabrik di Tiongkok dan India butuh batu bara banyak sekali. Indonesia salah satu penjual terbesarnya.",
+"u9l2-2r": "Adaro menjual sahamnya waktu harga batu bara sedang tinggi. Dua bulan kemudian, krisis datang.",
+"u9l2-3r": "PLN membeli batu bara dengan harga yang dibatasi. Di luar negeri, harganya bisa lebih mahal.",
+"u9l3-0r": "Mengolah dulu, baru menjual, itu namanya hilirisasi.",
+"u9l3-2r": "Pabriknya namanya smelter. Setelah pabriknya berdiri, hasil jualannya naik sekitar sepuluh kali lipat.",
+"u9l3-4r": "Di Bangka Belitung, kerugiannya sebagian besar dari alam yang rusak. Uang yang banyak juga mengundang korupsi.",
+"u6l3-0r": "Waktu itu negara-negara Arab berhenti menjual minyak ke Amerika. Larangan berdagang itu namanya embargo.",
+"u6l3-2r": "Sesudah harga minyak jatuh, Indonesia mulai menjual barang lain juga, seperti baju dan sepatu.",
+"u6l1-0r": "Uang masuknya paling banyak dari pajak. Kalau yang keluar lebih banyak, namanya defisit.",
+"u6l1-3r": "Murah untukmu, tapi mahal untuk negara. Dalam setahun, bisa lebih dari lima ratus triliun rupiah.",
+"u57l1-0r": "Nilai semua yang dibuat sebuah negara dalam setahun itu namanya PDB. Anggap saja penghasilannya.",
+"u57l1-a0r": "Batasnya enam puluh persen. Eropa yang pertama memakainya, waktu mau punya uang bersama, yaitu euro.",
+"u57l1-2r": "Jadi jangan cuma lihat besarnya utang. Lihat juga berutang ke siapa, dalam uang apa, dan berapa bunganya.",
+"u57l3-0r": "Di Indonesia, pemeriksa uang negara namanya BPK. DPR menyetujui rencananya, BPK mengecek hasilnya.",
+"u57l3-a0r": "BPK mulai bekerja di Magelang tahun sembilan belas empat tujuh. Pegawainya baru sembilan orang.",
+"u57l3-2r": "Jadi ada tiga penjaganya. Pemeriksa, catatan yang terbuka, dan warga yang mau bertanya.",
+"u52l4-0r": "Celengan investasi milik negara itu namanya sovereign wealth fund. Punya Indonesia namanya Danantara.",
+"u52l4-2r": "Yang boleh dipakai cuma sekitar tiga persen setahun. Sisanya untuk nanti, kalau minyaknya habis.",
+"u17l1-0r": "PDB menghitung barang, seperti beras dan motor. Jasa juga dihitung, seperti ojek dan dokter.",
+"u17l1-1r": "Di Indonesia, belanja keluarga itu lebih dari separuhnya. Rumah bekas gak dihitung, karena bukan barang baru.",
+"u17l1-3r": "PDB yang dibagi jumlah penduduk itu namanya PDB per kapita, artinya per kepala.",
+"u17l2-0r": "Yang ikut naik waktu harga naik, namanya PDB nominal. Yang sudah dikurangi kenaikan harga, namanya PDB riil.",
+"u17l2-1r": "Masa ramai itu namanya ekspansi, masa sepi namanya kontraksi. Sesudah itu ada pemulihan.",
+"u17l2-2r": "Ekonomi yang mengecil dua kuartal berturut-turut itu namanya resesi. Satu kuartal itu tiga bulan.",
+"u17l3-0r": "Yang mencari kerja tapi belum dapat, itu namanya pengangguran. Kalau gak sedang mencari, gak dihitung.",
+"u17l3-2r": "Kerja tanpa kontrak dan gaji tetap itu namanya sektor informal. Lebih dari separuh pekerja Indonesia di sana.",
+"u17l3-3r": "Hutan yang ditebang malah menambah PDB. Jadi angka ini gak cukup untuk tahu apakah rakyatnya sejahtera.",
+"u8l1-0r": "Negara yang berhenti membayar utangnya, itu namanya gagal bayar, atau default.",
+"u8l1-2r": "Negara bisa mencetak uangnya sendiri, tapi gak bisa mencetak dolar. Argentina pernah jatuh karena itu.",
+"u8l2-0r": "Ini cerita APP, perusahaan kertas dari Indonesia. Waktu krisis datang, utang dolarnya gak sanggup dibayar.",
+"u8l2-2r": "Perusahaan itu Evergrande, di Tiongkok. Nikel dan batu bara Indonesia pun ikut kurang laku.",
+"u7l1-0r": "Awalnya dari Thailand. Orang yang menaruh uang di Asia jadi takut, lalu menarik uangnya dari Indonesia juga.",
+"u7l1-2r": "Bank Indonesia lalu memberi pinjaman darurat ke bank-bank. Namanya BLBI.",
+"u7l2-0r": "Pinjaman untuk orang yang susah membayar itu namanya subprime. Pinjamannya dibungkus, lalu dijual ke mana-mana.",
+"u7l2-2r": "Yang menjamin tabungannya LPS. Jadi orang gak berebut mengambil uangnya seperti dulu.",
+"u7l3-0r": "Krisis sebelumnya mulai dari utang dan bank. Yang ini mulai dari orang yang harus tinggal di rumah.",
+"u7l3-2r": "Negara lalu menambah belanja untuk menolong orang. Bank Indonesia menurunkan bunganya.",
+"u59l1-0r": "Awalnya, hampir semua anak disekolahkan dulu. Sesudah itu, barang yang dibuat makin sulit.",
+"u59l1-2r": "Korea hampir gak punya hasil tambang, jadi harus menjual keahlian. Indonesia kaya hasil bumi.",
+"u59l2-0r": "Kerja seperti ini namanya informal. Di Indonesia, lebih dari separuh pekerjanya begitu.",
+"u59l2-2r": "Bukan cuma di sini. Lebih dari separuh pekerja di dunia juga informal.",
+"u59l3-0r": "Bayangkan negara yang isinya seratus orang. Yang umurnya enam puluh lima ke atas, namanya lansia.",
+"u59l3-2r": "Di Jepang, hampir tiga dari sepuluh orang sudah lansia. Di Indonesia, anak mudanya masih banyak.",
+"u21l1-0r": "Ini namanya loss aversion, artinya takut rugi. Karena itu orang susah melepas saham yang terus jatuh.",
+"u21l1-2r": "Angka pertama yang menempel di kepala itu namanya anchoring. Anchor itu jangkar kapal.",
+"u21l1-3r": "Terlalu percaya diri itu namanya overconfidence. Akibatnya, orang terlalu sering jual beli.",
+"u21l2-0r": "Dulu orang berebut tulip di Belanda, baru-baru ini saham GameStop. Ceritanya mirip.",
+"u21l2-1r": "Takut ketinggalan itu namanya FOMO. Biasanya paling kuat justru waktu harganya sudah tinggi.",
+"u21l2-3r": "Saham yang harganya dimainkan segelintir orang itu namanya saham gorengan.",
+"u21l3-0r": "Orang yang berani melawan arus itu namanya kontrarian. Tapi hati-hati, kadang orang banyak memang benar.",
+"u21l3-2r": "Tulis tiga hal. Kenapa membeli, paling banyak berapa, dan kapan harus menjual."
 },
 "en": {
 "ok1": "Great!",
@@ -2052,7 +2242,7 @@
 "u23l1-4r": "Presiden Amerika, Ronald Reagan, pernah menurunkan pajak orang kaya. Harapannya, ekonomi tumbuh lebih cepat.",
 "u45l2-0r": "Jalan, polisi, dan aturan main lebih mudah kalau negara yang mengurus. Karena yang memakai semua orang.",
 "u45l2-1r": "Bantuan uang langsung ini namanya BLT. Keluarga miskin dapat seratus ribu rupiah sebulan.",
-"u45l3-0r": "Jalan pintas itu ada akibatnya. Cetak uang terus, harga naik. Harga dipatok, barangnya hilang.",
+"u45l3-0r": "Cetak uang terus bikin harga naik. Harga yang dipatok bikin barangnya hilang.",
 "u45l3-1r": "Ini cerita pajak gaji di Inggris. Yang katanya cuma sementara, kadang jadi selamanya.",
 "u46l3-0r": "Menjual ke luar negeri itu namanya ekspor. Membeli dari luar negeri namanya impor.",
 "u46l3-1r": "Karena itu ada negara yang memasang tarif. Tarif itu pajak untuk barang dari luar negeri.",
@@ -2067,7 +2257,7 @@
 "u47l2-1r": "Ini cerita pabrik mobil Ford. Gajinya dinaikkan kira-kira dua kali lipat, jadi pekerjanya bertahan.",
 "u47l2-3r": "Mesin baru menyebar makin cepat. Akhir ceritanya belum ada yang tahu.",
 "u44l3-0r": "Kalau ekonomi tiba-tiba jatuh, itu namanya krisis. Urutannya hampir selalu sama.",
-"u44l3-1r": "Waktu itu belum ada LPS. Jadi orang takut, lalu ramai-ramai mengambil uangnya. Itu namanya rush.",
+"u44l3-1r": "Orang takut, lalu ramai-ramai mengambil uangnya dari bank. Itu namanya rush.",
 "u40l1-0r": "Inflasi, bunga, kurs. Dulu mungkin terdengar aneh, sekarang kamu sudah tahu artinya.",
 "u40l1-1r": "Ini ketujuh idenya. Harga, uang, bunga dan risiko, utang, negara, dunia, dan produktivitas.",
 "u40l1-3r": "Contohnya, bensin dibuat murah. Awalnya senang, tapi uang untuk sekolah dan jalan jadi berkurang.",
@@ -2134,7 +2324,197 @@
 "u47l1-d": "Kalau satu pekerja di Indonesia membuat sepuluh kue, satu pekerja di Singapura membuat tujuh puluh tujuh. Alat dan keahliannya beda.",
 "u47l2-d": "Mesin mengerjakan banyak hal di sawah. Di Korea Selatan, dari seratus pekerja, tinggal lima orang yang bertani.",
 "u40l1-d": "Hasil kerja tiap orang Indonesia sekarang delapan kali lipat dibanding dulu. Korea Selatan malah naik lebih tinggi lagi.",
-"u47l3-d": "Sesudah krisis itu, Korea Selatan pulih dalam dua tahun. Kalau Indonesia, perlu delapan tahun. Semuanya bangkit lagi."
+"u47l3-d": "Sesudah krisis itu, Korea Selatan pulih dalam dua tahun. Kalau Indonesia, perlu delapan tahun. Semuanya bangkit lagi.",
+"u15l1-0r": "Dalam bahasa Indonesia, demand itu permintaan. Harga turun, yang mau membeli jadi lebih banyak.",
+"u15l1-1r": "Dalam bahasa Indonesia, supply itu penawaran. Harga naik, yang mau membuatnya jadi lebih banyak.",
+"u15l1-3r": "Titik saat pembeli dan penjual sama-sama setuju itu namanya equilibrium. Artinya seimbang.",
+"u15l2-0r": "Ceiling itu artinya langit-langit. Kalau atapnya terlalu rendah, penjual rugi, dan raknya jadi kosong.",
+"u15l2-1r": "Pedagang menyembunyikan barangnya, lalu menjualnya diam-diam. Itu namanya pasar gelap.",
+"u15l2-3r": "Minyak goreng dibuat dari sawit. Waktu harga sawit dunia melonjak, harga minyak gorengnya malah dibatasi.",
+"u55l2-0r": "Harga beli paling rendah ini namanya harga dasar. Yang membeli berasnya Bulog, pengurus beras negara.",
+"u55l2-2r": "Ini terjadi di Eropa. Menteganya menumpuk di gudang, sampai orang menyebutnya gunung mentega.",
+"u55l3-0r": "Yang pesan jauh hari bisa batal kalau mahal. Yang ada rapat besok pagi, mahal pun tetap berangkat.",
+"u55l3-a0r": "Dulu di Prancis, gerbong kelas tiga gak dikasih atap. Padahal, atapnya gak mahal.",
+"u55l3-2r": "Penjual gak bisa melihat isi dompetmu. Jadi dia kasih pilihan, lalu pembeli memilih sendiri.",
+"u3l1-0r": "Seberapa banyak barang yang bisa kamu bawa pulang, itu namanya daya beli. Waktu inflasi, daya belinya turun.",
+"u3l1-3r": "Uangnya bertambah cepat, barangnya gak. Penyebab lainnya, bensin atau listrik jadi mahal.",
+"u10l2-0r": "Contohnya, uangmu tumbuh delapan persen setahun. Tujuh puluh dua dibagi delapan, jadi sekitar sembilan tahun.",
+"u10l2-2r": "Jadi uang yang cuma disimpan di celengan, dua belas tahun lagi cuma bisa membeli separuhnya.",
+"u10l2-4r": "Biayanya cuma dua persen setahun. Tapi setelah tiga puluh tahun, hampir separuh hasilnya hilang.",
+"u26l1-0r": "Di Indonesia, kode itu namanya QRIS. Sekarang bisa dipakai juga di beberapa negara tetangga.",
+"u26l1-1r": "Tabungan di bank digital bisa dijamin LPS. Kalau isi dompet digital, gak dijamin.",
+"u26l1-5r": "Coba sebulan sekali, buka riwayat belanja di aplikasimu. Lihat uangnya pergi ke mana.",
+"u25l2-0r": "Kalau bunganya dihitung dari sisa utang, namanya bunga efektif. Jadi bunganya ikut turun.",
+"u25l2-2r": "Pinjol itu singkatan dari pinjaman online. Yang legal diawasi OJK, yang ilegal gak ada yang mengawasi.",
+"u25l2-5r": "Kalau sudah terlanjur, berhenti meminjam dulu. Tulis semua utangmu, lalu hubungi yang meminjamkan.",
+"u25l3-0r": "Jadi semua cicilan digabung, jangan lebih dari sekitar sepertiga gaji.",
+"u25l3-2r": "Yang bunganya paling tinggi dulu, namanya avalanche. Yang utangnya paling kecil dulu, namanya snowball.",
+"u25l3-4r": "Ini krisis dua ribu delapan di Amerika. Awalnya cuma utang rumah keluarga biasa.",
+"u53l4-a0r": "Pinjaman bank untuk membeli rumah itu namanya KPR. Kepanjangannya, Kredit Pemilikan Rumah.",
+"u53l4-0r": "Uang yang kamu pinjam namanya pokok. Lamanya mencicil, namanya tenor.",
+"u53l4-2r": "Bunga yang tetap itu namanya fixed. Yang bisa naik turun, namanya floating.",
+"u53l2-0r": "Di Indonesia, namanya BPJS Kesehatan. Hampir semua orang sudah terdaftar.",
+"u53l2-1r": "Di Indonesia lewat iuran, di Inggris lewat pajak. Di Amerika banyak yang lewat asuransi dari kantornya.",
+"u53l3-0r": "Tabungannya sama, lima ratus ribu sebulan. Yang beda cuma umur mulainya.",
+"u53l3-a0r": "Uang untuk hidup setelah berhenti bekerja itu namanya pensiun. Negara pertama yang membuatnya, Jerman.",
+"u53l3-2r": "Di Indonesia namanya JHT, Jaminan Hari Tua. Yang kerja tanpa kontrak, harus mendaftar sendiri.",
+"u23l2-0r": "Bagian gaji yang bebas pajak itu namanya PTKP. Kalau punya pasangan dan anak, bagiannya lebih besar.",
+"u23l2-1r": "Pajak yang bertingkat seperti ini namanya tarif progresif.",
+"u23l2-4r": "Laporan pajak setahun sekali itu namanya SPT. Sekarang mengisinya lewat internet.",
+"u23l3-0r": "Pajak kecil di dalam harga barang itu namanya PPN. Beras dan kebutuhan pokok lain gak kena.",
+"u23l3-a0r": "PPN itu singkatan dari pajak pertambahan nilai. Yang dihitung cuma tambahan nilainya.",
+"u23l3-1r": "Pajak yang langsung dipotong dan urusannya selesai itu namanya pajak final.",
+"u23l3-5r": "Caranya ada dua. Untungnya dicatat di negara yang pajaknya rendah, atau dijual terlalu murah ke perusahaan sendiri.",
+"u60l3-0r": "Ini satu pesanan makanan, dilihat dari sisi aplikasinya.",
+"u60l3-2r": "Yang memberi uangnya investor. Ada usaha yang berhasil, ada juga yang uangnya habis di tengah jalan.",
+"u60l3-a0r": "Yang satu tiap barangnya untung sedikit. Yang satu lagi, makin laku malah makin rugi.",
+"u51l1-0r": "Pertama kali saham sebuah perusahaan ditawarkan ke semua orang, itu namanya IPO.",
+"u51l1-2r": "Perusahaan dapat uangnya waktu IPO. Sesudah itu, uangnya pindah dari pembeli ke penjual sahamnya.",
+"u51l2-0r": "Untung yang dibagikan namanya dividen. Untung dari menjual sahamnya lebih mahal, namanya capital gain.",
+"u51l2-2r": "Yang dapat duluan itu saham preferen. Yang ikut memilih, saham biasa.",
+"u13l1-0r": "Tapi kalau perusahaannya bangkrut, pemilik saham dibayar paling akhir.",
+"u13l1-1r": "Saham pertama dijual beli di Amsterdam. Yang di New York baru mulai hampir dua ratus tahun kemudian.",
+"u13l1-3r": "Satu angka untuk banyak saham itu namanya indeks. Di Indonesia, yang paling sering disebut IHSG.",
+"u51l3-0r": "Saham itu punya dua antrean, antrean beli dan antrean jual. Waktu salah satunya mengalah, itulah harganya.",
+"u51l3-1r": "Perusahaannya untung pun, harga sahamnya bisa turun. Soalnya, orang berharap lebih.",
+"u51l4-0r": "Yang besar dan lama namanya blue chip, yang tumbuh cepat namanya growth. Yang sedang murah namanya value.",
+"u51l4-2r": "Yang tetap dibeli kapan pun itu namanya defensif. Yang ditunda dulu waktu uang tipis, namanya siklikal.",
+"u51l5-0r": "Tiap negara punya indeksnya sendiri. Di Indonesia IHSG, di Jepang Nikkei.",
+"u51l5-1r": "Jadi satu perusahaan besar bisa menarik seluruh indeks naik atau turun.",
+"u51l6-0r": "Sekarang namanya Bursa Efek Indonesia. Itu gabungan bursa Jakarta dan Surabaya.",
+"u51l6-1r": "Dua yang paling terkenal ada di New York. NYSE yang tua, dan Nasdaq yang penuh perusahaan teknologi.",
+"u20l1-0r": "Hasil yang diharapkan itu namanya return. Kemungkinan ruginya, namanya risk.",
+"u20l1-2r": "Turunnya dari harga paling tinggi sampai paling rendah itu namanya drawdown.",
+"u20l1-3r": "Jadi tanya dulu, kapan uangnya dipakai? Makin lama bisa menunggu, makin tenang menghadapi naik turunnya.",
+"u20l2-0r": "Membagi uang ke beberapa tempat itu namanya diversification. Artinya, dibuat beragam.",
+"u20l2-1r": "Semua tempat kamu menaruh uang itu namanya portofolio. Isinya harus beda-beda, supaya gak jatuh bersamaan.",
+"u20l2-3r": "Menentukan berapa bagian untuk tiap aset itu namanya asset allocation.",
+"u5l2-0r": "Harga yang naik cuma karena ikut-ikutan itu namanya bubble, artinya gelembung. Contohnya, demam tulip di Belanda.",
+"u5l2-3r": "Harga yang jatuh tiba-tiba itu namanya crash. Naiknya bertahun-tahun, jatuhnya bisa dalam sehari.",
+"u5l3-0r": "Jarak antara nilai dan harganya itu namanya margin keamanan. Seperti bantal, kalau hitunganmu salah.",
+"u5l3-2r": "Masih ingat bunga berbunga? Bahasa Inggrisnya, compound interest.",
+"u5l3-4r": "Membeli sedikit dari semua saham sekaligus itu namanya index fund. Biayanya murah sekali.",
+"u6l2-0r": "Uang keluar lebih banyak dari uang masuk, itu namanya defisit. Kurangnya ditutup dengan menjual obligasi.",
+"u6l2-2r": "Gak sanggup membayar utang itu namanya gagal bayar. Di Indonesia, Pertamina pernah mengalaminya.",
+"u50l1-0r": "Karena dijual ke warga biasa, namanya obligasi ritel. Ritel itu artinya eceran.",
+"u50l1-a0r": "Yang pertama dijual namanya ORI, Obligasi Negara Ritel. Sekarang bisa dibeli dari HP.",
+"u50l1-2r": "Yang memakai aturan Islam, tanpa bunga, namanya sukuk. Yang lain, obligasi biasa.",
+"u50l2-0r": "Jadi di balik sukuk harus ada barang nyata, misalnya gedung. Bayarannya uang sewa atau bagi hasil.",
+"u50l2-a0r": "Tambahan atas pinjaman itu dalam Islam disebut riba. Sukuk dibuat tanpa itu.",
+"u50l2-2r": "Jadi uang yang diterima pemegang sukuk itu uang sewa. Di akhir, negara membeli kembali haknya.",
+"u50l3-0r": "Nilai huruf untuk peminjam itu namanya peringkat kredit. Yang berisiko dijuluki junk bond.",
+"u50l3-a0r": "Yang membuatnya John Moody, di Amerika. Perusahaannya, Moody's, masih memberi nilai sampai sekarang.",
+"u50l3-2r": "Jadi nilai itu cuma pendapat, bukan jaminan.",
+"u3l3-0r": "Di Indonesia namanya Bank Indonesia. Presiden pun gak boleh memerintahnya.",
+"u3l3-2r": "Ongkos meminjam uang itu namanya suku bunga. Kalau harga naik terlalu cepat, bunganya dinaikkan.",
+"u43l3-0r": "Remnya manjur, tapi ada akibatnya. Usaha yang hidup dari pinjaman ikut susah.",
+"u43l3-1r": "Ekonomi yang mengecil itu namanya resesi. Ketua bank sentral Amerika waktu itu Paul Volcker.",
+"u43l3-3r": "Bank sentral Amerika itu namanya The Fed. Waktu bunganya naik, uang pindah ke sana, dan rupiah melemah.",
+"u13l2-0r": "Pemegang obligasi dibayar duluan. Pemilik saham dibayar belakangan, hasilnya tergantung untung.",
+"u13l2-1r": "Di Venesia, warga kaya diwajibkan meminjamkan uangnya. Kota itu lalu membayar bunganya.",
+"u13l2-3r": "Bunga setahun dibanding harga belinya itu namanya yield. Harga obligasi turun, yield-nya naik.",
+"u13l2-5r": "Obligasi dari peminjam yang berisiko itu julukannya junk bond, atau obligasi sampah.",
+"u8l3-0r": "Ini seperti jungkat-jungkit. Kalau bunga naik, harga obligasi lama turun.",
+"u8l3-2r": "Ini terjadi di Silicon Valley Bank, di Amerika. Dalam sehari, uang yang ditarik empat puluh dua miliar dolar.",
+"u8l3-4r": "Lembaga yang meminjami negara waktu krisis itu namanya IMF. Indonesia melunasinya empat tahun lebih cepat.",
+"u50l4-0r": "Ada tiga hal yang dihitung. Kenaikan harga, kurs, dan kepercayaan.",
+"u50l4-2r": "Bunga obligasi Indonesia jauh lebih tinggi. Soalnya harga naik lebih cepat, dan rupiah bisa melemah.",
+"u13l3-0r": "Tempat meminjam uang untuk waktu singkat itu namanya money market, atau pasar uang.",
+"u13l3-2r": "Uang patungan untuk pinjaman singkat itu namanya reksa dana pasar uang.",
+"u13l3-3r": "Waktu bank Lehman bangkrut, harganya turun dari satu dolar jadi sembilan puluh tujuh sen. Orang panik.",
+"u52l2-0r": "Reksa dana itu seperti keranjang. Yang paling tenang isinya pasar uang, yang paling bergejolak isinya saham.",
+"u52l2-3r": "Jangan mulai dari mana yang paling untung. Mulai dari kapan uangnya dipakai.",
+"u52l3-0r": "Bedanya sama reksa dana biasa, ETF dijual beli di bursa. Harganya bergerak sepanjang hari.",
+"u52l3-a0r": "ETF terkenal pertama di Amerika namanya SPY. Satu lembarnya berisi sekitar lima ratus perusahaan.",
+"u52l3-2r": "Ini simpanan sepuluh juta selama tiga puluh tahun. Yang beda cuma biayanya.",
+"u20l3-0r": "Membeli semua saham di sebuah indeks itu namanya index fund. Kebanyakan ahli malah kalah dari ini.",
+"u20l3-1r": "Membeli dengan jumlah uang yang sama terus itu namanya DCA. Kamu gak perlu menebak harga.",
+"u20l3-3r": "Mengembalikan bagian-bagiannya ke rencana awal itu namanya rebalancing.",
+"u2l2-0r": "Orang ramai-ramai mengambil uangnya dari bank itu namanya rush. Bank yang sehat pun bisa jatuh.",
+"u2l2-3r": "Bank Summa meminjamkan terlalu banyak ke perusahaan kelompoknya sendiri. Pinjamannya gak kembali.",
+"u54l1-0r": "Bank sentral menjaga nilai uang, bank umum menyimpan tabungan kamu. Kalau koperasi, itu bukan bank.",
+"u54l1-a0r": "Orang yang meminjamkan uang dengan bunga sangat tinggi itu namanya rentenir. Banknya kelak jadi BRI.",
+"u54l1-2r": "Tabungan di bank dijamin LPS sampai dua miliar rupiah. Kalau di koperasi, belum dijamin.",
+"u54l2-0r": "Cara ini namanya murabahah. Untungnya dikasih tahu dari awal, dan totalnya gak berubah.",
+"u54l2-a0r": "Bank yang gak memakai bunga itu namanya bank syariah. Yang pertama di Indonesia, Bank Muamalat.",
+"u54l2-2r": "Cara membagi untungnya itu namanya nisbah. Misalnya, empat puluh banding enam puluh.",
+"u54l3-0r": "Satu kode untuk semua aplikasi itu namanya QRIS. Tukang bakso pun punya.",
+"u54l3-2r": "Di India namanya UPI. Di Brasil namanya Pix, dan sekarang lebih sering dipakai daripada kartu.",
+"u4l1-0r": "Uang yang dipakai sebuah negara itu namanya mata uang. Kursnya naik turun, seperti harga cabai.",
+"u4l1-a0r": "Uang pertama Indonesia namanya ORI, Oeang Republik Indonesia.",
+"u4l1-2r": "Yang membeli barang dari luar negeri jadi susah. Yang menjual ke luar negeri, namanya eksportir, malah senang.",
+"u4l2-0r": "Kurs yang dijaga di satu angka itu namanya dipatok. Yang dibiarkan naik turun, namanya mengambang.",
+"u4l2-3r": "Nilai uang yang sengaja diturunkan pemerintah itu namanya devaluasi.",
+"u4l3-0r": "Utang yang tadinya dua koma empat miliar jadi lebih dari enam belas miliar rupiah. Padahal dolarnya tetap.",
+"u4l3-3r": "Jadi hati-hati berutang dalam uang yang gak kamu hasilkan.",
+"u56l1-0r": "Celengan dolar milik negara itu namanya cadangan devisa.",
+"u56l1-a0r": "Waktu krisis, isinya cuma sekitar tujuh belas miliar dolar. Akhir dua ribu sebelas, sudah lebih dari seratus miliar.",
+"u56l1-2r": "Patokan lamanya, paling sedikit cukup untuk tiga bulan belanja dari luar negeri.",
+"u56l3-0r": "Membandingkan uang memakai burger itu namanya Big Mac Index. Awalnya ide lucu dari sebuah majalah.",
+"u56l3-2r": "Harga burger bukan cuma dagingnya. Ada upah pelayan dan sewa tokonya juga.",
+"u18l1-0r": "Indonesia menjual batu bara dan minyak sawit. Yang dibeli dari luar, misalnya mesin dan gandum.",
+"u18l1-1r": "Nah, ini namanya keunggulan komparatif. Kerjakan yang paling cocok, sisanya bertukar.",
+"u18l1-4r": "Kalau dijumlahkan, negaranya untung. Tapi pabrik yang kalah murah bisa tutup.",
+"u18l2-0r": "Selisih barang yang dijual dan dibeli negara itu namanya neraca dagang. Kalau lebih banyak membeli, namanya defisit.",
+"u18l2-1r": "Yang membayar tarifnya importir. Lalu dia menaikkan harga di toko, dan pembeli yang akhirnya membayar.",
+"u18l2-3r": "Saling membalas tarif seperti ini namanya perang dagang. Indonesia pernah ikut kena.",
+"u18l3-0r": "Perjalanan barang dari bahan sampai ke tanganmu itu namanya rantai pasok.",
+"u18l3-1r": "Negara itu Tiongkok. Sejak ikut WTO, banyak pabrik pindah ke sana.",
+"u18l3-3r": "Mengolah bahan mentah dulu sebelum dijual itu namanya hilirisasi. Pabrik peleburnya namanya smelter.",
+"u9l1-0r": "Minyak sawit mentah itu namanya CPO. Bisa jadi minyak goreng, sabun, sampai bahan bakar.",
+"u9l1-2r": "Ini terjadi waktu perang di Ukraina. Ekspornya sampai dilarang hampir sebulan.",
+"u9l1-4r": "Bahan bakar dari sawit itu namanya biodiesel. Tujuannya supaya gak terlalu banyak membeli solar dari luar negeri.",
+"u9l2-0r": "Pabrik di Tiongkok dan India butuh batu bara banyak sekali. Indonesia salah satu penjual terbesarnya.",
+"u9l2-2r": "Adaro menjual sahamnya waktu harga batu bara sedang tinggi. Dua bulan kemudian, krisis datang.",
+"u9l2-3r": "PLN membeli batu bara dengan harga yang dibatasi. Di luar negeri, harganya bisa lebih mahal.",
+"u9l3-0r": "Mengolah dulu, baru menjual, itu namanya hilirisasi.",
+"u9l3-2r": "Pabriknya namanya smelter. Setelah pabriknya berdiri, hasil jualannya naik sekitar sepuluh kali lipat.",
+"u9l3-4r": "Di Bangka Belitung, kerugiannya sebagian besar dari alam yang rusak. Uang yang banyak juga mengundang korupsi.",
+"u6l3-0r": "Waktu itu negara-negara Arab berhenti menjual minyak ke Amerika. Larangan berdagang itu namanya embargo.",
+"u6l3-2r": "Sesudah harga minyak jatuh, Indonesia mulai menjual barang lain juga, seperti baju dan sepatu.",
+"u6l1-0r": "Uang masuknya paling banyak dari pajak. Kalau yang keluar lebih banyak, namanya defisit.",
+"u6l1-3r": "Murah untukmu, tapi mahal untuk negara. Dalam setahun, bisa lebih dari lima ratus triliun rupiah.",
+"u57l1-0r": "Nilai semua yang dibuat sebuah negara dalam setahun itu namanya PDB. Anggap saja penghasilannya.",
+"u57l1-a0r": "Batasnya enam puluh persen. Eropa yang pertama memakainya, waktu mau punya uang bersama, yaitu euro.",
+"u57l1-2r": "Jadi jangan cuma lihat besarnya utang. Lihat juga berutang ke siapa, dalam uang apa, dan berapa bunganya.",
+"u57l3-0r": "Di Indonesia, pemeriksa uang negara namanya BPK. DPR menyetujui rencananya, BPK mengecek hasilnya.",
+"u57l3-a0r": "BPK mulai bekerja di Magelang tahun sembilan belas empat tujuh. Pegawainya baru sembilan orang.",
+"u57l3-2r": "Jadi ada tiga penjaganya. Pemeriksa, catatan yang terbuka, dan warga yang mau bertanya.",
+"u52l4-0r": "Celengan investasi milik negara itu namanya sovereign wealth fund. Punya Indonesia namanya Danantara.",
+"u52l4-2r": "Yang boleh dipakai cuma sekitar tiga persen setahun. Sisanya untuk nanti, kalau minyaknya habis.",
+"u17l1-0r": "PDB menghitung barang, seperti beras dan motor. Jasa juga dihitung, seperti ojek dan dokter.",
+"u17l1-1r": "Di Indonesia, belanja keluarga itu lebih dari separuhnya. Rumah bekas gak dihitung, karena bukan barang baru.",
+"u17l1-3r": "PDB yang dibagi jumlah penduduk itu namanya PDB per kapita, artinya per kepala.",
+"u17l2-0r": "Yang ikut naik waktu harga naik, namanya PDB nominal. Yang sudah dikurangi kenaikan harga, namanya PDB riil.",
+"u17l2-1r": "Masa ramai itu namanya ekspansi, masa sepi namanya kontraksi. Sesudah itu ada pemulihan.",
+"u17l2-2r": "Ekonomi yang mengecil dua kuartal berturut-turut itu namanya resesi. Satu kuartal itu tiga bulan.",
+"u17l3-0r": "Yang mencari kerja tapi belum dapat, itu namanya pengangguran. Kalau gak sedang mencari, gak dihitung.",
+"u17l3-2r": "Kerja tanpa kontrak dan gaji tetap itu namanya sektor informal. Lebih dari separuh pekerja Indonesia di sana.",
+"u17l3-3r": "Hutan yang ditebang malah menambah PDB. Jadi angka ini gak cukup untuk tahu apakah rakyatnya sejahtera.",
+"u8l1-0r": "Negara yang berhenti membayar utangnya, itu namanya gagal bayar, atau default.",
+"u8l1-2r": "Negara bisa mencetak uangnya sendiri, tapi gak bisa mencetak dolar. Argentina pernah jatuh karena itu.",
+"u8l2-0r": "Ini cerita APP, perusahaan kertas dari Indonesia. Waktu krisis datang, utang dolarnya gak sanggup dibayar.",
+"u8l2-2r": "Perusahaan itu Evergrande, di Tiongkok. Nikel dan batu bara Indonesia pun ikut kurang laku.",
+"u7l1-0r": "Awalnya dari Thailand. Orang yang menaruh uang di Asia jadi takut, lalu menarik uangnya dari Indonesia juga.",
+"u7l1-2r": "Bank Indonesia lalu memberi pinjaman darurat ke bank-bank. Namanya BLBI.",
+"u7l2-0r": "Pinjaman untuk orang yang susah membayar itu namanya subprime. Pinjamannya dibungkus, lalu dijual ke mana-mana.",
+"u7l2-2r": "Yang menjamin tabungannya LPS. Jadi orang gak berebut mengambil uangnya seperti dulu.",
+"u7l3-0r": "Krisis sebelumnya mulai dari utang dan bank. Yang ini mulai dari orang yang harus tinggal di rumah.",
+"u7l3-2r": "Negara lalu menambah belanja untuk menolong orang. Bank Indonesia menurunkan bunganya.",
+"u59l1-0r": "Awalnya, hampir semua anak disekolahkan dulu. Sesudah itu, barang yang dibuat makin sulit.",
+"u59l1-2r": "Korea hampir gak punya hasil tambang, jadi harus menjual keahlian. Indonesia kaya hasil bumi.",
+"u59l2-0r": "Kerja seperti ini namanya informal. Di Indonesia, lebih dari separuh pekerjanya begitu.",
+"u59l2-2r": "Bukan cuma di sini. Lebih dari separuh pekerja di dunia juga informal.",
+"u59l3-0r": "Bayangkan negara yang isinya seratus orang. Yang umurnya enam puluh lima ke atas, namanya lansia.",
+"u59l3-2r": "Di Jepang, hampir tiga dari sepuluh orang sudah lansia. Di Indonesia, anak mudanya masih banyak.",
+"u21l1-0r": "Ini namanya loss aversion, artinya takut rugi. Karena itu orang susah melepas saham yang terus jatuh.",
+"u21l1-2r": "Angka pertama yang menempel di kepala itu namanya anchoring. Anchor itu jangkar kapal.",
+"u21l1-3r": "Terlalu percaya diri itu namanya overconfidence. Akibatnya, orang terlalu sering jual beli.",
+"u21l2-0r": "Dulu orang berebut tulip di Belanda, baru-baru ini saham GameStop. Ceritanya mirip.",
+"u21l2-1r": "Takut ketinggalan itu namanya FOMO. Biasanya paling kuat justru waktu harganya sudah tinggi.",
+"u21l2-3r": "Saham yang harganya dimainkan segelintir orang itu namanya saham gorengan.",
+"u21l3-0r": "Orang yang berani melawan arus itu namanya kontrarian. Tapi hati-hati, kadang orang banyak memang benar.",
+"u21l3-2r": "Tulis tiga hal. Kenapa membeli, paling banyak berapa, dan kapan harus menjual."
 },
 "en": {
 "ok1": "Great!",
@@ -6614,10 +6994,10 @@
 "bantuan uang langsung ini namanya b elte keluarga miskin dapat seratus ribu rupia sebulan."
 ],
 "u45l3-0r": [
-4.77,
+4.81,
 1.0,
 1.0,
-"jalan pintas itu ada akibatnya cetak uang terus harga naik harga dipatok barangnya hilang."
+"ceta kuang terus bikin harga naik harga yang dipatok bikin barangnya hilang."
 ],
 "u45l3-1r": [
 4.24,
@@ -6704,10 +7084,10 @@
 "kalau ekonomi tiba-tiba jatuh itu namanya krisis urutannya hampir selalu sama."
 ],
 "u44l3-1r": [
-5.14,
-0.981,
-0.93,
-"waktu itu belum ada lps jadi orang takut lalu ramai-ramai mengambil uangnya itu namanya rush."
+3.68,
+0.968,
+0.98,
+"orang takut lalu ramai-ramai mengambil uangnya dari bang itu namanya rash."
 ],
 "u40l1-0r": [
 4.53,
@@ -7110,6 +7490,1146 @@
 0.99,
 0.95,
 "sesudah krisis itu korea selatan pulih dalam dua tahun kalau indonesia perlu dalapan tahun semuanya bangkit lagi."
+],
+"u15l1-0r": [
+5.25,
+0.994,
+0.96,
+"dalam bahasa indonesia deman itu permintaan harga turun yang mau membeli jadi lebih banyak."
+],
+"u15l1-1r": [
+3.86,
+0.969,
+0.94,
+"dalam bahasa indonesia supelai itu penawaran harga naik yang mau membuatnya jadi lebih banyak."
+],
+"u15l1-3r": [
+5.15,
+0.954,
+0.93,
+"titik saat pembeli dan penjual sama-sama setuju itu namanya iquil berem artinya seimbang."
+],
+"u15l2-0r": [
+4.43,
+0.982,
+0.93,
+"siling itu artinya langit langit kalau atapnya terlalu rendah penjual rugi dan raknya jadi kosong."
+],
+"u15l2-1r": [
+3.43,
+1.0,
+0.95,
+"pedagang menyembunyikan barangnya lalu menjualnya diam-diam itu namanya pasar gelap."
+],
+"u15l2-3r": [
+3.96,
+0.994,
+0.99,
+"minyak goreng dibuat dari sawit waktu harga sawit dunia melonjak harga minyak gorengnya mala dibatasi."
+],
+"u55l2-0r": [
+4.67,
+0.97,
+0.95,
+"harga beli paling renda ini namanya harga dasar yang membeli berasnya buluk pengurus beras negara."
+],
+"u55l2-2r": [
+5.09,
+0.987,
+0.98,
+"ini terjadi di eropa menteganya menumpuk di gudang sampai orang menyabutnya gunung mentega."
+],
+"u55l3-0r": [
+4.65,
+0.994,
+0.94,
+"yang pesan jau hari bisa batal kalau mahal yang ada rapat besok pagi mahal pun tetap berangkat."
+],
+"u55l3-a0r": [
+4.93,
+0.985,
+0.98,
+"dulu diperancis gerbong kelas tigak enggak dikasih atap padahal atapnya nggak mahal."
+],
+"u55l3-2r": [
+1.72,
+0.987,
+0.95,
+"penjual enggak bisa melihat isi dompetmu jadi dia kasi pilihan lalu pembeli memili sendiri."
+],
+"u3l1-0r": [
+5.29,
+1.0,
+1.0,
+"seberapa banyak barang yang bisa kamu bawa pulang itu namanya daya beli waktu inflasi daya belinya turun."
+],
+"u3l1-3r": [
+5.0,
+0.96,
+0.98,
+"wangnya bertambah cepat barang nyanggak panyabab lainnya bensin atau listrik jadi mahal."
+],
+"u10l2-0r": [
+3.66,
+0.994,
+0.99,
+"contohnya wangmu tumbuh delapan persense tahun tuju puluh dua dibagi delapan jadi sekitar sembilan tahun."
+],
+"u10l2-2r": [
+4.51,
+0.98,
+0.98,
+"jadi uang yang cumat disimpan dicelengan dua belas taun lagi cumat bisa membeli separuhnya."
+],
+"u10l2-4r": [
+4.43,
+0.988,
+0.98,
+"biayanya cuman dua persen setahun tapi setelah tiga puluh tahun hampir separu hasilnya hilang."
+],
+"u26l1-0r": [
+5.15,
+0.967,
+0.98,
+"ya indonesia kode itu namanya kris sekarang bisa dipakai juga di beberapa negara tetanggah."
+],
+"u26l1-1r": [
+4.16,
+0.956,
+0.93,
+"tak bungan dibang digital bisa dijamin lps kalau isi dompet digital nggak dijamin."
+],
+"u26l1-5r": [
+4.13,
+1.0,
+0.98,
+"coba sebulan sekali buka riwayat belanja di aplikasimu lihat uangnya pergi kemana."
+],
+"u25l2-0r": [
+4.56,
+0.993,
+0.98,
+"kalau bunganya dihitung dari sisa utang namanya bunga efektif jadi bunganya iku turun."
+],
+"u25l2-2r": [
+4.82,
+0.971,
+0.96,
+"penjol itu singkatan dari pinjaman online yang ligal diawasi ojekah yang ilegal gak ada yang mengawasi."
+],
+"u25l2-5r": [
+4.18,
+0.982,
+0.96,
+"kalau sudah terlanjur berenti maminjam dulu tulis semua utangmu lalu hubungi yang meminjamkan."
+],
+"u25l3-0r": [
+5.23,
+1.0,
+1.0,
+"jadi semua cicilan digabung jangan lebih dari sekitar seperti gagaji."
+],
+"u25l3-2r": [
+5.01,
+0.965,
+0.92,
+"yang bungganya paling tinggi dulu namanya avelench yang utangnya paling kecil dulu namanya snowball."
+],
+"u25l3-4r": [
+3.84,
+0.992,
+0.99,
+"ini krisis dua ribu delapan di amerika awalnya cuman utang rumah keluarga biasa."
+],
+"u53l4-a0r": [
+3.64,
+0.968,
+0.94,
+"penjaman bank untuk membeli rumah itu namanya k pr kepanjangannya kredit pemilikan rumah."
+],
+"u53l4-0r": [
+5.39,
+1.0,
+1.0,
+"wang yang kamu pinjam namanya pokok lamanya mencicil namanya tenor."
+],
+"u53l4-2r": [
+4.77,
+0.951,
+0.9,
+"bungga yang tetap itu namanya fiks yang bisa naik turun namanya floating."
+],
+"u53l2-0r": [
+5.06,
+0.961,
+0.89,
+"dai indonesia namanya bpjs kesehatan hampir semua orang sudah terdaftar."
+],
+"u53l2-1r": [
+5.16,
+0.977,
+0.95,
+"ji indodonesia lewat iuran di inggris lewat pajak di amerika banyak yang lewat asuransi dari kantornya."
+],
+"u53l3-0r": [
+5.06,
+0.992,
+0.98,
+"tabungannya sama lima ratus ribu sebulan yang beda cuman umur mulainya."
+],
+"u53l3-a0r": [
+5.23,
+1.0,
+1.0,
+"wang untuk hidup setelah berhenti bekerja itu namanya pensiun negara pertama yang membuatnya jerman."
+],
+"u53l3-2r": [
+4.21,
+0.981,
+0.99,
+"di indonesia namanya jehata jaminan hari tuah yang kerja tanpa kontrak harus mendaftar sendiri."
+],
+"u23l2-0r": [
+4.81,
+0.994,
+1.0,
+"bagian gaji yang bebas pajak itu namanya pte kape kalau punya pasangan dan anak bagiannya lebih besar."
+],
+"u23l2-1r": [
+3.62,
+0.99,
+0.99,
+"paajak yang bertingkat seperti ini namanya tarif progresif."
+],
+"u23l2-4r": [
+5.33,
+0.986,
+0.99,
+"laporan pajak setahun sekali itu namanya spte sekarang mengisinya lewat internet."
+],
+"u23l3-0r": [
+4.14,
+0.974,
+0.96,
+"pajak kecil di dalam harga barang itu namanya epn beras dan kebutuhan pokok lain nggak kenak."
+],
+"u23l3-a0r": [
+4.66,
+0.966,
+0.94,
+"bp n itu singkatan dari pajak pertambahan nilai yang dihitung cuma tambahan nilainya."
+],
+"u23l3-1r": [
+5.22,
+1.0,
+1.0,
+"pajak yang langsung dipotong dan urusannya selesai itu namanya pajak final."
+],
+"u23l3-5r": [
+4.62,
+0.984,
+1,
+"caranya ada duah untukgnya dicatat di negara yang pajaknya rendah atau dijual terlalu murah keperusahaan sendiri."
+],
+"u60l3-0r": [
+5.25,
+1.0,
+1.0,
+"ini satu pesanan makanan dilihat dari sisi aplikasinya."
+],
+"u60l3-2r": [
+5.38,
+1.0,
+1.0,
+"yang memberi uangnya investor ada usaha yang berhasil ada juga yang uangnya habis di tengah jalan."
+],
+"u60l3-a0r": [
+4.89,
+0.993,
+0.99,
+"yang satu tiap barangnya untung sedikit yang satu lagi makin laku mala makin rugi."
+],
+"u51l1-0r": [
+4.28,
+0.971,
+0.98,
+"pertama kali saham sabuah perusahaan ditawarkan ke semua orang itu namanya ipo."
+],
+"u51l1-2r": [
+3.54,
+0.994,
+0.98,
+"perusahaan dapat uangnya waktu aipo sesudah itu uangnya pindah dari pembeli ke penjual sahamnya."
+],
+"u51l2-0r": [
+5.19,
+0.982,
+0.97,
+"untung yang dibagikan namanya dividen untung dari menjual sahamnya lebih mahal namanya kapital gan."
+],
+"u51l2-2r": [
+5.43,
+1.0,
+0.98,
+"yang dapat duluan itu saham preferen yang ikut memilih saham biasa."
+],
+"u13l1-0r": [
+4.46,
+0.992,
+0.99,
+"tapi kalau perusahannya bangkrut pemilik saham di bayar paling akhir."
+],
+"u13l1-1r": [
+5.45,
+1.0,
+1.0,
+"saham pertama di jual beli di amsterdam yang di new york baru mulai hampir dua ratus tahun kemudian."
+],
+"u13l1-3r": [
+1.66,
+0.988,
+0.96,
+"satu angka untuk banyak saham itu namanya indeks di indonesia yang paling sering disebut ihsge."
+],
+"u51l3-0r": [
+4.43,
+1.0,
+1.0,
+"saham itu punya dua antrean antrean beli dan antrean jual waktu salah satunya mengalah itulah harganya."
+],
+"u51l3-1r": [
+5.02,
+0.993,
+0.99,
+"perusahannya untung pun harga sahamnya bisa turun soalnya orang berharap lebih."
+],
+"u51l4-0r": [
+4.56,
+0.994,
+0.98,
+"yang besar dan lama namanya bluecip yang tumbuh cepat namanya growth yang sedang murah namanya value."
+],
+"u51l4-2r": [
+5.44,
+0.994,
+0.98,
+"yang tetap dibelikapan pun itu namanya defensif yang ditundah dulu waktu uang tipis namanya sik likal."
+],
+"u51l5-0r": [
+4.62,
+0.959,
+0.89,
+"tiap negara punya indeksnya sendiri di indonesia ihsg di jepang nike."
+],
+"u51l5-1r": [
+3.28,
+0.983,
+0.99,
+"jadi satu perusahan besar bisa menarik seluru indeks naik atau turun."
+],
+"u51l6-0r": [
+5.38,
+1.0,
+1.0,
+"sekarang namanya bursa efek indonesia itu gabungan bursa jakarta dan surabaya."
+],
+"u51l6-1r": [
+4.27,
+0.946,
+0.89,
+"dua yang paling terkenal ada di new york nwisa yang tua dan nasdak yang penuh perusahaan teknologi."
+],
+"u20l1-0r": [
+5.15,
+0.969,
+0.97,
+"hasil yang diharapkan itu namanya ritern kemungkinan ruginya namanya risk."
+],
+"u20l1-2r": [
+5.2,
+0.954,
+0.95,
+"terolnya dari harga paling tinggi sampai paling rendah itu namanya draw down."
+],
+"u20l1-3r": [
+4.33,
+1.0,
+1.0,
+"jadi tanya dulu kapan uangnya dipakai makin lama bisa menunggu makin tenang menghadapi naik turunnya."
+],
+"u20l2-0r": [
+4.86,
+0.986,
+1.0,
+"membagi uang ke beberapa tempat itu namanya diversifikation artinya dibuat beragam."
+],
+"u20l2-1r": [
+5.16,
+0.989,
+0.98,
+"semua tempat kamu menaruh uang itu namanya portovolio isinya harus beda-beda supaya enggak jatuh bersamaan."
+],
+"u20l2-3r": [
+4.8,
+0.992,
+0.97,
+"menentukan berapa bagian untuk tiap aset itu namanya aset allocation."
+],
+"u5l2-0r": [
+4.67,
+0.968,
+0.96,
+"harga yang naik cuma karena ikut ikutan itu namanya babel artinya gelembung contohnya demam tulip di belandah."
+],
+"u5l2-3r": [
+4.58,
+0.95,
+0.93,
+"harga yang jatuh tibak-tiba itu namanya kres naiknya bertahun tahun jatuhnya bisa dalam sahari."
+],
+"u5l3-0r": [
+4.31,
+1.0,
+1.0,
+"jarak antara nilai dan harganya itu namanya margin keamanan seperti bantal kalau hitungan musalah."
+],
+"u5l3-2r": [
+3.95,
+0.937,
+0.92,
+"masih ingat bungah berbungah bahasa inggrisnya kompound interas."
+],
+"u5l3-4r": [
+3.35,
+0.967,
+0.93,
+"membali sedikit dari semua saham sekali gus itu namanya indexs fand biayanya murah sekali."
+],
+"u6l2-0r": [
+4.76,
+0.977,
+0.96,
+"uang keluar lebih banyak dari uang masuk itu namanya devicit kurangnya ditutup dengan menjual obligasi."
+],
+"u6l2-2r": [
+5.35,
+0.988,
+0.98,
+"gat sanggup membayar utang itu namanya gagal bayar di indonesia pertamina pernah mengalaminya."
+],
+"u50l1-0r": [
+5.33,
+1.0,
+1.0,
+"karena dijual kewarga biasa namanya obligasi ritel ritel itu artinya eceran."
+],
+"u50l1-a0r": [
+5.42,
+0.993,
+1.0,
+"yang pertama dijual namanya ori obligasi negara ritel sekarang bisa dibeli dari hpe."
+],
+"u50l1-2r": [
+5.35,
+0.992,
+0.99,
+"yang memakai aturan islam tanpa bungah namanya sukuk yang lain obligasi biasa."
+],
+"u50l2-0r": [
+4.61,
+1.0,
+1.0,
+"jadi dibalik sukuk harus ada barang nyata misalnya gedung bayarannya uang sewa atau bagi hasil."
+],
+"u50l2-a0r": [
+3.66,
+0.992,
+0.99,
+"tambahan atas pinjaman itu dalam islam di sebut ribah sukuk dibuat tanpa itu."
+],
+"u50l2-2r": [
+4.37,
+1.0,
+1.0,
+"jadi uang yang diterima pemegang sukuk itu uang sewa di akhir negara membeli kembali haknya."
+],
+"u50l3-0r": [
+2.98,
+0.954,
+0.91,
+"nelaihuruf untuk peminjam itu namanya peringkat kredit yang berisiko dijuluki jang bon."
+],
+"u50l3-a0r": [
+4.94,
+0.921,
+0.91,
+"yang membuatnya johan muddi di amerika perusahaannya muddis masih memberini lai sampai sekarang."
+],
+"u50l3-2r": [
+4.97,
+0.986,
+0.99,
+"jadi nilai itu cumar pendapat bukan jaminan."
+],
+"u3l3-0r": [
+4.73,
+0.968,
+0.94,
+"di indonesia nama nyebang indonesia presiden pun gak boleh memerintahnya."
+],
+"u3l3-2r": [
+3.13,
+0.988,
+0.96,
+"ongkos ma minjam uang itu namanya suku bunga kalau harga naik terlalu cepat bunganya di naikkan."
+],
+"u43l3-0r": [
+5.45,
+1.0,
+1.0,
+"remnya manjur tapi ada akibatnya usaha yang hidup dari pinjaman ikut susah."
+],
+"u43l3-1r": [
+4.37,
+0.967,
+0.94,
+"ekonomi yang mengecil itu namanya resesi ketua bank central amerika waktu itu paul folker."
+],
+"u43l3-3r": [
+3.96,
+0.958,
+0.9,
+"bank central amerika itu namanya defet waktu bunganya naik wang pindah kesana dan rupiah melemah."
+],
+"u13l2-0r": [
+5.25,
+1.0,
+0.96,
+"pemegang obligasi di bayar duluan pemilik saham di bayar belakangan hasilnya tergantung untung."
+],
+"u13l2-1r": [
+5.45,
+1.0,
+1.0,
+"di venesia warga kaya diwajibkan meminjamkan uangnya kota itu lalu membayar bunganya."
+],
+"u13l2-3r": [
+5.17,
+0.955,
+0.97,
+"bongga setahun di banding harga belinya itu namanya yielt harga obligasi turun yieltnya naik."
+],
+"u13l2-5r": [
+3.45,
+0.965,
+0.96,
+"obligasi dari peminjam yang berisiko itu julukannya jangbon atau obligasi sampah."
+],
+"u8l3-0r": [
+4.47,
+1.0,
+0.97,
+"ini seperti jungkat jungkit kalau bunga naik harga obligasi lama turun."
+],
+"u8l3-2r": [
+2.92,
+0.937,
+0.91,
+"ini terjadi di silikon felli bank di amerika dalam sahari uang yang ditarik empat puluh dua miliar dolar."
+],
+"u8l3-4r": [
+4.37,
+0.989,
+0.98,
+"lembaga yang meminjami negara waktu krisis itu namanya imf indonesia melunasinya empat tahun lebih cepat."
+],
+"u50l4-0r": [
+4.9,
+0.981,
+0.97,
+"ada tiga hal yang dihitung naikan harga kurs dan kepercayaan."
+],
+"u50l4-2r": [
+5.37,
+0.982,
+0.96,
+"bangga obligasi indonesia jauh lebih tinggi soalnya harga naik lebih cepat dan rupiah bisa melemah."
+],
+"u13l3-0r": [
+4.49,
+0.92,
+0.92,
+"tampat maminjam uang untuk waktu singkat itu namanya mani markat atau pasar uang."
+],
+"u13l3-2r": [
+5.02,
+0.983,
+1.0,
+"uang petungan untuk pinjaman singkat itu namanya reksadana pasar uang."
+],
+"u13l3-3r": [
+4.16,
+0.982,
+0.98,
+"waktu bangleman bangkrut harganya turun dari satu dolar jadi sembilan puluh tujuh sen orang panik."
+],
+"u52l2-0r": [
+3.89,
+1.0,
+1.0,
+"reksa dana itu seperti keranjang yang paling tenang isinya pasar uang yang paling bergejolak isinya saham."
+],
+"u52l2-3r": [
+4.37,
+1.0,
+1.0,
+"jangan mulai dari mana yang paling untung mulai dari kapan uangnya dipakai."
+],
+"u52l3-0r": [
+5.27,
+0.987,
+0.99,
+"bedanya sama reksadana biasa itif di jual beli di bursah harganya bergerak sepanjang hari."
+],
+"u52l3-a0r": [
+5.09,
+0.988,
+0.97,
+"itf terkenal pertama di amerika namanya spai satu lembarnya berisi sekitar lima ratus perusahaan."
+],
+"u52l3-2r": [
+4.36,
+0.992,
+0.98,
+"ini simpanan sepuluh juta selama tiga puluh tahun yang beda cuman biayanya."
+],
+"u20l3-0r": [
+4.38,
+0.951,
+0.92,
+"mambali semua saham di sebuah indeks itu namanya indeks fun kebanyakan ahli malah kalah dari ini."
+],
+"u20l3-1r": [
+4.29,
+0.933,
+0.93,
+"mambali dengan jumlah uang yang sama terus itu namanya di ca kamu enggak perlu menebak harga."
+],
+"u20l3-3r": [
+3.29,
+0.944,
+0.94,
+"menggembalikan bagian bagiannya kerencana awal itu namanya rebelensing."
+],
+"u2l2-0r": [
+3.75,
+0.974,
+0.98,
+"orang ramai-ramai mengambil uangnya dari benk itu namanya rash bank yang sehat pun bisa jatuh."
+],
+"u2l2-3r": [
+5.18,
+0.988,
+0.98,
+"bank suma meminjamkan terlalu banyak keperusahan kelompoknya sendiri pinjamannya enggak kembali."
+],
+"u54l1-0r": [
+3.88,
+0.988,
+0.98,
+"bank central menjaga nilai uang bank umum menyimpan tabungan kamu kalau koperasi itu bukan bank."
+],
+"u54l1-a0r": [
+4.82,
+0.976,
+0.9,
+"orang yang meminjamkan uang dengan bunga sangat tinggi itu namanya rentenir bangnya kelak jadi bri."
+],
+"u54l1-2r": [
+4.64,
+0.987,
+0.97,
+"tabungan dibank dijamin elple les sampai dua miliar rupiah kalau dikoperasi belum dijamin."
+],
+"u54l2-0r": [
+5.26,
+0.966,
+0.93,
+"cara ini namanya mura bahah untuknya dikasih tahu dari awal dan totalnya eggak berubah."
+],
+"u54l2-a0r": [
+4.67,
+0.943,
+0.97,
+"baeng yang ggak memakei bunga itu namanya bang syariah yang pertama di indonesia bangmu amalat."
+],
+"u54l2-2r": [
+5.3,
+1.0,
+1.0,
+"cara membagi untungnya itu namanya nisbah misalnya empat puluh banding enam puluh."
+],
+"u54l3-0r": [
+5.09,
+1.0,
+1.0,
+"satu kode untuk semua aplikasi itu namanya kris tukang bakso pun punya."
+],
+"u54l3-2r": [
+3.49,
+0.968,
+0.97,
+"di india namanya upi di brasil namanya pik dan sekarang lebih sering dipakai daripada kartu."
+],
+"u4l1-0r": [
+4.5,
+1.0,
+1.0,
+"uang yang dipakai sebuah negara itu namanya mata uang kursnya naik turun seperti harga cabai."
+],
+"u4l1-a0r": [
+4.93,
+0.981,
+0.97,
+"uang pertama indonesia namanya ori oyang republik indonesia."
+],
+"u4l1-2r": [
+5.38,
+0.994,
+1.0,
+"yang membeli barang dari luar negeri jadi susah yang menjual ke luar negeri namanya eksportir mala senang."
+],
+"u4l2-0r": [
+4.57,
+0.982,
+0.96,
+"kerus yang dijaga di satu angka itu namanya dipatok yang dibiarkan naik turun namanya mengambang."
+],
+"u4l2-3r": [
+4.93,
+1.0,
+0.99,
+"nilai uang yang sengaja diturunkan pemerintah itu namanya devaluasi."
+],
+"u4l3-0r": [
+4.48,
+0.994,
+1.0,
+"hutang yang tadinya dua koma empat miliar jadi lebih dari enam belas miliar rupiah padahal dolarnya tetap."
+],
+"u4l3-3r": [
+5.04,
+0.989,
+0.99,
+"jadi hati-ati berutang dalam uang yang gak kamu hasilkan."
+],
+"u56l1-0r": [
+3.8,
+0.969,
+0.97,
+"selenggan dolar milik negara itu namanya cadangan devisa."
+],
+"u56l1-a0r": [
+4.76,
+0.995,
+0.99,
+"waktu krisis isinya cuman sekitar tujuh belas miliar dolar akhir dua ribu sebelas sudah lebih dari seratus miliar."
+],
+"u56l1-2r": [
+3.76,
+1.0,
+1.0,
+"patokan lamanya paling sedikit cukup untuk tiga bulan belanja dari luar negeri."
+],
+"u56l3-0r": [
+4.25,
+0.958,
+0.93,
+"mambandingkan uang memakai burger itu namanya big mak indeks awalnya ide lucu dari sebuah majalah."
+],
+"u56l3-2r": [
+4.79,
+0.984,
+0.97,
+"harga berger bukan cuma dagingnya ada upah pelayan dan sewa tokonya juga."
+],
+"u18l1-0r": [
+5.15,
+1.0,
+1.0,
+"indonesia menjual batu bara dan minyak sawit yang dibeli dari luar misalnya mesin dan gandum."
+],
+"u18l1-1r": [
+5.45,
+1.0,
+1.0,
+"nah ini namanya keunggulan komparatif kerjakan yang paling cocok sisanya bertukar."
+],
+"u18l1-4r": [
+4.06,
+1.0,
+1.0,
+"kalau dijumlahkan negaranya untung tapi pabrik yang kalah murah bisa tutup."
+],
+"u18l2-0r": [
+5.22,
+0.974,
+0.95,
+"selisi barang yang dijual dan dibeli negara itu namanya neraca dagang kalau lebih banyak membeli namanya devicit."
+],
+"u18l2-1r": [
+5.21,
+0.994,
+0.99,
+"yang membayar tarifnya importir lalu dia menaikan harga di toko dan pembeli yang akhirnya membayar."
+],
+"u18l2-3r": [
+3.74,
+0.993,
+0.98,
+"saling membalas tarif seperti ini namanya perang dagang indonesia pernah ikut kenak."
+],
+"u18l3-0r": [
+4.45,
+1.0,
+1.0,
+"perjalanan barang dari bahan sampai ketanganmu itu namanya rantai pasok."
+],
+"u18l3-1r": [
+5.06,
+1.0,
+1,
+"negara itu tiongkok sejak ikut wete o banyak pabrik pindah ke sana."
+],
+"u18l3-3r": [
+5.41,
+0.988,
+0.98,
+"menggola bahan mentah dulu sebelum dijual itu namanya hilirisasi pabrik peleburnya namanya smelter."
+],
+"u9l1-0r": [
+5.24,
+0.986,
+0.97,
+"minyak sawit mentah itu nak manya sipo bisa jadi minyak goreng sabun sampai bahan bakar."
+],
+"u9l1-2r": [
+4.62,
+0.992,
+0.99,
+"ini terjadi waktu perang di ukraina eksportnya sampai dilarang hampir sebulan."
+],
+"u9l1-4r": [
+4.56,
+0.984,
+0.99,
+"bahan baker dari sawit itu namanya biodisel tujuannya supaya enggak terlalu banyak membeli solar dari luar negeri."
+],
+"u9l2-0r": [
+3.49,
+0.988,
+0.98,
+"fabrik di tiongkok dan india butuh batu bara banyak sekali indonesia salah satu penjual terbesarnya."
+],
+"u9l2-2r": [
+4.72,
+1.0,
+1.0,
+"adaro menjual sahamnya waktu harga batu bara sedang tinggi dua bulan kemudian krisis datang."
+],
+"u9l2-3r": [
+4.74,
+0.974,
+0.95,
+"pl an membeli batu bara dengan harga yang dibatasi di luar negeri harganya bisa lebih mahal."
+],
+"u9l3-0r": [
+4.53,
+0.989,
+0.99,
+"menggolah dulu baru menjual itu namanya hilirisasi."
+],
+"u9l3-2r": [
+4.65,
+1.0,
+1,
+"pabriknya namanya smelter setelah pabriknya berdiri hasil jualannya naik sekitar sepuluh kali lipat."
+],
+"u9l3-4r": [
+5.34,
+1.0,
+1.0,
+"di bangka belitung kerugiannya sebagian besar dari alam yang rusak wang yang banyak juga mengundang korupsi."
+],
+"u6l3-0r": [
+4.48,
+0.989,
+0.98,
+"waktu itu negara-negara arap berhenti menjual minyak ke amerika larangan berdagang itu namanya embargo."
+],
+"u6l3-2r": [
+4.17,
+0.987,
+0.99,
+"sasudah harga minyak jatuh indonesia mulai menjual barang lain juga seperti baju dan sepatu."
+],
+"u6l1-0r": [
+5.15,
+0.966,
+0.95,
+"huang masuknya paling banyak dari pajak kalau yang keluar lebih banyak namanya devicit."
+],
+"u6l1-3r": [
+1.95,
+0.994,
+0.98,
+"mura untuk mu tapi mahal untuk negara dalam setahun bisa lebih dari lima ratus triliun rupiah."
+],
+"u57l1-0r": [
+3.86,
+0.994,
+0.98,
+"nilai semua yang dibuat sebuah negara dalam setahun itu namanya p debe anggap saja penghasilannya."
+],
+"u57l1-a0r": [
+4.94,
+0.976,
+0.97,
+"batasnya enam puluh persen eropa yang pertama memakainya waktu mau punya uang bersama yaitu yuru."
+],
+"u57l1-2r": [
+4.41,
+1.0,
+1.0,
+"jadi jangan cuma lihat besarnya utang lihat juga berutang ke siapa dalam uang apa dan berapa bunganya."
+],
+"u57l3-0r": [
+3.19,
+0.966,
+0.95,
+"diindonesia pemeriksa uang negara namanya bpka dp er menyetujui rencananya bpka mengecek hasilnya."
+],
+"u57l3-a0r": [
+5.35,
+0.976,
+0.97,
+"bipk mulai bekerja di magelang tahun sembilan belas empat tujuh pegawainya baru sembilan orang."
+],
+"u57l3-2r": [
+5.02,
+1.0,
+0.99,
+"jadi ada tiga penjaganya pemeriksa catatan yang terbuka dan warga yang mau bertanya."
+],
+"u52l4-0r": [
+4.01,
+0.929,
+0.91,
+"ilongken investasi milik negara itu namanya soverin welt fund punya indonesia namanya danantara."
+],
+"u52l4-2r": [
+4.18,
+1.0,
+1.0,
+"yang boleh dipakai cuma sekitar tiga persen setahun sisanya untuk nanti kalau minyaknya habis."
+],
+"u17l1-0r": [
+4.56,
+0.987,
+0.94,
+"p dedebe menghitung barang seperti beras dan motor jasa juga dihitung seperti ojekt dan dokter."
+],
+"u17l1-1r": [
+4.18,
+1.0,
+0.98,
+"diindonesia belanja keluarga itu lebih dari separuhnya rumah bekas gak dihitung karena bukan barang baru."
+],
+"u17l1-3r": [
+2.86,
+0.956,
+0.96,
+"pdb yang dibagi jumlah penduduk itu namanya pdb perkapita artinya perkepala."
+],
+"u17l2-0r": [
+3.84,
+1.0,
+1.0,
+"yang ikut naik waktu harga naik namanya pe debe nominal yang sudah dikurangi ke naikan harga namanya pe debe riil."
+],
+"u17l2-1r": [
+4.84,
+1.0,
+1.0,
+"masa ramai itu namanya ekspansi masa sepi namanya kontraksi sesudah itu ada pemulihan."
+],
+"u17l2-2r": [
+5.2,
+1.0,
+1.0,
+"ekonomi yang mengecil dua kuartal berturut-turut itu namanya resesi satu kuartal itu tiga bulan."
+],
+"u17l3-0r": [
+5.27,
+1.0,
+1.0,
+"yang mencari kerja tapi belum dapat itu namanya pengangguran kalau nggak sedang mencari nggak dihitung."
+],
+"u17l3-2r": [
+5.22,
+0.989,
+1.0,
+"kra tanpa kontrak dan gaji tetap itu namanya sektor informal lebih dari separuh pekerja indonesia di sana."
+],
+"u17l3-3r": [
+5.11,
+0.994,
+0.99,
+"hutan yang ditebang malah menambah pedebe jadi angka ini enggak cukup untuk tahu apakah rakyatnya sejahtra."
+],
+"u8l1-0r": [
+4.9,
+0.977,
+0.98,
+"negara yang berhenti membayar utangnya itu namanya gagal bayar atau difalt."
+],
+"u8l1-2r": [
+4.08,
+0.994,
+0.98,
+"negara bisa mencetak wangnya sendiri tapi enggak bisa mencetak dolar argentina pernah jatu karena itu."
+],
+"u8l2-0r": [
+4.22,
+0.994,
+0.99,
+"ini cerita apepeh perusahaan kertas dari indonesia waktu krisis datang utang dolarnya enggak sanggup dibayar."
+],
+"u8l2-2r": [
+5.31,
+0.993,
+0.92,
+"perusahaan itu evergrandey di tiongkok nikel dan batu bara indonesia pun ikut kurang laku."
+],
+"u7l1-0r": [
+3.32,
+0.994,
+0.99,
+"awalnya dari tailand orang yang menaruh uang di asia jadi takut lalu menarik uangnya dari indonesia juga."
+],
+"u7l1-2r": [
+4.97,
+0.927,
+0.86,
+"bang indonesia lalu memberi pinjaman darurat ke bang-bang namanya blbe."
+],
+"u7l2-0r": [
+4.83,
+0.995,
+0.98,
+"pinjaman untuk orang yang susah membayar itu namanya suprime pinjamannya dibungkus lalu dijual ke mana-mana."
+],
+"u7l2-2r": [
+3.07,
+0.959,
+0.89,
+"yang manjamin tabungannya lps jadi orang gak berbut mengambil uangnya seperti dulu."
+],
+"u7l3-0r": [
+3.86,
+0.975,
+0.97,
+"praisi sebelumnya mulai dari utang dan bank yang ini mulai dari orang yang harus tinggal di rumah."
+],
+"u7l3-2r": [
+5.5,
+1.0,
+1.0,
+"negara lalu menambah belanja untuk menolong orang bank indonesia menurunkan bunganya."
+],
+"u59l1-0r": [
+4.42,
+1.0,
+1.0,
+"awalnya hampir semua anak di sekolahkan dulu sesudah itu barang yang dibuat makin sulit."
+],
+"u59l1-2r": [
+3.57,
+0.987,
+0.98,
+"koria hampir enggak punya hasil tambang jadi harus menjual keahlian indonesia kaya hasil bumi."
+],
+"u59l2-0r": [
+4.8,
+1.0,
+1.0,
+"kerja seperti ini namanya informal di indonesia lebih dari separuh pekerjanya begitu."
+],
+"u59l2-2r": [
+5.46,
+0.991,
+1.0,
+"bukan cuma di sini lebih dari separu pekerja di dunia juga informal."
+],
+"u59l3-0r": [
+5.3,
+0.994,
+0.96,
+"bayangkan negara yang isinya seratus orang yang umurnya nam puluh lima ke atas namanya lansia."
+],
+"u59l3-2r": [
+3.79,
+1.0,
+0.98,
+"di jepang hampir tiga dari sepuluh orang sudah lansia di indonesia anak mudanya masih banyak."
+],
+"u21l1-0r": [
+3.98,
+1.0,
+0.99,
+"ini namanya loss aversion artinya takut rugi karena itu orang susah melepas saham yang terus jatuh."
+],
+"u21l1-2r": [
+4.91,
+0.923,
+0.86,
+"angka pertama yang menempel di kepala itu namanya ankering angker itu jangkar kapal."
+],
+"u21l1-3r": [
+4.28,
+0.974,
+0.94,
+"taar lalu percaya diri itu namanya ofver confidence akibatnya orang terlalu sering jual beli."
+],
+"u21l2-0r": [
+4.65,
+0.985,
+0.99,
+"dulu orang berebut tulip di belanda baru-baru ini saham gamestop caritanya mirip."
+],
+"u21l2-1r": [
+3.56,
+1.0,
+1.0,
+"takut ketinggalan itu namanya fomo biasanya paling kuat justru waktu harganya sudah tinggi."
+],
+"u21l2-3r": [
+5.45,
+1.0,
+1.0,
+"saham yang harganya dimainkan segelintir orang itu namanya saham gorengan."
+],
+"u21l3-0r": [
+4.58,
+1.0,
+0.99,
+"orang yang berani melawan arus itu namanya kontrarian tapi hati-hati kadang orang banyak memang benar."
+],
+"u21l3-2r": [
+5.0,
+1.0,
+1,
+"tulis tiga hal kenapa membeli paling banyak berapa dan kapan harus menjual."
 ]
 },
 "en": {
