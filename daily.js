@@ -385,6 +385,9 @@ window.DAILY = [
   const fmt = d => { const [y, m, dd] = d.split("-").map(Number); return LL(`${dd} ${BLN[m - 1]} ${y}`, `${BLN[m - 1]} ${dd}, ${y}`); };
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   const done = () => { const v = store.get("daily", {}); return v && typeof v === "object" ? v : {}; };
+  // ikon Berita di jalur Learn: titik merah sampai berita terbarunya dibuka; berita yang sudah lewat sebulan tidak ditawarkan lagi
+  window.TL_NEWS = () => (Date.now() - Date.parse(D[0].date) > 30 * 864e5 ? null : { title: D[0].title, read: store.get("news", "") === D[0].id });
+  addEventListener("tl:pane", e => { if (e.detail === "harian") store.set("news", D[0].id); });
   let cur = 0, picked = null, open = false;
   const VER = (document.currentScript && document.currentScript.src.match(/\?v=\d+/) || [""])[0];
 

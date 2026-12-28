@@ -53,11 +53,11 @@
   // ---------------------------------------------------------------- kamus antarmuka (Indonesia -> Inggris)
   const D = {
     // bar atas dan navigasi
-    "Wizi, ke beranda": "Wizi, go to home", "Menu utama": "Main menu", "Cari di Timeline": "Search the Timeline", "Cari": "Search",
-    "Matikan suara": "Turn sound off", "Nyalakan suara": "Turn sound on", "Dengarkan Wizlet": "Hear Wizlet", "Dengarkan Wizlet lagi": "Hear Wizlet again", "Suara aktif": "Sound on", "Suara mati": "Sound off",
+    "Menu Wizi": "Wizi menu", "Suara Wizlet": "Wizlet's voice", "Simpananku": "Saved", "Rencana harian": "Daily plan", "Menu utama": "Main menu", "Cari di Timeline": "Search the Timeline", "Cari": "Search",
+    "Matikan suara": "Turn sound off", "Nyalakan suara": "Turn sound on", "Dengarkan Wizlet": "Hear Wizlet", "Dengarkan Wizlet lagi": "Hear Wizlet again", 
 
-    "Ganti ke mode gelap": "Switch to dark mode", "Ganti ke mode terang": "Switch to light mode", "Mode gelap": "Dark mode", "Mode terang": "Light mode",
-    "Cerita ekonomi yang dekat sama kamu.": "Economic stories close to home.", "Peta investasi, mazhab, dan sistem ekonomi.": "A map of investments, schools of thought and economic systems.",
+    "Mode gelap": "Dark mode", 
+    "Cerita ekonomi yang dekat sama kamu.": "Economic stories close to home.", "Arti kata, jenis investasi, dan cara berpikir ekonom.": "Word meanings, types of investments and how economists think.", "Arti kata ekonomi dalam bahasa sehari-hari.": "Economic words, explained in everyday language.",
     "Coba angkanya sendiri.": "Try the numbers yourself.", "Orang-orang di balik kejadian.": "The people behind the events.",
     // beranda
     "Wizlet, penyihir kecil Wizi": "Wizlet, Wizi's little wizard", "Halo, aku Wizlet!": "Hi, I'm Wizlet!",
@@ -111,13 +111,13 @@
     "Rencanamu siap": "Your plan is ready",
     "Mulai pelajaran": "Start lesson", "Nanti saja": "Maybe later",
     // jalur belajar
-    "Satu jalan dari nol. Makin ke bawah, makin sulit. Satu pelajaran sekitar tiga menit.": "One road from zero. The further down, the harder it gets. Each lesson takes about three minutes.",
-    "Kemajuan belajar": "Learning progress", "total XP": "total XP",
+    
+    
     "Pelajaran inti selesai": "Core lessons done",
     "Semua pelajaran inti selesai. Gambaran besarnya sudah kamu pegang; unit lanjutan menunggu di setiap bab.": "All core lessons done. You've got the big picture; deeper units are waiting in every chapter.",
-    "Target harian": "Daily goal", "Target hari ini tercapai. Mantap!": "Today's goal reached. Nice!",
-    "Soal yang sudah kamu jawab dijadwalkan ulang otomatis: makin sering benar, makin jarang muncul.": "Questions you've answered are rescheduled automatically: the more often you're right, the less often they appear.",
-    "Ulangi yang salah": "Redo mistakes", "Latihan acak": "Random practice",
+    "Target harian": "Daily goal", 
+    
+    "Latihan acak": "Random practice",
     "Atur tujuan belajarmu supaya ide yang paling penting untukmu ditandai dan target harian disesuaikan.": "Set your learning goal so the ideas that matter most to you are highlighted and your daily target fits.",
     "Lihat rencana hari ini": "See today's plan",
     "Pemula": "Beginner", "Menengah": "Intermediate", "Lanjutan": "Advanced",
@@ -592,7 +592,7 @@
   const langBtn = () => {
     const b = document.getElementById("tblang"); if (!b) return;
     b.setAttribute("data-setlang", "id"); b.setAttribute("aria-label", "Language: English. Ganti ke Bahasa Indonesia"); b.title = "Bahasa Indonesia";
-    const sp = b.querySelector("span"); if (sp) sp.textContent = "EN";
+    const sp = b.querySelector(".mn-v"); if (sp) sp.textContent = "English";
   };
   document.title = "Wizi: one step closer to becoming a financial wizard";
   langBtn();

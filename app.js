@@ -347,7 +347,7 @@
     root.dataset.theme = t;
     const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === "dark" ? "#25282f" : "#ffffff";
     const b = $("#tbtheme");
-    if (b) { const lbl = t === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"; b.setAttribute("aria-label", lbl); b.title = t === "dark" ? "Mode terang" : "Mode gelap"; }
+    if (b) { b.setAttribute("aria-pressed", String(t === "dark")); }
   };
   setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   $("#tbtheme")?.addEventListener("click", () => {
@@ -358,23 +358,51 @@
   const syncSound = () => {
     const b = $("#tbsound"); if (!b || !window.SFX) return;
     const on = window.SFX.on;
-    b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Matikan suara" : "Nyalakan suara"); b.title = on ? "Suara aktif" : "Suara mati";
+    b.setAttribute("aria-pressed", String(on));
   };
   syncSound();
   $("#tbsound")?.addEventListener("click", () => {
     if (!window.SFX) return;
     if (window.SFX.on) { sfx("off"); window.SFX.set(false); } else window.SFX.set(true);
-    syncSound(); toast(window.SFX.on ? "Suara aktif" : "Suara mati");
+    syncSound();
   });
   darkMq.addEventListener?.("change", e => { if (!store.get("theme", null)) setTheme(e.matches ? "dark" : "light", true); });
-  $("#tbstory")?.addEventListener("click", () => $("#storybtn").click());
   $("#tbsearch")?.addEventListener("click", () => {
     goPane("linimasa", { scroll: false });
     $("#controls").scrollIntoView({ behavior: "auto", block: "start" });
     $("#q").focus({ preventScroll: true });
   });
-  // ---- kerangka app: 4 tab utama. Learn adalah jalur utama (tujuh ide), History berisi kejadian,
-  // Explore mengumpulkan materi lanjutan, alat hitung, dan tokoh dalam satu halaman pembuka.
+  // ---- lembar kecil: menu, tingkat, daftar unit, streak, dan tebakan. Dibuka dari ikon (data-sheet), isinya ada di index.html.
+  let shOpen = null, shBack = null;
+  const closeSheet = (quiet) => {
+    if (!shOpen) return;
+    const el = shOpen; shOpen = null; el.hidden = true; document.body.classList.remove("lock"); if (window.VOICE) window.VOICE.reset();
+    if (!quiet) { sfx("close"); if (shBack && shBack.isConnected) shBack.focus({ preventScroll: true }); }
+    shBack = null;
+  };
+  const openSheet = (id, from) => {
+    const el = $("#sh-" + id); if (!el) return;
+    const back = shOpen && from && shOpen.contains(from) ? shBack : from || null; // lembar yang dibuka dari lembar lain kembali ke tombol yang pertama
+    if (shOpen) closeSheet(true);
+    dispatchEvent(new CustomEvent("tl:sheet", { detail: { id, from } }));
+    shBack = back; shOpen = el; el.hidden = false; el.querySelector(".sht-in").scrollTop = 0; document.body.classList.add("lock"); sfx("open");
+    el.querySelector("h2").focus({ preventScroll: true });
+    dispatchEvent(new CustomEvent("tl:sheeton", { detail: { id, from } }));
+  };
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-sheet]"); if (b) { ev.preventDefault(); openSheet(b.dataset.sheet, b); return; }
+    if (shOpen && (ev.target === shOpen || ev.target.closest("[data-sheetx]"))) closeSheet();
+  });
+  document.addEventListener("keydown", ev => {
+    if (!shOpen) return;
+    if (ev.key === "Escape") { ev.preventDefault(); closeSheet(); return; }
+    if (ev.key !== "Tab") return;
+    const f = [...shOpen.querySelectorAll("button:not([disabled]),a[href]")].filter(e => e.offsetParent); if (!f.length) return;
+    if (ev.shiftKey && (document.activeElement === f[0] || !f.includes(document.activeElement))) { ev.preventDefault(); f[f.length - 1].focus(); }
+    else if (!ev.shiftKey && document.activeElement === f[f.length - 1]) { ev.preventDefault(); f[0].focus(); }
+  });
+  // ---- kerangka app: 4 tab utama. App langsung terbuka di Learn (jalur pelajaran). Play berisi games dan kuis, History berisi kejadian,
+  // Explore mengumpulkan kamus, materi lanjutan, alat hitung, dan tokoh dalam satu halaman pembuka.
   // kalimat khas Wizi: pendek, berima, dan tidak menjanjikan cepat kaya
   const WZ_SPELLS = [
     "One step closer to becoming a financial wizard.",
@@ -388,16 +416,16 @@
   ];
   window.WZ_SPELLS = WZ_SPELLS;
   const TABS = [
-    { id: "beranda", label: "Home", ic: "house", stack: true, panes: [["top"], ["rencana"], ["ide"]] },
-    { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Lessons"], ["kamus", "Glossary"], ["kuis", "Quiz"], ["main", "Games"]] },
-    { id: "sejarah", label: "History", ic: "git-commit-vertical", panes: [["linimasa", "Timeline"], ["rima", "History Rhymes"], ["koleksi", "Collections"], ["peta", "Map"]] },
-    { id: "jelajah", label: "Explore", ic: "compass", panes: [["jelajah", "Explore"], ["harian", "Today's Read"], ["barang", "Price Stories"],
+    { id: "belajar", label: "Learn", ic: "graduation-cap", panes: [["belajar", "Learn"]] },
+    { id: "main", label: "Play", ic: "gamepad-2", panes: [["main", "Games"], ["kuis", "Quiz"]] },
+    { id: "sejarah", label: "History", ic: "history", panes: [["linimasa", "Timeline"], ["rima", "History Rhymes"], ["koleksi", "Collections"], ["peta", "Map"]] },
+    { id: "jelajah", label: "Explore", ic: "compass", panes: [["jelajah", "Explore"], ["harian", "Today's Read"], ["barang", "Price Stories"], ["kamus", "Glossary"],
       ["investasi", "Investments"], ["mazhab", "Schools of Thought"], ["sistem", "Economic Systems"],
       ["hitung", "Then vs Now"], ["analisis", "Charts"], ["nabung", "Savings"], ["pinjam", "Loans"], ["pajak", "Tax"], ["buyout", "Buyout"],
       ["kutipan", "Quotes"], ["kutipan-hari-ini", "On This Day"], ["guru", "Mentors"], ["silsilah", "Family Trees"], ["rentang", "Lifespans"]],
       groups: [
         ["Stories", "Cerita ekonomi yang dekat sama kamu.", ["barang", "harian"]],
-        ["Reference", "Peta investasi, mazhab, dan sistem ekonomi.", ["investasi", "mazhab", "sistem"]],
+        ["Reference", "Arti kata, jenis investasi, dan cara berpikir ekonom.", ["kamus", "investasi", "mazhab", "sistem"]],
         ["Tools", "Coba angkanya sendiri.", ["hitung", "analisis", "nabung", "pinjam", "pajak", "buyout"]],
         ["People", "Orang-orang di balik kejadian.", ["kutipan", "kutipan-hari-ini", "guru", "silsilah", "rentang"]]
       ] },
@@ -405,7 +433,9 @@
   ];
   const paneTab = new Map();
   for (const t of TABS) for (const [p] of t.panes) paneTab.set(p, t);
-  const ALIAS = { "": "top", beranda: "top", explore: "jelajah", sejarah: "linimasa", history: "linimasa" };
+  // alamat lama tetap jalan: Home, tingkat, dan rencana sekarang ada di Learn; dua yang terakhir membuka lembarnya
+  const ALIAS = { "": "belajar", beranda: "belajar", top: "belajar", ide: "belajar", rencana: "belajar", explore: "jelajah", sejarah: "linimasa", history: "linimasa" };
+  const SHEETOF = { ide: "level", rencana: "streak" };
   // #baca-<id berita> dibuka daily.js di halaman Today's Read
   const paneOf = h => ALIAS[h] ?? (h.startsWith("baca-") ? "harian" : h);
   const lastPane = Object.fromEntries(TABS.map(t => [t.id, t.panes[0][0]]));
@@ -413,19 +443,19 @@
   const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tabbar = $("#tabbar"), subnav = $("#subnav"), topbar = $("#topbar");
   let curTab = null, curPane = null;
-  const viewKey = () => (curTab ? (curTab.stack ? curTab.id : curPane) : "");
-  const paneHash = () => (!curTab || curTab.id === "beranda" ? "" : "#" + curPane);
-  const tabHref = t => (t.id === "beranda" ? "#beranda" : "#" + lastPane[t.id]);
+  const viewKey = () => (curTab ? curPane : "");
+  const paneHash = () => (!curTab || curTab.id === "belajar" ? "" : "#" + curPane);
+  const tabHref = t => "#" + lastPane[t.id];
   tabbar.innerHTML = TABS.filter(t => !t.hide).map(t => `<a href="${tabHref(t)}" data-tab="${t.id}">${IC(t.ic)}<span>${t.label}</span></a>`).join("");
   let lastStat = "";
   const showPane = (pid, opt = {}) => {
     const t = paneTab.get(pid); if (!t) return false;
     const before = viewKey();
+    closeSheet(true);
     if (before) scrollMem.set(before, scrollY);
-    curTab = t; curPane = t.stack ? t.panes[0][0] : pid; lastPane[t.id] = curPane;
+    curTab = t; curPane = pid; lastPane[t.id] = curPane;
     if (curPane !== lastStat) { lastStat = curPane; stat(`/${curPane}`); }
-    const vis = new Set(t.stack ? t.panes.map(p => p[0]) : [pid]);
-    for (const [p] of paneTab) { const el = document.getElementById(p); if (el) el.hidden = !vis.has(p); }
+    for (const [p] of paneTab) { const el = document.getElementById(p); if (el) el.hidden = p !== pid; }
     document.body.dataset.tab = t.id;
     for (const a of tabbar.querySelectorAll("a")) {
       const on = a.dataset.tab === t.id;
@@ -435,7 +465,7 @@
     $("#tbsaved")?.toggleAttribute("aria-current", t.id === "simpan");
     // Explore: halaman pembuka tanpa sub-menu; di dalam satu kelompok, sub-menu berisi kelompok itu saja
     const grp = t.groups && t.groups.find(g => g[2].includes(curPane));
-    const subs = t.stack || t.panes.length < 2 ? [] : t.groups ? (grp ? [t.panes[0], ...t.panes.filter(p => grp[2].includes(p[0]))] : []) : t.panes;
+    const subs = t.panes.length < 2 ? [] : t.groups ? (grp ? [t.panes[0], ...t.panes.filter(p => grp[2].includes(p[0]))] : []) : t.panes;
     subnav.hidden = !subs.length;
     subnav.innerHTML = subs.length ? `<div class="subin" role="group" aria-label="${esc(t.label)}">${subs.map(([p, lab]) => `<a href="#${p}"${p === curPane ? ' aria-current="page"' : ""}>${esc(lab)}</a>`).join("")}</div>` : "";
     const cur = subnav.querySelector("[aria-current]");
@@ -443,7 +473,8 @@
     if (opt.push) { const h = paneHash() || location.pathname + location.search; if (location.hash !== (paneHash() || "")) history.pushState(null, "", h); }
     const after = viewKey();
     if (opt.scroll !== false) {
-      if (t.stack && pid !== t.panes[0][0]) document.getElementById(pid)?.scrollIntoView({ block: "start" });
+      // Learn terbuka di pelajaran berikutnya, bukan di atas: titiknya dihitung TL_NOW
+      if (pid === "belajar" && window.TL_NOW && (after === before || !scrollMem.has(after))) window.TL_NOW(after === before);
       else {
         const y = after !== before ? scrollMem.get(after) || 0 : 0;
         if (after !== before) scrollTo(0, y); else scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
@@ -454,7 +485,7 @@
     dispatchEvent(new CustomEvent("tl:pane", { detail: curPane }));
     return true;
   };
-  const goPane = (pid, opt = {}) => { if (curPane === pid && !(curTab && curTab.stack)) return; showPane(pid, { push: true, ...opt }); };
+  const goPane = (pid, opt = {}) => { if (curPane === pid) return; showPane(pid, { push: true, ...opt }); };
   // render berat untuk panel yang belum terlihat ditunda: jalan saat panel dibuka, atau saat browser senggang setelah halaman pertama tampil
   const whenShown = (id, fn) => {
     let done = false;
@@ -469,10 +500,11 @@
   document.addEventListener("click", ev => {
     if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     const a = ev.target.closest('a[href^="#"]'); if (!a) return;
-    let id = a.getAttribute("href").slice(1); id = ALIAS[id] ?? id;
+    const raw = a.getAttribute("href").slice(1), id = ALIAS[raw] ?? raw;
     if (!paneTab.has(id)) return;
     ev.preventDefault();
     showPane(id, { push: true });
+    if (SHEETOF[raw]) openSheet(SHEETOF[raw]);
   });
   // tinggi bar atas dipakai elemen lengket di bawahnya
   // di HP tab utama melayang di bawah layar. iOS Safari salah menaruh elemen fixed yang ada di dalam
@@ -523,6 +555,7 @@
   // ---- Explore: halaman pembuka untuk materi lanjutan, alat hitung, dan tokoh; tiap kartu ditandai ide yang paling dekat
   {
     const HUB = {
+      kamus: ["book-open", "Arti kata ekonomi dalam bahasa sehari-hari.", 0],
       investasi: ["compass", "Jenis investasi dari emas sampai venture capital, plus kuis profil risiko.", 3],
       mazhab: ["library", "Aliran pemikiran ekonomi: apa yang mereka percayai dan di mana mereka berselisih.", 5],
       sistem: ["globe", "Pasar, sosialisme, dan campuran: cara negara-negara mengatur ekonominya.", 5],
@@ -1518,11 +1551,11 @@
     const pid = paneOf(h);
     if (paneTab.has(pid)) {
       if (!sheet.hidden) { sheet.hidden = true; sheet.innerHTML = ""; if (reel.hidden) document.body.classList.remove("lock"); }
-      const t = paneTab.get(pid);
-      if (curTab !== t || (t.stack ? pid !== t.panes[0][0] : pid !== curPane)) showPane(pid);
+      if (pid !== curPane) showPane(pid);
+      if (SHEETOF[h]) openSheet(SHEETOF[h]);
       return;
     }
-    if (!curTab) showPane("top", { scroll: false });
+    if (!curTab) showPane("belajar", { scroll: false });
     if (h.startsWith("kejadian-")) {
       const it = byKey.get(h.slice(9));
       if (it) { if (it.personal && !state.personal) return; showPane("linimasa", { scroll: false }); setTimeout(() => { jumpTo(it.id, true); const el = document.getElementById(it.id); if (el) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2200); } }, 60); }
@@ -1535,7 +1568,7 @@
   window.addEventListener("hashchange", fromHash);
   window.addEventListener("popstate", fromHash);
   // panel awal ditentukan sedini mungkin, supaya panel lain sudah tersembunyi sebelum isinya dirender
-  { let h = ""; try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch {} const pid = paneOf(h); showPane(paneTab.has(pid) ? pid : "top", { scroll: false }); }
+  { let h = ""; try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch {} const pid = paneOf(h); showPane(paneTab.has(pid) ? pid : "belajar", { scroll: false }); }
   sheet.addEventListener("click", ev => {
     if (ev.target === sheet || ev.target.closest(".pclose")) return closeProfile();
     const g = ev.target.closest("[data-goto]");
@@ -1687,7 +1720,7 @@
       kata: isObj(L1.kata) ? L1.kata : {}, // istilah -> sudah berapa kali artinya ditunjukkan
       revDay: typeof L1.revDay === "string" ? L1.revDay : ""
     };
-    const saveL = () => { store.set("learn", L); renderHomeNext(); renderPlan(); renderStreak(); };
+    const saveL = () => { store.set("learn", L); renderHomeNext(); renderPlan(); renderStreak(); renderTop(); };
     const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
     const streakNow = () => (L.streak.last === dayKey() || L.streak.last === yesterday() ? L.streak.n : 0);
@@ -1741,7 +1774,6 @@
     const progOf = p => { const ls = lessonsOf(p); return [ls.filter(n => L.done[n.id]).length, ls.length]; };
     const stepNo = (p, n) => (n.kind === "lesson" ? lessonsOf(p).indexOf(n) + 1 : 0);
     const stepLabel = (p, n) => (n.kind === "review" ? LL("ulangan bagian ini", "stage review") : LL(`pelajaran ${stepNo(p, n)} dari ${progOf(p)[1]}`, `lesson ${stepNo(p, n)} of ${progOf(p)[1]}`));
-    // kartu "lanjutkan belajar" di beranda
     // rapor mingguan: XP 7 hari terakhir dibanding 7 hari sebelumnya (melawan diri sendiri, tanpa akun)
     const weekXp = off => { let x = 0; for (let i = off; i < off + 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); x += L.days[dayKey(d)] || 0; } return x; };
     const weekChip = () => {
@@ -1788,8 +1820,8 @@
       } catch (e) { if (!e || e.name !== "AbortError") toast("Gambar belum bisa dibuat di browser ini."); }
     };
     window.__shareCard = shareCard;
-    // Hero: satu tebakan ringan yang dijawab dengan sekali ketuk, bukan paragraf untuk dibaca. Satu tebakan per hari,
-    // berurutan per orang supaya semua pemula mulai dari yang paling mudah. Pelajaran berikutnya ada di rencana di bawahnya.
+    // Quick Guess (ikon Tebak di jalur): satu tebakan ringan yang dijawab dengan sekali ketuk, bukan paragraf untuk dibaca.
+    // Satu tebakan per hari, berurutan per orang supaya semua pemula mulai dari yang paling mudah.
     const TB = window.TEBAK || [];
     const tb = (() => { const v = store.get("tebak", {}), t = isObj(v) ? v : {}; return { n: Math.max(0, Math.floor(+t.n) || 0), a: [0, 1].includes(t.a) ? t.a : null, d: typeof t.d === "string" ? t.d : "" }; })();
     const renderHomeNext = () => {
@@ -1807,8 +1839,8 @@
       const b = ev.target.closest("[data-tb]"); if (!b) return;
       if (b.dataset.tb === "go") { const n = nextNode(); return n ? start(n.kind, n.id) : start("practice"); }
       tb.a = +b.dataset.tb; tb.d = dayKey(); store.set("tebak", tb); sfx(tb.a === TB[tb.n % TB.length].ok ? "ok" : "tap");
-      renderHomeNext(); $("#hguess .hgo")?.focus({ preventScroll: true });
-      VO.auto(() => $("#top .hcard"), 420);
+      renderHomeNext(); renderExtras(); $("#hguess .hgo")?.focus({ preventScroll: true });
+      VO.auto(() => $("#sh-guess:not([hidden]) .hcard"), 420);
     });
     renderHomeNext();
     // ---- rencana harian: cukup pilih berapa menit sehari; isinya disusun dari jadwal review dan jalur
@@ -1819,10 +1851,8 @@
     const setMins = m => { L.prof = { mins: m }; GOAL = MINS[m]; editPlan = false; sfx("goal"); saveL(); renderLearn(); };
     function renderPlan() {
       const el = $("#tplan"); if (!el) return;
-      el.parentElement.classList.toggle("fresh", !L.prof && !Object.keys(L.done).length);
       if (!L.prof || editPlan) {
-        el.innerHTML = `<div class="tp-setup${L.prof ? "" : " tp-intro"}">
-          ${L.prof ? "" : `${VO.svg("hmm", "wz wz-tp", 76)}`}
+        el.innerHTML = `<div class="tp-setup">
           <p class="tp-k">${IC("clock")}${LL("Rencana harian", "Daily plan")}</p>
           <h2 id="plan-h">Berapa menit sehari?</h2>
           <p class="tp-sub">${MINS_SUB}</p>
@@ -1867,7 +1897,6 @@
         </li>`).join("")}</ol>
         <p class="tp-foot"><span>${GIC("flame")}${streakNow()} hari beruntun</span><span>${IC("brain")}${mastered} soal dikuasai</span><span>${GIC("zap")}${L.xp} XP total</span></p>`;
     }
-    addEventListener("tl:pane", e => { if (e.detail === "top" || e.detail === "rencana") { renderPlan(); renderStreak(); renderIdeas(); } });
     // ---- widget streak: hitungan hari beruntun, 7 hari terakhir, dan streak freeze
     const HARI = window.TL_LANG === "en" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
     // suasana hati Wizlet: ekspresi + satu kalimat pendek, mengikuti progres dan jam (pagi menyapa, malam mendesak)
@@ -1946,11 +1975,23 @@
       if (b.dataset.tpm) { setMins(+b.dataset.tpm); toast(LL("Rencana belajarmu sudah disusun", "Your learning plan is ready")); return; }
       const k = b.dataset.tp;
       if (k === "cancel") { editPlan = false; return renderPlan(); }
-      if (k === "edit") { editPlan = true; renderPlan(); $("#tplan")?.scrollIntoView({ block: "start" }); return; }
+      if (k === "edit") { editPlan = true; renderPlan(); return; }
       if (k === "review") return start("practice");
       if (k === "lesson") { const n = nextNode(); if (n) start(n.kind, n.id); return; }
       if (k === "weak") { const w = weakSpot(); if (w && w.node) start("lesson", w.node.id); return; }
-      if (k === "game") { location.hash = "#main"; return; }
+      if (k === "game") { closeSheet(true); location.hash = "#main"; return; }
+    });
+    // lembar yang isinya bergantung pada progres disusun ulang tepat sebelum dibuka
+    addEventListener("tl:sheet", ({ detail: { id, from } }) => {
+      // dari menu (Rencana harian) lembarnya langsung berisi pilihan menit; dari ikon api, streak dulu lalu rencana hari ini
+      if (id === "streak") { const plan = !!(from && from.dataset.plan); editPlan = plan; renderPlan(); renderStreak(); $("#swidget").hidden = plan; $("#sh-streak-h").textContent = plan ? "Daily Plan" : "Streak"; }
+      if (id === "level") renderIdeas();
+      if (id === "units") renderUnits();
+      if (id === "guess") renderHomeNext();
+    });
+    addEventListener("tl:sheeton", ({ detail: { id } }) => {
+      if (id === "guess") VO.auto(() => $("#sh-guess:not([hidden]) .hcard"), 300);
+      if (id === "units") $("#lunits [aria-current]")?.scrollIntoView({ block: "center" });
     });
     // ---- sambutan pertama kali: jelaskan app dengan bahasa awam, atur tutor, lalu langsung ke pelajaran pertama
     let obEl = null;
@@ -1965,7 +2006,7 @@
       obEl.querySelector(".ob-in").innerHTML = `<div data-noi18n>${VO.svg("hi", "wz wz-ob", 104)}
           <h2 id="ob-h" tabindex="-1">Pilih bahasa</h2><p class="ob-sub" lang="en">Choose your language</p>
           <div class="ob-opts">${one("id", "Bahasa Indonesia", "Penjelasan dalam bahasa Indonesia")}${one("en", "English", "Everything in English")}</div>
-          <p class="ob-note">Bisa diganti kapan saja di bar atas.<br><span lang="en">You can change it anytime in the top bar.</span></p></div>`;
+          <p class="ob-note">Bisa diganti kapan saja di menu Wizi.<br><span lang="en">You can change it anytime in the Wizi menu.</span></p></div>`;
       obEl.dataset.step = "lang"; obEl.scrollTop = 0;
       obEl.querySelector("#ob-h").focus({ preventScroll: true });
     };
@@ -2031,7 +2072,7 @@
         const k = b.dataset.ob;
         if (k === "next") return renderOb(step + 1);
         if (k === "back") return renderOb(Math.max(0, step - 1));
-        if (k === "skip") { closeOb(false); toast(LL("Rencana harian bisa diatur kapan saja di Home", "You can set a daily plan anytime on Home")); return; }
+        if (k === "skip") { closeOb(false); toast(LL("Rencana harian bisa diatur kapan saja di menu Wizi", "You can set a daily plan anytime in the Wizi menu")); return; }
         if (k === "done") { closeOb(true); return; }
         if (k === "go") { const n = nextNode(); closeOb(true); if (n) start(n.kind, n.id); }
       });
@@ -2044,10 +2085,8 @@
       });
     };
     window.TL_ONBOARD = openOb;
-    $("#hstart")?.addEventListener("click", ev => { if (!L.prof && !Object.keys(L.done).length) { ev.preventDefault(); openOb(); } });
     let obgo = false; try { obgo = sessionStorage.getItem("tl.obgo") === "1"; sessionStorage.removeItem("tl.obgo"); } catch {}
-    if (obgo || (fresh() && /^#?(beranda|top)?$/.test(location.hash))) setTimeout(openOb, obgo ? 0 : 350);
-    // dari kartu beranda langsung ke titik berikutnya di jalur
+    if (obgo || (fresh() && /^#?(beranda|top|belajar)?$/.test(location.hash))) setTimeout(openOb, obgo ? 0 : 350);
     // k = nomor tetap sebuah langkah (asal.js): kartu baru boleh disisipkan tanpa menggeser progres yang sudah tersimpan
     const stepKey = (l, i) => `${l.id}:${l.steps[i].k ?? i}`;
     const findStep = k => {
@@ -2072,87 +2111,125 @@
       return { u: w.u, acc: Math.round((1 - w.w / w.n) * 100), node: nodes.find(x => x.id === lid) };
     };
     const qsOf = ls => ls.flatMap(l => l.steps.map((s, i) => ({ ...s, key: stepKey(l, i) })).filter(s => s.t !== "card"));
-    let sel = null; // titik yang sedang dibuka gelembungnya
     const META = LE.meta || {};
 
-    const renderSide = () => {
-      const today = L.days[dayKey()] || 0, pct = Math.min(100, Math.round(today / GOAL * 100));
-      const doneN = nodes.filter(n => L.done[n.id]).length, lessonsDone = nodes.filter(n => n.kind === "lesson" && L.done[n.id]).length;
-      const missN = L.miss.filter(findStep).length, dueN = dueKeys().length;
-      $("#lside").innerHTML = `
-        <div class="le-stats">
-          <div class="le-stat${streakNow() ? " hot" : ""}">${GIC("flame")}<b>${streakNow()}</b><span>hari beruntun</span></div>
-          <div class="le-stat">${GIC("zap")}<b>${L.xp}</b><span>total XP</span></div>
-          <div class="le-stat">${IC("award")}<b>${lessonsDone}</b><span>pelajaran selesai</span></div>
-        </div>
-        <div class="le-box">
-          <div class="le-boxh">${IC("target")}<b>Daily Goal</b><span>${today}/${GOAL} XP</span></div>
-          <div class="le-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="${Math.min(today, GOAL)}" aria-label="Target harian"><i style="width:${pct}%"></i></div>
-          <p>${today >= GOAL ? "Target hari ini tercapai. Mantap!" : `Kurang ${GOAL - today} XP lagi. Satu pelajaran memberi 10 sampai 15 XP.`}</p>
-        </div>
-        ${!doneN ? "" : `<div class="le-box">
-          <div class="le-boxh">${IC("rotate-ccw")}<b>Review</b>${dueN ? `<span>${dueN} jatuh tempo</span>` : ""}</div>
-          <p>${dueN ? `${dueN} soal waktunya diulang hari ini, sebelum kamu lupa.` : missN ? `Ada ${missN} soal yang pernah salah. Ulangi sampai benar supaya nempel.` : "Soal yang sudah kamu jawab dijadwalkan ulang otomatis: makin sering benar, makin jarang muncul."}</p>
-          <button type="button" class="pill dark sm" data-le="practice" ${doneN ? "" : "disabled"}>${IC("dumbbell")}${dueN ? `Review ${dueN} soal` : missN ? "Ulangi yang salah" : "Latihan acak"}</button>
-        </div>`}
-        <div class="le-box le-tutor">
-          <div class="le-boxh">${IC("compass")}<b>Your Plan</b></div>
-          <p>${L.prof ? LL(`${L.prof.mins} menit sehari, target ${GOAL} XP.`, `${L.prof.mins} minutes a day, target ${GOAL} XP.`) : LL("Berapa menit sehari kamu mau belajar?", "How many minutes a day do you want to learn?")}</p>
-          <a class="pill light sm" href="#rencana" data-le="${L.prof ? "plan" : "ob"}">${IC("sliders-horizontal")}${L.prof ? LL("Ubah rencana", "Change plan") : LL("Atur rencana", "Set up a plan")}</a>
-        </div>
-`;
-    };
-
-    // ---- peta: satu halaman panjang berisi tiga tingkat. Tiap bagian bisa dibuka dan ditutup; yang sedang dijalani terbuka sendiri.
-    let secs = new Set(), secAt = "";
+    // ---- jalur: halaman pertama app. Satu tingkat, unit demi unit, tiap pelajaran satu bulatan; hanya satu yang menyala.
+    // Perintilan lain (tebakan, berita, ulangan, streak, tingkat, daftar unit) cukup jadi ikon yang membuka lembar kecil.
+    let sel = null, viewLv = "", nowId = ""; // sel: bulatan yang keterangannya terbuka; viewLv: tingkat yang sedang dilihat (kosong = yang sedang dijalani)
+    const viewed = () => JP.find(p => p.id === viewLv) || activePath();
+    const isFresh = () => !Object.keys(L.done).length;
+    // lengkungan jalur, piksel dari tengah. Unit yang sedang dijalani selalu ke kanan (ikon samping ada di kiri), unit di sebelahnya bergantian.
+    const WAVE = [0, 44, 62, 48, 16, -18, -44, -30, 0, 30];
+    const POSES = ["yay", "wow", "wink", "hi", "love", "hmm", "party"];
+    function renderTop() {
+      const p = viewed(), n = streakNow(), hot = (L.days[dayKey()] || 0) > 0, lv = $("#tblevel"), st = $("#tbstreak"), mp = $("#mnplan");
+      if (lv) { lv.innerHTML = `${IC(p.icon)}<b>${esc(p.title)}</b>`; lv.setAttribute("aria-label", LL(`Tingkat ${p.title}. Lihat semua tingkat`, `Level: ${p.title}. See all levels`)); lv.title = "Levels"; }
+      if (st) { st.innerHTML = `${GIC("flame")}<b>${n}</b>`; st.classList.toggle("hot", hot); st.setAttribute("aria-label", LL(`Streak ${n} hari`, `${n} day streak`)); st.title = "Streak"; }
+      if (mp) mp.textContent = L.prof ? LL(`${L.prof.mins} menit`, `${L.prof.mins} min`) : LL("Atur", "Set");
+    }
+    // ikon di samping jalur; titik merah berarti ada yang baru atau waktunya diulang
+    function renderExtras() {
+      const el = $("#lx"); if (!el) return;
+      const nw = window.TL_NEWS && window.TL_NEWS(), due = dueKeys().length || L.miss.filter(findStep).length;
+      const tile = (attr, ic, lab, dot, tag = "button") => `<${tag}${tag === "button" ? ' type="button"' : ""} class="lx" ${attr}><span class="lx-i">${IC(ic)}</span><b>${lab}</b>${dot ? `<i class="lx-d"></i><span class="sr">${LL("Baru", "New")}</span>` : ""}</${tag}>`;
+      el.innerHTML = [
+        TB.length ? tile(`data-sheet="guess" title="${LL("Tebakan hari ini", "Today's guess")}"`, "circle-help", LL("Tebak", "Guess"), tb.a === null || tb.d !== dayKey()) : "",
+        nw ? tile(`href="#harian" title="${esc(nw.title)}"`, "newspaper", LL("Berita", "News"), !nw.read, "a") : "",
+        isFresh() ? "" : tile(`data-le="practice" title="${due ? LL("Ada soal yang waktunya diulang", "Some questions are due") : LL("Latihan acak", "Random practice")}"`, "rotate-ccw", LL("Ulang", "Review"), due > 0)
+      ].join("");
+    }
     const renderPath = () => {
-      const nx = nextNode(), cs = nx && stageWith(nx.id), ap = activePath(), hi = nx ? SEQ.indexOf(nx) : SEQ.length;
-      if (cs && cs.id !== secAt) { secs = new Set([cs.id]); secAt = cs.id; }
-      const row = (n, p) => {
-        const done = !!L.done[n.id], st = done ? "done" : n === nx ? "cur" : SEQ.indexOf(n) < hi ? "free" : "lock";
-        const qn = n.kind === "lesson" ? n.l.steps.filter(x => x.t !== "card").length : 0, open = sel === n.id || st === "cur", no = stepNo(p, n);
+      const nx = nextNode(), cs = nx && stageWith(nx.id), hi = nx ? SEQ.indexOf(nx) : SEQ.length, p = viewed(), here = nx ? p.st.indexOf(cs) : 0; // semua tamat: ikon samping tetap ada, di unit pertama
+      const node = (n, i, dir) => {
+        const done = !!L.done[n.id], cur = n === nx, st = done ? "done" : cur ? "cur" : SEQ.indexOf(n) < hi ? "free" : "lock", rev = n.kind === "review", open = sel === n.id && !cur;
+        const no = stepNo(p, n), name = rev ? LL("Ulangan unit", "Unit review") : TLT(n.title);
         const info = st === "lock" ? LL("Selesaikan yang sebelumnya dulu, supaya yang ini gampang diikuti.", "Finish the ones before this first, so it's easy to follow.")
-          : n.kind === "review" ? LL("Campuran soal dari bagian ini, supaya benar-benar nempel.", "Mixed questions from this stage, so it really sticks.")
-          : META[n.id] ? META[n.id].goal : LL(`${qn} soal, sekitar 3 menit.`, `${qn} questions, about 3 minutes.`);
-        const btn = st === "lock" ? ["light sm", "play", LL("Buka saja", "Open anyway")] : done ? ["light sm", "rotate-ccw", LL("Ulangi", "Redo")] : ["flame", "play", Object.keys(L.done).length ? LL("Lanjut", "Continue") : LL("Mulai", "Start")];
-        return `<li class="pt-li ${st}${open ? " open" : ""}${n.kind === "review" ? " rev" : ""}">
-            <button type="button" class="pt-node" data-node="${n.id}" aria-expanded="${open}" aria-label="${esc(`${no ? `${LL("Pelajaran", "Lesson")} ${no}: ` : ""}${TLT(n.title)}${st === "lock" ? LL(", terkunci", ", locked") : done ? LL(", selesai", ", done") : ""}`)}"><span class="pt-dot">${done ? IC("check") : n.kind === "review" ? IC("trophy") : no}</span><b>${esc(TLT(n.title))}</b></button>
-            ${open ? `<div class="pt-open"><p>${esc(info)}</p><button type="button" class="pill ${btn[0]}" data-le="start" data-id="${n.id}">${IC(btn[1])}${btn[2]}</button></div>` : ""}
+          : rev ? LL("Campuran soal dari unit ini, supaya benar-benar nempel.", "Mixed questions from this unit, so it really sticks.")
+          : META[n.id] ? META[n.id].goal : LL("Sekitar 3 menit.", "About 3 minutes.");
+        const btn = st === "lock" ? ["light", "play", LL("Buka saja", "Open anyway")] : done ? ["light", "rotate-ccw", LL("Ulangi", "Redo")] : ["flame", "play", LL("Mulai", "Start")];
+        const lab = `${no ? `${LL("Pelajaran", "Lesson")} ${no}: ` : ""}${name}${st === "lock" ? LL(", terkunci", ", locked") : done ? LL(", selesai", ", done") : cur ? LL(", mulai", ", start") : ""}`;
+        return `<li class="jn ${st}${open ? " open" : ""}${rev ? " rev" : ""}" style="--x:${WAVE[i % WAVE.length] * dir}px">
+            ${cur ? `<button type="button" class="jn-go" data-le="start" data-id="${n.id}" tabindex="-1" aria-hidden="true"><b>${LL("Mulai", "Start")}</b><span>${esc(name)}</span></button>` : ""}
+            <button type="button" class="jn-b" ${cur ? `data-le="start" data-id="${n.id}"` : `aria-expanded="${open}"`} data-node="${n.id}" aria-label="${esc(lab)}"><span class="jn-i">${IC(rev ? "trophy" : done ? "check" : n.icon)}</span>${cur ? "" : `<span class="jn-t" aria-hidden="true">${esc(name)}</span>`}</button>
+            ${open ? `<div class="jn-pop"><b>${esc(name)}</b><p>${esc(info)}</p><button type="button" class="pill ${btn[0]}" data-le="start" data-id="${n.id}">${IC(btn[1])}${btn[2]}</button></div>` : ""}
           </li>`;
       };
-      const stage = (x, p) => {
-        const d = x.ls.filter(n => L.done[n.id]).length, fin = x.ns.every(n => L.done[n.id]), open = secs.has(x.id);
-        return `<section class="pt-st${open ? " open" : ""}${fin ? " fin" : ""}${x === cs ? " here" : ""}" id="${x.id}">
-          <h4><button type="button" class="pt-sb" data-sec="${x.id}" aria-expanded="${open}"><span class="pt-si">${IC(fin ? "check" : x.icon)}</span><span class="pt-sx"><b>${esc(x.title)}</b><em>${esc(x.line)}</em></span><span class="pt-sn">${d}/${x.ls.length}</span>${IC("chevron-down")}</button></h4>
-          ${open ? `<ol class="pt-ol">${x.ns.map(n => row(n, p)).join("")}</ol>` : ""}</section>`;
+      const unit = (x, k) => {
+        const on = k === here, dir = (k - Math.max(0, here)) % 2 ? -1 : 1, fin = x.ns.every(n => L.done[n.id]);
+        const wz = on ? `<div class="lu-wz" data-vo="main" data-say="${VO.pick("start", isFresh() ? 0 : 2)}">${VO.btn(isFresh() ? "hi" : POSES[k % POSES.length], "", 132)}</div>` : `<div class="lu-wz" aria-hidden="true">${VO.svg(POSES[k % POSES.length], "", 132)}</div>`;
+        return `<section class="lu${on ? " here" : fin ? " fin" : ""}${dir < 0 ? " kiri" : ""}${x.ns.some(n => n.id === sel) ? " pop" : ""}" id="${x.id}" aria-labelledby="${x.id}-h">
+          <header class="lu-b"><div><p>${LL(`Unit ${k + 1} dari ${p.st.length}`, `Unit ${k + 1} of ${p.st.length}`)}</p><h2 id="${x.id}-h" tabindex="-1">${esc(x.title)}</h2></div><button type="button" class="lu-l" data-sheet="units" aria-haspopup="dialog" aria-label="${LL("Lihat semua unit", "See all units")}" title="Units">${IC("list")}</button></header>
+          <div class="lu-w"><div class="lu-s">${on ? `<div class="lxs" id="lx"></div>` : ""}${wz}</div><ol class="lu-ol">${x.ns.map((n, i) => node(n, i, dir)).join("")}</ol></div></section>`;
       };
-      $("#lpath").innerHTML = JP.map((p, i) => { const [d, t] = progOf(p), on = p === ap;
-        return `<section class="pt-tier${on ? " on" : ""}" id="jalur-${p.id}" aria-labelledby="jalur-${p.id}-h"><header class="pt-head">
-          <span class="pt-ic">${IC(d === t ? "check" : p.icon)}</span>
-          <div class="pt-hx"><p class="pt-k">${on ? LL("Kamu di sini", "You are here") : LL(`Tingkat ${i + 1} dari ${JP.length}`, `Level ${i + 1} of ${JP.length}`)}</p><h3 id="jalur-${p.id}-h" tabindex="-1">${esc(p.title)}</h3><p class="pt-line">${esc(p.line)}</p></div>
-          <div class="pt-prog"><div class="le-meter" role="progressbar" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${d}" aria-label="${LL("Kemajuan", "Progress")}: ${esc(p.title)}"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></div><span>${d === t ? LL("Tamat!", "Finished!") : LL(`${d} dari ${t} pelajaran`, `${d} of ${t} lessons`)}</span></div>
-        </header>${p.st.map(x => stage(x, p)).join("")}</section>`; }).join("");
+      const up = JP[JP.indexOf(p) + 1];
+      $("#lpath").innerHTML = p.st.map(unit).join("") + (up ? `<section class="jalur-end"><p>${LL("Tingkat berikutnya", "Next level")}</p><h2>${esc(up.title)}</h2><p>${esc(up.line)}</p><button type="button" class="pill light" data-tier="${up.id}">${LL("Lihat isinya", "Take a look")}${IC("arrow-right")}</button></section>` : "");
+      const moved = nowId !== (nx ? nx.id : ""); nowId = nx ? nx.id : "";
+      renderExtras(); renderTop(); fitGo(); watchNow();
+      return moved;
     };
-    // ---- beranda: tiga tingkat, dari yang paling mudah
-    const renderIdeas = () => { const grid = $("#idegrid"); if (!grid) return;
+    // balon "Mulai" digeser menjauh kalau menyentuh ikon atau Wizlet di sampingnya
+    const fitGo = () => {
+      const g = $("#lpath .jn-go"); if (!g || !g.offsetParent) return;
+      g.style.setProperty("--g", "0px");
+      const r = g.getBoundingClientRect(), box = $("#lpath").getBoundingClientRect(); let d = 0;
+      for (const e of g.closest(".lu").querySelectorAll(".lx,.lu-wz")) { const q = e.getBoundingClientRect(); if (q.bottom > r.top - 4 && q.top < r.bottom + 4) d = Math.max(d, q.right + 10 - r.left); }
+      g.style.setProperty("--g", `${Math.round(Math.min(d, Math.max(0, box.right - r.right)))}px`);
+    };
+    addEventListener("resize", fitGo);
+    // tombol kembali: muncul saat pelajaran berikutnya tidak terlihat di layar
+    let nowIO = null;
+    const watchNow = () => {
+      const b = $("#lnow"), c = $("#lpath .jn.cur"); if (nowIO) nowIO.disconnect(); nowIO = null;
+      const show = up => { b.hidden = false; b.innerHTML = IC(up ? "arrow-up" : "arrow-down"); };
+      b.setAttribute("aria-label", LL("Kembali ke pelajaranmu", "Back to your lesson")); b.title = b.getAttribute("aria-label");
+      if (!nowId) { b.hidden = true; return; }
+      if (!c) return show(JP.indexOf(activePath()) < JP.indexOf(viewed()));
+      nowIO = new IntersectionObserver(([e]) => { if (e.isIntersecting || !e.rootBounds) b.hidden = true; else show(e.boundingClientRect.top < innerHeight / 2); }, { rootMargin: `-${topbar.offsetHeight + 60}px 0px -${mqTab.matches ? 90 : 0}px 0px` });
+      nowIO.observe(c);
+    };
+    const scrollY1 = (y, smooth) => scrollTo({ top: Math.max(0, Math.round(y)), behavior: smooth && !reduceMotion() ? "smooth" : "instant" });
+    const unitY = u => u === $("#lpath").firstElementChild ? 0 : u.getBoundingClientRect().top + scrollY - topbar.offsetHeight - 8;
+    const toNow = smooth => {
+      if (viewed() !== activePath()) { viewLv = ""; sel = null; renderPath(); }
+      const c = $("#lpath .jn.cur"); if (!c) return scrollY1(0, smooth);
+      const y = unitY(c.closest(".lu")), r = c.getBoundingClientRect(), low = r.bottom + scrollY + 24 - (innerHeight - (mqTab.matches ? 90 : 0));
+      scrollY1(low > y ? r.top + scrollY - innerHeight * .42 : y, smooth);
+    };
+    window.TL_NOW = toNow;
+    // daftar unit di tingkat yang sedang dilihat, dan tiga tingkatnya
+    const renderUnits = () => {
+      const p = viewed(), nx = nextNode(), cs = nx && stageWith(nx.id);
+      $("#lunits").innerHTML = p.st.map((x, k) => { const d = x.ls.filter(n => L.done[n.id]).length, fin = x.ns.every(n => L.done[n.id]);
+        return `<li><button type="button" class="ul-b${fin ? " fin" : ""}" data-unit="${x.id}"${x === cs ? ' aria-current="true"' : ""}><span class="ul-i">${IC(fin ? "check" : x.icon)}</span><span class="ul-x"><b>${k + 1}. ${esc(x.title)}</b><em>${esc(x.line)}</em></span><span class="ul-n">${d}/${x.ls.length}</span></button></li>`; }).join("");
+    };
+    const renderIdeas = () => {
       const ap = activePath();
-      grid.innerHTML = JP.map(p => { const [d, t] = progOf(p), on = p === ap;
-        return `<li class="tpc${on ? " on" : ""}${d === t ? " fin" : ""}"><button type="button" data-tier="${p.id}"${on ? ' aria-current="true"' : ""}>
+      $("#idegrid").innerHTML = JP.map(p => { const [d, t] = progOf(p), on = p === ap;
+        return `<li class="tpc${on ? " on" : ""}${d === t ? " fin" : ""}"><button type="button" data-tier="${p.id}"${p === viewed() ? ' aria-current="true"' : ""}>
           <span class="tpc-ic">${IC(d === t ? "check" : p.icon)}</span><span class="tpc-t"><b>${esc(p.title)}</b><em>${esc(p.line)}</em></span>
           <span class="tpc-f"><span class="tpc-bar" aria-hidden="true"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></span><small>${d === t ? LL("Tamat", "Done") : d ? LL(`${d} dari ${t} pelajaran`, `${d} of ${t} lessons`) : on ? LL("Mulai di sini", "Start here") : LL(`${t} pelajaran`, `${t} lessons`)}</small></span>
         </button></li>`; }).join("");
-      $("#idelede").textContent = LL("Satu jalan dari nol. Makin ke bawah, makin sulit.", "One road from zero. The further down, the harder it gets."); };
-    const toEl = id => requestAnimationFrame(() => { const e = document.getElementById(id); if (!e) return; const y = e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 140); scrollTo({ top: Math.max(0, y) }); e.querySelector("h3,h4 button")?.focus({ preventScroll: true }); });
-    // dibuka dari Home, History, Today's Read, dan Games: buka bagian yang tepat, lalu gulir ke sana
-    const showStage = (x, at = x.id) => { secs.add(x.id); sel = null; goPane("belajar", { scroll: false }); renderPath(); setTimeout(() => toEl(at), 60); };
-    const showTier = id => { const p = JP.find(x => x.id === id); if (!p) return; sfx("tap"); showStage(p.st.find(x => x.ns.some(n => !L.done[n.id])) || p.st[0], `jalur-${id}`); };
+    };
+    // dibuka dari lembar, History, Today's Read, dan Games: tampilkan tingkatnya, lalu gulir ke unitnya
+    const showStage = x => {
+      const p = JP.find(q => q.st.includes(x)); if (!p) return;
+      closeSheet(true); goPane("belajar", { scroll: false }); viewLv = p.id; sel = null; renderPath();
+      requestAnimationFrame(() => { const u = document.getElementById(x.id); scrollY1(unitY(u)); u.querySelector("h2").focus({ preventScroll: true }); });
+    };
+    const showTier = id => { const p = JP.find(x => x.id === id); if (!p) return; sfx("tap"); if (p === activePath()) { closeSheet(true); return toNow(); } showStage(p.st.find(x => x.ns.some(n => !L.done[n.id])) || p.st[0]); };
     window.TL_SHOW = {
       idea: id => { const x = STS.find(s => s.id === "bab-" + id); if (x) showStage(x); },
       unit: ui => { const u = LE.units[ui], x = u && stageWith(u.lessons[0].id); if (x) showStage(x); }
     };
-    $("#idegrid")?.addEventListener("click", ev => { const a = ev.target.closest("[data-tier]"); if (a) showTier(a.dataset.tier); });
-    const renderLearn = () => { renderPath(); renderSide(); renderIdeas(); };
+    $("#idegrid").addEventListener("click", ev => { const a = ev.target.closest("[data-tier]"); if (a) showTier(a.dataset.tier); });
+    $("#lunits").addEventListener("click", ev => { const a = ev.target.closest("[data-unit]"); if (a) { sfx("tap"); showStage(STS.find(x => x.id === a.dataset.unit)); } });
+    $("#lnow").addEventListener("click", () => { sfx("tap"); toNow(true); });
+    const renderLearn = () => renderPath();
     renderLearn(); renderPlan(); renderStreak();
+    // berita dimuat sesudah file ini, dan tinggi banner bisa berubah saat hurufnya selesai dimuat
+    document.addEventListener("DOMContentLoaded", () => { renderExtras(); fitGo(); if (SHEETOF[location.hash.slice(1)]) openSheet(SHEETOF[location.hash.slice(1)]); });
+    addEventListener("tl:pane", e => { if (e.detail === "belajar") { renderExtras(); fitGo(); } });
+    if (curPane === "belajar") { toNow(); let moved = false; addEventListener("wheel", () => { moved = true; }, { once: true, passive: true }); addEventListener("touchmove", () => { moved = true; }, { once: true, passive: true }); if (document.fonts) document.fonts.ready.then(() => { fitGo(); if (!moved && curPane === "belajar" && !shOpen && scrollY) toNow(); }); }
 
     // ---- pemutar pelajaran
     const ov = $("#lesson");
@@ -2225,6 +2302,7 @@
     const ulang = st => { const q = S.queue; let z = q.length; while (z - 1 > S.i && q[z - 1].t === "card") z--; q.splice(z, 0, st); };
     const lessonSteps = l => l.steps.map((s, i) => ({ ...s, key: stepKey(l, i), _src: s }));
     const start = (kind, id) => {
+      closeSheet(true);
       let steps = [], title = "", xp = 10, node = null;
       if (kind === "lesson") { node = nodes.find(n => n.id === id); title = node.title; steps = lessonSteps(node.l); muatMudah(); xp = L.done[id] ? 5 : 10; }
       if (kind === "review") { node = nodes.find(n => n.id === id); title = node.title; steps = shuffle(qsOf(node.u.lessons)).slice(0, 10); xp = L.done[id] ? 5 : 20; }
@@ -2250,7 +2328,7 @@
       if (meta) drawIntro(); else drawStep();
       ov.querySelector(".le-x")?.focus();
     };
-    const close = () => { if (!ov.hidden) sfx("close"); ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; VO.reset(); renderLearn(); };
+    const close = () => { if (!ov.hidden) sfx("close"); ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; VO.reset(); sel = null; if (renderLearn() && curPane === "belajar") toNow(true); };
     const heartsHtml = () => `<span class="le-hearts" aria-label="${S.hearts} nyawa">${GIC("heart")}<b>${S.hearts}</b></span>`;
     const talkEl = () => ov.hidden ? null : ov.querySelector(".le-fb[data-vo]") || ov.querySelector(".le-in"), talk = delay => VO.auto(talkEl, delay);
     const say = (mood, bub) => `<div class="le-say">${WZB(mood)}${bub}</div>`;
@@ -2598,13 +2676,12 @@
       const a = ev.target.closest("[data-le]");
       if (a && a.dataset.le === "start") { const n = nodes.find(x => x.id === a.dataset.id); sel = null; return start(n.kind, n.id); }
       if (a && a.dataset.le === "practice") return start("practice");
-      if (a && a.dataset.le === "ob") { ev.preventDefault(); return openOb(); }
-      if (a && a.dataset.le === "plan") { ev.preventDefault(); editPlan = true; renderPlan(); goPane("beranda", { scroll: false }); setTimeout(() => $("#tplan")?.scrollIntoView({ block: "start" }), 60); return; }
-      const sb = ev.target.closest("[data-sec]"); if (sb) { const id = sb.dataset.sec; if (!secs.delete(id)) secs.add(id); sfx("tap"); renderPath(); $(`[data-sec="${id}"]`)?.focus({ preventScroll: true }); return; }
+      const tr = ev.target.closest("[data-tier]"); if (tr) return showTier(tr.dataset.tier);
       const b = ev.target.closest("[data-node]");
-      if (b) { sel = sel === b.dataset.node ? null : b.dataset.node; renderPath(); $(`[data-node="${b.dataset.node}"]`)?.focus(); return; }
-      if (sel && !ev.target.closest(".pt-open")) { sel = null; renderPath(); }
+      if (b) { sel = sel === b.dataset.node ? null : b.dataset.node; sfx("tap"); renderPath(); $(`[data-node="${b.dataset.node}"]`)?.focus({ preventScroll: true }); $(".jn-pop")?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" }); return; }
+      if (sel && !ev.target.closest(".jn-pop")) { sel = null; renderPath(); }
     });
+    document.addEventListener("keydown", ev => { if (ev.key !== "Escape" || !sel || shOpen || !ov.hidden) return; const id = sel; sel = null; renderPath(); $(`[data-node="${id}"]`)?.focus({ preventScroll: true }); });
     window.__learn = { start, L, nodes, next: nextNode, draw: () => drawStep(), easy: muatMudah, get S() { return S; } };
   }
 
