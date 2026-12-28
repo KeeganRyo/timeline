@@ -3626,7 +3626,7 @@ button.wzb{cursor:pointer}
 :root[data-theme]{--btnlow:color-mix(in srgb,var(--btn) 72%,#000);--node:#eeebf6;--nodelow:#ddd8ea;--nodeink:#8d869f}
 :root[data-theme=dark]{--node:#3b404b;--nodelow:#30343d;--nodeink:#9aa1b0}
 /* tombol di bar yang menempel selalu terlihat: fokus ke sana tidak boleh menggulir halaman (scroll-padding di html) */
-:is(.topbar,.lu-b) :is(a,button){scroll-margin-top:calc(-1*(var(--navh) + 28px))}
+:is(.topbar,.lu-b) :is(a,button){--sm:calc(var(--navh) + 28px);scroll-margin:calc(-1*var(--sm)) 0 var(--sm)}
 /* bar atas: Wizlet membuka menu, lalu tingkat, streak, dan cari */
 .brand{border:0;padding:0;background:none;font:inherit;cursor:pointer}
 .brand .logo{width:40px;height:40px;overflow:hidden}
