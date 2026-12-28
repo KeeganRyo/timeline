@@ -1433,53 +1433,53 @@
 "ok6": "Spell sukses!",
 "ok7": "Wah, kamu cepat belajar!",
 "ok8": "Betul banget!",
-"bad1": "Hampir! Nggak apa-apa, kok.",
-"bad2": "Belum tepat, nih. Yuk, kita lihat jawabannya.",
-"bad3": "Ups! Nah, ini yang benar.",
-"again1": "Tenang aja, nanti kita ulang lagi, ya.",
-"pick1": "Pilih yang tepat, ya.",
-"pick2": "Menurut kamu yang mana ya?",
+"bad1": "Hampir! Nggak apa-apa kok.",
+"bad2": "Belum tepat nih. Kita lihat jawabannya yuk.",
+"bad3": "Ups! Nah ini yang benar.",
+"again1": "Tenang aja, nanti kita ulang lagi.",
+"pick1": "Pilih jawaban yang tepat.",
+"pick2": "Menurut kamu yang mana?",
 "pick3": "Hmm, coba tebak!",
-"pick4": "Ayo, kamu pasti bisa!",
-"tf1": "Ini benar atau salah ya?",
+"pick4": "Ayo kamu pasti bisa!",
+"tf1": "Ini benar atau salah?",
 "tf2": "Hmm, ini benar gak ya?",
-"match1": "Cari pasangannya, yuk!",
-"match2": "Mana ya yang cocok?",
-"build1": "Susun kalimatnya, ya.",
-"build2": "Kata apa ya yang berikutnya?",
-"blank1": "Lengkapi kalimatnya, ya.",
-"blank2": "Kata apa ya yang hilang?",
-"order1": "Urutkan, yuk!",
-"order2": "Mana ya yang lebih dulu?",
-"when1": "Kapan ya ini terjadi?",
-"start1": "Yuk, mulai!",
+"match1": "Cari pasangannya yuk!",
+"match2": "Mana yang cocok?",
+"build1": "Coba susun kalimatnya.",
+"build2": "Kata berikutnya apa?",
+"blank1": "Coba lengkapi kalimatnya.",
+"blank2": "Kata apa yang hilang?",
+"order1": "Coba urutkan!",
+"order2": "Mana yang lebih dulu?",
+"when1": "Ini terjadinya kapan?",
+"start1": "Yuk kita mulai!",
 "start2": "Udah siap belajar? Ayo!",
-"start3": "Halo lagi! Lanjut belajar, yuk.",
-"sim1": "Coba geser, terus lihat apa yang terjadi!",
+"start3": "Halo lagi! Lanjut belajar yuk.",
+"sim1": "Coba geser, lalu lihat apa yang terjadi!",
 "end1": "Pelajaran selesai! Keren!",
 "end2": "Satu langkah lagi. Hebat!",
 "perfect1": "Semua benar! Luar biasa!",
-"out1": "Nggak apa-apa. Kita coba lagi, ya.",
-"home1": "Tebak dulu, yuk!",
-"tebak1": "Yuk, kita lihat!",
+"out1": "Nggak apa-apa. Kita coba lagi.",
+"home1": "Tebak dulu yuk!",
+"tebak1": "Yuk kita lihat!",
 "cerita1": "Selesai! Sekarang kamu tahu deh uangnya ke mana.",
-"ob0": "Halo, aku Wizlet! Di sini kamu belajar gambaran besar ekonomi, tanpa pusing. Belum tahu apa-apa? Justru pas banget. Kita mulai dari nol, ya.",
+"ob0": "Halo, aku Wizlet! Di sini kamu belajar gambaran besar ekonomi, tanpa pusing. Belum tahu apa-apa? Justru pas banget. Kita mulai dari nol.",
 "ob1": "Kamu mau belajar berapa menit sehari?",
-"ob2": "Rencana kamu udah siap! Ayo, kita mulai.",
+"ob2": "Rencana kamu udah siap! Ayo kita mulai.",
 "g-susun": "Susun kejadian sejarah dari yang paling lama sampai yang paling baru. Kamu cuma melihat judulnya aja tanpa tahunnya.",
 "g-tahun": "Ada lima kejadian dan lima tebakan tahun. Makin dekat tebakan kamu, makin besar poinnya.",
 "g-rima": "Sejarah itu gak berulang persis, tapi polanya mirip-mirip, atau \"berima\". Baca dulu situasi rekaannya lalu tebak, pola lama mana yang sedang terulang.",
 "g-siapa": "Ada delapan kutipan asli dari investor, pengusaha, dan pemikir. Coba tebak, siapa yang mengatakannya.",
 "g-bank": "Kamu jadi ketua bank sentral selama dua belas kuartal. Jaga inflasinya dekat dengan target dua koma lima persen, tapi jangan sampai ekonominya mati.",
-"p-susun": "Yang ini ditaruh di mana ya?",
+"p-susun": "Yang ini ditaruh di mana?",
 "p-tahun": "Ini tahun berapa ya?",
-"p-rima": "Ini mirip pola yang mana ya?",
+"p-rima": "Ini mirip pola yang mana?",
 "p-siapa": "Siapa ya yang bilang ini?",
 "p-bank": "Mau dinaikkan, ditahan, atau diturunkan?",
-"r-bank": "Oke, kita lihat efeknya, ya.",
+"r-bank": "Oke, kita lihat efeknya.",
 "gend1": "Selesai! Mau main lagi gak?",
 "gend2": "Rekor baru! Keren!",
-"daily1": "Ini berita hari ini. Bacanya pelan-pelan aja, ya.",
+"daily1": "Ini berita hari ini. Bacanya pelan-pelan aja.",
 "daily2": "Kamu udah selesai baca. Mantap!",
 "u0l1-0": "Kamu mau lima mainan, tapi uang kamu cuma cukup untuk satu. Semua orang punya masalah yang sama, lho, termasuk negara.",
 "u0l1-2": "Udara itu ada di mana-mana, jadi gratis. Nah, barang lain kan terbatas, jadi kita harus memilih. Itu yang dipelajari di ekonomi.",
@@ -1690,7 +1690,7 @@
 "u24l2-3": "Lampu di rumah kamu itu kebanyakan menyala dari batu bara. Menggantinya memang bagus untuk bumi, tapi butuh uang yang banyak.",
 "u24l3-0": "Sekarang orang gak cuma bertanya untungnya berapa. Mereka juga bertanya, caranya baik gak ya?",
 "u24l3-2": "Dunia bisa aja berhenti pakai batu bara. Kalau gitu, tambang yang mahal pun jadi gak berharga.",
-"u24l3-4": "Bungkusnya memang bergambar daun, tapi isinya belum tentu ramah lingkungan. Jadi tanya buktinya, ya.",
+"u24l3-4": "Bungkusnya memang bergambar daun, tapi isinya belum tentu ramah lingkungan. Jadi tanya buktinya.",
 "u25l1-0": "Kartu kredit itu kayak teman yang membayari belanja kamu dulu. Nanti kamu ganti, dan kalau telat, ada tambahannya.",
 "u25l1-1": "Utang kamu satu juta, tapi kamu cuma membayar lima puluh ribu. Sisanya terus bertambah, kayak bola salju.",
 "u25l1-3": "Satu cicilan kecil itu terasa ringan. Tapi sepuluh cicilan kecil bersamaan jadi berat, kayak tas yang isinya batu.",
@@ -1724,7 +1724,7 @@
 "u28l1-3": "Dengan mesin, satu orang bisa membuat lebih banyak. Pertanyaannya, siapa ya yang menikmati hasilnya?",
 "u28l2-0": "Kamu mengetik pertanyaan lalu komputer menjawab kayak orang. Itu pertama kali terasa nyata di akhir tahun dua ribu dua puluh dua.",
 "u28l2-1": "Dulu robot mengangkat barang di pabrik. Sekarang ada komputer yang bisa membantu menulis surat.",
-"u28l2-3": "AI itu kadang kayak teman yang menjawab dengan yakin, padahal mengarang. Jadi, periksa lagi, ya.",
+"u28l2-3": "AI itu kadang kayak teman yang menjawab dengan yakin, padahal mengarang. Jadi periksa lagi.",
 "u28l3-0": "Kalkulator itu gak menggantikan guru matematika. Yang untung itu orang yang pandai memakainya.",
 "u28l3-2": "Membuat AI itu mahal banget, jadi cuma beberapa perusahaan yang bisa. Nah, merekalah yang pertama menikmati untungnya.",
 "u28l3-4": "Dulu cukup belajar sekali aja di sekolah. Sekarang lebih baik belajar sedikit setiap hari, kayak yang kamu lakukan ini.",
@@ -2074,43 +2074,43 @@
 "u47l3-0r": "Makin pandai kita membuat barang, makin tinggi kita naik. Lubangnya itu seperti harga yang melonjak, atau panik.",
 "u47l3-1r": "Utang dolar membengkak, orang panik, dan harga melonjak. Butuh bertahun-tahun sampai bisa tumbuh lagi.",
 "u47l3-6r": "Pelajaran berikutnya sedikit lebih sulit, tapi semuanya memakai yang sudah kamu pelajari.",
-"tb0": "Tebak dulu, yuk! Uang seratus ribu disimpan di laci selama sepuluh tahun. Nanti bisa beli barang sebanyak sekarang gak ya?",
-"tb1": "Tebak dulu, yuk! Harga cabai tiba-tiba naik dua kali lipat. Siapa ya yang malah senang?",
-"tb2": "Tebak dulu, yuk! Semua nasabah menarik uangnya di hari yang sama. Banknya sanggup gak ya membayar semuanya?",
-"tb3": "Tebak dulu, yuk! Rupiah melemah terhadap dolar. Harga mi instan bisa ikut naik gak ya?",
-"tb4": "Tebak dulu, yuk! Negara itu bisa mencetak uang. Kalau dicetak dua kali lipat, semua orang jadi kaya gak ya?",
-"tb5": "Tebak dulu, yuk! Ada yang menawarkan untung sepuluh persen sebulan, katanya pasti, dan tanpa risiko. Ini tanda apa ya?",
-"tb6": "Tebak dulu, yuk! Harga beras dipatok jauh di bawah harga pasar. Berasnya jadi gimana ya?",
-"tb7": "Tebak dulu, yuk! Uang kamu tumbuh enam persen setahun. Kira-kira berapa lama ya sampai jadi dua kali lipat?",
-"tb8": "Tebak dulu, yuk! Kamu kuliah selama empat tahun dan uang kuliahnya gratis. Berarti gak ada biayanya dong?",
-"tb9": "Tebak dulu, yuk! Suku bunga bank naik. Harga saham biasanya cenderung gimana ya?",
-"tb10": "Tebak dulu, yuk! Kamu beli aset seratus juta dan delapan puluh juta di antaranya itu utang. Lalu harganya turun dua puluh persen. Sisa modal kamu berapa ya?",
-"tb11": "Tebak dulu, yuk! Pendapatan terbesar negara Indonesia itu dari mana ya?",
-"tb12": "Tebak dulu, yuk! Uang kertas seratus ribu itu dijamin dengan emas di bank gak ya?",
-"tb13": "Tebak dulu, yuk! Gaji kamu naik dan masuk ke tarif pajak lima belas persen. Jadi seluruh gaji kamu kena lima belas persen gak ya?",
-"tb14": "Tebak dulu, yuk! Negara A memasang tarif impor yang tinggi. Siapa ya yang biasanya paling banyak menanggung biayanya?",
-"tb15": "Tebak dulu, yuk! Ada mesin uap, listrik lalu internet. Teknologi baru itu lebih sering apa ya?",
-"tb16": "Tebak dulu, yuk! Cicilan tiga ratus ribu sebulan, pasti lebih murah gak ya daripada lima ratus ribu?",
-"tb17": "Tebak dulu, yuk! Tabungan di bank itu dijamin LPS sampai berapa ya untuk tiap nasabah di tiap bank?",
-"tb18": "Tebak dulu, yuk! Kata \"ekonomi\" itu dari bahasa Yunani. Arti awalnya apa ya?",
-"tb19": "Tebak dulu, yuk! Dalam jangka panjang, negara jadi makmur itu terutama karena apa ya?",
-"tb20": "Tebak dulu, yuk! Rupiah melemah terhadap dolar. Siapa ya yang diuntungkan?",
-"b-kopi-tebak": "Kamu beli sebungkus kopi, harganya seratus koin. Petaninya dapat berapa koin, ya?",
+"tb0": "Tebak dulu yuk! Uang seratus ribu disimpan di laci selama sepuluh tahun. Nanti bisa beli barang sebanyak sekarang gak ya?",
+"tb1": "Tebak dulu yuk! Harga cabai tiba-tiba naik dua kali lipat. Siapa ya yang malah senang?",
+"tb2": "Tebak dulu yuk! Semua nasabah menarik uangnya di hari yang sama. Banknya sanggup gak ya membayar semuanya?",
+"tb3": "Tebak dulu yuk! Rupiah melemah terhadap dolar. Harga mi instan bisa ikut naik gak?",
+"tb4": "Tebak dulu yuk! Negara itu bisa mencetak uang. Kalau dicetak dua kali lipat, semua orang jadi kaya gak?",
+"tb5": "Tebak dulu yuk! Ada yang menawarkan untung sepuluh persen sebulan, katanya pasti dan tanpa risiko. Ini tanda apa?",
+"tb6": "Tebak dulu yuk! Harga beras dipatok jauh di bawah harga pasar. Berasnya jadi gimana?",
+"tb7": "Tebak dulu yuk! Uang kamu tumbuh enam persen setahun. Kira-kira berapa lama sampai jadi dua kali lipat?",
+"tb8": "Tebak dulu yuk! Kamu kuliah selama empat tahun dan uang kuliahnya gratis. Berarti gak ada biayanya dong?",
+"tb9": "Tebak dulu yuk! Suku bunga bank naik. Harga saham biasanya cenderung gimana?",
+"tb10": "Tebak dulu yuk! Kamu beli aset seratus juta dan delapan puluh juta di antaranya itu utang. Lalu harganya turun dua puluh persen. Sisa modal kamu berapa?",
+"tb11": "Tebak dulu yuk! Pendapatan terbesar negara Indonesia itu dari mana?",
+"tb12": "Tebak dulu yuk! Uang kertas seratus ribu itu dijamin dengan emas di bank gak?",
+"tb13": "Tebak dulu yuk! Gaji kamu naik dan masuk ke tarif pajak lima belas persen. Jadi seluruh gaji kamu kena lima belas persen gak?",
+"tb14": "Tebak dulu yuk! Negara A memasang tarif impor yang tinggi. Siapa ya yang biasanya paling banyak menanggung biayanya?",
+"tb15": "Tebak dulu yuk! Ada mesin uap, listrik, lalu internet. Teknologi baru itu lebih sering menghapus atau menggeser pekerjaan?",
+"tb16": "Tebak dulu yuk! Cicilan tiga ratus ribu sebulan, apa pasti lebih murah daripada lima ratus ribu?",
+"tb17": "Tebak dulu yuk! Tabungan di bank itu dijamin LPS sampai berapa untuk tiap nasabah di tiap bank?",
+"tb18": "Tebak dulu yuk! Kata \"ekonomi\" itu dari bahasa Yunani. Arti awalnya apa?",
+"tb19": "Tebak dulu yuk! Dalam jangka panjang, negara jadi makmur itu terutama karena apa?",
+"tb20": "Tebak dulu yuk! Rupiah melemah terhadap dolar. Siapa ya yang diuntungkan?",
+"b-kopi-tebak": "Kamu beli sebungkus kopi, harganya seratus koin. Petaninya dapat berapa koin?",
 "b-kopi-bagi": "Uang kopimu itu dibagi ke banyak orang. Ada petani, penyangrai, toko, sama negara, semuanya dapat bagian.",
-"b-kopi-kena": "Cuaca buruk di Brasil bisa sampai lho ke cangkir kopimu. Tapi jalannya panjang, jadi naiknya belakangan.",
+"b-kopi-kena": "Cuaca buruk di Brasil bisa sampai ke cangkir kopimu. Tapi jalannya panjang, jadi naiknya belakangan.",
 "b-cokelat-tebak": "Cokelatmu harganya seratus koin. Menurutmu, siapa yang dapat paling sedikit?",
 "b-cokelat-bagi": "Yang menanam justru dapat paling sedikit. Yang membuat dan menjual cokelatnya, dapat paling banyak.",
-"b-cokelat-kena": "Kadang harganya tetap, tapi batangnya mengecil. Nah, itu juga naik harga, cuma nggak kelihatan aja.",
-"b-beras-tebak": "Sekilo beras di toko, harganya seratus koin. Kalau baru selesai digiling, harganya berapa, ya?",
+"b-cokelat-kena": "Kadang harganya tetap, tapi batangnya mengecil. Itu juga naik harga, cuma nggak kelihatan aja.",
+"b-beras-tebak": "Sekilo beras di toko harganya seratus koin. Kalau baru selesai digiling, harganya berapa?",
 "b-beras-bagi": "Petani menjual padinya, lalu penggilingan mengupasnya jadi beras. Nah, sampai di sini, sebagian besar harganya sudah ada.",
 "b-beras-kena": "Semua orang kan makan nasi. Tapi yang uangnya sedikit paling terasa, karena kebanyakan uangnya memang untuk makan.",
-"b-bensin-tebak": "Seliter bensin harganya seratus koin. Berapa koin ya, yang jadi pajak?",
+"b-bensin-tebak": "Seliter bensin harganya seratus koin. Berapa koin yang jadi pajak?",
 "b-bensin-bagi": "Sebagian besar untuk minyaknya, dan yang mengantarnya sampai ke pompa. Sisanya, pajak.",
 "b-bensin-kena": "Kamu nggak punya motor? Tetap kena, lho. Soalnya sayur, beras, dan paketmu semuanya naik truk.",
-"b-hoodie-tebak": "Sebuah hudi, harganya seratus koin. Kira-kira berapa koin untuk semua pekerjanya, ya?",
+"b-hoodie-tebak": "Sebuah hudi harganya seratus koin. Kira-kira berapa koin untuk semua pekerjanya?",
 "b-hoodie-bagi": "Semua pekerjanya berbagi sembilan koin. Kalau mereknya, dapat untung sembilan belas koin.",
 "b-hoodie-kena": "Walaupun upah pekerjanya jadi dua kali lipat, harganya cuma naik dari seratus, ke seratus sembilan koin.",
-"b-konser-tebak": "Tiket konser, harganya seratus koin. Menurutmu, siapa yang dapat paling banyak, ya?",
+"b-konser-tebak": "Tiket konser harganya seratus koin. Menurutmu siapa yang dapat paling banyak?",
 "b-konser-bagi": "Artisnya memang dapat paling banyak. Tapi dari uang itu, dia harus membayar kru, truk, dan penjaga.",
 "b-konser-kena": "Kursinya cuma segitu, yang mau nonton banyak banget. Makanya, harganya bisa setinggi itu.",
 "u42l1-d": "Uang itu bisa berupa angka di rekening. Di Thailand, hampir semua orang punya rekening. Kalau di Indonesia, baru separuh lebih sedikit.",
@@ -2852,7 +2852,7 @@
 "nilai": {
 "id": {
 "ok1": [
-4.99,
+4.8,
 1.0,
 1,
 "bagus."
@@ -2882,16 +2882,16 @@
 "Wiz tastic."
 ],
 "ok6": [
-4.93,
-0.857,
+2.72,
+0.909,
 1,
-"spel sukces."
+"spell sukces."
 ],
 "ok7": [
-5.5,
+5.07,
+0.974,
 1.0,
-1.0,
-"wah kamu cepat belajar."
+"wa ah kamu cepat belajar."
 ],
 "ok8": [
 5.14,
@@ -2900,40 +2900,40 @@
 "batul banget."
 ],
 "bad1": [
-5.45,
+4.78,
 1.0,
 1,
-"hampir enggak apa apa kok."
+"hampir nggak apa apa kok."
 ],
 "bad2": [
-4.03,
-0.941,
-0.9,
-"belum tepat nih yo kita liat jawabannya."
+4.2,
+0.928,
+0.98,
+"baklum tepat ni kita lihat jawaban nyayu."
 ],
 "bad3": [
-3.76,
-0.973,
-0.97,
-"ups naah ini yang benar."
+4.91,
+1.0,
+1,
+"ups nah ini yang benar."
 ],
 "again1": [
-4.02,
-0.967,
-0.97,
-"tenang ajah nanti kita ulang lagi yah."
+3.73,
+1.0,
+0.98,
+"tenang aja nanti kita ulang lagi."
 ],
 "pick1": [
-5.11,
-0.938,
-0.94,
-"pili yang tepat yah."
+5.5,
+1.0,
+1.0,
+"pilih jawaban yang tepat."
 ],
 "pick2": [
-4.53,
-0.977,
-0.98,
-"menurut kamu yang mana yah."
+5.38,
+1.0,
+1.0,
+"menurut kamu yang mana."
 ],
 "pick3": [
 5.02,
@@ -2942,16 +2942,16 @@
 "h coba tebak."
 ],
 "pick4": [
-5.29,
-0.97,
-0.94,
-"ah yo kamu pasti bisa."
+4.49,
+1.0,
+1.0,
+"ayo kamu pasti bisa."
 ],
 "tf1": [
-5.2,
+6.52,
 1.0,
 1.0,
-"ini benar atau salah ya."
+"ini benar atau salah."
 ],
 "tf2": [
 4.53,
@@ -2960,64 +2960,64 @@
 "hini benar enggak ya."
 ],
 "match1": [
-5.18,
-0.919,
+4.49,
+0.971,
 1,
-"caari pasangannya yok."
+"cari pasangannya yu."
 ],
 "match2": [
-5.52,
+5.33,
 1.0,
-1.0,
-"mana ya yang cocok."
+1,
+"mana yang cocok."
 ],
 "build1": [
-5.45,
-1.0,
+5.21,
+0.947,
 1,
-"susun kalimatnya ya."
+"koba susun kalimatnya."
 ],
 "build2": [
-4.77,
+3.76,
 1.0,
-1.0,
-"kata apa ya yang berikutnya."
+1,
+"kata berikutnya apa."
 ],
 "blank1": [
-5.03,
-0.9,
-1,
-"lan kapi kalimatnya yah."
-],
-"blank2": [
-5.29,
-1.0,
-1.0,
-"kata apaya yang hilang."
-],
-"order1": [
 5.45,
 1.0,
 1,
-"urutkan yuk."
+"coba lengkapi kalimatnya."
+],
+"blank2": [
+5.21,
+0.971,
+0.97,
+"keata apa yang hilang."
+],
+"order1": [
+5.11,
+0.957,
+1,
+"coba burutkan."
 ],
 "order2": [
-5.81,
+4.06,
 1.0,
 1.0,
-"mana ya yang lebih dulu."
+"mana yang lebih dulu."
 ],
 "when1": [
-5.71,
+4.83,
 1.0,
-1.0,
-"kapan ya ini terjadi."
+1,
+"ini terjadinya kapan."
 ],
 "start1": [
-4.41,
-0.875,
+5.04,
+0.957,
 1,
-"yuk molai."
+"yu kita mulai."
 ],
 "start2": [
 5.21,
@@ -3026,16 +3026,16 @@
 "udah sia belajar ayo."
 ],
 "start3": [
-4.75,
-0.958,
+5.37,
+1.0,
 1,
-"halo lagi lanjut belajar yok."
+"halo lagi lanjut belajar yuk."
 ],
 "sim1": [
-5.3,
-0.985,
-0.95,
-"coba geser terus liat apa yang terjadi."
+5.26,
+0.969,
+1.0,
+"joba geser lalu lihat apa yang terjadi."
 ],
 "end1": [
 4.66,
@@ -3056,22 +3056,22 @@
 "semua benar luar biasa."
 ],
 "out1": [
-5.35,
-0.979,
-0.97,
-"gak apa-apa kita coba lagi yah."
+5.21,
+1.0,
+1,
+"gak apa- apa kita coba lagi."
 ],
 "home1": [
-5.1,
-0.957,
+4.14,
+0.87,
 1,
-"te bak dulu yu."
+"tabak duluyu."
 ],
 "tebak1": [
-5.28,
-0.957,
+4.85,
+1.0,
 1,
-"yu kita lihat."
+"yuk kita lihat."
 ],
 "cerita1": [
 4.99,
@@ -3080,10 +3080,10 @@
 "salasai sekarang kamu tau de uangnya ke manah."
 ],
 "ob0": [
-4.42,
-0.986,
+4.88,
+0.972,
 1,
-"hello aku wizlet di sini kamu belajar gambaran besar ekonomi tanpa pusing belum tahu apa-apa justru pas banget kita mulai dari nol ya."
+"hello aku wizelet di sini kamu belajar gambaran besar ekonomi tanpa pusing belum tau apa-apah justru pas banget kita mulai dari nol."
 ],
 "ob1": [
 5.33,
@@ -3092,10 +3092,10 @@
 "kamu mau blajar berapa menit sehari."
 ],
 "ob2": [
-4.4,
-0.933,
+3.36,
+0.967,
 0.89,
-"rancana kamu da siap ayo kita mulai."
+"rencana kamu dasiap ayo kita mulai."
 ],
 "g-susun": [
 4.65,
@@ -3128,46 +3128,46 @@
 "kamu jadi ketua benk central selama dua belas kuartal jaga inflasinya dekat dengan target dua koma lima persen tapi jangan sampai ekonominya mati."
 ],
 "p-susun": [
-4.57,
-0.955,
+5.38,
+0.976,
 0.98,
-"yang ini ditaru di mana yah."
+"yang ini ditaruh di manah."
 ],
 "p-tahun": [
-5.48,
-1.0,
-1.0,
-"ini tahun berapa ya."
+4.34,
+0.938,
+0.93,
+"ini taun berapa yah."
 ],
 "p-rima": [
 4.79,
-0.978,
-0.98,
-"ini mirip pola yang mana yah."
+1.0,
+1.0,
+"ini mirip pola yang mana."
 ],
 "p-siapa": [
-5.46,
+6.0,
 1.0,
 1.0,
 "siapa ya yang bilang ini."
 ],
 "p-bank": [
-5.25,
+5.29,
 0.985,
-0.98,
+0.95,
 "mau dinaikan ditahan atau diturunkan."
 ],
 "r-bank": [
-4.53,
-0.93,
-0.95,
-"oke kita lihat efect nya ya."
+4.95,
+0.872,
+0.97,
+"oky kita lihat efectnya."
 ],
 "gend1": [
-4.97,
-1.0,
+5.39,
+0.905,
 1,
-"selesai mau main lagi enggak."
+"salas ai mau main lagi nggak."
 ],
 "gend2": [
 4.34,
@@ -3176,10 +3176,10 @@
 "rekor baru keren."
 ],
 "daily1": [
-4.42,
-1.0,
-1.0,
-"ini berita hari ini bacanya pelan-pelan aja ya."
+5.12,
+0.986,
+0.97,
+"ini berita hari ini bacanya pelan-pelan ajah."
 ],
 "daily2": [
 4.95,
@@ -4442,10 +4442,10 @@
 "dunia bisa aja berhenti pakai batu barah kalau gitu tambang yang mahal pun jadi enggak berharga."
 ],
 "u24l3-4": [
-5.33,
+5.12,
 0.988,
 0.98,
-"bengkusnya memang bergambar daun tapi isinya belum tentu ramah lingkungan jadi tanya buktinya ya."
+"bengkusnya memang bergambar daun tapi isinya belum tentu ramah lingkungan jadi tanya buktinya."
 ],
 "u25l1-0": [
 4.66,
@@ -4646,10 +4646,10 @@
 "dulu robot mengangkat barang di pabrik sekarang ada komputer yang bisa membantu menulih surat."
 ],
 "u28l2-3": [
-5.07,
-0.981,
-0.94,
-"eh ai itu kadang kaya teman yang menjawab dengan yakin padahal mengarang jadi periksa lagi ya."
+3.91,
+0.987,
+0.98,
+"ai itu kadang kayak teman yang menjawab dengan yakin padahal mengarang jadi periksa lagi."
 ],
 "u28l3-0": [
 5.35,
@@ -6746,136 +6746,136 @@
 "pelajaran berikutnya sedikit lebih sulit tapi semuanya memakai yang sudah kamu pelajari."
 ],
 "tb0": [
-5.56,
-0.975,
-0.97,
-"tabak dulu yo uang seratus ribu di simpan di laci selama sepuluh tahun nanti bisa beli barang sebanyak sekarang gak ya."
+6.03,
+0.969,
+0.96,
+"tabak dulu yo uang seratus ribu di simpan di laci selama sepuluh tahun nanti bisa beli barang sebanyak sekarang gaya."
 ],
 "tb1": [
-3.98,
-0.955,
-0.97,
-"dabak dulu yu harga cabai tiba-tiba naik dua kali lipat siapa ya yang mala senang."
+5.07,
+0.947,
+0.96,
+"tabak dulu yu harga cabe tiba tiba naik dua kali lipat siapa ya yang mala senang."
 ],
 "tb2": [
-4.05,
-0.971,
-1,
-"tebak dulu yu semua nasabah menarik uangnya di hari yang sama bayangnya sanggup gak ya membayar semuanya."
+5.66,
+0.965,
+0.99,
+"tabak dulu yu semua nasaba menarik uangnya di hari yang sama bangnya sanggup gakya membayar semuanya."
 ],
 "tb3": [
-5.9,
-0.985,
-0.98,
-"tebak dulu yu rupiah melemah terhadap dolar har gami instan bisa ikut naik gak yah."
+4.67,
+0.977,
+1,
+"tabak dulu yu rupiah melemah terhadap dolar har gami instan bisa ikut naik gak."
 ],
 "tb4": [
-5.24,
+5.26,
 0.945,
-0.98,
-"haba dolu yu negara itu bisa mencetak uang kala dicetak dua kali lipat semua orang jadi kaya enggak ya."
+0.96,
+"tabak dulu yu nagara itu bisa mencetak uang kala dicetak dua kali lipat semua orang jai di kayanggak."
 ],
 "tb5": [
-4.81,
-0.979,
-0.96,
-"tebak dulu yu ada yang menawarkan untung sepuluh persen swabulan katanya pasti dan tanparisiko ini tanda apa ya."
+5.34,
+0.978,
+0.99,
+"tabak dulu yu ada yag menawarkan untung sepuluh persen sebulan katanya pasti dan tanpa risiko ini tanda apa."
 ],
 "tb6": [
-4.69,
-0.957,
+4.98,
+0.962,
 0.97,
-"ata bakduluyu harga-beras di patok jau di bawa harga pasar berasnya jadi gimana ya."
+"tabak dulu yu harga-beras dipatok jau di bawa harga pasar berasnya jadi gimana."
 ],
 "tb7": [
-4.4,
-0.964,
+3.52,
+0.982,
 0.93,
-"kebak dulu yu wang kamu tumbu nam persen setaun kira-kira berapa lama ya sampai jadi dua kali lipat."
+"tebak dulu yu uang kamu tumbuh enem persen setahun kira-kira berapa lama sampai jadi dua kali lipat."
 ],
 "tb8": [
-3.96,
-0.933,
+4.22,
+0.941,
 0.9,
-"tebak dulu yu kamu kulia selama mpa taun dan uang kulianya gratis berati engga ada biayanya dong."
+"tabak dulu yu kamu kuliah selama empat tahun dan uang kuliahnya geratis berati enggada biayanya dong."
 ],
 "tb9": [
-3.9,
-0.938,
-0.91,
-"tabak du luyu suku bunggabang naik harga saham biasanya cen darung gimana ya."
+5.01,
+0.911,
+0.93,
+"tabak dulu yu suku bongabang naik harga saham biasanya candarunggi mana."
 ],
 "tb10": [
-4.62,
-0.988,
+5.88,
+0.992,
 1,
-"tebak dulu yo kamu beli aset seratus juta dan delapan puluh juta di antaranya itu utang lalu harganya turun dua puluh persen sisa modal kamu berapa ya."
+"tabak duluyuk kamu beli aset seratus juta dan delapan puluh juta di antaranya itu utang lalu harganya turun dua puluh persen sisa modal kamu berapa."
 ],
 "tb11": [
-4.99,
-0.966,
-0.99,
-"tabak dulu yu pendapatan terbesar negara indonesia itu dari mana yah."
+5.08,
+0.964,
+1,
+"tabak dulu yu pendapatan terbesar negara indonesia itu dari manah."
 ],
 "tb12": [
-5.29,
-0.953,
-0.98,
-"tabak dulu yu wang kertas seratus ribu itu dijamin dengan emas dibanggak yah."
+5.21,
+0.951,
+0.97,
+"tabak dulu yu uang kerta seratus ribu itu dijamin dengan emas di banggak."
 ],
 "tb13": [
-5.96,
-0.976,
-0.97,
-"tabak dulu yok gaji kamu naik dan masuk ke tarif pajak lima belas persen jadi seluruh gaji kamu kenal lima belas persen gakya."
+4.47,
+0.975,
+0.98,
+"tabak dulu yu gaji kamu naik dan masuk ke tarif pajak lima belas persen jadi seluruh gaji kamu kenal lima belas persen ga."
 ],
 "tb14": [
-4.52,
-0.995,
+4.92,
+0.984,
 1,
-"tebak dulu yu negara a memasang tarif impor yang tinggi siapa ya yang biasanya paling banyak menanggung biayanya."
+"tabak dulu yu negaraa memasang tarif impor yang tinggi siapa yayang biasanya paling banyak menanggung biayanya."
 ],
 "tb15": [
-4.5,
-0.98,
-1,
-"tebak dulu yo ada mesin uap listrik lalu internet teknologi baru itu lebih sering apa ya."
+0.72,
+0.955,
+0.97,
+"tabak dulu yu ada masin uap listrik lalu internet teknologi baru itu lebih sering menghapus atau menggasar pekerjaan."
 ],
 "tb16": [
-5.37,
-0.988,
-0.99,
-"tebak dulu yok cicilan tiga ratus ribu sebulan pasti lebih murah nggak ya daripada lima ratus ribu."
+4.63,
+0.987,
+1,
+"tabak du luyuk cicilan tiga ratus ribu sebulan apa pasti lebih murah daripada lima ratus ribu."
 ],
 "tb17": [
-4.64,
-0.938,
-0.96,
-"tabak dulu yu tabungan dibang itu dijamin lp es sampai berapa ya untuk tiap nasaba di tiap bang."
+4.23,
+0.974,
+0.99,
+"tebak dulu yu tabungan dibank itu dijamin lps sampai berapa untuk tiap nasabah ditiap bank."
 ],
 "tb18": [
-5.61,
-0.939,
-0.97,
-"tabak dulu yo kata ekonomi tu dari bahasa yunani arti awalnya apa yah."
+4.96,
+0.973,
+1,
+"tabak duluyu kata ekonomi itu dari bahasa yunani arti awalnya apa."
 ],
 "tb19": [
-5.21,
-0.978,
+4.88,
+0.977,
 1,
-"tebak dulu yo dalam jangka panjang negara jadi makmur itu terutama karena apa ya."
+"tabak duluyu dalam jangka panjang negara jadi makmur itu terutama karena apa."
 ],
 "tb20": [
-5.15,
-0.966,
-0.98,
-"tabak dulu yu rupia melemah terhadap dolar siapa ya yang diuntungkan."
+4.74,
+0.992,
+1,
+"tebak dulu yu rupiah melemah terhadap dolar siapa ya yang diuntungkan."
 ],
 "b-kopi-tebak": [
-5.13,
-0.992,
-0.99,
-"kakmu beli sebungkus kopi harganya seratus koin petaninya dapat berapa koin ya."
+3.78,
+0.984,
+0.96,
+"kamu belisa bungkuskopi harganya seratus koin petaninya dapat berapa koin."
 ],
 "b-kopi-bagi": [
 5.39,
@@ -6884,10 +6884,10 @@
 "wangkopimu itu dibagi ke banyak orang ada petani penyangrai toko sama negara semuanya dapat bagian."
 ],
 "b-kopi-kena": [
-5.36,
+4.18,
 0.994,
-0.96,
-"cuaca buruk di brasil bisa sampai lo ke cangkir kopimu tapi jalannya panjang jadi naiknya belakangan."
+1.0,
+"cuaca buruk di berasil bisa sampai kecangkir kopimu tapi jalannya panjang jadi naiknya belakangan."
 ],
 "b-cokelat-tebak": [
 4.89,
@@ -6902,22 +6902,22 @@
 "yang menanam justru dapat paling sedikit yang membuat dan menjual cokelatnya dapat paling banyak."
 ],
 "b-cokelat-kena": [
-4.99,
-0.987,
+4.4,
+0.993,
 0.99,
-"kadang harganya tetap tapi batangnya mengecil nah itu juga naik harga cuman nggak kelihatan ajah."
+"kadang harganya tetap tapi batangnya mengecil itu juga naik harga cuman nggak kelihatan aja."
 ],
 "b-beras-tebak": [
-5.07,
-0.967,
-0.96,
-"sakilo beras ditoko harganya seratus koin kalau baru sela sai digiling harganya berapa yah."
+4.35,
+1.0,
+1.0,
+"sekilo beras ditoko harganya seratus koin kalau baru selesai digiling harganya berapa."
 ],
 "b-beras-bagi": [
-5.37,
+3.88,
+0.99,
 0.98,
-0.96,
-"batani menjual padinya lalu penggilingan mengupasnya jadi beras nah sampai di sini sebagian besar harganya sudah ada."
+"betani menjual padinya lalu penggilingan mengupasnya jadi beras nah sampai di sini sebagian besar harganya sudah ada."
 ],
 "b-beras-kena": [
 5.42,
@@ -6926,10 +6926,10 @@
 "semua orangkan makan nasi tapi yang uangnya sedikit paling terasa karena kebanyakan uangnya memang untuk makan."
 ],
 "b-bensin-tebak": [
-5.26,
-0.965,
-0.92,
-"salitar bensin harganya seratus koin berapa koin ya yang jadi pajak."
+5.98,
+0.964,
+0.94,
+"salitar bensin harganya seratus koin berapa koin yang jadi pajak."
 ],
 "b-bensin-bagi": [
 5.25,
@@ -6944,10 +6944,10 @@
 "kamu nggak punya motor tetap kenak lo soalnya sayur beras dan paketmu semuanya nike trook."
 ],
 "b-hoodie-tebak": [
-5.46,
-1.0,
-1.0,
-"sebuah hudi harganya seratus koin kira-kira berapa koin untuk semua pekerjanya ya."
+6.39,
+0.992,
+0.98,
+"sebua hudi harganya seratus koin kira-kira berapa koin untuk semua pekerjanya."
 ],
 "b-hoodie-bagi": [
 5.45,
@@ -6956,16 +6956,16 @@
 "semua pekerjanya berbagi sembilan koin kalau mereknya dapat untung sembilan belas koin."
 ],
 "b-hoodie-kena": [
-4.54,
+3.34,
+0.994,
 1.0,
-1.0,
-"walaupun upah pekerjanya jadi dua kali lipat harganya cuma naik dari seratus ke seratus sembilan koin."
+"walau pun upah pekerjanya jadi dua kali lipat harganya cuman naik dari seratus ke seratus sembilan koin."
 ],
 "b-konser-tebak": [
-5.64,
-0.993,
-0.98,
-"taiket konser harganya seratus koin menurut mu siapa yang dapat paling banyak ya."
+4.85,
+0.977,
+0.92,
+"caiket konser harganya seratus koin menurutmu siapa yang dapat paling banyak."
 ],
 "b-konser-bagi": [
 5.23,
