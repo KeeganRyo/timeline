@@ -49,7 +49,7 @@ Daftar tokoh dan kejadian yang belum punya foto, lengkap dengan nama file yang d
 
 ## Suara Wizlet
 
-Wizlet (`wizlet.js`) membacakan kartu cerita dan cara main game sampai habis; di soal ia cuma menyebut instruksinya. Mulutnya mengikuti suaranya, dan kalimat yang sedang dibaca menyala. Suaranya rekaman di `voice/id` dan `voice/en`, dibuat dengan AI (VoxCPM2, gratis dan tanpa internet).
+Wizlet (`wizlet.js`) membacakan kartu cerita, cara main game, dan pertanyaan di pelajaran sampai habis. Pertanyaan direkam per level: level yang sudah punya rekaman ditulis di `SOAL` di `app.js`, dan di level lain ia cuma menyebut instruksinya. Soal benar atau salah dibuka dengan "Benar atau salah?", dan bagian kosong dibaca "titik-titik" ("blank" di versi Inggris). Mulutnya mengikuti suaranya, dan kalimat yang sedang dibaca menyala. Suaranya rekaman di `voice/id` dan `voice/en`, dibuat dengan AI (VoxCPM2, gratis dan tanpa internet).
 
 - Kartu pelajaran ada di `mudah.js`, dengan ekspresinya di bagian ketiga. Kalimat lain (ajakan, tanggapan, game) ada di `SAY` di `wizlet.js`.
 - `scripts/suara/naskah.json` berisi cara mengucapkan teks di layar, ditulis seperti orang ngobrol ("gak", "udah", "kayak", koma hanya di tempat orang berhenti, angka ditulis dengan huruf). Teks di layar tidak ikut berubah.

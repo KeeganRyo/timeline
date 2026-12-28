@@ -7,6 +7,18 @@ import vm from "node:vm";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export let split;
+// Pertanyaan di pelajaran, persis seperti di layar, dengan kunci "<pelajaran>-<nomor langkah>" dan level jalurnya.
+// Soal benar atau salah dibuka dengan ajakannya, supaya kalimatnya jelas sebuah pertanyaan.
+export const soal = () => {
+  const berkas = [...readFileSync(join(ROOT, "index.html"), "utf8").matchAll(/<script src="([^"?]+)/g)].map(m => m[1]).filter(f => /^(learn\d?|ideas|paths)\.js$/.test(f));
+  const muat = en => { const c = { window: en ? { TL_LANG: "en" } : {}, console }; c.window.window = c.window; vm.createContext(c); for (const f of [...(en ? ["ideas.en.js", "learn.en.js"] : []), ...berkas]) vm.runInContext(readFileSync(join(ROOT, f), "utf8"), c); return c.window; };
+  const I = muat(false), E = muat(true), by = W => new Map(W.LEARN.units.flatMap(u => u.lessons).map(l => [l.id, l.steps])), A = by(I), B = by(E), out = [];
+  for (const p of I.PATHS) for (const st of p.stages) for (const l of st.ls) A.get(l).forEach((s, i) => {
+    if (s.t === "card") return; const e = B.get(l)[i], b = s.t === "tf" ? ["Benar atau salah? ", "True or false? "] : ["", ""];
+    out.push({ k: `${l}-${i}`, level: p.id, t: s.t, id: b[0] + s.q, en: b[1] + e.q });
+  });
+  return out;
+};
 export const daftar = () => {
   const none = () => {}, ctx = { window: {}, addEventListener: none, document: { documentElement: { dataset: {} }, addEventListener: none, querySelectorAll: () => [] } };
   vm.createContext(ctx);
@@ -26,6 +38,7 @@ export const daftar = () => {
   }
   // Di negara lain: kartu penutup pelajaran inti
   for (const [l, d] of Object.entries(ctx.window.DUNIA)) { const [id, en] = d.say.split("¦"); out.id[`${l}-d`] = id; out.en[`${l}-d`] = en; }
+  for (const s of soal()) { out.id[s.k] = s.id; out.en[s.k] = s.en; }
   split = ctx.window.VOICE.split;
   return out;
 };

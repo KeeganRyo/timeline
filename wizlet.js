@@ -1,5 +1,5 @@
 // Wizlet yang hidup: gambarnya satu boneka SVG yang bisa berkedip, melambai, melompat, dan mulutnya mengikuti suaranya.
-// Ia membacakan isi balon katanya sampai habis (kartu cerita, cara main), atau cuma instruksinya (soal). Kalimat yang sedang dibaca menyala.
+// Ia membacakan isi balon katanya sampai habis (kartu cerita, pertanyaan, cara main). Pertanyaan yang belum direkam cuma disebut instruksinya. Kalimat yang sedang dibaca menyala.
 // Suaranya rekaman (voice/id dan voice/en, dibuat dengan scripts/suara/rekam.py), bukan suara perangkat.
 //   Bagian yang bisa bicara diberi data-vo="main", dan data-say berisi kunci rekamannya, misalnya "ok1" atau "u0l1-0".
 //   data-vk (opsional) penanda isi: kalau berganti, Wizlet bicara lagi walau kuncinya sama.
@@ -46,7 +46,7 @@
   const pick = (base, n = Math.floor(Math.random() * 99)) => { const v = varOf[base]; return v ? v[Math.abs(n) % v.length] : base; };
   const text = k => SAY[k] ? SAY[k][en() ? 2 : 1] : "", moodOf = k => SAY[k] ? SAY[k][0] : "hi";
   // teks -> kalimat-kalimatnya; perekam suara memakai potongan yang sama
-  const split = t => String(t).replace(/([.!?…]["”’)]*)\s+(?=[^a-z\s])/g, "$1\n").split("\n");
+  const split = t => String(t).replace(/(\b(?:Mr|J|P))?([.!?…]["”’)]*)\s+(?=[^a-z\s])/g, (m, nama, z) => nama && z === "." ? m : `${nama || ""}${z}\n`).split("\n");      // "Mr. Market" dan "J. P. Morgan" bukan akhir kalimat
   const html = (t, f = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;")) => split(t).map(x => `<span class="wzsay"><span>${f(x)}</span></span>`).join(" ");
 
   // ---- boneka: semua ekspresi ada di dalam satu gambar, dan styles.css menampilkan bagian yang cocok lewat data-mood

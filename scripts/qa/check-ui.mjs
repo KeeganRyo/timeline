@@ -205,13 +205,15 @@ function styleSystem() {
     if (e.tagName === "IMG" && c.filter.includes("grayscale")) out.push(`foto ${name(e.parentElement)} dibuat abu-abu`); }
   return [...new Set(out)];
 }
-// layar jawaban di pelajaran: Wizlet tidak menutupi tulisan di kartunya, pilihan jawaban, atau gambarnya
+// Wizlet selalu di kiri dan tulisannya di kanan (kartu, soal, sambutan, kuis, game), tidak saling menimpa, dan tidak ada Wizlet kedua di kartu jawaban
 function wizletClear() {
-  const L = document.querySelector("#lesson:not([hidden])"), v = L && L.querySelector(".le-fb>.wzb"); if (!v) return [];
-  const z = v.getBoundingClientRect(), f = L.querySelector(".le-foot").getBoundingClientRect(), out = [];
-  const kena = r => Math.min(r.right, z.right) - Math.max(r.left, z.left) > 1 && Math.min(r.bottom, z.bottom) - Math.max(r.top, z.top) > 1;
-  for (const e of L.querySelectorAll(".le-fb b,.le-fb p,.le-fb .le-pic")) { const q = document.createRange(); q.selectNodeContents(e); if ([...q.getClientRects()].some(kena)) out.push(`Wizlet menimpa tulisan jawaban "${e.textContent.trim().slice(0, 40)}"`); }
-  for (const e of L.querySelectorAll(".le-opt,.le-chip,.le-m,.le-ev,.le-w,.le-qsc")) { const r = e.getBoundingClientRect(); if (kena({ left: r.left, right: r.right, top: r.top, bottom: Math.min(r.bottom, f.top) })) out.push(`Wizlet menutupi ${e.classList[0]} "${e.textContent.trim().slice(0, 40)}"`); }
+  const out = []; if (document.querySelector("#lesson:not([hidden]) .le-foot .wzr")) out.push("Wizlet kedua di kartu jawaban");
+  for (const e of document.querySelectorAll(".le-say,.hgreet")) {
+    const v = e.querySelector(".wzb"), t = e.querySelector(".le-bub,.hbub"); if (!v || !t || !v.getClientRects().length) continue;
+    const z = v.getBoundingClientRect(), q = document.createRange(); q.selectNodeContents(t); const kiri = Math.min(...[...q.getClientRects()].filter(r => r.width > 1).map(r => r.left));
+    if (getComputedStyle(v).visibility !== "visible") out.push(`Wizlet hilang di samping "${t.textContent.trim().slice(0, 40)}"`);
+    if (kiri < z.right) out.push(`tulisan harus di kanan Wizlet: "${t.textContent.trim().slice(0, 40)}"`);
+  }
   return out;
 }
 // jalan di Learn: judul selebar jalannya, titik pelajaran tepat di atas jalan, tulisannya tidak menimpa jalan, dan kartu Mulai, ikon samping,
@@ -253,12 +255,13 @@ const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.route(/fonts\.g|tile\.openstreetmap|youtube|wikimedia/, r => r.abort());
   const p = await ctx.newPage(); const reqs = [];
-  p.on("request", r => reqs.push(new URL(r.url()).pathname));
+  const luar = new Set(); p.on("request", r => { const u = new URL(r.url()); if (!r.url().startsWith(BASE.split("/index.html")[0]) && /^http/.test(u.protocol)) luar.add(u.hostname); reqs.push(u.pathname); });
   await p.goto(`${BASE}#beranda`, { waitUntil: "load" }); await p.waitForTimeout(400);
   const imgs = reqs.filter(u => u.startsWith("/images/")).length;
   const BUDGET = { requests: 45, images: 12 };
   if (reqs.length > BUDGET.requests) problems.set(`halaman pertama memuat ${reqs.length} file (batas ${BUDGET.requests})`, "anggaran kecepatan");
   if (imgs > BUDGET.images) problems.set(`halaman pertama memuat ${imgs} foto (batas ${BUDGET.images}); foto di panel tersembunyi harus loading="lazy"`, "anggaran kecepatan");
+  if (luar.size) problems.set(`halaman pertama menunggu server lain: ${[...luar].join(", ")}`, "anggaran kecepatan"); // server yang macet membuat halaman kosong
   if (reqs.some(u => u.includes("leaflet"))) problems.set("Leaflet ikut dimuat di halaman pertama; seharusnya baru saat peta dibuka", "anggaran kecepatan");
   const cards = await p.$$eval("#tl > li", e => e.length);
   if (cards > 0) problems.set(`daftar Timeline (${cards} kartu) dirender saat halaman pertama dibuka; seharusnya ditunda`, "anggaran kecepatan");
@@ -284,13 +287,13 @@ if (process.env.QA_ONLY !== "lessons") for (const h of ["", "#jelajah", "#linima
 }
 
 // ---- suara Wizlet (wizlet.js), dengan rekaman sungguhan: kartu cerita dan cara main dibaca sampai habis (kalimatnya menyala bergantian),
-// soal cuma instruksinya, mulutnya bergerak mengikuti suara, wajahnya sesuai situasi,
+// pertanyaan di level yang sudah direkam dibaca lengkap (level lain cuma instruksinya), mulutnya bergerak mengikuti suara, wajahnya sesuai situasi,
 // ketukan mengulang, suara dimatikan = diam sampai Wizlet diketuk, dan keluar dari pelajaran = berhenti
 // halamannya dibuka bergantian: dua belas halaman yang dimuat bersamaan membuat mesin CI kehabisan waktu
 let antre = Promise.resolve();
 const buka = (p, url) => { const x = antre.then(() => p.goto(url)); antre = x.catch(() => {}); return x; };
 async function voice(lang) {
-  const spoken = JSON.parse(readFileSync(new URL("../../voice/daftar.json", import.meta.url), "utf8"))[lang], at = `suara Wizlet (${lang})`, fail = msg => { if (!problems.has(msg)) problems.set(msg, at); };
+  const spoken = JSON.parse(readFileSync(new URL("../../voice/daftar.json", import.meta.url), "utf8"))[lang], at = `suara Wizlet (${lang})`, SOAL = JSON.parse(readFileSync(new URL("../../app.js", import.meta.url), "utf8").match(/const SOAL = LL\((\[.*?\]), (\[.*?\])\)/)[lang === "en" ? 2 : 1]), fail = msg => { if (!problems.has(msg)) problems.set(msg, at); };
   const open = async ({ sound = true, ob = "done" } = {}) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "id-ID", timezoneId: "Asia/Jakarta" }), clips = [];
     await ctx.route(/tile\.openstreetmap|cartocdn|youtube|wikimedia|zgo|goatcounter/, r => r.abort());
@@ -305,7 +308,7 @@ async function voice(lang) {
     const mouth = async (what, sel) => {
       const r = await p.evaluate(async q => { const v = [], t = performance.now(), lit = [], want = [...document.querySelectorAll(`${q} .wzsay`)].map((_, i) => i).join(), key = window.VOICE.talking; let two = false;
         while (window.VOICE.talking && performance.now() - t < 20000) { const m = document.querySelector(`${q} .wzr.talk .w-mo`), x = m && m.style.transform.match(/scale\([\d.]+,\s*([\d.]+)\)/); if (x) v.push(+x[1]); const on = [...document.querySelectorAll(`${q} .wzsay`)].map((s, i) => getComputedStyle(s).boxShadow !== "none" && s.classList.contains("on") ? i : -1).filter(i => i >= 0); if (on.length > 1) two = true; if (on.length && on[0] !== lit[lit.length - 1]) lit.push(on[0]); await new Promise(r => setTimeout(r, 40)); }
-        return { n: v.length, lo: Math.min(...v), hi: Math.max(...v), lit: lit.join(), two, want, key, text: [...document.querySelectorAll(`${q} .wzsay`)].map(s => s.textContent).join(" "), left: !!document.querySelector(".wzr.talk, .wzsay.on"), on: window.VOICE.talking }; }, sel);
+        return { n: v.length, lo: Math.min(...v), hi: Math.max(...v), lit: lit.join(), two, want, key, text: [...document.querySelectorAll(`${q} .wzsay`)].map(s => s.textContent.replace(/\u00a0/g, "___")).join(" "), left: !!document.querySelector(".wzr.talk, .wzsay.on"), on: window.VOICE.talking }; }, sel);
       if (r.n < 5) fail(`${what}: mulut Wizlet tidak bergerak`); else if (r.hi < .7 || r.lo > r.hi * .6) fail(`${what}: mulut Wizlet hampir tidak bergerak (${r.lo} sampai ${r.hi})`);
       if (r.lit !== r.want || r.two) fail(`${what}: kalimatnya harus menyala satu per satu sampai habis (${r.want}), yang menyala ${r.lit || "tidak ada"}`); if (r.want && r.text !== spoken[r.key]) fail(`${what}: di layar "${r.text}", yang dibaca "${spoken[r.key]}"`); if (r.left || r.on) fail(`${what}: mulut atau kalimatnya tidak berhenti setelah selesai bicara`);
     };
@@ -317,7 +320,10 @@ async function voice(lang) {
     async () => { // semua halaman Rinciannya: Wizlet membacakan intinya, bukan diam atau mengulang kalimat halaman sebelumnya
       const a = await open({ sound: false }), { p } = a; await a.go("belajar"); await p.evaluate(() => window.__learn.easy()); await p.waitForFunction(() => window.MUDAH);
       const r = await p.evaluate(() => { const L = window.__learn, o = []; for (const n of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", n.id); const S = L.S; S.queue.forEach((s, i) => { if (s.t !== "card") return; S.phase = "ask"; S.i = i; S.sub = 0; L.draw(); if (!S.pages.includes("more")) return; S.sub = 1; L.draw(); o.push(document.querySelector("#lesson .le-in").dataset.say); }); } return o; });
-      if (r.length < 400) fail(`halaman rincian: cuma ${r.length} yang terbuka`); const diam = r.filter(k => !spoken[k]); if (diam.length) fail(`halaman rincian tanpa bacaan Wizlet: ${diam.length} (${diam.slice(0, 5).join()})`); await a.close();
+      if (r.length < 400) fail(`halaman rincian: cuma ${r.length} yang terbuka`); const diam = r.filter(k => !spoken[k]); if (diam.length) fail(`halaman rincian tanpa bacaan Wizlet: ${diam.length} (${diam.slice(0, 5).join()})`);
+      // setiap pertanyaan yang dibacakan punya rekaman, dan yang menyala di layar persis yang direkam
+      const t = await p.evaluate(() => { const L = window.__learn, o = []; for (const n of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", n.id); const S = L.S; S.queue.forEach((s, i) => { if (s.t === "card") return; S.phase = "ask"; S.i = i; L.draw(); const e = document.querySelector("#lesson .le-in"), w = [...e.querySelectorAll(".wzsay")]; if (/^u/.test(e.dataset.say) || w.length) o.push([e.dataset.say, w.map(x => x.textContent.replace(/\u00a0/g, "___")).join(" ")]); }); } return o; });
+      const beda = t.filter(([k, x]) => spoken[k] !== x); if (beda.length) fail(`pertanyaan yang dibacakan berbeda dengan rekamannya: ${beda.length} (${beda.slice(0, 3).map(x => x.join(" = ")).join("; ")})`); if (SOAL.length && t.length < 150) fail(`cuma ${t.length} pertanyaan yang dibacakan`); await a.close();
     },
     async () => { // pelajaran: pembuka, kartu, rincian, soal, tanggapan benar dan salah, ulangi, berhenti
       const a = await open(), { p } = a; await a.go("belajar");
@@ -329,13 +335,14 @@ async function voice(lang) {
       for (const good of [true, false]) {
         for (let i = 0; i < 6 && !await p.$("[data-opt]"); i++) { await p.click(".le-go"); await p.waitForTimeout(150); }
         // kartu yang dilewati cepat boleh sempat bicara; yang harus terdengar terakhir adalah ajakan menjawab
-        const q = []; for (let i = 0; i < 4 && !/^(pick|tf|blank|when)\d$/.test(q[q.length - 1] || ""); i++) q.push(...await a.heard(3000)); if (!/^(pick|tf|blank|when)\d$/.test(q[q.length - 1] || "")) fail(`soal: mengucapkan "${q.join()}"`);
+        const mau = SOAL.includes("beginner") ? new RegExp(`^${await p.evaluate(() => window.__learn.S.queue[window.__learn.S.i].key.replace(":", "-"))}$`) : /^(pick|tf|blank|when)\d$/;
+        const q = []; for (let i = 0; i < 4 && !mau.test(q[q.length - 1] || ""); i++) q.push(...await a.heard(3000)); if (!mau.test(q[q.length - 1] || "")) fail(`soal: mengucapkan "${q.join()}"`); else if (SOAL.length) await a.mouth("soal", ".le-in");
         const i = await p.evaluate(g => { const S = window.__learn.S; return S.queue[S.i].opts.findIndex(o => !!o.ok === g); }, good);
         await p.click(`[data-opt="${i}"]`); await quiet(a, "memilih jawaban"); await p.click(".le-go");
-        const k = await a.says(good ? "jawaban benar" : "jawaban salah", good ? /^ok\d$/ : /^(bad|again)\d$/), m = await a.face(".le-fb .wzr");
+        const k = await a.says(good ? "jawaban benar" : "jawaban salah", good ? /^ok\d$/ : /^(bad|again)\d$/), m = await a.face("#lesson .le-say .wzr");
         if (good ? !/^(yay|love|wink)$/.test(m) : !/^(oops|sad)$/.test(m)) fail(`ekspresi setelah jawaban ${good ? "benar" : "salah"}: "${m}"`);
         if (!await p.evaluate(x => document.querySelector(".le-fb b").textContent === window.VOICE.text(x), k)) fail("judul tanggapan berbeda dengan yang diucapkan");
-        await p.click(".le-fb [data-wz]"); await a.says("ulangan tanggapan", new RegExp(`^${k}$`)); await p.click(".le-go");
+        await p.click("#lesson .le-say [data-wz]"); await a.says("ulangan tanggapan", new RegExp(`^${k}$`)); await p.click(".le-go");
       }
       await a.heard(900); await p.click(".le-in [data-wz]"); await a.heard(); await p.click("[data-le=close]"); await p.waitForTimeout(200);
       if (await p.evaluate(() => window.VOICE.talking)) fail("Wizlet tetap bicara setelah pelajaran ditutup"); await a.close();
@@ -731,13 +738,13 @@ if (process.env.QA_ONLY !== "voice" && (!process.env.QA_WIDTH || +process.env.QA
   const steps = [
     ...[0, 1, 2].map(k => async () => {
       const { p, check, close } = await open({}, { ob: "done", lang: "id" });
-      for (const pane of [...PANES, "harian"].filter((_, i) => i % 3 === k)) { await p.goto("about:blank"); await p.goto(`${BASE}#${pane}`); await p.waitForTimeout(600); await check(`halaman #${pane}`); }
-      if (k === 0) for (const b of ["#tbmenu", "#tblevel", "#tbstreak", "#lpath .lu-l", "#lx [data-sheet=guess]"]) { await p.goto("about:blank"); await p.goto(BASE); await p.waitForTimeout(500); await p.click(b); await p.waitForTimeout(350); await check(`lembar dari ${b}`); }
+      for (const pane of [...PANES, "harian"].filter((_, i) => i % 3 === k)) { await p.goto("about:blank"); await buka(p, `${BASE}#${pane}`); await p.waitForTimeout(600); await check(`halaman #${pane}`); }
+      if (k === 0) for (const b of ["#tbmenu", "#tblevel", "#tbstreak", "#lpath .lu-l", "#lx [data-sheet=guess]"]) { await p.goto("about:blank"); await buka(p, BASE); await p.waitForTimeout(500); await p.click(b); await p.waitForTimeout(350); await check(`lembar dari ${b}`); }
       await close();
     }),
     async () => { // pengunjung baru: bahasa dulu, lalu seluruh sambutan. Bahasanya bisa diganti lagi dari layar sapaan
       const { p, check, step, close } = await open();
-      await p.goto(BASE); if (!await step("id lang")) return close();
+      await buka(p, BASE); if (!await step("id lang")) return close();
       await p.waitForTimeout(200); await check("sambutan: pilih bahasa");
       await p.click("[data-oblang=id]"); if (!await step("id 0")) return close();
       await check("sambutan: sapaan"); await p.click("[data-ob=lang]"); await step("id lang"); await p.click("[data-oblang=en]"); if (!await step("en 0")) return close();
@@ -749,31 +756,31 @@ if (process.env.QA_ONLY !== "voice" && (!process.env.QA_WIDTH || +process.env.QA
     },
     async () => { // tebakan bahasa salah (peramban Inggris) lalu memilih Indonesia; dan pengguna lama tidak ditanya
       const a = await open({ locale: "en-US", timezoneId: "America/New_York" });
-      await a.p.goto(BASE); if (await a.step("en lang")) { await a.p.click("[data-oblang=id]"); await a.step("id 0"); } await a.close();
+      await buka(a.p, BASE); if (await a.step("en lang")) { await a.p.click("[data-oblang=id]"); await a.step("id 0"); } await a.close();
       const b = await open({}, { learn: { done: { u40l1: { at: "2026-01-01", best: 100 } } } });
-      await b.p.goto(BASE); await b.p.waitForTimeout(900); if (await b.p.$(".obdlg")) add("sambutan muncul untuk pengguna lama", "pilihan bahasa"); await b.close();
+      await buka(b.p, BASE); await b.p.waitForTimeout(900); if (await b.p.$(".obdlg")) add("sambutan muncul untuk pengguna lama", "pilihan bahasa"); await b.close();
     },
     async () => { // Story Mode, pencarian, pelajaran, dan layar awal game
       const { p, check, close } = await open({}, { ob: "done", lang: "id" });
-      await p.goto(`${BASE}#linimasa`); await p.waitForTimeout(700); await p.click("#storybtn"); await p.waitForTimeout(500); await check("Story Mode");
+      await buka(p, `${BASE}#linimasa`); await p.waitForTimeout(700); await p.click("#storybtn"); await p.waitForTimeout(500); await check("Story Mode");
       for (let i = 1; i < 4; i++) { await p.click(".rnext"); await p.waitForTimeout(500); await check(`Story Mode, cerita ${i + 1}`); }
-      await p.click(".rclose"); await p.goto(`${BASE}#koleksi`); await p.waitForTimeout(700); // pengantar koleksi: di kartu dan di slide pertama
+      await p.click(".rclose"); await buka(p, `${BASE}#koleksi`); await p.waitForTimeout(700); // pengantar koleksi: di kartu dan di slide pertama
       const intros = await p.evaluate(() => { const d = [...document.querySelectorAll(".cstory")]; d.forEach(x => { x.open = true; }); return d.length; });
       if (!intros) add("tidak ada pengantar koleksi", "halaman #koleksi"); else {
         await p.waitForTimeout(200); await check("Collections, pengantar dibuka");
         await p.evaluate(() => document.querySelector(".cstory").closest(".col").querySelector("[data-story]").click()); await p.waitForTimeout(400);
         if (!await p.$(".sintro .lead")) add("Story Mode koleksi tidak dibuka dengan pengantarnya", "Collections"); await check("Story Mode, pengantar"); await p.click(".rclose");
       }
-      await p.goto(`${BASE}#linimasa`); await p.waitForTimeout(700); const n = await p.evaluate(() => document.querySelector("#linimasa").innerText.match(/Menampilkan (?!semua)[^\n]*/)?.[0]);
+      await buka(p, `${BASE}#linimasa`); await p.waitForTimeout(700); const n = await p.evaluate(() => document.querySelector("#linimasa").innerText.match(/Menampilkan (?!semua)[^\n]*/)?.[0]);
       if (n) add(`Timeline tanpa filter tidak menampilkan semuanya: "${n}"`, "halaman #linimasa");
       await p.evaluate(() => { location.hash = "#belajar"; }); await p.waitForTimeout(500);
       await p.evaluate(() => window.__learn.start("lesson", "u40l1")); await p.waitForTimeout(600); await check("pelajaran: pembuka");
       await p.click(".le-go"); await p.waitForTimeout(900); await check("pelajaran: kartu");
-      for (const g of ["susun", "tahun", "rima", "siapa", "bank"]) { await p.goto("about:blank"); await p.goto(`${BASE}#main`); await p.waitForTimeout(500); await p.click(`[data-game="${g}"]`); await p.waitForTimeout(300); await check(`game ${g}`); await p.evaluate(() => document.querySelector("[data-gplay]")?.click()); await p.waitForTimeout(400); await check(`game ${g}, main`); }
+      for (const g of ["susun", "tahun", "rima", "siapa", "bank"]) { await p.goto("about:blank"); await buka(p, `${BASE}#main`); await p.waitForTimeout(500); await p.click(`[data-game="${g}"]`); await p.waitForTimeout(300); await check(`game ${g}`); await p.evaluate(() => document.querySelector("[data-gplay]")?.click()); await p.waitForTimeout(400); await check(`game ${g}, main`); }
       await close();
     },
   ];
-  await Promise.all(steps.map(f => f().catch(e => add(`tes berhenti: ${e.message.split("\n")[0]}`, "desktop"))));
+  await Promise.all(steps.map((f, i) => f().catch(e => add(`tes berhenti (bagian ${i + 1}): ${e.message.split("\n").slice(0, 4).join(" ")}`, "desktop"))));
 }));
 await browser.close(); server.close();
 

@@ -61,6 +61,7 @@ EJA = {
 def lafal(t, lang):
     """Naskah -> teks yang dibaca: angka, rupiah, dan singkatan ditulis panjang."""
     f = angka_id if lang == "id" else angka_en
+    t = t.replace("___", "titik-titik" if lang == "id" else "blank")      # bagian kosong di soal, seperti guru membacakannya
     num = lambda s: int(re.sub(r"[.,]", "", s))
     besar = r"( (?:ribu|juta|miliar|triliun|million|billion|trillion))?"
     t = re.sub(r"Rp(\d{1,3}(?:[.,]\d{3})+|\d+)" + besar, lambda m: f(num(m[1])) + (m[2] or "") + " rupiah", t)
@@ -95,7 +96,7 @@ def lancar(t):
     """Khusus untuk mesinnya: koma yang dilewati saja oleh orang Indonesia waktu ngobrol ("Nah, ini", "tepat, ya"). Mesinnya berhenti di setiap koma."""
     t = re.sub(r",(?= (?:ya|yuk|lho|kan|kok|dong|deh|nih|sih|dan|itu|atau|namanya|yaitu|sampai|supaya|biar|artinya|kayak|seperti|misalnya)\b)", "", t)
     return re.sub(r"""(^|[.!?] )(Nah|Jadi|Yuk|Ayo|Oke|Sekarang|Akhirnya|Akibatnya|Makanya|Soalnya|Menurutmu|Dulu),""", r"\1\2", t)
-potong_kalimat = lambda t: re.sub(r"""([.!?…]["”’)]*)\s+(?=[^a-z\s])""", r"\1\n", t).split("\n")     # sama dengan split di wizlet.js
+potong_kalimat = lambda t: re.sub(r"""(\b(?:Mr|J|P))?([.!?…]["”’)]*)\s+(?=[^a-z\s])""", lambda m: m[0] if m[1] and m[2] == "." else (m[1] or "") + m[2] + "\n", t).split("\n")     # sama dengan split di wizlet.js
 
 def simpan(x, sr, path):
     # kompresi yang lebih kecil dari ini melubangi bunyi S, jadi terdengar berdering dan seperti robot

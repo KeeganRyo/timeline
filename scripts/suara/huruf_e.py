@@ -13,7 +13,8 @@ invéstor jé jelék jérman kagét kakék kakéknya kaméra kaptén kartél kel
 mencorét menémpél menémpélkan menéror mengantré mengécék mengerémnya mentéga mentéganya menyéwakan menyéwanya merdéka meréka merékalah méréknya méwah minimarkét monétér négatif nénék norwégia oké oléh oléng ojék omzét pakétmu pamér panén
 panénnya pé pencétak penyéwa péndék pénsiun permén perménnya persén persénnya péta préférén prémi préminya présidén progrésif proyék puskésmas régrésif rékaannya rékening rékor réksa rém rémnya rénténir répot républik resép résési réstoran ritél
 sé seénaknya séhat séktor sén séntral séntralnya sepéda sepédanya séwa séwanya skéma soré suksés swédia targét targétnya téater téh téhnya téknologi témpo ténor téori tikét tikétnya triléma vé vénésia zimbabwé
-cé ém ér gé jéi kéi té wé éks opék kéné"""
+cé ém ér gé jéi kéi té wé éks opék kéné
+dicék ékonomis énaknya cétaknya hébatnya hémat bésoknya déposito fasé métodé macétnya séptémber stratégi diékspor mengékspor ponsél ékuador ékuitasnya jénius pédal supermarkét viétnam présidénnya kebébasan"""
 # dua-duanya wajar, atau kata asing
 BEBAS = """abraham adam allocation amnesty amsterdam anchor anchoring and angel antarnegara arthur asset avalanche aversion avoidance banco banget barter baterai beban bebannya behavioral beneficiary benjamin big biodiesel bitcoin blockchain
 blue bond bootstrapping bubble buffett burger buyout capital carried ceiling charlie chile chip chipnya circle coaster competence compound compounding cost counterparty crash credit crowding curse default demand diversification
@@ -22,7 +23,8 @@ greenwashing growth hanoi haven hedge henry hollywood hong index inversion invis
 marx maynard medici merkantilisme mesin mesinnya middle milton mister mochtar mohammad monetarisme money moody morgan multiplier munger nabisco nakamoto nasdaq new nikel nikkei nobel nyse oeang of opec opportunity out output oven
 overconfidence pascal paul paylater pensiun peta petanya phillips pigu pix ponzi popcorn price private qe quantitative quesnay rate reagan rebalancing remaja resep resort resource restoran riady rider robert rockefeller roe roller
 ronald rush safety samuelson satoshi seed settlor short silicon simon sistem smelter smith snow snowball solow sosialisme sovereign soviet spai spell spri stablecoin startup stock stranded subprime superblok supply surplus tax
-thailand the trade transfer trap trust trustee ups valley value vanderbilt variabel venture volcker wald warren wealth wiz wizlet yield york"""
+thailand the trade transfer trap trust trustee ups valley value vanderbilt variabel venture volcker wald warren wealth wiz wizlet yield york
+printer pertalite bretton diocletianus fugger income representation steagall"""
 TAL = {w.replace("é", "e"): w for w in TALING.split()}; BEBAS = set(BEBAS.split())
 E, ET = "ə ʌ ɜ ɜː ɐ əl ɚ ɨ ᵻ", "e ɛ eɪ eː ɛː æ e: ɛɪ"      # bunyi ë dan bunyi é
 BUNYI = {"a": "a aː ɑ ɑː ɐ ʌ æ", "i": "i ɪ iː", "u": "u ʊ uː", "o": "o ɔ oʊ oː ɔː ɑ", "ai": "aɪ a ai eɪ", "au": "aʊ a au", "oi": "ɔɪ o", "b": "b p", "c": "tʃ tɕ t", "d": "d t ɾ", "f": "f", "g": "ɡ k", "h": "h x", "j": "dʒ dʑ tʃ",
