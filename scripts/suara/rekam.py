@@ -9,8 +9,9 @@ Persiapan (di luar repo ini; butuh ffmpeg, dan memori 8 GB):
   python3.12 -m venv venv && venv/bin/pip install voxcpm sherpa-onnx praat-parselmouth soundfile
   unduh huggingface.co/openbmb/VoxCPM2 ke satu folder, dan dua model pendengar dari rilis "asr-models" di github.com/k2-fsa/sherpa-onnx:
   omnilingual-asr (ctc, bahasa Indonesia) dan parakeet-tdt (transducer, bahasa Inggris)
+  unduh huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft untuk memeriksa huruf e ("tebak" bukan "tébak"; huruf_e.py)
 Pakai:
-  venv/bin/python scripts/suara/rekam.py <VoxCPM2> <pendengar id> <pendengar en> [--ke folder] [--bahasa id|en] [kunci ...]
+  venv/bin/python scripts/suara/rekam.py <VoxCPM2> <pendengar id> <pendengar en> [--fonem folder] [--ke folder] [--bahasa id|en] [kunci ...]
   --ke: simpan ke folder lain dulu, supaya app tidak memakai rekaman yang baru setengah jadi
 """
 import argparse, json, os, re, subprocess, sys, time, zlib
@@ -46,10 +47,15 @@ def tahun_en(n):
     return angka_en(a) + (" hundred" if not b else " oh " + ONE[b] if b < 10 else " " + angka_en(b))
 
 # ejaan supaya dibaca benar; teks di layar tidak ikut berubah
+# huruf demi huruf: "DPR" -> "de pe er" di Indonesia, "D P R" di Inggris. Yang tidak ada di sini dibaca seperti tulisannya
+HURUF = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "a be ce de e ef ge ha i je ka el em en o pe ki er es te u ve we eks ye zet".split()))
+INGGRIS = dict(zip("ABCDEFGIKLOPQRSTVY", "ei bi si di i ef ji ai kei el o pi kiu ar es ti vi wai".split()))
+eja = lambda abjad, kata: {k: " ".join(abjad[c] for c in k) for k in kata.split()}
 EJA = {
-    "id": {"APBN": "a pe be en", "PDB": "pe de be", "PPN": "pe pe en", "ETF": "i ti ef", "HP": "ha pe", "TV": "tivi", "OJK": "o je ka", "LPS": "el pe es",
-           "KPPU": "ka pe pe u", "VOC": "ve o se", "QRIS": "kris", "AI": "ei ai"},
-    "en": {"APBN": "A P B N", "QRIS": "kriss", "KPPU": "K P P U", "OJK": "O J K", "LPS": "L P S"},
+    "id": {**eja(HURUF, "APBD APBN APP BCA BI BLBI BLT BPJS BPK BRI CBDC DPR HP IHSG IMF JHT JP KPPU KPR LPS OJK PBB PDB PHK PLN PPN PTKP SPT VOC WTO"), "PPnBM": "pe pe en be em",
+           **eja(INGGRIS, "AI CPO DCA EPS ESG ETF GP IPO LBO LP PBV QE ROE"), "P E": "pi i", "E": "i", "G": "ji", "S": "es", "LTCM": "el ti si em", "UPI": "yu pi ai", "RJR": "ar jei ar", "NYSE": "en wai es i",
+           "SPY": "spai", "TV": "tivi", "QRIS": "kris", "OPEC": "opek", "ORI": "ori", "FOMO": "fomo", "Quesnay": "Kene", "Pigou": "Pigu", "Fermat": "Ferma"},
+    "en": {**{k: " ".join(k) for k in "APBN BCA BI BLBI BLT BPJS BRI CBDC CPO EPS ESG GP JHT JP KPPU KPR LBO LP LPS LTCM NYSE OJK PBV QE RJR ROE UPI VOC".split()}, "QRIS": "kriss", "SPY": "spy", "ORI": "Oree", "FOMO": "fomo", "OPEC": "Opec"},
 }
 def lafal(t, lang):
     """Naskah -> teks yang dibaca: angka, rupiah, dan singkatan ditulis panjang."""
@@ -62,11 +68,28 @@ def lafal(t, lang):
     if lang == "en": t = re.sub(r"\b(1\d)([1-9])0s\b", lambda m: angka_en(int(m[1])) + " " + TEN[int(m[2])][:-1] + "ies", t)
     if lang == "en": t = re.sub(r"\b(1[5-9]\d\d|20\d\d)\b", lambda m: tahun_en(int(m[1])), t)
     t = re.sub(r"\d{1,3}(?:[.,]\d{3})+|\d+", lambda m: f(num(m[0])), t)
-    for a, b in EJA[lang].items(): t = re.sub(rf"\b{a}\b", b, t)
+    awal = lambda m: re.search(r"""(^|[.!?…]["”’)]*\s+)$""", m.string[:m.start()])      # singkatan di awal kalimat tetap berhuruf besar, supaya kalimatnya terpotong benar
+    for a, b in EJA[lang].items(): t = re.sub(rf"\b{a}\b", lambda m: b[0].upper() + b[1:] if awal(m) else b, t)
     t = re.sub(r"[“”]", '"', t).replace("’", "'")
     if lang == "id": t = t.replace("!", ".")                # tanda seru membuat bacaannya terlalu semangat
     if t.endswith("…"): t = t[:-1] + "?"                    # "Berasnya jadi…" dibaca seperti pertanyaan
     return t if re.search(r"""[.!?]["']?$""", t) else t.rstrip(" ,;:") + "."
+# kata yang hampir selalu dibaca é oleh mesinnya, jadi sejak putaran pertama ditulis dengan ə
+SERING = set("tebak meminjam memasak seliter rencana cenderung betul menyenangkan secepat".split())
+# kata yang salah dibaca -> ejaan yang dibaca benar oleh mesinnya: "tebak" -> "təbak", "cuaca" yang jadi "kuaca" -> "chuacha", "digital" cara Inggris -> "dighital"
+def tulis_e(t, salah):
+    """salah: kumpulan (kata, bunyi yang salah) dari huruf_e.py"""
+    from huruf_e import BEBAS, TAL
+    def ganti(m):
+        w = m[0]; k = w.lower(); tal = TAL.get(k, k)
+        if k in BEBAS: return w      # kata asing dibaca seperti aslinya
+        if (k, "ë") in salah: w = "".join({"e": "ə", "E": "Ə"}.get(c, c) if tal[i] != "é" else c for i, c in enumerate(w))
+        if (k, "é") in salah: w = "".join("é" if tal[i] == "é" else c for i, c in enumerate(w))
+        if (k, "a") in salah: w = w.replace("bank", "bang").replace("Bank", "Bang") if "bank" in k else "ayir" if k == "air" else re.sub("a(?!a)", "aa", w, count=1)
+        if (k, "c") in salah: w = re.sub(r"c(?!h)", lambda x: x[0] + "h", w, flags=re.I)
+        if (k, "g") in salah: w = re.sub(r"(?<!n)g(?=[ie])", lambda x: x[0] + "h", w, flags=re.I)
+        return w
+    return re.sub(r"[A-Za-z]+", ganti, t)
 potong_kalimat = lambda t: re.sub(r"""([.!?…]["”’)]*)\s+(?=[^a-z\s])""", r"\1\n", t).split("\n")     # sama dengan split di wizlet.js
 
 def simpan(x, sr, path):
@@ -77,8 +100,8 @@ def simpan(x, sr, path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("model"); p.add_argument("dengar_id"); p.add_argument("dengar_en"); p.add_argument("--ke", default=str(ROOT / "voice")); p.add_argument("--bahasa", choices=["id", "en"]); p.add_argument("kunci", nargs="*")
-    a = p.parse_args(); ke = Path(a.ke); ke.mkdir(parents=True, exist_ok=True)
+    p.add_argument("model"); p.add_argument("dengar_id"); p.add_argument("dengar_en"); p.add_argument("--fonem"); p.add_argument("--salah", help="json {kunci: [[kata, bunyi]]}: kata yang di rekaman lamanya salah dibaca"); p.add_argument("--ke", default=str(ROOT / "voice")); p.add_argument("--bahasa", choices=["id", "en"]); p.add_argument("kunci", nargs="*")
+    a = p.parse_args(); ke = Path(a.ke); ke.mkdir(parents=True, exist_ok=True); salah0 = json.loads(Path(a.salah).read_text()) if a.salah else {}
     layar = {l: {k: " ".join(t) for k, t in o.items()} for l, o in json.loads(subprocess.run(["node", str(SUARA / "daftar.mjs")], capture_output=True, check=True, text=True).stdout).items()}
     naskah = json.loads((SUARA / "naskah.json").read_text()); baca = {l: {k: naskah[l].get(k, t) for k, t in layar[l].items()} for l in layar}
     f = ke / "daftar.json"; ada = json.loads(f.read_text()) if f.exists() else {}
@@ -90,14 +113,20 @@ def main():
             (ke / l / f"{k}.mp3").unlink(missing_ok=True)
     perlu = lambda l, k: k in a.kunci if a.kunci else ada["baca"][l].get(k) != baca[l][k] or ada[l].get(k) != layar[l][k] or not (ke / l / f"{k}.mp3").exists()
     # yang direkam lagi atas permintaan cuma menggantikan rekaman lama kalau lebih jelas
-    perlu_ganti = lambda l, k, q: not (ada["baca"][l].get(k) == baca[l][k] and ada[l].get(k) == layar[l][k] and (ke / l / f"{k}.mp3").exists()) or q["skor"] >= ada["nilai"][l].get(k, [-99])[0]
+    # rekaman lama diganti kalau nilainya kalah, atau kalau rekaman lamanya salah baca dan yang baru sudah bersih
+    perlu_ganti = lambda l, k, q: not (ada["baca"][l].get(k) == baca[l][k] and ada[l].get(k) == layar[l][k] and (ke / l / f"{k}.mp3").exists()) or q["skor"] >= ada["nilai"][l].get(k, [-99])[0] or k in salah0 and k not in bersih and q["jelas"]
     kerja = {l: [k for k in layar[l] if perlu(l, k)] for l in layar if a.bahasa in (None, l)}
     print({l: len(v) for l, v in kerja.items()}, "teks direkam", flush=True)
+    bersih = set()
     if any(kerja.values()):
         from mesin import Mesin
-        from nilai import Telinga
+        from nilai import Telinga, ke16
         from olah import rapih
-        M = Mesin(a.model); t0 = time.time()
+        M = Mesin(a.model); t0 = time.time(); HE = None
+        if a.fonem and any(k for k in kerja.get("id", []) if layar["en"].get(k) != layar["id"][k]):
+            from huruf_e import HurufE
+            HE = HurufE(a.fonem)
+        elif kerja.get("id"): print("tanpa --fonem: huruf e tidak diperiksa", flush=True)
         acak = str(time.time()) if a.kunci else ""      # rekam lagi harus menghasilkan versi yang lain, bukan yang sama persis
         for l, sisa in kerja.items():
             if not sisa: continue
@@ -105,9 +134,12 @@ def main():
             for bhs in ("id", "en"):
                 antre = [k for k in sisa if ("en" if layar["en"].get(k) == layar["id"].get(k) else l) == bhs]
                 if not antre: continue
-                T = Telinga(bhs, a.dengar_id if bhs == "id" else a.dengar_en, lambda t, b=bhs: lafal(t, b) if t.strip() else ""); terbaik = {}; ucap = {k: lafal(baca[l][k], bhs) for k in antre}; selesai = 0
+                T = Telinga(bhs, a.dengar_id if bhs == "id" else a.dengar_en, lambda t, b=bhs: lafal(t, b) if t.strip() else ""); terbaik = {}; ucap = {k: lafal(baca[l][k], bhs) for k in antre}; bandel = {k: {(w, "ë") for w in SERING} | {tuple(x) for x in salah0.get(k, [])} for k in antre}; selesai = 0
                 for ronde in range(1 + ULANG):
                     kel = defaultdict(list)
+                    # kata yang pernah salah dibaca ditulis dengan ejaan lain, khusus untuk mesinnya
+                    if HE and bhs == "id":
+                        for k in antre: bandel[k] |= {(h[0], h[1]) for h in terbaik[k][0]["e"]} if k in terbaik else set(); ucap[k] = tulis_e(lafal(baca[l][k], bhs), bandel[k])
                     for k in antre: kel[len(M.token(GAYA + ucap[k]))].append(k)
                     tumpuk = []
                     for n, ks in sorted(kel.items()):
@@ -119,14 +151,15 @@ def main():
                         baru = {}
                         for i, k in enumerate(k for k in g for _ in range(v)):
                             if w[i] is None: continue
-                            q = T.nilai(w[i], M.sr, potong_kalimat(ucap[k]))
+                            asli = lafal(baca[l][k], bhs); q = T.nilai(w[i], M.sr, potong_kalimat(asli)); q["e"] = HE.salah(ke16(w[i], M.sr), asli) if HE and bhs == "id" else []
+                            q["skor"] = round(q["skor"] - 1.5 * len(q["e"]), 2); q["jelas"] = q["jelas"] and not q["e"]
                             if q["skor"] > max(terbaik[k][0]["skor"] if k in terbaik else -99, baru[k][0]["skor"] if k in baru else -99): baru[k] = (q, i)
                         for k, (q, i) in baru.items(): terbaik[k] = (q, M.haluskan(i, HALUS))
                         for k in g:
                             if k not in baru: continue
-                            q, x = terbaik[k]; y, _ = rapih(x, M.sr, potong_kalimat(ucap[k]))
+                            q, x = terbaik[k]; y, _ = rapih(x, M.sr, potong_kalimat(lafal(baca[l][k], bhs)))
                             if y is None or not perlu_ganti(l, k, q): continue
-                            simpan(y, M.sr, ke / l / f"{k}.mp3"); ada[l][k] = layar[l][k]; ada["baca"][l][k] = baca[l][k]; ada["nilai"][l][k] = [q["skor"], q["utuh"], q["terendah"], q["dengar"]]
+                            bersih |= {k} if not q["e"] else set(); simpan(y, M.sr, ke / l / f"{k}.mp3"); ada[l][k] = layar[l][k]; ada["baca"][l][k] = baca[l][k]; ada["nilai"][l][k] = [q["skor"], q["utuh"], q["terendah"], q["dengar"]]
                         selesai += len(g); catat(); print(l, "putaran", ronde, f"{selesai}", f"{(time.time() - t0) / 60:.0f} menit", flush=True)
                     antre = [k for k in antre if k not in terbaik or not terbaik[k][0]["jelas"]]; selesai = 0
                     print(l, bhs, "belum jelas:", len(antre), antre[:40], flush=True)

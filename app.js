@@ -2186,6 +2186,8 @@
     const easyOf = (s, n = SIDE) => { if (s.say) return s.say.split("¦")[n]; const [l, k] = String(s.key || "").split(":"), t = ((window.MUDAH || {})[l] || {})[k]; return t ? t.split("¦")[n] : ""; };
     // kunci ucapan Wizlet untuk satu langkah: kartu punya kalimatnya sendiri, soal memakai ajakan singkat sesuai jenisnya
     const sayKey = (s, i) => s.t === "card" || s.guess ? String(s.key || "").replace(":", "-") : VO.pick(s.t, S.vr + i);
+    // halaman Rinciannya: Wizlet menyebut intinya dan nama istilahnya (scripts/suara/rinci.json). Sejauh ini baru direkam untuk level di RINCI.
+    const RINCI = ["beginner"], sayMore = s => RINCI.includes((pathWith(String(s.key || "").split(":")[0]) || {}).id) ? sayKey(s) + "r" : sayKey(s);
     // kata yang mungkin baru: bentuk yang tertulis di layar -> { id, term, arti }
     let KT = null;
     const kataAll = () => {
@@ -2367,7 +2369,7 @@
         const sc = sceneCard(s), sim = s.sim && window.SIM ? SIM.html(s.sim) : "";
         S.pages = ["main", ...(main && more ? ["more"] : []), ...(sim ? ["sim"] : [])];
         const one = S.story || s.dunia; if (one) S.pages = ["main"]; // cerita harga dan kartu negara lain: kalimat Wizlet dan gambarnya cukup di satu halaman
-        S.more = (S.sub || 0) < S.pages.length - 1; const pg = S.pages[S.sub || 0]; if (pg === "sim") line = "sim1";
+        S.more = (S.sub || 0) < S.pages.length - 1; const pg = S.pages[S.sub || 0]; if (pg === "sim") line = "sim1"; else if (pg === "more") line = sayMore(s);
         const pos = S.story ? esc(S.title) : cardPos(s) || "Konsep baru";
         const kindOf = { more: ` · Rinciannya`, sim: ` · Coba sendiri` };
         const head = sub => `<div class="le-khead${sub ? " sub" : ""}">${sub || !ez ? WZB(sub === "sim" ? "wink" : face, "wz-k", 72) : ""}<div><p class="le-kind">${pos}${kindOf[sub] || ""}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>`;
@@ -2433,7 +2435,7 @@
       if (s.t === "match" && S.phase === "ask" && !ready) ov.querySelector(".le-go").disabled = true;
       talk(S.phase === "ask" ? 260 : 380);
       // suara berikutnya dimuat lebih dulu supaya tidak telat
-      const nx = S.queue[S.i + 1]; VO.prep([...(s.t !== "card" && S.phase === "ask" ? [okKey(S.asked + 1), s.guess ? "tebak1" : badKey(S.asked + 1)] : []), nx && sayKey(nx, S.i + 1)]);
+      const nx = S.queue[S.i + 1]; VO.prep([S.more && S.pages[(S.sub || 0) + 1] === "more" && sayMore(s), ...(s.t !== "card" && S.phase === "ask" ? [okKey(S.asked + 1), s.guess ? "tebak1" : badKey(S.asked + 1)] : []), nx && sayKey(nx, S.i + 1)]);
     };
     const judge = () => {
       const s = S.queue[S.i];

@@ -16,6 +16,8 @@ export const daftar = () => {
   for (const [l, o] of Object.entries(ctx.window.MUDAH)) for (const [s, t] of Object.entries(o)) {
     const [id, en] = t.split("¦"); out.id[`${l}-${s}`] = id; out.en[`${l}-${s}`] = en;
   }
+  // halaman Rinciannya: inti kartunya dalam satu dua kalimat, cuma diucapkan (tidak tertulis di layar)
+  for (const [k, [id, en]] of Object.entries(JSON.parse(readFileSync(join(ROOT, "scripts/suara/rinci.json"), "utf8")))) { out.id[`${k}r`] = id; out.en[`${k}r`] = en; }
   // tebakan di Home: sapaan dan pertanyaannya dibaca sampai habis
   ctx.window.TEBAK.forEach((t, i) => { out.id[`tb${i}`] = `${out.id.home1} ${t.q}`; out.en[`tb${i}`] = `${out.en.home1} ${t.en.q}`; });
   // Price Stories: tebakan dan kedua kartunya dibaca sampai habis

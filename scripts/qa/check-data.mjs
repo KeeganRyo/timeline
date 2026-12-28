@@ -275,6 +275,11 @@ if (L) {
     }
     for (const f of files) err("suara", `voice/${l}/${f} tidak dipakai`);
   }
+  // rinci.json: inti halaman Rinciannya, cuma diucapkan. Tiap kunci adalah kartu cerita, cukup satu dua kalimat, dan tidak mengulang kalimat di halaman pertama
+  for (const [k, v] of Object.entries(JSON.parse(read("scripts/suara/rinci.json")))) for (const [i, l] of ["id", "en"].entries()) {
+    const t = v[i] || "", layar = want[l][k]; if (!layar) { err("rinci", `${l}/${k}: kartunya tidak ada`); continue; }
+    if (!t || t.length > 135 || split(t).length > 4) err("rinci", `${l}/${k}: ${t.length} huruf dalam ${split(t).length} kalimat`); if (t === layar) err("rinci", `${l}/${k}: sama dengan halaman pertama`); if (/[\d"“”—;:]/.test(t)) err("rinci", `${l}/${k}: tulis seperti orang bicara, tanpa angka dan tanda baca khusus`);
+  }
   // naskah.json: cara mengucapkan teks di layar. Kalimatnya harus sejajar dengan yang di layar, karena wizlet.js menyalakan kalimat yang sedang dibaca
   const naskah = JSON.parse(read("scripts/suara/naskah.json")), tanya = s => /[?…]["”]?$/.test(s);
   for (const l of ["id", "en"]) for (const [k, t] of Object.entries(naskah[l])) {

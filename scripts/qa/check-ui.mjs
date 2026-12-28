@@ -273,13 +273,18 @@ async function voice(lang) {
   };
   const quiet = async (a, what) => { const h = await a.heard(1100); if (h.length) fail(`${what}: seharusnya diam, terdengar "${h[0]}"`); };
   await Promise.all([
+    async () => { // semua halaman Rinciannya: Wizlet membacakan intinya, bukan diam atau mengulang kalimat halaman sebelumnya
+      const a = await open({ sound: false }), { p } = a; await a.go("belajar"); await p.evaluate(() => window.__learn.easy()); await p.waitForFunction(() => window.MUDAH);
+      const r = await p.evaluate(() => { const L = window.__learn, o = []; for (const n of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", n.id); const S = L.S; S.queue.forEach((s, i) => { if (s.t !== "card") return; S.phase = "ask"; S.i = i; S.sub = 0; L.draw(); if (!S.pages.includes("more")) return; S.sub = 1; L.draw(); o.push(document.querySelector("#lesson .le-in").dataset.say); }); } return o; });
+      if (r.length < 400) fail(`halaman rincian: cuma ${r.length} yang terbuka`); const diam = r.filter(k => !spoken[k]); if (diam.length) fail(`halaman rincian tanpa bacaan Wizlet: ${diam.length} (${diam.slice(0, 5).join()})`); await a.close();
+    },
     async () => { // pelajaran: pembuka, kartu, rincian, soal, tanggapan benar dan salah, ulangi, berhenti
       const a = await open(), { p } = a; await a.go("belajar");
       await p.evaluate(() => window.__learn.start("lesson", "u0l1")); await p.click(".le-top"); await a.says("pembuka pelajaran", /^start\d$/); await p.click(".le-in [data-wz]"); await a.says("ketukan di pembuka", /^start\d$/);
       await p.click(".le-go"); await a.says("kartu pelajaran", /^u0l1-0$/); await a.mouth("kartu pelajaran", ".le-in");
       if (!/^(hi|hmm|wow|yay|wink|oops)$/.test(await a.face(".le-in .wzr"))) fail("kartu pelajaran: ekspresi Wizlet tidak dikenal");
       await p.click(".le-in [data-wz]"); await a.says("ketukan pada Wizlet", /^u0l1-0$/);
-      await p.click(".le-go"); await quiet(a, "halaman rincian"); await p.click(".le-in [data-wz]"); await a.says("ketukan di halaman rincian", /^u0l1-0$/);
+      await p.click(".le-go"); await a.says("halaman rincian", /^u0l1-0r$/); await a.mouth("halaman rincian", ".le-in"); await p.click(".le-in [data-wz]"); await a.says("ketukan di halaman rincian", /^u0l1-0r$/);
       for (const good of [true, false]) {
         for (let i = 0; i < 6 && !await p.$("[data-opt]"); i++) { await p.click(".le-go"); await p.waitForTimeout(150); }
         // kartu yang dilewati cepat boleh sempat bicara; yang harus terdengar terakhir adalah ajakan menjawab
