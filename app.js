@@ -2279,7 +2279,7 @@
     const easyOf = (s, n = SIDE) => { if (s.say) return s.say.split("¦")[n]; const [l, k] = String(s.key || "").split(":"), t = ((window.MUDAH || {})[l] || {})[k]; return t ? t.split("¦")[n] : ""; };
     // kunci ucapan Wizlet untuk satu langkah: kartu punya kalimatnya sendiri, soal memakai ajakan singkat sesuai jenisnya
     // SOAL: level yang pertanyaannya sudah direkam (Indonesia, Inggris); di level lain Wizlet cuma menyebut ajakannya
-    const SOAL = LL([], []), lvOf = s => (pathWith(String(s.key || "").split(":")[0]) || {}).id, dibaca = s => SOAL.includes(lvOf(s));
+    const SOAL = LL(["beginner"], ["beginner"]), lvOf = s => { const id = String(s.key || "").split(":")[0], p = pathWith(id); return id && p.st.some(x => x.ns.some(n => n.id === id)) ? p.id : ""; }, dibaca = s => SOAL.includes(lvOf(s));
     const sayKey = (s, i) => s.t === "card" || s.guess || dibaca(s) ? String(s.key || "").replace(":", "-") : VO.pick(s.t, S.vr + i);
     // halaman Rinciannya: Wizlet menyebut intinya dan nama istilahnya (scripts/suara/rinci.json). RINCI: level yang sudah direkam (Indonesia, Inggris).
     const RINCI = LL(["beginner", "intermediate"], ["beginner", "intermediate"]), sayMore = s => RINCI.includes(lvOf(s)) ? sayKey(s) + "r" : sayKey(s);
@@ -2488,7 +2488,7 @@
           <div class="le-opts">${s.opts.map((o, i) => optBtn(o, i)).join("")}</div>`;
         ready = S.pick != null;
       } else if (s.t === "tf") {
-        body = `<p class="le-kind">${IC("scale")}${ajak ? `<span class="wzsay"><span>Benar atau salah?</span></span>` : "Benar atau salah?"}</p>${say(mood(), `<blockquote class="le-quote le-bub">${baca(s.q, x => gloss(x, gu))}</blockquote>`)}
+        body = `<p class="le-kind">${IC("scale")}${ajak ? `<span class="wzsay"><span>${LL("Benar atau salah?", "True or false?")}</span></span>` : LL("Benar atau salah?", "True or false?")}</p>${say(mood(), `<blockquote class="le-quote le-bub">${baca(s.q, x => gloss(x, gu))}</blockquote>`)}
           <div class="le-opts two">${s.opts.map((o, i) => optBtn(o, i, " big")).join("")}</div>`;
         ready = S.pick != null;
       } else if (s.t === "blank") {
@@ -2508,7 +2508,7 @@
         // susun kalimat: ketuk kata di bawah untuk menaruhnya di garis, ketuk lagi untuk mengembalikan. Kata yang terpakai meninggalkan bayangan
         // di tempatnya, supaya kata lain tidak bergeser.
         const on = S.phase === "ask" ? "" : "disabled", used = new Set(s.seq);
-        body = `<p class="le-kind">${IC("pencil-line")}Susun kalimatnya</p>${say(mood(), `<h2 class="le-h le-bub">${esc(s.q)}</h2>`)}
+        body = `<p class="le-kind">${IC("pencil-line")}Susun kalimatnya</p>${say(mood(), `<h2 class="le-h le-bub">${baca(s.q, esc)}</h2>`)}
           ${S.phase === "ask" ? `<p class="le-hint">${IC("lightbulb")}Lanjutkan kalimatnya dengan ${s.need} kata. Ada ${(s.x || []).length === 1 ? "satu" : (s.x || []).length} kata yang tidak dipakai.</p>` : ""}
           <div class="le-bline${S.phase === "ok" ? " right" : S.phase === "bad" ? " wrong" : ""}" aria-label="Kalimatmu">${s.head ? `<span class="le-bhead">${esc(s.head)}</span>` : ""}${s.seq.map(i => `<button type="button" class="le-w" data-bw="S:${i}" ${on}>${esc(s.tiles.find(t => t.i === i).w)}</button>`).join("")}</div>
           ${S.phase !== "ask" ? "" : `<div class="le-bpool">`}${S.phase !== "ask" ? "" : s.tiles.map(t => `<button type="button" class="le-w${used.has(t.i) ? " gone" : ""}" data-bw="P:${t.i}" ${used.has(t.i) || on ? "disabled" : ""}${used.has(t.i) ? ' aria-hidden="true" tabindex="-1"' : ""}>${esc(t.w)}</button>`).join("") + "</div>"}`;
