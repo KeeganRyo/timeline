@@ -19,7 +19,9 @@ def nada(x, sr=16000):
     st = 12 * np.log2(f[v]); t = p.xs()[v]; m = float(np.median(st)); u = float(st[t > t[-1] - .12].mean()); return m, u - m, u - float(st[t > t[-1] - .7].min()), float(np.percentile(st, 90) - np.percentile(st, 10)), float(np.percentile(st, 95))
 
 def suku(t, lang): return max(1, len(re.findall(r"[aiueo]" if lang == "id" else r"[aeiouy]+", t.lower())) - (len(re.findall(r"[^aeiouyl]e\b", t.lower())) if lang == "en" else 0))
-SANTAI = {"id": 6.7, "en": 4.9}      # suku kata per detik; versi yang lebih buru-buru dari ini dihindari (dipilih versi lain, bukan dipelankan)
+BURU, TANYA = {"id": 1.0, "en": .5}, {"id": .3, "en": .12}      # berat nilai untuk bacaan yang buru-buru, dan untuk kalimat tanya yang ujungnya naik
+BATAS = {"id": (7.4, -2.5), "en": (99, -99)}      # lebih cepat dari ini, atau kalimat tanyanya turun lebih dari ini (semiton): direkam lagi
+SANTAI = {"id": 6.5, "en": 4.9}      # suku kata per detik; versi yang lebih buru-buru dari ini dihindari (dipilih versi lain, bukan dipelankan)
 PUNCAK = {"id": (6, 8), "en": (7, 10)}      # seberapa jauh nada boleh naik dari nada tengah (rata-rata kalimat, dan yang tertinggi), menurut contoh yang disetujui
 
 class Telinga:
@@ -33,12 +35,12 @@ class Telinga:
     def nilai(s, x, sr, kalimat):
         P, n, b, _ = potong(x, sr, kalimat); gagal = dict(skor=-9, utuh=0, terendah=0, dengar="", laju=9, jelas=False)
         if P is None: return gagal
-        teks = s.dengar(ke16(x, sr)); utuh = mirip(" ".join(kalimat), teks); gagap = nyasar(" ".join(kalimat), teks); kal, M, naik, lebar, puncak = [], [], 0, [], []
+        teks = s.dengar(ke16(x, sr)); utuh = mirip(" ".join(kalimat), teks); gagap = nyasar(" ".join(kalimat), teks); kal, M, naik, lebar, puncak, ujung = [], [], 0, [], [], [0]
         for (a, z), k in zip(P, kalimat):
             y = ke16(np.pad(x[max(0, a - 4) * n:(z + 6) * n], int(sr * .15)), sr); q = nada(y); kal.append(mirip(k, s.dengar(y)) if len(k.split()) > 3 else 1)
             if q:
                 M.append(q[0]); lebar.append(q[3]); puncak.append(q[4])
-                if k.rstrip('"').endswith("?"): naik += .12 * min(3, max(-2, q[1])) + .05 * min(5, q[2])
+                if k.rstrip('"').endswith("?"): naik += TANYA[s.lang] * min(3, max(-2 if s.lang == "en" else -5, q[1])) + .05 * min(5, q[2]); ujung.append(q[1])
         jeda = d = 0
         for a, z in P:
             for i in range(a, z):
@@ -47,6 +49,6 @@ class Telinga:
         skor = utuh * 4 + min(kal) * 1.5 + naik - jeda * .05 - (min(gagap, 5) * .4 if gagap > 1 else 0)
         if M: skor -= max(0, max(M) - min(M) - 4) * .12 + max(0, abs(np.median(M) - s.pusat) - 1) * .6
         # nada yang datar dan bacaan yang buru-buru terdengar seperti mesin
-        bunyi = sum(int(b[a:z].sum()) for a, z in P) / 100; laju = suku(" ".join(kalimat), s.lang) / max(.3, bunyi); skor -= max(0, laju - SANTAI[s.lang]) * .5 + (max(0, 7 - np.mean(lebar)) * .08 if lebar else 0)
+        bunyi = sum(int(b[a:z].sum()) for a, z in P) / 100; laju = suku(" ".join(kalimat), s.lang) / max(.3, bunyi); skor -= max(0, laju - SANTAI[s.lang]) * BURU[s.lang] + (max(0, 7 - np.mean(lebar)) * .08 if lebar else 0)
         if puncak: a, c = PUNCAK[s.lang]; skor -= max(0, np.mean(puncak) - s.pusat - a) * .2 + max(0, max(puncak) - s.pusat - c) * .15      # puncak nada yang tinggi terdengar terlalu semangat
-        return dict(skor=round(float(skor), 2), utuh=round(utuh, 3), terendah=round(min(kal), 2), dengar=teks, laju=round(laju, 1), jelas=utuh >= .93 and gagap < 2 and min(kal) >= .85 and (not M or max(M) - min(M) < 8 and abs(np.median(M) - s.pusat) < 3.5))
+        return dict(skor=round(float(skor), 2), utuh=round(utuh, 3), terendah=round(min(kal), 2), dengar=teks, laju=round(laju, 1), jelas=utuh >= .93 and gagap < 2 and laju <= BATAS[s.lang][0] and min(ujung) >= BATAS[s.lang][1] and min(kal) >= .85 and (not M or max(M) - min(M) < 8 and abs(np.median(M) - s.pusat) < 3.5))

@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; SUARA = Path(__file__).resolve().parent; sys.path.insert(0, str(SUARA))
 # gaya: dibaca modelnya sebagai arahan, tidak ikut diucapkan
-GAYA = {"id": "(natural casual Indonesian, flowing sentences, relaxed and calm)", "en": "(speaking slowly and calmly, relaxed, friendly)"}      # "slowly" membuat kalimat pendek Indonesia diseret: "tepaaat, yaaa"
+GAYA = "(speaking slowly and calmly, relaxed, friendly)"
 BARENG, VERSI, ULANG = 12, 3, 3      # teks sekaligus, versi per kartu, dan putaran ulang untuk yang belum jelas
 NAPAS, ANTARA = {"id": .16, "en": .32}, {"id": (.42, .7), "en": (.6, .85)}      # jeda terpanjang di dalam kalimat, dan jeda antar kalimat (detik)
 HALUS = 30      # versi yang terpilih digambar ulang sehalus ini
@@ -145,14 +145,14 @@ def main():
                     # kata yang pernah salah dibaca ditulis dengan ejaan lain, khusus untuk mesinnya
                     if HE and bhs == "id":
                         for k in antre: bandel[k] |= {(h[0], h[1]) for h in terbaik[k][0]["e"]} if k in terbaik else set(); ucap[k] = tulis_e(tulis(k), bandel[k])
-                    for k in antre: kel[len(M.token(GAYA[bhs] + ucap[k]))].append(k)
+                    for k in antre: kel[len(M.token(GAYA + ucap[k]))].append(k)
                     tumpuk = []
                     for n, ks in sorted(kel.items()):
                         v = 6 if len(M.token(ucap[ks[0]])) < 14 else 4 if bhs == "id" else VERSI      # kalimat pendek paling mudah melenceng nadanya
                         for i in range(0, len(ks), BARENG // v):
                             g = ks[i:i + BARENG // v]; tumpuk.append((n, g, max(v, min(4, 8 // len(g)))))
                     for n, g, v in tumpuk:
-                        w = M.banyak([GAYA[bhs] + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan.flac"), seed=zlib.crc32(f"{g[0]}{ronde}{acak}".encode()) % 99991, maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
+                        w = M.banyak([GAYA + ucap[k] for k in g for _ in range(v)], str(SUARA / "acuan.flac"), seed=zlib.crc32(f"{g[0]}{ronde}{acak}".encode()) % 99991, maks=min(230, 30 + 3 * max(len(M.token(ucap[k])) for k in g)))
                         baru = {}
                         for i, k in enumerate(k for k in g for _ in range(v)):
                             if w[i] is None: continue
