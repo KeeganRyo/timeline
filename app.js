@@ -37,7 +37,7 @@
   const IC = (n, c) => (window.ic ? window.ic(n, c) : "");
   // Wizlet yang bisa diketuk untuk mendengar penjelasannya lagi (sound.js)
   const VO = window.VOICE, WZB = (mood, cls = "wz-q", size = 84) => VO.btn(mood, cls, size);
-  // Ikon game (gaya chunky penuh warna) untuk streak, hati, XP, Streak Freeze, piala. Ikon garis (Lucide) tetap untuk navigasi.
+  // Ikon game (gaya chunky penuh warna) untuk streak, XP, hari cadangan, piala. Ikon garis (Lucide) tetap untuk navigasi.
   const GICS = {
     flame: '<path d="M12 2.4c.7 3.3 5 5.4 6.1 9.4 1.3 4.7-1.8 9.8-6.1 9.8s-7.6-3.8-6.7-8.3c.4-2 1.6-3.4 2.7-4.4.2 1.8 1 3 2.1 3.4-.6-3.9.4-7.5 1.9-9.9z" fill="#ff8a3d"/><path d="M12 12.4c1.6 1.6 3.4 3.1 3.2 5.5-.2 1.9-1.5 3.2-3.2 3.2s-3.3-1.3-3.2-3.3c.1-1.7 1.4-2.6 2.3-3.4.3.8.6 1.2 1.1 1.3-.4-1.1-.5-2.3-.2-3.3z" fill="#ffd23f"/>',
     heart: '<path d="M12 21s-8.6-5.1-8.6-11.4c0-3.1 2.3-5.2 4.9-5.2 1.6 0 3 .8 3.7 2 .7-1.2 2.1-2 3.7-2 2.6 0 4.9 2.1 4.9 5.2C20.6 15.9 12 21 12 21z" fill="#ff5c7a"/><path d="M7.1 7.7c.8-.8 2-.9 2.9-.3" stroke="#fff" stroke-opacity=".75" stroke-width="1.9" stroke-linecap="round" fill="none"/>',
@@ -1698,7 +1698,7 @@
   });
   nextQ();
 
-  // ---- belajar: jalur pelajaran pendek dengan XP, streak, dan nyawa
+  // ---- belajar: jalur pelajaran pendek dengan XP dan streak. Tidak ada nyawa: salah berapa kali pun pelajarannya jalan terus
   const LE = window.LEARN;
   if (LE && $("#belajar")) {
     const L0 = store.get("learn", {}), L1 = isObj(L0) ? L0 : {};
@@ -1917,7 +1917,7 @@
         return { k, lab: HARI[d.getDay()], st: (L.days[k] || 0) > 0 ? "on" : used.has(k) ? "frz" : k === t ? "now" : "off" }; });
       const left = 24 - now.getHours();
       const msg = doneToday ? (n >= 7 ? "Sampai besok! Wizard in progress." : "One step closer to becoming a financial wizard.")
-        : L.freeze.saved === t && n ? "Streak Freeze menjaga streak-mu kemarin. Lanjutkan hari ini!"
+        : L.freeze.saved === t && n ? "Hari cadangan menjaga streak-mu kemarin. Lanjutkan hari ini!"
         : n ? `Belum belajar hari ini. Sisa ${left} jam sebelum streak putus.`
         : L.streak.best ? "Satu pelajaran hari ini sudah cukup untuk mulai lagi."
         : "Selesaikan satu pelajaran untuk mulai streak.";
@@ -1938,12 +1938,12 @@
           <p class="sw-msg">${esc(msg)}</p>
           <ol class="sw-week" aria-label="7 hari terakhir">${week.map((w, i) => {
             const on = s => s === "on"; const jl = on(w.st) && i > 0 && on(week[i - 1].st), jr = on(w.st) && i < 6 && on(week[i + 1].st);
-            const lab = w.st === "on" ? "belajar" : w.st === "frz" ? "dijaga Streak Freeze" : w.st === "now" ? "hari ini, belum" : "tidak belajar";
+            const lab = w.st === "on" ? "belajar" : w.st === "frz" ? "dijaga hari cadangan" : w.st === "now" ? "hari ini, belum" : "tidak belajar";
             return `<li class="sd ${w.st}${jl ? " jl" : ""}${jr ? " jr" : ""}" aria-label="${w.lab}: ${lab}"><em>${w.lab}</em><span>${w.st === "on" ? IC("check") : w.st === "frz" ? IC("snowflake") : ""}</span></li>`; }).join("")}</ol>
         </div>
         <div class="sw-side" aria-hidden="true">${VO.svg(face, "sw-wz", 96)}</div>
         <div class="sw-foot">
-          <span class="sw-chip frz" title="Streak Freeze menjaga streak kalau kamu absen sehari. Dapat satu tiap 7 hari beruntun, maksimal 2.">${GIC("freeze")}${L.freeze.n} Streak Freeze</span>
+          <span class="sw-chip frz" title="Hari cadangan menjaga streak kalau kamu absen sehari. Dapat satu tiap 7 hari beruntun, maksimal 2.">${GIC("freeze")}${L.freeze.n} ${LL("hari cadangan", L.freeze.n === 1 ? "spare day" : "spare days")}</span>
           ${Math.max(L.streak.best || 0, n) ? `<span class="sw-chip">${GIC("trophy")}Terbaik ${Math.max(L.streak.best || 0, n)} hari</span>` : ""}
           ${weekChip()}
           <div class="sw-acts">
@@ -2120,8 +2120,8 @@
     let sel = null, viewLv = "", nowId = ""; // sel: bulatan yang keterangannya terbuka; viewLv: tingkat yang sedang dilihat (kosong = yang sedang dijalani)
     const viewed = () => JP.find(p => p.id === viewLv) || activePath();
     const isFresh = () => !Object.keys(L.done).length;
-    // lengkungan jalur, piksel dari tengah. Unit yang sedang dijalani selalu ke kanan (ikon samping ada di kiri), unit di sebelahnya bergantian.
-    const WAVE = [0, 44, 62, 48, 16, -18, -44, -30, 0, 30];
+    // jalan kota: titik pelajaran bergantian di kiri dan kanan (persen dari lebar jalan), unitnya berakhir di satu tempat (kota.js)
+    const XL = 36.6, XR = 85.7, XP = 50.6;
     const POSES = ["yay", "wow", "wink", "hi", "love", "hmm", "party"];
     function renderTop() {
       const p = viewed(), n = streakNow(), hot = (L.days[dayKey()] || 0) > 0, lv = $("#tblevel"), st = $("#tbstreak"), mp = $("#mnplan");
@@ -2140,9 +2140,17 @@
         isFresh() ? "" : tile(`data-le="practice" title="${due ? LL("Ada soal yang waktunya diulang", "Some questions are due") : LL("Latihan acak", "Random practice")}"`, "rotate-ccw", LL("Ulang", "Review"), due > 0)
       ].join("");
     }
+    // letak semua titik di satu unit. c: titik yang sedang dijalani (-1 = tidak ada, jumlah pelajaran = ulangan unit), dalam piksel dari atas jalannya
+    const letak = (x, c, k) => {
+      const n = x.ls.length; let y = 0;
+      const Y = x.ls.map((_, i) => (y += i ? (c === i || c === i - 1 ? 146 : 90) : c === 0 ? 96 : k ? 62 : 76));
+      const pt = Math.max(y + (c === n - 1 ? 92 : c === n ? 66 : 46), c === n ? 240 : 0), base = pt + 135; // gambar tempat 172x150, tanahnya di 135
+      return { Y, pt, base, H: base + (c === n ? 196 : 66), P: [[76, k ? -16 : 12], ...Y.map((v, i) => [i % 2 ? XR : XL, v]), [XP, base - 6]] };
+    };
+    const kelok = ([a, b], [c, d]) => `M${a} ${b}C${a} ${b + (d - b) * .68} ${c} ${b + (d - b) * .32} ${c} ${d}`;
     const renderPath = () => {
       const nx = nextNode(), cs = nx && stageWith(nx.id), hi = nx ? SEQ.indexOf(nx) : SEQ.length, p = viewed(), here = nx ? p.st.indexOf(cs) : 0; // semua tamat: ikon samping tetap ada, di unit pertama
-      const node = (n, i, dir) => {
+      const node = (n, i, G) => {
         const done = !!L.done[n.id], cur = n === nx, st = done ? "done" : cur ? "cur" : SEQ.indexOf(n) < hi ? "free" : "lock", rev = n.kind === "review", open = sel === n.id && !cur;
         const no = stepNo(p, n), name = rev ? LL("Ulangan unit", "Unit review") : TLT(n.title);
         const info = st === "lock" ? LL("Selesaikan yang sebelumnya dulu, supaya yang ini gampang diikuti.", "Finish the ones before this first, so it's easy to follow.")
@@ -2150,38 +2158,42 @@
           : META[n.id] ? META[n.id].goal : LL("Sekitar 3 menit.", "About 3 minutes.");
         const btn = st === "lock" ? ["light", "play", LL("Buka saja", "Open anyway")] : done ? ["light", "rotate-ccw", LL("Ulangi", "Redo")] : ["flame", "play", LL("Mulai", "Start")];
         const lab = `${no ? `${LL("Pelajaran", "Lesson")} ${no}: ` : ""}${name}${st === "lock" ? LL(", terkunci", ", locked") : done ? LL(", selesai", ", done") : cur ? LL(", mulai", ", start") : ""}`;
-        return `<li class="jn ${st}${open ? " open" : ""}${rev ? " rev" : ""}" style="--x:${WAVE[i % WAVE.length] * dir}px">
-            ${cur ? `<button type="button" class="jn-go" data-le="start" data-id="${n.id}" tabindex="-1" aria-hidden="true"><b>${LL("Mulai", "Start")}</b><span>${esc(name)}</span></button>` : ""}
-            <button type="button" class="jn-b" ${cur ? `data-le="start" data-id="${n.id}"` : `aria-expanded="${open}"`} data-node="${n.id}" aria-label="${esc(lab)}"><span class="jn-i">${IC(rev ? "trophy" : done ? "check" : n.icon)}</span>${cur ? "" : `<span class="jn-t" aria-hidden="true">${esc(name)}</span>`}</button>
+        const place = rev ? window.KOTA(n.u.id, done) : "";
+        return `<li class="jn ${st}${open ? " open" : ""}${rev ? " rev" : i % 2 ? " ka" : " ki"}" style="top:${rev ? G.pt : G.Y[i]}px">${cur
+            ? `${place}<button type="button" class="jn-b jn-go" data-le="start" data-id="${n.id}" data-node="${n.id}" aria-label="${esc(lab)}"><b>${esc(name)}</b><span>${IC("play")}${LL("Mulai", "Start")}</span></button>`
+            : `<button type="button" class="jn-b" aria-expanded="${open}" data-node="${n.id}" aria-label="${esc(lab)}">${place || `<span class="jn-i">${done ? IC("check") : ""}</span>`}<span class="jn-t">${esc(name)}</span></button>`}
             ${open ? `<div class="jn-pop"><b>${esc(name)}</b><p>${esc(info)}</p><button type="button" class="pill ${btn[0]}" data-le="start" data-id="${n.id}">${IC(btn[1])}${btn[2]}</button></div>` : ""}
           </li>`;
       };
       const unit = (x, k) => {
-        const on = k === here, dir = (k - Math.max(0, here)) % 2 ? -1 : 1, fin = x.ns.every(n => L.done[n.id]);
-        const wz = on ? `<div class="lu-wz" data-vo="main" data-say="${VO.pick("start", isFresh() ? 0 : 2)}">${VO.btn(isFresh() ? "hi" : POSES[k % POSES.length], "", 132)}</div>` : `<div class="lu-wz" aria-hidden="true">${VO.svg(POSES[k % POSES.length], "", 132)}</div>`;
-        return `<section class="lu${on ? " here" : fin ? " fin" : ""}${dir < 0 ? " kiri" : ""}${x.ns.some(n => n.id === sel) ? " pop" : ""}" id="${x.id}" aria-labelledby="${x.id}-h">
-          <header class="lu-b"><div><p>${LL(`Unit ${k + 1} dari ${p.st.length}`, `Unit ${k + 1} of ${p.st.length}`)}</p><h2 id="${x.id}-h" tabindex="-1">${esc(x.title)}</h2></div><button type="button" class="lu-l" data-sheet="units" aria-haspopup="dialog" aria-label="${LL("Lihat semua unit", "See all units")}" title="Units">${IC("list")}</button></header>
-          <div class="lu-w"><div class="lu-s">${on ? `<div class="lxs" id="lx"></div>` : ""}${wz}</div><ol class="lu-ol">${x.ns.map((n, i) => node(n, i, dir)).join("")}</ol></div></section>`;
+        const on = k === here, fin = x.ns.every(n => L.done[n.id]), c = on && nx ? x.ns.indexOf(nx) : -1, n = x.ls.length, last = k === p.st.length - 1, G = letak(x, c, k);
+        // bagian jalan yang sudah dilewati: sampai titik yang sedang dijalani, atau sampai titik terakhir yang selesai berurutan
+        const ruas = G.P.slice(1).map((q, i) => kelok(G.P[i], q)), lulus = x.ns.findIndex(q => !L.done[q.id]), sampai = c >= 0 ? c + 1 : fin ? n + 1 : lulus, keluar = last ? "" : kelok([XP, G.base - 6], [76, G.H + 16]);
+        const jalan = `<svg class="jl" viewBox="0 0 100 ${G.H}" preserveAspectRatio="none" style="height:${G.H}px" aria-hidden="true"><path d="${ruas.join("")}${keluar}"/>${sampai > 0 ? `<path class="ok" d="${ruas.slice(0, sampai).join("")}${fin ? keluar : ""}"/>` : ""}</svg>`;
+        const wz = c < 0 ? "" : `<div class="lu-wz${c === n ? " rev" : c % 2 ? " ka" : " ki"}" style="top:${c === n ? G.base + 6 : G.Y[c]}px" data-vo="main" data-say="${VO.pick("start", isFresh() ? 0 : 2)}">${VO.btn(isFresh() ? "hi" : POSES[k % POSES.length], "", 108)}</div>`;
+        return `<section class="lu${on ? " here" : fin ? " fin" : ""}${x.ns.some(n => n.id === sel) ? " pop" : ""}" id="${x.id}" aria-labelledby="${x.id}-h">
+          <header class="lu-b"><div><p>${LL(`Unit ${k + 1} dari ${p.st.length}`, `Unit ${k + 1} of ${p.st.length}`)}</p><h2 id="${x.id}-h" tabindex="-1">${esc(x.title)}</h2></div><button type="button" class="lu-l" data-sheet="units" aria-haspopup="dialog" aria-label="${LL("Lihat semua unit di peta", "See all units on the map")}" title="The Big Picture">${IC("map")}</button></header>
+          <div class="lu-w" style="height:${G.H}px">${jalan}${on ? `<div class="lxs" id="lx"></div>` : ""}<ol class="lu-ol">${x.ns.map((q, i) => node(q, i, G)).join("")}</ol>${wz}</div></section>`;
       };
       const up = JP[JP.indexOf(p) + 1];
       $("#lpath").innerHTML = p.st.map(unit).join("") + (up ? `<section class="jalur-end"><p>${LL("Tingkat berikutnya", "Next level")}</p><h2>${esc(up.title)}</h2><p>${esc(up.line)}</p><button type="button" class="pill light" data-tier="${up.id}">${LL("Lihat isinya", "Take a look")}${IC("arrow-right")}</button></section>` : "");
+      // judul pelajaran yang tertimpa kotak keterangan disembunyikan, supaya tidak mengintip setengah
+      const pop = $("#lpath .jn-pop"); if (pop) { const k = pop.getBoundingClientRect(); for (const t of $("#lpath").querySelectorAll(".jn-t")) { const r = t.getBoundingClientRect(); if (r.bottom > k.top && r.top < k.bottom && r.right > k.left && r.left < k.right) t.style.visibility = "hidden"; } }
       const moved = nowId !== (nx ? nx.id : ""); nowId = nx ? nx.id : "";
-      renderExtras(); renderTop(); fitGo(); watchNow();
+      renderExtras(); renderTop(); watchNow();
       return moved;
     };
-    // balon "Mulai" digeser menjauh kalau menyentuh ikon atau Wizlet di sampingnya
-    const fitGo = () => {
-      const g = $("#lpath .jn-go"); if (!g || !g.offsetParent) return;
-      g.style.setProperty("--g", "0px");
-      const r = g.getBoundingClientRect(), box = $("#lpath").getBoundingClientRect(); let d = 0;
-      for (const e of g.closest(".lu").querySelectorAll(".lx,.lu-wz")) { const q = e.getBoundingClientRect(); if (q.bottom > r.top - 4 && q.top < r.bottom + 4) d = Math.max(d, q.right + 10 - r.left); }
-      g.style.setProperty("--g", `${Math.round(Math.min(d, Math.max(0, box.right - r.right)))}px`);
+    // sesudah satu pelajaran selesai, Wizlet berjalan dari titik tadi ke titik berikutnya
+    const melangkah = () => {
+      const w = $("#lpath .lu.here .lu-wz"), nx = nextNode(); if (!w || !nx || reduceMotion() || !w.animate) return;
+      const x = stageWith(nx.id), c = x.ns.indexOf(nx), G = letak(x, c, viewed().st.indexOf(x)), [a, b] = [G.P[c], G.P[c + 1]], W = w.parentElement.clientWidth / 100, K = [];
+      for (let i = 0; i <= 16; i++) { const t = i / 16, s = t * t * (3 - 2 * t); K.push({ translate: `${((a[0] - b[0]) * (1 - s) * W).toFixed(1)}px ${((a[1] - b[1]) * (1 - t) - (i % 2 ? 5 : 0)).toFixed(1)}px` }); }
+      w.firstElementChild.animate(K, { duration: 1100, delay: 350, fill: "backwards" });
     };
-    addEventListener("resize", fitGo);
     // tombol kembali: muncul saat pelajaran berikutnya tidak terlihat di layar
     let nowIO = null;
     const watchNow = () => {
-      const b = $("#lnow"), c = $("#lpath .jn.cur"); if (nowIO) nowIO.disconnect(); nowIO = null;
+      const b = $("#lnow"), c = $("#lpath .jn.cur .jn-b"); if (nowIO) nowIO.disconnect(); nowIO = null;
       const show = up => { b.hidden = false; b.innerHTML = IC(up ? "arrow-up" : "arrow-down"); };
       b.setAttribute("aria-label", LL("Kembali ke pelajaranmu", "Back to your lesson")); b.title = b.getAttribute("aria-label");
       if (!nowId) { b.hidden = true; return; }
@@ -2190,19 +2202,21 @@
       nowIO.observe(c);
     };
     const scrollY1 = (y, smooth) => scrollTo({ top: Math.max(0, Math.round(y)), behavior: smooth && !reduceMotion() ? "smooth" : "instant" });
-    const unitY = u => u === $("#lpath").firstElementChild ? 0 : u.getBoundingClientRect().top + scrollY - topbar.offsetHeight - 8;
+    const unitY = u => u === $("#lpath").firstElementChild ? 0 : u.getBoundingClientRect().top + scrollY - topbar.offsetHeight;
     const toNow = smooth => {
       if (viewed() !== activePath()) { viewLv = ""; sel = null; renderPath(); }
-      const c = $("#lpath .jn.cur"); if (!c) return scrollY1(0, smooth);
+      const c = $("#lpath .jn.cur .jn-b"); if (!c) return scrollY1(0, smooth);
       const y = unitY(c.closest(".lu")), r = c.getBoundingClientRect(), low = r.bottom + scrollY + 24 - (innerHeight - (mqTab.matches ? 90 : 0));
       scrollY1(low > y ? r.top + scrollY - innerHeight * .42 : y, smooth);
     };
     window.TL_NOW = toNow;
-    // daftar unit di tingkat yang sedang dilihat, dan tiga tingkatnya
+    // The Big Picture: semua unit di tingkat ini sebagai tempat di satu kota; yang sudah selesai berwarna
     const renderUnits = () => {
-      const p = viewed(), nx = nextNode(), cs = nx && stageWith(nx.id);
-      $("#lunits").innerHTML = p.st.map((x, k) => { const d = x.ls.filter(n => L.done[n.id]).length, fin = x.ns.every(n => L.done[n.id]);
-        return `<li><button type="button" class="ul-b${fin ? " fin" : ""}" data-unit="${x.id}"${x === cs ? ' aria-current="true"' : ""}><span class="ul-i">${IC(fin ? "check" : x.icon)}</span><span class="ul-x"><b>${k + 1}. ${esc(x.title)}</b><em>${esc(x.line)}</em></span><span class="ul-n">${d}/${x.ls.length}</span></button></li>`; }).join("");
+      const p = viewed(), nx = nextNode(), cs = nx && stageWith(nx.id), done = x => x.ns.every(n => L.done[n.id]), N = p.st.length, T = 124, X = i => (i % 2 ? 76.5 : 23.5), kini = p.st.indexOf(cs);
+      const ruas = p.st.slice(1).map((_, i) => `M${X(i)} ${i * T + 102}C${X(i)} ${i * T + 186} ${X(i + 1)} ${i * T + 122} ${X(i + 1)} ${i * T + T + 102}`), lulus = p.st.findIndex(x => !done(x)), sampai = kini >= 0 ? kini : lulus < 0 ? N : lulus - 1;
+      $("#lunits-n").textContent = LL(`${p.title} · ${p.st.filter(done).length} dari ${N} tempat sudah jadi`, `${p.title} · ${p.st.filter(done).length} of ${N} places built`);
+      $("#lunits").innerHTML = `<li class="ul-j" role="presentation"><svg class="jl" viewBox="0 0 100 ${N * T}" preserveAspectRatio="none" style="height:${N * T}px" aria-hidden="true"><path d="${ruas.join("")}"/>${sampai > 0 ? `<path class="ok" d="${ruas.slice(0, sampai).join("")}"/>` : ""}</svg></li>` + p.st.map((x, k) => { const d = x.ls.filter(n => L.done[n.id]).length, fin = done(x), on = x === cs, sub = !on ? "" : !d ? LL("Kamu di sini", "You are here") : d === x.ls.length ? LL("Tinggal ulangannya", "Just the review left") : LL(`${d} dari ${x.ls.length} pelajaran`, `${d} of ${x.ls.length} lessons`);
+        return `<li><button type="button" class="ul-b${fin ? " fin" : ""}${k % 2 ? " ka" : ""}" data-unit="${x.id}"${on ? ' aria-current="true"' : ""} aria-label="${esc(`Unit ${k + 1}: ${x.title}${fin ? LL(", selesai", ", done") : sub ? `, ${sub}` : ""}`)}">${window.KOTA(x.id.slice(4), fin)}${on ? VO.svg("hi", "ul-wz", 72) : ""}<span class="ul-x"><b>${esc(x.title)}</b>${sub ? `<em>${sub}</em>` : ""}</span></button></li>`; }).join("");
     };
     const renderIdeas = () => {
       const ap = activePath();
@@ -2229,9 +2243,9 @@
     const renderLearn = () => renderPath();
     renderLearn(); renderPlan(); renderStreak();
     // berita dimuat sesudah file ini, dan tinggi banner bisa berubah saat hurufnya selesai dimuat
-    document.addEventListener("DOMContentLoaded", () => { renderExtras(); fitGo(); if (SHEETOF[location.hash.slice(1)]) openSheet(SHEETOF[location.hash.slice(1)]); });
-    addEventListener("tl:pane", e => { if (e.detail === "belajar") { renderExtras(); fitGo(); } });
-    if (curPane === "belajar") { toNow(); let moved = false; addEventListener("wheel", () => { moved = true; }, { once: true, passive: true }); addEventListener("touchmove", () => { moved = true; }, { once: true, passive: true }); if (document.fonts) document.fonts.ready.then(() => { fitGo(); if (!moved && curPane === "belajar" && !shOpen && scrollY) toNow(); }); }
+    document.addEventListener("DOMContentLoaded", () => { renderExtras(); if (SHEETOF[location.hash.slice(1)]) openSheet(SHEETOF[location.hash.slice(1)]); });
+    addEventListener("tl:pane", e => { if (e.detail === "belajar") renderExtras(); });
+    if (curPane === "belajar") { toNow(); let moved = false; addEventListener("wheel", () => { moved = true; }, { once: true, passive: true }); addEventListener("touchmove", () => { moved = true; }, { once: true, passive: true }); if (document.fonts) document.fonts.ready.then(() => { if (!moved && curPane === "belajar" && !shOpen && scrollY) toNow(); }); }
 
     // ---- pemutar pelajaran
     const ov = $("#lesson");
@@ -2318,30 +2332,34 @@
         steps = shuffle([...have, ...fill.slice(0, Math.max(0, 8 - have.length))]);
         xp = 10;
       }
-      // Price Stories (barang.js): id berisi satu cerita utuh. Tidak menyentuh jalur belajar: tanpa nyawa, tanpa catatan soal salah.
+      // Price Stories (barang.js): id berisi satu cerita utuh. Tidak menyentuh jalur belajar: tanpa catatan soal salah.
       const story = kind === "story" ? id : null;
       if (story) { title = story.title; steps = story.steps; xp = story.done ? 2 : 5; id = story.id; }
       steps = steps.map(prep).filter(Boolean);
       if (!steps.length) return;
       const meta = kind === "lesson" ? META[id] : null;
-      S = { kind, id, node, story, path: pathWith(id), title, xp, queue: steps, base: steps.length, i: 0, prog: 0, hearts: 5, mistakes: 0, asked: 0, requeued: new Set(), graded: new Set(), vr: Math.floor(Math.random() * 40), t0: Date.now(), phase: meta ? "intro" : "ask", pick: null, seen: new Set(), kata: new Set(), meta };
+      S = { kind, id, node, story, path: pathWith(id), title, xp, queue: steps, base: steps.length, i: 0, prog: 0, pct: 0, mistakes: 0, asked: 0, requeued: new Set(), graded: new Set(), vr: Math.floor(Math.random() * 40), t0: Date.now(), phase: meta ? "intro" : "ask", pick: null, seen: new Set(), kata: new Set(), meta };
       if (ov.hidden) sfx("open");
       ov.hidden = false; document.body.classList.add("lock");
       if (meta) drawIntro(); else drawStep();
       ov.querySelector(".le-x")?.focus();
     };
-    const close = () => { if (!ov.hidden) sfx("close"); ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; VO.reset(); sel = null; if (renderLearn() && curPane === "belajar") toNow(true); };
-    const heartsHtml = () => `<span class="le-hearts" aria-label="${S.hearts} nyawa">${GIC("heart")}<b>${S.hearts}</b></span>`;
+    const close = () => { if (!ov.hidden) sfx("close"); ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; VO.reset(); sel = null; if (renderLearn() && curPane === "belajar") { toNow(true); melangkah(); } };
     const talkEl = () => ov.hidden ? null : ov.querySelector(".le-fb[data-vo]") || ov.querySelector(".le-in"), talk = delay => VO.auto(talkEl, delay);
-    const say = (mood, bub) => `<div class="le-say">${WZB(mood)}${bub}</div>`;
+    const say = (mood, bub) => `<div class="le-say${bub.replace(/<[^>]+>/g, "").length > 84 ? " panjang" : ""}">${WZB(mood)}${bub}</div>`;
     const shell = (body, foot, line) => {
+      const to = Math.min(100, S.prog / S.base * 100), st = S.story || S.kind === "practice" ? null : stageWith(S.id), pos = v => `calc(${v}% + ${(18 - v * .36).toFixed(1)}px)`;
       ov.innerHTML = `<div class="le-top"><button type="button" class="ibtn le-x" data-le="close" aria-label="Keluar dari pelajaran">${IC("x")}</button>
-        <div class="le-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(S.prog / S.base * 100)}" aria-label="Kemajuan pelajaran"><i style="width:${Math.min(100, S.prog / S.base * 100)}%"></i></div><button type="button" class="ibtn tbsound le-snd" data-le="sound" data-sfx="none" aria-pressed="${window.SFX.on}" aria-label="${window.SFX.on ? "Matikan suara" : "Nyalakan suara"}">${IC("volume-2", "i-von")}${IC("volume-x", "i-voff")}</button>${S.story ? "" : heartsHtml()}</div>
+        <div class="le-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(to)}" aria-label="Kemajuan pelajaran"><i style="width:${S.pct}%"></i><span class="le-jalan" style="left:${pos(S.pct)}" aria-hidden="true">${VO.svg("hi", "", 36)}</span></div>${st ? window.KOTA(st.id.slice(4), st.ns.every(n => L.done[n.id])) : ""}<button type="button" class="ibtn tbsound le-snd" data-le="sound" data-sfx="none" aria-pressed="${window.SFX.on}" aria-label="${window.SFX.on ? "Matikan suara" : "Nyalakan suara"}">${IC("volume-2", "i-von")}${IC("volume-x", "i-voff")}</button></div>
         <div class="le-stage"><div class="le-in" data-vo="main" data-say="${line}" data-vk="${S.i}${/^sim/.test(line) ? "s" : ""}">${body}</div></div>${foot}`;
+      // Wizlet berjalan dari tempatnya tadi ke kemajuan yang baru
+      if (to !== S.pct) { const b = ov.querySelector(".le-bar"); void b.offsetWidth; b.firstElementChild.style.width = `${to}%`; b.lastElementChild.style.left = pos(to); S.pct = to; }
+      // istilah yang tidak boleh terpotong baris bisa lebih lebar dari ruang di samping Wizlet: hurufnya mengecil secukupnya
+      const q = ov.querySelector(".le-say .le-bub"); if (q && q.scrollWidth > q.clientWidth + 1) q.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(q).fontSize) * q.clientWidth / q.scrollWidth * 10) / 10}px`;
       if (window.SCENE) window.SCENE.mount(ov);
       if (window.SIM) window.SIM.mount(ov);
     };
-    const footHtml = (label, enabled, fb = "") => `<div class="le-foot ${S.phase === "ok" ? "ok" : S.phase === "bad" ? "bad" : ""}"><div class="le-fin">${fb}<button type="button" class="pill ${S.phase === "bad" ? "red" : S.phase === "ok" ? "green" : "dark"} le-go" data-le="go" ${enabled ? "" : "disabled"}>${label}</button></div></div>`;
+    const footHtml = (label, enabled, fb = "") => `<div class="le-foot${S.phase === "ask" || S.phase === "intro" ? "" : ` ${S.phase}`}"><div class="le-fin">${fb}<button type="button" class="pill dark le-go" data-le="go" ${enabled ? "" : "disabled"}>${label}</button></div></div>`;
     const optBtn = (o, i, extra = "") => {
       const st = S.phase === "ask" ? (S.pick === i ? " sel" : "") : o.ok ? " right" : S.pick === i && S.phase !== "see" ? " wrong" : " dim";
       return `<button type="button" class="le-opt${st}${extra}" data-opt="${i}" ${S.phase === "ask" ? "" : "disabled"}><kbd>${i + 1}</kbd>${o.ic ? IC(o.ic) : ""}<span>${esc(o.label)}</span></button>`;
@@ -2500,18 +2518,21 @@
       if (s.t === "card") label = "Lanjut";
       // tanggapan: judulnya persis yang diucapkan Wizlet. Varian diputar bergiliran, jadi tidak pernah sama dua kali berturut-turut
       const okKey = n => VO.pick("ok", S.vr + n), badKey = n => VO.pick("bad", S.vr + n), fk = S.phase === "see" ? "tebak1" : S.phase === "ok" ? okKey(S.asked) : S.again && S.mistakes % 2 === 0 ? "again1" : badKey(S.asked);
-      const fbHead = face => `<div class="le-fb" data-vo="fb" data-say="${fk}" data-vk="${S.i}">${WZB(face, "wz-fb", 64)}<div><b>${esc(VO.text(fk))}</b>`;
+      const fbHead = face => `<div class="le-fb" data-vo="fb" data-say="${fk}" data-vk="${S.i}">${WZB(face, "wz-fb", 76)}<div><b>${esc(VO.text(fk))}</b>`;
       if (S.phase === "ok" || S.phase === "see") { label = "Lanjut"; fb = `${fbHead(VO.mood(fk))}${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`; }
       if (S.phase === "bad") {
         label = "Mengerti";
         const right = s.opts ? s.opts.find(o => o.ok)?.label : s.t === "build" ? s.a : s.t === "order" ? [...s.its].sort((a, b) => a.t - b.t).map(it => it.title).join(" → ") : "";
-        fb = `${fbHead(S.hearts <= 2 ? "sad" : "oops")}${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.t === "match" ? `<p>Ada pasangan yang sempat tertukar. Perhatikan nomornya: angka yang sama berarti satu pasangan.</p>` : ""}${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`;
+        fb = `${fbHead("oops")}${right ? `<p>Jawaban yang benar: <strong>${esc(right)}</strong></p>` : ""}${s.t === "match" ? `<p>Ada pasangan yang sempat tertukar. Perhatikan nomornya: angka yang sama berarti satu pasangan.</p>` : ""}${s.why ? `<p>${gloss(s.why)}</p>` : ""}</div></div>`;
       }
       if (s.t === "match" && S.phase === "ask") label = "Lanjut";
       if (S.kind === "lesson" && ["pick", "tf", "blank"].includes(s.t) && S.phase === "ask") body += kataBox(askKata(s));
-      if (s.t !== "card" && s.t !== "build") body += sceneQ(s);
+      // gambarnya ada di bawah pilihan jawaban; halamannya tidak ikut bergeser, tombol kecil di tanggapan yang membawa ke sana
+      const qsc = s.t !== "card" && s.t !== "build" ? sceneQ(s) : "";
+      if (qsc) { body += qsc; fb = fb.replace(/<\/div><\/div>$/, `<button type="button" class="le-pic" data-le="pic">${IC("eye")}${LL("Lihat gambarnya", "See the picture")}</button></div></div>`); }
       shell(body, footHtml(label, S.phase !== "ask" || ready || s.t === "card", fb), line);
-      if (s.t !== "card" && S.phase !== "ask") { const q = ov.querySelector(".le-qsc"); if (q) setTimeout(() => q.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 250); }
+      // Wizlet berdiri di atas kartu jawaban selama tidak menutupi apa pun; kalau isinya panjang, dia pindah ke dalam kartu
+      const fw = ov.querySelector(".le-fb>.wzb"); if (fw) ov.querySelector(".le-foot").classList.toggle("dlm", ov.querySelector(".le-in").lastElementChild.getBoundingClientRect().bottom > fw.getBoundingClientRect().top - 6);
       if (s.t === "match" && S.phase === "ask" && !ready) ov.querySelector(".le-go").disabled = true;
       talk(S.phase === "ask" ? 260 : 380);
       // suara berikutnya dimuat lebih dulu supaya tidak telat
@@ -2540,9 +2561,9 @@
       if (!S.graded.has(s.key)) { S.graded.add(s.key); grade(s.key, ok); } else if (ok) grade(s.key, true);
       if (ok) { S.prog++; L.miss = L.miss.filter(k => k !== s.key); }
       else {
-        S.mistakes++; S.hearts--;
+        S.mistakes++;
         if (!L.miss.includes(s.key)) L.miss.push(s.key);
-        if (!S.requeued.has(s.key) && S.hearts > 0) { S.again = true; S.requeued.add(s.key); ulang(prep(findStep(s.key) || s)); }
+        if (!S.requeued.has(s.key)) { S.again = true; S.requeued.add(s.key); ulang(prep(findStep(s.key) || s)); }
         else S.prog++;
         if (navigator.vibrate) try { navigator.vibrate(60); } catch {}
       }
@@ -2554,21 +2575,13 @@
       const s = S.queue[S.i];
       if (s.t === "card" && S.more) { S.sub = (S.sub || 0) + 1; drawStep(); ov.querySelector(".le-stage")?.scrollTo(0, 0); ov.querySelector(".le-go")?.focus(); return; }
       if (s.t === "card") S.prog++;
-      if (S.hearts <= 0) return finish(false);
       S.i++; S.phase = "ask"; S.again = false; S.pick = null; S.sub = 0; S.more = false;
-      if (S.i >= S.queue.length) return finish(true);
+      if (S.i >= S.queue.length) return finish();
       drawStep();
       ov.querySelector(".le-opt,.le-chip,.le-m:not([disabled]),.le-ev,.le-go:not([disabled])")?.focus();
     };
-    const finish = ok => {
-      const secs = Math.round((Date.now() - S.t0) / 1000);
-      if (!ok) {
-        sfx("fail");
-        shell(`<div class="le-end bad">${WZB("sad", "wz-end", 132)}<h2>Out of hearts</h2><p class="le-spell">Every wizard starts as a beginner.</p><p>Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.</p></div>`,
-          `<div class="le-foot"><div class="le-fin"><button type="button" class="pill outline" data-le="close">Keluar</button><button type="button" class="pill dark le-go" data-le="retry">${IC("rotate-ccw")}Coba lagi</button></div></div>`, "out1");
-        ov.querySelector(".le-go").focus(); talk(900);
-        return;
-      }
+    const finish = () => {
+      const secs = Math.round((Date.now() - S.t0) / 1000); S.prog = S.base;
       const perfect = S.mistakes === 0;
       const gain = S.xp + (perfect && S.asked && !S.story ? 5 : 0);
       L.xp += gain; L.days[dayKey()] = (L.days[dayKey()] || 0) + gain;
@@ -2579,10 +2592,11 @@
         if ([1, 2, 3, 7, 14, 30, 100].includes(L.streak.n)) stat(`streak-${L.streak.n}-hari`, true);
         if (L.streak.n % 7 === 0 && L.freeze.n < 2) { L.freeze.n++; gotFreeze = true; }
       }
-      if (gotFreeze) setTimeout(() => toast(`${L.streak.n} hari beruntun! Dapat 1 Streak Freeze`), 600);
+      if (gotFreeze) setTimeout(() => toast(`${L.streak.n} hari beruntun! Dapat 1 hari cadangan`), 600);
       if (S.kind === "practice") L.revDay = dayKey();
       if (S.story) S.story.finish();
       if (S.kind !== "practice" && !S.story) { L.last = S.id; if (!L.done[S.id]) L.at = S.id; }
+      const baru = S.kind === "review" && !L.done[S.id];
       if (S.kind !== "practice" && !S.story) L.done[S.id] = { at: dayKey(), best: Math.max(L.done[S.id]?.best || 0, S.asked ? Math.round((S.asked - S.mistakes) / S.asked * 100) : 100) };
       saveL();
       const acc = S.asked ? Math.max(0, Math.round((S.asked - S.mistakes) / S.asked * 100)) : 100;
@@ -2598,21 +2612,22 @@
           ${evHtml}
           <p class="le-src">${IC("badge-check")}<span>${LL("Sumber", "Sources")}: ${S.story.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</span></p></div>`,
           `<div class="le-foot"><div class="le-fin">${nx ? `<button type="button" class="pill outline" data-le="close">${LL("Selesai", "Done")}</button><button type="button" class="pill flame le-go" data-le="nextstory">${esc(nx.title)}${IC("arrow-right")}</button>` : `<span></span><button type="button" class="pill flame le-go" data-le="close">${LL("Selesai", "Done")}</button>`}</div></div>`, "cerita1");
-        ov.querySelector(".le-top .le-bar i").style.width = "100%"; ov.querySelector(".le-go").focus(); talk(1100);
+        ov.querySelector(".le-go").focus(); talk(1100);
         return;
       }
-      shell(`<div class="le-end">${WZB(perfect ? "party" : "yay", "wz-end", 132)}
+      const kota = S.kind === "review" ? stageWith(S.id) : null, jadi = kota && kota.ns.every(n => L.done[n.id]), Kt = on => window.KOTA(kota.id.slice(4), on);
+      shell(`<div class="le-end">${jadi ? `<div class="le-kota${baru ? " baru" : ""}">${Kt(0)}${Kt(1)}${WZB(perfect ? "party" : "yay", "wz-end", 108)}</div><h2>${LL(`${esc(kota.title)} sudah jadi!`, `You built ${esc(kota.title)}!`)}</h2>
+          <p class="le-spell">${(n => LL(`${n} dari ${S.path.st.length} tempat di ${S.path.title}`, `${n} of ${S.path.st.length} places in ${S.path.title}`))(S.path.st.filter(x => x.ns.every(q => L.done[q.id])).length)}</p>` : `${WZB(perfect ? "party" : "yay", "wz-end", 132)}
           <h2>${perfect ? "Sempurna!" : S.kind === "practice" ? "Review selesai!" : "Pelajaran selesai!"}</h2>
-          <p class="le-spell">${esc(rand(WZ_SPELLS))}</p>
+          <p class="le-spell">${esc(rand(WZ_SPELLS))}</p>`}
           <button type="button" class="pill light sm le-sharec" data-le="sharecard">${IC("share-2")}Bagikan</button>
           <p>${today >= GOAL && today - gain < GOAL ? "Target harian tercapai. " : ""}${streakNow() > 1 ? `${streakNow()} hari beruntun. ` : ""}${perfect ? "Tanpa satu kesalahan pun." : "Soal yang salah akan muncul lagi di review berikutnya."} ${S.kind === "practice" ? "Soal yang benar dijadwalkan ulang makin jarang: 1, 3, 7, 16, lalu 35 hari." : ""}</p>
-          ${S.kind === "practice" ? "" : (() => { const [d, t] = progOf(S.path), n = nextNode(); return `<div class="le-road"><div class="le-meter" aria-hidden="true"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></div><p><b>${esc(S.path.title)}</b> · ${d} ${LL("dari", "of")} ${t} ${LL("pelajaran", "lessons")}</p><p>${d === t ? `${LL(`${S.path.title} tamat. Keren!`, `You finished ${S.path.title}. Well done!`)} ` : ""}${n ? `${LL("Berikutnya", "Next")}: <b>${esc(TLT(n.title))}</b>` : ""}</p></div>`; })()}
+          ${S.kind === "practice" ? "" : (() => { const [d, t] = progOf(S.path), n = nextNode(); return `<div class="le-road"><div class="le-meter" aria-hidden="true"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></div><p><b>${esc(S.path.title)}</b> · ${d} ${LL("dari", "of")} ${t} ${LL("pelajaran", "lessons")}</p><p>${d === t ? `${LL(`${S.path.title} tamat. Keren!`, `You finished ${S.path.title}. Well done!`)} ` : ""}${n ? `${LL("Berikutnya", "Next")}: <b>${esc(TLT(n.title)).replace("K-pop", "K\u2011pop")}</b>` : ""}</p></div>`; })()}
           ${S.meta ? `<div class="le-recap"><p class="le-gh">${IC("list-ordered")}<b>Intinya</b></p><ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol></div>` : ""}
-          <div class="le-res"><div class="xp">${GIC("zap")}<b>+${gain}</b><span>XP</span></div><div>${IC("target")}<b>${acc}%</b><span>akurasi</span></div><div>${IC("clock")}<b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</b><span>waktu</span></div></div>
+          <div class="le-res"><div class="xp">${GIC("zap")}<b>+${gain}</b><span>XP</span></div><div>${IC("target")}<b>${acc}%</b><span>akurasi</span></div><div>${IC("clock")}<b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</b><span>${LL("waktu", "time")}</span></div></div>
           ${evHtml}
         </div>`,
         `<div class="le-foot"><div class="le-fin"><span></span><button type="button" class="pill flame le-go" data-le="close">Lanjut</button></div></div>`, perfect ? "perfect1" : VO.pick("end", Object.keys(L.done).length));
-      ov.querySelector(".le-top .le-bar i").style.width = "100%";
       ov.querySelector(".le-go").focus(); talk(1100);
     };
     // mulai dari layar pembuka; tunggu kalimat sehari-harinya selesai dimuat (paling lama 3 detik, lalu memakai teks biasa)
@@ -2623,7 +2638,7 @@
         const k = a.dataset.le;
         if (k === "close") return close();
         if (k === "sound") { $("#tbsound").click(); const on = window.SFX.on; a.setAttribute("aria-pressed", String(on)); a.setAttribute("aria-label", on ? "Matikan suara" : "Nyalakan suara"); if (on) VO.say(talkEl()?.dataset.say, 250); return; }
-        if (k === "retry") { const { kind, id } = S; close(); return start(kind, id); }
+        if (k === "pic") { a.hidden = true; return ov.querySelector(".le-qsc")?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); }
         if (k === "nextstory") { const n = S.story.next(); close(); return n && start("story", n); }
         if (k === "goto") { const id = a.dataset.id; close(); return jumpTo(id); }
         if (k === "sharecard") { const n = streakNow(); window.__shareCard(n ? { big: n, unit: n === 1 ? "hari belajar" : "hari beruntun" } : { big: L.xp, unit: "XP terkumpul" }); return; }
@@ -2642,12 +2657,11 @@
           const li = side === "L" ? n : s.sel.i, ri = side === "R" ? n : s.sel.i;
           // Bandingkan label, bukan nomor: soal klasifikasi punya beberapa jawaban kanan yang sama (mis. dua kali "Mikro").
           if (li === ri || s.pairs[li][1] === s.pairs[ri][1]) { s.gotL.push(li); s.gotR.push(ri); if (s.gotL.length < s.pairs.length) sfx("pair"); }
-          else { sfx("miss"); s.mis++; s.flash = { [s.sel.side]: s.sel.i, [side]: n }; if (s.mis === 1) { S.hearts--; S.mistakes++; if (!L.miss.includes(s.key)) L.miss.push(s.key); saveL(); } }
+          else { sfx("miss"); s.mis++; s.flash = { [s.sel.side]: s.sel.i, [side]: n }; if (s.mis === 1) { S.mistakes++; if (!L.miss.includes(s.key)) L.miss.push(s.key); saveL(); } }
           s.sel = null;
         }
         drawStep();
-        if (s.gotL.length === s.pairs.length) { grade(s.key, !s.mis); S.asked++; S.prog++; S.phase = s.mis ? "bad" : "ok"; sfx(s.mis ? "done" : "ok"); if (!s.mis) L.miss = L.miss.filter(k => k !== s.key); saveL(); if (S.hearts <= 0) S.phase = "bad"; drawStep(); ov.querySelector(".le-go")?.focus(); }
-        else if (S.hearts <= 0) finish(false);
+        if (s.gotL.length === s.pairs.length) { grade(s.key, !s.mis); S.asked++; S.prog++; S.phase = s.mis ? "bad" : "ok"; sfx(s.mis ? "done" : "ok"); if (!s.mis) L.miss = L.miss.filter(k => k !== s.key); saveL(); drawStep(); ov.querySelector(".le-go")?.focus(); }
         else ov.querySelector(`[data-m="${side}:${n}"]:not([disabled])`)?.focus();
         return;
       }

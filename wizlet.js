@@ -27,7 +27,7 @@
     start1: ["yay", "Yuk, mulai!", "Let's go!"], start2: ["yay", "Siap belajar? Ayo!", "Ready to learn? Let's do it!"], start3: ["hi", "Halo lagi! Lanjut belajar, yuk.", "Hi again! Let's keep learning."],
     sim1: ["wink", "Coba geser, lihat apa yang terjadi!", "Try sliding it and see what happens!"],
     end1: ["yay", "Pelajaran selesai! Keren!", "Lesson complete! Awesome!"], end2: ["yay", "Satu langkah lagi. Hebat!", "One step further. Well done!"],
-    perfect1: ["party", "Semua benar! Luar biasa!", "All correct! Amazing!"], out1: ["sad", "Nggak apa-apa. Kita coba lagi, ya.", "That's okay. Let's try again."],
+    perfect1: ["party", "Semua benar! Luar biasa!", "All correct! Amazing!"],
     home1: ["wink", "Tebak dulu, yuk!", "Take a guess first!"],
     tebak1: ["wink", "Yuk, kita lihat!", "Let's take a look!"], cerita1: ["yay", "Selesai! Sekarang kamu tahu uangnya ke mana.", "All done! Now you know where the money goes."],
     ob0: ["hi", "Halo, aku Wizlet! Gambaran besar ekonomi, tanpa pusing. Belum tahu apa-apa? Justru pas. Kita mulai dari nol.", "Hi, I'm Wizlet! The big picture of economics, without the headache. Know nothing yet? Perfect. We start from zero."],

@@ -222,6 +222,9 @@ if (L) {
   for (const c of L.chapters || []) for (const u of c.units) { if (seen.has(u)) err("learn", `unit ${u} ada di bab ${seen.get(u)} dan ${c.id}`); seen.set(u, c.id); }
   for (const u of L.units) if (!seen.has(u.id)) err("learn", `unit ${u.id} tidak masuk bab mana pun`);
   // satu jalur: Beginner, Intermediate, Advanced. Setiap pelajaran tepat satu kali, dan tautan dari History memakai id bagian i0 sampai i7
+  // tiap unit punya gambar tempatnya sendiri di kota
+  const kt = { window: {} }, gambar = new Map(); vm.createContext(kt); vm.runInContext(read("kota.js"), kt);
+  for (const x of (W.PATHS || []).flatMap(p => p.stages || [])) { const g = kt.window.KOTA(x.id, true); if (/undefined|NaN/.test(g)) err("kota", `gambar ${x.id} rusak`); if (gambar.has(g)) err("kota", `${x.id} memakai gambar yang sama dengan ${gambar.get(g)}`); gambar.set(g, x.id); }
   const road = [], sid = new Set(), dua = t => String(t || "").split("¦").filter(x => x.trim()).length === 2;
   if ((W.PATHS || []).map(p => p.id).join() !== "beginner,intermediate,advanced") err("paths", "harus tepat tiga tingkat: beginner, intermediate, advanced");
   for (const p of W.PATHS || []) {

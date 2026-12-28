@@ -34,7 +34,6 @@
 "end1": "Pelajaran selesai! Keren!",
 "end2": "Satu langkah lagi. Hebat!",
 "perfect1": "Semua benar! Luar biasa!",
-"out1": "Nggak apa-apa. Kita coba lagi, ya.",
 "home1": "Tebak dulu, yuk!",
 "tebak1": "Yuk, kita lihat!",
 "cerita1": "Selesai! Sekarang kamu tahu uangnya ke mana.",
@@ -936,7 +935,6 @@
 "end1": "Lesson complete! Awesome!",
 "end2": "One step further. Well done!",
 "perfect1": "All correct! Amazing!",
-"out1": "That's okay. Let's try again.",
 "home1": "Take a guess first!",
 "tebak1": "Let's take a look!",
 "cerita1": "All done! Now you know where the money goes.",
@@ -1839,7 +1837,6 @@
 "end1": "Pelajaran selesai! Keren!",
 "end2": "Satu langkah lagi. Hebat!",
 "perfect1": "Semua benar! Luar biasa!",
-"out1": "Nggak apa-apa. Kita coba lagi.",
 "home1": "Tebak dulu yuk!",
 "tebak1": "Yuk kita lihat!",
 "cerita1": "Selesai! Sekarang kamu tahu deh uangnya ke mana.",
@@ -2741,7 +2738,6 @@
 "end1": "Lesson complete! Awesome!",
 "end2": "One step further. Well done!",
 "perfect1": "All correct! Amazing!",
-"out1": "That's okay. Let's try again.",
 "home1": "Take a guess first!",
 "tebak1": "Let's take a look!",
 "cerita1": "All done! Now you know where the money goes.",
@@ -3814,12 +3810,6 @@
 1.0,
 1,
 "semua benar luar biasa."
-],
-"out1": [
-5.21,
-1.0,
-1,
-"gak apa- apa kita coba lagi."
 ],
 "home1": [
 4.14,
@@ -9216,12 +9206,6 @@
 1.0,
 1,
 "All correct. Amazing."
-],
-"out1": [
-5.3,
-1.0,
-1,
-"That's okay. Let's try again."
 ],
 "home1": [
 5.5,

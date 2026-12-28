@@ -192,9 +192,9 @@ function styleSystem() {
     if (c.borderTopLeftRadius !== r) out.push(`sudut ${name(e)} ${c.borderTopLeftRadius}, seharusnya ${r}`);
     if (p && c.paddingLeft !== p) out.push(`jarak isi ${name(e)} ${c.paddingLeft}, seharusnya ${p}`); } };
   set(".swidget,.gdaily,.gcard,.rintro,.rhead,.rsec,.rbox,.rwatch,.mzcard,.cform,.fx,.essay,.kqcard,.otd,.fam:not(.av),.lcard,.svside,.svempty", "20px", pad);
-  set(".pstep,.qcard,.gstage,.mzrail,.nplotw,.qhero,.dl-card,.col .cfaces,.map", "20px");
+  set(".jn-go,.pstep,.qcard,.gstage,.mzrail,.nplotw,.qhero,.dl-card,.col .cfaces,.map", "20px");
   set(".mzans,.lfee>div,.rpnb,.nlesson>p,.hubc,.cbars li,.lbars li", "16px", "18px");
-  set(".lu-b,.ul-b,.mn-r,.rq,.rpick,.fabout,.tsteps,.ntscroll,.tpc button", "16px");
+  set(".lu-l,.mn-r,.rq,.rpick,.fabout,.tsteps,.ntscroll,.tpc button", "16px");
   set(".mzqa>div,.nmbox,.simple,.ctx,.rhy,.mzleg,.gdb,.rlu,.rsrow li,.frlesson", "12px", "16px");
   for (const e of document.querySelectorAll("summary")) if (seen(e) && getComputedStyle(e).display === "list-item" && getComputedStyle(e).listStyleType !== "none") out.push(`tombol buka-tutup memakai segitiga bawaan browser: "${e.textContent.trim().slice(0, 40)}"`);
   // sudut hanya boleh dari satu skala (sampai 8, lalu 12, 16, 20, atau bulat penuh), tulisan tidak dikapitalkan, foto tidak diwarnai abu-abu
@@ -205,23 +205,41 @@ function styleSystem() {
     if (e.tagName === "IMG" && c.filter.includes("grayscale")) out.push(`foto ${name(e.parentElement)} dibuat abu-abu`); }
   return [...new Set(out)];
 }
-// jalur di Learn: banner selebar jalurnya, bulatan, balon Mulai, ikon samping, dan Wizlet tidak saling menyentuh, jaraknya sama di semua unit,
-// dan semuanya cukup besar untuk jari
+// layar jawaban di pelajaran: Wizlet tidak menutupi tulisan di kartunya, pilihan jawaban, atau gambarnya
+function wizletClear() {
+  const L = document.querySelector("#lesson:not([hidden])"), v = L && L.querySelector(".le-fb>.wzb"); if (!v) return [];
+  const z = v.getBoundingClientRect(), f = L.querySelector(".le-foot").getBoundingClientRect(), out = [];
+  const kena = r => Math.min(r.right, z.right) - Math.max(r.left, z.left) > 1 && Math.min(r.bottom, z.bottom) - Math.max(r.top, z.top) > 1;
+  for (const e of L.querySelectorAll(".le-fb b,.le-fb p,.le-fb .le-pic")) { const q = document.createRange(); q.selectNodeContents(e); if ([...q.getClientRects()].some(kena)) out.push(`Wizlet menimpa tulisan jawaban "${e.textContent.trim().slice(0, 40)}"`); }
+  for (const e of L.querySelectorAll(".le-opt,.le-chip,.le-m,.le-ev,.le-w,.le-qsc")) { const r = e.getBoundingClientRect(); if (kena({ left: r.left, right: r.right, top: r.top, bottom: Math.min(r.bottom, f.top) })) out.push(`Wizlet menutupi ${e.classList[0]} "${e.textContent.trim().slice(0, 40)}"`); }
+  return out;
+}
+// jalan di Learn: judul selebar jalannya, titik pelajaran tepat di atas jalan, tulisannya tidak menimpa jalan, dan kartu Mulai, ikon samping,
+// Wizlet, serta tempat di ujung unit tidak saling menyentuh. Jaraknya sama di semua unit, dan semuanya cukup besar untuk jari
 function pathLayout() {
-  const out = [], P = document.querySelector("#lpath"), B = P.getBoundingClientRect(), rc = e => e.getBoundingClientRect(), us = [...P.querySelectorAll(".lu")], top = [], end = [], beda = xs => Math.max(...xs) - Math.min(...xs);
-  if (B.left < 15.5 || innerWidth - B.right < 15.5) out.push(`jalur menempel tepi layar (${Math.round(B.left)}px)`);
+  const out = [], P = document.querySelector("#lpath"), B = P.getBoundingClientRect(), rc = e => e.getBoundingClientRect(), us = [...P.querySelectorAll(".lu")],
+    kotak = e => { const r = [...e.children].filter(c => !c.matches(".sh,defs,style,title")).map(rc).filter(q => q.width); return { left: Math.min(...r.map(q => q.left)), right: Math.max(...r.map(q => q.right)), top: Math.min(...r.map(q => q.top)), bottom: Math.max(...r.map(q => q.bottom)), get width() { return this.right - this.left; }, get height() { return this.bottom - this.top; } }; }, // gambarnya saja, tanpa bayangan di tanah
+    top = [], end = [], beda = xs => Math.max(...xs) - Math.min(...xs);
+  if (B.left < 15.5 || innerWidth - B.right < 15.5) out.push(`jalan menempel tepi layar (${Math.round(B.left)}px)`);
   us.forEach((u, k) => {
-    const at = u.querySelector("h2").textContent, b = rc(u.querySelector(".lu-b")), ns = [...u.querySelectorAll(".jn-b")];
-    if (Math.abs(b.left - B.left) > 1 || Math.abs(b.right - B.right) > 1) out.push(`banner "${at}" tidak selebar jalurnya`);
-    const parts = [...ns.map(e => [e, "bulatan"]), ...[...u.querySelectorAll(".jn-go")].map(e => [e, "balon Mulai"]), ...[...u.querySelectorAll(".lx")].map(e => [e, "ikon samping"]), ...[...u.querySelectorAll(".lu-wz")].map(e => [e, "Wizlet"])].map(([e, n]) => [rc(e), n]);
-    for (const [r, n] of parts) { if (r.left < B.left - 5 || r.right > B.right + 5) out.push(`${n} di "${at}" keluar dari jalurnya`); if (n !== "Wizlet" && (r.width < 44 || r.height < 44)) out.push(`${n} di "${at}" terlalu kecil untuk jari (${Math.round(r.width)}x${Math.round(r.height)})`); }
-    for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) { const [a, x] = parts[i], [c, y] = parts[j]; if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > 0 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 0) out.push(`${x} dan ${y} bersentuhan di "${at}"`); }
-    const w = rc(u.querySelector(".lu-w")), f = ns[0].closest(".jn"), l = ns[ns.length - 1].closest(".jn");
-    if (!f.matches(".cur")) top.push(Math.round(rc(ns[0]).top - w.top)); const nb = us[k + 1] && rc(us[k + 1]).top, gap = nb && Math.round(nb - rc(l).bottom), wz = rc(u.querySelector(".lu-wz"));
-    if (nb && !u.matches(".here")) end.push(gap); else if (nb && gap < 30) out.push(`bulatan terakhir "${at}" terlalu dekat ke unit berikutnya (${gap}px)`);
-    if (nb && nb - wz.bottom < 16) out.push(`Wizlet di "${at}" terlalu dekat ke unit berikutnya (${Math.round(nb - wz.bottom)}px)`);
+    const at = u.querySelector("h2").textContent, b = rc(u.querySelector(".lu-b")), w = rc(u.querySelector(".lu-w")), all = q => [...u.querySelectorAll(q)], kota = all(".kt");
+    if (Math.abs(b.left - B.left) > 1 || Math.abs(b.right - B.right) > 1) out.push(`judul "${at}" tidak selebar jalannya`);
+    if (kota.length !== 1) out.push(`"${at}" punya ${kota.length} tempat, seharusnya 1`);
+    const parts = [...all(".jn-b:not(.jn-go)").map(e => [e, "titik"]), ...all(".jn-go").map(e => [e, "kartu Mulai"]), ...all(".lx").map(e => [e, "ikon samping"]), ...all(".lu-wz").map(e => [e, "Wizlet"]), ...all(".jn.rev>.kt").map(e => [e, "tempat"])].map(([e, n]) => [n === "tempat" ? kotak(e) : n === "Wizlet" ? kotak(e.querySelector("svg.wzr")) : rc(e), n]);
+    for (const [r, n] of parts) { if (r.left < B.left - 1 || r.right > B.right + 1) out.push(`${n} di "${at}" keluar dari jalannya`); if (n !== "Wizlet" && (r.width < 44 || r.height < 44)) out.push(`${n} di "${at}" terlalu kecil untuk jari (${Math.round(r.width)}x${Math.round(r.height)})`); }
+    for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) { const [a, x] = parts[i], [c, y] = parts[j]; if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > 0 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 0) out.push(`${x} dan ${y} bersentuhan di "${at}" (${Math.round(Math.min(a.right, c.right) - Math.max(a.left, c.left))}px)`); }
+    // jalannya: garis di dalam svg yang direntangkan selebar .lu-w
+    const g = u.querySelector(".jl path"), ingat = window.__jalan ||= new Map(), d0 = g.getAttribute("d"); // titik-titik jalannya diingat, karena sebagian besar unit tidak berubah di tiap langkah
+    if (!ingat.has(d0)) { const L = g.getTotalLength(); ingat.set(d0, Array.from({ length: 300 }, (_, i) => { const q = g.getPointAtLength(L * i / 299); return [q.x, q.y]; })); }
+    const T = ingat.get(d0).map(([x, y]) => [w.left + x * w.width / 100, w.top + y]);
+    for (const e of all(".jn-i")) { const r = rc(e), x = r.left + r.width / 2, y = r.top + r.height / 2, d = Math.min(...T.map(t => Math.hypot(t[0] - x, t[1] - y))); if (d > 5) out.push(`titik di "${at}" ${Math.round(d)}px di luar jalan`); }
+    for (const e of all(".jn:not(.rev) .jn-t")) { const q = document.createRange(); q.selectNodeContents(e); for (const r of q.getClientRects()) if (T.some(t => t[0] > r.left - 8 && t[0] < r.right + 8 && t[1] > r.top && t[1] < r.bottom)) { out.push(`tulisan "${e.textContent}" menimpa jalan di "${at}"`); break; } }
+    const isi = Math.max(...parts.map(q => q[0].bottom)), gap = Math.round(w.bottom - isi);
+    if (gap < 12) out.push(`isi "${at}" terlalu dekat ke unit berikutnya (${gap}px)`);
+    if (!u.matches(".here")) { const at0 = rc(u.querySelector(".jn-i")); if (k) top.push(Math.round(at0.top + at0.height / 2 - w.top)); end.push(Math.round(w.bottom - rc(kota[0]).bottom)); }
+    if (us[k + 1] && Math.abs(rc(us[k + 1]).top - w.bottom) > 1) out.push(`jalan "${at}" tidak menyambung ke unit berikutnya`);
   });
-  if (beda(top) > 1 || (end.length && beda(end) > 1)) out.push(`jarak antarunit tidak sama (atas ${[...new Set(top)]}, bawah ${[...new Set(end)]})`);
+  if ((top.length && beda(top) > 1) || (end.length && beda(end) > 1)) out.push(`jarak antarunit tidak sama (atas ${[...new Set(top)]}, bawah ${[...new Set(end)]})`);
   return [...new Set(out)];
 }
 const PANES = "belajar,kamus,kuis,main,linimasa,rima,koleksi,peta,jelajah,investasi,mazhab,sistem,hitung,analisis,nabung,pinjam,pajak,buyout,barang,kutipan,kutipan-hari-ini,guru,silsilah,rentang,simpan".split(",");
@@ -364,7 +382,7 @@ for (const m of MODES) {
   p.on("pageerror", e => add(`error JS: ${e.message}`));
   p.on("console", x => { if (x.type() === "error" && !/Failed to load resource|ERR_|net::/i.test(x.text())) add(`console error: ${x.text().slice(0, 160)}`); });
   const check = async at => {
-    where = at; for (const f of [detect, oddBoxes, fakeFocus, styleSystem]) for (const msg of await p.evaluate(f)) add(msg, at);
+    where = at; for (const f of [detect, oddBoxes, fakeFocus, styleSystem, wizletClear]) for (const msg of await p.evaluate(f)) add(msg, at);
     if (m.lang === "en") { const left = await p.evaluate(() => { const ov = document.getElementById("lesson"); const t = ov && !ov.hidden ? ov.innerText : ""; const hit = t.replace(/[^.\n]*\bshort for\b[^.\n]*/gi, "").match(/[^.\n]*\b(yang|dengan|untuk|tidak|adalah|sudah|belum|kalimat|pelajaran|kata|kunci|artinya|jawaban|pilih|ketuk|soal|benar|berapa|kenapa|nama|harga|bulan|tahun)\b[^.\n]*/i); return hit ? hit[0].trim().slice(0, 90) : ""; }); if (left) add(`teks Indonesia di versi Inggris: "${left}"`, at); }
   };
   const fresh = async hash => { await p.goto("about:blank"); await p.goto(`${BASE}#${hash}`); await p.waitForTimeout(700); };
@@ -532,15 +550,15 @@ for (const m of MODES) {
     if ((await p.$$("#lpath .jn.rev")).length !== t.st.length) add("ada unit tanpa ulangan", at);
     lama += (await p.$$("#lpath .jn.done [data-node=u44l1]")).length;
     await check(at); for (const msg of [...await p.evaluate(lowContrast), ...await p.evaluate(invisibleControls)]) add(msg, at);
-    // banner unit menempel di bawah bar atas saat digulir, dan daftar unit membawa ke unit yang dipilih
+    // judul unit menempel di bawah bar atas saat digulir, dan daftar unit membawa ke unit yang dipilih
     const last = t.st[t.st.length - 2]; await p.click("#lpath .lu-l"); await p.waitForTimeout(300); await check(`lembar Units ${t.id}`);
     if ((await p.$$eval("#lunits [data-unit]", e => e.map(x => x.dataset.unit).join())) !== t.st.join()) add("daftar unit tidak lengkap", at);
     await p.click(`#lunits [data-unit="${last}"]`); await p.waitForTimeout(400);
     const y = await p.evaluate(async id => { const u = document.getElementById(id), b = u.querySelector(".lu-b"), bar = document.querySelector(".topbar").getBoundingClientRect().bottom, a = Math.round(b.getBoundingClientRect().top - bar); scrollBy({ top: 120, behavior: "instant" }); await new Promise(ok => requestAnimationFrame(ok)); return [a, Math.round(b.getBoundingClientRect().top - bar)]; }, last);
-    if (y.some(v => v < 6 || v > 10)) add(`banner unit tidak pas di bawah bar atas: ${y}`, at); await check(`${at}, tergulir`);
+    if (y.some(v => Math.abs(v) > 1)) add(`judul unit tidak pas di bawah bar atas: ${y}`, at); await check(`${at}, tergulir`);
     if (!await p.$("#lnow:not([hidden])")) add("tombol kembali ke pelajaran tidak muncul", at);
     else { await p.click("#lnow"); for (let y = -1, i = 0; i < 20; i++) { await p.waitForTimeout(250); const z = await p.evaluate(() => scrollY); if (z === y) break; y = z; } // tunggu gulirannya berhenti
-      if (!await p.evaluate(() => { const r = document.querySelector("#lpath .jn.cur")?.getBoundingClientRect(); return r && r.top > 100 && r.bottom < innerHeight - (innerWidth <= 900 ? 80 : 0) && document.querySelector("#lnow").hidden; })) add("tombol kembali tidak membawa ke pelajaran berikutnya", at); }
+      if (!await p.evaluate(() => { const r = document.querySelector("#lpath .jn.cur .jn-b")?.getBoundingClientRect(), h = document.querySelector("#lpath .lu.here .lu-b").getBoundingClientRect(); return r && r.top >= h.bottom && r.bottom < innerHeight - (innerWidth <= 900 ? 80 : 0) && document.querySelector("#lnow").hidden; })) add("tombol kembali tidak membawa ke pelajaran berikutnya", at); }
   }
   if (lama !== 1) add("progres pengguna lama hilang dari jalur", "jalur");
   // bulatan terkunci menjelaskan alasannya dan tetap bisa dibuka, yang selesai bisa diulang, Escape menutup, dan yang menyala langsung mulai
@@ -549,15 +567,15 @@ for (const m of MODES) {
   await p.click("#lpath .jn.cur .jn-b"); await p.waitForTimeout(400); if (!await p.$("#lesson:not([hidden]) .le-in")) add("bulatan yang menyala tidak memulai pelajaran", "jalur"); await p.keyboard.press("Escape");
   await fresh("linimasa"); await p.evaluate(() => window.TL_SHOW.idea("i4")); await p.waitForTimeout(500);
   const lk = await p.evaluate(() => Math.round(document.querySelector("#bab-i4 .lu-b").getBoundingClientRect().top - document.querySelector(".topbar").getBoundingClientRect().bottom));
-  if (lk < 6 || lk > 10) add(`tautan ide tidak membawa ke unitnya: ${lk}`, "jalur");
+  if (Math.abs(lk) > 1) add(`tautan ide tidak membawa ke unitnya: ${lk}`, "jalur");
   await p.evaluate(() => localStorage.removeItem("tl.learn"));
 
   // lembar kecil: fokus masuk dan kembali ke tombolnya, Escape dan ketukan di luar menutup, halaman di belakang tidak bergeser
-  await fresh("belajar");
+  await fresh("belajar"); { const y = await p.evaluate(() => scrollY); if (y) add(`Learn untuk pemula terbuka sudah tergulir ${y}px`, "alamat #belajar"); }
   for (const [btn, id] of [["#tbmenu", "menu"], ["#tblevel", "level"], ["#tbstreak", "streak"], ["#lpath .lu.here .lu-l", "units"], ["#lx [data-sheet=guess]", "guess"]]) {
-    const y0 = await p.evaluate(() => scrollY); await p.click(btn); await p.waitForTimeout(350); await check(`lembar ${id}`); for (const msg of [...await p.evaluate(lowContrast), ...await p.evaluate(invisibleControls)]) add(msg, `lembar ${id}`);
+    const y0 = await p.evaluate(() => scrollY), letak = await p.evaluate(q => { const e = document.querySelector(q), r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2), c = getComputedStyle(e); return `tombol di y ${Math.round(r.y)}, titik tengahnya ${t && e.contains(t) ? "tidak tertutup" : `tertutup ${t && (t.className.baseVal ?? t.className)}`}, scroll-margin ${c.scrollMarginTop}, scroll-padding ${getComputedStyle(document.documentElement).scrollPaddingTop}`; }, btn); await p.click(btn); await p.waitForTimeout(350); await check(`lembar ${id}`); for (const msg of [...await p.evaluate(lowContrast), ...await p.evaluate(invisibleControls)]) add(msg, `lembar ${id}`);
     const r = await p.evaluate(id => { const e = document.getElementById(`sh-${id}`), b = e.querySelector(".sht-in").getBoundingClientRect(); return [!e.hidden && e.contains(document.activeElement), b.left >= 0 && b.right <= innerWidth && b.top >= 20 && b.bottom <= innerHeight + 1, Math.round(scrollY)]; }, id);
-    if (!r[0]) add("fokus tidak masuk ke lembar", `lembar ${id}`); if (!r[1]) add("lembar keluar dari layar", `lembar ${id}`); if (Math.abs(r[2] - y0) > 1) add(`halaman di belakang bergeser ${r[2] - y0}px`, `lembar ${id}`);
+    if (!r[0]) add("fokus tidak masuk ke lembar", `lembar ${id}`); if (!r[1]) add("lembar keluar dari layar", `lembar ${id}`); if (Math.abs(r[2] - y0) > 1) add(`halaman di belakang bergeser ${r[2] - y0}px (${letak})`, `lembar ${id}`);
     if (id === "menu") await p.mouse.click(5, 100); else await p.keyboard.press("Escape"); await p.waitForTimeout(150);
     if (await p.$(".sht:not([hidden])")) add("lembar tidak tertutup", `lembar ${id}`); if (!await p.evaluate(q => document.activeElement === document.querySelector(q), btn)) add("fokus tidak kembali ke tombolnya", `lembar ${id}`);
   }
@@ -705,7 +723,7 @@ if (process.env.QA_ONLY !== "voice" && (!process.env.QA_WIDTH || +process.env.QA
     await ctx.addInitScript(i => { try { if (sessionStorage.qa) return; sessionStorage.qa = 1; for (const [k, v] of Object.entries(i)) localStorage.setItem("tl." + k, JSON.stringify(v)); } catch {} }, { theme, sound: false, ...init });
     await ctx.route(/tile\.openstreetmap|cartocdn|youtube|wikimedia|gc\.zgo|goatcounter/, r => r.abort());
     const p = await ctx.newPage(); p.on("pageerror", e => add(`error JS: ${e.message}`, p.url()));
-    const check = async at => { for (const f of [detect, oddBoxes, fakeFocus, lowContrast, invisibleControls, styleSystem]) for (const msg of await p.evaluate(f)) add(msg, at); };
+    const check = async at => { for (const f of [detect, oddBoxes, fakeFocus, lowContrast, invisibleControls, styleSystem, wizletClear]) for (const msg of await p.evaluate(f)) add(msg, at); };
     // ganti bahasa memuat ulang halaman: tunggu sampai sambutannya tampil lagi
     const step = async want => { let st = ""; for (const end = Date.now() + 20000; Date.now() < end; await p.waitForTimeout(120)) { st = await p.evaluate(() => document.readyState === "complete" ? `${document.documentElement.lang} ${document.querySelector(".obdlg")?.dataset.step ?? "-"}` : "").catch(() => ""); if (st === want) break; } if (st !== want) add(`sambutan: seharusnya "${want}", ternyata "${st}"`, "pilihan bahasa"); return st === want; };
     return { p, check, step, close: () => ctx.close() };
