@@ -302,7 +302,7 @@ if (process.env.QA_ONLY !== "lessons") for (const h of ["", "#jelajah", "#linima
 // halamannya dibuka bergantian: dua belas halaman yang dimuat bersamaan membuat mesin CI kehabisan waktu
 let antre = Promise.resolve();
 const buka = (p, url) => { const x = antre.then(() => p.goto(url)); antre = x.catch(() => {}); return x; };
-async function voice(lang) {
+async function voice(lang, berat) {
   const spoken = JSON.parse(readFileSync(new URL("../../voice/daftar.json", import.meta.url), "utf8"))[lang], at = `suara Wizlet (${lang})`, SOAL = JSON.parse(readFileSync(new URL("../../app.js", import.meta.url), "utf8").match(/const SOAL = LL\((\[.*?\]), (\[.*?\])\)/)[lang === "en" ? 2 : 1]), fail = msg => { if (!problems.has(msg)) problems.set(msg, at); };
   const open = async ({ sound = true, ob = "done" } = {}) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "id-ID", timezoneId: "Asia/Jakarta" }), clips = [];
@@ -326,7 +326,7 @@ async function voice(lang) {
     return { p, go, heard, says, mouth, face, clips, close: () => ctx.close() };
   };
   const quiet = async (a, what) => { const h = await a.heard(1100); if (h.length) fail(`${what}: seharusnya diam, terdengar "${h[0]}"`); };
-  await Promise.all([
+  const semua = [
     async () => { // semua halaman Rinciannya: Wizlet membacakan intinya, bukan diam atau mengulang kalimat halaman sebelumnya
       const a = await open({ sound: false }), { p } = a; await a.go("belajar"); await p.evaluate(() => window.__learn.easy()); await p.waitForFunction(() => window.MUDAH);
       const r = await p.evaluate(() => { const L = window.__learn, o = []; for (const n of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", n.id); const S = L.S; S.queue.forEach((s, i) => { if (s.t !== "card") return; S.phase = "ask"; S.i = i; S.sub = 0; L.draw(); if (!S.pages.includes("more")) return; S.sub = 1; L.draw(); o.push(document.querySelector("#lesson .le-in").dataset.say); }); } return o; });
@@ -384,9 +384,13 @@ async function voice(lang) {
       const a = await open({ sound: false }), { p } = a; await a.go("belajar"); await p.click("body", { position: { x: 5, y: 300 } }); await p.evaluate(() => window.__learn.start("lesson", "u0l1")); await quiet(a, "suara dimatikan"); if (a.clips.length) fail("rekaman dimuat padahal suara dimatikan");
       await p.click(".le-in [data-wz]"); await a.says("ketukan saat suara mati", /^start\d$/); await a.close();
     },
-  ].map(f => f().catch(e => fail(`tes berhenti: ${e.message.split("\n").filter(l => /waiting for|Timeout|intercepts/.test(l)).slice(0, 3).join(" ").trim() || e.message.slice(0, 120)}`))));
+  ];
+  await Promise.all((berat ? semua.slice(0, 1) : semua.slice(1)).map(f => f().catch(e => fail(`tes berhenti: ${e.message.split("\n").filter(l => /waiting for|Timeout|intercepts/.test(l)).slice(0, 3).join(" ").trim() || e.message.slice(0, 120)}`))));
 }
-if (process.env.QA_ONLY !== "lessons" && (!process.env.QA_WIDTH || +process.env.QA_WIDTH === 390)) await Promise.all([voice("id"), voice("en")]);
+if (process.env.QA_ONLY !== "lessons" && (!process.env.QA_WIDTH || +process.env.QA_WIDTH === 390)) {
+  // yang pertama menggambar ribuan langkah pelajaran dan memenuhi prosesor, jadi selesai dulu sebelum halaman lain dibuka
+  for (const berat of [true, false]) await Promise.all([voice("id", berat), voice("en", berat)]);
+}
 if (process.env.QA_ONLY === "voice") MODES.length = 0;
 
 for (const m of MODES) {
