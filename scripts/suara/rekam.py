@@ -56,7 +56,7 @@ EJA = {
     "id": {**eja(HURUF, "APBD APBN APP BCA BI BLBI BLT BPJS BPK BRI CBDC DPR HP IHSG IMF JHT JP KPPU KPR LPS OJK PBB PDB PHK PLN PPN PTKP SPT VOC WTO"), "PPnBM": "pe pe en be em",
            **eja(INGGRIS, "AI CPO DCA EPS ESG ETF GP IPO LBO LP PBV QE ROE"), "P E": "pi i", "E": "i", "G": "ji", "S": "es", "LTCM": "el ti si em", "UPI": "yu pi ai", "RJR": "ar jei ar", "NYSE": "en wai es i",
            "SPY": "spai", "TV": "tivi", "QRIS": "kris", "OPEC": "opek", "ORI": "ori", "FOMO": "fomo", "Quesnay": "Kene", "Pigou": "Pigu", "Fermat": "Ferma"},
-    "en": {**{k: " ".join(k) for k in "APBN BCA BI BLBI BLT BPJS BRI CBDC CPO EPS ESG GP JHT JP KPPU KPR LBO LP LPS LTCM NYSE OJK PBV QE RJR ROE UPI VOC".split()}, "QRIS": "kriss", "SPY": "spy", "ORI": "Oree", "FOMO": "fomo", "OPEC": "Opec"},
+    "en": {**{k: " ".join(k) for k in "APBN BCA BI BLBI BLT BPJS BRI CBDC CPO EPS ESG GP JHT JP KPPU KPR LBO LP LPS LTCM NYSE OJK PBV QE RJR ROE UPI VOC".split()}, "QRIS": "kriss", "SPY": "spy", "ORI": "Oree", "FOMO": "fomo", "OPEC": "Opec", "François Quesnay": "Franswa Kaynay"},
 }
 def lafal(t, lang):
     """Naskah -> teks yang dibaca: angka, rupiah, dan singkatan ditulis panjang."""
@@ -67,6 +67,7 @@ def lafal(t, lang):
     t = re.sub(r"Rp(\d{1,3}(?:[.,]\d{3})+|\d+)" + besar, lambda m: f(num(m[1])) + (m[2] or "") + " rupiah", t)
     t = re.sub(r"\$(\d{1,3}(?:,\d{3})+|\d+)" + besar, lambda m: f(num(m[1])) + (m[2] or "") + (" dolar" if lang == "id" else " dollar" if m[1] == "1" and not m[2] else " dollars"), t)
     t = re.sub(r"(\d+)[.,](\d{1,2})(?!\d)", lambda m: f(int(m[1])) + (" koma " if lang == "id" else " point ") + " ".join(f(int(c)) for c in m[2]), t).replace("%", " persen" if lang == "id" else " percent")
+    if lang == "en": t = re.sub(r"\b(1[1-9])00s\b", lambda m: angka_en(int(m[1])) + " hundreds", t)      # "1600s" -> "sixteen hundreds"
     if lang == "en": t = re.sub(r"\b(1\d)([1-9])0s\b", lambda m: angka_en(int(m[1])) + " " + TEN[int(m[2])][:-1] + "ies", t)
     if lang == "en": t = re.sub(r"\b(1[5-9]\d\d|20\d\d)\b", lambda m: tahun_en(int(m[1])), t)
     t = re.sub(r"\d{1,3}(?:[.,]\d{3})+|\d+", lambda m: f(num(m[0])), t)
