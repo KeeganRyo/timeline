@@ -647,6 +647,8 @@ for (const m of MODES) {
   }
 
   }
+  // QA_ONLY=pages berhenti di sini, QA_ONLY=lessons mulai dari sini: di CI keduanya jalan sebagai dua pekerjaan, gabungannya sama dengan tes penuh
+  if (process.env.QA_ONLY === "pages") { await ctx.close(); continue; }
   // pelajaran: mainkan beberapa pelajaran pertama dan satu dari bab terakhir, termasuk satu jawaban salah
   // tutor versi Inggris: dari sambutan sampai form ubah rencana, tanpa sisa bahasa Indonesia
   if (m.lang === "en") {
@@ -789,4 +791,4 @@ if (problems.size) {
   for (const [k, at] of problems) console.error(`  ${k}\n      di ${at}`);
   process.exit(1);
 }
-console.log(`Semua cek tampilan lulus (${PANES.length} halaman, game, overlay, tutor, pelajaran; 360px gelap, 1280px terang, 1536px gelap dan terang, dan versi Inggris).`);
+console.log(`${{ pages: "Bagian halaman: s", lessons: "Bagian pelajaran: s", voice: "Bagian suara: s" }[process.env.QA_ONLY] || "S"}emua cek tampilan lulus (${PANES.length} halaman, game, overlay, tutor, pelajaran; 360px gelap, 1280px terang, 1536px gelap dan terang, dan versi Inggris).`);

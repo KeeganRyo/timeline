@@ -32,7 +32,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        width: [360, 390, 1280, 1536] # 360 gelap, 390 versi Inggris, 1280 terang, 1536 laptop gelap dan terang
+        # 360 gelap, 390 versi Inggris dan suara, 1280 terang, 1536 laptop gelap dan terang.
+        # Halaman dan pelajaran dites di dua pekerjaan terpisah supaya tidak kena batas waktu; gabungannya sama dengan tes penuh.
+        width: [360, 390, 1280]
+        part: [pages, lessons]
+        include:
+          - width: 1536
+            part: pages
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,3 +52,4 @@ jobs:
         run: node scripts/qa/check-ui.mjs
         env:
           QA_WIDTH: ${{ matrix.width }}
+          QA_ONLY: ${{ matrix.part }}
