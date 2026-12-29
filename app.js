@@ -2279,10 +2279,10 @@
     const easyOf = (s, n = SIDE) => { if (s.say) return s.say.split("¦")[n]; const [l, k] = String(s.key || "").split(":"), t = ((window.MUDAH || {})[l] || {})[k]; return t ? t.split("¦")[n] : ""; };
     // kunci ucapan Wizlet untuk satu langkah: kartu punya kalimatnya sendiri, soal memakai ajakan singkat sesuai jenisnya
     // SOAL: level yang pertanyaannya sudah direkam (Indonesia, Inggris); di level lain Wizlet cuma menyebut ajakannya
-    const SOAL = LL(["beginner"], ["beginner"]), lvOf = s => { const id = String(s.key || "").split(":")[0], p = pathWith(id); return id && p.st.some(x => x.ns.some(n => n.id === id)) ? p.id : ""; }, dibaca = s => SOAL.includes(lvOf(s));
+    const SOAL = LL(["beginner", "intermediate"], ["beginner", "intermediate"]), lvOf = s => { const id = String(s.key || "").split(":")[0], p = pathWith(id); return id && p.st.some(x => x.ns.some(n => n.id === id)) ? p.id : ""; }, dibaca = s => SOAL.includes(lvOf(s));
     const sayKey = (s, i) => s.t === "card" || s.guess || dibaca(s) ? String(s.key || "").replace(":", "-") : VO.pick(s.t, S.vr + i);
     // halaman Rinciannya: Wizlet menyebut intinya dan nama istilahnya (scripts/suara/rinci.json). RINCI: level yang sudah direkam (Indonesia, Inggris).
-    const RINCI = LL(["beginner", "intermediate"], ["beginner", "intermediate"]), sayMore = s => RINCI.includes(lvOf(s)) ? sayKey(s) + "r" : sayKey(s);
+    const RINCI = LL(["beginner", "intermediate", "advanced"], ["beginner", "intermediate"]), sayMore = s => RINCI.includes(lvOf(s)) ? sayKey(s) + "r" : sayKey(s);
     // kata yang mungkin baru: bentuk yang tertulis di layar -> { id, term, arti }
     let KT = null;
     const kataAll = () => {
