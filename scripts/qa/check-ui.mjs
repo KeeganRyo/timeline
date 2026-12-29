@@ -250,6 +250,16 @@ const MODES = [{ w: 360, h: 780, theme: "dark" }, { w: 1280, h: 860, theme: "lig
 const problems = new Map(); // pesan -> tempat pertama
 const browser = await chromium.launch();
 
+// penjaga: Playwright tidak memberi batas waktu pada evaluate() dan close(), jadi satu langkah yang macet dulu menghabiskan 20 menit CI tanpa pesan.
+// Setiap langkah dicatat bersama nomor barisnya; yang lebih dari 5 menit dilaporkan lalu tes dihentikan sebagai gagal.
+const jalan = new Map(), MACET = 5 * 60e3; let urut = 0;
+const catat = (o, nama) => { for (const n of nama) { const asli = o[n].bind(o); o[n] = (...x) => {
+  const id = ++urut, t0 = Date.now(), baris = (new Error().stack.split("\n")[2] || "").replace(/^.*check-ui\.mjs/, "check-ui.mjs").replace(")", ""); jalan.set(id, [t0, n, baris]);
+  const r = asli(...x); if (typeof r?.finally !== "function") { jalan.delete(id); return r; }
+  return r.finally(() => { jalan.delete(id); const s = (Date.now() - t0) / 1e3; if (s > 45) console.log(`langkah lama: ${n} ${Math.round(s)} detik (${baris})`); }); }; } return o; };
+{ const asli = browser.newContext.bind(browser); browser.newContext = async (...x) => { const c = catat(await asli(...x), ["close"]), baru = c.newPage.bind(c); c.newPage = async () => catat(await baru(), ["goto", "reload", "evaluate", "click", "$", "$$", "$eval", "$$eval", "waitForSelector", "waitForTimeout", "screenshot"]); return c; }; }
+setInterval(() => { const m = [...jalan.values()].filter(([t]) => Date.now() - t > MACET); if (m.length) { console.error(`TES MACET lebih dari 5 menit di:\n${m.map(([t, n, b]) => `  ${n} (${b}), sejak ${Math.round((Date.now() - t) / 1e3)} detik`).join("\n")}`); for (const [k, at] of problems) console.error(`  ${k}\n      di ${at}`); process.exit(1); } }, 10e3).unref();
+
 // ---- anggaran kecepatan untuk halaman pertama (alamat lama #beranda ikut diuji: harus membuka Learn): hanya yang perlu untuk layar pertama yang boleh dimuat
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
