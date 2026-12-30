@@ -10,8 +10,9 @@ Persiapan (di luar repo ini; butuh ffmpeg, dan memori 8 GB):
   unduh huggingface.co/openbmb/VoxCPM2 ke satu folder, dan dua model pendengar dari rilis "asr-models" di github.com/k2-fsa/sherpa-onnx:
   omnilingual-asr (ctc, bahasa Indonesia) dan parakeet-tdt (transducer, bahasa Inggris)
   unduh huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft untuk memeriksa huruf e ("tebak" bukan "tébak"; huruf_e.py)
+  unduh 3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx dari huggingface.co/csukuangfj/speaker-embedding-models supaya semua rekaman terdengar seperti Wizlet yang sama (samakan.py)
 Pakai:
-  venv/bin/python scripts/suara/rekam.py <VoxCPM2> <pendengar id> <pendengar en> [--fonem folder] [--ke folder] [--bahasa id|en] [kunci ...]
+  venv/bin/python scripts/suara/rekam.py <VoxCPM2> <pendengar id> <pendengar en> [--fonem folder] [--sidik CAM++] [--ke folder] [--bahasa id|en] [kunci ...]
   --ke: simpan ke folder lain dulu, supaya app tidak memakai rekaman yang baru setengah jadi
 """
 import argparse, json, os, re, subprocess, sys, time, zlib
@@ -99,15 +100,9 @@ def lancar(t):
     return re.sub(r"""(^|[.!?] )(Nah|Jadi|Yuk|Ayo|Oke|Sekarang|Akhirnya|Akibatnya|Makanya|Soalnya|Menurutmu|Dulu),""", r"\1\2", t)
 potong_kalimat = lambda t: re.sub(r"""(\b(?:Mr|J|P))?([.!?…]["”’)]*)\s+(?=[^a-z\s])""", lambda m: m[0] if m[1] and m[2] == "." else (m[1] or "") + m[2] + "\n", t).split("\n")     # sama dengan split di wizlet.js
 
-def simpan(x, sr, path):
-    # kompresi yang lebih kecil dari ini melubangi bunyi S, jadi terdengar berdering dan seperti robot
-    path.parent.mkdir(parents=True, exist_ok=True); tmp = path.with_suffix(".tmp")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-ar", "44100", "-q:a", "2", "-map_metadata", "-1", "-f", "mp3", str(tmp)], input=x.astype("<f4").tobytes(), check=True)
-    os.replace(tmp, path)
-
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("model"); p.add_argument("dengar_id"); p.add_argument("dengar_en"); p.add_argument("--fonem"); p.add_argument("--salah", help="json {kunci: [[kata, bunyi]]}: kata yang di rekaman lamanya salah dibaca"); p.add_argument("--ke", default=str(ROOT / "voice")); p.add_argument("--bahasa", choices=["id", "en"]); p.add_argument("kunci", nargs="*")
+    p.add_argument("model"); p.add_argument("dengar_id"); p.add_argument("dengar_en"); p.add_argument("--fonem"); p.add_argument("--sidik", help="model pengenal suara, untuk membuang versi yang terdengar seperti orang lain"); p.add_argument("--salah", help="json {kunci: [[kata, bunyi]]}: kata yang di rekaman lamanya salah dibaca"); p.add_argument("--ke", default=str(ROOT / "voice")); p.add_argument("--bahasa", choices=["id", "en"]); p.add_argument("kunci", nargs="*")
     a = p.parse_args(); ke = Path(a.ke); ke.mkdir(parents=True, exist_ok=True); salah0 = json.loads(Path(a.salah).read_text()) if a.salah else {}
     layar = {l: {k: " ".join(t) for k, t in o.items()} for l, o in json.loads(subprocess.run(["node", str(SUARA / "daftar.mjs")], capture_output=True, check=True, text=True).stdout).items()}
     naskah = json.loads((SUARA / "naskah.json").read_text()); baca = {l: {k: naskah[l].get(k, t) for k, t in layar[l].items()} for l in layar}
@@ -129,7 +124,9 @@ def main():
         from mesin import Mesin
         from nilai import Telinga, ke16
         from olah import rapih
-        M = Mesin(a.model); t0 = time.time(); HE = None
+        from samakan import SR, Sidik, ke as ubah_sr, samakan, simpan
+        M = Mesin(a.model); t0 = time.time(); HE = None; SD = Sidik(a.sidik) if a.sidik else None
+        if not SD: print("tanpa --sidik: kemiripan suara tidak diperiksa", flush=True)
         if a.fonem and any(k for k in kerja.get("id", []) if layar["en"].get(k) != layar["id"][k]):
             from huruf_e import HurufE
             HE = HurufE(a.fonem)
@@ -162,13 +159,14 @@ def main():
                             if HE and bhs == "id":
                                 y = ke16(w[i], M.sr); h = HE.sejajar(y, asli); q["e"] = HE.salah(y, asli, h); denda, wajar = HE.patah(*HE.irama(y, asli, h))
                             q["skor"] = round(q["skor"] - 1.5 * len(q["e"]) - denda, 2); q["jelas"] = q["jelas"] and not q["e"] and wajar
+                            if SD: y = ke16(w[i], M.sr); m = SD.mirip(y, bhs); kurang = max(0, SD.batas(y, bhs) - m); q["skor"] = round(q["skor"] + m - .85 - 6 * kurang, 2); q["jelas"] = q["jelas"] and not kurang
                             if q["skor"] > max(terbaik[k][0]["skor"] if k in terbaik else -99, baru[k][0]["skor"] if k in baru else -99): baru[k] = (q, i)
                         for k, (q, i) in baru.items(): terbaik[k] = (q, M.haluskan(i, HALUS))
                         for k in g:
                             if k not in baru: continue
                             q, x = terbaik[k]; y, _ = rapih(x, M.sr, potong_kalimat(lafal(baca[l][k], bhs)), napas=NAPAS[bhs], antara=ANTARA[bhs])
                             if y is None or not perlu_ganti(l, k, q): continue
-                            bersih |= {k} if not q["e"] else set(); simpan(y, M.sr, ke / l / f"{k}.mp3"); ada[l][k] = layar[l][k]; ada["baca"][l][k] = baca[l][k]; ada["nilai"][l][k] = [q["skor"], q["utuh"], q["terendah"], q["dengar"]]
+                            bersih |= {k} if not q["e"] else set(); simpan(samakan(ubah_sr(y, M.sr, SR), bhs), ke / l / f"{k}.mp3"); ada[l][k] = layar[l][k]; ada["baca"][l][k] = baca[l][k]; ada["nilai"][l][k] = [q["skor"], q["utuh"], q["terendah"], q["dengar"]]
                         selesai += len(g); catat(); print(l, "putaran", ronde, f"{selesai}", f"{(time.time() - t0) / 60:.0f} menit", flush=True)
                     antre = [k for k in antre if k not in terbaik or not terbaik[k][0]["jelas"]]; selesai = 0
                     print(l, bhs, "belum jelas:", len(antre), antre[:40], flush=True)
