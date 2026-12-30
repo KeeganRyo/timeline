@@ -118,3 +118,41 @@ class HurufE:
                 j = int(r.max(0).argmax()); lain = float(r[:, j].max())
                 if mau < .12 and lain > .6 and s.nama[j] not in WAJAR.get(e[1], ()): S.append((*e, round(mau, 2), round(lain, 2), d, s.nama[j]))
         return S
+    # ---- bunyi yang ditambah, diganti, atau disengaukan: "suatiap", "bungga", "mencatak", "itung gak". Batasnya dari 200 rekaman orang Indonesia (FLEURS): di sana hampir tidak ada
+    WAJAR_KATA = {"indonesia", "korea", "mau", "maunya", "margin", "junk", "pump", "dump", "side", "com", "be", "pe", "ve", "de"}      # "Indonisia", "Koria", "mawu"
+    def golongan(s, i):
+        b = s.nama[i].replace("ː", "").replace(":", "")
+        return next((g for g, v in (("o/u", "o ɔ oʊ u ʊ ɒ"), ("a", "a ɑ aʊ aɪ"), ("i", "i ɪ y"), ("é", "e ɛ eɪ æ"), ("ë", "ə ʌ ɜ ɐ ɚ ɨ ᵻ əl"), ("luncur", "j w")) if b in v.split()), "k")
+    def lain(s, L, teks):
+        """L: log peluang dari sejajar(). Hasilnya (kata, bunyi yang perlu ditulis lain, apa yang terdengar, seberapa yakin)"""
+        P = np.exp(L); g = P.argmax(1); d, t = [], 0; kosong = s.V["<pad>"]; gol = s.golongan; HIDUP = {"o/u", "a", "i", "é", "ë"}
+        while t < len(g):
+            z = t
+            while z + 1 < len(g) and g[z + 1] == g[t]: z += 1
+            if g[t] != kosong: d.append((int(g[t]), float(P[t:z + 1, g[t]].max()), t, z))
+            t = z + 1
+        o = s.bunyi(teks); kata = [w for w in re.findall(r"[a-z]+", teks.lower()) for _ in s.bunyi(w)]; n, m = len(o), len(d); biasa = lambda w: w in BEBAS or w in s.WAJAR_KATA
+        def ganti(q, e, j):
+            if j in q: return 0
+            if e and s.nama[j] in WAJAR.get("e" if e[1] in "éë" else e[1], ()): return .3
+            v, w = bool(set(q) & s.VOKAL), gol(j) in HIDUP; return .8 if v and w else 1.5 if v or w else .9
+        hapus = [.35 if e and e[1] in ("ë", "h", "k") else .9 for _, e in o]; C = np.zeros((n + 1, m + 1)); C[1:, 0] = np.cumsum(hapus); C[0, 1:] = np.arange(1, m + 1) * .8; A = np.zeros((n + 1, m + 1), int); A[1:, 0] = 1; A[0, 1:] = 2
+        for i in range(1, n + 1):
+            for j in range(1, m + 1): c = (C[i - 1, j - 1] + ganti(*o[i - 1], d[j - 1][0]), C[i - 1, j] + hapus[i - 1], C[i, j - 1] + (.35 if gol(d[j - 1][0]) == "luncur" else .8)); A[i, j] = k = int(np.argmin(c)); C[i, j] = c[k]
+        i, j, S = n, m, []
+        while i or j:
+            k = A[i, j]; i -= k != 2; j -= k != 1
+            if k == 1: continue
+            x, p, a, z = d[j]; b = gol(x)
+            if k == 0:
+                q, e = o[i]
+                if not e or x in q or s.nama[x] in WAJAR.get(e[1], ()) or biasa(kata[i]): continue
+                mau = float(P[max(0, a - 1):z + 2][:, q].sum(1).max()); h = e[1]
+                if h == "ë" and (b == "o/u" and p >= .5 and mau < .25 or b == "a" and p >= .95 and mau < .03) or h == "é" and b in "ai" and p >= .6 and mau < .2 or h in ("a", "i", "u", "o") and b in HIDUP - {"ë"} and p >= .7 and mau < .12 or h[0] not in "éëaiuo" and h not in LONGGAR and b == "k" and p >= .85 and mau < .05: S.append((kata[i], h, f"{h}>{s.nama[x]}", round(p, 2)))
+            elif n:
+                w = kata[max(i - 1, 0)]; dekat = {gol(y[0]) for y in d[max(0, j - 1):j] + d[j + 1:j + 2]} | {gol(v) for q, _ in o[max(0, i - 2):i + 2] for v in q}; sesudah = s.nama[d[j + 1][0]] if j + 1 < m else ""
+                if biasa(w): continue
+                if b in HIDUP and p >= .5 and b not in dekat: S.append((w, "ë" if "e" in w else "+", "+" + s.nama[x], round(p, 2)))
+                elif s.nama[x] == "ɡ" and p >= .6 and re.search("ng[aiueo]", w): S.append((w, "ng", "+ɡ", round(p, 2)))
+                elif (s.nama[x], sesudah) in (("ŋ", "ɡ"), ("m", "b"), ("n", "d")) and p >= .7: S.append((w, "+", "+" + s.nama[x], round(p, 2)))
+        return S[::-1]
