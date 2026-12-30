@@ -154,5 +154,50 @@ class HurufE:
                 if biasa(w): continue
                 if b in HIDUP and p >= .5 and b not in dekat: S.append((w, "ë" if "e" in w else "+", "+" + s.nama[x], round(p, 2)))
                 elif s.nama[x] == "ɡ" and p >= .6 and re.search("ng[aiueo]", w): S.append((w, "ng", "+ɡ", round(p, 2)))
-                elif (s.nama[x], sesudah) in (("ŋ", "ɡ"), ("m", "b"), ("n", "d")) and p >= .7: S.append((w, "+", "+" + s.nama[x], round(p, 2)))
+                elif (s.nama[x], sesudah) in (("ŋ", "ɡ"), ("m", "b"), ("n", "d")) and p >= .7:
+                    lanjut = next((y for y in kata[max(i - 1, 0):] if y != w), "")      # "itu nggak" dan "cuman" itu cara ngomong yang biasa
+                    if lanjut not in ("gak", "nggak") and w != "cuma": S.append((w, "+", "+" + s.nama[x], round(p, 2)))
         return S[::-1]
+    # ---- suku kata yang terucap dua kali: "kal-kalau", "pre-presiden", "satatu". Orang yang membaca keras hampir tidak pernah begitu
+    def kelas(s, i):
+        g = s.golongan(i); b = s.nama[i].replace("ː", "").replace("ʲ", "").replace("ʰ", "")
+        return "V" + ("a" if g in "aë" else g) if g not in ("k", "luncur") else {"ɡ": "g", "ɾ": "r", "ɹ": "r", "ɭ": "l", "tʃ": "c", "dʒ": "j", "ɟ": "j", "v": "w", "f": "p"}.get(b, b)
+    def dobel(s, L, o, kata):
+        """L: log peluang; o: [(bunyi yang diterima, (kata, huruf) atau None)]; kata: katanya untuk tiap bunyi. Hasilnya [(kata, "dobel", yang terdengar, seberapa yakin)]"""
+        P = np.exp(L); g = P.argmax(1); d, t = [], 0; kosong = s.V["<pad>"]
+        while t < len(g):
+            z = t
+            while z + 1 < len(g) and g[z + 1] == g[t]: z += 1
+            if g[t] != kosong and P[t:z + 1, g[t]].max() >= .3: d.append((int(g[t]), float(P[t:z + 1, g[t]].max()), t, z))
+            t = z + 1
+        n, m = len(o), len(d); c = [s.kelas(x[0]) for x in d]; hidup = [set(q) & s.VOKAL != set() for q, _ in o]
+        if not n or not m: return []
+        def ganti(i, j):
+            q, e = o[i]
+            if d[j][0] in q: return 0
+            if e and s.nama[d[j][0]] in WAJAR.get("e" if e[1] in "éë" else e[1], ()): return .3
+            w = c[j][0] == "V"; return .8 if hidup[i] and w else 1.5 if hidup[i] or w else .9
+        hapus = [.35 if e and e[1] in ("ë", "h", "k") else .9 for _, e in o]; C = np.zeros((n + 1, m + 1)); C[1:, 0] = np.cumsum(hapus); C[0, 1:] = np.arange(1, m + 1) * .8; A = np.zeros((n + 1, m + 1), int); A[1:, 0] = 1; A[0, 1:] = 2
+        for i in range(1, n + 1):
+            for j in range(1, m + 1): h = (C[i - 1, j - 1] + ganti(i - 1, j - 1), C[i - 1, j] + hapus[i - 1], C[i, j - 1] + (.35 if c[j - 1] in "jw" else .8)); A[i, j] = k = int(np.argmin(h)); C[i, j] = h[k]
+        i, j, pas = n, m, [0] * m      # pasangannya di naskah; negatif: bunyi tambahan
+        while i or j:
+            k = A[i, j]; i -= k != 2; j -= k != 1
+            if k != 1: pas[j] = i if k == 0 else -1 - max(i - 1, 0)
+        S, sudah = [], set(); nama = lambda a, z: "".join(s.nama[x[0]] for x in d[a:z]); yakin = lambda a, z: round(min(x[1] for x in d[a:z]), 2); campur = lambda x: any(y[0] == "V" for y in x) and any(y[0] != "V" and y not in "jw" for y in x)
+        for k in (6, 5, 4, 3, 2):
+            for a in range(m - 2 * k + 1):
+                if c[a:a + k] == c[a + k:a + 2 * k] and campur(c[a:a + k]) and not sudah & set(range(a, a + 2 * k)) and sum(x < 0 for x in pas[a:a + 2 * k]) >= k - (k > 2):
+                    sudah |= set(range(a, a + 2 * k)); S.append((d[a][2], kata[next((x for x in pas[a + k:a + 2 * k] if x >= 0), max(0, -1 - pas[a]))], "dobel", nama(a, a + 2 * k), yakin(a, a + 2 * k)))
+        j = 0
+        while j < m:
+            z = j
+            while z < m and pas[z] < 0: z += 1
+            if z - j >= 2 and not sudah & set(range(j, z)) and campur(c[j:z]): S.append((d[j][2], kata[min(n - 1, -1 - pas[j])], "dobel", nama(max(0, j - 2), j) + "[" + nama(j, z) + "]" + nama(z, z + 2), yakin(j, z)))
+            j = max(z, j + 1)
+        for a in range(m - 1):      # "k-kalau": bunyi mati yang sama, terpisah lebih dari 0,1 detik
+            if c[a] == c[a + 1] and c[a][0] != "V" and c[a] not in "jw" and (pas[a] < 0) != (pas[a + 1] < 0) and not sudah & {a, a + 1} and d[a + 1][2] - d[a][3] > 5: S.append((d[a][2], kata[max(pas[a], pas[a + 1])], "dobel", nama(a, a + 1) + "-" + nama(a + 1, a + 3), yakin(a, a + 2)))
+        return [x[1:] for x in sorted(S)]
+    def bersih(s, L, teks):
+        """semua bunyi yang salah, tambahan, atau dobel di satu rekaman Indonesia"""
+        kata = [w for w in re.findall(r"[a-z]+", teks.lower()) for _ in s.bunyi(w)]; return s.lain(L, teks) + s.dobel(L, s.bunyi(teks), kata)

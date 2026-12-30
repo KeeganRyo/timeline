@@ -90,6 +90,7 @@ def tulis_e(t, salah):
         if k == "setiap" and (k, "ë") in salah: return w[:2] + "-tiap"      # tanpa ini sering jadi "suatiap"
         if (k, "ë") in salah: w = "".join({"e": "ə", "E": "Ə"}.get(c, c) if tal[i] != "é" else c for i, c in enumerate(w))
         if (k, "é") in salah: w = "".join("é" if tal[i] == "é" else c for i, c in enumerate(w))
+        if (k, "ng") in salah or k.startswith("bunga"): w = re.sub("ng(?=[aiueo])", "ŋ", w)      # "Bunga" di awal kalimat jadi "bungga"
         if (k, "a") in salah: w = w.replace("bank", "bang").replace("Bank", "Bang") if "bank" in k else "ayir" if k == "air" else re.sub("a(?!a)", "aa", w, count=1)
         if (k, "c") in salah: w = re.sub(r"c(?!h)", lambda x: x[0] + "h", w, flags=re.I)
         if (k, "g") in salah: w = re.sub(r"(?<!n)g(?=[ie])", lambda x: x[0] + "h", w, flags=re.I)
@@ -158,7 +159,7 @@ def main():
                             if w[i] is None: continue
                             asli = lafal(baca[l][k], bhs); q = T.nilai(w[i], M.sr, potong_kalimat(asli)); q["e"], denda, wajar = [], 0, True
                             if HE and bhs == "id":
-                                y = ke16(w[i], M.sr); h = HE.sejajar(y, asli); q["e"] = HE.salah(y, asli, h) + HE.lain(h[1], asli); denda, wajar = HE.patah(*HE.irama(y, asli, h))
+                                y = ke16(w[i], M.sr); h = HE.sejajar(y, asli); q["e"] = HE.salah(y, asli, h) + HE.bersih(h[1], asli); denda, wajar = HE.patah(*HE.irama(y, asli, h))
                             q["skor"] = round(q["skor"] - 1.5 * len(q["e"]) - denda, 2); q["jelas"] = q["jelas"] and not q["e"] and wajar
                             if SD: y = ke16(w[i], M.sr); m = SD.mirip(y, bhs); kurang = max(0, SD.batas(y, bhs) - m); q["skor"] = round(q["skor"] + m - .85 - 6 * kurang, 2); q["jelas"] = q["jelas"] and not kurang
                             if q["skor"] > max(terbaik[k][0]["skor"] if k in terbaik else -99, baru[k][0]["skor"] if k in baru else -99): baru[k] = (q, i)
