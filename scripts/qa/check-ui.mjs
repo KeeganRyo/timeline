@@ -286,17 +286,25 @@ if (process.env.QA_ONLY !== "lessons" && process.env.QA_ONLY !== "voice") await 
   const js = siapa !== "tanpa JavaScript", ctx = await browser.newContext({ viewport: { width: w, height: 800 }, colorScheme: theme, javaScriptEnabled: js }), p = await ctx.newPage(), tag = `layar pembuka ${w}px ${theme} (${siapa})`, fail = m => problems.set(m, "saat app dibuka");
   const lihat = () => p.evaluate(() => {
     const v = e => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && e.getBoundingClientRect().height > 0, r = document.querySelector(".boot svg").getBoundingClientRect(), bar = [...document.querySelectorAll(".topbar .tabbar,.topbar .tbst")].filter(e => !e.innerHTML.trim() && v(e)).length;
-    return { isi: [...document.querySelectorAll("body>.band")].filter(v).map(e => e.id || e.className), wizlet: v(document.querySelector(".boot svg")), geser: Math.round(Math.abs(r.left + r.right - innerWidth) / 2 + Math.abs(r.top + r.bottom - innerHeight) / 2), kosong: bar, tab: document.body.dataset.tab || "", sambutan: !!document.querySelector(".obdlg") };
+    return { isi: [...document.querySelectorAll("body>.band")].filter(v).map(e => e.id || e.className), wizlet: v(document.querySelector(".boot svg")), geser: Math.round(Math.abs(r.left + r.right - innerWidth) / 2 + Math.abs(r.top + r.bottom - innerHeight) / 2), kosong: bar, bar: document.querySelector('meta[name="theme-color"]').content };
   });
+  // layar pembuka: ungu menutup seluruh layar, tulisan Wizi di bawah Wizlet, di tengah, tidak menempel ke tepi
+  const pembuka = () => p.evaluate(() => { const k = document.querySelector(".boot"), b = k.getBoundingClientRect(), w = document.querySelector(".boot-w").getBoundingClientRect(), t = document.querySelector(".boot-t").getBoundingClientRect(), atas = document.elementFromPoint(innerWidth / 2, 20);
+    return [getComputedStyle(k).backgroundColor !== "rgb(139, 108, 245)" && "warnanya bukan ungu Wizi", (b.left > 0 || b.top > 0 || b.right < innerWidth || b.bottom < innerHeight || !k.contains(atas)) && "tidak menutup seluruh layar", !t.width && "tulisan Wizi tidak ada",
+      Math.abs(t.left + t.right - innerWidth) > 4 && "tulisan Wizi tidak di tengah", t.top - w.bottom < 24 && "tulisan Wizi terlalu dekat dengan Wizlet", innerHeight - t.bottom < 24 && "tulisan Wizi menempel ke bawah"].filter(Boolean); });
   if (js) {
     await ctx.addInitScript(([t, x]) => { localStorage.setItem("tl.theme", JSON.stringify(t)); if (x) localStorage.setItem("tl.ob", '"done"'); new MutationObserver((_, o) => { if (document.body?.dataset.tab) { o.disconnect(); requestAnimationFrame(() => { window.__awal = !!document.querySelector(".obdlg"); }); } }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-tab"] }); }, [theme, siapa === "lama"]);
     let lepas; const tahan = new Promise(r => lepas = r); await p.route(/\/app\.js/, async r => { await tahan; await r.continue(); });
     await p.goto(BASE, { waitUntil: "commit" }); await p.waitForSelector(".boot svg", { state: "attached" }); await p.waitForTimeout(1200); const a = await lihat();
     if (a.isi.length) fail(`${tag}: isi halaman tampak sebelum app siap (${a.isi.slice(0, 4).join(", ")})`); if (a.kosong) fail(`${tag}: ${a.kosong} tombol kosong tampak di bar atas`);
     if (!a.wizlet) fail(`${tag}: Wizlet tidak muncul saat menunggu`); else if (a.geser > 12) fail(`${tag}: Wizlet tidak di tengah (meleset ${a.geser}px)`);
-    lepas(); for (const end = Date.now() + 30000; Date.now() < end && !await p.evaluate(() => "__awal" in window); ) await p.waitForTimeout(50); /* bukan waitForFunction: CSP */ const b = await lihat();
-    if (b.tab !== "belajar" || b.wizlet || b.isi[0] !== "belajar") fail(`${tag}: setelah siap harusnya Learn, yang tampak ${b.isi.slice(0, 3).join(", ") || "kosong"}${b.wizlet ? " dan Wizlet yang menunggu" : ""}`);
+    for (const m of await pembuka()) fail(`${tag}: ${m}`); if (a.bar !== "#8b6cf5") fail(`${tag}: bar ponsel tidak ikut ungu (${a.bar})`);
+    lepas(); for (const end = Date.now() + 30000; Date.now() < end && !await p.evaluate(() => "__awal" in window); ) await p.waitForTimeout(50); /* bukan waitForFunction: CSP */
+    for (const end = Date.now() + 5000; Date.now() < end && await p.locator(".boot").count(); ) await p.waitForTimeout(50); if (await p.locator(".boot").count()) fail(`${tag}: layar pembuka tidak menutup`);
+    const b = await p.evaluate(() => ({ isi: [...document.querySelectorAll("body>.band")].filter(e => e.checkVisibility()).map(e => e.id || e.className), tab: document.body.dataset.tab, bar: document.querySelector('meta[name="theme-color"]').content }));
+    if (b.tab !== "belajar" || b.isi[0] !== "belajar") fail(`${tag}: setelah siap harusnya Learn, yang tampak ${b.isi.slice(0, 3).join(", ") || "kosong"}`); if (b.bar !== (theme === "dark" ? "#25282f" : "#ffffff")) fail(`${tag}: warna bar ponsel tidak kembali (${b.bar})`);
     if (await p.evaluate(() => window.__awal) !== (siapa === "baru")) fail(`${tag}: ${siapa === "baru" ? "Learn sempat terlihat sebelum sambutan" : "sambutan muncul untuk pengguna lama"}`);
+    await p.unroute(/\/app\.js/); await p.reload({ waitUntil: "commit" }); await p.waitForSelector("body", { state: "attached" }); if (await p.evaluate(() => "buka" in document.documentElement.dataset)) fail(`${tag}: layar pembuka muncul lagi saat halaman dimuat ulang`);
   } else { await p.goto(BASE); const n = await p.locator("body>.band:visible").count(); if (n < 5) fail(`${tag}: isi halaman tidak terbaca (${n} bagian)`); if (await p.locator(".boot:visible").count()) fail(`${tag}: Wizlet terus menunggu`); }
   await ctx.close();
 }));

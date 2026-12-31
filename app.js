@@ -345,11 +345,17 @@
     const root = document.documentElement;
     if (anim) { root.classList.add("tswitch"); clearTimeout(setTheme.tm); setTheme.tm = setTimeout(() => root.classList.remove("tswitch"), 400); }
     root.dataset.theme = t;
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === "dark" ? "#25282f" : "#ffffff";
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta && root.dataset.buka !== "") meta.content = t === "dark" ? "#25282f" : "#ffffff"; // selama layar pembuka tampil, bar ponsel ikut ungu
     const b = $("#tbtheme");
     if (b) { b.setAttribute("aria-pressed", String(t === "dark")); }
   };
   setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  // ---- layar pembuka (ungu, dari index.html): ditutup begitu semua isi siap, tapi paling cepat ,9 detik setelah tampil supaya tidak cuma berkedip
+  { const root = document.documentElement, boot = document.querySelector(".boot");
+    if (root.dataset.buka === "") document.addEventListener("DOMContentLoaded", () => {
+      const tampil = performance.getEntriesByType("paint")[0]?.startTime || 0;
+      setTimeout(() => { root.dataset.buka = "pergi"; setTheme(root.dataset.theme); setTimeout(() => { delete root.dataset.buka; boot.remove(); }, 300); }, Math.max(0, 900 - (performance.now() - tampil)));
+    }); }
   $("#tbtheme")?.addEventListener("click", () => {
     const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     store.set("theme", t); setTheme(t, true); sfx(t === "dark" ? "off" : "on");
