@@ -1,10 +1,10 @@
 // Price Stories: satu barang, satu cerita. Harganya dibayangkan 100 koin, lalu dilihat koinnya jatuh ke siapa.
 // Tiap cerita empat langkah: tebak dulu, lihat pembagiannya, siapa yang kena kalau harganya naik, satu soal.
-// Semua teks "Indonesia¦English". raw = angka asli dari sumber (total dan bagiannya); scripts/qa/check-data.mjs memeriksa koinnya cocok.
+// g = gambar barangnya (gambar.js). Semua teks "Indonesia¦English". raw = angka asli dari sumber (total dan bagiannya); scripts/qa/check-data.mjs memeriksa koinnya cocok.
 // Peran (warna koin sama di semua cerita): buat = yang menanam atau mengerjakan, kirim, olah = bahan dan pabrik, jual = toko, pajak, untung.
 window.BARANG = [
   {
-    id: "kopi", icon: "coffee", title: "Sebungkus kopi¦A bag of coffee", hook: "Petaninya dapat berapa?¦How much does the farmer get?",
+    id: "kopi", icon: "coffee", g: "kopi", title: "Sebungkus kopi¦A bag of coffee", hook: "Petaninya dapat berapa?¦How much does the farmer get?",
     guess: {
       q: "Kamu beli sebungkus kopi seharga 100 koin. Berapa koin yang sampai ke petaninya?¦You buy a bag of coffee for 100 coins. How many coins reach the farmer?¦hmm",
       opts: ["Sekitar 21 koin¦About 21 coins", "Sekitar 50 koin¦About 50 coins", "Sekitar 80 koin¦About 80 coins"],
@@ -42,7 +42,7 @@ window.BARANG = [
       ["FAO, 2025", "https://www.fao.org/newsroom/detail/adverse-climatic-conditions-drive-coffee-prices-to-highest-level-in-years/en"]]
   },
   {
-    id: "cokelat", icon: "candy", title: "Sebatang cokelat¦A chocolate bar", hook: "Siapa yang dapat paling sedikit?¦Who gets the least?",
+    id: "cokelat", icon: "candy", g: "permen", title: "Sebatang cokelat¦A chocolate bar", hook: "Siapa yang dapat paling sedikit?¦Who gets the least?",
     guess: {
       q: "Cokelatmu seharga 100 koin. Menurutmu, siapa yang dapat paling sedikit?¦Your chocolate bar costs 100 coins. Who do you think gets the least?¦hmm",
       opts: ["Petani kakao¦Cocoa farmers", "Pabrik cokelat¦The chocolate factory", "Toko¦The shop"],
@@ -82,7 +82,7 @@ window.BARANG = [
       ["University of Edinburgh", "https://impact.ed.ac.uk/opinion/theres-more-to-the-rising-cost-of-chocolate-than-the-price-of-cocoa/"]]
   },
   {
-    id: "beras", icon: "wheat", title: "Sekilo beras¦A kilo of rice", hook: "Kenapa beda dari kopi dan cokelat?¦Why is it so different from coffee and chocolate?",
+    id: "beras", icon: "wheat", g: "beras", title: "Sekilo beras¦A kilo of rice", hook: "Kenapa beda dari kopi dan cokelat?¦Why is it so different from coffee and chocolate?",
     guess: {
       q: "Sekilo beras di toko harganya 100 koin. Waktu baru selesai digiling, harganya berapa?¦A kilo of rice costs 100 coins in the shop. How much did it cost right after milling?¦hmm",
       opts: ["Sekitar 91 koin¦About 91 coins", "Sekitar 50 koin¦About 50 coins", "Sekitar 20 koin¦About 20 coins"],
@@ -119,7 +119,7 @@ window.BARANG = [
       ["BPS, 2026", "https://www.bps.go.id/id/pressrelease/2026/08/05/2594/persentase-penduduk-miskin-maret-2026-turun-menjadi-8-07-persen-.html"]]
   },
   {
-    id: "bensin", icon: "fuel", title: "Seliter bensin¦A liter of fuel", hook: "Kenapa yang lain ikut naik?¦Why does everything else go up too?",
+    id: "bensin", icon: "fuel", g: "fuel", title: "Seliter bensin¦A liter of fuel", hook: "Kenapa yang lain ikut naik?¦Why does everything else go up too?",
     guess: {
       q: "Seliter bensin harganya 100 koin. Berapa koin yang jadi pajak?¦A liter of fuel costs 100 coins. How many of those coins are tax?¦hmm",
       opts: ["Sekitar 14 koin¦About 14 coins", "Sekitar 50 koin¦About 50 coins", "Tidak ada¦None"],
@@ -154,7 +154,7 @@ window.BARANG = [
       ["Direktorat Jenderal Pajak¦Indonesian tax office", "https://www.pajak.go.id/id/artikel/pmk-1312024-tarif-ppn-sebelas-dua-belas"]]
   },
   {
-    id: "hoodie", icon: "shirt", title: "Sebuah hoodie¦A hoodie", hook: "Yang menjahit dapat berapa?¦What do the workers get?",
+    id: "hoodie", icon: "shirt", g: "shirt", title: "Sebuah hoodie¦A hoodie", hook: "Yang menjahit dapat berapa?¦What do the workers get?",
     guess: {
       q: "Sebuah hoodie harganya 100 koin. Berapa koin untuk semua pekerja yang membuatnya?¦A hoodie costs 100 coins. How many coins go to all the workers who made it?¦hmm",
       opts: ["Sekitar 9 koin¦About 9 coins", "Sekitar 30 koin¦About 30 coins", "Sekitar 60 koin¦About 60 coins"],
@@ -192,7 +192,7 @@ window.BARANG = [
     src: [["Public Eye, 2019", "https://www.publiceye.ch/hoody"]]
   },
   {
-    id: "konser", icon: "ticket", title: "Tiket konser¦A concert ticket", hook: "Kenapa bisa semahal itu?¦Why does it cost so much?",
+    id: "konser", icon: "ticket", g: "ticket", title: "Tiket konser¦A concert ticket", hook: "Kenapa bisa semahal itu?¦Why does it cost so much?",
     guess: {
       q: "Tiket konser harganya 100 koin. Siapa yang dapat paling banyak?¦A concert ticket costs 100 coins. Who gets the most?¦hmm",
       opts: ["Artis dan timnya¦The artist and their team", "Penjual tiketnya¦The ticket seller", "Negara, lewat pajak¦The government, through tax"],
@@ -238,7 +238,7 @@ window.BARANG = [
   const done = () => { const v = store.get("barang", {}); return v && typeof v === "object" ? v : {}; };
   const all = window.BARANG;
   const build = b => { const key = k => `b-${b.id}:${k}`, title = two(b.title);
-    const q = (s, k, more = {}) => ({ t: s.t || "pick", key: key(k), q: two(s.q), opts: s.opts && s.opts.map(two), a: s.a, why: two(s.why), ...more });
+    const q = (s, k, more = {}) => ({ t: s.t || "pick", key: key(k), q: two(s.q), opts: s.opts && s.opts.map(two), a: s.a, why: two(s.why), g: `${b.g} coins`, ...more });
     return { id: b.id, title, done: !!done()[b.id], core: two(b.core), ev: b.ev, src: b.src.map(([n, u]) => [two(n), u]),
       steps: [
         q(b.guess, "tebak", { guess: true, say: b.guess.q }),

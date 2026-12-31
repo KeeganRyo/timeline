@@ -7,7 +7,12 @@
   const N = 3; // berapa kali satu adegan diulang sebelum berhenti
   const at = (o = {}) => `${o.id ? ` data-a="${o.id}"` : ""}${o.c ? ` class="${o.c}"` : ""}${o.st ? ` style="${o.st}"` : ""}`;
   // ikon Lucide sebagai "pemain": pembungkus luar untuk posisi, tengah untuk animasi, dalam untuk skala
-  const I = (n, x, y, s = 24, o = {}) => `<g transform="translate(${x} ${y})"><g${at(o)}><g transform="scale(${s / 24})" class="si">${ICO[n] || ""}</g></g></g>`;
+  // gambar berwarna (gambar.js) kalau ada, kalau tidak ikon garisnya; orang di satu adegan bergantian rupa
+  // bs: seberapa besar gambarnya di adegan ini dan dari sisi mana ia membesar (0 atas, .5 tengah, 1 bawah)
+  let org = 0, bs = [1, 1];
+  const G = window.GAMBAR;
+  const I = (n, x, y, s = 24, o = {}) => { const [k, v] = bs, z = s * k / 24, w = G && G.ada(n);
+    return `<g transform="translate(${x} ${y})"><g${at(o)}><g transform="translate(${+(s * (1 - k) / 2).toFixed(2)} ${+(s * (1 - k) * v).toFixed(2)}) scale(${+z.toFixed(3)})" class="${w ? "gb" : "si"}">${w ? G.isi(n, n === "user" ? org++ : 0) : ICO[n] || ""}</g></g></g>`; };
   const T = (x, y, str, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || "middle"}"${at(o)}>${str}</text>`;
   // Lambang di koin mengikuti ceritanya: rupiah untuk Indonesia, dolar untuk contoh sehari-hari versi Inggris dan cerita berdolar,
   // polos untuk zaman kerajaan dan Romawi.
@@ -357,6 +362,23 @@
     ${I("circle-check", 112, 32, 22, { id: "ok", c: "cu" })}${T(219, 116, "yang dilepas", { id: "lp", c: "td tb" })}`,
     a: [...[1, 2, 3, 4].map(n => K("m" + n, "opacity", [[.36 + n * .03, 1], [.46 + n * .03, .3]])), ...pop("ok", .28, .38), ...fadeIn("lp", .58, .68)] };
 
+  // rak mainan: lima yang dimau, uangnya cukup untuk satu
+  const RAK = ["mobil", "bola", "rocket", "bot", "layangan"];
+  S.rak = { d: 5, cap: "Mainan yang kamu mau ada lima, uangnya cukup untuk satu.", svg: () => `
+    <rect x="14" y="76" width="292" height="10" rx="5" fill="#c4b5fd" stroke="#3b2560" stroke-width="2.5"/><path d="M52 86v12h12M268 86v12h-12" fill="none" stroke="#3b2560" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${RAK.map((ic, n) => I(ic, 21 + n * 58, 28, 46, { id: "m" + n, st: n === 2 ? "" : "opacity:.35" })).join("")}
+    ${I("circle-check", 168, 12, 24, { id: "ok" })}
+    ${coin(160, 120, 19, { id: "kn" })}`,
+    a: [...RAK.flatMap((_, n) => [K("m" + n, "transform", [[.03 + n * .06, "translateY(-30px)"], [.12 + n * .06, "translateY(0px)"]], BOUNCE), K("m" + n, "opacity", [[.03 + n * .06, 0], [.08 + n * .06, 1], ...(n === 2 ? [] : [[.62, 1], [.72, .35]])])]), ...pop("kn", .42, .52), ...pop("ok", .58, .68)] };
+
+  // udara di mana-mana, barang lain terbatas
+  S.udara = { d: 5, cap: "Udara ada di mana-mana, jadi gratis. Barang lain jumlahnya terbatas.", svg: () => `
+    ${[[18, 34, 44], [56, 12, 38], [84, 40, 44]].map(([x, y, s], n) => I("awan", x, y, s, { id: "w" + n })).join("")}
+    ${T(74, 104, "Udara", { c: "tb" })}<rect x="42" y="113" width="64" height="24" rx="8" class="tagb"/>${T(74, 129, "gratis", { id: "pw", c: "tb tu" })}
+    ${I("mobil", 218, 28, 56, { id: "dm" })}
+    ${T(246, 104, "Barang lain", { c: "tb" })}<rect x="205" y="113" width="82" height="24" rx="8" class="tagb"/>${T(246, 129, "terbatas", { id: "pd", c: "tb td" })}`,
+    a: [...[0, 1, 2].flatMap(n => [...pop("w" + n, .04 + n * .07, .14 + n * .07)]), ...pop("pw", .32, .42), ...pop("dm", .46, .56), ...pop("pd", .64, .74)] };
+
   S.lepas = { d: 5, cap: "Sabtu ini kamu bisa main atau jaga toko dan dapat upah. Kamu memilih main, jadi upahnya kamu lepas.", svg: () => `
     ${I("calendar", 14, 42, 42)}${T(35, 108, "Sabtu", { c: "tb" })}
     <rect x="90" y="26" width="96" height="88" rx="12" class="fc"/>${I("gamepad-2", 122, 44, 32, { c: "ca" })}${T(138, 98, "Main", { c: "tb" })}
@@ -659,7 +681,7 @@
 
   // ---------- Go Deeper: dasar, mikro, pasar ----------
   S.langka = { d: 5, cap: "Yang berlimpah seperti air cenderung murah. Yang langka seperti berlian jadi mahal, walau tidak lebih penting untuk hidup.", svg: () => `
-    ${[0, 1, 2, 3, 4, 5].map(n => I("droplets", 26 + (n % 3) * 30, 26 + Math.floor(n / 3) * 32, 24, { id: "w" + n, c: "ca" })).join("")}
+    ${[0, 1, 2, 3, 4, 5].map(n => I("air", 26 + (n % 3) * 30, 26 + Math.floor(n / 3) * 32, 24, { id: "w" + n, c: "ca" })).join("")}
     ${T(66, 102, "Air: berlimpah", { c: "tb" })}<rect x="36" y="112" width="60" height="24" rx="8" class="tagb"/>${T(66, 128, "murah", { id: "pw", c: "tb tu" })}
     ${T(160, 66, "vs")}
     ${I("sparkles", 214, 34, 40, { id: "dm", c: "ca" })}
@@ -1033,7 +1055,7 @@
     ${T(28, 24, "Semua serakah: waspada", { a: "start", c: "tb td", id: "a" })}
     <g data-a="b"><circle cx="150" cy="112" r="8" class="ring"/><circle cx="150" cy="112" r="3" class="dot"/></g>
     ${T(150, 138, "Semua panik: berani membeli", { c: "tb tu", id: "c" })}
-    ${I("frown", 72, 92, 20, { id: "f1", c: "cd" })}${I("frown", 206, 92, 20, { id: "f2", c: "cd" })}`,
+    ${I("smile", 72, 92, 20, { id: "f1", c: "cu" })}${I("frown", 206, 92, 20, { id: "f2", c: "cd" })}`,
     a: [...fadeIn("a", .04, .14), ...draw("ln", .08, .7), ...pop("f1", .3, .38), ...pop("f2", .34, .42), ...pop("b", .44, .54), ...pop("c", .5, .6)] };
 
   const CK = ["Alasanmu membeli", "Porsi maksimal", "Kapan kamu menjual"];
@@ -2020,7 +2042,7 @@
     "Kenapa utang melipatgandakan hasil": "lbo", "Vanderbilt: dari terkaya ke biasa": "vanderbilt",
     "No taxation without representation": "teh", "Dua kasir negara": "duakas", "Menghindar vs menggelapkan": "hindar", "Kenapa ada kasus pajak": "pindahlaba", "Laba yang berpindah": "pindahlaba", "Balapan ke bawah": "balapan", "Empat jawaban besar": "empat", "Masalah informasi": "informasi", "Dari Manifesto ke Uni Soviet": "manifesto", "Sosialis lewat kotak suara": "kotaksuara", "Komunis tapi pakai pasar": "dengxiao", "Pasal 33": "pasal33", "Satu pasal, banyak tafsir": "tafsir", "Melemah atau menguat": "jungkatkurs", "Devaluasi": "devaluasi", "Perang dagang": "perangdagang", "Satu barang, banyak negara": "rantai", "Pabrik dunia": "pabrikdunia", "Produsen terbesar dunia": "sawit", "Sawit jadi solar": "biodiesel", "Menghitung dari belanja": "cigx", "Per kapita": "kapita", "Riil, bukan nominal": "riil", "Siapa yang disebut menganggur": "nganggur", "Bekerja tapi rentan": "informal", "Giliran pekerjaan kantor": "kantor", "Halusinasi": "halusinasi", "Belajar seumur hidup": "seumur", "Garis kemiskinan": "garis", "Empat puluh tahun yang mengubah hidup": "turun", "Kurva Kuznets": "kuznets", "Institusi": "institusi", "Kutukan sumber daya": "kutukan", "Bonus demografi": "demografi", "Jebakan pendapatan menengah": "jebakan", "Pencemar membayar": "pigou", "Paris 2015": "paris", "Dilema batu bara": "batubara", "E, S, G": "esg", "Output gap": "gap", "Stabilisator otomatis dan crowding out": "stabil", "Kurva yang terkenal": "phillips", "Menu yang ternyata palsu": "stagflasi", "Hasil yang makin menyusut": "menyusut", "Mengejar ketertinggalan": "kejar", "Buku kas sebuah negara": "neracabayar", "Trilema": "trilema", "Kutipan palsu, pelajaran asli": "kutipan", "Rekan bisnis yang moody": "mrmarket", "Lingkaran yang kamu pahami": "lingkaran", "Balik masalahnya": "balik", "Lalu apa?": "patok", "Merkantilisme": "merkantil", "Fisiokrat: kekayaan dari tanah": "fisiokrat", "Adam Smith: kekayaan dari kerja": "pin", "Marx dan surplus value": "surplus", "Keynes: pemerintah harus turun tangan": "keynes", "Yang bertahan": "bertahan", "Superblok": "superblok", "Pajak final investasi": "final",
     "Seumur hampir 900 tahun": "venesia", "Money market untuk orang biasa": "pasaruang", "Anchoring": "jangkar", "Terlalu percaya diri": "pede", "FOMO": "fomo", "Takut saat orang lain serakah": "kontra", "Aturan sebelum membeli": "checklist", "Neraca: foto satu hari": "neraca", "Untung tapi kehabisan uang": "kas", "EPS dan P/E": "pe", "Dana yang dilindungi": "hedge", "Siapa yang boleh ikut": "gerbang", "Angel: uang pribadi, paling awal": "angel", "Tahap-tahap pendanaan": "tahap", "Wadah, bukan jenis investasi": "trust", "GP dan LP": "gplp", "Skema 2 and 20": "duapuluh", "Barbarians at the Gate": "lelang", "Siapa pemilik uangnya": "pemilik", "Pelajaran dari 1992 dan 1997": "panikmenyebar", "OJK mengawasi": "awas", "Jebakan bayar minimum": "minimum", "Paylater: kecil tapi banyak": "numpuk", "Flat dan efektif": "flat", "Legal dan ilegal": "legal", "Negara juga bisa tak sanggup bayar": "default", "Evergrande": "evergrande", "Melunasi lebih cepat": "lunas", "Indonesia ikut terguncang": "guncang", "Ekonomi direm mendadak": "lockdown", "Resesi 2020": "lockdown", "Subsidi": "subsidi", "Saat utang jadi masalah": "talangan", "Bonanza minyak": "bonanza", "Naik-turun bersama harga": "komoditas", "PTKP: bagian yang dibebaskan": "ptkp", "Rp500 juta pertama bebas": "umkm500",
-    "Jadi harus memilih": "langka", "Paradoks air dan berlian": "langka", "Pulau Run atau Manhattan?": "runmanhattan", "Oikos + nomos": "oikos", "Dari rumah ke negara": "rumahnegara", "Titik temu": "temu", "Dekret Diocletianus": "koinmenipis", "Minyak goreng langka di negeri sawit": "mengalir", "Monopoli pala VOC": "pala", "Elastis atau tidak": "elastis", "Mikro dan makro": "zoom", "Satu langkah lagi": "marjinal", "Jebakan sunk cost": "sunk", "Dua jenis biaya": "biaya", "Titik impas": "impas", "Sedikit pemain, satu pemain": "oligopoli", "Wasit persaingan": "wasit", "Pasar mobil bekas": "lemon", "Keputusan yang saling bergantung": "saling", "Dilema tahanan": "tahanan", "Kenapa kartel rapuh": "kartel", "Kenapa kertas bisa berharga?": "terima", "Suku bunga acuan": "tuas", "Uang yang tidak terasa": "ketuk", "Buku besar bersama": "ledger", "Aturan di Indonesia": "asetbukan", "Yuan digital dan rupiah digital": "cbdc", "Saat bunga sudah nol": "qe", "Pelajaran BLBI": "blbi", "Biaya kecil, efek besar": "biayakecil", "Murah dan sabar": "biayakecil", "Skema Ponzi": "ponzi2", "Nama besar bukan jaminan": "nama", "Drawdown": "drawdown", "Waktu meredam risiko": "waktu", "Markowitz dan matematika keranjang": "korelasi", "Asset allocation": "alokasi", "Rebalancing": "rebalance", "Bursa": "bursa", "Dari VOC ke Wall Street": "bursa", "Crash": "crash", "Indeks: satu angka untuk seluruh pasar": "indeks"
+    "Jadi harus memilih": "udara", "Paradoks air dan berlian": "langka", "Pulau Run atau Manhattan?": "runmanhattan", "Oikos + nomos": "oikos", "Dari rumah ke negara": "rumahnegara", "Titik temu": "temu", "Dekret Diocletianus": "koinmenipis", "Minyak goreng langka di negeri sawit": "mengalir", "Monopoli pala VOC": "pala", "Elastis atau tidak": "elastis", "Mikro dan makro": "zoom", "Satu langkah lagi": "marjinal", "Jebakan sunk cost": "sunk", "Dua jenis biaya": "biaya", "Titik impas": "impas", "Sedikit pemain, satu pemain": "oligopoli", "Wasit persaingan": "wasit", "Pasar mobil bekas": "lemon", "Keputusan yang saling bergantung": "saling", "Dilema tahanan": "tahanan", "Kenapa kartel rapuh": "kartel", "Kenapa kertas bisa berharga?": "terima", "Suku bunga acuan": "tuas", "Uang yang tidak terasa": "ketuk", "Buku besar bersama": "ledger", "Aturan di Indonesia": "asetbukan", "Yuan digital dan rupiah digital": "cbdc", "Saat bunga sudah nol": "qe", "Pelajaran BLBI": "blbi", "Biaya kecil, efek besar": "biayakecil", "Murah dan sabar": "biayakecil", "Skema Ponzi": "ponzi2", "Nama besar bukan jaminan": "nama", "Drawdown": "drawdown", "Waktu meredam risiko": "waktu", "Markowitz dan matematika keranjang": "korelasi", "Asset allocation": "alokasi", "Rebalancing": "rebalance", "Bursa": "bursa", "Dari VOC ke Wall Street": "bursa", "Crash": "crash", "Indeks: satu angka untuk seluruh pasar": "indeks"
   };
   const RULES = [
     [/ponzi|skema piramida|investasi bodong|penipuan|terlalu bagus|money game/i, "ponzi"],
@@ -2249,7 +2271,7 @@
     duluan: "Pemegang obligasi dibayar lebih dulu", rapor: "Rapor jelek, bunganya harus lebih besar",
     ponzi: "Untung lama dibayar uang anggota baru",
     darurat: "Dana darurat: payung sebelum hujan",
-    pilihan: "Memilih satu berarti melepas yang lain", lepas: "Pilih main, upahnya kamu lepas",
+    pilihan: "Memilih satu berarti melepas yang lain", rak: "Mainannya lima, uangnya cukup untuk satu", udara: "Udara gratis, barang lain terbatas", lepas: "Pilih main, upahnya kamu lepas",
     digital: "Uang digital: angka pindah antar-rekening",
     polusi: "Murah karena biayanya ditanggung orang lain",
     timpang: "Ekonomi tumbuh, tapi tak semua ikut naik",
@@ -2456,25 +2478,49 @@
   // Geseran tegak tiap adegan supaya ruang kosong di atas dan di bawah isinya sama besar (dihitung dari bingkai akhir kedua bahasa;
   // gerakannya tetap di dalam gambar). Adegan baru boleh tanpa angka: scripts/qa/scenes.mjs memberi tahu kalau isinya timpang.
   const GY = {
-    emas: -9, tarik: 4, patok: 9, cetak: 14, percaya: -2, inflasi: 15, r72: 10, risiko: 6, rem: 2, bank: -6, rush: -15, apbn: 3, kurs: 6, modal: -5, dagang: 2,
-    produktif: 3, mesin: 13, peta: -3, riak: -5, diversif: 2, bubble: -3, jerat: 2, saham: 9, pecah: 2, ikat: -7, tempo: -2, duluan: -3, ponzi: 7,
-    pilihan: 2, lepas: 4, polusi: 3, timpang: 8, pdb: 3, panggil: 2, duasisi: 2, nol: 3, obat: 4, jamin: 9, publik: 6, blt: 5, menetap: 11, dolar: -3, tukar: -9,
-    tutup: 13, luddite: 3, ford: -11, jalan: 6, monopoli: -5, laba: 6, bias: 7, sistem: -4, generasi: 2, mall: 8, raja: 4, aman: 7, lapis: -5,
-    jungkat: 6, utangdolar: -2, hilir: 5, langka: 8, rumahnegara: 4, koinmenipis: -6, pala: 6, sunk: 2, impas: 3, oligopoli: 2, lemon: 3, kartel: 11,
-    terima: -2, tuas: 6, asetbukan: 3, cbdc: -9, qe: 11, blbi: -6, biayakecil: 3, ponzi2: 8, drawdown: 4, korelasi: 13, alokasi: 11, rebalance: -3,
-    bursa: 8, crash: 2, indeks: 5, jangkar: 6, fomo: -3, kontra: 3, neraca: 4, hedge: -4, gerbang: 4, angel: -13, tahap: -2, trust: -4, gplp: 6,
-    lelang: -4, pemilik: -9, panikmenyebar: -2, awas: 3, minimum: 6, flat: 5, default: 2, evergrande: 5, bonanza: 2, ptkp: -14, umkm500: -10, teh: 5,
-    pindahlaba: 4, empat: -3, pasal33: -3, jungkatkurs: -8, perangdagang: 2, rantai: -5, sawit: -9, cigx: -14, kapita: 13, riil: 2, informal: 2,
-    halusinasi: -8, seumur: -2, turun: 4, institusi: -8, kutukan: -5, jebakan: 3, pigou: -5, paris: 2, batubara: 28, esg: -2, gap: 5, stabil: -3,
-    neracabayar: 4, mrmarket: 10, lingkaran: 2, balik: 2, tikus: 4, merkantil: 3, fisiokrat: -2, bertahan: 9, final: -4, vanderbilt: -2, umkmmasuk: -2,
-    samuelson: 6, graham: 7, lantai: 4, dca: -3, ricardo: 14, vc: 4, amnesti: 3, gorengan: 4, rasio: -5, bungkus: 2, avalanche: 4, barengan: -4
+    emas: -9, tarik: 4, patok: 9, cetak: 7, percaya: -2, inflasi: 15, r72: 10, risiko: 6, rem: -6, bank: -6, rush: -15, apbn: 3, kurs: 6, modal: -12,
+    dagang: 2, produktif: 3, peta: -3, riak: -5, diversif: 2, bubble: -3, jerat: 2, saham: 9, pecah: 2, ikat: -7, tempo: -2, duluan: -12, pilihan: 2,
+    lepas: 4, polusi: 3, timpang: 8, pdb: -7, panggil: 2, duasisi: 2, nol: 3, obat: 4, jamin: 9, publik: 6, blt: 5, menetap: 1, dolar: -3, tukar: -9,
+    tutup: 13, luddite: -4, ford: -11, jalan: 6, monopoli: -5, laba: 6, bias: 7, sistem: -4, generasi: -1, mall: 8, raja: -2, aman: 7, lapis: -5, jungkat: -3,
+    utangdolar: -2, langka: 3, rumahnegara: -8, koinmenipis: -6, pala: 6, sunk: 2, impas: 3, oligopoli: -7, lemon: 3, kartel: 4, terima: -2, tuas: 6,
+    asetbukan: 3, cbdc: -9, qe: 5, blbi: -6, biayakecil: 3, ponzi2: 8, drawdown: 4, korelasi: 13, alokasi: 11, rebalance: -3, bursa: -9, crash: 2, indeks: 5,
+    jangkar: 6, fomo: -3, kontra: 3, neraca: 4, hedge: -10, gerbang: 4, angel: -13, tahap: -2, trust: -4, gplp: 6, lelang: -4, pemilik: -9, panikmenyebar: -2,
+    awas: 3, minimum: 6, flat: 5, default: 2, evergrande: 5, bonanza: -4, ptkp: -14, umkm500: -10, teh: 5, pindahlaba: -7, empat: -3, pasal33: -3,
+    jungkatkurs: -8, perangdagang: -11, rantai: -17, sawit: -9, cigx: -14, kapita: 6, riil: 2, informal: 2, halusinasi: -8, seumur: -11, turun: 4,
+    institusi: -8, kutukan: -12, jebakan: 3, pigou: -5, paris: 2, batubara: 28, esg: -2, gap: 5, stabil: -3, neracabayar: 4, mrmarket: 10, lingkaran: 2,
+    balik: 2, tikus: 4, fisiokrat: -12, final: -4, vanderbilt: -5, umkmmasuk: -2, samuelson: -3, graham: 2, lantai: 4, dca: -3, ricardo: 2, vc: 4, amnesti: 3,
+    gorengan: 4, rasio: -13, bungkus: 2, avalanche: 4, barengan: -4, obligasi: -12, iou: -8, darurat: 6, digital: -17, lari: -6, bahan: -8, skala: -5,
+    oikos: -18, venesia: -15, duapuluh: -10, subsidi: -16, omzet: -12, hindar: -11, manifesto: -13, kotaksuara: -6, dengxiao: -12, tafsir: -13,
+    biodiesel: -11, demografi: -6, menyusut: 7, trilema: -2, superblok: -11, statuta: -13, rajagagal: -5, ekspim: -7, privcredit: -12
   };
   // sama, tapi ke samping: hanya adegan yang isinya jelas berat sebelah
   const GX = { saham: 17, ponzi: 26, ponzi2: 14, nol: 14, checklist: 14, halusinasi: -16, kutipan: -16, lingkaran: 14, pin: -13, temu: 14, biayakecil: 16, ekspim: 16 };
+  // ukuran gambar per adegan: [berapa kali lebih besar, membesar dari sisi mana]. Diukur supaya tidak menabrak tulisan, kotak, dan tepi di dua bahasa
+  const BS = {
+    cetak: [1.7, .5], inflasi: [1.2, 1], bunga: [1.9, 1], rem: [1.9, 1], bank: [1.3, .5], rush: [1.4, .25], kurs: [1.9, 1], modal: [1.9, 1], dagang: [1.8, 1], produktif: [1.4, 1], mesin: [1.9,
+    .75], peta: [1.5, .5], riak: [1.3, 1], pajak: [1.7, .25], saham: [1.9, 1], obligasi: [1.7, 1], iou: [1.9, 1], ikat: [1.9, 1], rapor: [1.1, 1], duluan: [1.6, 1], ponzi: [1.6, 1], pilihan:
+    [1.2, 1], lepas: [1.2, 1], digital: [1.6, 1], polusi: [1.5, .75], pdb: [1.7, 1], koran: [1.4, .5], lari: [1.4, 1], duasisi: [1.9, 1], nol: [1.3, 1], tunggu: [1.4, 1], penabung: [1.9, .5],
+    publik: [1.5, .75], blt: [1.3, .5], menetap: [1.9, 1], dolar: [1.2, 1], tukar: [1.3, 1], bahan: [1.9, .75], luddite: [1.3, 1], cepat: [1.5, .75], jalan: [1.1, 1], menular: [1.9, 1], ltcm:
+    [1.9, .5], monopoli: [1.4, .5], skala: [1.9, 1], bias: [1.9, 1], generasi: [1.2, 1], mall: [1.3, 1], raja: [1.6, 1], jungkat: [1.9, 1], hilir: [1.3, 1], langka: [1.4, 1], runmanhattan: [1.4,
+    .5], oikos: [1.9, 1], rumahnegara: [1.7, 1], elastis: [1.4, 1], sunk: [1.3, 1], oligopoli: [1.9, 1], lemon: [1.1, 1], saling: [1.5, .75], kartel: [1.9, 1], tuas: [1.8, 1], ledger: [1.3, .5],
+    cbdc: [1.4, 1], qe: [1.3, 1], blbi: [1.2, 1], ponzi2: [1.3, 1], bursa: [1.8, 1], crash: [1.9, 1], venesia: [1.9, 1], pasaruang: [1.2, .25], jangkar: [1.5, 0], pede: [1.3, 0], kontra: [1.9,
+    1], checklist: [1.9, 1], kas: [1.4, 0], hedge: [1.9, 1], tahap: [1.1, .75], trust: [1.3, 0], gplp: [1.1, 1], duapuluh: [1.8, 1], lelang: [1.2, .5], pemilik: [1.2, 1], minimum: [1.5, .5],
+    numpuk: [1.5, 1], evergrande: [1.3, 0], lunas: [1.9, 1], subsidi: [1.8, 1], talangan: [1.1, .75], bonanza: [1.9, 1], omzet: [1.9, 1], emas: [1.5, .5], teh: [1.3, 1], duakas: [1.3, .5],
+    hindar: [1.9, 1], pindahlaba: [1.7, 1], balapan: [1.9, .5], empat: [1.9, .5], informasi: [1.6, 1], manifesto: [1.9, 1], kotaksuara: [1.9, 1], dengxiao: [1.9, 1], pasal33: [1.8, .5], tafsir:
+    [1.9, 1], jungkatkurs: [1.2, .5], perangdagang: [1.9, 1], rantai: [1.9, 1], pabrikdunia: [1.2, 1], sawit: [1.3, 1], biodiesel: [1.9, 1], kapita: [1.7, 1], riil: [1.2, 1], nganggur: [1.2, 1],
+    kantor: [1.5, 1], halusinasi: [1.4, 1], seumur: [1.9, 1], kutukan: [1.9, 1], demografi: [1.9, .5], pigou: [1.8, .5], paris: [1.6, 1], esg: [1.6, .5], stabil: [1.2, .5], menyusut: [1.9, .25],
+    neracabayar: [1.5, 1], trilema: [1.3, 1], kutipan: [1.9, .5], merkantil: [1.3, .75], fisiokrat: [1.7, 1], pin: [1.3, 1], surplus: [1.8, .75], keynes: [1.9, .75], bertahan: [1.9, 1],
+    superblok: [1.9, 1], final: [1.9, .5], vanderbilt: [1.3, .75], kedai: [1.9, 1], statuta: [1.9, 1], reagan: [1.5, 1], coretax: [1.2, 1], umkmmasuk: [1.1, 1], samuelson: [1.6, .75], graham:
+    [1.6, .75], rajagagal: [1.7, 1], karbon: [1.6, .75], ricardo: [1.7, 1], ekspim: [1.9, 1], nikel: [1.5, 1], vc: [1.2, 1], privcredit: [1.8, 1], gorengan: [1.4, 1], rasio: [1.9, 1], barengan:
+    [1.5, .75], dmo: [1.3, 1], "asal-u43l1": [1.4, 1], "asal-u2l1": [1.7, .75], "asal-u54l1": [1.7, .75], "asal-u54l2": [1.9, .75], "asal-u26l2": [1.7, .75], "asal-u50l1": [1.8, .75],
+    "asal-u50l2": [1.8, .75], "asal-u5l1": [1.8, 1], "asal-u52l3": [1.9, .75], "asal-u19l1": [1.9, 1], "asal-u19l2": [1.9, .75], "asal-u53l1": [1.7, .75], "asal-u53l3": [1.7, .75], "asal-u53l4":
+    [1.8, .75], "asal-u55l1": [1.8, .75], "asal-u55l3": [1.8, .75], "asal-u60l1": [1.8, .75], "asal-u60l3": [1.9, .75], "asal-u23l1": [1.9, .75], "asal-u23l3": [1.8, .75], "asal-u57l1": [1.8,
+    .75], "asal-u57l3": [1.7, .75], "asal-u56l1": [1.7, .75], "asal-u61l1": [1.7, .75], "asal-u61l3": [1.9, .75]
+  };
   const html = (key, label = "") => {
     const sc = S[key]; if (!sc) return "";
     const en = window.TL_LANG === "en" && (window.SCENE_EN || {})[key] || {}, cap = en.$c || sc.cap, big = en.$t || TL[key];
-    sym = symFor(key);
+    sym = symFor(key); org = 0; bs = window.__BS || BS[key] || [1, 1];
     const art = sc.svg().replace(/>([^<>]+)</g, (m, t) => en[t] ? `>${en[t]}<` : m);
     return `<figure class="sc-fig" data-sc="${key}">${label ? `<b>${esc(label)}</b>` : ""}<svg class="sc" viewBox="${GX[key] || 0} ${GY[key] || 0} 320 150" role="img" aria-label="${esc(cap)}"><g class="sc-stage">${art}</g></svg>
       <figcaption><div class="sc-txt">${big ? `<strong>${esc(big)}</strong>` : ""}${sc.solo ? "" : `<span>${esc(cap)}</span>`}</div><button type="button" class="sc-btn" data-sc-btn aria-label="Jeda animasi">${window.ic ? window.ic("pause") : ""}</button></figcaption></figure>`;

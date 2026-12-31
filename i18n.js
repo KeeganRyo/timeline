@@ -71,8 +71,6 @@
     "Campuran soal dari semua pelajaran di unit ini, supaya yang tadi dipelajari benar-benar nempel.": "A mix of questions from every lesson in this unit, so what you learned really sticks.",
     "Ulangi soal yang pernah salah lewat latihan acak supaya tidak lupa.": "Redo questions you got wrong with random practice so you don't forget.",
     "Semua pelajaran selesai, buka latihan": "All lessons done, open practice", "Semua pelajaran selesai": "All lessons done",
-    
-    
     "Review": "Review", "Tidak ada yang jatuh tempo. Ingatanmu aman hari ini.": "Nothing is due. Your memory is safe today.",
     "Review muncul setelah kamu menyelesaikan pelajaran pertama.": "Review appears after you finish your first lesson.",
     "Ulangan unit": "Unit review", "Pelajaran berikutnya": "Next lesson", "Lanjutkan dengan review supaya tidak lupa.": "Continue with a review so you don't forget.",
@@ -86,7 +84,6 @@
     "Yuk, mulai streak pertamamu!": "Let's start your first streak!", "Belajar sebentar, yuk?": "Quick lesson?", "Tiga menit saja, yuk!": "Just three minutes!",
     "Sudah malam, jangan lupa!": "It's getting late, don't forget!", "Kesempatan terakhir!": "Last chance!",
     "Sampai besok! Wizard in progress.": "See you tomorrow! Wizard in progress.",
-    
     "Hari cadangan menjaga streak-mu kemarin. Lanjutkan hari ini!": "A spare day saved your streak yesterday. Keep going today!",
     "Satu pelajaran hari ini sudah cukup untuk mulai lagi.": "One lesson today is enough to start again.",
     "Selesaikan satu pelajaran untuk mulai streak.": "Finish one lesson to start a streak.",
@@ -99,24 +96,19 @@
     "Gambar tersimpan. Bagikan ke Story atau WhatsApp.": "Image saved. Share it to your Story or WhatsApp.",
     "Gambar belum bisa dibuat di browser ini.": "This browser can't create the image yet.",
     // tutor dan onboarding
-    
     "Berapa menit sehari?": "How many minutes a day?", "Bisa diubah kapan saja. Sedikit tapi rutin lebih membekas daripada banyak sekali.": "You can change it anytime. A little but often sticks better than a lot at once.",
     "santai": "relaxed", "rutin": "steady", "serius": "serious",
     "Lewati": "Skip", "Kembali": "Back", "Lihat-lihat dulu": "Just look around",
     "Gambaran besar ekonomi, tanpa pusing.": "The big picture of economics, without the headache.",
-    
     "3 menit per pelajaran": "3 minutes per lesson", 
     "Satu pertanyaan sakti": "One magic question",
     "Siapa yang kena, dan apa yang terjadi sesudahnya?": "Who is affected, and what happens next?",
     "Rencanamu siap": "Your plan is ready",
     "Mulai pelajaran": "Start lesson", "Nanti saja": "Maybe later",
     // jalur belajar
-    
-    
     "Pelajaran inti selesai": "Core lessons done",
     "Semua pelajaran inti selesai. Gambaran besarnya sudah kamu pegang; unit lanjutan menunggu di setiap bab.": "All core lessons done. You've got the big picture; deeper units are waiting in every chapter.",
     "Target harian": "Daily goal", 
-    
     "Latihan acak": "Random practice",
     "Atur tujuan belajarmu supaya ide yang paling penting untukmu ditandai dan target harian disesuaikan.": "Set your learning goal so the ideas that matter most to you are highlighted and your daily target fits.",
     "Lihat rencana hari ini": "See today's plan",
@@ -133,11 +125,10 @@
     "Tanyakan ini setiap membaca berita ekonomi. Jawabannya hampir selalu lebih dari satu kelompok.": "Ask this every time you read economic news. The answer almost always involves more than one group.",
     // pemutar pelajaran
     "Pelajaran": "Lesson", "Keluar dari pelajaran": "Leave lesson", "Kemajuan pelajaran": "Lesson progress",
-    "Kenapa ini penting buat kamu": "Why this matters to you", "Setelah pelajaran ini, kamu bisa": "After this lesson, you can",
-    "Intinya": "Key points", "Konsep baru": "New concept", "Rinciannya": "The details",
-    "Kapan terjadi?": "When did it happen?", "Pilih jawaban yang tepat": "Choose the right answer", "Benar atau salah?": "True or false?",
+    "Intinya": "Key points",
+    "Benar atau salah?": "True or false?",
     "Benar": "True", "Salah": "False",
-    "Lengkapi kalimatnya": "Complete the sentence", "Cari pasangannya": "Find the pairs", "Pasangkan yang cocok": "Match the pairs",
+    "Cari pasangannya": "Find the pairs", "Pasangkan yang cocok": "Match the pairs",
     "Ketuk satu di kiri, lalu pasangannya di kanan.": "Tap one on the left, then its match on the right.",
     "Susun kalimatnya": "Build the sentence", "Kalimatmu": "Your sentence",
     "Urutkan": "Put in order", "Urutkan dari yang paling lama": "Put in order, oldest first",
@@ -151,9 +142,6 @@
     "Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.": "That's okay, mistakes are part of learning. The questions you missed are saved for practice later.",
     "Coba lagi": "Try again",
     "Review selesai!": "Review done!", "Pelajaran selesai!": "Lesson complete!", "Sempurna!": "Perfect!",
-    "Target harian tercapai.": "Daily goal reached.", "Tanpa satu kesalahan pun.": "Not a single mistake.",
-    "Soal yang salah akan muncul lagi di review berikutnya.": "Questions you missed will come back in your next review.",
-    "Soal yang benar dijadwalkan ulang makin jarang: 1, 3, 7, 16, lalu 35 hari.": "Correct answers come back less and less often: after 1, 3, 7, 16, then 35 days.",
     "Baca lebih lanjut di Timeline": "Read more in the Timeline", "akurasi": "accuracy",
     "Gambar tersimpan.": "Image saved.",
     // simpanan dan cadangan
@@ -389,9 +377,6 @@
     [/^(.+) · sekitar 3 menit$/, (m, x) => `${tr(x)} · about 3 minutes`],
     [/^(.+) · Pelajaran (\d+)$/, (m, u, n) => `${u} · Lesson ${n}`],
     [/^Pelajaran (\d+)$/, (m, n) => `Lesson ${n}`],
-    [/^Konsep (\d+) dari (\d+)$/, (m, a, b) => `Concept ${a} of ${b}`],
-    [/^Konsep (\d+) dari (\d+) · Coba sendiri$/, (m, a, b) => `Concept ${a} of ${b} · Try it yourself`],
-    [/^Konsep (\d+) dari (\d+) · Rinciannya$/, (m, a, b) => `Concept ${a} of ${b} · The details`],
     [/^(\d+) soal, sekitar 3 menit\.$/, (m, n) => `${n} questions, about 3 minutes.`],
     [/^(\d+) dari (\d+) pelajaran inti$/, (m, a, b) => `${a} of ${b} core lessons`],
     [/^(\d+) pelajaran inti lagi untuk memegang gambaran besarnya, sekitar (\d+) menit\.$/, (m, a, b) => `${a} more core lessons to get the big picture, about ${b} minutes.`],

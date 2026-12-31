@@ -6,7 +6,7 @@
 //   VOICE.btn(ekspresi, kelas, ukuran)  gambar Wizlet yang bisa diketuk untuk mengulang
 //   VOICE.auto(() => el, jeda)          bicara sendiri saat isinya berganti, kalau suara menyala
 //   VOICE.html(teks, fungsi)            teks balon, tiap kalimat dibungkus supaya bisa menyala bergantian
-//   VOICE.say(kunci), VOICE.stop(), VOICE.text(kunci), VOICE.pick("ok", n) = kunci varian ke-n
+//   VOICE.say(kunci, jeda, kalimat ke), VOICE.stop(), VOICE.text(kunci), VOICE.pick("ok", n) = kunci varian ke-n
 (() => {
   const doc = document.documentElement, en = () => window.TL_LANG === "en", L2 = (id, e) => en() ? e : id;
   // kunci: [ekspresi, Indonesia, English]. Kartu pelajaran punya kalimatnya sendiri di mudah.js.
@@ -115,7 +115,8 @@
   };
   const quiet = () => { cancelAnimationFrame(raf); shut(); delete doc.dataset.talk; node = null; root = null; };
   const stop = () => { run++; clearTimeout(timer); if (node) { node.onended = null; try { node.stop(); } catch {} } quiet(); };
-  const say = (k, delay = 0) => {
+  // dari: mulai dari kalimat ke berapa (0 = dari awal)
+  const say = (k, delay = 0, dari = 0) => {
     stop(); const c = window.SFX.audio(), me = run; if (!c || !k) return false;
     const t0 = performance.now(), p = load(k);
     p.then(async b => {
@@ -128,8 +129,9 @@
         if (me !== run || c.state !== "running") return;
         if (!an) { an = c.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = .25; const g = c.createGain(); g.gain.value = 1; an.connect(g); g.connect(c.destination); }
         node = c.createBufferSource(); node.buffer = b; node.connect(an); node.onended = () => { if (me === run) quiet(); };
-        root = k; doc.dataset.talk = k; hist.push(k); if (hist.length > 40) hist.shift(); node.start();
-        let ln = lines(); const cut = ln.length > 1 ? marks(b, ln.length) : [], at = c.currentTime;
+        root = k; let ln = lines(), kal = -1; const cut = ln.length > 1 ? marks(b, ln.length) : [], mulai = dari ? cut[dari - 1] : 0;
+        if (mulai == null) return quiet(); // batas kalimatnya tidak ketemu: tulisannya saja yang maju
+        doc.dataset.talk = k; hist.push(k); if (hist.length > 40) hist.shift(); node.start(0, mulai); const at = c.currentTime - mulai;
         const T = new Uint8Array(an.fftSize), F = new Uint8Array(an.frequencyBinCount), hz = c.sampleRate / an.fftSize; let h = 0, w = 1;
         const sum = (a, z) => { let s = 0, i = Math.round(a / hz), n = Math.round(z / hz); for (; i <= n; i++) s += F[i]; return s / (n - Math.round(a / hz) + 1); };
         const tick = () => {
@@ -139,7 +141,7 @@
           const to = Math.max(0, Math.min(1, (e - .012) * 5.2)), lo = sum(250, 900), hi = sum(1600, 3800);
           const wide = Math.max(.66, Math.min(1.12, .62 + (hi / (lo + 1)) * .62));          // bunyi terang (i, e, s) melebar, bunyi bulat (o, u) menyempit
           h += (to - h) * (to > h ? .55 : .32); w += (wide - w) * .3;
-          if (ln.length) { if (!ln[0].isConnected) ln = lines(); const t = c.currentTime - at, i = cut.filter(x => x <= t).length; ln.forEach((e, n) => e.classList.toggle("on", n === i)); }
+          if (ln.length) { if (!ln[0].isConnected) ln = lines(); const t = c.currentTime - at, i = cut.filter(x => x <= t).length; ln.forEach((e, n) => e.classList.toggle("on", n === i)); if (i !== kal) { kal = i; document.dispatchEvent(new CustomEvent("tl:kalimat", { detail: i })); } }
           mouths(h, w); raf = requestAnimationFrame(tick);
         };
         tick();

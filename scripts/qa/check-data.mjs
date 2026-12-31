@@ -17,7 +17,7 @@ const warn = (area, msg) => warns.push(`[${area}] ${msg}`);
 
 // muat semua skrip data seperti di browser, dengan urutan yang sama dengan index.html
 const html = read("index.html");
-const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|asal|dunia|explain|names|quotes|notion-data|series|rhymes|ideas|paths|sims)\.js$|^images\/(manifest|own\/index)\.js$/.test(f));
+const scripts = [...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(f => /^(data|learn\d?|asal|dunia|explain|names|quotes|notion-data|series|rhymes|ideas|paths)\.js$|^images\/(manifest|own\/index)\.js$/.test(f)).concat("sims.js"); // sims.js dimuat app.js waktu pelajaran dibuka
 const ctx = { window: {}, console };
 ctx.window.window = ctx.window; vm.createContext(ctx);
 for (const f of scripts) {
@@ -98,9 +98,10 @@ for (const f of T.families || []) {
 
 // ---- kurikulum belajar
 const L = W.LEARN;
-// nama ikon yang tersedia (icons.js), untuk memeriksa ikon di kartu pelajaran
+// gambar berwarna (gambar.js) dan ikon garis (icons.js), untuk memeriksa nama ikon di kartu pelajaran
+{ const c = { window: {} }; c.window.window = c.window; vm.createContext(c); vm.runInContext(read("gambar.js"), c); W.GAMBAR = c.window.GAMBAR; }
 const ICONSET = new Set([...read("icons.js").matchAll(/"([a-z0-9-]+)":\s*"/g)].map(m => m[1]));
-const icOk = (ic, at) => { if (!ICONSET.has(ic)) err("learn", `${at}: ikon "${ic}" tidak ada di icons.js`); };
+const icOk = (ic, at) => { if (!ICONSET.has(ic) && !W.GAMBAR.ada(ic)) err("learn", `${at}: ikon "${ic}" tidak ada di icons.js atau gambar.js`); };
 if (L) {
   const ids = new Set();
   for (const u of L.units) for (const l of u.lessons) {
@@ -176,6 +177,26 @@ if (L) {
     for (const k of have) if (!want.includes(k)) err("mudah", `${id}:${k}: kalimat sehari-hari tanpa kartu`);
   }
   for (const id of Object.keys(MU)) if (!lessons.has(id)) err("mudah", `${id}: pelajaran tidak ada`);
+  // ringkas.js: halaman kedua setiap kartu (dua bahasa, sama persis dengan yang dibacakan Wizlet) dan gambar untuk kartu, soal, dan pilihannya
+  vm.runInContext(read("ringkas.js"), ctx);
+  { const RK = W.RINGKAS || {}, rinci = JSON.parse(read("scripts/suara/rinci.json")); let polos = 0;
+    const pic = (t, at, max = 3) => { const a = String(t || "").split(" ").filter(Boolean); if (a.length > max) err("ringkas", `${at}: lebih dari ${max} gambar`); if (new Set(a).size !== a.length && max < 4) err("ringkas", `${at}: gambar yang sama dua kali`); for (const n of a) if (!W.GAMBAR.ada(n)) err("ringkas", `${at}: gambar "${n}" tidak ada di gambar.js`); return a.length; };
+    for (const [id, l] of lessons) {
+      const have = new Set(Object.keys(RK[id] || {}));
+      l.steps.forEach((s, i) => { if (s.dunia) return;
+        const k = String(s.k ?? i), at = `${id}:${k}`, x = String((RK[id] || {})[k] || "").split("¦"); have.delete(k);
+        if (s.t === "card") {
+          const [a, b, dua, satu, ist, term] = x, v = rinci[`${id}-${k}`];
+          if (!a || !b) return err("ringkas", `${at}: kartu tanpa halaman kedua`);
+          if (!v || v[0] !== a || v[1] !== b) err("ringkas", `${at}: teksnya beda dengan yang dibacakan (rinci.json)`);
+          if (!pic(dua, at)) err("ringkas", `${at}: halaman kedua tanpa gambar`); pic(satu, at);
+          if (!ist !== !term && !(/^(PPN|APBN)$/.test(ist) && !term)) err("ringkas", `${at}: istilah harus dua bahasa`); if (Math.max((ist || "").length, (term || "").length) > 28) err("ringkas", `${at}: istilah lebih dari 28 huruf`);
+        } else { const n = (s.opts || s.options || []).length, ada = pic(x[2], at), op = pic(x[3], at, 9); if (x[0] || x[1]) err("ringkas", `${at}: soal tidak punya teks tambahan`);
+          if (op && op !== n) err("ringkas", `${at}: ${op} gambar untuk ${n} pilihan`); if (!ada && !op && ["pick", "tf", "blank", "build"].includes(s.t)) polos++; } });
+      for (const k of have) err("ringkas", `${id}:${k}: tidak ada langkahnya`);
+    }
+    if (polos) err("ringkas", `${polos} soal tanpa gambar sama sekali`);
+    for (const id of Object.keys(RK)) if (!lessons.has(id)) err("ringkas", `${id}: pelajaran tidak ada`); }
   // Di negara lain (dunia.js): setiap pelajaran inti ditutup satu kartu, Indonesia di baris pertama, tiga negara, dua bahasa, ada sumbernya, nomor langkah lama tidak bergeser
   { const DU = W.DUNIA || {}, core = L.units.filter(u => u.core).flatMap(u => u.lessons).map(l => l.id);
     for (const id of core) if (!DU[id]) err("dunia", `${id}: pelajaran inti belum punya kartu negara lain`);

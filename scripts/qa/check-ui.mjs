@@ -324,6 +324,9 @@ if (process.env.QA_ONLY !== "lessons") for (const h of ["", "#jelajah", "#linima
   await ctx.close();
 }
 
+// tombol utama: di kartu, kalimatnya tampil satu per satu dulu, baru pindah halaman atau langkah
+const maju = async p => { const di = () => p.evaluate(() => { const S = window.__learn.S; return S ? [S.i, S.sub || 0, S.phase, !!document.querySelector(".le-end")].join() : ""; }), a = await di(); for (let n = 0; n < 6; n++) { await p.click(".le-go"); await p.waitForTimeout(60); if (await di() !== a) break; } await p.waitForTimeout(60); };
+
 // ---- suara Wizlet (wizlet.js), dengan rekaman sungguhan: kartu cerita dan cara main dibaca sampai habis (kalimatnya menyala bergantian),
 // pertanyaan di level yang sudah direkam dibaca lengkap (level lain cuma instruksinya), mulutnya bergerak mengikuti suara, wajahnya sesuai situasi,
 // ketukan mengulang, suara dimatikan = diam sampai Wizlet diketuk, dan keluar dari pelajaran = berhenti
@@ -345,7 +348,7 @@ async function voice(lang, berat) {
     // selama bicara: mulutnya membuka lebar, lalu menutup sampai kurang dari 60% bukaan itu; sesudahnya: diam dan wajahnya kembali
     const mouth = async (what, sel) => {
       const r = await p.evaluate(async q => { const v = [], t = performance.now(), lit = [], want = [...document.querySelectorAll(`${q} .wzsay`)].map((_, i) => i).join(), key = window.VOICE.talking; let two = false;
-        while (window.VOICE.talking && performance.now() - t < 20000) { const m = document.querySelector(`${q} .wzr.talk .w-mo`), x = m && m.style.transform.match(/scale\([\d.]+,\s*([\d.]+)\)/); if (x) v.push(+x[1]); const on = [...document.querySelectorAll(`${q} .wzsay`)].map((s, i) => getComputedStyle(s).boxShadow !== "none" && s.classList.contains("on") ? i : -1).filter(i => i >= 0); if (on.length > 1) two = true; if (on.length && on[0] !== lit[lit.length - 1]) lit.push(on[0]); await new Promise(r => setTimeout(r, 40)); }
+        while (window.VOICE.talking && performance.now() - t < 20000) { const m = document.querySelector(`${q} .wzr.talk .w-mo`), x = m && m.style.transform.match(/scale\([\d.]+,\s*([\d.]+)\)/); if (x) v.push(+x[1]); const on = [...document.querySelectorAll(`${q} .wzsay`)].map((s, i) => s.classList.contains("on") && (s.closest(".le-kal") ? s.checkVisibility({ visibilityProperty: true }) && [...s.parentElement.children].filter(x => x.checkVisibility({ visibilityProperty: true })).length === 1 : getComputedStyle(s).boxShadow !== "none") ? i : -1).filter(i => i >= 0); if (on.length > 1) two = true; if (on.length && on[0] !== lit[lit.length - 1]) lit.push(on[0]); await new Promise(r => setTimeout(r, 40)); }
         return { n: v.length, lo: Math.min(...v), hi: Math.max(...v), lit: lit.join(), two, want, key, text: [...document.querySelectorAll(`${q} .wzsay`)].map(s => s.textContent.replace(/\u00a0/g, "___")).join(" "), left: !!document.querySelector(".wzr.talk, .wzsay.on"), on: window.VOICE.talking }; }, sel);
       if (r.n < 5) fail(`${what}: mulut Wizlet tidak bergerak`); else if (r.hi < .7 || r.lo > r.hi * .6) fail(`${what}: mulut Wizlet hampir tidak bergerak (${r.lo} sampai ${r.hi})`);
       if (r.lit !== r.want || r.two) fail(`${what}: kalimatnya harus menyala satu per satu sampai habis (${r.want}), yang menyala ${r.lit || "tidak ada"}`); if (r.want && r.text !== spoken[r.key]) fail(`${what}: di layar "${r.text}", yang dibaca "${spoken[r.key]}"`); if (r.left || r.on) fail(`${what}: mulut atau kalimatnya tidak berhenti setelah selesai bicara`);
@@ -355,10 +358,11 @@ async function voice(lang, berat) {
   };
   const quiet = async (a, what) => { const h = await a.heard(1100); if (h.length) fail(`${what}: seharusnya diam, terdengar "${h[0]}"`); };
   const semua = [
-    async () => { // semua halaman Rinciannya: Wizlet membacakan intinya, bukan diam atau mengulang kalimat halaman sebelumnya
+    async () => { // semua kartu: kalimat di halaman pertama dan kedua persis yang dibacakan, dan halaman Rinciannya juga punya bacaan
       const a = await open({ sound: false }), { p } = a; await a.go("belajar"); await p.evaluate(() => window.__learn.easy()); await p.waitForFunction(() => window.MUDAH);
-      const r = await p.evaluate(() => { const L = window.__learn, o = []; for (const n of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", n.id); const S = L.S; S.queue.forEach((s, i) => { if (s.t !== "card") return; S.phase = "ask"; S.i = i; S.sub = 0; L.draw(); if (!S.pages.includes("more")) return; S.sub = 1; L.draw(); o.push(document.querySelector("#lesson .le-in").dataset.say); }); } return o; });
-      if (r.length < 400) fail(`halaman rincian: cuma ${r.length} yang terbuka`); const diam = r.filter(k => !spoken[k]); if (diam.length) fail(`halaman rincian tanpa bacaan Wizlet: ${diam.length} (${diam.slice(0, 5).join()})`);
+      const r = await p.evaluate(() => { const L = window.__learn, o = []; for (const n of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", n.id); const S = L.S; S.queue.forEach((s, i) => { if (s.t !== "card") return; S.phase = "ask"; S.i = i; S.dalam = true; S.sub = 0; L.draw(); for (let sub = 0; sub < S.pages.length; sub++) { S.sub = sub; L.draw(); const e = document.querySelector("#lesson .le-in"); o.push([S.pages[sub], e.dataset.say, [...e.querySelectorAll(".le-kal .wzsay")].map(x => x.textContent).join(" ")]); } S.dalam = false; }); } return o; });
+      for (const [h, min] of [["main", 480], ["kata", 480], ["more", 400]]) { const x = r.filter(y => y[0] === h); if (x.length < min) fail(`kartu: halaman ${h} cuma ${x.length}`); const diam = x.filter(y => !spoken[y[1]]); if (diam.length) fail(`halaman ${h} tanpa bacaan Wizlet: ${diam.length} (${diam.slice(0, 5).map(y => y[1]).join()})`);
+        const lain = h === "more" ? [] : x.filter(y => y[2] !== spoken[y[1]]); if (lain.length) fail(`halaman ${h}: yang tampil beda dengan yang dibacakan: ${lain.length} (${lain.slice(0, 3).map(y => `${y[1]} "${y[2]}"`).join("; ")})`); }
       // setiap pertanyaan yang dibacakan punya rekaman, dan yang menyala di layar persis yang direkam
       const t = await p.evaluate(() => { const L = window.__learn, o = []; for (const n of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", n.id); const S = L.S; S.queue.forEach((s, i) => { if (s.t === "card") return; S.phase = "ask"; S.i = i; L.draw(); const e = document.querySelector("#lesson .le-in"), w = [...e.querySelectorAll(".wzsay")]; if (/^u/.test(e.dataset.say) || w.length) o.push([e.dataset.say, w.map(x => x.textContent.replace(/\u00a0/g, "___")).join(" ")]); }); } return o; });
       const beda = t.filter(([k, x]) => spoken[k] !== x); if (beda.length) fail(`pertanyaan yang dibacakan berbeda dengan rekamannya: ${beda.length} (${beda.slice(0, 3).map(x => x.join(" = ")).join("; ")})`); if (SOAL.length && t.length < 150) fail(`cuma ${t.length} pertanyaan yang dibacakan`); await a.close();
@@ -366,12 +370,17 @@ async function voice(lang, berat) {
     async () => { // pelajaran: pembuka, kartu, rincian, soal, tanggapan benar dan salah, ulangi, berhenti
       const a = await open(), { p } = a; await a.go("belajar");
       await p.evaluate(() => window.__learn.start("lesson", "u0l1")); await p.click(".le-top"); await a.says("pembuka pelajaran", /^start\d$/); await p.click(".le-in [data-wz]"); await a.says("ketukan di pembuka", /^start\d$/);
-      await p.click(".le-go"); await a.says("kartu pelajaran", /^u0l1-0$/); await a.mouth("kartu pelajaran", ".le-in");
+      // Lanjut di tengah bacaan: kalimat berikutnya langsung tampil dan dibaca dari situ, bukan dari awal
+      const kal = () => p.evaluate(() => [...document.querySelectorAll(".le-kal .wzsay")].findIndex(x => x.classList.contains("cur")));
+      await p.click(".le-go"); await a.says("kartu pelajaran", /^u0l1-0$/); if (await kal() !== 0) fail("kartu tidak mulai dari kalimat pertama");
+      await p.click(".le-go"); if (await kal() !== 1) fail("Lanjut tidak menampilkan kalimat berikutnya"); await a.says("kalimat kedua", /^u0l1-0$/); await p.waitForTimeout(400); if (await kal() !== 1) fail("bacaan kembali ke kalimat pertama setelah Lanjut");
+      await p.click(".le-in [data-wz]"); await a.says("kartu diulang dari awal", /^u0l1-0$/); if (await kal() !== 0) fail("ketukan pada Wizlet tidak kembali ke kalimat pertama"); await a.mouth("kartu pelajaran", ".le-in");
       if (!/^(hi|hmm|wow|yay|wink|oops)$/.test(await a.face(".le-in .wzr"))) fail("kartu pelajaran: ekspresi Wizlet tidak dikenal");
       await p.click(".le-in [data-wz]"); await a.says("ketukan pada Wizlet", /^u0l1-0$/);
-      await p.click(".le-go"); await a.says("halaman rincian", /^u0l1-0r$/); await a.mouth("halaman rincian", ".le-in"); await p.click(".le-in [data-wz]"); await a.says("ketukan di halaman rincian", /^u0l1-0r$/);
+      await p.click(".le-go"); await a.says("halaman kata baru", /^u0l1-0r$/); await a.mouth("halaman kata baru", ".le-in"); await p.click(".le-in [data-wz]"); await a.says("ketukan di halaman kata baru", /^u0l1-0r$/);
+      await p.click("[data-le=dalam]"); if (!await p.$("#lesson .le-card")) fail("Baca rinciannya tidak membuka rinciannya"); await a.heard(600); await p.click(".le-in [data-wz]"); await a.says("ketukan di halaman rincian", /^u0l1-0r$/);
       for (const good of [true, false]) {
-        for (let i = 0; i < 6 && !await p.$("[data-opt]"); i++) { await p.click(".le-go"); await p.waitForTimeout(150); }
+        for (let i = 0; i < 16 && !await p.$("[data-opt]"); i++) { await p.click(".le-go"); await p.waitForTimeout(150); }
         // kartu yang dilewati cepat boleh sempat bicara; yang harus terdengar terakhir adalah ajakan menjawab
         const mau = SOAL.includes("beginner") ? new RegExp(`^${await p.evaluate(() => window.__learn.S.queue[window.__learn.S.i].key.replace(":", "-"))}$`) : /^(pick|tf|blank|when)\d$/;
         const q = []; for (let i = 0; i < 4 && !mau.test(q[q.length - 1] || ""); i++) q.push(...await a.heard(3000)); if (!mau.test(q[q.length - 1] || "")) fail(`soal: mengucapkan "${q.join()}"`); else if (SOAL.length) await a.mouth("soal", ".le-in");
@@ -400,7 +409,8 @@ async function voice(lang, berat) {
       await p.click("#sh-guess [data-sheetx]"); await p.waitForTimeout(150); if (await p.evaluate(() => window.VOICE.talking)) fail("Wizlet tetap bicara setelah Quick Guess ditutup"); await a.heard(300);
       await a.go("kuis"); await quiet(a, "Quiz baru dibuka"); await p.click("#qcard [data-wz]"); await a.says("soal Quiz", /^pick\d$/); await p.click(".qopt"); await a.says("hasil Quiz", /^(ok|bad)\d$/); await p.click("#qnext"); await a.says("soal Quiz berikutnya", /^pick\d$/);
       await a.go("barang"); await quiet(a, "Price Stories baru dibuka"); await p.click("[data-brg=kopi]"); await a.says("tebakan cerita harga", /^b-kopi-tebak$/); await a.mouth("tebakan cerita harga", ".le-in"); await p.click('[data-opt="0"]'); await p.click(".le-go"); await a.says("hasil tebakan cerita harga", /^(ok\d|tebak1)$/);
-      await p.click(".le-go"); await a.says("pembagian harga", /^b-kopi-bagi$/); await p.click(".le-go"); await a.says("siapa yang kena", /^b-kopi-kena$/); await p.click(".le-go"); await a.says("soal cerita harga", /^tf\d$/);
+      const lanjut = async () => { const n = await p.evaluate(() => document.querySelectorAll(".le-kal .wzsay").length); for (let i = 1; i < n; i++) { await p.click(".le-go"); await a.heard(); } await p.click(".le-go"); };
+      await p.click(".le-go"); await a.says("pembagian harga", /^b-kopi-bagi$/); await lanjut(); await a.says("siapa yang kena", /^b-kopi-kena$/); await lanjut(); await a.says("soal cerita harga", /^tf\d$/);
       await a.go("harian"); await quiet(a, "Today's Read baru dibuka"); await p.click(".dl-meta [data-wz]"); await a.says("Today's Read", /^daily1$/); await a.close();
     },
     async () => { // sambutan: bahasa yang sama langsung disapa, lalu satu kalimat per langkah
@@ -662,7 +672,7 @@ for (const m of MODES) {
   for (const id of await p.$$eval("[data-brg]", e => e.map(x => x.dataset.brg))) {
     const at = `cerita harga ${id}`, before = await p.evaluate(() => JSON.stringify([__learn.L.done, __learn.L.at, __learn.L.last, __learn.L.miss, __learn.L.srs]));
     await p.click(`[data-brg="${id}"]`); await p.waitForTimeout(250); await check(`${at}: tebak`);
-    const pickIt = ok => p.evaluate(ok => { const S = __learn.S, s = S.queue[S.i]; document.querySelector(`[data-opt="${s.opts.findIndex(o => o.ok === ok)}"]`).click(); }, ok), go = async () => { await p.click(".le-go"); await p.waitForTimeout(120); };
+    const pickIt = ok => p.evaluate(ok => { const S = __learn.S, s = S.queue[S.i]; document.querySelector(`[data-opt="${s.opts.findIndex(o => o.ok === ok)}"]`).click(); }, ok), go = () => maju(p);
     await pickIt(false); await go(); if (await p.$(".le-opt.wrong,.le-foot.bad")) add("tebakan pembuka dihukum", at); await check(`${at}: hasil tebakan`);
     await go(); await p.waitForTimeout(1300); await check(`${at}: 100 koin`); if (await p.$$eval(".le-koin i", e => e.length) !== 100) add("koinnya bukan 100", at);
     if (!await p.evaluate(() => { const n = [...document.querySelectorAll(".le-koin i")]; return n.length && n.every(i => Math.abs(i.offsetWidth - i.offsetHeight) < 1.5 && getComputedStyle(i).backgroundColor !== "rgba(0, 0, 0, 0)"); })) add("ada koin yang gepeng atau tidak berwarna", at);
@@ -713,12 +723,14 @@ for (const m of MODES) {
   if (m.w < 500) { await p.evaluate(() => window.__learn.easy());
     for (const x of await p.evaluate(async () => { const L = window.__learn, out = []; let n = 0;
       for (const node of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", node.id); const S = L.S;
-        for (let i = 0; i < S.queue.length; i++) for (let sub = 0; sub < 3; sub++) { S.phase = "ask"; S.i = i; S.sub = sub; L.draw(); if (n++ % 8 === 0) await new Promise(ok => setTimeout(ok)); else await null;
-          const R = document.querySelector("#lesson .le-stage").getBoundingClientRect();
+        for (let i = 0; i < S.queue.length; i++) for (let sub = 0; sub < 5; sub++) { S.phase = "ask"; S.i = i; S.sub = sub; S.dalam = true; L.draw(); if (n++ % 8 === 0) await new Promise(ok => setTimeout(ok)); else await null;
+          const R = document.querySelector("#lesson .le-stage").getBoundingClientRect(), hal = S.queue[i].t === "card" ? S.pages[sub] : "";
+          if (hal === "main" || hal === "kata") { const g = document.querySelector("#lesson .le-satu>.le-gbr"), q = g && g.getBoundingClientRect(); if (!q || q.height < 100 || !(S.queue[i].dunia ? g.querySelector(".sim-b") : g.querySelector("svg"))) out.push([`${node.id}#${i} halaman ${sub + 1}`, "", "kartu tanpa gambar"]);
+            const x = [...document.querySelectorAll("#lesson .le-kal .wzsay")]; if (!x.length) out.push([`${node.id}#${i} halaman ${sub + 1}`, "", "Wizlet tanpa kalimat"]); x.forEach((e, j) => { document.dispatchEvent(new CustomEvent("tl:kalimat", { detail: j })); const v = x.filter(y => y.checkVisibility({ visibilityProperty: true })); if (v.length !== 1 || v[0] !== e) out.push([`${node.id}#${i} halaman ${sub + 1}`, e.textContent.slice(0, 50), "kalimatnya tidak tampil satu per satu"]); }); }
           for (const e of document.querySelectorAll("#lesson .le-in :is(p,span,b,small,h2,li,div,dd,dt,button)")) { const q = e.getBoundingClientRect(); if (!q.width || !e.textContent.trim() || e.closest("svg,.wzb,.wz,.gone")) continue;
             const c = getComputedStyle(e); if (q.right > R.right - 19 || q.left < R.left + 19 || (c.display !== "inline" && c.overflow !== "hidden" && e.scrollWidth > e.clientWidth + 1)) { out.push([`${node.id}#${i}${sub ? ` halaman ${sub + 1}` : ""}`, e.textContent.trim().slice(0, 50)]); break; } }
           if (S.queue[i].t !== "card" || sub >= S.pages.length - 1) break; } }
-      return out; })) add(`teks keluar dari kotaknya: "${x[1]}"`, `pelajaran ${x[0]}`);
+      return out; })) add(x[2] || `teks keluar dari kotaknya: "${x[1]}"`, `pelajaran ${x[0]}`);
     await fresh("belajar"); }
   // QA_LESSONS=all memainkan SEMUA pelajaran (lama), QA_LESSONS=u20l1,u12l1 hanya pelajaran itu; bawaan hanya beberapa contoh plus pelajaran yang punya kartu vs dan soal pasangkan.
   const nodes = await p.evaluate(all => { const n = window.__learn.nodes; if (all === "all") return n.map(x => [x.kind, x.id]); if (all) return n.filter(x => all.split(",").includes(x.id)).map(x => [x.kind, x.id]); const pick = [...n.slice(0, 3), n[n.length - 2]]; for (const want of ["u43l1", "u40l1", "u50l2", "u53l4", "u55l1"]) { const x = n.find(y => y.id === want); if (x) pick.push(x); } return [...new Set(pick.filter(Boolean))].map(x => [x.kind, x.id]); }, process.env.QA_LESSONS || (m.lang ? "u40l1,u41l3,u42l2,u44l1,u46l3,u25l2,u29l5,u33l4" : ""));
@@ -726,12 +738,12 @@ for (const m of MODES) {
     await p.evaluate(([k, i]) => window.__learn.start(k, i), [kind, id]); await p.waitForTimeout(100);
     if (kind === "lesson") { await p.evaluate(() => window.__learn.easy()); await check(`pelajaran ${id}: pembuka`); }
     let wrong = true;
-    for (let g = 0; g < 40; g++) {
+    for (let g = 0; g < 80; g++) {
       if (await p.$(".le-end")) { await check(`pelajaran ${id}: selesai`); break; }
       const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; if (document.querySelector("#lesson").innerText.includes("¦")) throw new Error("tanda ¦ tampil di layar"); return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, nw: s.t === "build" ? s.need : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
       if (s.t === "card") await p.waitForTimeout(900); // tunggu animasi masuk blok selesai
       if (kind === "lesson" && m.lang === "en") { const l = await p.evaluate(() => (document.querySelector("#lesson").innerText.match(/[^\n]*\b(yang|dengan|untuk|sudah|belum|kamu|uang|orang|adalah|tidak)\b[^\n]*/i) || [""])[0]); if (l) add(`teks Indonesia di versi Inggris: "${l.slice(0, 90)}"`, `pelajaran ${id}`); }
-      if (kind === "lesson" && s.t === "card" && s.ph === "ask" && await p.evaluate(() => !window.__learn.S.sub && !document.querySelector("#lesson .le-ez .le-bub")?.textContent.trim())) add("kartu tanpa kalimat sehari-hari", id);
+      if (kind === "lesson" && s.t === "card" && s.ph === "ask" && await p.evaluate(() => { const S = window.__learn.S; return ["main", "kata"].includes(S.pages[S.sub || 0]) && !document.querySelector("#lesson .le-ez .le-bub")?.textContent.trim(); })) add("kartu tanpa kalimat sehari-hari", id);
       await check(`pelajaran ${id}: ${s.t} (${s.ph})`);
       if (s.t === "card" && await p.$("#lesson .sim")) { // sim: penggeser di kedua ujung tetap rapi, hasilnya berubah, dan tantangannya bisa dicapai
         const r = await p.evaluate(() => { const root = document.querySelector("#lesson .sim"), rs = [...root.querySelectorAll("input[type=range]")], key = root.dataset.sim, d = window.SIM.defs[key];
@@ -742,7 +754,8 @@ for (const m of MODES) {
         if (!r.moved) add(`sim ${r.key}: angka tidak berubah saat digeser`, id); if (!r.ok) add(`sim ${r.key}: tantangan tidak ditandai selesai`, id);
         await check(`pelajaran ${id}: sim tercapai`); await p.evaluate(() => document.querySelectorAll(".sim input").forEach(x => { x.value = x.max; x.dispatchEvent(new Event("input", { bubbles: true })); })); await check(`pelajaran ${id}: sim maksimum`);
       }
-      if (s.ph !== "ask" || s.t === "card") { await p.click(".le-go"); continue; }
+      if (s.t === "card" && await p.$("[data-le=dalam]") && !wrong) { await p.click("[data-le=dalam]"); await p.waitForTimeout(500); await check(`pelajaran ${id}: rinciannya`); }
+      if (s.ph !== "ask" || s.t === "card") { await maju(p); continue; }
       if (s.t === "match") { for (let q = 0; q < s.pairs; q++) { await p.click(`[data-m="L:${q}"]`); await p.click(`[data-m="R:${q}"]`); if (q === 1) await check(`pelajaran ${id}: match sebagian`); } await p.waitForTimeout(300); await check(`pelajaran ${id}: match dipasangkan`); await p.click(".le-go"); continue; }
       if (s.t === "build") { for (let i = 0; i < s.nw; i++) { await p.click(`[data-bw="P:${i}"]`); if (i === 1) await check(`pelajaran ${id}: susun sebagian`); } await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: susun dijawab`); await p.click(".le-go"); continue; }
       if (s.t === "order") { for (const i of s.its.sort((a, b) => a[1] - b[1]).map(x => x[0])) await p.click(`[data-ord="P:${i}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: order dijawab`); await p.click(".le-go"); continue; }
