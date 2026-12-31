@@ -212,7 +212,7 @@ if (L) {
     } }
   // Versi Inggris dibaca orang yang belum tentu kenal Indonesia: contoh sehari-hari memakai dolar. Rupiah hanya untuk kejadian atau aturan nyata di Indonesia,
   // di pelajaran-pelajaran ini, dan pelajarannya harus menyebut Indonesia atau rupiah.
-  const RP_EN = new Set("u2l3 u3l2 u4l1 u4l2 u4l3 u6l2 u7l1 u9l3 u23l2 u23l3 u31l3 u45l2 u46l1 u47l3 u50l1 u54l1 u56l3".split(" "));
+  const RP_EN = new Set("u2l3 u3l2 u4l1 u4l2 u6l2 u7l1 u9l3 u23l2 u23l3 u31l3 u45l2 u46l1 u47l3 u50l1 u54l1 u56l3".split(" "));
   { const E = loadLang(["ideas.en.js", "learn.en.js"]);
     for (const l of E.LEARN.units.flatMap(u => u.lessons)) {
       const t = JSON.stringify([l, (E.LEARN.meta || {})[l.id], Object.values(MU[l.id] || {}).map(x => String(x).split("¦")[1])]);

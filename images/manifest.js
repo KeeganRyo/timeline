@@ -3156,7 +3156,7 @@ window.IMAGES = {
  },
  "Benjamin Graham": {
   "src": "images/benjamin-graham.jpg",
-  "artist": "AnonymousUnknown author",
+  "artist": "Unknown author",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Graham_(1894-1976)_portrait_on_23_March_1950.jpg",
   "w": 480,
@@ -3543,7 +3543,7 @@ window.IMAGES = {
  },
  "Buffett belajar dari Graham di Columbia": {
   "src": "images/benjamin-graham.jpg",
-  "artist": "AnonymousUnknown author",
+  "artist": "Unknown author",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Graham_(1894-1976)_portrait_on_23_March_1950.jpg",
   "w": 480,
@@ -3624,7 +3624,7 @@ window.IMAGES = {
  },
  "The Intelligent Investor terbit": {
   "src": "images/benjamin-graham.jpg",
-  "artist": "AnonymousUnknown author",
+  "artist": "Unknown author",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Graham_(1894-1976)_portrait_on_23_March_1950.jpg",
   "w": 480,

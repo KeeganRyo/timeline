@@ -1722,7 +1722,7 @@
       // rencana belajar: cukup menit per hari. Profil lama (tujuan, topik, level) tetap terbaca, yang dipakai hanya menitnya
       prof: isObj(L1.prof) ? { mins: [5, 10, 20].includes(+L1.prof.mins) ? +L1.prof.mins : 10 } : null,
       at: typeof L1.at === "string" ? L1.at : "", // titik terakhir yang diselesaikan di jalur: yang berikutnya dicari setelah titik ini
-      road: L1.road ? 1 : 0, // 1 = progres dari jalur lama sudah disesuaikan
+      road: Math.max(0, +L1.road || 0), // progres lama sudah disesuaikan sampai jalur versi berapa
       kata: isObj(L1.kata) ? L1.kata : {}, // istilah -> sudah berapa kali artinya ditunjukkan
       revDay: typeof L1.revDay === "string" ? L1.revDay : ""
     };
@@ -1771,8 +1771,16 @@
     }) }));
     const STS = JP.flatMap(p => p.st), SEQ = STS.flatMap(x => x.ns);
     // yang sudah belajar sebelum jalurnya disatukan: bagian yang semua pelajarannya sudah selesai dihitung tamat
-    if (!L.road) { for (const x of STS) { const r = x.ns[x.ns.length - 1]; if (!L.done[r.id] && x.ls.every(n => L.done[n.id])) L.done[r.id] = { at: dayKey(), best: 0 }; } L.road = 1; }
+    if (!L.road) { for (const x of STS) { const r = x.ns[x.ns.length - 1]; if (!L.done[r.id] && x.ls.every(n => L.done[n.id])) L.done[r.id] = { at: dayKey(), best: 0 }; } }
     const pathWith = id => JP.find(p => p.st.some(x => x.ns.some(n => n.id === id))) || JP[0];
+    // jalur versi 2: urutannya berubah dan beberapa pelajaran digabung. Yang sudah setengah jalan kembali ke pelajaran pertama yang belum dibuka di tingkatnya,
+    // supaya tidak ada yang terlewat, dan catatan soal dari pelajaran yang nomor soalnya berubah dilepas
+    if (L.road < 2) {
+      if (SEQ.some(n => n.id === L.at)) { const p = pathWith(L.at), i = SEQ.findIndex(n => pathWith(n.id) === p && !L.done[n.id]); if (i >= 0) L.at = i ? SEQ[i - 1].id : ""; }
+      const ganti = k => /^u(15l2|26l1|3l1|7l1|17l3|8l1|8l3|18l3|55l2|54l3|4l3|10l2|2l2|59l2|22l2):/.test(k);
+      L.miss = L.miss.filter(k => !ganti(k)); for (const k of Object.keys(L.srs)) if (ganti(k)) delete L.srs[k];
+      L.road = 2;
+    }
     const stageWith = id => STS.find(x => x.ns.some(n => n.id === id));
     const nextNode = () => { const i = SEQ.findIndex(n => n.id === L.at); return SEQ.find((n, k) => k > i && !L.done[n.id]) || SEQ.find(n => !L.done[n.id]) || null; };
     const activePath = () => { const n = nextNode(); return n ? pathWith(n.id) : JP[JP.length - 1]; };
@@ -2101,7 +2109,7 @@
       if (k.startsWith("when:")) return null; // soal tebak tahun sudah tidak dipakai di pelajaran (masih ada di Games)
       const [lid, i] = k.split(":"); const l = nodes.find(n => n.id === lid)?.l;
       const s = l && l.steps.find((x, n) => String(x.k ?? n) === i);
-      return s ? { ...s, key: k, _src: s } : null;
+      return s && s.t !== "card" ? { ...s, key: k, _src: s } : null;
     };
     const dueKeys = () => Object.keys(L.srs).filter(k => isObj(L.srs[k]) && String(L.srs[k].due || "") <= dayKey() && findStep(k));
     // titik lemah: bagian dengan persentase salah tertinggi (minimal 4 jawaban)
@@ -2371,6 +2379,9 @@
       if (to !== S.pct) { const b = ov.querySelector(".le-bar"); void b.offsetWidth; b.firstElementChild.style.width = `${to}%`; b.lastElementChild.style.left = pos(to); S.pct = to; }
       // istilah yang tidak boleh terpotong baris bisa lebih lebar dari ruang di samping Wizlet: hurufnya mengecil secukupnya
       const q = ov.querySelector(".le-say .le-bub"); if (q && q.scrollWidth > q.clientWidth + 1) q.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(q).fontSize) * q.clientWidth / q.scrollWidth * 10) / 10}px`;
+      // soal yang tidak muat di layar dirapatkan bertahap, supaya semua pilihannya terlihat tanpa menggulir
+      const tanya = S.phase === "ask" && ov.querySelector(".le-tanya"), layar = ov.querySelector(".le-stage");
+      if (tanya) for (const k of ["rapat", "rapat2"]) if (layar.scrollHeight > layar.clientHeight + 1) tanya.classList.add(k);
       if (window.SCENE) window.SCENE.mount(ov);
       if (window.SIM) window.SIM.mount(ov);
     };
@@ -2583,6 +2594,7 @@
       saveL();
       drawStep();
       ov.querySelector(".le-go")?.focus();
+      ov.querySelector(".le-opt.right")?.scrollIntoView({ block: "nearest" }); // jawaban yang benar tidak tertutup tanggapan
     };
     const next = () => {
       const s = S.queue[S.i];

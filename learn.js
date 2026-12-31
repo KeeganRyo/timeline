@@ -91,7 +91,7 @@ window.LEARN = {
     },
     {
       id: "u2", title: "Banks & Interest", icon: "landmark",
-      desc: "Ke mana uang tabunganmu pergi, dan kenapa bank bisa panik.",
+      desc: "Ke mana uang tabunganmu pergi, dan siapa yang menjaganya.",
       lessons: [
         {
           id: "u2l1", title: "Bank itu apa?", icon: "landmark",
@@ -102,18 +102,6 @@ window.LEARN = {
             { t: "pick", q: "Kamu meminjam Rp100 ribu. Bunganya Rp10 ribu. Berapa yang kamu kembalikan?", opts: ["Rp110 ribu", "Rp100 ribu", "Rp10 ribu"], why: "Uang yang dipinjam ditambah bunganya: Rp100 ribu + Rp10 ribu." },
             { t: "tf", q: "Bunga yang dibayar peminjam lebih besar daripada bunga yang diterima penabung.", a: true, why: "Selisihnya jadi untung bank. Dari situ bank membayar pegawai dan gedungnya." },
             { t: "pick", q: "Kata bank berasal dari kata Italia. Artinya apa?", opts: ["Bangku", "Emas", "Kapal"], why: "Dulu penukar uang bekerja di belakang bangku. Bangku itu namanya banco." }
-          ]
-        },
-        {
-          id: "u2l2", title: "Rush: saat semua panik", icon: "users",
-          steps: [
-            { t: "card", title: "Kenapa bank bisa kehabisan uang", art: "users-round", text: ["Bank meminjamkan sebagian besar tabungan orang. Jadi uang tunainya tidak pernah cukup untuk semua orang sekaligus."], flow: { s: [["megaphone", "Ada kabar buruk, atau cuma gosip.", "key"], ["users-round", "Orang panik dan mengambil tabungannya bersamaan.", "bad"], ["landmark", "Uang tunai di bank habis.", "bad"], ["trending-down", "Banknya jatuh, walaupun tadinya sehat.", "bad"]] }, post: ["Ini namanya rush."], anim: "rush" },
-            { t: "pick", q: "Apa itu rush?", opts: ["Orang ramai-ramai mengambil uang dari bank karena panik", "Bank membuka banyak cabang baru", "Bunga bank naik tiba-tiba"], why: "Mulainya dari takut. Anehnya, rasa takut itu sendiri yang bisa membuat bank jatuh." },
-            { t: "tf", q: "Bank yang sehat pun bisa kesulitan kalau semua nasabah menarik uang bersamaan.", a: true, why: "Uangnya sedang dipinjamkan dalam bentuk kredit rumah dan usaha, jadi tidak bisa ditarik seketika." },
-            { t: "card", title: "Dua cerita dari Indonesia", art: "landmark", text: ["Dua kali bank ditutup, dan dua-duanya memberi pelajaran."], list: [["building-2", "Bank Summa, 1992", "Terlalu banyak meminjamkan ke perusahaan sekelompoknya sendiri untuk membangun gedung. Pinjamannya tidak kembali."], ["users-round", "16 bank, November 1997", "Ditutup tanpa ada yang menjamin tabungan. Orang di bank lain ikut takut, dan krisisnya makin besar."]], see: "16 bank dilikuidasi", anim: "panikmenyebar" },
-            { t: "pick", q: "Kenapa penutupan 16 bank pada 1997 membuat krisis makin parah?", opts: ["Tidak ada yang menjamin tabungan, jadi orang di bank lain ikut panik", "Bunga bank langsung turun", "Bank-bank itu dijual ke luar negeri"], why: "Orang berpikir 'bank saya mungkin berikutnya', lalu ramai-ramai mengambil uang." },
-            { t: "pick", q: "Bank Summa ditutup tahun 1992 karena…", opts: ["Kredit ke grupnya sendiri untuk properti macet", "Nasabahnya pindah ke luar negeri", "Pemerintah melarang bank swasta"], why: "Meminjamkan ke grup sendiri itu berisiko: kalau grupnya goyah, banknya ikut jatuh." },
-            { t: "order", q: "Dari bank jatuh sampai penjaminan simpanan. Urutkan dari yang paling lama", items: ["Bank Summa dilikuidasi", "16 bank dilikuidasi", "LPS mulai menjamin simpanan"], why: "Bank Summa 1992, 16 bank ditutup 1997, LPS 2005. Penjaminan simpanan baru lahir setelah dua kali kepanikan." }
           ]
         },
         {
@@ -135,14 +123,15 @@ window.LEARN = {
       desc: "Kenapa harga bakso naik terus, dan siapa yang menjaganya.",
       lessons: [
         {
-          id: "u3l1", title: "Inflasi itu apa?", icon: "trending-up",
+          id: "u3l1", title: "Kapan harga jadi dua kali lipat?", icon: "trending-up",
           steps: [
-            { t: "card", title: "Harga naik, uang mengecil", text: ["Masih ingat? Inflasi artinya harga-harga naik terus dari waktu ke waktu."], calc: { h: "Rp10.000 untuk bakso", rows: [["Dulu dapat", "2 mangkuk"], ["Sekarang dapat", "1 mangkuk", "down"]], note: "Yang turun namanya daya beli: seberapa banyak barang yang bisa kamu bawa pulang." }, anim: "inflasi" },
+            { t: "card", title: "Harga naik, uang mengecil", text: ["Masih ingat? Inflasi artinya harga-harga naik terus dari waktu ke waktu."], calc: { h: "Rp10.000 untuk bakso", rows: [["Dulu dapat", "2 mangkuk"], ["Sekarang dapat", "1 mangkuk", "down"]], note: "Yang turun namanya daya beli: seberapa banyak barang yang bisa kamu bawa pulang." }, anim: "inflasi", sim: "inflasi" },
             { t: "pick", q: "Inflasi 10 persen setahun. Belanjaan Rp100.000 tahun ini, tahun depan kira-kira jadi…", opts: ["Rp110.000", "Rp90.000", "Rp100.000"], why: "Harga naik 10 persen: Rp100.000 ditambah Rp10.000." },
-            { t: "tf", q: "Saat inflasi, angka yang tercetak di uang kertas ikut berubah.", a: false, why: "Lembarannya tetap Rp10.000. Yang berubah adalah berapa banyak barang yang bisa dibeli dengannya." },
             { t: "card", title: "Penyebab yang paling sering", art: "printer", post: ["Ada penyebab lain: bensin atau listrik jadi mahal. Membuat barang apa pun ikut mahal."], ex: "Sepuluh anak berebut satu mainan. Kalau uang semua anak jadi dua kali lipat, mainannya tetap satu. Harganya yang naik.", anim: "cetak", text: ["Uangnya bertambah cepat, barangnya tidak. Jadi tiap lembar uang nilainya turun."] },
             { t: "pick", q: "Apa yang terjadi kalau uang dicetak jauh lebih cepat daripada barang yang diproduksi?", opts: ["Harga-harga naik", "Harga-harga turun", "Tidak ada pengaruh"], why: "Lebih banyak uang mengejar barang yang sama banyaknya, jadi harga terdorong naik." },
-            { t: "blank", q: "Inflasi menurunkan ___ uang.", opts: ["daya beli", "jumlah", "berat"], why: "Daya beli adalah seberapa banyak barang yang bisa kamu beli dengan uang yang sama." }
+            { t: "card", title: "Harga barang juga begitu", art: "trending-up", text: ["Angka 72 bukan cuma untuk tabungan. Harga barang juga bisa dihitung."], calc: { h: "Harga naik 6 persen setahun", rows: [["72 : 6", "12"], ["Harganya dua kali lipat dalam", "sekitar 12 tahun", "sum bad"]] }, post: ["Jadi uang yang cuma disimpan di celengan, 12 tahun lagi hanya bisa membeli separuhnya."], anim: "inflasi" },
+            { t: "tf", q: "Harga naik 4 persen, bunga tabunganmu 2 persen. Uangmu sekarang bisa membeli lebih sedikit.", a: true, why: "Uangmu bertambah 2 persen, tapi harga naik 4 persen. Harganya lari lebih cepat." },
+            { t: "blank", q: "Menurut aturan 72, inflasi 9 persen membuat harga jadi dua kali lipat dalam sekitar ___ tahun.", opts: ["8", "9", "72"], why: "72 dibagi 9 = 8 tahun." }
           ]
         },
         {
@@ -164,14 +153,15 @@ window.LEARN = {
             { t: "card", title: "Alat utamanya: suku bunga", art: "percent", text: ["Kalau bank sentral menaikkan bunganya, bunga di bank lain ikut naik."], vs: { a: ["trending-up", "Harga naik cepat? Bunga naik", "Meminjam jadi mahal. Orang menahan belanja, harga jadi lebih tenang."], b: ["trending-down", "Ekonomi lesu? Bunga turun", "Meminjam jadi murah. Orang mau belanja dan buka usaha lagi."] }, ex: "Bunga cicilan motor naik? Banyak orang menunda membelinya.", anim: "tuas" },
             { t: "pick", q: "Harga-harga naik terlalu cepat. Apa yang biasanya dilakukan bank sentral?", opts: ["Menaikkan suku bunga", "Menurunkan suku bunga", "Mencetak uang lebih banyak"], why: "Meminjam jadi mahal, orang belanja lebih sedikit, dan harga naik lebih pelan." },
             { t: "pick", q: "Kenapa bunga tinggi bisa membuat harga naik lebih pelan?", opts: ["Meminjam jadi mahal, jadi orang menahan belanja", "Barangnya langsung bertambah", "Uang kertasnya jadi lebih tebal"], why: "Kalau pembelinya berkurang, penjual tidak berani menaikkan harga." },
-            { t: "order", q: "Para penjaga nilai uang. Urutkan dari yang paling lama", items: ["Bank Indonesia berdiri", "Volcker menaikkan suku bunga", "Bank Indonesia menjadi independen"], why: "BI berdiri 1953, Volcker menaikkan bunga 1979, BI independen 1999. Pengalaman 1960-an dan 1998 membuat BI dijauhkan dari tekanan untuk mencetak uang bagi pemerintah." }
+            { t: "order", q: "Susun: cara bunga tinggi meredam harga", chain: ["Bank sentral menaikkan bunga", "Kredit jadi lebih mahal", "Orang menunda belanja besar", "Harga naik lebih pelan"], why: "Jalannya butuh waktu, biasanya berbulan-bulan.", rel: ["Bank Indonesia berdiri", "Volcker menaikkan suku bunga", "Bank Indonesia menjadi independen"] },
+            { t: "tf", q: "Begitu suku bunga dinaikkan, harga-harga berhenti naik besoknya.", a: false, why: "Butuh berbulan-bulan, bahkan lebih dari setahun. Karena itu bank sentral harus melihat jauh ke depan." }
           ]
         }
       ]
     },
     {
       id: "u4", title: "Exchange Rates & the Rupiah", icon: "banknote",
-      desc: "Kenapa harga dolar naik-turun, dan apa yang terjadi tahun 1998.",
+      desc: "Kenapa harga dolar naik-turun.",
       lessons: [
         {
           id: "u4l1", title: "Kurs itu harga", icon: "scale",
@@ -193,17 +183,6 @@ window.LEARN = {
             { t: "card", title: "Sengaja dilemahkan", art: "trending-down", text: ["Waktu kurs masih diatur pemerintah, rupiah bisa sengaja dilemahkan. Namanya devaluasi."], calc: { h: "Rupiah, 1983", rows: [["Sebelum", "Rp702 per dolar"], ["Sesudah", "Rp970 per dolar", "down"], ["Nilai rupiah turun", "sekitar 28 persen", "sum"]], note: "Tujuannya supaya barang Indonesia terasa murah bagi pembeli di luar negeri." }, post: ["Sejak Agustus 1997, rupiah dibiarkan mengambang."], see: "Devaluasi rupiah 1983", anim: "devaluasi" },
             { t: "pick", q: "Apa arti devaluasi?", opts: ["Pemerintah sengaja melemahkan nilai mata uangnya", "Bank sentral menaikkan suku bunga", "Uang lama ditukar dengan uang baru"], why: "Devaluasi membuat ekspor lebih murah di mata pembeli asing, tapi impor jadi lebih mahal." },
             { t: "order", q: "Dari patokan emas ke kurs mengambang. Urutkan dari yang paling lama", items: ["Konferensi Bretton Woods", "Nixon menghentikan konversi dolar ke emas", "Devaluasi rupiah 1983", "Rupiah dilepas mengambang"], why: "Bretton Woods 1944, Nixon memutus dolar dari emas 1971, devaluasi rupiah 1983, rupiah mengambang 1997." }
-          ]
-        },
-        {
-          id: "u4l3", title: "Saat rupiah ambruk", icon: "trending-down",
-          steps: [
-            { t: "card", title: "Utangnya dolar, dapatnya rupiah", art: "circle-dollar-sign", text: ["Sebelum 1997, banyak perusahaan meminjam dolar karena bunganya murah. Padahal mereka berjualan dalam rupiah."], calc: { h: "Harga satu dolar", rows: [["Sebelum Juli 1997", "≈ Rp2.400"], ["Juni 1998", "> Rp16.000", "down bad"]], note: "Utang 1 juta dolar, tadinya Rp2,4 miliar, jadi lebih dari Rp16 miliar." }, post: ["Krisisnya mulai di Thailand, Juli 1997, lalu menular ke sini."], see: "Rupiah dilepas mengambang", anim: "utangdolar" },
-            { t: "pick", q: "Utang 1 juta dolar. Kurs naik dari Rp2.400 ke Rp16.000. Utang itu dalam rupiah jadi…", opts: ["Rp16 miliar", "Rp2,4 miliar", "Rp1 miliar"], why: "Utang dolarnya tetap, tapi dalam rupiah jadi hampir tujuh kali lipat." },
-            { t: "tf", q: "Krisis Asia tahun 1997 dimulai di Thailand.", a: true, why: "Thailand kehabisan dolar untuk menjaga nilai uangnya. Lalu kepanikan menyebar ke Indonesia, Korea, dan Malaysia." },
-            { t: "card", title: "Satu jatuh, semua ikut", art: "trending-down", text: ["Rupiah yang jatuh terasa sampai ke mana-mana."], flow: { s: [["building-2", "Perusahaan bangkrut, bank jatuh, harga melonjak.", "bad"], ["scroll-text", "Januari 1998: Presiden Soeharto membuat kesepakatan dengan IMF, lembaga yang meminjami negara yang sedang susah."], ["flag", "Mei 1998: Soeharto turun dari jabatannya.", "key"]] }, tip: "Hati-hati berutang dalam uang yang tidak kamu hasilkan.", see: "Soeharto menandatangani kesepakatan IMF", anim: "riak" },
-            { t: "pick", q: "Kenapa krisis 1998 menghancurkan banyak perusahaan Indonesia?", opts: ["Mereka berutang dolar tapi pendapatannya rupiah", "Mereka sama sekali tidak punya utang", "Harga ekspor mereka terlalu tinggi"], why: "Pendapatannya tetap dalam rupiah, sementara cicilan utangnya dalam rupiah melonjak berlipat-lipat." },
-            { t: "order", q: "Krisis 1997–98 dan sesudahnya. Urutkan dari yang paling lama", items: ["Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "Soeharto menandatangani kesepakatan IMF", "Indonesia melunasi utang IMF"], why: "Thailand Juli 1997, rupiah dilepas Agustus 1997, Soeharto menandatangani kesepakatan IMF Januari 1998, utang IMF lunas 2006." }
           ]
         }
       ]
@@ -258,8 +237,8 @@ window.LEARN = {
           id: "u6l1", title: "APBN dan subsidi", icon: "receipt",
           steps: [
             { t: "card", title: "Buku catatan uang negara", art: "receipt", text: ["Tiap tahun negara membuat rencana uang masuk dan uang keluar. Namanya APBN."], vs: { a: ["trending-up", "Uang masuk", "Paling banyak dari pajak."], b: ["trending-down", "Uang keluar", "Gaji guru dan pegawai, sekolah, jalan, subsidi, bunga utang."] }, tip: "Kalau yang keluar lebih banyak, namanya defisit. Kurangnya ditutup dengan utang.", anim: "apbn" },
-            { t: "pick", q: "Sumber pemasukan terbesar APBN adalah…", opts: ["Pajak", "Pinjaman dari IMF", "Mencetak uang"], why: "Sebagian besar pemasukan negara berasal dari pajak yang dibayar warga dan perusahaan." },
-            { t: "pick", q: "Belanja negara lebih besar daripada pemasukannya disebut…", opts: ["Defisit", "Surplus", "Inflasi"], why: "Surplus kebalikannya: pemasukan lebih besar dari belanja." },
+            { t: "pick", q: "Sumber pemasukan terbesar APBN adalah…", opts: ["Pajak", "Pinjaman dari negara lain", "Mencetak uang"], why: "Sebagian besar pemasukan negara berasal dari pajak yang dibayar warga dan perusahaan." },
+            { t: "pick", q: "Belanja negara lebih besar daripada pemasukannya disebut…", opts: ["Defisit", "Subsidi", "Inflasi"], why: "Kekurangannya biasanya ditutup dengan meminjam." },
             { t: "card", title: "Subsidi: negara ikut membayar", art: "fuel", text: ["Bensin bisa murah karena negara membayar sebagian harganya. Namanya subsidi. Murah untukmu, tapi mahal untuk negara."], calc: { h: "Tahun 2022", rows: [["Dibayar negara untuk bensin dan listrik", "lebih dari Rp500 triliun", "bad"], ["Harga Pertalite, bensin yang disubsidi", "Rp7.650 per liter"], ["Sesudah dinaikkan", "Rp10.000 per liter", "up"]] }, see: "Harga BBM subsidi naik 2022", anim: "subsidi" },
             { t: "tf", q: "Subsidi membuat bensin lebih murah, tapi uang negara yang dipakai jadi banyak.", a: true, why: "Selisih harganya dibayar negara, dan sebagian besar uang negara berasal dari pajak." },
             { t: "blank", q: "Pada September 2022, Pertalite naik dari Rp7.650 menjadi Rp___ per liter.", opts: ["10.000", "8.000", "15.000"], why: "Kenaikan itu ikut mendorong inflasi Indonesia ke sekitar 6 persen." }
@@ -310,11 +289,13 @@ window.LEARN = {
           id: "u7l1", title: "Krisis 1998", icon: "flame",
           steps: [
             { t: "card", title: "Utang yang terasa aman", lead: "Sebelum 1997, bunga pinjaman dolar lebih murah daripada rupiah. Harga dolar dijaga hampir tetap, jadi terasa aman.", art: "circle-dollar-sign", text: [], flow: { s: [["landmark", "Juli 1997: Thailand kehabisan dolar. Uangnya, baht, jatuh.", "key"], ["users-round", "Orang yang menaruh uang di Asia jadi takut.", "bad"], ["plane", "Mereka menarik uangnya, dari Indonesia juga.", "bad"]] }, see: "Krisis Asia dimulai di Thailand", anim: "utangdolar" },
-            { t: "pick", q: "Kenapa utang dolar jadi bom waktu saat rupiah jatuh?", opts: ["Cicilannya dalam rupiah membengkak berlipat-lipat", "Bunganya otomatis jadi nol", "Utangnya dihapus oleh bank"], why: "Utang 1 juta dolar setara Rp2,4 miliar saat kurs Rp2.400, tapi jadi Rp16 miliar saat kurs Rp16.000." },
+            { t: "tf", q: "Krisis Asia tahun 1997 dimulai di Thailand.", a: true, why: "Thailand kehabisan dolar untuk menjaga nilai uangnya. Lalu kepanikan menyebar ke Indonesia, Korea, dan Malaysia." },
+            { t: "card", title: "Utangnya dolar, dapatnya rupiah", art: "circle-dollar-sign", text: ["Perusahaan yang meminjam dolar itu berjualan dalam rupiah. Begitu rupiah jatuh, utangnya membengkak."], calc: { h: "Harga satu dolar", rows: [["Sebelum Juli 1997", "≈ Rp2.400"], ["Juni 1998", "> Rp16.000", "down bad"]], note: "Utang 1 juta dolar, tadinya Rp2,4 miliar, jadi lebih dari Rp16 miliar." }, see: "Rupiah dilepas mengambang", anim: "utangdolar", sim: "kurs" },
+            { t: "pick", q: "Utang 1 juta dolar. Kurs naik dari Rp2.400 ke Rp16.000. Utang itu dalam rupiah jadi…", opts: ["Rp16 miliar", "Rp2,4 miliar", "Rp1 miliar"], why: "Utang dolarnya tetap, tapi dalam rupiah jadi hampir tujuh kali lipat." },
             { t: "card", title: "Dari dolar ke bank", art: "landmark", text: [], flow: { s: [["trending-down", "Agustus 1997: rupiah tidak dijaga lagi. Satu dolar, dari sekitar Rp2.400, akhirnya di atas Rp16.000.", "bad"], ["lock", "November 1997: 16 bank ditutup.", "bad"], ["users-round", "Belum ada yang menjamin tabungan. Orang di bank lain ikut panik.", "bad"], ["landmark", "Bank Indonesia memberi pinjaman darurat sekitar Rp144,5 triliun, bernama BLBI.", "key"]] }, see: "16 bank dilikuidasi", anim: "rush" },
             { t: "tf", q: "Penutupan 16 bank pada 1997 menenangkan nasabah.", a: false, why: "Sebaliknya. Tabungan belum ada yang menjamin, jadi orang takut banknya ditutup berikutnya." },
-            { t: "blank", q: "Pinjaman darurat Bank Indonesia untuk bank yang kehabisan uang saat krisis disebut ___.", opts: ["BLBI", "QRIS", "LPS"], why: "Jumlahnya sekitar Rp144,5 triliun. Banyak yang dipakai pemilik bank untuk usahanya sendiri." },
-            { t: "order", q: "Krisis 1997–98, bulan demi bulan. Urutkan dari yang paling lama", items: ["Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "16 bank dilikuidasi", "Soeharto menandatangani kesepakatan IMF"], why: "Thailand Juli 1997, rupiah dilepas Agustus, 16 bank ditutup November, kesepakatan IMF Januari 1998. Semuanya terjadi dalam tujuh bulan." }
+            { t: "card", title: "Satu jatuh, semua ikut", art: "trending-down", text: ["Rupiah yang jatuh terasa sampai ke mana-mana."], flow: { s: [["building-2", "Perusahaan bangkrut, bank jatuh, harga melonjak.", "bad"], ["scroll-text", "Januari 1998: Presiden Soeharto membuat kesepakatan dengan IMF, lembaga yang meminjami negara yang sedang susah."], ["flag", "Mei 1998: Soeharto turun dari jabatannya.", "key"]] }, tip: "Hati-hati berutang dalam uang yang tidak kamu hasilkan.", see: "Soeharto menandatangani kesepakatan IMF", anim: "riak" },
+            { t: "order", q: "Susun rantai krisis 1998", chain: ["Perusahaan meminjam dolar yang murah", "Rupiah dilepas dan jatuh", "Utang dolar membengkak dalam rupiah", "Perusahaan dan bank bertumbangan"], why: "Akar masalahnya sudah ada sebelum kursnya jatuh: utang dolar tanpa pendapatan dolar.", rel: ["Krisis Asia dimulai di Thailand", "Rupiah dilepas mengambang", "16 bank dilikuidasi", "Soeharto menandatangani kesepakatan IMF"] }
           ]
         },
         {
@@ -351,9 +332,10 @@ window.LEARN = {
             { t: "card", title: "Negara pun bisa kehabisan uang", art: "landmark", text: ["Kalau uang yang masuk anjlok atau bunganya melonjak, negara bisa berhenti membayar utangnya. Ini namanya gagal bayar, atau default."], flow: { s: [["flag", "1982: Meksiko mengumumkan tidak sanggup membayar.", "bad"], ["flag", "Brasil, Argentina, dan banyak negara lain menyusul.", "bad"], ["hourglass", "Sepuluh tahun itu begitu susah, sampai disebut \"dekade yang hilang\" di Amerika Latin.", "key"]] }, see: "Krisis utang Amerika Latin", anim: "default" },
             { t: "pick", q: "Gagal bayar artinya…", opts: ["Peminjam berhenti membayar utang sesuai janji", "Utang dibayar lebih cepat", "Bunga dipotong setengah"], why: "Pemberi pinjaman tidak menerima bunga atau pokok sesuai jadwal." },
             { t: "card", title: "Kalau utangnya dolar", art: "circle-dollar-sign", text: ["Negara bisa mencetak uangnya sendiri, tapi tidak bisa mencetak dolar."], flow: { h: "Argentina", s: [["lock", "Uangnya dijaga tetap: 1 peso sama dengan 1 dolar.", "key"], ["heart-crack", "Akhir 2001: gagal bayar sekitar 93 miliar dolar, terbesar saat itu.", "bad"], ["trending-down", "Tidak lama kemudian, uangnya tidak bisa dijaga lagi.", "bad"]] }, post: ["Rusia berhenti membayar tahun 1998, saat harga minyaknya jatuh. Yunani kesulitan sejak 2010, sesudah ketahuan kekurangan uangnya jauh lebih besar dari laporannya."], see: "Argentina gagal bayar utang", anim: "utangdolar" },
+            { t: "pick", q: "Kenapa utang dalam dolar lebih berbahaya bagi negara daripada utang dalam uangnya sendiri?", opts: ["Ia tidak bisa mencetak dolar, dan utangnya membengkak saat kursnya jatuh", "Dolar lebih berat dibawa", "Utang dolar tidak boleh dilunasi"], why: "Itulah yang menjebak Argentina tahun 2001.", rel: ["Krisis utang Amerika Latin", "Rusia gagal bayar utang", "Argentina gagal bayar utang", "Krisis utang Yunani"] },
+            { t: "card", title: "Lunas lebih cepat", art: "badge-check", text: ["Ada lembaga yang meminjami negara yang sedang susah. Namanya IMF. Tapi pinjamannya datang dengan syarat."], post: ["Tahun 2006, Indonesia melunasi sisa utangnya sekitar 3,2 miliar dolar. Empat tahun lebih cepat dari jadwal."], see: "Indonesia melunasi utang IMF", anim: "lunas" },
             { t: "tf", q: "Yunani, negara di Eropa, juga pernah kesulitan membayar utangnya.", a: true, why: "Tahun 2010 Yunani butuh pinjaman darurat 110 miliar euro. Tahun 2015 sempat telat membayar ke IMF." },
-            { t: "match", q: "Pasangkan negara dengan ceritanya", pairs: [["Meksiko", "Memulai krisis utang tahun 1982"], ["Rusia", "Berhenti membayar tahun 1998 saat harga minyak jatuh"], ["Argentina", "Uangnya tidak bisa lagi dijaga 1 banding 1 dengan dolar"], ["Yunani", "Kekurangan uangnya jauh lebih besar dari laporannya"]], why: "Sebabnya beda-beda, akhirnya sama: tidak sanggup membayar." },
-            { t: "order", q: "Negara yang gagal bayar. Urutkan dari yang paling lama", items: ["Krisis utang Amerika Latin", "Rusia gagal bayar utang", "Argentina gagal bayar utang", "Krisis utang Yunani"], why: "Amerika Latin 1982, Rusia 1998, Argentina 2001, Yunani 2010." }
+            { t: "match", q: "Pasangkan negara dengan ceritanya", pairs: [["Meksiko", "Memulai krisis utang tahun 1982"], ["Rusia", "Berhenti membayar tahun 1998 saat harga minyak jatuh"], ["Argentina", "Uangnya tidak bisa lagi dijaga 1 banding 1 dengan dolar"], ["Yunani", "Kekurangan uangnya jauh lebih besar dari laporannya"]], why: "Sebabnya beda-beda, akhirnya sama: tidak sanggup membayar." }
           ]
         },
         {
@@ -370,12 +352,11 @@ window.LEARN = {
         {
           id: "u8l3", title: "Bunga naik, obligasi turun", icon: "percent",
           steps: [
-            { t: "card", title: "Jungkat-jungkit", art: "arrow-up-down", text: ["Kamu punya obligasi berbunga 3 persen. Lalu bunga di mana-mana naik:"], vs: { a: ["receipt", "Obligasimu", "Bunganya tetap 3 persen."], b: ["sparkles", "Obligasi baru", "Bunganya 5 persen."] }, post: ["Siapa yang mau membeli punyamu dengan harga penuh? Harganya harus turun."], tip: "Bunga naik, harga obligasi lama turun. Bunga turun, harganya naik.", anim: "jungkat" },
+            { t: "card", title: "Jungkat-jungkit", art: "arrow-up-down", text: ["Kamu punya obligasi berbunga 3 persen. Lalu bunga di mana-mana naik:"], vs: { a: ["receipt", "Obligasimu", "Bunganya tetap 3 persen."], b: ["sparkles", "Obligasi baru", "Bunganya 5 persen."] }, post: ["Siapa yang mau membeli punyamu dengan harga penuh? Harganya harus turun."], tip: "Bunga naik, harga obligasi lama turun. Bunga turun, harganya naik.", anim: "jungkat", sim: "jungkit" },
             { t: "pick", q: "Suku bunga naik tajam. Apa yang terjadi pada harga obligasi lama?", opts: ["Turun", "Naik", "Tidak berubah"], why: "Obligasi lama kalah menarik dibanding obligasi baru yang bunganya lebih tinggi." },
             { t: "card", title: "Silicon Valley Bank", art: "landmark", text: ["Bank di Amerika ini jatuh bukan karena peminjamnya nakal, tapi karena bunga naik."], flow: { s: [["receipt", "Saat bunga hampir nol, bank ini membeli banyak obligasi jangka panjang."], ["percent", "2022: bunga naik cepat sekali.", "key"], ["trending-down", "Harga obligasinya turun.", "bad"], ["smartphone", "2023: kabar ruginya menyebar lewat HP. Nasabah menarik 42 miliar dolar dalam sehari, dan banknya jatuh.", "bad"]] }, see: "Silicon Valley Bank runtuh", anim: "rush" },
             { t: "tf", q: "Obligasi pemerintah Amerika aman dari gagal bayar, jadi harganya tidak mungkin turun.", a: false, why: "Gagal bayar dan turun harga adalah dua risiko berbeda. Obligasi yang aman pun turun harganya saat bunga naik." },
-            { t: "card", title: "Lunas lebih cepat", art: "badge-check", text: ["Ada lembaga yang meminjami negara yang sedang susah. Namanya IMF. Tapi pinjamannya datang dengan syarat."], post: ["Tahun 2006, Indonesia melunasi sisa utangnya sekitar 3,2 miliar dolar. Empat tahun lebih cepat dari jadwal."], see: "Indonesia melunasi utang IMF", anim: "lunas" },
-            { t: "order", q: "Dari IMF sampai SVB. Urutkan dari yang paling lama", items: ["Soeharto menandatangani kesepakatan IMF", "Indonesia melunasi utang IMF", "The Fed menaikkan bunga tercepat dalam 40 tahun", "Silicon Valley Bank runtuh"], why: "Kesepakatan IMF 1998, utang IMF lunas 2006, The Fed menaikkan bunga 2022, Silicon Valley Bank runtuh 2023." }
+            { t: "order", q: "Susun: bagaimana Silicon Valley Bank runtuh", chain: ["Membeli obligasi saat bunga hampir nol", "Bunga naik tajam", "Nilai obligasinya turun", "Nasabah panik menarik uang"], why: "Tidak ada kredit macet. Yang bergerak adalah bunga.", rel: ["The Fed menaikkan bunga tercepat dalam 40 tahun", "Silicon Valley Bank runtuh"] }
           ]
         }
       ]
@@ -432,17 +413,6 @@ window.LEARN = {
             { t: "tf", q: "Uang jaga-jaga sebaiknya dibelikan barang yang harganya naik turun.", a: false, why: "Kalau harganya sedang turun saat kamu butuh, uangnya tidak cukup. Yang penting aman dan gampang diambil." },
             { t: "card", title: "Di rumah atau di bank?", art: "shield-check", text: [], anim: "bank", vs: { a: ["house", "Di rumah", "Bisa hilang, dicuri, atau terpakai untuk jajan."], b: ["landmark", "Di bank", "Lebih aman, dan bisa diambil kapan saja."] } },
             { t: "blank", q: "Uang jaga-jaga paling cocok disimpan di ___.", opts: ["bank", "saku celana", "laci sekolah"], why: "Aman, dan gampang diambil saat butuh." }
-          ]
-        },
-        {
-          id: "u10l2", title: "Waktu dan inflasi", icon: "hourglass",
-          steps: [
-            { t: "card", title: "Masih ingat angka 72?", lead: "72 dibagi persen setahun. Hasilnya kira-kira berapa tahun sampai uangmu jadi dua kali lipat.", art: "calculator", calc: { h: "Contoh: tumbuh 8 persen setahun", rows: [["72 : 8", "9"], ["Jadi dua kali lipat dalam", "sekitar 9 tahun", "sum"]] }, anim: "r72", text: [] },
-            { t: "pick", q: "Uangmu tumbuh 6 persen setahun. Kira-kira berapa lama jadi dua kali lipat?", opts: ["12 tahun", "6 tahun", "36 tahun"], why: "72 dibagi 6 = 12 tahun." },
-            { t: "card", title: "Harga barang juga begitu", art: "trending-up", text: ["Triknya bukan cuma untuk tabungan. Harga barang juga bisa dihitung."], calc: { h: "Harga naik 6 persen setahun", rows: [["72 : 6", "12"], ["Harganya dua kali lipat dalam", "sekitar 12 tahun", "sum bad"]] }, post: ["Jadi uang yang cuma disimpan di celengan, 12 tahun lagi hanya bisa membeli separuhnya."], anim: "inflasi" },
-            { t: "tf", q: "Harga naik 4 persen, bunga tabunganmu 2 persen. Uangmu sekarang bisa membeli lebih sedikit.", a: true, why: "Uangmu bertambah 2 persen, tapi harga naik 4 persen. Harganya lari lebih cepat." },
-            { t: "card", title: "Biaya kecil, akibatnya besar", art: "receipt", text: ["Kalau uangmu diurus orang lain, biasanya ada biayanya. 2 persen setahun kedengarannya sedikit. Lihat hasilnya:"], calc: { h: "Rp10 juta selama 30 tahun", rows: [["Tumbuh 7 persen setahun", "± Rp76 juta", "good"], ["Dipotong biaya, jadi tumbuh 5 persen", "± Rp43 juta", "bad"]], note: "Rp33 juta hilang untuk biaya." }, post: ["Karena itu John Bogle membuat reksa dana yang biayanya sangat murah, tahun 1970-an."], see: "Bogle meluncurkan index fund pertama", anim: "biayakecil" },
-            { t: "blank", q: "Menurut aturan 72, inflasi 9 persen membuat harga jadi dua kali lipat dalam sekitar ___ tahun.", opts: ["8", "9", "72"], why: "72 dibagi 9 = 8 tahun." }
           ]
         },
         {
@@ -629,14 +599,12 @@ window.LEARN.meta = {
   u1l2: { goal: "Tahu bagaimana uang kertas lahir.", recap: ["Koin terlalu berat dibawa jauh, jadi orang menitipkannya.", "Kertas tanda titipan lalu dipakai untuk membayar.", "Kertas berharga karena orang percaya padanya."] },
   u1l3: { goal: "Tahu apa yang terjadi saat kamu membayar pakai HP.", recap: ["Sekarang sebagian besar uang hanyalah angka di komputer bank.", "QRIS: satu kode untuk semua aplikasi pembayaran.", "Bitcoin dibuat tanpa bank. Di Indonesia tidak boleh dipakai membayar."] },
   u2l1: { goal: "Tahu apa kerja bank, dan apa itu bunga.", recap: ["Bank menerima titipan uang, lalu meminjamkannya.", "Bunga adalah bayaran karena meminjam uang.", "Bank untung dari selisih bunganya."] },
-  u2l2: { goal: "Tahu kenapa bank bisa jatuh kalau semua orang mengambil uangnya bersamaan.", recap: ["Sebagian besar tabungan sedang dipinjamkan, bukan disimpan di lemari besi.", "Rush: orang ramai-ramai mengambil uang karena takut.", "Tahun 1997, 16 bank ditutup tanpa jaminan. Orang makin takut."] },
   u2l3: { goal: "Kenal LPS dan OJK, dan tahu tugasnya.", recap: ["LPS mengganti tabunganmu kalau bankmu tutup, sampai Rp2 miliar.", "OJK mengawasi bank dan aplikasi pinjaman.", "Kalau bunganya terlalu tinggi, curigai dulu."] },
-  u3l1: { goal: "Bisa menjelaskan inflasi ke teman dengan contoh sehari-hari.", recap: ["Inflasi artinya harga-harga naik terus.", "Angka di uangnya tetap. Yang turun adalah daya belinya.", "Kalau uang bertambah lebih cepat dari barang, harga naik."] },
+  u3l1: { goal: "Tahu kenapa harga naik, dan menghitung kapan harga jadi dua kali lipat.", recap: ["Kalau uang bertambah lebih cepat dari barang, harga naik.", "Angka di uangnya tetap. Yang turun adalah daya belinya.", "Pakai angka 72 untuk menghitung kapan harga jadi dua kali lipat."] },
   u3l2: { goal: "Tahu kenapa harga bisa naik gila-gilaan.", recap: ["Hiperinflasi artinya harga naik gila-gilaan, bisa setiap hari.", "Penyebabnya hampir selalu sama: uang dicetak terus-menerus.", "Indonesia pernah mengalaminya tahun 1960-an."] },
   u3l3: { goal: "Tahu apa itu bank sentral, dan alat utamanya untuk menenangkan harga.", recap: ["Bank sentral adalah bank untuk para bank. Di sini namanya Bank Indonesia.", "Bunga naik: meminjam jadi mahal, harga lebih tenang.", "Bunga turun: meminjam jadi murah, usaha ramai lagi."] },
   u4l1: { goal: "Bisa membaca kurs, dan tahu artinya rupiah melemah atau menguat.", recap: ["Kurs: harga satu mata uang dalam mata uang lain.", "Rupiah melemah: butuh lebih banyak rupiah untuk satu dolar.", "Barang dari luar jadi mahal. Yang menjual ke luar senang."] },
   u4l2: { goal: "Tahu bedanya kurs yang dijaga dan kurs yang bebas, dan apa itu devaluasi.", recap: ["Dulu uang dunia diikat ke dolar, dan dolar diikat ke emas. Sampai 1971.", "Kurs mengambang: naik turun mengikuti pembeli dan penjual.", "Devaluasi: pemerintah sengaja melemahkan uangnya."] },
-  u4l3: { goal: "Tahu kenapa utang dolar membuat krisis 1998 begitu parah.", recap: ["Utangnya dolar, penghasilannya rupiah: bahaya saat rupiah jatuh.", "Utang membengkak, lalu perusahaan dan bank jatuh.", "Pelajarannya: berutanglah dalam uang yang kamu hasilkan."] },
   u5l1: { goal: "Mengerti apa artinya punya saham, dan kenapa saham dibuat.", recap: ["Punya saham artinya ikut memiliki sedikit dari sebuah perusahaan.", "Saham dibuat supaya biaya dan risikonya ditanggung bersama.", "Harganya bisa naik, bisa turun."] },
   u5l2: { goal: "Mengenali tanda bubble, dan tahu kenapa harga bisa jatuh tiba-tiba.", recap: ["Bubble: harga naik karena orang ikut-ikutan.", "Crash: harga jatuh cepat dan dalam.", "Tandanya: semua orang bilang \"pasti naik\"."] },
   u5l3: { goal: "Kenal tiga cara berpikir mereka: beli di bawah nilai, beri waktu, pilih biaya murah.", recap: ["Beli jauh di bawah nilainya, supaya ada bantalan.", "Hasil yang ditanam lagi ikut menghasilkan.", "Index fund yang murah sering mengalahkan ahli yang mahal."] },
@@ -644,17 +612,16 @@ window.LEARN.meta = {
   u6l4: { goal: "Mengerti apa itu obligasi, dan kenapa namanya begitu.", recap: ["Obligasi adalah catatan utang dari negara atau perusahaan.", "Kamu meminjamkan uang, dapat bunga, lalu uangmu kembali.", "Bond artinya ikatan: janji harus ditepati."] },
   u6l2: { goal: "Tahu cara negara berutang, dan kapan utangnya jadi masalah.", recap: ["Defisit: belanja negara lebih besar dari uang yang masuk.", "Obligasi negara Indonesia namanya SBN.", "Utang jadi masalah kalau tidak sanggup dibayar."] },
   u6l3: { goal: "Tahu enaknya dan bahayanya hidup dari hasil bumi.", recap: ["Tahun 1970-an harga minyak melonjak, dan Indonesia banyak uang.", "Tahun 1986 harganya jatuh, dan uang negara ikut jatuh.", "Sejak itu Indonesia menjual lebih banyak macam barang."] },
-  u7l1: { goal: "Bisa menceritakan krisis 1998: dari harga dolar, ke utang, ke bank.", recap: ["Harga dolar dijaga, jadi utang dolar terasa aman.", "Rupiah jatuh, dan utang dolar membengkak.", "Bank ditutup tanpa jaminan, dan orang panik."] },
+  u7l1: { goal: "Bisa menceritakan krisis 1998: dari harga dolar, ke utang, ke bank.", recap: ["Harga dolar dijaga, jadi utang dolar terasa aman.", "Rupiah jatuh, utang dolar membengkak, lalu bank ikut jatuh.", "Pelajarannya: hati-hati berutang dalam uang yang tidak kamu hasilkan."] },
   u7l2: { goal: "Tahu bagaimana pinjaman rumah di Amerika mengguncang dunia tahun 2008.", recap: ["Pinjaman rumah yang berisiko dibungkus dan dijual ke seluruh dunia.", "Harga rumah turun, bungkusannya jatuh nilainya, dan bank-bank rugi.", "Indonesia ikut terguncang, tapi tabungan sudah dijamin LPS."] },
   u7l3: { goal: "Tahu bedanya krisis Covid dengan krisis lain, dan apa yang dilakukan pemerintah.", recap: ["Krisis Covid datang dari kegiatan yang berhenti, bukan dari bank.", "Ekonomi mengecil dua kuartal berturut-turut: resesi.", "Negara menambah belanja untuk menolong orang dan usaha."] },
   u8l1: { goal: "Tahu bagaimana sebuah negara bisa gagal bayar.", recap: ["Gagal bayar: berhenti membayar utang sesuai janji. Istilah Inggrisnya default.", "Utang dalam uang asing berbahaya, karena tidak bisa dicetak sendiri.", "Sesudah gagal bayar, meminjam lagi jadi susah."] },
   u8l2: { goal: "Tahu enaknya dan bahayanya utang bagi perusahaan.", recap: ["Dengan utang, perusahaan bisa tumbuh lebih cepat.", "Cicilannya harus dibayar, untung atau rugi.", "Contoh yang jatuh karena utang: APP dan Evergrande."] },
-  u8l3: { goal: "Bisa menjelaskan kenapa obligasi turun saat bunga naik.", recap: ["Bunga naik, harga obligasi lama turun.", "Silicon Valley Bank jatuh karena obligasinya turun harga.", "Yang meminjamkan uang sering ikut memberi syarat."] },
+  u8l3: { goal: "Bisa menjelaskan kenapa obligasi turun saat bunga naik.", recap: ["Kalau bunga naik, harga obligasi lama turun.", "Silicon Valley Bank jatuh karena nilai obligasinya turun.", "Obligasi yang aman pun bisa turun harganya."] },
   u9l1: { goal: "Tahu kenapa minyak goreng bisa langka di negeri penghasil sawit.", recap: ["Indonesia dan Malaysia menghasilkan sebagian besar minyak sawit dunia.", "Harga di luar tinggi, minyaknya dijual ke luar, di sini langka.", "Sawit juga dicampur ke solar, bahan bakar truk dan bus."] },
   u9l2: { goal: "Tahu kenapa usaha batu bara gampang naik dan gampang turun.", recap: ["Pembeli terbesar batu bara kita: Tiongkok dan India.", "Harga tinggi membuat perusahaan batu bara tumbuh cepat.", "Saat harga dunia tinggi, listrik di dalam negeri bisa kekurangan batu bara."] },
   u9l3: { goal: "Tahu apa itu hilirisasi, untungnya, dan sisi buruknya.", recap: ["Hilirisasi: bahan mentah diolah di sini dulu supaya lebih mahal.", "Karena larangan ekspor, pabrik pengolah nikel dibangun di sini.", "Tambang juga bisa merusak alam dan mengundang korupsi."] },
   u10l1: { goal: "Tahu apa itu dana darurat dan di mana menyimpannya.", recap: ["Dana darurat adalah uang untuk kejadian yang tidak terduga.", "Orang dewasa biasanya menyimpan cukup untuk hidup 3 sampai 6 bulan.", "Simpan di tempat yang aman dan gampang diambil."] },
-  u10l2: { goal: "Memakai angka 72 untuk tabungan, harga barang, dan biaya.", recap: ["72 dibagi persen setahun = kira-kira berapa tahun jadi dua kali lipat.", "Harga yang naik 6 persen setahun jadi dua kali lipat dalam sekitar 12 tahun.", "Biaya kecil yang dipotong tiap tahun bisa memakan banyak sekali."] },
   u10l3: { goal: "Mengenali tanda-tanda penipuan uang.", recap: ["Untung besar, pasti, tanpa risiko: itu tanda penipuan.", "Skema Ponzi membayar orang lama pakai uang orang baru.", "Selalu cek dulu: diawasi OJK atau tidak."] },
   u11l1: { goal: "Bisa membandingkan tiga jawaban: emas, tanah, dan kerja.", recap: ["Merkantilisme: negara kaya kalau emasnya banyak.", "Fisiokrat: kekayaan datang dari tanah.", "Adam Smith: kekayaan datang dari kerja dan dagang."] },
   u11l2: { goal: "Tahu ide Marx, ide harga dari \"satu lagi\", dan ide Keynes.", recap: ["Marx: untung pemilik datang dari kerja buruh yang tidak dibayar penuh.", "Harga mengikuti guna satu tambahan lagi. Karena itu air murah.", "Keynes: saat semua berhenti belanja, pemerintah harus mulai belanja."] },

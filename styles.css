@@ -3066,9 +3066,9 @@ html,body{background:var(--canvas)}
 /* layar pelajaran: latar polos, tanpa cahaya buram dari halaman di belakangnya */
 :root[data-theme] :is(.le-ov,.reel){background:var(--canvas)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* susun kalimat: kartu kata di atas garis bergaris, kata terpakai meninggalkan bayangan */
-.le-bline{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;min-height:104px;margin:14px 0 22px;padding:4px 0 6px;background:repeating-linear-gradient(to bottom,transparent 0 50px,var(--line2) 50px 52px);border-radius:0}
+.le-bline{display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px 8px;min-height:120px;margin:14px 0 22px;padding:4px 0 8px;background:repeating-linear-gradient(to bottom,transparent 0 58px,var(--line2) 58px 60px);border-radius:0}
 .le-bpool{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:8px}
-.le-w{min-height:44px;padding:8px 14px;border-radius:12px;border:0;background:var(--card,#fff);color:var(--ink);font:600 16.5px/1.2 var(--sans,inherit);box-shadow:inset 0 0 0 2px var(--line2);cursor:pointer;transition:transform .12s}
+.le-w{min-height:48px;padding:8px 14px;border-radius:12px;border:0;background:var(--card,#fff);color:var(--ink);font:600 16.5px/1.2 var(--sans,inherit);box-shadow:inset 0 0 0 2px var(--line2);cursor:pointer;transition:transform .12s}
 .le-w:active:not([disabled]){transform:scale(.97)}
 .le-w:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 .le-w.gone{background:var(--line2);color:transparent;box-shadow:none;cursor:default}
@@ -3077,7 +3077,7 @@ html,body{background:var(--canvas)}
 .le-bline.wrong .le-w{color:var(--muted)}
 :root[data-theme=dark] .le-bline.right .le-w{color:#86efac;box-shadow:inset 0 0 0 2px #166534}
 @media (max-width:380px){.le-w{padding:8px 11px;font-size:15.5px}}
-.le-bline .le-bhead{display:inline-flex;align-items:center;min-height:44px;padding:0 4px 0 0;font:600 18px/1.25 var(--sans,inherit);color:var(--ink)}
+.le-bline .le-bhead{display:inline-flex;align-items:center;min-height:48px;padding:0 4px 0 0;font:600 18px/1.25 var(--sans,inherit);color:var(--ink)}
 .le-say + .le-hint{margin-top:6px}
 /* saklar bahasa: kode bahasa yang sedang dipakai (ID/EN) */
 .tbact .tblang span{font-weight:700;font-size:13px;line-height:1;letter-spacing:.06em;color:var(--ink)}
@@ -3444,8 +3444,8 @@ html,body{background:var(--canvas)}
 .leaflet-bar.leaflet-control-zoom a,.leaflet-touch .leaflet-bar.leaflet-control-zoom a{width:40px;height:40px;line-height:40px;font-size:20px;background:var(--card);color:var(--ink);border-color:var(--line2)}
 @media (max-width:520px){
   /* bilah alat Timeline muat satu baris */
-  .crow .toggles{gap:6px}
-  .crow .toggles .btn:not(.link){flex:1 1 auto;justify-content:center;padding-inline:10px;white-space:nowrap}
+  .crow .toggles{gap:10px}
+  .crow .toggles .btn:not(.link){flex:1 1 auto;justify-content:center;padding-inline:8px;gap:6px;white-space:nowrap}
   /* kepala game: tombol bantuan tetap di kanan atas, nyawa dan skor di baris kedua */
   .ghead:has(.glives){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 12px}
   .ghead:has(.glives) .ghx{display:contents}
@@ -3875,8 +3875,9 @@ body[data-tab]>.boot{display:none}
 .le-gbd .sim-t i{background:color-mix(in srgb,var(--ink) 48%,var(--gbr))}
 .le-gbd .id .sim-t i{background:var(--acc-ink)}
 /* layar pendek: setelah dijawab, pilihan yang tidak dipakai disembunyikan supaya jawabannya tidak tertutup tanggapan */
+@media (max-height:860px){#lesson:has(.le-foot:is(.ok,.bad,.see)) .le-opt.dim:not(.big){display:none}}
+.le-opt{scroll-margin:12px}
 @media (max-height:740px){
-  #lesson:has(.le-foot:is(.ok,.bad,.see)) .le-opt.dim:not(.big){display:none}
   .le-opt.big{flex-direction:row;gap:12px;min-height:64px}
   .le-opt.big>.gb{width:40px;height:40px}
   .le-tanya:has(.le-bline) .le-gbq,.le-tanya:has(.le-opts:not(.two) .gb) .le-gbq:not(:has(.sc-fig)){display:none} /* pilihannya sudah bergambar */
@@ -3889,6 +3890,15 @@ body[data-tab]>.boot{display:none}
   .le-gbq .sc{max-height:138px}
   #lesson:has(.le-foot:is(.ok,.bad,.see)) .le-tanya>.le-kind{display:none}
 }
+/* soal yang tidak muat: gambarnya mengecil, lalu disembunyikan (kelasnya dipasang app.js) */
+.le-tanya.rapat{gap:14px}
+.le-tanya.rapat .le-gbq:not(:has(.sc-fig)){height:84px;padding:6px 8px}
+.le-tanya.rapat .le-gbq .gb{width:56px}
+.le-tanya.rapat .le-gbq .sc{max-height:138px}
+.le-tanya.rapat2 .le-gbq{display:none}
+:root[data-theme] .rapat2 :is(.le-opt:not(.big),.le-m,button.le-ev){min-height:48px;padding-block:5px}
+.rapat2 .le-hole>span:last-child{padding-block:11px}
+.rapat2 .le-opt>.gb{width:36px;height:36px}
 /* layar selesai: tulisan panjangnya dilipat */
 .le-lipat{max-width:520px;margin:14px auto 0;border-radius:16px;background:var(--paper);text-align:left}
 .le-lipat summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border-radius:16px;font-size:15px;list-style:none;cursor:pointer}
@@ -3904,3 +3914,51 @@ body[data-tab]>.boot{display:none}
 .le-lipat .pseel{padding:0 16px 10px}
 .le-lipat .pseel li{margin:0}
 .le-res .gb{width:24px;height:24px}
+
+/* ==== Tombol timbul: semua yang bisa diketuk punya sisi bawah setebal --tb dan turun waktu ditekan; yang cuma dibaca tetap rata.
+   Tebalnya dihitung di dalam kotak tombolnya, jadi jarak antar tombol sama persis dengan gap-nya. ==== */
+:root[data-theme]{--tb:4px;--btn-d:#432ba6;--tepi:#ddd7ec;--sela:12px}
+:root[data-theme=dark]{--btn-d:#5636c4;--tepi:#616a7c}
+/* tombol utama: ungu penuh dengan sisi ungu tua */
+:root[data-theme] :is(.pill.flame,.pill.dark,.btn.dark,.jn-go>span:last-child){border:0;border-radius:16px;padding-block:0 var(--tb);box-shadow:inset 0 calc(-1*var(--tb)) 0 var(--btn-d)!important}
+:root[data-theme] :is(.pill,.btn):is(.flame,.dark):disabled{box-shadow:none!important}
+/* tombol kedua, pilihan jawaban, dan kartu yang bisa diketuk: garis tepi dengan sisi bawah lebih tebal */
+:root[data-theme] :is(.pill:not(.flame,.dark),.btn:not(.dark,.link),.chip:not(.av),.filters .tab,.fxtoggle .tab,.life-eras .tab,.indtabs .tab,.famjump a,.pclose,.iact,.le-opt,.le-m,.le-chip,.le-w,button.le-ev,.qopt,.hopt,.gopt,.gsbtn,.gbc,.gdb,.gcard,.hubc,.tpc button,.tp-opt,.mn-r,.rpick,.rpnb,.rlu,.rstab,.mzans,.jalur-now,.lu-l,.lx-i){border:2px solid var(--tepi);border-bottom-width:var(--tb);box-shadow:none}
+:root[data-theme] :is(.le-opt,.le-m,.qopt,.hopt,.gopt,.tp-opt,.mn-r,.gdb,button.le-ev,.gbc,.gsbtn,.tpc button,.hubc,.rpick,.rpnb,.rlu,.mzans,.pill,.btn){border-radius:16px}
+:root[data-theme] :is(.chip:not(.av),.filters .tab,.fxtoggle .tab,.life-eras .tab,.indtabs .tab,.famjump a,.pclose,.rstab,.iact,.le-chip,.le-w,.pill.sm,.pill.sm:is(.flame,.dark),.btn:not(.gbig,.geact *,.grow2 *)){border-radius:12px}
+:root[data-theme] :is(.le-opt,.le-m,.le-chip,.le-w,button.le-ev,.qopt,.hopt,.gopt,.gbc,.gdb,.rlu,.rstab,.mzans,.mn-r,.tp-opt,.jalur-now){background:var(--gl2)}
+/* tombol bulat di samping jalan jadi sebentuk dengan tombol peta; kotak cari ikut sudut tombol */
+:root[data-theme] .lx-i{border-radius:16px}
+:root[data-theme] :is(.search,.gsearch) input{border-radius:12px}
+/* tinggi: 52 untuk tombol besar, 44 untuk yang kecil */
+:root[data-theme] :is(.pill,.btn.gbig,.jn-go>span:last-child){font-weight:700}
+:root[data-theme] .pill:not(.sm){min-height:52px;font-size:16px}
+:root[data-theme] .le-fin .pill{height:52px;font-size:16px}
+:root[data-theme] :is(.pill.sm,.btn,.chip:not(.av),.filters .tab,.fxtoggle .tab,.life-eras .tab,.indtabs .tab,.famjump a,.pclose,.iact,.sw-act){min-height:44px}
+:root[data-theme] :is(.gbig,.geact .btn,.grow2 .btn,.gsbtn,.shbtns .pill){min-height:52px}
+.jn-go>span:last-child{height:48px}
+/* keadaan: dipilih, benar, salah */
+:root[data-theme] :is(.le-opt.sel,.le-m.sel,.le-chip.sel,.tp-opt[aria-pressed=true],.ob-opt[aria-pressed=true],.tpc.on button,.rpick.on,.mzans[aria-pressed=true]){border-color:var(--acc-ink);background:color-mix(in srgb,var(--flame) 12%,var(--gl2));box-shadow:none}
+:root[data-theme] :is(.le-opt.right,.le-chip.right,.qopt.right,.hopt.right,.gopt.ok,.le-seq.right button.le-ev,.le-seq.wrong li.pos-ok button.le-ev){border-color:var(--ok);background:var(--okbg);color:var(--okink);opacity:1}
+:root[data-theme] :is(.le-opt.wrong,.qopt.wrong,.hopt.wrong,.gopt.bad,.le-seq.wrong li.pos-bad button.le-ev,.le-chip.used,.le-w.gone){border-color:transparent;background:var(--soft)}
+:root[data-theme] :is(.tab[aria-selected=true],.tab[aria-pressed=true],.chip[aria-pressed=true],#ftoggle[aria-expanded=true]):not(.tabbar *,.subin *){border-color:var(--btn-d);background:var(--btn) padding-box}
+/* jarak antar pilihan: satu ukuran di mana-mana */
+:root[data-theme] :is(.le-opts,.le-match,.le-match>div,.le-seq,.le-pool,.le-chips,.le-bpool,.qopts,.hopts,.gopts,.gdrow,.ob-opts,.tp-opts,.tpgridc,.mn,.ob-act,.geact,.grow2,.tp-act,.shbtns,.hubcards,.mzcmp,.rlearn,.grex,.svbtns,.cact,.ghub){gap:var(--sela)}
+:root[data-theme] :is(.famjump,.life-eras,.mapreg,.cpre,.cquick,.indtabs,.crow,.crow .toggles){gap:10px}
+.famjump a{display:inline-flex;align-items:center}
+.sht .tp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+@media (max-width:560px){.sht .tp-opts{grid-template-columns:minmax(0,1fr)}}
+:root[data-theme] :is(.fxtoggle,.qchips,.chips,.mzchips,.dl-days,.rlist,.rstabs,.gystep,.iacts,.svact){gap:10px}
+:root[data-theme] .gbch{gap:8px}
+/* ditekan: tombolnya turun, sisi bawahnya habis, dan letak yang lain tidak bergeser */
+:root[data-theme] :is(.pill.flame,.pill.dark,.btn.dark):active:not(:disabled),:root[data-theme] .jn-go:active>span:last-child{transform:translateY(var(--tb));box-shadow:none!important;clip-path:inset(0 0 var(--tb) round 16px)}
+:root[data-theme] :is(.pill:not(.flame,.dark),.btn:not(.dark,.link),.chip:not(.av),.filters .tab,.life-eras .tab,.indtabs .tab,.famjump a,.pclose,.iact,.le-opt,.le-m,.le-chip,.le-w,button.le-ev,.qopt,.hopt,.gopt,.gsbtn,.gbc,.gdb,.gcard,.hubc,.tpc button,.tp-opt,.mn-r,.rpick,.rpnb,.rlu,.rstab,.mzans,.jalur-now,.lu-l):active:not(:disabled){transform:translateY(2px);clip-path:inset(0 0 2px round 16px)}
+.gidemo .gquote{margin-bottom:var(--sela)}
+/* tombol Tutup di profil: sejajar tepi isinya, dan di HP duduk di dalam foto */
+.sheet-in>.pclose{top:clamp(20px,4vw,44px);right:clamp(20px,4vw,44px)}
+@media (max-width:640px){.sheet-in>.pclose{top:calc(clamp(20px,4vw,44px) + 10px);right:calc(clamp(20px,4vw,44px) + 10px)}}
+@media (max-width:400px){:root[data-theme] .shbtns{grid-template-columns:repeat(2,minmax(max-content,1fr))}:root[data-theme] .shbtns .pill{padding-inline:14px;font-size:15px}}
+:root[data-theme] .qhero .pill:not(.flame,.dark){background:var(--gl2)!important}
+:root[data-theme=light] .qhero .pill:not(.flame,.dark){border-color:#cfc3f2}
+/* mode gelap: ikon di pilihan jawaban diberi alas terang supaya garis tuanya terbaca */
+:root[data-theme=dark] .le-opt>.gb{border-radius:12px;padding:4px;background:#d9cffa}

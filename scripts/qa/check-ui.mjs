@@ -195,7 +195,7 @@ function styleSystem() {
   set(".jn-go,.pstep,.qcard,.gstage,.mzrail,.nplotw,.qhero,.dl-card,.col .cfaces,.map", "20px");
   set(".mzans,.lfee>div,.rpnb,.nlesson>p,.hubc,.cbars li,.lbars li", "16px", "18px");
   set(".lu-l,.mn-r,.rq,.rpick,.fabout,.tsteps,.ntscroll,.tpc button", "16px");
-  set(".mzqa>div,.nmbox,.simple,.ctx,.rhy,.mzleg,.gdb,.rlu,.rsrow li,.frlesson", "12px", "16px");
+  set(".mzqa>div,.nmbox,.simple,.ctx,.rhy,.mzleg,.rsrow li,.frlesson", "12px", "16px"); set(".gdb,.rlu", "16px", "16px"); // yang bisa diketuk memakai sudut tombol besar
   for (const e of document.querySelectorAll("summary")) if (seen(e) && getComputedStyle(e).display === "list-item" && getComputedStyle(e).listStyleType !== "none") out.push(`tombol buka-tutup memakai segitiga bawaan browser: "${e.textContent.trim().slice(0, 40)}"`);
   // sudut hanya boleh dari satu skala (sampai 8, lalu 12, 16, 20, atau bulat penuh), tulisan tidak dikapitalkan, foto tidak diwarnai abu-abu
   const boleh = v => v.endsWith("%") || parseFloat(v) <= 8 || [12, 16, 20].includes(parseFloat(v)) || parseFloat(v) >= 99;
@@ -361,7 +361,9 @@ async function voice(lang, berat) {
     async () => { // semua kartu: kalimat di halaman pertama dan kedua persis yang dibacakan, dan halaman Rinciannya juga punya bacaan
       const a = await open({ sound: false }), { p } = a; await a.go("belajar"); await p.evaluate(() => window.__learn.easy()); await p.waitForFunction(() => window.MUDAH);
       const r = await p.evaluate(() => { const L = window.__learn, o = []; for (const n of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", n.id); const S = L.S; S.queue.forEach((s, i) => { if (s.t !== "card") return; S.phase = "ask"; S.i = i; S.dalam = true; S.sub = 0; L.draw(); for (let sub = 0; sub < S.pages.length; sub++) { S.sub = sub; L.draw(); const e = document.querySelector("#lesson .le-in"); o.push([S.pages[sub], e.dataset.say, [...e.querySelectorAll(".le-kal .wzsay")].map(x => x.textContent).join(" ")]); } S.dalam = false; }); } return o; });
-      for (const [h, min] of [["main", 480], ["kata", 480], ["more", 400]]) { const x = r.filter(y => y[0] === h); if (x.length < min) fail(`kartu: halaman ${h} cuma ${x.length}`); const diam = x.filter(y => !spoken[y[1]]); if (diam.length) fail(`halaman ${h} tanpa bacaan Wizlet: ${diam.length} (${diam.slice(0, 5).map(y => y[1]).join()})`);
+      const kartu = await p.evaluate(() => Object.values(window.MUDAH).reduce((n, x) => n + Object.keys(x).length, 0)); if (kartu < 400) fail(`cuma ${kartu} kartu`); // tiap kartu punya halaman cerita dan halaman kata; kartu "Indonesia vs negara lain" cuma halaman cerita
+      const negara = await p.evaluate(() => window.__learn.nodes.filter(x => x.kind === "lesson" && x.l.steps.some(s => s.dunia)).length); if (negara < 20) fail(`cuma ${negara} kartu negara lain`);
+      for (const [h, min] of [["main", kartu + negara], ["kata", kartu], ["more", 400]]) { const x = r.filter(y => y[0] === h); if (x.length < min || (h !== "more" && x.length !== min)) fail(`kartu: halaman ${h} ada ${x.length}, seharusnya ${min}`); const diam = x.filter(y => !spoken[y[1]]); if (diam.length) fail(`halaman ${h} tanpa bacaan Wizlet: ${diam.length} (${diam.slice(0, 5).map(y => y[1]).join()})`);
         const lain = h === "more" ? [] : x.filter(y => y[2] !== spoken[y[1]]); if (lain.length) fail(`halaman ${h}: yang tampil beda dengan yang dibacakan: ${lain.length} (${lain.slice(0, 3).map(y => `${y[1]} "${y[2]}"`).join("; ")})`); }
       // setiap pertanyaan yang dibacakan punya rekaman, dan yang menyala di layar persis yang direkam
       const t = await p.evaluate(() => { const L = window.__learn, o = []; for (const n of L.nodes.filter(x => x.kind === "lesson")) { L.start("lesson", n.id); const S = L.S; S.queue.forEach((s, i) => { if (s.t === "card") return; S.phase = "ask"; S.i = i; L.draw(); const e = document.querySelector("#lesson .le-in"), w = [...e.querySelectorAll(".wzsay")]; if (/^u/.test(e.dataset.say) || w.length) o.push([e.dataset.say, w.map(x => x.textContent.replace(/\u00a0/g, "___")).join(" ")]); }); } return o; });
@@ -537,7 +539,7 @@ for (const m of MODES) {
       for (const m of window.__pathLayout()) put(m, n || "tamat");
       if (n) D[n] = { at: "2026-01-01", best: 100 };
     }
-    if (seq.length < 230) put(`cuma ${seq.length} langkah yang dicoba`, "semua"); return out; })) add(msg, `jalur, langkah ${at}`);
+    const ada = window.__learn.nodes.filter(x => x.kind === "lesson").length, mau = ada + window.PATHS.flatMap(t => t.stages).length + 1; if (ada < 150 || seq.length !== mau) put(`${seq.length} langkah yang dicoba, seharusnya ${mau} (${ada} pelajaran, ulangan tiap unit, dan tamat)`, "semua"); return out; })) add(msg, `jalur, langkah ${at}`);
   // jarak dari akhir jalur ke kotak Tentang sama dengan halaman lain
   const endL = await p.evaluate(() => Math.round(document.querySelector(".fabout").getBoundingClientRect().top - document.querySelector("#lpath").lastElementChild.getBoundingClientRect().bottom)), endO = modeOf(rhythm.map(([, g]) => g.end).filter(v => v != null));
   if (endO != null && Math.abs(endL - endO) > 2) add(`jarak ke kotak Tentang ${endL}px, halaman lain ${endO}px`, "halaman #belajar");
@@ -756,12 +758,17 @@ for (const m of MODES) {
       }
       if (s.t === "card" && await p.$("[data-le=dalam]") && !wrong) { await p.click("[data-le=dalam]"); await p.waitForTimeout(500); await check(`pelajaran ${id}: rinciannya`); }
       if (s.ph !== "ask" || s.t === "card") { await maju(p); continue; }
+      // pilihan jawaban: jaraknya 12px, sisi bawahnya timbul, dan (di layar yang cukup tinggi) semuanya terlihat tanpa menggulir
+      for (const x of await p.evaluate(() => { const o = [], st = document.querySelector("#lesson .le-stage"); for (const w of document.querySelectorAll("#lesson :is(.le-opts,.le-match,.le-match>div,.le-pool,.le-chips,.le-bpool)")) { const g = getComputedStyle(w); if (parseFloat(g.rowGap) !== 12 || parseFloat(g.columnGap) !== 12) o.push(`jarak pilihan bukan 12px (${w.className || "kolom pasangan"})`); }
+        for (const b of document.querySelectorAll("#lesson :is(.le-opt,.le-m,.le-chip:not(.used),.le-bpool .le-w:not(.gone),.le-pool .le-ev)")) if (getComputedStyle(b).borderBottomWidth !== "4px") o.push(`pilihan tidak timbul (${b.className})`);
+        if (innerHeight >= 780 && st.scrollHeight > st.clientHeight + 1) o.push("pilihan soal tidak muat di layar"); return [...new Set(o)]; })) add(x, `pelajaran ${id}: ${s.t}`);
       if (s.t === "match") { for (let q = 0; q < s.pairs; q++) { await p.click(`[data-m="L:${q}"]`); await p.click(`[data-m="R:${q}"]`); if (q === 1) await check(`pelajaran ${id}: match sebagian`); } await p.waitForTimeout(300); await check(`pelajaran ${id}: match dipasangkan`); await p.click(".le-go"); continue; }
       if (s.t === "build") { for (let i = 0; i < s.nw; i++) { await p.click(`[data-bw="P:${i}"]`); if (i === 1) await check(`pelajaran ${id}: susun sebagian`); } await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: susun dijawab`); await p.click(".le-go"); continue; }
       if (s.t === "order") { for (const i of s.its.sort((a, b) => a[1] - b[1]).map(x => x[0])) await p.click(`[data-ord="P:${i}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: order dijawab`); await p.click(".le-go"); continue; }
       let pick = s.ok; if (wrong && s.n > 1) { pick = (s.ok + 1) % s.n; wrong = false; }
       const salah = pick !== s.ok;
       await p.click(`[data-opt="${pick}"]`); await p.click(".le-go"); await p.waitForTimeout(300); await check(`pelajaran ${id}: ${s.t} dijawab`);
+      if (await p.evaluate(() => { const r = document.querySelector("#lesson .le-opt.right")?.getBoundingClientRect(), z = document.querySelector("#lesson .le-stage").getBoundingClientRect(); return r && (r.bottom > z.bottom + 1 || r.top < z.top - 1); })) add("jawaban yang benar tertutup tanggapan", `pelajaran ${id}: ${s.t}`);
       if (salah && await p.evaluate(() => { const q = window.__learn.S.queue, d = q.findIndex(x => x.dunia); return d >= 0 && q.length - 1 - d > 1; })) add("soal ulangan muncul sesudah kartu negara lain", id);
       await p.click(".le-go");
     }

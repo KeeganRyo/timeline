@@ -20,16 +20,17 @@ window.LEARN2.push({
         { t: "match", q: "Pasangkan kejadian dengan akibatnya", pairs: [["Gagal panen karena kurang hujan", "Supply turun, harga naik"], ["Panen sangat banyak", "Supply naik, harga turun"], ["Menjelang Lebaran", "Demand naik, harga naik"], ["Minuman yang dulu ramai sudah tidak dicari", "Demand turun, harga turun"]], why: "Supply itu jumlah barangnya. Demand itu jumlah yang mau membeli." },
         { t: "blank", q: "Harga tempat pembeli dan penjual bertemu disebut ___.", opts: ["equilibrium", "inflasi", "monopoli"], why: "Di harga itu, jumlah yang mau dibeli pas dengan jumlah yang dijual." }
       ] },
-    { id: "u15l2", title: "Harga dipatok, barang hilang", icon: "tag",
-      goal: "Tahu kenapa harga yang dikunci terlalu rendah bisa membuat barang susah dicari.",
-      recap: ["Price ceiling adalah batas harga paling tinggi.", "Kalau batasnya terlalu rendah, penjual malas menjual dan raknya kosong.", "Jual belinya bisa pindah ke pasar gelap."],
+    { id: "u15l2", title: "Saat harga dikunci", icon: "tag",
+      goal: "Tahu apa yang terjadi kalau harga dikunci terlalu rendah, atau terlalu tinggi.",
+      recap: ["Batas atas terlalu rendah: raknya kosong.", "Harga dasar adalah harga paling rendah, supaya petani tidak rugi.", "Harga dasar terlalu tinggi: barangnya menumpuk."],
       steps: [
         { t: "card", title: "Harga yang dikasih atap", lead: "Ceiling artinya langit-langit. Harganya tidak boleh naik melewati batas itu, supaya semua orang sanggup membeli.", art: "lock", flow: { h: "Kalau atapnya terlalu rendah", s: [["lock", "Harganya dikunci di bawah harga biasanya.", "key"], ["frown", "Penjual rugi, jadi malas menjual.", "bad"], ["users", "Pembelinya malah makin banyak, karena murah.", "bad"], ["package", "Raknya kosong.", "bad"]] }, anim: "patok", text: [] },
-        { t: "card", title: "Kaisar yang mengunci harga", lead: "Tahun 301, Kaisar Diocletianus di Romawi menentukan harga tertinggi untuk lebih dari seribu barang dan upah.", text: ["Yang melanggar dihukum berat. Hasilnya bukan seperti yang ia mau:"], flow: { s: [["eye-off", "Pedagang menyembunyikan barangnya.", "bad"], ["moon", "Orang jual beli diam-diam. Namanya pasar gelap.", "bad"], ["x", "Lama-lama aturannya tidak dipatuhi lagi.", "bad"]] }, see: "Dekret harga Diocletianus", anim: "koinmenipis" },
-        { t: "pick", q: "Kalau harga beras dipatok jauh di bawah harga pasar, apa yang paling mungkin terjadi?", opts: ["Beras langka dan muncul pasar gelap", "Petani menanam lebih banyak beras", "Harga beras di pasar gelap ikut turun"], why: "Penjual tidak mau rugi, jadi barangnya ditahan atau dijual diam-diam dengan harga lebih tinggi." },
-        { t: "card", title: "Minyak goreng 2022", anim: "mengalir", text: ["Di Indonesia pernah terjadi juga."], flow: { s: [["trending-up", "Awal 2022, harga sawit dunia melonjak. Minyak goreng dibuat dari sawit.", "key"], ["lock", "Pemerintah memasang harga tertinggi supaya tetap murah."], ["package", "Minyak goreng malah sempat susah dicari di toko.", "bad"], ["ship", "Pemerintah lalu sempat melarang penjualan ke luar negeri, supaya di sini cukup."]] }, see: "Larangan ekspor minyak goreng dan CPO" },
-        { t: "tf", q: "Batas harga dari Kaisar Diocletianus berhasil membuat semua barang murah.", a: false, why: "Pedagang menyembunyikan barangnya. Akhirnya aturan itu ditinggalkan." },
-        { t: "blank", q: "Batas harga tertinggi dari pemerintah disebut price ___.", opts: ["ceiling", "door", "window"], why: "Ceiling artinya langit-langit: harga tidak boleh naik melewatinya." }
+        { t: "pick", q: "Kalau harga beras dipatok jauh di bawah harga pasar, apa yang paling mungkin terjadi?", opts: ["Beras jadi susah dicari", "Petani menanam lebih banyak beras", "Penjual membuka lebih banyak toko"], why: "Penjual tidak mau rugi, jadi barangnya ditahan atau dijual diam-diam dengan harga lebih tinggi." },
+        { t: "card", title: "Panen raya", lead: "Waktu panen, padinya banyak sekali. Harganya bisa jatuh, dan petani rugi.", text: [], art: "wheat", flow: { s: [["wheat", "Pemerintah menentukan harga beli paling rendah. Namanya harga dasar.", "key"], ["warehouse", "Bulog, pengurus beras negara, membeli padinya lalu menyimpannya di gudang."], ["store", "Saat beras mahal, simpanan itu dijual supaya harganya turun lagi.", "good"]] }, anim: "lantai", nm: null },
+        { t: "pick", q: "Pemerintah menjaga supaya harga padi tidak jatuh. Siapa yang langsung terbantu?", opts: ["Petani", "Pembeli beras", "Penjual beras dari luar negeri"], why: "Pembeli justru ingin harganya murah. Itulah tarik-menariknya.", anim: "lantai" },
+        { t: "card", title: "Gunung mentega di Eropa", lead: "Tahun 1970-an dan 1980-an, Eropa berjanji harga susu dan mentega akan tetap tinggi.", text: [], art: "warehouse", flow: { s: [["trending-up", "Harganya dijamin tinggi.", "key"], ["factory", "Peternak membuat sebanyak mungkin."], ["warehouse", "Yang tidak laku dibeli pemerintah, lalu menumpuk di gudang.", "bad"]] }, post: ["Orang menyebutnya \"gunung mentega\". Aturannya lalu diubah pelan-pelan."], anim: "none", nm: null },
+        { t: "order", q: "Susun: bagaimana gunung mentega terjadi", chain: ["Harga dijamin tinggi", "Peternak membuat sebanyak-banyaknya", "Tidak semuanya terbeli", "Sisanya menumpuk di gudang"], why: "Harga itu seperti pesan. Kalau pesannya 'terus buat', orang terus membuat.", anim: "none" },
+        { t: "match", q: "Pasangkan aturan harga dengan akibatnya", pairs: [["Batas atasnya terlalu rendah", "Raknya kosong"], ["Harga dasarnya terlalu tinggi", "Barangnya menumpuk di gudang"], ["Harganya tidak diatur", "Naik turun mengikuti pembeli dan penjual"]], why: "Batas atas melindungi pembeli. Harga dasar melindungi petani. Kalau terlalu jauh dari harga biasanya, dua-duanya bisa meleset." }
       ] },
     { id: "u15l3", title: "Satu penjual atau banyak?", icon: "crown",
       goal: "Mengerti kenapa jumlah penjual memengaruhi harga.",
@@ -121,6 +122,8 @@ window.LEARN2.push({
         { t: "card", title: "Siapa yang dihitung menganggur?", lead: "Tidak semua orang yang tidak bekerja dihitung. Namanya pengangguran terbuka, dan ada syaratnya.", art: "users", text: ["Orang yang bekerja ditambah orang yang mencari kerja, disebut angkatan kerja."], vs: { a: ["search", "Dihitung", "Tidak bekerja, dan sedang mencari kerja."], b: ["graduation-cap", "Tidak dihitung", "Tidak sedang mencari kerja, misalnya mahasiswa atau ibu rumah tangga."] }, anim: "nganggur" },
         { t: "pick", q: "Siapa yang dihitung sebagai pengangguran terbuka?", opts: ["Lulusan SMA yang sedang melamar kerja", "Mahasiswa yang fokus kuliah", "Pensiunan yang tidak mencari kerja"], why: "Pengangguran terbuka hanya menghitung yang tidak bekerja dan sedang mencari kerja." },
         { t: "card", title: "Bekerja, tapi rapuh", lead: "Pengangguran di Indonesia kelihatan rendah. Sebabnya, banyak orang mengerjakan apa saja supaya bisa makan.", art: "users-round", text: ["Misalnya jadi ojek, jualan gorengan, atau buruh harian."], tip: "Mereka disebut pekerja informal: tanpa kontrak, tanpa gaji tetap. Jumlahnya lebih dari separuh pekerja Indonesia. Yang punya kontrak disebut pekerja formal.", anim: "informal" },
+        { t: "card", title: "Kenapa susah jadi formal?", lead: "Bukan karena malas. Ada sebabnya.", text: [], art: "circle-help", list: [["file-text", "Izin dan pajak", "Terasa mahal dan ribet untuk warung kecil."], ["factory", "Pabriknya kurang banyak", "Pekerjaan berkontrak tidak cukup untuk semua orang."], ["globe", "Bukan cuma di sini", "Lebih dari separuh pekerja di dunia juga informal."]], anim: "none", nm: null },
+        { t: "pick", q: "Seorang pedagang sakit seminggu. Apa risikonya yang tidak dialami pegawai kantoran?", opts: ["Penghasilannya berhenti seketika", "Harus membayar pajak dua kali", "Kehilangan KTP"], why: "Karena itu dana darurat dan BPJS mandiri sangat berarti bagi mereka.", anim: "none" },
         { t: "card", title: "Yang luput dari PDB", art: "eye-off", text: ["Ada hal penting yang tidak dihitung:"], list: [["house", "Kerja di rumah", "Memasak dan mengasuh anak sendiri, karena tidak ada yang dibayar."], ["leaf", "Alam yang rusak", "Hutan ditebang malah menambah PDB, karena kayunya dijual."]], post: ["Kuznets sendiri sudah mengingatkan: angka ini tidak cukup untuk tahu apakah rakyatnya sejahtera."], see: "Kuznets menghitung pendapatan nasional Amerika", anim: "pdb" },
         { t: "tf", q: "Memasak untuk keluarga sendiri ikut dihitung dalam PDB.", a: false, why: "PDB hanya menghitung yang dibayar atau dijual. Pekerjaan di rumah tidak dibayar, walaupun sangat penting." },
         { t: "match", q: "Pasangkan orangnya dengan statusnya", pairs: [["Melamar kerja tiap minggu", "Pengangguran terbuka"], ["Pengemudi ojek daring tanpa kontrak", "Pekerja informal"], ["Pegawai dengan kontrak dan BPJS", "Pekerja formal"], ["Mahasiswa yang fokus kuliah", "Bukan angkatan kerja"]], why: "Pengangguran hanya menghitung yang sedang mencari kerja. Yang fokus kuliah tidak dihitung, dan yang bekerja tanpa kontrak masuk pekerja informal." }
@@ -156,15 +159,14 @@ window.LEARN2.push({
         { t: "order", q: "Dari teori dagang sampai perang tarif. Urutkan dari yang paling lama", items: ["Ricardo menjelaskan keunggulan komparatif", "WTO berdiri", "Perang dagang Amerika–Tiongkok", "Tarif 'Liberation Day' Trump"], why: "Ricardo 1817, WTO 1995, perang dagang Amerika–Tiongkok 2018, tarif Liberation Day 2025." }
       ] },
     { id: "u18l3", title: "Rantai pasok global", icon: "container",
-      goal: "Tahu apa itu rantai pasok, dan bagaimana Indonesia berusaha naik kelas.",
-      recap: ["Rantai pasok: satu barang dibuat bersama oleh banyak negara.", "Sejak masuk WTO tahun 2001, Tiongkok jadi pabrik dunia.", "Hilirisasi: mengolah bahan mentah di sini dulu, baru dijual."],
+      goal: "Tahu apa itu rantai pasok, dan kenapa Tiongkok jadi pabrik dunia.",
+      recap: ["Rantai pasok: satu barang dibuat bersama oleh banyak negara.", "Sejak masuk WTO tahun 2001, Tiongkok jadi pabrik dunia.", "Kalau satu negara terganggu, barang di banyak negara ikut terlambat."],
       steps: [
         { t: "card", title: "Satu HP, banyak negara", art: "smartphone", text: ["Barang yang dibuat bersama oleh banyak negara begini punya nama: rantai pasok."], flow: { s: [["pencil-line", "Dirancang di Amerika."], ["cpu", "Chip, otaknya, dibuat di Taiwan."], ["smartphone", "Layarnya dibuat di Korea."], ["factory", "Dirakit di Tiongkok atau Vietnam."], ["store", "Dijual di Indonesia.", "key"]] }, tip: "Barangnya jadi murah. Tapi kalau satu negara terganggu, semuanya bisa macet.", anim: "rantai" },
+        { t: "pick", q: "Kenapa satu ponsel dibuat di banyak negara?", opts: ["Tiap negara mengerjakan bagian yang paling ia kuasai", "Supaya pengirimannya lebih lama", "Karena ada undang-undangnya"], why: "Hasilnya lebih murah. Tapi kalau satu negara berhenti, semuanya ikut macet.", rel: ["WTO berdiri", "Tiongkok masuk WTO", "Smelter nikel Morowali diresmikan", "Larangan ekspor bijih nikel"] },
         { t: "card", title: "Pabrik dunia", art: "factory", text: ["Aturan dagang antarnegara diurus sebuah lembaga bernama WTO, sejak 1995."], flow: { s: [["earth", "2001: Tiongkok bergabung dengan WTO.", "key"], ["factory", "Banyak pabrik dari seluruh dunia pindah ke sana."], ["trophy", "Sekitar sepuluh tahun kemudian, ekonomi Tiongkok jadi terbesar kedua di dunia, menyalip Jepang.", "good"]] }, see: "Tiongkok masuk WTO", anim: "pabrikdunia" },
         { t: "pick", q: "Apa kelemahan rantai pasok global?", opts: ["Gangguan di satu negara bisa menghambat produksi di banyak negara", "Barang jadi lebih mahal", "Negara tidak bisa berdagang"], why: "Saat pandemi, pabrik chip yang tutup sempat menghentikan produksi mobil di seluruh dunia." },
-        { t: "card", title: "Diolah dulu, baru dijual", art: "pickaxe", text: ["Bahan mentah harganya murah. Kalau diolah dulu di dalam negeri, harganya naik. Ini namanya hilirisasi."], vs: { a: ["pickaxe", "Dulu", "Indonesia menjual batu nikel mentah dengan harga murah."], b: ["factory", "Sejak 2020", "Nikel mentah dilarang dijual ke luar. Harus diolah dulu di sini, di pabrik yang disebut smelter."] }, tip: "Nikel dipakai antara lain untuk baterai mobil listrik.", see: "Larangan ekspor bijih nikel", anim: "hilir" },
-        { t: "tf", q: "Hilirisasi artinya mengolah bahan mentah di dalam negeri sebelum diekspor.", a: true, why: "Hilir artinya ke arah muara: mendekati produk jadi yang harganya lebih tinggi." },
-        { t: "order", q: "Dari WTO ke hilirisasi nikel. Urutkan dari yang paling lama", items: ["WTO berdiri", "Tiongkok masuk WTO", "Smelter nikel Morowali diresmikan", "Larangan ekspor bijih nikel"], why: "WTO 1995, Tiongkok masuk WTO 2001, smelter Morowali 2015, larangan ekspor bijih nikel 2020." }
+        { t: "order", q: "Susun perjalanan sebuah HP", chain: ["Dirancang di Amerika", "Chip dan layarnya dibuat di Taiwan dan Korea", "Dirakit di Tiongkok atau Vietnam", "Dijual di toko"], why: "Kalau satu negara saja terganggu, HP-nya terlambat sampai ke toko." }
       ] }
   ]
 });
@@ -336,7 +338,7 @@ window.LEARN2.push({
 // ---------------------------------------------------------------- Central Banking Deep Dive
 window.LEARN2.push({
   id: "u22", title: "Central Banking Deep Dive", icon: "landmark",
-  desc: "Bagaimana bank sentral menggerakkan bunga, mencetak uang, menyelamatkan bank, dan kenapa ia harus independen.",
+  desc: "Dari mana bank sentral berasal, dan kenapa ia harus independen.",
   lessons: [
     { id: "u22l1", title: "Dari Stockholm ke Thamrin", icon: "landmark",
       goal: "Tahu dari mana bank sentral berasal dan apa tugasnya.",
@@ -345,20 +347,9 @@ window.LEARN2.push({
         { t: "card", title: "Bank sentral pertama", art: "landmark", text: ["Bank sentral adalah banknya para bank. Awalnya, raja dan negara cuma butuh tempat meminjam."], flow: { s: [["landmark", "1668: Riksbank berdiri di Swedia. Sering disebut bank sentral tertua."], ["crown", "1694: Bank of England berdiri untuk meminjami raja yang sedang berperang."], ["printer", "Lama-lama hanya bank ini yang boleh mencetak uang kertas.", "key"]] }, see: "Bank of England didirikan", anim: "raja" },
         { t: "card", title: "Penolong terakhir", lead: "Kalau semua orang mengambil uangnya bersamaan, bank yang sehat pun bisa jatuh.", art: "life-buoy", text: ["Uangmu tidak semuanya disimpan di lemari besi. Sebagian sedang dipinjam orang lain. Bank sentral bisa meminjami uang darurat, supaya orang tenang lagi."], tip: "Tugas ini disebut lender of last resort, penolong terakhir. Bank sentral Amerika, The Fed, dibuat tahun 1913 setelah bank-bank di sana diserbu orang tahun 1907.", see: "Bank sentral Amerika (The Fed) dibentuk", anim: "rush" },
         { t: "match", q: "Pasangkan tugas bank sentral dengan contohnya", pairs: [["Menjaga nilai uang", "Mengatur suku bunga supaya harga tidak naik cepat"], ["Menjaga pembayaran", "Mengatur QRIS dan transfer antar bank"], ["Lender of last resort", "Meminjami bank yang kehabisan uang tunai"]], why: "Nilai uang, pembayaran, dan menolong bank saat panik." },
-        { t: "card", title: "Bank Indonesia", art: "landmark", text: ["Dulu namanya De Javasche Bank, bank pencetak uang zaman Belanda. Tahun 1953 bank ini jadi Bank Indonesia, disingkat BI. Tugasnya sekarang:"], list: [["banknote", "Menjaga nilai rupiah", "Supaya harga tidak naik terlalu cepat."], ["qr-code", "Menjaga pembayaran", "Seperti transfer dan QRIS."], ["shield-check", "Ikut menjaga bank-bank tetap sehat"]], see: "Bank Indonesia berdiri", anim: "bank" },
+        { t: "card", title: "Bank Indonesia", art: "landmark", text: ["Dulu namanya De Javasche Bank, bank pencetak uang zaman Belanda. Tahun 1953 bank ini jadi Bank Indonesia, disingkat BI. Tugasnya sekarang:"], list: [["banknote", "Menjaga nilai rupiah", "Supaya harga tidak naik terlalu cepat. Alatnya suku bunga bernama BI Rate."], ["qr-code", "Menjaga pembayaran", "Seperti transfer dan QRIS."], ["shield-check", "Ikut menjaga bank-bank tetap sehat"]], see: "Bank Indonesia berdiri", anim: "bank" },
         { t: "tf", q: "Kamu bisa membuka tabungan di Bank Indonesia seperti di bank biasa.", a: false, why: "Bank sentral melayani pemerintah dan bank-bank, bukan perorangan." },
         { t: "order", q: "Lahirnya bank sentral. Urutkan dari yang paling lama", items: ["Bank of England didirikan", "Bank sentral Amerika (The Fed) dibentuk", "Bank Indonesia berdiri", "Bank Indonesia menjadi independen"], why: "Bank of England 1694, The Fed 1913, Bank Indonesia 1953, BI independen 1999." }
-      ] },
-    { id: "u22l2", title: "BI rate dan alat-alatnya", icon: "gauge",
-      goal: "Bisa menjelaskan bagaimana satu suku bunga menjalar ke mana-mana.",
-      recap: ["Kalau BI Rate naik, bunga tabungan dan pinjaman ikut naik.", "Bunga naik: harga lebih tenang. Bunga turun: orang lebih banyak belanja.", "Hasilnya baru terasa berbulan-bulan kemudian."],
-      steps: [
-        { t: "card", title: "Satu angka, banyak efek", art: "gauge", text: ["Angka itu namanya BI Rate. Lihat jalannya:"], flow: { s: [["landmark", "BI Rate naik.", "key"], ["percent", "Bank-bank ikut menaikkan bunga tabungan dan pinjaman."], ["shopping-cart", "Orang dan perusahaan menunda berutang dan belanja."], ["thermometer", "Pembeli berkurang, jadi harga naik lebih pelan.", "good"]] }, anim: "rem" },
-        { t: "pick", q: "Harga-harga naik terlalu cepat. Apa yang biasanya dilakukan bank sentral?", opts: ["Menaikkan suku bunga acuan", "Menurunkan suku bunga acuan", "Membagikan uang tunai"], why: "Meminjam jadi mahal dan menabung jadi menarik, jadi orang belanja lebih sedikit." },
-        { t: "card", title: "Obat yang pahit", art: "thermometer", text: ["Bunga tinggi bisa menahan harga, tapi ada akibatnya."], list: [["percent", "Akhir 1970-an", "Harga di Amerika naik lebih dari 10 persen setahun. Paul Volcker, kepala The Fed, menaikkan bunga sampai sekitar 20 persen. Harga tenang, tapi banyak orang kehilangan kerja."], ["trending-up", "2022", "Harga naik cepat setelah pandemi. The Fed menaikkan bunga paling cepat dalam 40 tahun."]], see: "Volcker menaikkan suku bunga", anim: "obat" },
-        { t: "card", title: "Rupiah ikut kena", art: "circle-dollar-sign", text: ["Bunga di Amerika ikut menentukan kuat lemahnya rupiah."], flow: { s: [["percent", "Bunga di Amerika naik.", "key"], ["plane", "Investor memindahkan uangnya ke sana, juga dari Indonesia.", "bad"], ["trending-down", "Rupiah melemah.", "bad"], ["landmark", "BI sering ikut menaikkan bunga supaya rupiah tidak jatuh terlalu dalam."]] }, see: "The Fed menaikkan bunga tercepat dalam 40 tahun", anim: "modal" },
-        { t: "tf", q: "Begitu suku bunga dinaikkan, harga-harga berhenti naik besoknya.", a: false, why: "Butuh berbulan-bulan, bahkan lebih dari setahun. Karena itu bank sentral harus melihat jauh ke depan." },
-        { t: "match", q: "Pasangkan keputusan dengan tujuannya", pairs: [["Menaikkan bunga", "Harga naik lebih pelan, rupiah lebih kuat"], ["Menurunkan bunga", "Orang lebih banyak meminjam dan belanja"], ["Menjual simpanan dolar", "Menahan rupiah supaya tidak jatuh"]], why: "Bunga adalah alat utamanya. Simpanan dolar untuk keadaan darurat." }
       ] },
     { id: "u22l3", title: "QE dan independensi", icon: "printer",
       goal: "Tahu apa itu QE, dan kenapa bank sentral tidak boleh disuruh-suruh politisi.",
@@ -461,15 +452,16 @@ window.LEARN2.push({
   id: "u26", title: "Fintech & Digital Money", icon: "qr-code",
   desc: "QRIS, dompet digital, bank digital, kripto, dan rupiah digital: uang yang makin tidak berwujud.",
   lessons: [
-    { id: "u26l1", title: "QRIS dan dompet digital", icon: "qr-code",
-      goal: "Tahu bedanya QRIS, dompet digital, dan bank digital.",
-      recap: ["QRIS: satu kode untuk semua aplikasi.", "Dompet digital berisi uang elektronik, bukan tabungan bank.", "Bank digital adalah bank sungguhan. Tabungannya bisa dijamin LPS."],
+    { id: "u26l1", title: "Membayar lewat HP", icon: "qr-code",
+      goal: "Tahu cara kerja satu kode untuk semua aplikasi, dan bedanya dompet digital dengan bank digital.",
+      recap: ["QRIS: satu kode untuk semua aplikasi. India dan Brasil punya yang mirip.", "Dompet digital berisi uang elektronik, bukan tabungan bank.", "Bank digital adalah bank sungguhan. Tabungannya bisa dijamin LPS."],
       steps: [
         { t: "card", title: "Satu kode untuk semua", art: "qr-code", text: ["Dulu tiap aplikasi punya kode sendiri. Meja warung penuh kertas kode."], flow: { s: [["qr-code", "2019: Bank Indonesia membuat satu kode untuk semua aplikasi. Namanya QRIS.", "key"], ["calendar-check", "1 Januari 2020: semua kode pembayaran di Indonesia wajib memakainya."], ["plane", "Sekarang bisa dipakai juga di beberapa negara tetangga.", "good"]] }, see: "QRIS diluncurkan", anim: "digital" },
+        { t: "pick", q: "Apa gunanya QRIS untuk pedagang kecil?", opts: ["Satu kode menerima bayaran dari banyak aplikasi", "Tidak perlu membayar pajak", "Harga barang otomatis turun"], why: "Dulu pedagang harus memajang banyak kode. Sekarang cukup satu." },
+        { t: "card", title: "Negara lain juga punya", lead: "Caranya mirip: jalannya dibuat bersama, lalu semua aplikasi boleh lewat.", text: [], art: "globe", list: [["map-pin", "Indonesia: QRIS", "Sejak 2019. Satu kode untuk semua."], ["map-pin", "India: UPI", "Sejak 2016. Kirim uang antar-bank langsung lewat HP."], ["map-pin", "Brasil: Pix", "Sejak 2020, dibuat bank sentralnya. Sekarang lebih sering dipakai daripada kartu."]], anim: "none", nm: null },
+        { t: "tf", q: "Membayar pakai QRIS berarti memakai uang baru.", a: false, why: "Uangnya tetap rupiah. QRIS hanya jalannya.", anim: "none" },
         { t: "card", title: "Dompet digital dan bank digital", art: "smartphone", text: ["Dua-duanya ada di HP, tapi isinya berbeda."], vs: { a: ["wallet", "Dompet digital", "Contohnya GoPay, OVO, DANA. Isinya uang elektronik yang diatur Bank Indonesia. Tidak dijamin LPS."], b: ["landmark", "Bank digital", "Bank sungguhan lewat HP, diawasi OJK. Tabungannya dijamin LPS kalau syaratnya dipenuhi."] }, see: "Gojek didirikan", anim: "bank" },
         { t: "match", q: "Pasangkan dengan penjelasannya", pairs: [["Saldo dompet digital", "Uang elektronik, diatur Bank Indonesia"], ["Tabungan di bank digital", "Diawasi OJK dan dijamin LPS"], ["QRIS", "Satu kode untuk semua aplikasi"]], why: "Dompet digital bukan bank. Bank digital adalah bank sungguhan." },
-        { t: "pick", q: "Apa gunanya QRIS untuk pedagang kecil?", opts: ["Satu kode menerima bayaran dari banyak aplikasi", "Tidak perlu membayar pajak", "Harga barang otomatis turun"], why: "Dulu pedagang harus memajang banyak kode. Sekarang cukup satu." },
-        { t: "tf", q: "Saldo dompet digital dijamin LPS seperti tabungan bank.", a: false, why: "LPS menjamin simpanan di bank. Dompet digital adalah uang elektronik dengan aturan perlindungan sendiri dari BI." },
         { t: "card", title: "Uang yang tidak terasa", art: "eye-off", tip: "Sebulan sekali, buka riwayat belanja di aplikasimu. Lihat ke mana uangnya pergi.", anim: "ketuk", text: ["Beberapa penelitian menemukan: orang cenderung belanja lebih banyak kalau tidak memegang uangnya."] }
       ] },
     { id: "u26l2", title: "Kripto: janji dan risiko", icon: "bitcoin",
@@ -777,7 +769,7 @@ window.LEARN_WHY = {
   u0l2: "Setiap pilihan ada harganya, walau tidak selalu berupa uang. Kalau kamu bisa melihatnya, memilih jadi lebih mudah.",
   u0l3: "Kata ekonomi muncul di berita setiap hari. Ternyata artinya dekat sekali: mengurus rumah.",
   u15l1: "Kamu sudah tahu kenapa cabai bisa mahal. Sekarang kenalan dengan dua pihak yang menarik harganya.",
-  u15l2: "Harga murah kedengarannya enak. Tapi kalau dipaksa, barangnya bisa hilang dari rak.",
+  u15l2: "Pemerintah bisa mengunci harga dari atas atau dari bawah. Dua-duanya punya akibat.",
   u15l3: "Kalau penjualnya cuma satu, ia bebas memasang harga. Itu sebabnya saingan bagus untuk pembeli.",
   u29l1: "Belajar satu jam lagi atau tidur? Keputusan sehari-hari biasanya soal tambah sedikit atau berhenti.",
   u29l2: "Mau jualan? Kamu perlu tahu harus laku berapa supaya tidak rugi.",
@@ -791,9 +783,8 @@ window.LEARN_WHY = {
   u1l2: "Selembar kertas bisa membeli sepiring nasi. Aneh, kan? Ini cerita bagaimana kertas menjadi uang.",
   u1l3: "Sekarang orang membayar pakai HP. Uangnya ke mana? Ternyata cuma angkanya yang pindah.",
   u2l1: "Uang di bank tidak tidur di lemari besi. Kalau tahu ke mana uangnya pergi, kamu tahu kenapa bank ada.",
-  u2l2: "Bank bisa jatuh dalam hitungan hari kalau semua orang panik. Kalau tahu sebabnya, kamu bisa tetap tenang.",
   u2l3: "Ada yang menjaga tabunganmu dan ada yang mengawasi bank. Kenalan dulu dengan keduanya.",
-  u3l1: "Kenapa bakso makin mahal tiap tahun? Kita ingat lagi inflasi, lalu cari penyebabnya.",
+  u3l1: "Kenapa bakso makin mahal tiap tahun? Kita ingat lagi penyebabnya, lalu hitung kapan harganya jadi dua kali lipat.",
   u3l2: "Pernah ada negara yang uangnya begitu banyak sampai dibawa pakai keranjang untuk membeli roti.",
   u3l3: "Saat Bank Indonesia mengubah bunga, cicilan dan tabungan ikut berubah. Ini sebabnya.",
   u17l1: "\"Ekonomi tumbuh 5 persen.\" Apanya yang tumbuh? Yang dimaksud adalah PDB.",
@@ -806,7 +797,6 @@ window.LEARN_WHY = {
   u30l5: "Rupiah melemah dan barang impor jadi mahal. Semuanya berhubungan dengan uang yang keluar masuk negara.",
   u4l1: "Harga HP, tiket pesawat, dan bensin ikut berubah saat harga dolar berubah.",
   u4l2: "Dulu harga dolar dijaga pemerintah, sekarang bebas bergerak. Bedanya terasa sampai ke dompet.",
-  u4l3: "Tahun 1998 harga melonjak, bank tutup, dan presiden turun. Awalnya dari harga dolar.",
   u18l1: "Lihat barang di sekitarmu. Hampir semuanya melibatkan negara lain.",
   u18l2: "Kalau sebuah negara memajaki barang dari luar, siapa yang membayar? Jawabannya sering mengejutkan.",
   u18l3: "HP di tanganmu dibuat oleh banyak negara. Satu saja terganggu, semuanya ikut lambat.",
@@ -844,7 +834,6 @@ window.LEARN_WHY = {
   u8l2: "Dengan utang, usaha bisa cepat besar. Dengan utang juga, usaha bisa cepat jatuh.",
   u8l3: "Obligasi dan bunga itu seperti dua anak di jungkat-jungkit. Satu naik, satu turun.",
   u22l1: "Bank sentral menjaga nilai uang di dompetmu. Ini cerita asalnya.",
-  u22l2: "Satu angka dari Bank Indonesia bisa mengubah cicilan rumah orang tuamu.",
   u22l3: "Bank sentral pernah membuat uang baru dalam jumlah raksasa. Kenapa boleh, dan siapa yang mengawasi?",
   u9l1: "Minyak goreng di dapurmu ikut harga dunia. Itu sebabnya bisa tiba-tiba mahal atau hilang dari toko.",
   u9l2: "Batu bara membuat banyak orang kaya, dan juga membuat polusi. Harganya naik turun dengan tajam.",
@@ -853,7 +842,6 @@ window.LEARN_WHY = {
   u24l2: "Dunia mulai meninggalkan batu bara. Ini akan terasa sampai ke tagihan listrikmu.",
   u24l3: "Banyak barang mengaku ramah lingkungan. Mana yang sungguhan?",
   u10l1: "Sakit, HP rusak, atau kehilangan pekerjaan bisa terjadi kapan saja. Uang jaga-jaga membuatmu tetap tenang.",
-  u10l2: "Uang bisa tumbuh diam-diam, bisa juga menyusut diam-diam. Satu angka membantumu menghitung keduanya.",
   u10l3: "Setiap tahun banyak orang kehilangan tabungannya karena ditipu. Kalau tahu tandanya, kamu bisa menghindar.",
   u25l1: "Kartu kredit dan paylater membuat belanja terasa ringan. Beratnya datang belakangan.",
   u25l2: "\"Cuma 1 persen sebulan\" kedengarannya murah. Kadang aslinya hampir dua kali lipat.",

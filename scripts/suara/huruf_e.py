@@ -7,7 +7,7 @@ from transformers import Wav2Vec2Config, Wav2Vec2ForCTC
 
 # semua e dibaca ë, kecuali yang ditulis é di sini. Kata baru yang memakai é harus ditambahkan
 TALING = """koléra agrégat amérika anéh anéhnya antré antréan apoték argéntina asét asimétris bé béa bébannya bébas béda bédanya bénsin bénsinnya berbéda berédar berhémat bersepéda bésok boléh cék céléngan céléngannya célsius cétak daérah dé défénsif
-défisit déh démografi dénmark dévaluasi dévisa déwasa diboléhkan dicétak dicorét diléma diperdébatkan ditémpél ditémpéli dividén dompét écéran éf éfék éféknya éféktif éh ékonom ékonomi ékonomimu ékonominya ékor ékornya ékspansi ékspor
+défisit déh démografi dénmark dévaluasi dévisa déwasa diboléhkan dicétak dicorét diléma diperdébatkan ditémpél ditémpéli dividén dompét dompétmu écéran éf éfék éféknya éféktif éh ékonom ékonomi ékonomimu ékonominya ékor ékornya ékspansi ékspor
 ékspornya éksportir éksternalitas ékuitas él émbargo émbér émirat én énak éropa és ésnya générasi génératif gésér goréng goréngan goréngnya hébat hotél idé idénya ilégal indéks indéksnya indépéndén indonésia inséntif internét invéstasi
 invéstor jé jelék jérman kagét kakék kakéknya kaméra kaptén kartél keléréng kerén keséhatan konsér koréa krédit kué kuénya lébar léwat lokét macét matématika média médici méjanya melébar mémang membédakan membédakannya mencétak menconték
 mencorét menémpél menémpélkan menéror mengantré mengécék mengerémnya mentéga mentéganya menyéwakan menyéwanya merdéka meréka merékalah méréknya méwah minimarkét monétér négatif nénék norwégia oké oléh oléng ojék omzét pakétmu pamér panén
