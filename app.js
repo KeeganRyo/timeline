@@ -2088,7 +2088,7 @@
     };
     window.TL_ONBOARD = openOb;
     let obgo = false; try { obgo = sessionStorage.getItem("tl.obgo") === "1"; sessionStorage.removeItem("tl.obgo"); } catch {}
-    if (obgo || (fresh() && /^#?(beranda|top|belajar)?$/.test(location.hash))) setTimeout(openOb, obgo ? 0 : 350);
+    if (obgo || (fresh() && /^#?(beranda|top|belajar)?$/.test(location.hash))) queueMicrotask(openOb); // tepat sesudah file ini selesai, sebelum layar sempat digambar: halaman Learn tidak berkedip dulu
     // k = nomor tetap sebuah langkah (asal.js): kartu baru boleh disisipkan tanpa menggeser progres yang sudah tersimpan
     const stepKey = (l, i) => `${l.id}:${l.steps[i].k ?? i}`;
     const findStep = k => {

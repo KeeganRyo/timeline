@@ -3789,3 +3789,13 @@ body.lock .jalur-now,body:has(.jn.open) .jalur-now{visibility:hidden}
 :root[data-theme] .sht .hcard .hbub{padding:0;background:none!important}
 .sht .hbub::before{display:none}
 .sht .hq{font-weight:700;line-height:1.28}
+/* Saat app baru dibuka: sebelum app.js memilih halaman (body[data-tab]), isi halaman lain dan tombol yang masih kosong tidak ditampilkan.
+   Kalau jaringannya lambat (lebih dari ,4 detik), Wizlet menunggu di tengah layar sampai jalur pelajarannya siap. */
+body:not([data-tab])>.band{display:none}
+body:not([data-tab]) .topbar :is(.tabbar,.tbst):empty{visibility:hidden}
+body:not([data-tab]) .topbar::before{background:var(--canvas);box-shadow:none}
+.boot{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;animation:fade0 .3s .4s both}
+.boot svg{width:112px;height:112px;animation:bob 1.6s ease-in-out infinite}
+body[data-tab]>.boot{display:none}
+@keyframes fade0{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.boot svg{animation:none}}
