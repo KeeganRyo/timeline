@@ -83,10 +83,10 @@
   // nada (Hz): pentatonik C mayor
   const N = { C4: 261.63, E4: 329.63, G4: 392, A4: 440, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880, C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98, C7: 2093, E7: 2637.02 };
   const soft = { h: [[2, .08]], rv: false };
-  // penutup pelajaran: tiga ketukan naik, jeda sebentar, lalu akor yang dibiarkan berbunyi
+  // penutup pelajaran: tiga ketukan naik (satu per bintang di layar selesai), lalu akor yang dibiarkan berbunyi
   const closing = t => {
-    [N.G4, N.C5, N.E5].forEach((f, i) => wood(f, t + i * .095, { d: .34, g: .036 }));
-    const u = t + .4;
+    [N.G4, N.C5, N.E5].forEach((f, i) => wood(f, t + .12 + i * .17, { d: .36, g: .036 }));
+    const u = t + .68;
     note(N.C4 / 2, u, { d: 1.5, g: .032, h: [[2, .5], [3, .12]] });
     [N.C5, N.E5, N.G5, N.C6].forEach((f, i) => { wood(f, u + i * .012, { d: 1.1, g: .02, low: .12 }); note(f, u + .02, { d: 1.7, g: .0085, h: [[2, .12]] }); });
   };
@@ -103,7 +103,7 @@
     bad: t => { wood(N.C5, t, { d: .2, g: .046, low: .2 }); wood(N.G4, t + .13, { d: .42, g: .054, low: .35, slide: .97 }); },
     pair: t => wood(N.C6, t, { d: .26, g: .046 }),
     miss: t => wood(N.G4, t, { d: .2, g: .055, slide: .95, rv: false }),
-    win: t => { closing(t); [N.E6, N.G6, N.C7, N.E7].forEach((f, i) => note(f, t + .62 + i * .075, { d: .5, g: .013 - i * .002, h: [] })); },
+    win: t => { closing(t); [N.E6, N.G6, N.C7, N.E7].forEach((f, i) => note(f, t + .9 + i * .075, { d: .5, g: .013 - i * .002, h: [] })); },
     done: t => closing(t),
     goal: t => [N.E6, N.G6, N.E6 * 2].forEach((f, i) => note(f, t + i * .07, { d: .45, g: .022, h: [[2, .05]] })),
     fail: t => [N.G4, N.E4, N.C4].forEach((f, i) => wood(f, t + i * .14, { d: .45, g: .05 })),

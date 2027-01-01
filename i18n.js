@@ -142,7 +142,6 @@
     "Nggak apa-apa, salah itu bagian dari belajar. Soal yang salah sudah dicatat untuk latihan nanti.": "That's okay, mistakes are part of learning. The questions you missed are saved for practice later.",
     "Coba lagi": "Try again",
     "Review selesai!": "Review done!", "Pelajaran selesai!": "Lesson complete!", "Sempurna!": "Perfect!",
-    "Baca lebih lanjut di Timeline": "Read more in the Timeline", "akurasi": "accuracy",
     "Gambar tersimpan.": "Image saved.",
     // simpanan dan cadangan
     "Saved": "Saved", "Disimpan ke Saved": "Added to Saved", "Dihapus dari Saved": "Removed from Saved",

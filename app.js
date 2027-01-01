@@ -2624,40 +2624,46 @@
       if (S.kind === "practice") L.revDay = dayKey();
       if (S.story) S.story.finish();
       if (S.kind !== "practice" && !S.story) { L.last = S.id; if (!L.done[S.id]) L.at = S.id; }
-      const baru = S.kind === "review" && !L.done[S.id];
+      const pertama = !L.done[S.id], baru = S.kind === "review" && pertama;
       if (S.kind !== "practice" && !S.story) L.done[S.id] = { at: dayKey(), best: Math.max(L.done[S.id]?.best || 0, S.asked ? Math.round((S.asked - S.mistakes) / S.asked * 100) : 100) };
       saveL();
       const acc = S.asked ? Math.max(0, Math.round((S.asked - S.mistakes) / S.asked * 100)) : 100;
       const evs = S.story ? S.story.ev.map(evT).filter(Boolean) : S.node && S.node.l ? [...new Set(S.node.l.steps.flatMap(s => [s.see, ...(s.items || s.rel || [])]).filter(Boolean))].map(evT).filter(Boolean) : [];
       const today = L.days[dayKey()];
       sfx(perfect ? "win" : "done");
-      if (today >= GOAL && today - gain < GOAL) setTimeout(() => sfx("goal"), 1250);
-      const lipat = (ic, judul, isi) => `<details class="le-lipat"><summary>${IC(ic)}<b>${judul}</b>${IC("chevron-down")}</summary>${isi}</details>`;
-      const evHtml = evs.length ? lipat("book-open", "Baca lebih lanjut di Timeline", `<ul class="pseel">${evs.map(it => `<li><button type="button" data-le="goto" data-id="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>`) : "";
+      if (today >= GOAL && today - gain < GOAL) setTimeout(() => sfx("goal"), 1500);
+      // layar selesai: jalan melingkar yang terisi sejauh hasilnya, tiga bintang di jalannya, Wizlet di tengah. Satu layar, sedikit tulisan; sisanya di balik tombol
+      const bin = perfect ? 3 : acc >= 60 ? 2 : 1, isi = perfect ? 100 : acc >= 60 ? 52 + (acc - 60) / 2 : 28 + acc / 3;
+      const busur = "M39.9 182A104 104 0 1 1 220.1 182", star = (x, y, z, n) => `<g transform="translate(${x} ${y}) scale(${z})"><g class="fin-b${n <= bin ? " on" : ""}" style="--n:${n}"><path d="M0-10 3-3.7 9.9-2.8 4.9 2 6.1 8.9 0 5.6-6.1 8.9-4.9 2-9.9-2.8-3-3.7z"/>${n <= bin ? `<path class="fin-g" d="M-5.9-1.3-1.7-2 .2-5.9"/>` : ""}</g></g>`;
+      const puncak = (judul, baris, tengah) => `<h2>${judul}</h2>${baris ? `<p>${baris}</p>` : ""}
+          <div class="fin-r"><svg viewBox="0 -6 260 212" role="img" aria-label="${LL(`${bin} dari 3 bintang`, `${bin} of 3 stars`)}"><path class="fin-j" d="${busur}"/><path class="fin-j ok" d="${busur}" pathLength="100" style="--isi:${100 - isi}"/>${star(39.9, 78, 2.5, 1)}${star(130, 26, 2.9, 2)}${star(220.1, 78, 2.5, 3)}</svg>${tengah}<p class="fin-xp"><b>+${gain}</b> XP</p></div>`;
+      const daftarEv = evs.length ? `<h3>Timeline</h3><ul class="pseel">${evs.map(it => `<li><button type="button" data-le="goto" data-id="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>` : "";
+      const lagi = (label, isi, tambah = "") => `<div class="fin-k">${isi ? `<button type="button" class="pill light sm" data-le="lagi" aria-expanded="false" aria-controls="finm">${label}</button>` : ""}${tambah}</div>${isi ? `<div class="fin-m" id="finm" hidden>${isi}</div>` : ""}`;
+      const naik = () => { // angka XP menghitung naik bersama jalannya
+        const b = ov.querySelector(".fin-xp b"), t = performance.now(); if (reduceMotion() || !b) return;
+        const f = now => { const q = Math.min(1, Math.max(0, now - t) / 700); b.textContent = `+${Math.round(gain * q)}`; if (q < 1 && b.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f);
+      };
       if (S.story) {
         const nx = S.story.next();
-        shell(`<div class="le-end">${WZB("yay", "wz-end", 132)}<h2>${LL("Cerita selesai!", "Story complete!")}</h2><p class="le-spell">+${gain} XP</p>
-          <div class="le-recap"><p>${esc(S.story.core)}</p></div>
-          ${evHtml}
+        shell(`<div class="le-end fin">${puncak(LL("Cerita selesai!", "Story complete!"), "", WZB(perfect ? "party" : "yay", "wz-end", 118))}
+          <p class="fin-inti">${esc(S.story.core)}</p>
+          ${lagi(`${IC("book-open")}Timeline`, daftarEv)}
           <p class="le-src">${IC("badge-check")}<span>${LL("Sumber", "Sources")}: ${S.story.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</span></p></div>`,
           `<div class="le-foot"><div class="le-fin">${nx ? `<button type="button" class="pill outline" data-le="close">${LL("Selesai", "Done")}</button><button type="button" class="pill flame le-go" data-le="nextstory">${esc(nx.title)}${IC("arrow-right")}</button>` : `<span></span><button type="button" class="pill flame le-go" data-le="close">${LL("Selesai", "Done")}</button>`}</div></div>`, "cerita1");
-        ov.querySelector(".le-go").focus(); talk(1900);
+        ov.querySelector(".le-go").focus(); naik(); talk(2000);
         return;
       }
-      const kota = S.kind === "review" ? stageWith(S.id) : null, jadi = kota && kota.ns.every(n => L.done[n.id]), Kt = on => window.KOTA(kota.id.slice(4), on);
-      shell(`<div class="le-end">${jadi ? `<div class="le-kota${baru ? " baru" : ""}">${Kt(0)}${Kt(1)}${WZB(perfect ? "party" : "yay", "wz-end", 108)}</div><h2>${LL(`${esc(kota.title)} sudah jadi!`, `You built ${esc(kota.title)}!`)}</h2>
-          <p class="le-spell">${(n => LL(`${n} dari ${S.path.st.length} tempat di ${S.path.title}`, `${n} of ${S.path.st.length} places in ${S.path.title}`))(S.path.st.filter(x => x.ns.every(q => L.done[q.id])).length)}</p>` : `${WZB(perfect ? "party" : "yay", "wz-end", 132)}
-          <h2>${perfect ? "Sempurna!" : S.kind === "practice" ? "Review selesai!" : "Pelajaran selesai!"}</h2>
-          <p class="le-spell">${esc(rand(WZ_SPELLS))}</p>`}
-          ${(x => x.length ? `<p>${x.join(" ")}</p>` : "")([today >= GOAL && today - gain < GOAL ? LL("Target harian tercapai.", "Daily goal reached.") : "", streakNow() > 1 ? LL(`${streakNow()} hari beruntun.`, `${streakNow()} days in a row.`) : "", perfect ? "" : LL("Yang salah nanti muncul lagi.", "The ones you missed will come back.")].filter(Boolean))}
-          <div class="le-res"><div class="xp">${GIC("zap")}<b>+${gain}</b><span>XP</span></div><div>${gb("circle-check")}<b>${acc}%</b><span>akurasi</span></div><div>${gb("clock")}<b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}</b><span>${LL("waktu", "time")}</span></div></div>
-          ${S.kind === "practice" ? "" : (() => { const [d, t] = progOf(S.path), n = nextNode(); return `<div class="le-road"><div class="le-meter" aria-hidden="true"><i style="width:${Math.round(d / Math.max(1, t) * 100)}%"></i></div><p><b>${esc(S.path.title)}</b> · ${d} ${LL("dari", "of")} ${t} ${LL("pelajaran", "lessons")}</p><p>${d === t ? `${LL(`${S.path.title} tamat. Keren!`, `You finished ${S.path.title}. Well done!`)} ` : ""}${n ? `${LL("Berikutnya", "Next")}: <b>${esc(TLT(n.title)).replace("K-pop", `<span class="tnw">K-pop</span>`)}</b>` : ""}</p></div>`; })()}
-          ${S.meta ? lipat("lightbulb", "Intinya", `<ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol>`) : ""}
-          ${evHtml}
-          <button type="button" class="pill light sm le-sharec" data-le="sharecard">${IC("share-2")}Bagikan</button>
+      const kota = S.kind === "review" ? stageWith(S.id) : null, jadi = kota && kota.ns.every(n => L.done[n.id]), Kt = on => window.KOTA(kota.id.slice(4), on), [dn, tn] = S.kind === "practice" ? [0, 1] : progOf(S.path), n = S.path ? S.path.st.filter(x => x.ns.every(q => L.done[q.id])).length : 0;
+      const baris = dn === tn && pertama ? LL(`${S.path.title} tamat. Keren!`, `You finished ${S.path.title}. Well done!`) : jadi ? LL(`${n} dari ${S.path.st.length} tempat di ${S.path.title}`, `${n} of ${S.path.st.length} places in ${S.path.title}`)
+        : today >= GOAL && today - gain < GOAL ? LL("Target harian tercapai.", "Daily goal reached.") : perfect ? esc(rand(WZ_SPELLS)) : LL("Yang salah nanti muncul lagi.", "The ones you missed will come back.");
+      const angka = (k, ikon, label, v) => `<div class="${k}"><dt>${label}</dt><dd>${gb(ikon)}<b>${v}</b></dd></div>`;
+      shell(`<div class="le-end fin">${puncak(jadi ? LL(`${esc(kota.title)} sudah jadi!`, `You built ${esc(kota.title)}!`) : perfect ? "Sempurna!" : S.kind === "practice" ? "Review selesai!" : "Pelajaran selesai!", baris,
+            jadi ? `<div class="le-kota${baru ? " baru" : ""}">${Kt(0)}${Kt(1)}${WZB(perfect ? "party" : "yay", "wz-end", 84)}</div>` : WZB(perfect ? "party" : "yay", "wz-end", 118))}
+          <dl class="fin-a">${angka("h", "circle-check", LL("Benar", "Correct"), S.asked ? `${Math.max(0, S.asked - S.mistakes)}/${S.asked}` : "–")}${angka("b", "clock", LL("Waktu", "Time"), `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`)}${angka("g", "flame", LL("Hari beruntun", "Day streak"), L.streak.n)}</dl>
+          ${lagi(`${IC("lightbulb")}Intinya`, (S.meta ? `<ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol>` : "") + daftarEv, `<button type="button" class="pill light sm" data-le="sharecard">${IC("share-2")}Bagikan</button>`)}
         </div>`,
         `<div class="le-foot"><div class="le-fin"><span></span><button type="button" class="pill flame le-go" data-le="close">Lanjut</button></div></div>`, perfect ? "perfect1" : VO.pick("end", Object.keys(L.done).length));
-      ov.querySelector(".le-go").focus(); talk(1900);
+      ov.querySelector(".le-go").focus(); naik(); talk(2000);
     };
     // mulai dari layar pembuka; tunggu kalimat sehari-harinya selesai dimuat (paling lama 3 detik, lalu memakai teks biasa)
     const begin = () => { S.phase = "ask"; sfx("start"); drawStep(); ov.querySelector(".le-opt,.le-go:not([disabled])")?.focus(); };
@@ -2672,6 +2678,7 @@
         if (k === "pic") { a.hidden = true; return ov.querySelector(".le-qsc")?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); }
         if (k === "nextstory") { const n = S.story.next(); close(); return n && start("story", n); }
         if (k === "goto") { const id = a.dataset.id; close(); return jumpTo(id); }
+        if (k === "lagi") { const b = ov.querySelector("[data-le=lagi]"), m = ov.querySelector(".fin-m"), buka = m.hidden; m.hidden = !buka; b.setAttribute("aria-expanded", String(buka)); sfx(buka ? "open" : "close"); if (buka) m.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" }); return; }
         if (k === "sharecard") { const n = streakNow(); window.__shareCard(n ? { big: n, unit: n === 1 ? "hari belajar" : "hari beruntun" } : { big: L.xp, unit: "XP terkumpul" }); return; }
         if (k === "go") { if (!S) return; if (S.phase === "intro") { if (lengkap()) return begin(); const me = S; a.disabled = true; Promise.race([muatMudah(), new Promise(ok => setTimeout(ok, 3000))]).then(() => { if (S === me && S.phase === "intro") begin(); }); return; } const s = S.queue[S.i]; if (S.phase !== "ask" || s.t === "card") return next(); if (s.t === "match") return answer(); return answer(); }
       }

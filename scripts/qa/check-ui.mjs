@@ -751,7 +751,12 @@ for (const m of MODES) {
     if (kind === "lesson") { await p.evaluate(() => window.__learn.easy()); await check(`pelajaran ${id}: pembuka`); }
     let wrong = true;
     for (let g = 0; g < 80; g++) {
-      if (await p.$(".le-end")) { await check(`pelajaran ${id}: selesai`); break; }
+      if (await p.$(".le-end")) { await check(`pelajaran ${id}: selesai`);
+        // layar selesai: jumlah bintang sesuai hasil, judul sampai angka muat satu layar, dan tombol Intinya membuka isinya
+        const r = await p.evaluate(() => { const S = window.__learn.S, n = Math.max(0, S.asked - S.mistakes), st = document.querySelector(".le-stage"), m = document.querySelector(".fin-m"), t = document.querySelector("[data-le=lagi]"); const o = { mau: !S.asked || !S.mistakes ? 3 : Math.round(n / S.asked * 100) >= 60 ? 2 : 1, ada: document.querySelectorAll(".fin-b.on").length, lebih: st.scrollHeight - st.clientHeight }; if (t) { t.click(); o.buka = !m.hidden && m.textContent.trim().length > 20 && t.getAttribute("aria-expanded") === "true"; } return o; });
+        if (r.ada !== r.mau) add(`layar selesai: ${r.ada} bintang menyala, seharusnya ${r.mau}`, `pelajaran ${id}`); if (r.lebih > 1) add(`layar selesai tidak muat satu layar (lebih ${r.lebih}px)`, `pelajaran ${id}`); if (r.buka === false) add("tombol Intinya tidak membuka isinya", `pelajaran ${id}`);
+        await p.evaluate(() => document.querySelectorAll(".fin-a b").forEach((b, i) => { b.textContent = ["10/12", "12:45", "365"][i]; })); // angka terpanjang tetap punya ruang di kartunya
+        await check(`pelajaran ${id}: selesai, Intinya dibuka`); break; }
       const s = await p.evaluate(() => { const S = window.__learn.S, s = S.queue[S.i]; if (document.querySelector("#lesson").innerText.includes("¦")) throw new Error("tanda ¦ tampil di layar"); return { t: s.t, ph: S.phase, ok: s.opts ? s.opts.findIndex(o => o.ok) : -1, n: s.opts ? s.opts.length : 0, pairs: s.pairs ? s.pairs.length : 0, nw: s.t === "build" ? s.need : 0, its: s.its ? s.its.map(x => [x.id, x.t]) : null }; });
       if (s.t === "card") await p.waitForTimeout(900); // tunggu animasi masuk blok selesai
       if (kind === "lesson" && m.lang === "en") { const l = await p.evaluate(() => (document.querySelector("#lesson").innerText.match(/[^\n]*\b(yang|dengan|untuk|sudah|belum|kamu|uang|orang|adalah|tidak)\b[^\n]*/i) || [""])[0]); if (l) add(`teks Indonesia di versi Inggris: "${l.slice(0, 90)}"`, `pelajaran ${id}`); }

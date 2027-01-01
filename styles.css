@@ -918,12 +918,6 @@ button,input,select,textarea{word-spacing:inherit}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .le-end h2{margin:20px 0 8px;font-size:clamp(28px,4vw,36px);font-weight:700;letter-spacing:-.015em}
 .le-end>p{margin:0 auto;max-width:44ch;text-wrap:balance;color:var(--muted);font-size:15.5px;line-height:1.6}
-.le-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:460px;margin:28px auto 0}
-.le-res div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:16px;border:2px solid var(--line2)}
-.le-res .xp{border-color:var(--acc-ink);background:color-mix(in srgb,var(--flame) 8%,var(--card))}
-.le-res .ic{width:20px;height:20px;color:var(--acc-ink)}
-.le-res b{font:700 22px/1.1 var(--serif);letter-spacing:-.01em;word-spacing:.08em}
-.le-res span{font-size:12px;color:var(--muted)}
 @media(max-width:600px){
   .le-opt kbd,.le-chip kbd{display:none}
   .le-fin{flex-direction:column;align-items:stretch}
@@ -1604,9 +1598,7 @@ a.ibtn[aria-current]{background:var(--seg-on);color:var(--acc-ink);box-shadow:0 
 .le-gh{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 8px;font-size:12px;color:var(--muted)}
 .le-gh b{font-weight:600}
 .le-gh span{flex-basis:100%;font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted)}
-.le-recap{margin:0 0 14px;padding:16px 18px;border-radius:16px;background:var(--paper)}
 .le-meta{display:flex;align-items:center;gap:7px;margin:4px 0 0;font-size:13.5px;color:var(--muted)}
-.le-recap{max-width:520px;margin:22px auto 0;text-align:left}
 .tnw{white-space:nowrap}
 .tnw .term{white-space:normal} /* istilah panjang tetap boleh patah; yang dilem hanya tanda bacanya */
 /* tombol efek suara */
@@ -2950,8 +2942,6 @@ html,body{background:var(--canvas)}
 :root[data-theme] .pill.dark:hover{background:color-mix(in srgb,var(--hero) 86%,#fff)}
 :root[data-theme] .pill.dark:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
 /* kalimat khas Wizi di layar selesai */
-.le-spell{margin:-4px 0 10px;font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--acc-ink)}
-.le-end p.le-spell{color:var(--acc-ink);font-size:16px;font-weight:700;margin:-2px auto 8px}
 
 /* ==== Hero ringkas: sapaan Wizlet lalu langsung ke pelajaran berikutnya ==== */
 .hgreet{display:flex;align-items:center;gap:14px}
@@ -2984,7 +2974,6 @@ html,body{background:var(--canvas)}
 
 /* Wizlet bereaksi di umpan balik soal */
 /* tombol bagikan di layar selesai */
-.le-end .le-sharec{margin:18px auto 0}
 .linkbtn{display:inline;padding:0;border:0;background:none;font:inherit;color:var(--acc-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 
 /* ==== Tema violet terang: tombol utama di atas kartu ungu jadi putih, Wizlet diberi lingkaran terang ==== */
@@ -3190,9 +3179,6 @@ html,body{background:var(--canvas)}
 .le-kota.baru .kt.on{animation:jadi .9s .5s cubic-bezier(.3,1.3,.5,1) backwards}
 @keyframes jadi{from{opacity:0;transform:scale(.92)}60%{opacity:1;transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.le-kota.baru .kt.on{animation:none}}
-.le-road .le-meter{margin-top:0}
-.le-road{max-width:520px;margin:14px auto;padding:16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line2);text-align:left}
-.le-end .le-road p{margin:8px 0 0;font-size:14.5px;line-height:1.45;text-align:left}
 /* pilihan topik di sambutan dan form rencana */
 .ob-road{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px;font-weight:600}
 .ob-road li{display:flex;align-items:center;gap:12px}
@@ -3587,8 +3573,6 @@ button.wzb{cursor:pointer}
 @keyframes le-dn{from{width:0}}
 .le-dn .le-cn{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px}
 .le-dn .le-cn a{color:inherit;text-underline-offset:2px}
-.le-end .le-recap>p:last-child{margin:0;font-size:16px;line-height:1.5}
-.le-end .le-recap{max-width:520px}
 .le-end>p.le-src{display:flex;gap:8px;max-width:520px;margin:22px auto 0;font-size:12.5px;line-height:1.5;text-align:left}
 .le-src .ic{flex:none;width:15px;height:15px;margin-top:2px}
 .le-src a{color:var(--ink)}
@@ -3819,7 +3803,7 @@ body[data-tab]>.boot{display:none}
 .le-gbr .sc-btn:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px}
 
 /* layar pelajaran: gambar di atas, Wizlet dan satu kalimat di bawahnya, isinya di tengah layar */
-#lesson .le-in:has(>:is(.le-buka,.le-satu,.le-tanya)){min-height:100%;display:grid;align-content:center;grid-template-columns:minmax(0,1fr);padding-block:16px}
+#lesson .le-in:has(>:is(.le-buka,.le-satu,.le-tanya,.fin)){min-height:100%;display:grid;align-content:center;grid-template-columns:minmax(0,1fr);padding-block:16px}
 .le-satu,.le-tanya{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .le-satu>.le-gbr{display:grid;align-items:center;min-height:clamp(180px,25vh,216px);padding:16px 8px}
 .le-gbi{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px}
@@ -3900,20 +3884,6 @@ body[data-tab]>.boot{display:none}
 .rapat2 .le-hole>span:last-child{padding-block:11px}
 .rapat2 .le-opt>.gb{width:36px;height:36px}
 /* layar selesai: tulisan panjangnya dilipat */
-.le-lipat{max-width:520px;margin:14px auto 0;border-radius:16px;background:var(--paper);text-align:left}
-.le-lipat summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border-radius:16px;font-size:15px;list-style:none;cursor:pointer}
-.le-lipat summary::-webkit-details-marker{display:none}
-.le-lipat summary b{flex:1;font-weight:600}
-.le-lipat summary .ic{flex:none;width:20px;height:20px;color:var(--acc-ink)}
-.le-lipat summary .ic:last-child{color:var(--muted);transition:transform .2s}
-.le-lipat[open] summary .ic:last-child{transform:rotate(180deg)}
-.le-lipat summary:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px}
-.le-lipat ol{margin:0;padding:2px 18px 16px 36px}
-.le-lipat li{margin:0 0 6px;font-size:15px;line-height:1.5}
-.le-lipat ol li:last-child{margin-bottom:0}
-.le-lipat .pseel{padding:0 16px 10px}
-.le-lipat .pseel li{margin:0}
-.le-res .gb{width:24px;height:24px}
 
 /* ==== Tombol timbul: semua yang bisa diketuk punya sisi bawah setebal --tb dan turun waktu ditekan; yang cuma dibaca tetap rata.
    Tebalnya dihitung di dalam kotak tombolnya, jadi jarak antar tombol sama persis dengan gap-nya. ==== */
@@ -3972,3 +3942,79 @@ body[data-tab]>.boot{display:none}
 :root[data-theme] .jn.done .jn-i,:root[data-theme] .jn.rev.done .jn-i{background-image:linear-gradient(115deg,transparent 24%,var(--kl) 26% 44%,transparent 46% 53%,var(--kl) 55% 63%,transparent 65%)}
 @media (prefers-reduced-motion:no-preference){:root[data-theme] .jn-go>span:last-child{animation:kilau 5s ease-in-out 1.2s infinite}}
 @keyframes kilau{0%{background-position:10px 0}14%{background-position:calc(100% + 110px) 0}14.01%{background-position:-110px 0}26%,100%{background-position:10px 0}}
+/* ==== Layar selesai: judul, jalan melingkar dengan tiga bintang dan Wizlet di tengah, tiga angka, satu tombol ==== */
+#lesson:has(.fin){grid-template-rows:minmax(0,1fr) auto}
+#lesson:has(.fin) .le-top{display:none}
+#lesson .le-in:has(>.fin){padding-block:24px}
+.le-end.fin{padding:0}
+.fin h2{margin:0;font-size:clamp(28px,8vw,34px);line-height:1.15;color:var(--acc-ink);text-wrap:balance}
+.fin h2+p{margin:8px auto 0;font-size:16px;line-height:1.45}
+.fin-r{position:relative;width:min(300px,82vw);margin:24px auto 0;padding-bottom:20px}
+.fin-r>svg{display:block;width:100%;height:auto;overflow:visible}
+.fin-j{fill:none;stroke:var(--node);stroke-width:20;stroke-linecap:round}
+.fin-j.ok{stroke:var(--btn);stroke-dasharray:100 200;stroke-dashoffset:var(--isi)}
+.fin-b path{fill:var(--canvas);stroke:var(--ring);stroke-width:1.5;stroke-linejoin:round}
+.fin-b.on path{fill:#ffd75e;stroke:#3b2560}
+.fin-b.on .fin-g{fill:none;stroke:#fff3c4;stroke-width:1.7;stroke-linecap:round}
+.fin-b{transform-box:fill-box;transform-origin:center}
+.fin-r>.wzb{position:absolute;left:50%;top:50%;margin:0;translate:-50% -54%}
+.fin-r .wz-end{width:auto}
+/* unit selesai: tempat yang baru jadi berdiri di tengah jalannya, Wizlet di sampingnya */
+.fin-r .le-kota{position:absolute;left:50%;bottom:21%;width:66%;height:54%;translate:-50%}
+.fin-r .le-kota .kt{right:0;width:76%;height:100%}
+.fin-r .le-kota>.wzb{left:-2%;bottom:0}
+.fin-r .le-kota .wzb svg.wzr{width:72px}
+.fin-r .le-kota .wzs{right:-4px;bottom:0;width:20px;height:20px}
+.fin-r .le-kota .wzs svg{width:12px;height:12px}
+.fin-xp{position:absolute;left:0;right:0;bottom:0;margin:0;font:700 22px/1 var(--serif);color:var(--ink)}
+.fin-xp b{margin-right:2px;font-size:40px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fin-a{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sela);max-width:420px;margin:28px auto 0}
+.fin-a>div{overflow:hidden;border:2px solid var(--w);border-radius:16px;background:var(--w)}
+.fin-a .h{--w:#8fdcb4}.fin-a .b{--w:#a9d8ff}.fin-a .g{--w:#ffd75e}
+.fin-a dt{padding:5px 4px 7px;font-size:13px;font-weight:600;line-height:1.3;color:#3b2560;white-space:nowrap}
+.fin-a dd{display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:14px 4px;border-radius:12px;background:var(--canvas);color:var(--ink)}
+.fin-a .gb{width:22px;height:22px}
+.fin-a b{font:700 21px/1 var(--serif);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.fin-k{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sela);margin-top:24px}
+.fin-k:empty{display:none}
+.fin-m{max-width:420px;margin:24px auto 0;text-align:left}
+.fin-m h3{margin:0 0 4px;font:700 16px/1.3 var(--serif)}
+.fin-m ol{margin:0;padding-left:20px}
+.fin-m ol+h3{margin-top:20px}
+.fin-m li{font-size:15px;line-height:1.5}
+.fin-m ol li+li{margin-top:8px}
+.fin-m .pseel li:first-child button{border-top:0}
+.fin>p.le-src{max-width:420px;justify-content:center}
+#lesson:has(.fin) .le-fin{max-width:420px;gap:var(--sela)}
+#lesson:has(.fin) .le-fin>span{display:none}
+#lesson:has(.fin) .le-fin .pill{flex:1}
+.fin .fin-inti{max-width:420px;margin:24px auto 0;font-size:17px;line-height:1.5;color:var(--ink);text-wrap:balance}
+/* HP pendek atau sempit: semuanya tetap muat satu layar */
+@media (max-height:700px) and (max-width:700px){
+  #lesson .le-in:has(>.fin){padding-block:16px}
+  .fin-r{width:min(252px,70vw);margin-top:20px}
+  .fin-r>.wzb svg.wzr{width:98px}
+  .fin-xp b{font-size:34px}
+  .fin-a{margin-top:20px}
+  .fin-k{margin-top:20px}
+}
+@media (max-height:600px) and (max-width:700px){
+  #lesson .le-in:has(>.fin){padding-block:8px}
+  .fin h2{font-size:26px}
+  .fin-r{width:192px;margin-top:16px}
+  .fin-r>.wzb svg.wzr{width:76px}
+  .fin-r .le-kota .wzb svg.wzr{width:52px}
+  .fin-xp b{font-size:28px}
+  .fin-a,.fin-k{margin-top:16px}
+}
+@media (max-width:400px){.fin-a dd{gap:5px}.fin-a .gb{width:18px;height:18px}.fin-a b{font-size:18px}}
+@media (max-width:350px){.fin-a{gap:8px}.fin-a dt{padding-inline:0;font-size:12px}.fin-a dd{gap:4px}.fin-a .gb{width:16px;height:16px}.fin-a b{font-size:16px}}
+@media (prefers-reduced-motion:no-preference){
+  .fin-j.ok{animation:finj .68s cubic-bezier(.3,.3,.5,1) backwards}
+  .fin-b.on{animation:finb .42s calc(.02s + var(--n)*.17s) cubic-bezier(.3,1.7,.5,1) backwards}
+  .fin-a>div{animation:fina .35s calc(.62s + var(--u,0)*.08s) ease-out backwards}
+  .fin-a .b{--u:1}.fin-a .g{--u:2}
+}
+@keyframes finj{from{stroke-dashoffset:100}}
+@keyframes finb{from{transform:scale(.2) rotate(-40deg);opacity:0}}
+@keyframes fina{from{opacity:0;transform:translateY(10px)}}
