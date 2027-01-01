@@ -2558,7 +2558,7 @@
       shell(body, footHtml(label, S.phase !== "ask" || ready || s.t === "card", fb), line);
       if (s.t === "match" && S.phase === "ask" && !ready) ov.querySelector(".le-go").disabled = true;
       kalimat(0);
-      talk(S.phase === "ask" ? 260 : 380);
+      talk(S.phase === "ask" ? 260 : 560); // bunyi benar atau salah selesai dulu, baru Wizlet bicara
       // suara berikutnya dimuat lebih dulu supaya tidak telat
       const nx = S.queue[S.i + 1]; VO.prep([S.more && S.pages[(S.sub || 0) + 1] === "kata" && sayMore(s), ...(s.t !== "card" && S.phase === "ask" ? [okKey(S.asked + 1), s.guess ? "tebak1" : badKey(S.asked + 1)] : []), nx && sayKey(nx, S.i + 1)]);
     };
@@ -2631,7 +2631,7 @@
       const evs = S.story ? S.story.ev.map(evT).filter(Boolean) : S.node && S.node.l ? [...new Set(S.node.l.steps.flatMap(s => [s.see, ...(s.items || s.rel || [])]).filter(Boolean))].map(evT).filter(Boolean) : [];
       const today = L.days[dayKey()];
       sfx(perfect ? "win" : "done");
-      if (today >= GOAL && today - gain < GOAL) setTimeout(() => sfx("goal"), 650);
+      if (today >= GOAL && today - gain < GOAL) setTimeout(() => sfx("goal"), 1250);
       const lipat = (ic, judul, isi) => `<details class="le-lipat"><summary>${IC(ic)}<b>${judul}</b>${IC("chevron-down")}</summary>${isi}</details>`;
       const evHtml = evs.length ? lipat("book-open", "Baca lebih lanjut di Timeline", `<ul class="pseel">${evs.map(it => `<li><button type="button" data-le="goto" data-id="${it.id}"><span>${esc(yr(it.date.y))}</span>${esc(it.title)}</button></li>`).join("")}</ul>`) : "";
       if (S.story) {
@@ -2641,7 +2641,7 @@
           ${evHtml}
           <p class="le-src">${IC("badge-check")}<span>${LL("Sumber", "Sources")}: ${S.story.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</span></p></div>`,
           `<div class="le-foot"><div class="le-fin">${nx ? `<button type="button" class="pill outline" data-le="close">${LL("Selesai", "Done")}</button><button type="button" class="pill flame le-go" data-le="nextstory">${esc(nx.title)}${IC("arrow-right")}</button>` : `<span></span><button type="button" class="pill flame le-go" data-le="close">${LL("Selesai", "Done")}</button>`}</div></div>`, "cerita1");
-        ov.querySelector(".le-go").focus(); talk(1100);
+        ov.querySelector(".le-go").focus(); talk(1900);
         return;
       }
       const kota = S.kind === "review" ? stageWith(S.id) : null, jadi = kota && kota.ns.every(n => L.done[n.id]), Kt = on => window.KOTA(kota.id.slice(4), on);
@@ -2657,7 +2657,7 @@
           <button type="button" class="pill light sm le-sharec" data-le="sharecard">${IC("share-2")}Bagikan</button>
         </div>`,
         `<div class="le-foot"><div class="le-fin"><span></span><button type="button" class="pill flame le-go" data-le="close">Lanjut</button></div></div>`, perfect ? "perfect1" : VO.pick("end", Object.keys(L.done).length));
-      ov.querySelector(".le-go").focus(); talk(1100);
+      ov.querySelector(".le-go").focus(); talk(1900);
     };
     // mulai dari layar pembuka; tunggu kalimat sehari-harinya selesai dimuat (paling lama 3 detik, lalu memakai teks biasa)
     const begin = () => { S.phase = "ask"; sfx("start"); drawStep(); ov.querySelector(".le-opt,.le-go:not([disabled])")?.focus(); };

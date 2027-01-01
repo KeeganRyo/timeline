@@ -420,6 +420,16 @@ async function voice(lang, berat) {
       if (await p.$("[data-oblang]")) await p.click(`[data-oblang="${lang}"]`); else await p.click(".obdlg [data-wz]"); await a.says("sambutan", /^ob0$/); await a.mouth("sambutan", ".obdlg");
       await p.click('[data-ob="next"]'); await a.says("sambutan: menit", /^ob1$/); await p.click("[data-obm]"); await a.says("sambutan: rencana", /^ob2$/); await a.mouth("sambutan: rencana", ".obdlg"); await a.close();
     },
+    async () => { // efek suara: satu ketukan satu bunyi, dan jawaban benar, salah, serta akhir pelajaran punya bunyinya sendiri
+      const a = await open(), { p } = a; await a.go("belajar"); await p.evaluate(() => window.__learn.easy());
+      const bunyi = async (what, want, f) => { await p.evaluate(() => { window.SFX.history.length = 0; }); await f(); await p.waitForTimeout(250); const got = await p.evaluate(() => window.SFX.history.join()); if (got !== want) fail(`bunyi ${what}: seharusnya "${want}", terdengar "${got}"`); };
+      for (const ok of [true, false]) {
+        await p.evaluate(() => { const L = window.__learn, S = (L.start("lesson", "u41l1"), L.S); S.phase = "ask"; S.i = S.queue.findIndex(x => x.opts && !x.guess); S.sub = S.kal = 0; S.pick = null; L.draw(); });
+        await bunyi("pilihan", "select", () => p.evaluate(ok => { const S = window.__learn.S; document.querySelectorAll("#lesson .le-opt")[S.queue[S.i].opts.findIndex(o => !!o.ok === ok)].click(); }, ok));
+        await bunyi(ok ? "jawaban benar" : "jawaban salah", ok ? "ok" : "bad", () => p.click("#lesson .le-go"));
+      }
+      await p.evaluate(() => { const S = window.__learn.S; S.i = S.queue.length - 1; }); await bunyi("akhir pelajaran", "done", () => p.click("#lesson .le-go")); await a.close();
+    },
     async () => { // suara dimatikan: tidak bicara sendiri dan tidak memuat rekaman, tapi ketukan tetap berbunyi
       const a = await open({ sound: false }), { p } = a; await a.go("belajar"); await p.click("body", { position: { x: 5, y: 300 } }); await p.evaluate(() => window.__learn.start("lesson", "u0l1")); await quiet(a, "suara dimatikan"); if (a.clips.length) fail("rekaman dimuat padahal suara dimatikan");
       await p.click(".le-in [data-wz]"); await a.says("ketukan saat suara mati", /^start\d$/); await a.close();
