@@ -200,3 +200,21 @@
     l.steps.splice(a.at, 0, { ...a.card, ...no, k: "a0" }, { ...a.q, ...no, k: "a1" });
   }
 })();
+
+// Kartu yang baru ada dalam bahasa Inggris (TAMBAH di learn.en.js, hanya termuat di mode Inggris). Progres lama tetap cocok: langkah lama menyimpan nomor lamanya di k.
+(() => {
+  const L = window.LEARN, sc = window.SCENE; if (!L || !window.TAMBAH) return;
+  const gabung = (...x) => x.join(`¦`); // bentuk yang sama dengan mudah.js dan ringkas.js, sisi Indonesianya kosong
+  const by = {}; for (const u of L.units) for (const l of u.lessons) by[l.id] = l;
+  for (const a of window.TAMBAH) {
+    const l = by[a.id]; if (!l) continue;
+    const key = "tambah-" + a.id, no = sc ? { anim: key } : {};
+    if (sc) {
+      sc.add(key, a.head, sc.asal(a.when, a.pic));
+      const ks = l.steps.map(s => s.anim || s.t === "card" ? null : sc.keyForQ(s, l.steps) || "none"); l.steps.forEach((s, i) => { if (ks[i]) s.anim = ks[i]; }); // soal lama tetap memakai adegannya sendiri
+    }
+    l.steps.forEach((s, i) => { if (s.k == null) s.k = i; });
+    l.steps.splice(l.steps.findIndex(s => s.k === a.at), 0,
+      { ...a.card, ...no, k: "e0", say: gabung("", a.say, a.mood), rk: gabung("", a.more, a.gb, "", "", a.term) }, { ...a.q, ...no, k: "e1", rk: gabung("", "", a.gq, a.go) });
+  }
+})();

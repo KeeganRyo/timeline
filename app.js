@@ -2294,7 +2294,7 @@
     // mudah.js: "Indonesia¦English¦ekspresi"; Wizlet membacakan semuanya, dan kalimat yang sedang dibaca menyala
     const easyOf = (s, n = SIDE) => { if (s.say) return s.say.split("¦")[n]; const [l, k] = String(s.key || "").split(":"), t = ((window.MUDAH || {})[l] || {})[k]; return t ? t.split("¦")[n] : ""; };
     // ringkas.js: [Indonesia, Inggris, gambar halaman kata baru atau gambar soal, gambar halaman pertama atau gambar tiap pilihan, istilah, istilah Inggris, "1" = rinciannya selalu ikut]
-    const rk = s => { const [l, k] = String(s.key || "").split(":"), t = ((window.RINGKAS || {})[l] || {})[k]; return t ? t.split("¦").map((x, i) => i > 1 && x.includes("/") ? x.split("/")[SIDE] : x) : []; }; // "a/b": a untuk Indonesia, b untuk Inggris
+    const rk = s => { const [l, k] = String(s.key || "").split(":"), t = s.rk || ((window.RINGKAS || {})[l] || {})[k]; return t ? t.split("¦").map((x, i) => i > 1 && x.includes("/") ? x.split("/")[SIDE] : x) : []; }; // "a/b": a untuk Indonesia, b untuk Inggris
     const gb = (n, v) => window.GAMBAR ? GAMBAR.svg(n, "", v) : "", gbs = t => (t || "").split(" ").filter(Boolean).map(gb).join("");
     // kunci ucapan Wizlet untuk satu langkah: kartu punya kalimatnya sendiri, soal memakai ajakan singkat sesuai jenisnya
     // SOAL: level yang pertanyaannya sudah direkam (Indonesia, Inggris); di level lain Wizlet cuma menyebut ajakannya

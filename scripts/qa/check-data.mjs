@@ -164,6 +164,22 @@ if (L) {
     if (!a.when || !a.head || a.pic.length !== 3) err("asal", `${at}: gambar belum lengkap`);
     for (const p of a.pic) { for (const ic of p[0].split(" ")) icOk(ic, at); if (!p[1] || !p[2]) err("asal", `${at}: gambar tanpa label`); }
   }
+  // kartu tambahan yang baru ada dalam bahasa Inggris (TAMBAH di learn.en.js): terpasang hanya di sana, pendek, lengkap gambarnya, dan nomor langkah lama tidak bergeser
+  { const E = loadLang(["ideas.en.js", "learn.en.js"]), by = new Map(E.LEARN.units.flatMap(u => u.lessons).map(l => [l.id, l]));
+    if (!(E.TAMBAH || []).length) err("tambah", "TAMBAH di learn.en.js tidak termuat");
+    for (const a of E.TAMBAH || []) {
+      const at = `tambah ${a.id}`, l = by.get(a.id), ada = n => n.split(" ").filter(Boolean); if (!l) { err("tambah", `${at}: pelajaran tidak ada`); continue; }
+      const ks = l.steps.map(s => s.k), old = ks.filter(k => typeof k === "number"), i = ks.indexOf("e0");
+      if (i < 0 || ks[i + 1] !== "e1" || ks[i + 2] !== a.at) err("tambah", `${at}: kartu atau soalnya tidak di tempatnya`);
+      if (old.some((k, n) => k !== n) || old.length !== lessons.get(a.id).steps.filter(s => typeof (s.k ?? 0) === "number").length) err("tambah", `${at}: nomor langkah lama berubah`);
+      if (lessons.get(a.id).steps.some(s => /^e/.test(s.k))) err("tambah", `${at}: ikut terpasang di versi Indonesia`);
+      if (!a.say || a.say.length > 130 || /¦/.test(JSON.stringify(a))) err("tambah", `${at}: kalimat di layar kosong, lebih dari 130 huruf, atau memakai ¦`);
+      if (!a.more || a.more.length > 135 || a.more.split(/(?<=[.!?])\s/).length > 4 || /[\d"“”—;:]/.test(a.more)) err("tambah", `${at}: halaman keduanya kosong, kepanjangan, atau memakai angka dan tanda baca khusus`);
+      if (!/^(hi|hmm|wow|yay|wink|oops)$/.test(a.mood)) err("tambah", `${at}: ekspresi "${a.mood}" tidak dikenal`); if (a.term.length > 28) err("tambah", `${at}: istilah lebih dari 28 huruf`);
+      for (const n of [...ada(a.gb), ...ada(a.gq), ...ada(a.go)]) if (!W.GAMBAR.ada(n)) err("tambah", `${at}: gambar "${n}" tidak ada di gambar.js`); if (!a.gb || (a.go && ada(a.go).length !== a.q.opts.length)) err("tambah", `${at}: gambarnya kurang`);
+      for (const n of [a.card.art, ...((a.card.flow || {}).s || []).map(x => x[0]), ...a.pic.flatMap(p => ada(p[0]))]) icOk(n, at); if (!a.when || !a.head || a.pic.length !== 3 || a.pic.some(p => !p[1] || !p[2])) err("tambah", `${at}: adegannya belum lengkap`);
+      if (!a.q.why || (a.q.opts || a.q.chain).length < 3 || new Set(a.q.opts || a.q.chain).size !== (a.q.opts || a.q.chain).length) err("tambah", `${at}: soal tanpa penjelasan atau pilihannya kurang`);
+    } }
   // mudah.js: setiap kartu punya satu kalimat sehari-hari, dua bahasa, pendek; kata baru punya arti yang pendek
   vm.runInContext(read("mudah.js"), ctx);
   const MU = W.MUDAH || {}, two = (t, at) => {

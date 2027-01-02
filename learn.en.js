@@ -5464,3 +5464,48 @@ window.SCENE_EN = {
   avalanche: { "Rp5 jt": "$500", "Rp1 jt": "$100", "Rp3 jt": "$300" },
   barengan: { "tabungan atau deposito dijamin LPS": "insured savings at a bank", $c: "Crises come together: when people lose their jobs, share prices are usually falling too, as in 2020. That's why an emergency fund is kept somewhere safe and easy to withdraw, like insured savings at a bank." }
 };
+
+// Kartu yang baru ada dalam bahasa Inggris (versi Indonesianya menyusul). Dipasang ke LEARN oleh asal.js; langkah barunya memakai k "e0" (kartu) dan "e1" (soal).
+// Satu isi: id pelajaran, at = disisipkan sebelum langkah bernomor k itu, say = kalimat di halaman pertama (dibaca Wizlet), mood = ekspresinya,
+// more = halaman kedua (sama dengan yang dibaca), gb = gambar halaman kedua, term = istilah barunya, card = rinciannya,
+// q = satu soal (gq = gambarnya, go = gambar tiap pilihan), when/head/pic = adegan tiga gambar, sama seperti di asal.js.
+window.TAMBAH = [
+  // Smith, The Wealth of Nations (1776), buku I bab 1: sekitar 18 langkah, sepuluh orang, lebih dari 48.000 jarum sehari; sendirian tidak sampai 20
+  { id: "u18l1", at: 1, mood: "wow",
+    say: "Alone, a worker couldn't make 20 sewing pins a day. Ten workers who shared the job made more than 48,000.",
+    more: "Each person did one small step and got very fast at it. Splitting up a job like this is called division of labor.",
+    gb: "scissors users-round", term: "Division of labor",
+    card: { t: "card", title: "The pin factory", lead: "In 1776, Adam Smith described a tiny factory that made pins.", text: [], nm: null, art: "factory", flow: { s: [["list-ordered", "One pin takes about 18 small steps."], ["users", "Ten people share them. One pulls the wire, one cuts it, one sharpens it.", "key"], ["package", "Together they make over 48,000 pins a day. That's about 4,800 each.", "good"]] }, tip: "Countries do the same thing. Each one makes some things and buys the rest." },
+    q: { t: "pick", q: "Why did the ten workers make so many pins?", opts: ["Each one did a small step and got fast", "They worked without sleeping", "They used golden wire"], why: "Doing one step all day makes you quick. Nobody loses time switching tools." },
+    gq: "scissors users-round", go: "scissors clock emas",
+    when: "A pin factory, 1776", head: "Split the job, make far more", pic: [["user", "Alone", "under 20 a day"], ["users-round scissors", "Split the job", "18 small steps"], ["package package", "Ten together", "48,000 a day"]] },
+
+  // 1,04 / 1,05 = 0,990: uangnya lebih banyak, isinya kira-kira 1 persen lebih sedikit
+  { id: "u3l1", at: 5, mood: "hmm",
+    say: "Your bank pays 4 percent, but prices go up 5 percent. You have more money, yet it buys a little less.",
+    more: "Interest minus the rise in prices is called the real interest rate. It tells you if you're really ahead.",
+    gb: "piggy-bank shopping-cart", term: "Real interest rate",
+    card: { t: "card", title: "Are you really ahead?", lead: "More money in the bank doesn't always mean you can buy more.", text: [], nm: null, art: "scale", calc: { h: "One year in the bank", rows: [["Interest you get", "+4%", "up"], ["Eaten up by higher prices", "−5%", "down"], ["What's left for you", "−1%", "sum down"]], note: "The real interest rate here is minus 1 percent." }, tip: "Always compare interest with how fast prices rise." },
+    q: { t: "pick", q: "Which year is best for someone who saves?", opts: ["Interest 4 percent, prices up 1 percent", "Interest 8 percent, prices up 10 percent", "Interest 5 percent, prices up 5 percent"], why: "4 minus 1 leaves 3 percent. The 8 percent looks bigger, but prices ran faster, so savers fell behind." },
+    gq: "piggy-bank shopping-cart", go: "",
+    when: "Your savings, one year later", head: "More money, but it buys less", pic: [["piggy-bank", "You save $100", "it grows 4%"], ["trending-up", "Prices rise", "by 5%"], ["shopping-cart", "You buy less", "about 1% less"]] },
+
+  // Bank of England, Money creation in the modern economy (2014): pinjaman bank biasa membuat simpanan baru, dan pelunasannya menghapusnya lagi
+  { id: "u22l3", at: 0, mood: "wow",
+    say: "Here's a surprise. When a bank gives you a loan, it adds a new number to your account. That's brand new money.",
+    more: "Most of the money we use today started as a loan like this. When the loan is paid back, that money disappears again.",
+    gb: "landmark banknote", term: "",
+    card: { t: "card", title: "Who makes new money?", lead: "Most new money isn't printed. It starts when an ordinary bank gives a loan.", text: [], nm: null, art: "landmark", flow: { h: "A loan of $1,000", s: [["file-text", "You promise to pay the bank back."], ["plus", "The bank types $1,000 into your account. Nobody else's savings go down.", "key"], ["circle-check", "You pay it back, and that $1,000 is gone again.", "good"]] }, tip: "Banks still need savers, so there's money ready when people pay or take cash out. Rules also limit how much they can lend." },
+    q: { t: "pick", q: "A bank lends you $1,000. Where does that money come from?", opts: ["The bank adds it as a new number", "It's taken from another person's savings", "The president sends it"], why: "Nobody's savings go down. Your account gets a new number, and you owe the bank the same amount." },
+    gq: "landmark banknote", go: "smartphone piggy-bank crown",
+    when: "An ordinary bank, today", head: "A loan makes new money", pic: [["file-text", "You borrow", "promise to repay"], ["smartphone", "A new number", "in your account"], ["circle-check", "Paid back", "the money is gone"]] },
+
+  { id: "u17l2", at: 3, mood: "oops",
+    say: "People get worried and spend less. Shops sell less, so they cut jobs. Now even more people spend less.",
+    more: "That's why a slump can feed itself. A recovery is the same circle turning the other way.",
+    gb: "repeat store", term: "",
+    card: { t: "card", title: "Slumps feed themselves", lead: "One person's spending is another person's pay.", text: [], nm: null, art: "repeat", flow: { s: [["wallet", "Going down: people spend less, shops sell less, jobs are cut.", "bad"], ["repeat", "Then it goes around again.", "key"], ["sprout", "Going up: people spend more, shops sell more, and they hire again.", "good"]] }, tip: "This is why governments often spend more in a recession." },
+    q: { t: "order", q: "Put in order: how a slump feeds itself", chain: ["People worry and spend less", "Shops sell less", "Shops cut jobs", "Even fewer people can spend"], why: "Each step makes the next one worse. It turns around when people start to spend again." },
+    gq: "", go: "",
+    when: "When an economy slows down", head: "Less spending, fewer jobs", pic: [["wallet", "Spend less", "people worry", "bad"], ["store", "Sell less", "shops are quiet"], ["briefcase", "Fewer jobs", "and around again"]] }
+];

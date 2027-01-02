@@ -2771,6 +2771,14 @@
 "u47l2-d": "Machines do much of the work on farms. In South Korea, only 5 out of 100 workers still farm.",
 "u40l1-d": "Each person in Indonesia now makes eight times what they used to. South Korea climbed even higher.",
 "u47l3-d": "After that crisis, South Korea recovered in two years. Indonesia took eight. They all got back up.",
+"u18l1-e0": "Alone, a worker couldn't make 20 sewing pins a day. Ten workers who shared the job made more than 48,000.",
+"u18l1-e0r": "Each person did one small step and got very fast at it. Splitting up a job like this is called division of labor.",
+"u3l1-e0": "Your bank pays 4 percent, but prices go up 5 percent. You have more money, yet it buys a little less.",
+"u3l1-e0r": "Interest minus the rise in prices is called the real interest rate. It tells you if you're really ahead.",
+"u22l3-e0": "Here's a surprise. When a bank gives you a loan, it adds a new number to your account. That's brand new money.",
+"u22l3-e0r": "Most of the money we use today started as a loan like this. When the loan is paid back, that money disappears again.",
+"u17l2-e0": "People get worried and spend less. Shops sell less, so they cut jobs. Now even more people spend less.",
+"u17l2-e0r": "That's why a slump can feed itself. A recovery is the same circle turning the other way.",
 "u0l1-1": "There are three cakes, but ten kids want one. The cakes are…",
 "u0l1-3": "True or false? Sand at the beach is free to play with because there's so much of it.",
 "u0l1-4": "Which of these never runs out?",
@@ -2968,6 +2976,7 @@
 "u55l3-4": "Match each trick with its purpose",
 "u3l1-1": "Inflation is 10 percent a year. Groceries that cost $100 this year will cost about…",
 "u3l1-3": "What happens if money is printed much faster than goods are produced?",
+"u3l1-e1": "Which year is best for someone who saves?",
 "u3l1-5": "True or false? Prices rise 4 percent and your savings earn 2 percent. Your money now buys less.",
 "u3l1-6": "By the rule of 72, inflation of 9 percent makes prices double in about ___ years.",
 "u26l1-1": "How does QRIS help a small seller?",
@@ -3087,6 +3096,7 @@
 "u17l1-2": "Which is NOT counted directly in GDP?",
 "u17l1-4": "GDP divided by the population is called GDP per ___.",
 "u17l1-5": "True or false? A country with a large GDP must have people who are richer on average.",
+"u17l2-e1": "Put in order: how a slump feeds itself",
 "u17l2-3": "A quarter is three months. It's called a recession when the economy shrinks for ___ quarters in a row.",
 "u17l2-4": "True or false? Prices rise 6 percent and nominal GDP rises 6 percent too. So there are 6 percent more goods.",
 "u17l2-5": "Match each phase with its features",
@@ -3127,6 +3137,7 @@
 "u50l4-1": "Two equally trusted countries. Inflation is 2 percent in A and 8 percent in B. Whose bonds usually pay more?",
 "u50l4-3": "True or false? Very low bond rates always mean the economy is doing great.",
 "u50l4-4": "Why do people ask for higher interest? Match the reason",
+"u18l1-e1": "Why did the ten workers make so many pins?",
 "u18l1-2": "What's the best plan for a country?",
 "u18l1-3": "True or false? If one country is better at making everything, it gains nothing from trade.",
 "u18l1-5": "Selling goods to other countries is called ___.",
@@ -3350,6 +3361,7 @@
 "u22l1-2": "Match each central bank job with an example",
 "u22l1-4": "True or false? You can open a savings account at Bank Indonesia, like at any bank.",
 "u22l1-5": "A healthy bank runs out of cash because everyone panics. Who can help?",
+"u22l3-e1": "A bank lends you $1,000. Where does that money come from?",
 "u22l3-1": "In QE, what does the central bank buy?",
 "u22l3-4": "True or false? A central bank that's easily told to print money tends to make prices rise fast.",
 "u22l3-5": "Put in order: when a central bank can't say no",
@@ -6178,6 +6190,14 @@
 "u47l2-d": "Machines do much of the work on farms. In South Korea, only 5 out of 100 workers still farm.",
 "u40l1-d": "Each person in Indonesia now makes eight times what they used to. South Korea climbed even higher.",
 "u47l3-d": "After that crisis, South Korea recovered in two years. Indonesia took eight. They all got back up.",
+"u18l1-e0": "Alone, a worker couldn't make 20 sewing pins a day. Ten workers who shared the job made more than 48,000.",
+"u18l1-e0r": "Each person did one small step and got very fast at it. Splitting up a job like this is called division of labor.",
+"u3l1-e0": "Your bank pays 4 percent, but prices go up 5 percent. You have more money, yet it buys a little less.",
+"u3l1-e0r": "Interest minus the rise in prices is called the real interest rate. It tells you if you're really ahead.",
+"u22l3-e0": "Here's a surprise. When a bank gives you a loan, it adds a new number to your account. That's brand new money.",
+"u22l3-e0r": "Most of the money we use today started as a loan like this. When the loan is paid back, that money disappears again.",
+"u17l2-e0": "People get worried and spend less. Shops sell less, so they cut jobs. Now even more people spend less.",
+"u17l2-e0r": "That's why a slump can feed itself. A recovery is the same circle turning the other way.",
 "u0l1-1": "There are three cakes, but ten kids want one. The cakes are…",
 "u0l1-3": "True or false? Sand at the beach is free to play with because there's so much of it.",
 "u0l1-4": "Which of these never runs out?",
@@ -6375,6 +6395,7 @@
 "u55l3-4": "Match each trick with its purpose",
 "u3l1-1": "Inflation is 10 percent a year. Groceries that cost $100 this year will cost about…",
 "u3l1-3": "What happens if money is printed much faster than goods are produced?",
+"u3l1-e1": "Which year is best for someone who saves?",
 "u3l1-5": "True or false? Prices rise 4 percent and your savings earn 2 percent. Your money now buys less.",
 "u3l1-6": "By the rule of 72, inflation of 9 percent makes prices double in about ___ years.",
 "u26l1-1": "How does QRIS help a small seller?",
@@ -6494,6 +6515,7 @@
 "u17l1-2": "Which is NOT counted directly in GDP?",
 "u17l1-4": "GDP divided by the population is called GDP per ___.",
 "u17l1-5": "True or false? A country with a large GDP must have people who are richer on average.",
+"u17l2-e1": "Put in order: how a slump feeds itself",
 "u17l2-3": "A quarter is three months. It's called a recession when the economy shrinks for ___ quarters in a row.",
 "u17l2-4": "True or false? Prices rise 6 percent and nominal GDP rises 6 percent too. So there are 6 percent more goods.",
 "u17l2-5": "Match each phase with its features",
@@ -6534,6 +6556,7 @@
 "u50l4-1": "Two equally trusted countries. Inflation is 2 percent in A and 8 percent in B. Whose bonds usually pay more?",
 "u50l4-3": "True or false? Very low bond rates always mean the economy is doing great.",
 "u50l4-4": "Why do people ask for higher interest? Match the reason",
+"u18l1-e1": "Why did the ten workers make so many pins?",
 "u18l1-2": "What's the best plan for a country?",
 "u18l1-3": "True or false? If one country is better at making everything, it gains nothing from trade.",
 "u18l1-5": "Selling goods to other countries is called ___.",
@@ -6757,6 +6780,7 @@
 "u22l1-2": "Match each central bank job with an example",
 "u22l1-4": "True or false? You can open a savings account at Bank Indonesia, like at any bank.",
 "u22l1-5": "A healthy bank runs out of cash because everyone panics. Who can help?",
+"u22l3-e1": "A bank lends you $1,000. Where does that money come from?",
 "u22l3-1": "In QE, what does the central bank buy?",
 "u22l3-4": "True or false? A central bank that's easily told to print money tends to make prices rise fast.",
 "u22l3-5": "Put in order: when a central bank can't say no",
@@ -23431,6 +23455,54 @@
 1.0,
 "After that crisis, South Korea recovered in two years. Indonesia took eight. They all got back up."
 ],
+"u18l1-e0": [
+4.82,
+1.0,
+1.0,
+"Alone, a worker couldn't make twenty sewing pins a day. Ten workers who shared the job made more than forty-eight thousand."
+],
+"u18l1-e0r": [
+5.07,
+1.0,
+1.0,
+"Each person did one small step and got very fast at it. Splitting up a job like this is called division of labor."
+],
+"u3l1-e0": [
+4.99,
+1.0,
+1.0,
+"Your bank pays four percent, but prices go up five percent. You have more money, yet it buys a little less."
+],
+"u3l1-e0r": [
+5.07,
+1.0,
+1.0,
+"Interest minus the rise in prices is called the real interest rate. It tells you if you're really ahead."
+],
+"u22l3-e0": [
+5.17,
+1.0,
+1,
+"Here's a surprise. When a bank gives you a loan, it adds a new number to your account. That's brand new money."
+],
+"u22l3-e0r": [
+5.02,
+1.0,
+1.0,
+"Most of the money we use today started as a loan like this. When the loan is paid back, that money disappears again."
+],
+"u17l2-e0": [
+5.07,
+1.0,
+1.0,
+"People get worried and spend less. Shops sell less, so they cut jobs. Now, even more people spend less."
+],
+"u17l2-e0r": [
+5.0,
+1.0,
+1.0,
+"That's why a slump can feed itself. A recovery is the same circle turning the other way."
+],
 "u0l1-1": [
 5.39,
 1.0,
@@ -24613,6 +24685,12 @@
 1.0,
 "What happens if money is printed much faster than goods are produced?"
 ],
+"u3l1-e1": [
+5.44,
+1.0,
+1.0,
+"Which year is best for someone who saves?"
+],
 "u3l1-5": [
 5.53,
 1.0,
@@ -25327,6 +25405,12 @@
 1,
 "True or false, a country with a large GDP must have people who are richer on average."
 ],
+"u17l2-e1": [
+5.03,
+1.0,
+1.0,
+"Put in order how a slump feeds itself."
+],
 "u17l2-3": [
 5.28,
 1.0,
@@ -25566,6 +25650,12 @@
 1.0,
 1.0,
 "Why do people ask for higher interest? Match the reason."
+],
+"u18l1-e1": [
+5.38,
+1.0,
+1.0,
+"Why did the ten workers make so many pins?"
 ],
 "u18l1-2": [
 5.72,
@@ -26904,6 +26994,12 @@
 1.0,
 1.0,
 "A healthy bank runs out of cash because everyone panics. Who can help?"
+],
+"u22l3-e1": [
+5.22,
+1.0,
+1.0,
+"A bank lends youone thousand dollars. Where does that money come from?"
 ],
 "u22l3-1": [
 5.94,
