@@ -17126,7 +17126,7 @@
 "Pick the right one."
 ],
 "pick2": [
-5.98,
+3.92,
 1.0,
 1.0,
 "Which one do you think it is?"
@@ -17150,9 +17150,9 @@
 "So is it true or false that."
 ],
 "tf2": [
-5.68,
+4.43,
 0.938,
-0.94,
+1.0,
 "Hum is this one true?"
 ],
 "match1": [
@@ -17162,7 +17162,7 @@
 "Let's find the pears, said."
 ],
 "match2": [
-5.67,
+2.62,
 1.0,
 1.0,
 "Which ones go together?"
@@ -17174,7 +17174,7 @@
 "Put the sentence together."
 ],
 "build2": [
-5.33,
+3.22,
 1.0,
 1.0,
 "So which word comes next?"
@@ -17186,7 +17186,7 @@
 "Fill in the blank."
 ],
 "blank2": [
-6.03,
+4.13,
 1.0,
 1.0,
 "So which word is missing?"
@@ -17198,7 +17198,7 @@
 "Put them in order."
 ],
 "order2": [
-5.8,
+3.47,
 1.0,
 1.0,
 "Which one do you think came first?"
@@ -17216,7 +17216,7 @@
 "Let's."
 ],
 "start2": [
-5.75,
+4.23,
 1.0,
 1,
 "Ready to learn? Let's do it."
@@ -17270,7 +17270,7 @@
 "All done. Now you know where the money goes."
 ],
 "ob0": [
-5.47,
+4.76,
 0.99,
 1,
 "Hi, I'm Wizlet. Here you'll get the big picture of economics, without the headache. No nothing yet. Perfect. We'll start from zero."
@@ -17330,7 +17330,7 @@
 "What year do you think it was?"
 ],
 "p-rima": [
-5.9,
+5.18,
 1.0,
 1.0,
 "Which pattern does this one look like?"
@@ -17354,7 +17354,7 @@
 "Okay, let's see what happens."
 ],
 "gend1": [
-5.84,
+3.82,
 1.0,
 1,
 "All done. Want to play again?"
@@ -17498,7 +17498,7 @@
 "When money is everywhere, people spend it easily. Sellers then dare to raise prices."
 ],
 "u3l1-4": [
-5.77,
+4.98,
 1.0,
 1.0,
 "Remember the number seventy-two. It works for prices too. If they rise six percent a year, they double in twelve years."
@@ -18230,7 +18230,7 @@
 "It isn't laziness. Getting permits is costly and tiring, and there aren't enough factory jobs for everyone."
 ],
 "u17l3-5": [
-5.41,
+5.24,
 1.0,
 1.0,
 "Cooking at home, every day isn't counted. Cook the same meal in a restaurant, and it is strange, right?"
@@ -18344,7 +18344,7 @@
 "Some bananas are cheap because they're nearly rotten. Sometimes there's a reason for a low price."
 ],
 "u20l1-0": [
-5.93,
+4.97,
 1.0,
 1.0,
 "A short tree is easy to climb, but has little fruit. A tall one has more, but you might fall. Which one would you pick?"
@@ -18404,13 +18404,13 @@
 "Losing a candy feels worse than getting one feels good. That's just how our brains work."
 ],
 "u21l1-2": [
-5.34,
+3.72,
 0.959,
 0.94,
 "A shirt marked down fromforty dollars totwenty dollars feels cheap right away. But is it really a good shirt?"
 ],
 "u21l1-3": [
-6.02,
+4.76,
 1.0,
 1.0,
 "Almost everyone thinks they're the best at riding a bike. But they can't all be right, can they?"
@@ -18578,7 +18578,7 @@
 "In Indonesia, most lights run on coal. Replacing it is good for the planet, but costs a lot of money."
 ],
 "u24l3-0": [
-5.51,
+5.09,
 1.0,
 0.92,
 "People don't only ask about the profit. They also ask, is it earned in a good way?"
@@ -18638,10 +18638,10 @@
 "Imagine your pay is ten candies. Don't let more than about three go to paying debts."
 ],
 "u25l3-2": [
-4.92,
+4.33,
 1.0,
 1,
-"Have several debts. Start with the most expensive one or with the smallest to keep your spirits up."
+"Have several debts. Start with the most expensive one, or with the smallest to keep your spirits up."
 ],
 "u25l3-4": [
 5.35,
@@ -18740,7 +18740,7 @@
 "The grandparents lived in hardship, the grandchildren live well. South Korea and Singapore changed that fast."
 ],
 "u27l2-1": [
-5.78,
+5.0,
 1.0,
 1.0,
 "Would you plant a tree if anyone could take the fruit? Fair rules make people willing to try."
@@ -18968,10 +18968,10 @@
 "If everyone believes prices won't rise, sellers don't rush to raise them. Trust matters."
 ],
 "u30l4-0": [
-5.82,
-1.0,
-1.0,
-"Want to bake more cakes? You can add people, add ovens, or find a smarter recipe."
+3.85,
+0.959,
+0.86,
+"Wanna bake more cakes? You can add people, add ovens, or find a smarter recipe."
 ],
 "u30l4-1": [
 5.22,
@@ -19118,7 +19118,7 @@
 "Play the games whose rules you understand. In other games, you'll lose easily."
 ],
 "u32l2-2": [
-6.28,
+5.39,
 1.0,
 1.0,
 "Want to be healthy? Flip it and ask what makes you sick. Then avoid that. It's often easier."
@@ -19238,7 +19238,7 @@
 "The thing keeps changing, from flowers to radio to the internet. But the story doesn't because everyone rushes in, then loses."
 ],
 "u40l1-0": [
-5.89,
+5.17,
 1.0,
 1.0,
 "Remember when you started. Just look how much you know now. Let's tidy it all up."
@@ -19268,10 +19268,10 @@
 "Chilies get expensive, so farmers rush to plant more. Soon there are plenty, and the price drops again."
 ],
 "u41l2-0": [
-5.27,
-1.0,
+4.29,
+0.963,
 0.95,
-"Your bracelet costsfive dollars to make, but you're only allowed to sell it for three. You'd stop making them, right?"
+"Your bracelet costsfive dollars to make, but you're only allowed to sell it forthree dollars. You'd stop making them, right?"
 ],
 "u41l2-1": [
 5.28,
@@ -19376,7 +19376,7 @@
 "Climb a taller tree and you find more fruit, but the fall hurts more. It's the same with money."
 ],
 "u43l2-2": [
-6.14,
+4.57,
 1.0,
 1.0,
 "Someone promises to double your money, for sure. Then ask, if it's that easy, why do they need yours?"
@@ -19586,7 +19586,7 @@
 "A country borrows money too, even from you. It pays you interest each month, then gives your money back."
 ],
 "u50l1-2": [
-5.92,
+5.41,
 1.0,
 0.94,
 "There are four kinds. Two questions tell them apart. Can you sell it again? And does it use interest?"
@@ -19634,7 +19634,7 @@
 "Too many people wanted to borrow. So someone made report cards to show who could be trusted."
 ],
 "u50l4-0": [
-6.39,
+4.2,
 1.0,
 1.0,
 "Before lending to a friend you think, can I trust them? And will this money still buy as much later?"
@@ -19886,10 +19886,10 @@
 "Candy gets pricier, so you stop buying. Rice gets pricier, but you still buy it. Slide and see."
 ],
 "u55l1-2": [
-5.77,
+4.29,
 1.0,
 1.0,
-"Before you guess, ask if this gets expensive, is there something else? If not, people keep buying."
+"Before you guess, ask, if this gets expensive, is there something else? If not, people keep buying."
 ],
 "u55l1-a0": [
 5.21,
@@ -20138,10 +20138,10 @@
 "Kodak was once the king of cameras. The world changed, it changed too late, and it went bankrupt."
 ],
 "u61l1-0": [
-4.14,
-0.973,
+5.11,
 1.0,
-"The rooster crows, then the sun comes up. So did the rooster make the sun rise. Of course not, said."
+1.0,
+"The rooster crows, then the sun comes up. So did the rooster make the sun rise? Of course not."
 ],
 "u61l1-2": [
 5.72,
@@ -20210,7 +20210,7 @@
 "Great work! You can see the big picture now. Next, we open the machine and look inside."
 ],
 "u62l2-0": [
-5.95,
+4.37,
 1.0,
 1.0,
 "Remember your first lesson. It was about choosing a toy. Look how far you've come."
@@ -20516,7 +20516,7 @@
 "In Indonesia, it's called L P S. It covers up to two billion rupee at each bank if the interest isn't above its limit."
 ],
 "u2l3-3r": [
-5.95,
+4.13,
 1.0,
 1.0,
 "So before you hand your money to anyone, check first. Is a watchdog keeping an eye on them?"
@@ -21296,7 +21296,7 @@
 "The gap between value and price is called the margin of safety. It's a cushion in case you're wrong."
 ],
 "u5l3-2r": [
-5.42,
+4.98,
 1.0,
 1,
 "Remember compound interest. This is the same idea, and time does the work."
@@ -23072,7 +23072,7 @@
 "There are still seven ideas. You just see deeper into each one."
 ],
 "u62l2-2r": [
-6.18,
+5.43,
 1.0,
 1,
 "Who is affected? What can't you see? And is something else behind it?"
@@ -23090,9 +23090,9 @@
 "If you can explain it in simple words, you really understand it."
 ],
 "tb0": [
-5.66,
+5.16,
 0.978,
-0.95,
+1.0,
 "Take a guess first. You keepone hundred dollars in a drawer for ten years. Will it still buy as much as it does today?"
 ],
 "tb1": [
@@ -23102,19 +23102,19 @@
 "Take a guess first. Chili prices suddenly double. So who is actually happy about it?"
 ],
 "tb2": [
-5.44,
+4.75,
 1.0,
-1.0,
+0.98,
 "Take a guess first. Every customer withdraws their money on the same day. Can the bank pay everyone back?"
 ],
 "tb3": [
-5.85,
+5.23,
 1.0,
 1.0,
 "Take a guess first. Indonesia's money, the rupiah, loses value against the dollar. Can noodles made in Indonesia get pricier too?"
 ],
 "tb4": [
-5.95,
+5.67,
 1.0,
 1.0,
 "Take a guess first. A country can print money. So if it prints twice as much, does everyone get rich?"
@@ -23138,7 +23138,7 @@
 "Take a guess first. Your money grows six percent a year. Roughly how long does it take to double?"
 ],
 "tb8": [
-5.39,
+5.52,
 1.0,
 1.0,
 "Take a guess first. You get four years of college with free tuition. So it costs you nothing, right?"
@@ -23162,13 +23162,13 @@
 "Take a guess first. So, where does the Indonesian government get most of its money from?"
 ],
 "tb12": [
-5.95,
+4.69,
 1.0,
 1.0,
 "Take a guess first. Is a hundred dollar bill backed by gold in a bank?"
 ],
 "tb13": [
-5.89,
+5.0,
 1.0,
 1.0,
 "Take a guess first. You get a raise and move into the fifteen percent tax bracket. Does that mean all your pay is taxed at fifteen percent?"
@@ -23186,7 +23186,7 @@
 "Take a guess first. Think of steam engines, electricity, and the internet. So, what does new technology do more often?"
 ],
 "tb16": [
-5.97,
+4.2,
 0.987,
 0.98,
 "Take a guess first. Is athirty dollars monthly payment always cheaper than afifty dollars one?"
@@ -23282,10 +23282,10 @@
 "Most of it pays for the oil and for getting it to the pump. The rest is tax."
 ],
 "b-bensin-kena": [
-5.75,
+5.0,
 1.0,
 1,
-"No car. You still feel it. Your vegetables, your rice, and your packages all ride on trucks."
+"No car? You still feel it. Your vegetables, your rice, and your packages all ride on trucks."
 ],
 "b-hoodie-tebak": [
 5.72,
@@ -23516,7 +23516,7 @@
 "True or false, sand at the beach is free to play with because there's so much of it."
 ],
 "u0l1-4": [
-5.74,
+3.29,
 1.0,
 1.0,
 "Which of these never runs out?"
@@ -23714,10 +23714,10 @@
 "True or false? If the price is forced very low, the goods become easier to find."
 ],
 "u41l2-5": [
-5.8,
+4.45,
 1.0,
 1,
-"Rice gets expensive, which one helps without making rice disappear."
+"Rice gets expensive, which one helps without making rice disappear?"
 ],
 "u41l2-6": [
 5.79,
@@ -24038,7 +24038,7 @@
 "When does debt become dangerous?"
 ],
 "u43l2-1": [
-5.52,
+3.82,
 1.0,
 1.0,
 "Which one is the riskiest?"
@@ -24062,7 +24062,7 @@
 "What's the sign of a scam?"
 ],
 "u10l3-1": [
-5.83,
+3.89,
 1.0,
 1.0,
 "Which one sounds most like a scammer?"
@@ -24086,7 +24086,7 @@
 "Someone invites you to put money in. What do you check first?"
 ],
 "u53l1-1": [
-5.15,
+4.46,
 1.0,
 1.0,
 "Which trouble is insurance best for?"
@@ -24554,13 +24554,13 @@
 "Where do crises usually start?"
 ],
 "u40l1-2": [
-5.94,
+4.5,
 1.0,
 1.0,
 "Which idea answers the question?"
 ],
 "u40l1-4": [
-5.78,
+4.68,
 1.0,
 1.0,
 "Rice is forced to be sold very cheaply. Which question matters most?"
@@ -24578,10 +24578,10 @@
 "What's the magic question when you read the news?"
 ],
 "u47l3-2": [
-3.94,
-0.936,
+4.29,
 1.0,
-"Which idea fits each event and."
+1.0,
+"Which idea fits each event?"
 ],
 "u47l3-3": [
 5.96,
@@ -24686,7 +24686,7 @@
 "What happens if money is printed much faster than goods are produced?"
 ],
 "u3l1-e1": [
-5.44,
+4.18,
 1.0,
 1.0,
 "Which year is best for someone who saves?"
@@ -24770,7 +24770,7 @@
 "Match the terms."
 ],
 "u25l2-1": [
-5.6,
+3.93,
 1.0,
 1.0,
 "Flat interest of one percent a month or effective interest of one percent a month. Which costs more?"
@@ -25016,7 +25016,7 @@
 "Match the story with the type."
 ],
 "u51l4-3": [
-5.98,
+5.0,
 1.0,
 1,
 "The economy slows. Which sales usually drop first?"
@@ -25064,7 +25064,7 @@
 "True or false? Stock prices in Jakarta can fall because of bad news in New York."
 ],
 "u20l1-1": [
-5.77,
+3.72,
 1.0,
 1.0,
 "Which could earn the most, but is also the riskiest?"
@@ -25388,7 +25388,7 @@
 "Someone who goes against the market on purpose is called a blank."
 ],
 "u17l1-2": [
-5.76,
+4.5,
 1.0,
 1.0,
 "Which is not counted directly in GDP."
@@ -26276,7 +26276,7 @@
 "Central tax or local tax."
 ],
 "u31l2-3": [
-5.88,
+4.67,
 1.0,
 1.0,
 "You buy a house in Indonesia. Which local tax does the buyer pay?"
@@ -26378,7 +26378,7 @@
 "How much one worker makes in one hour is called blank."
 ],
 "u28l2-2": [
-5.64,
+4.62,
 1.0,
 1.0,
 "Which job is touched most by generative AI?"
@@ -26396,7 +26396,7 @@
 "Match each machine with the work it touched."
 ],
 "u28l3-1": [
-5.62,
+3.53,
 1.0,
 1.0,
 "Which skill is hardest for AI to replace?"
@@ -26408,7 +26408,7 @@
 "True or false? If only a few companies profit from AI, the gap between rich and poor can grow."
 ],
 "u28l3-5": [
-5.87,
+4.37,
 1.0,
 1.0,
 "AI can write a report in a minute. Which human job matters more now?"
@@ -26468,7 +26468,7 @@
 "True or false? In a market with hundreds of chili farmers, one farmer can raise the price as they like."
 ],
 "u29l4-2": [
-5.74,
+4.37,
 1.0,
 1.0,
 "Which one is a public good?"
@@ -26504,7 +26504,7 @@
 "Put in order, why deals to keep prices high fall apart?"
 ],
 "u24l1-1": [
-5.81,
+3.45,
 1.0,
 1.0,
 "Which one is a negative externality?"
@@ -26690,7 +26690,7 @@
 "Prices are soaring, and people say, this time is different. What does that usually mean?"
 ],
 "u34l3-3": [
-5.32,
+5.21,
 1.0,
 1.0,
 "Which sign of a bubble shows up most often?"
@@ -26708,7 +26708,7 @@
 "History doesn't repeat itself, but it blank."
 ],
 "u32l1-2": [
-5.82,
+4.84,
 1.0,
 1.0,
 "You think a stock is worthten dollars. Which choice uses a margin of safety?"
@@ -26744,7 +26744,7 @@
 "True or false? Inversion means finding out what could make you fail, then avoiding it."
 ],
 "u32l2-4": [
-5.95,
+4.65,
 1.0,
 1.0,
 "You want to open a food stall. Which question uses inversion?"
@@ -27044,10 +27044,10 @@
 "Fiscal or monetary."
 ],
 "u30l2-4": [
-5.11,
+4.42,
+0.975,
 1.0,
-1.0,
-"In the late nineteen seventies, prices in America rose very fast. Which pedal did Paul Volcker, head of the central bank press?"
+"In the late nineteen seventies, prices in America rose very fast. Which peddled Paul Volcker, head of the central bank press."
 ],
 "u30l2-5": [
 5.06,
@@ -27092,7 +27092,7 @@
 "How much one person makes in one hour is called blank."
 ],
 "u30l5-1": [
-5.53,
+2.89,
 1.0,
 1.0,
 "Which part of the balance of payments is it?"
@@ -27122,7 +27122,7 @@
 "Where does a country's wealth come from? Match the answers."
 ],
 "u11l1-5": [
-5.12,
+3.63,
 1.0,
 1.0,
 "By Adam Smith's view, which country is richer?"
@@ -27158,7 +27158,7 @@
 "The economy is in trouble. Who suggests what?"
 ],
 "u11l3-5": [
-5.68,
+4.25,
 1.0,
 1.0,
 "Someone won't sell a losing stock because it hurts too much. Which field studies this?"
@@ -27218,7 +27218,7 @@
 "Match each country with its way."
 ],
 "u56l2-3": [
-5.61,
+4.66,
 1.0,
 1.0,
 "Ecuador's economy is weak. Can it lower the dollar's interest rate?"
@@ -27290,7 +27290,7 @@
 "Match the crisis with its main sign."
 ],
 "u58l4-3": [
-5.91,
+3.69,
 1.0,
 1.0,
 "Which looks most like a warning sign."
@@ -27302,10 +27302,10 @@
 "True or false, if the signs are there, we know exactly when a crisis will hit."
 ],
 "u62l2-1": [
-3.94,
-0.936,
+4.3,
 1.0,
-"Which idea fits each event and."
+1.0,
+"Which idea fits each event?"
 ],
 "u62l2-3": [
 5.51,
