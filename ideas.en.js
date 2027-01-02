@@ -60,7 +60,7 @@ window.LEARN_IDEAS_EN = [
           { t: "card", title: "High prices call in sellers", art: "megaphone", text: ["A high price is like an announcement: people are looking for this!"], flow: { h: "The ups and downs of chili prices", s: [["trending-up", "Chili prices jump.", "key"], ["sprout", "Farmers want to grow more chilies."], ["truck", "Traders bring in chilies from other places."], ["trending-down", "A few months later the price comes down again.", "good"]] } },
           { t: "tf", q: "When the price of something goes way up, more people usually start selling it.", a: true, why: "Selling it earns more. As more sellers join, the price slowly comes down." },
           { t: "match", q: "What happens to the price?", pairs: [["The chili harvest fails", "Little to sell, price goes up"], ["All farmers harvest at once", "Plenty to sell, price goes down"], ["A new drink goes viral", "Many want it, price goes up"], ["The drink is no longer popular", "Few want it, price goes down"]], why: "Just look at two things: how much there is, and how many people want it." },
-          { t: "blank", q: "Things that are ___ are usually expensive.", opts: ["scarce", "plentiful", "new"], why: "Clean water is scarce in a desert, so it can cost a lot." }
+          { t: "blank", q: "Things that are ___ are usually expensive.", opts: ["scarce", "plentiful", "new"], why: "Air is everywhere, so it's free. Clean water in a desert can cost a lot." }
         ] },
       { id: "u41l2", title: "When prices are forced down", icon: "lock",
         goal: "Understand why forcing prices too low can make goods disappear.",

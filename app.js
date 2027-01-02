@@ -2495,13 +2495,13 @@
         const one = S.story || s.dunia, satu = !!(ez && inti && !one); // cerita harga dan kartu negara lain cukup satu halaman
         S.pages = one ? ["main"] : ["main", ...(satu ? ["kata"] : []), ...(more && (!satu || ikut || S.dalam) ? ["more"] : []), ...(sim ? ["sim"] : [])];
         S.more = (S.sub || 0) < S.pages.length - 1; const pg = S.pages[S.sub || 0]; if (pg === "sim") line = "sim1"; else if (pg !== "main") line = sayMore(s);
-        const judul = `<h2 class="sr">${esc(s.title)}</h2>`, gb1 = gbs(R[3]), ad2 = /^@/.test(R[2] || "") && window.SCENE ? SCENE.html(R[2].slice(1)) : ""; // "@nama": halaman keduanya adegan
+        const judul = `<h2 class="sr">${esc(s.title)}</h2>`, gb1 = gbs(R[3]);
         const head = (label, f) => `<div class="le-khead">${WZB(f, "wz-k", 60)}<div><p class="le-kind">${label}</p><h2 class="le-h">${esc(s.title)}</h2></div></div>`;
         body = S.story ? `<div class="le-satu"><h2 class="le-h">${esc(s.title)}</h2>${kal(ez, face)}<div class="le-card">${blocksHtml(s, used)}</div></div>`
           : s.dunia ? `<div class="le-satu">${judul}<div class="le-gbr le-gbd">${blocksHtml(s, used)}</div>${kal(ez, face)}</div>`
           : pg === "more" ? `${head(LL("Rinciannya", "The details"), face)}${ez ? kataBox(cardKata(s)) : ""}<div class="le-card">${more}</div>`
           : pg === "sim" ? `${head(LL("Coba sendiri", "Try it"), "wink")}${sim}`
-          : pg === "kata" ? `<div class="le-satu"><div class="le-gbr${ad2 ? "" : " le-gbs"}">${ad2 || `<div class="le-gbi">${gbs(R[2])}</div>`}${istilah ? `<p class="le-baru">${LL("Kata baru", "New word")}</p><h2 class="le-istilah">${esc(istilah)}</h2>` : ""}</div>${istilah ? "" : judul}${kal(inti, "wink")}${more && !ikut ? `<button type="button" class="le-dalam" data-le="dalam">${LL("Baca rinciannya", "Read the details")}</button>` : ""}</div>`
+          : pg === "kata" ? `<div class="le-satu"><div class="le-gbr le-gbs"><div class="le-gbi">${gbs(R[2])}</div>${istilah ? `<p class="le-baru">${LL("Kata baru", "New word")}</p><h2 class="le-istilah">${esc(istilah)}</h2>` : ""}</div>${istilah ? "" : judul}${kal(inti, "wink")}${more && !ikut ? `<button type="button" class="le-dalam" data-le="dalam">${LL("Baca rinciannya", "Read the details")}</button>` : ""}</div>`
           : `<div class="le-satu">${judul}${sc ? `<div class="le-gbr">${sc}</div>` : gb1 ? `<div class="le-gbr le-gbs"><div class="le-gbi">${gb1}</div></div>` : ""}${ez ? kal(ez, face) : `<div class="le-card le-main"><p>${rich(lead, used)}</p></div>`}</div>`;
         ready = true;
       } else if (s.t === "pick" || s.t === "when") {
