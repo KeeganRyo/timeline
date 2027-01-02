@@ -54,15 +54,19 @@
   const BODY = "M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z";
   const HEART = "M0 6C-7 1-10-3-10-6.5C-10-10-7-12-4.5-12C-2.5-12-.8-10.8 0-9.4C.8-10.8 2.5-12 4.5-12C7-12 10-10 10-6.5C10-3 7 1 0 6Z";
   const LIMB = `fill="#fdfcff" stroke="${INK}" stroke-width="5.5"`;
+  // ekspresi "sihir" (layar semua benar): mata berbinar, pipi merah, dan tongkat berbintang yang diangkat tinggi
+  const BINTANG = "M0-10 3-3.7 9.9-2.8 4.9 2 6.1 8.9 0 5.6-6.1 8.9-4.9 2-9.9-2.8-3-3.7z";
+  const BINAR = `<g class="w-es"><g fill="${INK}"><ellipse cx="79" cy="126" rx="12" ry="15"/><ellipse cx="123" cy="126" rx="12" ry="15"/></g><g fill="#fff"><circle cx="75" cy="120" r="5"/><circle cx="119" cy="120" r="5"/><circle cx="84" cy="133" r="2.6"/><circle cx="128" cy="133" r="2.6"/></g><g fill="#ffb3cb"><ellipse cx="60" cy="146" rx="8" ry="5"/><ellipse cx="142" cy="146" rx="8" ry="5"/></g></g>`;
+  const TONGKAT = `<g class="w-tg"><path d="M179 116L195 62" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M179 116L195 62" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/><path transform="translate(200 44) rotate(14) scale(2.5)" d="${BINTANG}" fill="#ffd75e" stroke="${INK}" stroke-width="2.3" stroke-linejoin="round"/><path transform="translate(200 44) rotate(14) scale(2.5)" d="M-5.9-1.3-1.7-2 .2-5.9" fill="none" stroke="#fff3c4" stroke-width="1.7" stroke-linecap="round"/></g>`;
   let uid = 0;
   const svg = (mood = "hi", cls = "", size = 84) => {
     const id = "wzc" + (++uid);
     return `<svg class="wzr ${cls}" data-mood="${mood}" viewBox="0 0 200 200" width="${size}" height="${size}" aria-hidden="true" style="--bd:${(-performance.now() / 1000).toFixed(2)}s"><defs><clipPath id="${id}"><path d="${BODY}"/></clipPath></defs>
 <ellipse class="w-sh" cx="100" cy="188" rx="52" ry="6" fill="#7c5cd6" opacity=".16"/>
-<g class="w-in"><g class="w-all"><ellipse cx="80" cy="177" rx="13" ry="8" ${LIMB}/><ellipse cx="120" cy="177" rx="13" ry="8" ${LIMB}/>
+<g class="w-in"><g class="w-all">${mood === "sihir" ? TONGKAT : ""}<ellipse cx="80" cy="177" rx="13" ry="8" ${LIMB}/><ellipse cx="120" cy="177" rx="13" ry="8" ${LIMB}/>
 <g class="w-al"><ellipse rx="7" ry="14" ${LIMB}/></g><g class="w-ar"><ellipse rx="7" ry="14" ${LIMB}/></g>
 <path d="${BODY}" fill="#fdfcff"/><g clip-path="url(#${id})"><path d="M34 168C80 168 140 156 172 110L180 190L20 190Z" fill="#e9e0fd"/></g><path d="${BODY}" fill="none" stroke="${INK}" stroke-width="6.5"/>
-<g class="w-face"><g class="w-eo"><rect class="w-e1" x="73" y="113" width="14" height="28" rx="7" fill="${INK}"/><rect class="w-e2" x="115" y="113" width="14" height="28" rx="7" fill="${INK}"/></g>
+<g class="w-face">${mood === "sihir" ? BINAR : ""}<g class="w-eo"><rect class="w-e1" x="73" y="113" width="14" height="28" rx="7" fill="${INK}"/><rect class="w-e2" x="115" y="113" width="14" height="28" rx="7" fill="${INK}"/></g>
 <path class="w-eh1" d="M72 133q8-12 16 0" ${LINE}/><path class="w-eh2" d="M114 133q8-12 16 0" ${LINE}/><path class="w-ez" d="M72 130q8 6 16 0M114 130q8 6 16 0" ${LINE}/>
 <g class="w-ev"><path transform="translate(80 132) scale(1.25)" d="${HEART}" fill="#ff5c7a"/><path transform="translate(122 132) scale(1.25)" d="${HEART}" fill="#ff5c7a"/></g>
 <path class="w-b1" d="M70 106q9-5 18-1" ${LINE}/><path class="w-b2" d="M114 105q9-4 18 1" ${LINE}/>

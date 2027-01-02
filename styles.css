@@ -4018,3 +4018,30 @@ body[data-tab]>.boot{display:none}
 @keyframes finj{from{stroke-dashoffset:100}}
 @keyframes finb{from{transform:scale(.2) rotate(-40deg);opacity:0}}
 @keyframes fina{from{opacity:0;transform:translateY(10px)}}
+
+/* semua jawaban benar: satu layar ungu penuh, sama warnanya dengan layar pembuka. Ukurannya ikut layar lewat --u (1 satuan gambar) */
+.wzr[data-mood=sihir] .w-ar{transform:translate(175px,121px) rotate(-38deg)}
+.wzr[data-mood=sihir] .w-al{transform:translate(27px,119px) rotate(42deg)}
+.wzr[data-mood=sihir] .w-m-g{display:block}
+.wzr[data-mood=sihir] .w-eo,.wzr[data-mood=sihir] .w-sh{display:none}
+.sorak{--u:min(1.2px,.245vw,.15vh);position:absolute;inset:0;z-index:5;display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#8b6cf5;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sorak.pergi{opacity:0;pointer-events:none;transition:opacity .28s ease-out}
+.sk-p{position:absolute;left:50%;top:43%;width:0;height:0}
+.sk-p>*{position:absolute;left:0;top:0;translate:-50% -50%}
+.sk-s{width:260vmax;height:260vmax;animation:skputar 60s linear infinite,skbuka .7s cubic-bezier(.2,.8,.3,1) both}
+.sk0{fill:#a68cff}.sk1{fill:#7a5aec}.sk2{fill:#c3b1ff}
+.sk-g{width:calc(540*var(--u));height:calc(540*var(--u));border-radius:50%;background:radial-gradient(closest-side,#fff 0,#fffffff2 34%,#ffffff8c 58%,#fff0);animation:skbuka .6s ease-out both}
+.sk-w{width:calc(260*var(--u));height:calc(260*var(--u));animation:sklompat .8s .12s cubic-bezier(.2,1.5,.4,1) both}
+.sk-w .wzr{display:block;width:100%;height:100%;overflow:visible;animation:skapung 2.4s .9s ease-in-out infinite}
+.sk-b{width:auto;overflow:visible;margin:calc(var(--y)*var(--u)) 0 0 calc(var(--x)*var(--u));animation:sktabur .7s calc(.3s + var(--n)*.08s) cubic-bezier(.2,1.3,.4,1) both,skkelip 1.8s calc(1.1s + var(--n)*.3s) ease-in-out infinite}
+.sk-b path{fill:#ffd75e;stroke:#3b2560;stroke-width:2.2;stroke-linejoin:round}
+.sk-t{position:absolute;left:24px;right:24px;top:calc(43% + 236*var(--u));font:700 clamp(28px,min(11vw,12vh),52px)/1.1 var(--serif);letter-spacing:-.01em;text-align:center;text-wrap:balance;text-shadow:0 3px 0 #6a48dd;animation:sktulis .5s .5s ease-out both}
+#lesson.bersorak .fin *{animation:none}
+@keyframes skputar{to{rotate:360deg}}
+@keyframes skbuka{from{scale:0;opacity:0}}
+@keyframes sklompat{from{transform:translateY(60%) scale(.3);opacity:0}}
+@keyframes skapung{50%{transform:translateY(-3.5%)}}
+@keyframes sktabur{from{margin:0;scale:0;opacity:0}}
+@keyframes skkelip{50%{scale:.72;opacity:.75}}
+@keyframes sktulis{from{transform:translateY(16px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sorak *{animation:none!important}.sorak.pergi{transition:none}}

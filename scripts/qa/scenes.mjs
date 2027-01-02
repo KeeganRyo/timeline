@@ -92,3 +92,21 @@ export const auditScenes = async (page, saat = []) => {
     return out;
   }, saat);
 };
+
+// Mode Inggris: gambar yang dipakai pelajaran tetapi teksnya belum punya terjemahan, misalnya karena gambar kartunya diganti dan soal sesudahnya masih memakai gambar lama.
+// Yang dicari: teks yang sama persis dengan aslinya dan memuat kata yang tidak pernah muncul di materi Inggris. NAMA = nama dan istilah yang memang sama di dua bahasa.
+export const sisaIndonesia = page => page.evaluate(async () => {
+  await window.__learn.easy();
+  const SC = window.SCENE, E = window.SCENE_EN || {}, T = window.TL_T, NAMA = new Set(["Boom", "NIK", "Reformasi", "Philip II"]), pakai = {}, out = [];
+  const teks = v => typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(teks) : [], kata = t => t.toLowerCase().match(/\p{L}{3,}/gu) || [], sisi = o => teks(o).map(t => t.split("¦")[1] || "");
+  const ing = new Set([...teks(window.LEARN.units), ...teks(window.LEARN.meta), ...teks(E), ...sisi(window.MUDAH), ...sisi(window.RINGKAS)].flatMap(kata));
+  for (const l of window.LEARN.units.flatMap(u => u.lessons)) l.steps.forEach((s, i) => { const k = s.t === "card" ? SC.keyFor(s) : SC.keyForQ(s, l.steps); if (k && !pakai[k]) pakai[k] = `${l.id}#${s.k ?? i}`; });
+  for (const [l, o] of Object.entries(window.RINGKAS)) for (const [k, t] of Object.entries(o)) for (const m of String(t).matchAll(/@([\w-]+)/g)) if (SC.scenes[m[1]] && !pakai[m[1]]) pakai[m[1]] = `${l}#${k}`;
+  for (const [k, at] of Object.entries(pakai)) {
+    if (/^(asal|tambah)-/.test(k)) continue; // kartu sisipan ditulis langsung dalam dua bahasa
+    const sc = SC.scenes[k], en = E[k] || {}, asli = [...sc.svg().matchAll(/>([^<>]*\p{L}[^<>]*)</gu)].map(m => m[1]).filter(t => !en[t]);
+    if (!en.$c && !sc.solo) asli.push(sc.cap);
+    for (const t of new Set(asli)) if (T(t).trim() === t.trim() && !NAMA.has(t.trim()) && kata(t).some(w => !ing.has(w))) out.push(`${k} (${at}): "${t.slice(0, 80)}"`);
+  }
+  return { n: Object.keys(pakai).length, out };
+});

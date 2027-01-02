@@ -13,7 +13,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { auditScenes } from "./scenes.mjs";
+import { auditScenes, sisaIndonesia } from "./scenes.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -729,6 +729,7 @@ for (const m of MODES) {
   await fresh("belajar");
   // semua ilustrasi bergerak, dua bahasa: bingkai akhir dan di tengah gerakan
   if (m.w < 1000) for (const x of await auditScenes(p, [.08, .16, .24, .32, .4, .48, .56, .64, .72, .8, .9, .98])) { const [k, jenis, teks, d] = x.split(" | "); if (jenis !== "ukur") add(`ilustrasi ${k.split("@")[0]}: ${jenis}, "${teks}" (${d})`, `ilustrasi ${k}`); }
+  if (m.lang === "en") { const r = await sisaIndonesia(p); if (r.n < 200) add(`hanya ${r.n} gambar yang diperiksa bahasanya`, "ilustrasi (en)"); for (const x of r.out) add(`gambar di versi Inggris masih berbahasa Indonesia: ${x}`, "ilustrasi (en)"); }
   if (m.lang) await check("belajar (en)");
   if (m.lang === "en") { const l = await p.evaluate(() => (document.querySelector("#belajar").innerText.match(/[^\n]*\b(satu|pelajaran|yang|dari|bagian|tingkat|sampai|kamu)\b[^\n]*/i) || [""])[0]); if (l) add(`teks Indonesia di versi Inggris: "${l.slice(0, 90)}"`, "#belajar"); }
   // semua kartu dan soal di semua pelajaran digambar sekali: tidak ada teks yang keluar dari kotaknya atau menyentuh tepi layar
@@ -788,6 +789,16 @@ for (const m of MODES) {
       await p.click(".le-go");
     }
     await p.click(".le-go").catch(() => {}); await p.waitForTimeout(100);
+  }
+  // semua benar: layar penuh dengan Wizlet dan tongkatnya dulu, semuanya di dalam layar dan tidak bertumpuk, lalu layar selesai. Satu salah: layarnya tidak muncul
+  for (const salah of [0, 1]) {
+    await p.evaluate(async n => { const L = window.__learn; await L.easy(); L.start("lesson", "u0l1"); const S = L.S; S.asked = 5; S.mistakes = n; S.i = S.queue.length - 1; S.phase = "good"; S.pick = 0; L.draw(); }, salah); await p.click(".le-go"); await p.waitForTimeout(1300);
+    const r = await p.evaluate(() => { const el = document.querySelector("#lesson .sorak"); if (!el) return null; const q = e => e.getBoundingClientRect(), t = el.querySelector(".sk-t"), v = document.createRange(); v.selectNodeContents(t); const T = v.getBoundingClientRect(), B = [q(el.querySelector(".sk-w .wzr")), ...[...el.querySelectorAll(".sk-b")].map(q), T], L = q(el), o = [];
+      if (L.width < innerWidth - 1 || L.height < innerHeight - 1) o.push("tidak memenuhi layar"); if (B.some(b => b.left < 4 || b.right > innerWidth - 4 || b.top < 4 || b.bottom > innerHeight - 4)) o.push("ada yang keluar layar"); if (B.slice(0, -1).some(b => b.bottom > T.top - 8)) o.push("gambarnya menempel ke tulisannya");
+      if (document.activeElement !== el) o.push("tidak bisa dilewati lewat keyboard"); if (!window.VOICE.text("perfect1").startsWith(t.textContent)) o.push("tulisannya beda dengan yang diucapkan Wizlet"); if (!document.querySelector(".le-end")) o.push("layar selesai belum siap di belakangnya"); return o; });
+    if (salah ? r : !r) add(salah ? "layar semua benar muncul padahal ada yang salah" : "layar semua benar tidak muncul", "pelajaran u0l1"); for (const x of r || []) add(`layar semua benar: ${x}`, "pelajaran u0l1");
+    if (!salah) { await p.click(".sorak"); await p.waitForTimeout(450); if (await p.evaluate(() => !!document.querySelector(".sorak,#lesson [inert]") || !document.activeElement.matches("#lesson .le-go"))) add("layar semua benar tidak menutup dengan rapi", "pelajaran u0l1"); }
+    await p.click("#lesson .le-go"); await p.waitForTimeout(150);
   }
   // kartu "Di negara lain" di semua pelajaran inti: muat satu layar di HP, tiga batang dengan panjang yang sesuai angkanya, dan sumbernya bisa dibuka
   for (const id of await p.evaluate(() => Object.keys(window.DUNIA))) {

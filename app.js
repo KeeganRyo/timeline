@@ -834,20 +834,21 @@
     ? `<div class="links"><h5>${IC("route")}Saling memengaruhi</h5><ul>${it.in.map(l => linkLi(l, "Dipicu")).join("")}${it.out.map(l => linkLi(l, "Memicu")).join("")}</ul><button class="btn chainbtn" type="button" data-chain="${it.id}">${IC("play")}Putar rantai sebab-akibat · ${chainOf(it).length} kejadian</button></div>` : "";
   const whoHtml = it => it.who && it.who.length
     ? `<div class="who"><h5>${IC("users")}Tokoh terlibat</h5><div class="pchips">${it.who.filter(q => state.personal || !q.personal).map(q => chip(q)).join("")}</div></div>` : "";
-  const wikiQ = it => `https://id.wikipedia.org/w/index.php?search=${encodeURIComponent(it.person ? it.person.name : it.title)}`;
+  const wikiQ = it => `https://${LL("id", "en")}.wikipedia.org/w/index.php?search=${encodeURIComponent(it.person ? it.person.name : judulT(it))}`;
+  const judulT = it => (window.TL_T ? window.TL_T(it.title) : it.title); // judul dalam bahasa yang sedang dipakai
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   // label jujur: "dicocokkan" berarti tanggal dan angkanya sudah dibandingkan dengan sumber yang dicantumkan, bukan jaminan bebas salah.
   // Siapa pun bisa melapor lewat GitHub Issues (butuh akun GitHub); judul dan isi laporan sudah terisi.
   const reportUrl = it => "https://github.com/KeeganRyo/timeline/issues/new?" + new URLSearchParams({
-    title: `Koreksi: ${it.title}`,
-    body: `Kejadian: ${it.title}\nTanggal di app: ${fmtWhen(it)}\n\nYang keliru:\n\nYang benar (sertakan sumber kalau ada):\n`
+    title: `${LL("Koreksi", "Correction")}: ${judulT(it)}`,
+    body: LL(`Kejadian: ${it.title}\nTanggal di app: ${fmtWhen(it)}\n\nYang keliru:\n\nYang benar (sertakan sumber kalau ada):\n`, `Event: ${judulT(it)}\nDate in the app: ${window.TL_T ? window.TL_T(fmtWhen(it)) : fmtWhen(it)}\n\nWhat's wrong:\n\nWhat's right (add a source if you have one):\n`)
   });
-  const srcHtml = it => `<p class="src">${IC(it.checked ? "badge-check" : "circle-help")}${it.checked ? "Dicocokkan dengan sumber, tetap bisa keliru" : "Draf, belum dicocokkan dengan sumber"}${it.sources.filter(safeUrl).length ? ". Sumber: " + it.sources.filter(safeUrl).map(u => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join(", ") : ""}. <a href="${esc(wikiQ(it))}" target="_blank" rel="noopener noreferrer">Cek di Wikipedia</a> · <a class="srcrep" href="${esc(reportUrl(it))}" target="_blank" rel="noopener noreferrer">${IC("flag")}Lapor salah</a></p>`;
+  const srcHtml = it => `<p class="src">${IC(it.checked ? "badge-check" : "circle-help")}${it.checked ? LL("Dicocokkan dengan sumber, tetap bisa keliru", "Checked against sources, but mistakes can slip through") : LL("Draf, belum dicocokkan dengan sumber", "Draft, not yet checked against sources")}${it.sources.filter(safeUrl).length ? LL(". Sumber: ", ". Sources: ") + it.sources.filter(safeUrl).map(u => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join(", ") : ""}. <a href="${esc(wikiQ(it))}" target="_blank" rel="noopener noreferrer">${LL("Cek di Wikipedia", "Check on Wikipedia")}</a> · <a class="srcrep" href="${esc(reportUrl(it))}" target="_blank" rel="noopener noreferrer">${IC("flag")}${LL("Lapor salah", "Report a mistake")}</a></p>`;
   const tagsHtml = it => `<div class="tags">
       <span class="tag cat-${esc(it.field)}"><i></i>${esc(LABEL[it.field] || it.field)}</span>
       <span class="tag">${esc(LABEL[it.region] || it.region)}</span>
       <span class="tag">${kindLabel(it)}</span>
-      ${it.checked ? "" : `<span class="tag draft">draf</span>`}
+      ${it.checked ? "" : `<span class="tag draft">${LL("draf", "draft")}</span>`}
     </div>`;
 
   const noteOf = it => saved.notes[it.key] || "";
@@ -1088,7 +1089,7 @@
       <ul class="mlist">${rest.map(m => {
         const a = byName[m.from], b = byName[m.to];
         const nm = (n, q) => q ? `<button type="button" class="glink strong" data-profile="${q.id}">${esc(n)}</button>` : `<b>${esc(n)}</b>`;
-        return `<li class="mpair"><p class="mpn">${nm(m.from, a)} <span class="marr" aria-label="${m.kind === "mitra" ? "bermitra dengan" : "membimbing"}">${m.kind === "mitra" ? "&amp;" : "→"}</span> ${nm(m.to, b)} <span class="lkind k-${esc(m.kind)}">${esc(m.kind === "mitra" ? "Mitra" : KIND_UP[m.kind])}</span></p><p>${esc(m.how)}</p></li>`;
+        return `<li class="mpair"><p class="mpn">${nm(m.from, a)} <span class="marr" aria-label="${m.kind === "mitra" ? LL("bermitra dengan", "partnered with") : LL("membimbing", "mentored")}">${m.kind === "mitra" ? "&amp;" : "→"}</span> ${nm(m.to, b)} <span class="lkind k-${esc(m.kind)}">${esc(m.kind === "mitra" ? "Mitra" : KIND_UP[m.kind])}</span></p><p>${esc(m.how)}</p></li>`;
       }).join("")}</ul></article>` : "");
   }
 
@@ -2367,7 +2368,8 @@
       const me = S; if (!lengkap()) muatMudah().then(() => { if (S === me && !meta && !S.i && S.phase === "ask" && S.pick == null) drawStep(); });
       ov.querySelector(".le-x")?.focus();
     };
-    const close = () => { if (!ov.hidden) sfx("close"); ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; VO.reset(); sel = null; if (renderLearn() && curPane === "belajar") { toNow(true); melangkah(); } };
+    let usaiSorak = null; // layar "semua benar" yang sedang tampil
+    const close = () => { if (usaiSorak) usaiSorak(true); if (!ov.hidden) sfx("close"); ov.hidden = true; ov.innerHTML = ""; document.body.classList.remove("lock"); S = null; VO.reset(); sel = null; if (renderLearn() && curPane === "belajar") { toNow(true); melangkah(); } };
     const talkEl = () => ov.hidden ? null : ov.querySelector(".le-in"), talk = delay => VO.auto(talkEl, delay);
     const say = (mood, bub) => `<div class="le-say${bub.replace(/<[^>]+>/g, "").length > 84 ? " panjang" : ""}">${WZB(mood)}${bub}</div>`;
     const shell = (body, foot, line) => {
@@ -2608,6 +2610,20 @@
       drawStep();
       ov.querySelector(".le-opt,.le-chip,.le-m:not([disabled]),.le-ev,.le-go:not([disabled])")?.focus();
     };
+    // semua jawaban benar: satu layar penuh dulu (Wizlet mengangkat tongkatnya, cahaya dan bintang berhamburan), lalu layar selesai. Ketuk untuk melewati
+    const SINAR = [[-78, 7, 0], [-40, 4, 1], [-8, 9, 2], [30, 5, 0], [62, 8, 1], [104, 4, 2], [136, 9, 0], [172, 5, 1], [205, 7, 2], [246, 4, 0]].map(([a, l, w]) => { const t = d => { const r = (d - 90) * Math.PI / 180; return `${Math.round(Math.cos(r) * 900)} ${Math.round(Math.sin(r) * 900)}`; }; return `<path class="sk${w}" d="M0 0L${t(a - l / 2)}L${t(a + l / 2)}z"/>`; }).join("");
+    const TABUR = [[-132, -96, 30, 0], [-96, -168, 20, 2], [-8, -200, 26, 1], [128, -182, 18, 3], [182, 6, 24, 1], [142, 84, 18, 2], [-164, 12, 18, 3], [-128, 104, 26, 1]];
+    const sorak = lanjut => {
+      const tm = document.querySelector('meta[name="theme-color"]'), warna = tm.content, el = document.createElement("button"), kata = LL("Semua benar!", "All correct!");
+      Object.assign(el, { type: "button", className: "sorak" }); Object.assign(el.dataset, { le: "sorak", sfx: "none", vo: "main", say: "perfect1" }); el.setAttribute("aria-label", `${kata} ${LL("Lanjut", "Continue")}`);
+      el.innerHTML = `<span class="sk-p"><svg class="sk-s" viewBox="-900 -900 1800 1800" aria-hidden="true">${SINAR}</svg><i class="sk-g"></i>${TABUR.map(([x, y, z, n]) => `<svg class="sk-b" viewBox="-12 -12 24 24" width="${z}" height="${z}" style="--x:${x};--y:${y};--n:${n}" aria-hidden="true"><path d="M0-10 3-3.7 9.9-2.8 4.9 2 6.1 8.9 0 5.6-6.1 8.9-4.9 2-9.9-2.8-3-3.7z"/></svg>`).join("")}<span class="sk-w">${VO.svg("sihir", "", 200)}</span></span><b class="sk-t">${kata}</b>`;
+      ov.append(el); ov.classList.add("bersorak"); for (const e of ov.querySelectorAll(".le-stage,.le-foot")) e.inert = true; tm.content = "#8b6cf5"; el.focus({ preventScroll: true });
+      const jam = setTimeout(() => usaiSorak && usaiSorak(), reduceMotion() ? 2000 : 3500);
+      usaiSorak = tutup => {
+        clearTimeout(jam); usaiSorak = null; tm.content = warna; ov.classList.remove("bersorak"); if (tutup) return el.remove();
+        for (const e of ov.querySelectorAll("[inert]")) e.inert = false; el.classList.add("pergi"); delete el.dataset.le; setTimeout(() => el.remove(), 300); lanjut();
+      };
+    };
     const finish = () => {
       const secs = Math.round((Date.now() - S.t0) / 1000); S.prog = S.base;
       const perfect = S.mistakes === 0;
@@ -2663,7 +2679,8 @@
           ${lagi(`${IC("lightbulb")}Intinya`, (S.meta ? `<ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol>` : "") + daftarEv, `<button type="button" class="pill light sm" data-le="sharecard">${IC("share-2")}Bagikan</button>`)}
         </div>`,
         `<div class="le-foot"><div class="le-fin"><span></span><button type="button" class="pill flame le-go" data-le="close">Lanjut</button></div></div>`, perfect ? "perfect1" : VO.pick("end", Object.keys(L.done).length));
-      ov.querySelector(".le-go").focus(); naik(); talk(2000);
+      const akhir = () => { ov.querySelector(".le-go").focus(); naik(); };
+      if (perfect && S.asked) { sorak(akhir); talk(650); } else { akhir(); talk(2000); }
     };
     // mulai dari layar pembuka; tunggu kalimat sehari-harinya selesai dimuat (paling lama 3 detik, lalu memakai teks biasa)
     const begin = () => { S.phase = "ask"; sfx("start"); drawStep(); ov.querySelector(".le-opt,.le-go:not([disabled])")?.focus(); };
@@ -2673,6 +2690,7 @@
       if (a) {
         const k = a.dataset.le;
         if (k === "close") return close();
+        if (k === "sorak") return usaiSorak && usaiSorak();
         if (k === "sound") { $("#tbsound").click(); const on = window.SFX.on; a.setAttribute("aria-pressed", String(on)); a.setAttribute("aria-label", on ? "Matikan suara" : "Nyalakan suara"); if (on) VO.say(talkEl()?.dataset.say, 250); return; }
         if (k === "dalam") { S.dalam = true; S.kal = 0; S.sub++; drawStep(); ov.querySelector(".le-stage").scrollTo(0, 0); return ov.querySelector(".le-go")?.focus(); }
         if (k === "pic") { a.hidden = true; return ov.querySelector(".le-qsc")?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }); }
@@ -3003,7 +3021,7 @@
         className: "mk" + (multi ? " grp" : ""), iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2 + 2],
         html: c.n > 1 ? `<span class="mkf n" style="--mk:${size}px">${c.n}</span>` : `<span class="mkf cat-${esc(it.field)}" style="--mk:${size}px">${ph && it.person ? `<img src="${esc(ph.src)}" alt="" loading="lazy"${bingkai(ph, 1, size)}>` : IC(IKON_BIDANG[it.field] || "calendar-days")}</span>`
       });
-      const m = L.marker(ll, { icon, title: multi ? `${c.n} kejadian di ${c.groups.length} tempat` : items.map(x => x.title).join(", "), keyboard: true, riseOnHover: true });
+      const m = L.marker(ll, { icon, title: multi ? `${c.n} kejadian di ${c.groups.length} tempat` : items.map(judulT).join(", "), keyboard: true, riseOnHover: true });
       if (multi && z < map.getMaxZoom() - 1) {
         m.on("click", () => { sfx("tap"); map.flyToBounds(L.latLngBounds(c.groups.map(g => g.ll)), { padding: [60, 60], maxZoom: Math.min(map.getMaxZoom(), z + 4), duration: reduceMotion() ? 0 : .5 }); });
       } else m.bindPopup(popHtml(items), { maxWidth: 300, minWidth: 220, autoPanPaddingTopLeft: [60, 16], autoPanPaddingBottomRight: [16, 16] });

@@ -390,6 +390,8 @@ window.LEARN_IDEAS_BUILD = {
     const TR = window.LEARN_EN || {}, LS = {}, US = {};
     for (const u of L.units || []) { US[u.id] = u; for (const l of u.lessons) LS[l.id] = l; }
     // ilustrasinya dipilih dari teks Indonesia: kunci pilihannya dulu sebelum teksnya ditukar
+    // (kartu yang gambarnya diganti di versi Inggris didahulukan, supaya soal-soal sesudahnya ikut memakai gambar yang baru)
+    for (const k in TR) { const m = k.match(/^S\/([^/]+)\/(\d+)\/anim$/), s = m && LS[m[1]] && LS[m[1]].steps[+m[2]]; if (s) s.anim = TR[k]; }
     if (window.SCENE) for (const l of Object.values(LS)) {
       const ks = l.steps.map(s => s.anim ? null : (s.t === "card" ? window.SCENE.keyFor(s) : window.SCENE.keyForQ(s, l.steps)) || "none");
       l.steps.forEach((s, k) => { if (ks[k]) s.anim = ks[k]; });
