@@ -49,37 +49,43 @@
   const split = t => String(t).replace(/(\b(?:Mr|J|P))?([.!?…]["”’)]*)\s+(?=[^a-z\s])/g, (m, nama, z) => nama && z === "." ? m : `${nama || ""}${z}\n`).split("\n");      // "Mr. Market" dan "J. P. Morgan" bukan akhir kalimat
   const html = (t, f = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;")) => split(t).map(x => `<span class="wzsay"><span>${f(x)}</span></span>`).join(" ");
 
-  // ---- boneka: semua ekspresi ada di dalam satu gambar, dan styles.css menampilkan bagian yang cocok lewat data-mood
-  const INK = "#3b2560", LINE = `fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"`;
-  const BODY = "M100 72C146 72 168 108 166 140C164 168 140 176 100 176C60 176 36 168 34 140C32 108 54 72 100 72Z";
+  // ---- boneka: satu badan bulat, tangan, kaki, dan topi. Bidang warna saja, tanpa garis luar. Semua ekspresi ada di dalam satu gambar, dan styles.css menampilkan bagian yang cocok lewat data-mood
+  const INK = "#2e1c57", LINE = `fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`, EMAS = "#ffcb3d", EMAS2 = "#f0a81c";
+  const KULIT = "#e0d5ff", KULIT2 = "#c6b2fb", KAKI = "#ad92f5", TOPI = "#6340dc", TOPI2 = "#4b2bb9", TEPI = "#5837cf", TEPI2 = "#3d2197";
+  const BADAN = "M100 62C139 62 157 86 159 118C160 138 171 154 169 179C167 206 140 217 100 217C60 217 33 206 31 179C29 154 40 138 41 118C43 86 61 62 100 62Z";
+  const KERUCUT = "M58 80C75 62 84 34 94 18C102 5 124 1 139 11C143 14 141 20 136 20C126 20 122 26 124 36C127 54 133 68 144 80Z";
   const HEART = "M0 6C-7 1-10-3-10-6.5C-10-10-7-12-4.5-12C-2.5-12-.8-10.8 0-9.4C.8-10.8 2.5-12 4.5-12C7-12 10-10 10-6.5C10-3 7 1 0 6Z";
-  const LIMB = `fill="#fdfcff" stroke="${INK}" stroke-width="5.5"`;
-  // ekspresi "sihir" (layar semua benar): mata berbinar, pipi merah, dan tongkat berbintang yang diangkat tinggi
   const BINTANG = "M0-10 3-3.7 9.9-2.8 4.9 2 6.1 8.9 0 5.6-6.1 8.9-4.9 2-9.9-2.8-3-3.7z";
-  const BINAR = `<g class="w-es"><g fill="${INK}"><ellipse cx="79" cy="126" rx="12" ry="15"/><ellipse cx="123" cy="126" rx="12" ry="15"/></g><g fill="#fff"><circle cx="75" cy="120" r="5"/><circle cx="119" cy="120" r="5"/><circle cx="84" cy="133" r="2.6"/><circle cx="128" cy="133" r="2.6"/></g><g fill="#ffb3cb"><ellipse cx="60" cy="146" rx="8" ry="5"/><ellipse cx="142" cy="146" rx="8" ry="5"/></g></g>`;
-  const TONGKAT = `<g class="w-tg"><path d="M179 116L195 62" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M179 116L195 62" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/><path transform="translate(200 44) rotate(14) scale(2.5)" d="${BINTANG}" fill="#ffd75e" stroke="${INK}" stroke-width="2.3" stroke-linejoin="round"/><path transform="translate(200 44) rotate(14) scale(2.5)" d="M-5.9-1.3-1.7-2 .2-5.9" fill="none" stroke="#fff3c4" stroke-width="1.7" stroke-linecap="round"/></g>`;
+  const mata = (x, k) => `<g class="${k}"><ellipse cx="${x}" cy="121" rx="9.5" ry="12.5" fill="${INK}"/><circle cx="${x - 3}" cy="115.5" r="3.6" fill="#fff"/></g>`;
+  // tangan digambar lurus ke bawah dari bahu (0,0) di belakang badan; styles.css yang memutarnya. Tongkat hanya ada di ekspresi "sihir" (layar semua benar)
+  const TONGKAT = `<path d="M-10 26L42 86" stroke="#a9784f" stroke-width="6.5" stroke-linecap="round"/><path transform="translate(49 94) rotate(128) scale(2.2)" d="${BINTANG}" fill="${EMAS}" stroke="${EMAS}" stroke-width="2" stroke-linejoin="round"/>`;
+  const tangan = (isi = "", w = KULIT) => `${isi}<path d="M-12-4C-12-18 12-18 12-4L11.5 29C11 44-11 44-11.5 29Z" fill="${w}"/>`;
+  const KAKI1 = `<path d="M70 206H91V221Q96 224 96 228Q96 233 90 233H61Q54 233 54 227Q54 218 70 216Z" fill="${KAKI}"/>`;
   let uid = 0;
   const svg = (mood = "hi", cls = "", size = 84) => {
     const id = "wzc" + (++uid);
-    return `<svg class="wzr ${cls}" data-mood="${mood}" viewBox="0 0 200 200" width="${size}" height="${size}" aria-hidden="true" style="--bd:${(-performance.now() / 1000).toFixed(2)}s"><defs><clipPath id="${id}"><path d="${BODY}"/></clipPath></defs>
-<ellipse class="w-sh" cx="100" cy="188" rx="52" ry="6" fill="#7c5cd6" opacity=".16"/>
-<g class="w-in"><g class="w-all">${mood === "sihir" ? TONGKAT : ""}<ellipse cx="80" cy="177" rx="13" ry="8" ${LIMB}/><ellipse cx="120" cy="177" rx="13" ry="8" ${LIMB}/>
-<g class="w-al"><ellipse rx="7" ry="14" ${LIMB}/></g><g class="w-ar"><ellipse rx="7" ry="14" ${LIMB}/></g>
-<path d="${BODY}" fill="#fdfcff"/><g clip-path="url(#${id})"><path d="M34 168C80 168 140 156 172 110L180 190L20 190Z" fill="#e9e0fd"/></g><path d="${BODY}" fill="none" stroke="${INK}" stroke-width="6.5"/>
-<g class="w-face">${mood === "sihir" ? BINAR : ""}<g class="w-eo"><rect class="w-e1" x="73" y="113" width="14" height="28" rx="7" fill="${INK}"/><rect class="w-e2" x="115" y="113" width="14" height="28" rx="7" fill="${INK}"/></g>
-<path class="w-eh1" d="M72 133q8-12 16 0" ${LINE}/><path class="w-eh2" d="M114 133q8-12 16 0" ${LINE}/><path class="w-ez" d="M72 130q8 6 16 0M114 130q8 6 16 0" ${LINE}/>
-<g class="w-ev"><path transform="translate(80 132) scale(1.25)" d="${HEART}" fill="#ff5c7a"/><path transform="translate(122 132) scale(1.25)" d="${HEART}" fill="#ff5c7a"/></g>
-<path class="w-b1" d="M70 106q9-5 18-1" ${LINE}/><path class="w-b2" d="M114 105q9-4 18 1" ${LINE}/>
-<path class="w-tear" d="M74 146q-6 10 0 16q6-6 0-16zM128 146q-6 10 0 16q6-6 0-16z" fill="#60a5fa"/>
-<g class="w-rest"><path class="w-m-w" d="M93 147q4 6 8 0q4 6 8 0" ${LINE}/><path class="w-m-s" d="M92 146q9 9 18 0" ${LINE}/><path class="w-m-g" d="M89 142q12 0 24 0q0 15-12 15t-12-15z" fill="${INK}"/><path class="w-m-g" d="M95 151q6-4 12 0" fill="none" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round"/><path class="w-m-f" d="M92 155q9-9 18 0" ${LINE}/><ellipse class="w-m-o" cx="101" cy="149" rx="5" ry="6" fill="${INK}"/><path class="w-m-l" d="M94 150h13" ${LINE}/></g>
-<g class="w-mo"><path d="M-12-6Q0-9 12-6Q14 9 0 10Q-14 9-12-6Z" fill="${INK}"/><path d="M-7 5Q0 0 7 5Q4 9 0 9Q-4 9-7 5Z" fill="#ff8fa3"/></g></g>
-<g class="w-hat"><path d="M66 84Q86 52 98 24Q104 8 122 10Q110 16 112 30Q116 58 136 84Z" fill="#a78bfa" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M84 74Q92 54 100 34" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><ellipse cx="101" cy="86" rx="48" ry="9" fill="#8b5cf6" stroke="${INK}" stroke-width="6"/></g></g></g>
+    return `<svg class="wzr ${cls}" data-mood="${mood}" viewBox="0 0 176 245" width="${size}" height="${Math.round(size * 1.392)}" aria-hidden="true" style="--bd:${(-performance.now() / 1000).toFixed(2)}s"><defs><clipPath id="${id}k"><path d="${BADAN}"/></clipPath><clipPath id="${id}t"><path d="${KERUCUT}"/></clipPath></defs><g transform="translate(-12 5)">
+<ellipse class="w-sh" cx="100" cy="232" rx="60" ry="6" fill="#3b2560" opacity=".14"/>
+<g class="w-in"><g class="w-all">${KAKI1}<g transform="matrix(-1 0 0 1 200 0)">${KAKI1}</g>
+<g class="w-al">${tangan()}</g><g class="w-ar">${tangan(mood === "sihir" ? TONGKAT : "")}</g>
+<path d="${BADAN}" fill="${KULIT}"/><g clip-path="url(#${id}k)"><path d="M172 104C168 166 120 200 24 194V240H190Z" fill="${KULIT2}"/><path d="M28 74H172V94Q100 110 28 94Z" fill="${KULIT2}"/></g>
+<g class="w-face" transform="translate(0 6)">
+<g class="w-eo">${mata(78, "w-e1")}${mata(122, "w-e2")}</g>
+<path class="w-eh1" d="M67 125q11-15 22 0" ${LINE}/><path class="w-eh2" d="M111 125q11-15 22 0" ${LINE}/><path class="w-ez" d="M67 121q11 8 22 0M111 121q11 8 22 0" ${LINE}/>
+<g class="w-ev" fill="#ff4f72"><path transform="translate(78 125) scale(1.450)" d="${HEART}"/><path transform="translate(122 125) scale(1.450)" d="${HEART}"/></g>
+<path class="w-b1" d="M68 102q9-4 18-1" ${LINE}/><path class="w-b2" d="M114 101q9-3 18 1" ${LINE}/>
+<path class="w-tear" d="M66 136q-7 11 0 18q7-7 0-18zM134 136q-7 11 0 18q7-7 0-18z" fill="#5ab0ff"/>
+<g class="w-rest" transform="translate(0 2)"><path class="w-m-w" d="M88 134Q100 137 112 134Q111 146 100 146Q89 146 88 134Z" fill="${INK}"/><path class="w-m-w" d="M93 143Q100 137 107 143Q104 146 100 146Q96 146 93 143Z" fill="#ff7f9b"/><path class="w-m-s" d="M90 136q10 9 20 0" ${LINE}/><path class="w-m-g" d="M84 131Q100 135 116 131Q116 151 100 151Q84 151 84 131Z" fill="${INK}"/><path class="w-m-g" d="M91 147Q100 138 109 147Q105 151 100 151Q95 151 91 147Z" fill="#ff7f9b"/><path class="w-m-f" d="M90 145q10-10 20 0" ${LINE}/><ellipse class="w-m-o" cx="100" cy="140" rx="5.5" ry="6.5" fill="${INK}"/></g>
+<g class="w-mo"><path d="M-12-6Q0-9 12-6Q14 9 0 10Q-14 9-12-6Z" fill="${INK}"/><path d="M-7 5Q0 0 7 5Q4 9 0 9Q-4 9-7 5Z" fill="#ff7f9b"/></g></g>
+<g class="w-hat"><g transform="translate(0 -4)"><path d="M100 76C139 76 168 82 168 90C168 99 139 104 100 104C61 104 32 99 32 90C32 82 61 76 100 76Z" fill="${TEPI2}"/><path d="M100 73C139 73 168 79 168 87C168 94.5 139 98 100 98C61 98 32 94.5 32 87C32 79 61 73 100 73Z" fill="${TEPI}"/>
+<path d="${KERUCUT}" fill="${TOPI}"/><g clip-path="url(#${id}t)"><path d="M109 0C105 24 113 54 113 92H162V0Z" fill="${TOPI2}"/></g><path d="M60.5 77Q100 88 142 77L146 82Q145 85 143 86Q100 96 58 86Q56 84 56.5 82Z" fill="${EMAS}"/><path d="M113 84Q128 81.5 142 77L146 82Q145 85 143 86Q129 90 113 91.5Z" fill="${EMAS2}"/></g></g>
+<g class="w-ah" transform="translate(157 180) rotate(113)">${tangan("", KULIT2)}</g></g></g>
 <g class="w-x-hmm" fill="#a78bfa"><circle cx="160" cy="70" r="4"/><circle cx="171" cy="56" r="6"/><circle cx="184" cy="38" r="8.5"/></g>
-<path class="w-x-wink" d="M176 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#eab308"/>
-<g class="w-x-wow" fill="none" stroke="#a78bfa" stroke-width="5.5" stroke-linecap="round"><path d="M160 58l9-13"/><path d="M172 72l15-7"/><path d="M42 58l-9-13"/><path d="M30 72l-15-7"/></g>
-<g class="w-x-love" fill="#ff5c7a"><path transform="translate(172 62) scale(.9)" d="${HEART}"/><path transform="translate(186 92) scale(.6)" d="${HEART}"/><path transform="translate(28 74) scale(.7)" d="${HEART}"/></g>
-<g class="w-x-party"><rect x="18" y="58" width="9" height="9" rx="2" transform="rotate(20 22 62)" fill="#f97316"/><circle cx="182" cy="70" r="5" fill="#10b981"/><path d="M160 36l7 12-14 0z" fill="#eab308"/><rect x="36" y="30" width="8" height="8" rx="2" transform="rotate(-25 40 34)" fill="#0ea5e9"/><circle cx="190" cy="104" r="4" fill="#f43f5e"/><circle cx="12" cy="98" r="4" fill="#8b5cf6"/></g>
-<g class="w-x-sleepy" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M150 58h11l-11 12h11"/><path d="M168 32h15l-15 17h15"/></g></svg>`;
+<path class="w-x-wink" d="M176 42l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="${EMAS2}"/>
+<g class="w-x-wow" fill="none" stroke="#a78bfa" stroke-width="5.5" stroke-linecap="round"><path d="M160 54l9-13"/><path d="M172 68l15-7"/><path d="M42 54l-9-13"/><path d="M30 68l-15-7"/></g>
+<g class="w-x-love" fill="#ff4f72"><path transform="translate(172 58) scale(.9)" d="${HEART}"/><path transform="translate(188 92) scale(.6)" d="${HEART}"/><path transform="translate(28 66) scale(.7)" d="${HEART}"/></g>
+<g class="w-x-party"><rect x="18" y="52" width="9" height="9" rx="2" transform="rotate(20 22 56)" fill="#f97316"/><circle cx="182" cy="64" r="5" fill="#10b981"/><path d="M160 30l7 12-14 0z" fill="#eab308"/><rect x="36" y="24" width="8" height="8" rx="2" transform="rotate(-25 40 28)" fill="#0ea5e9"/><circle cx="191" cy="98" r="4" fill="#f43f5e"/><circle cx="10" cy="92" r="4" fill="#8b5cf6"/></g>
+<g class="w-x-sleepy" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M154 54h11l-11 12h11"/><path d="M172 28h15l-15 17h15"/></g></g></svg>`;
   };
 
   // ---- suara: berkas kecil per kalimat, diputar lewat Web Audio supaya mulutnya bisa mengikuti volumenya
@@ -114,7 +120,7 @@
   const mouths = (h, w) => {
     for (const d of dolls()) {
       const m = d.querySelector(".w-mo"); d.classList.add("talk");
-      m.style.transform = `translate(101px,${(147 + h * 3).toFixed(1)}px) scale(${(w * 1.2).toFixed(3)},${(.2 + h * 1.3).toFixed(3)})`; d.style.setProperty("--v", h.toFixed(3));
+      m.style.transform = `translate(100px,${(141 + h * 3).toFixed(1)}px) scale(${(w * 1.2).toFixed(3)},${(.2 + h * 1.3).toFixed(3)})`; d.style.setProperty("--v", h.toFixed(3));
     }
   };
   const quiet = () => { cancelAnimationFrame(raf); shut(); delete doc.dataset.talk; node = null; root = null; };

@@ -1819,7 +1819,7 @@
         g.fillStyle = "#ebe5ff"; g.fillRect(0, 0, W, H);
         g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.arc(W / 2, 470, 360, 0, Math.PI * 2); g.fill();
         const img = new Image(); img.src = `icons/wizi-${icon}.svg`; await img.decode();
-        g.drawImage(img, W / 2 - 230, 190, 460, 460);
+        g.drawImage(img, W / 2 - 221, 168, 442, 520);
         g.textAlign = "center"; g.fillStyle = "#1d1530";
         g.font = `800 220px ${font}`; g.fillText(String(big), W / 2, 900);
         g.font = `600 56px ${font}`; g.fillStyle = "#5b3fd1"; g.fillText((window.TL_T || (x => x))(unit), W / 2, 985);
@@ -2159,7 +2159,7 @@
     const letak = (x, c, k) => {
       const n = x.ls.length; let y = 0;
       const Y = x.ls.map((_, i) => (y += i ? (c === i || c === i - 1 ? 146 : 90) : c === 0 ? 96 : k ? 62 : 76));
-      const pt = Math.max(y + (c === n - 1 ? 92 : c === n ? 66 : 46), c === n ? 240 : 0), base = pt + 135; // gambar tempat 172x150, tanahnya di 135
+      const pt = Math.max(y + (c === n - 1 ? 92 : c === n ? 66 : 46), c === n ? 264 : 0), base = pt + 135; // gambar tempat 172x150, tanahnya di 135
       return { Y, pt, base, H: base + (c === n ? 196 : 66), P: [[76, k ? -16 : 12], ...Y.map((v, i) => [i % 2 ? XR : XL, v]), [XP, base - 6]] };
     };
     const kelok = ([a, b], [c, d]) => `M${a} ${b}C${a} ${b + (d - b) * .68} ${c} ${b + (d - b) * .32} ${c} ${d}`;
@@ -2185,7 +2185,7 @@
         // bagian jalan yang sudah dilewati: sampai titik yang sedang dijalani, atau sampai titik terakhir yang selesai berurutan
         const ruas = G.P.slice(1).map((q, i) => kelok(G.P[i], q)), lulus = x.ns.findIndex(q => !L.done[q.id]), sampai = c >= 0 ? c + 1 : fin ? n + 1 : lulus, keluar = last ? "" : kelok([XP, G.base - 6], [76, G.H + 16]);
         const jalan = `<svg class="jl" viewBox="0 0 100 ${G.H}" preserveAspectRatio="none" style="height:${G.H}px" aria-hidden="true"><path d="${ruas.join("")}${keluar}"/>${sampai > 0 ? `<path class="ok" d="${ruas.slice(0, sampai).join("")}${fin ? keluar : ""}"/>` : ""}</svg>`;
-        const wz = c < 0 ? "" : `<div class="lu-wz${c === n ? " rev" : c % 2 ? " ka" : " ki"}" style="top:${c === n ? G.base + 6 : G.Y[c]}px" data-vo="main" data-say="${VO.pick("start", isFresh() ? 0 : 2)}">${VO.btn(isFresh() ? "hi" : POSES[k % POSES.length], "", 108)}</div>`;
+        const wz = c < 0 ? "" : `<div class="lu-wz${c === n ? " rev" : c % 2 ? " ka" : " ki"}" style="top:${c === n ? G.base + 6 : G.Y[c]}px" data-vo="main" data-say="${VO.pick("start", isFresh() ? 0 : 2)}">${VO.btn(isFresh() ? "hi" : POSES[k % POSES.length], "", 104)}</div>`;
         return `<section class="lu${on ? " here" : fin ? " fin" : ""}${x.ns.some(n => n.id === sel) ? " pop" : ""}" id="${x.id}" aria-labelledby="${x.id}-h">
           <header class="lu-b"><div><p>${LL(`Unit ${k + 1} dari ${p.st.length}`, `Unit ${k + 1} of ${p.st.length}`)}</p><h2 id="${x.id}-h" tabindex="-1">${esc(x.title)}</h2></div><button type="button" class="lu-l" data-sheet="units" aria-haspopup="dialog" aria-label="${LL("Lihat semua unit di peta", "See all units on the map")}" title="The Big Picture">${IC("map")}</button></header>
           <div class="lu-w" style="height:${G.H}px">${jalan}${on ? `<div class="lxs" id="lx"></div>` : ""}<ol class="lu-ol">${x.ns.map((q, i) => node(q, i, G)).join("")}</ol>${wz}</div></section>`;
@@ -2375,7 +2375,7 @@
     const shell = (body, foot, line) => {
       const to = Math.min(100, S.prog / S.base * 100), st = S.story || S.kind === "practice" ? null : stageWith(S.id), pos = v => `calc(${v}% + ${(18 - v * .36).toFixed(1)}px)`;
       ov.innerHTML = `<div class="le-top"><button type="button" class="ibtn le-x" data-le="close" aria-label="Keluar dari pelajaran">${IC("x")}</button>
-        <div class="le-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(to)}" aria-label="Kemajuan pelajaran"><i style="width:${S.pct}%"></i><span class="le-jalan" style="left:${pos(S.pct)}" aria-hidden="true">${VO.svg("hi", "", 36)}</span></div>${st ? window.KOTA(st.id.slice(4), st.ns.every(n => L.done[n.id])) : ""}<button type="button" class="ibtn tbsound le-snd" data-le="sound" data-sfx="none" aria-pressed="${window.SFX.on}" aria-label="${window.SFX.on ? "Matikan suara" : "Nyalakan suara"}">${IC("volume-2", "i-von")}${IC("volume-x", "i-voff")}</button></div>
+        <div class="le-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(to)}" aria-label="Kemajuan pelajaran"><i style="width:${S.pct}%"></i><span class="le-jalan" style="left:${pos(S.pct)}" aria-hidden="true">${VO.svg("hi", "", 30)}</span></div>${st ? window.KOTA(st.id.slice(4), st.ns.every(n => L.done[n.id])) : ""}<button type="button" class="ibtn tbsound le-snd" data-le="sound" data-sfx="none" aria-pressed="${window.SFX.on}" aria-label="${window.SFX.on ? "Matikan suara" : "Nyalakan suara"}">${IC("volume-2", "i-von")}${IC("volume-x", "i-voff")}</button></div>
         <div class="le-stage"><div class="le-in" data-vo="main" data-say="${line}" data-vk="${S.i}${/^sim/.test(line) ? "s" : S.phase === "ask" ? "" : "f"}">${body}</div></div>${foot}`;
       // Wizlet berjalan dari tempatnya tadi ke kemajuan yang baru
       if (to !== S.pct) { const b = ov.querySelector(".le-bar"); void b.offsetWidth; b.firstElementChild.style.width = `${to}%`; b.lastElementChild.style.left = pos(to); S.pct = to; }
@@ -2661,7 +2661,7 @@
       };
       if (S.story) {
         const nx = S.story.next();
-        shell(`<div class="le-end fin">${puncak(LL("Cerita selesai!", "Story complete!"), "", WZB(perfect ? "party" : "yay", "wz-end", 118))}
+        shell(`<div class="le-end fin">${puncak(LL("Cerita selesai!", "Story complete!"), "", WZB(perfect ? "party" : "yay", "wz-end", 96))}
           <p class="fin-inti">${esc(S.story.core)}</p>
           ${lagi(`${IC("book-open")}Timeline`, daftarEv)}
           <p class="le-src">${IC("badge-check")}<span>${LL("Sumber", "Sources")}: ${S.story.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" · ")}</span></p></div>`,
@@ -2674,7 +2674,7 @@
         : today >= GOAL && today - gain < GOAL ? LL("Target harian tercapai.", "Daily goal reached.") : perfect ? esc(rand(WZ_SPELLS)) : LL("Yang salah nanti muncul lagi.", "The ones you missed will come back.");
       const angka = (k, ikon, label, v) => `<div class="${k}"><dt>${label}</dt><dd>${gb(ikon)}<b>${v}</b></dd></div>`;
       shell(`<div class="le-end fin">${puncak(jadi ? LL(`${esc(kota.title)} sudah jadi!`, `You built ${esc(kota.title)}!`) : perfect ? "Sempurna!" : S.kind === "practice" ? "Review selesai!" : "Pelajaran selesai!", baris,
-            jadi ? `<div class="le-kota${baru ? " baru" : ""}">${Kt(0)}${Kt(1)}${WZB(perfect ? "party" : "yay", "wz-end", 84)}</div>` : WZB(perfect ? "party" : "yay", "wz-end", 118))}
+            jadi ? `<div class="le-kota${baru ? " baru" : ""}">${Kt(0)}${Kt(1)}${WZB(perfect ? "party" : "yay", "wz-end", 84)}</div>` : WZB(perfect ? "party" : "yay", "wz-end", 96))}
           <dl class="fin-a">${angka("h", "circle-check", LL("Benar", "Correct"), S.asked ? `${Math.max(0, S.asked - S.mistakes)}/${S.asked}` : "–")}${angka("b", "clock", LL("Waktu", "Time"), `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`)}${angka("g", "flame", LL("Hari beruntun", "Day streak"), L.streak.n)}</dl>
           ${lagi(`${IC("lightbulb")}Intinya`, (S.meta ? `<ol>${S.meta.recap.map(r => `<li>${gloss(r)}</li>`).join("")}</ol>` : "") + daftarEv, `<button type="button" class="pill light sm" data-le="sharecard">${IC("share-2")}Bagikan</button>`)}
         </div>`,

@@ -74,8 +74,8 @@
     text(LL("Baca lengkapnya di Wizi", "Read the full story on Wizi"), tx, W - PAD - tx, F(700, 32), 42, C.ink);
     text(base().replace(/^https?:\/\/|\/$/g, ""), tx, W - PAD - tx, F(500, 27), 38, C.acc);
     text(`${LL("Sumber", "Sources")}: ${src}`, tx, W - PAD - tx, F(400, 25), 36, C.mut);
-    y = Math.max(y, ft + 124);
-    ops.push(() => g.drawImage(img, PAD - 6, ft, 124, 124));
+    y = Math.max(y, ft + 140);
+    ops.push(() => g.drawImage(img, PAD + 6, ft - 16, 112, 156));
 
     c.width = W; c.height = Math.round(y + PAD - 12);
     g.fillStyle = C.bg; g.fillRect(0, 0, c.width, c.height);
