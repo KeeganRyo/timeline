@@ -2,7 +2,7 @@
 
 Suaranya dibuat dengan AI, memakai Kokoro-82M (hexgrad, lisensi Apache 2.0) dengan suara bawaannya "af_heart", tanpa internet. Teks yang sama selalu menghasilkan bacaan yang sama.
 Tiap kalimat dibaca 3 sampai 16 kali dengan gaya yang sedikit berbeda, diberi setelan yang dipilih di meja suara (SETELAN), lalu dipakai yang ujung nadanya paling pas:
-kalimat biasa turun, kalimat tanya naik (yang jawabannya iya/tidak dan yang memakai "which" naik lebih jelas dan semangat, lihat semangat()), tidak serak, naik turun nadanya hidup, dan semua katanya terdengar oleh nilai.py. Klip jadinya didengarkan sekali lagi.
+kalimat biasa turun, kalimat tanya naik (hampir semuanya naik lebih jelas dan semangat, lihat semangat()), tidak serak, naik turun nadanya hidup, dan semua katanya terdengar oleh nilai.py. Klip jadinya didengarkan sekali lagi.
 Yang direkam cuma yang baru atau berubah. Suara Indonesia dibuat dengan rekam.py.
 
 Persiapan (di luar repo ini; butuh ffmpeg):
@@ -12,7 +12,7 @@ Persiapan (di luar repo ini; butuh ffmpeg):
 Pakai:
   venv/bin/python scripts/suara/inggris.py <folder Kokoro> <pendengar en> [--ke folder] [kunci ...]
 """
-import argparse, json, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 from pathlib import Path
 import numpy as np, parselmouth
 from parselmouth.praat import call
@@ -52,7 +52,7 @@ class Mulut:
         from phonemizer.backend.espeak.wrapper import EspeakWrapper
         EspeakWrapper.set_library(espeakng_loader.get_library_path()); EspeakWrapper.set_data_path(espeakng_loader.get_data_path()); d = Path(folder)
         s.e = EspeakBackend("en-us", preserve_punctuation=True, with_stress=True); s.v = json.loads((d / "tokenizer.json").read_text())["model"]["vocab"]
-        s.m = onnxruntime.InferenceSession(str(d / "model.onnx")); s.gaya = np.fromfile(d / "af_heart.bin", dtype="f4").reshape(-1, 1, 256)
+        o = onnxruntime.SessionOptions(); o.intra_op_num_threads = len(os.sched_getaffinity(0)); s.m = onnxruntime.InferenceSession(str(d / "model.onnx"), o); s.gaya = np.fromfile(d / "af_heart.bin", dtype="f4").reshape(-1, 1, 256)
     def fonem(s, t):
         p = s.e.phonemize([t])[0].strip()
         for a, b in LAMBANG: p = p.replace(a, b)
@@ -123,19 +123,14 @@ def tahan(y, batas=.84):
 
 # ---- kalimat tanya bernada semangat: cepat, kata terakhirnya turun sebentar lalu naik jelas sampai ujung
 PEMBUKA = r"^(?:(?:so|and|but|then|now|hey|well|hmm|oh|wow|first|also)\b[, ]*)+"
-IYA = set("is are was were am do does did can could will would should shall has have may isn't aren't wasn't don't doesn't didn't can't won't ready know remember want strange".split())
-TANYA = r"(?:what|why|how|who|whose|whom|where|when)\b"
 VOKAL = set("ɑɐaæɛeəɚɜiIɪoOɔʊuUʌAWYᵊ")
 SEMANGAT = dict(gaya=[(35, .97), (60, .97), (0, .97), (20, .97), (80, .97), (110, .97), (35, .92), (8, .92)], lembah=-2.5, puncak=7.5, lebar=5., awal=1.5, miring=1., lengkung=1.1, panjang=.26, tahan=1.12, naik=.6)
 def semangat(t):
-    """Tanya iya/tidak dan tanya "which". Pilihan "A atau B" serta what, why, who, how, where, when tetap memakai lagu biasa"""
+    """Semua kalimat tanya, kecuali tiga yang tetap memakai lagu biasa: pilihan "A atau B" (termasuk "True or false?"), yang dibuka "where", dan soal isian"""
     s = t.strip("\"“”' ").lower()
-    if not s.endswith("?") or re.search(r"\bor\b", s): return False
-    for b in re.split(r"[,:;]\s+", s):
-        b = re.sub(PEMBUKA, "", b)
-        if (b.split() or [""])[0].strip("?") in IYA or re.match(r"(?:(?:in|of|at|for|to|by|with|from) )?which\b", b): return True
-        if re.match(r"(?:(?:in|of|at|for|to|by|with|from) )?" + TANYA, b) and not b.startswith("when "): return False
-    return not re.search(r"\b" + TANYA, s)
+    if not s.endswith("?") or "_" in s: return False
+    b = [re.sub(PEMBUKA, "", x) for x in re.split(r"[,:;]\s+", s)]
+    return not any(x.startswith("where ") for x in b) and (b[0].startswith("why ") or not re.search(r"\bor\b", s))
 def inti(y, a, z, n):
     """Waktu pusat suku kata ke-n dari belakang, di antara a dan z: puncak tenaga suara di pita vokal"""
     F = np.fft.rfft(y); f = np.fft.rfftfreq(len(y), 1 / SR); v = np.fft.irfft(F * ((f > 250) & (f < 2800)), len(y)); h = SR // 200; e = np.array([np.sqrt((v[max(0, i - 2 * h):i + 2 * h] ** 2).mean()) for i in range(0, len(v), h)])
@@ -159,17 +154,27 @@ def naikkan(y, t, fonem, G=SEMANGAT):
     call([M, R], "Replace pitch tier"); y = call(M, "Get resynthesis (overlap-add)").values[0][:len(y)]; s = parselmouth.Sound(y, SR); M = call(s, "To Manipulation", .01, 110, 560); D = call("Create DurationTier", "d", 0, s.duration)
     for p, q in ((max(0, k - .06), 1), (k, G["tahan"]), (ujung, G["tahan"]), (min(s.duration, ujung + .02), 1)): call(D, "Add point", p, q)
     call([M, D], "Replace duration tier"); return rapat(call(M, "Get resynthesis (overlap-add)").values[0])
+def kenaikan(z):
+    """Jarak dari lembah terakhir ke ujung kalimat (semiton)"""
+    f = parselmouth.Sound(z, SR).to_pitch_ac(time_step=.01, pitch_floor=100, pitch_ceiling=620).selected_array["frequency"]; g = f[f > 115]
+    if len(g) < 12: return 0.
+    u = 12 * np.log2(g / np.median(g)); return float(np.median(u[-6:]) - np.sort(u[-40:])[:5].mean())
 def tanya(M, T, t):
-    """Kalimat tanya bernada semangat: gaya pertama yang semua katanya terdengar, ujungnya naik jelas, dan suaranya mulus. Kalau di semua gaya ujungnya kurang naik, naiknya dimulai lebih awal"""
-    C = []
-    for g, c, G in [(g, c, G) for G in (SEMANGAT, dict(SEMANGAT, panjang=.45)) for g, c in SEMANGAT["gaya"]]:
-        if G is not SEMANGAT and min(C, key=lambda c: c[0], default=(0, 0, 9))[2] >= 2.5: break
-        z = naikkan(rapat(ke(np.asarray(M.baca(t, g, c), "f4"), 24000, SR)), t, M.fonem(t), G)
-        if z is None: continue
-        s = parselmouth.Sound(z, SR); u, _ = ujung(z); getar = call(call(s, "To PointProcess (periodic, cc)", 110, 600), "Get jitter (local)", 0, 0, .0001, .02, 1.3); q = T.nilai(np.concatenate([np.zeros(3000), jernih(z), np.zeros(6000)]).astype("f4"), SR, [t])["utuh"]
-        salah = (0 if q >= 1 else 5 * (2 - q)) + max(0, 3.5 - u) + max(0, (getar if getar == getar else .1) * 100 - 1.9) * 2; C.append((salah, z, u))
-        if salah <= 0: break
-    return min(C, key=lambda c: c[0])[1] if C else None
+    """Kalimat tanya bernada semangat: gaya pertama yang semua katanya terdengar, ujungnya naik jelas, dan suaranya mulus. Kalau ujungnya masih kurang naik, naiknya dimulai lebih awal"""
+    z = None
+    for G in (SEMANGAT, dict(SEMANGAT, panjang=.45)):
+        C = []
+        for g, c in SEMANGAT["gaya"]:
+            y = naikkan(rapat(ke(np.asarray(M.baca(t, g, c), "f4"), 24000, SR)), t, M.fonem(t), G)
+            if y is None: continue
+            s = parselmouth.Sound(y, SR); u, _ = ujung(y); getar = call(call(s, "To PointProcess (periodic, cc)", 110, 600), "Get jitter (local)", 0, 0, .0001, .02, 1.3); q = T.nilai(np.concatenate([np.zeros(3000), jernih(y), np.zeros(6000)]).astype("f4"), SR, [t])["utuh"]
+            salah = (0 if q >= 1 else 5 * (2 - q)) + max(0, 3.5 - u) + max(0, (getar if getar == getar else .1) * 100 - 1.9) * 2; C.append((salah, y, u))
+            if salah <= 0: break
+        if not C: return None
+        _, y, u = min(C, key=lambda c: c[0])
+        if z is None or kenaikan(y) > kenaikan(z): z = y
+        if u >= 2.5 and kenaikan(y) >= 5.6: break
+    return z
 
 def klip(M, T, kalimat, naskah=None):
     """naskah: kalimat yang sama sebelum lafal(); soal isian yang berhenti di "…" di situ bukan kalimat tanya"""
