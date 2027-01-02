@@ -1,6 +1,6 @@
 // Wizlet yang hidup: gambarnya satu boneka SVG yang bisa berkedip, melambai, melompat, dan mulutnya mengikuti suaranya.
 // Ia membacakan isi balon katanya sampai habis (kartu cerita, pertanyaan, cara main). Pertanyaan yang belum direkam cuma disebut instruksinya. Kalimat yang sedang dibaca menyala.
-// Suaranya rekaman (voice/id dan voice/en, dibuat dengan scripts/suara/rekam.py), bukan suara perangkat.
+// Suaranya rekaman (voice/id dari scripts/suara/rekam.py, voice/en dari scripts/suara/inggris.py), bukan suara perangkat.
 //   Bagian yang bisa bicara diberi data-vo="main", dan data-say berisi kunci rekamannya, misalnya "ok1" atau "u0l1-0".
 //   data-vk (opsional) penanda isi: kalau berganti, Wizlet bicara lagi walau kuncinya sama.
 //   VOICE.btn(ekspresi, kelas, ukuran)  gambar Wizlet yang bisa diketuk untuk mengulang

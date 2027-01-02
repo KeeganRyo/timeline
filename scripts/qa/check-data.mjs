@@ -179,8 +179,8 @@ if (L) {
   for (const id of Object.keys(MU)) if (!lessons.has(id)) err("mudah", `${id}: pelajaran tidak ada`);
   // ringkas.js: halaman kedua setiap kartu (dua bahasa, sama persis dengan yang dibacakan Wizlet) dan gambar untuk kartu, soal, dan pilihannya
   vm.runInContext(read("ringkas.js"), ctx);
-  { const RK = W.RINGKAS || {}, rinci = JSON.parse(read("scripts/suara/rinci.json")); let polos = 0;
-    const pic = (t, at, max = 3) => { const a = String(t || "").split(" ").filter(Boolean); if (a.length > max) err("ringkas", `${at}: lebih dari ${max} gambar`); if (new Set(a).size !== a.length && max < 4) err("ringkas", `${at}: gambar yang sama dua kali`); for (const n of a) if (!W.GAMBAR.ada(n)) err("ringkas", `${at}: gambar "${n}" tidak ada di gambar.js`); return a.length; };
+  { const RK = W.RINGKAS || {}, rinci = JSON.parse(read("scripts/suara/rinci.json")), adegan = read("anim.js"); let polos = 0; // "@nama": adegan di anim.js; "a/b": a untuk Indonesia, b untuk Inggris
+    const pic = (t, at, max = 3) => { if (/\//.test(t || "")) return Math.min(...t.split("/").map(x => pic(x, at, max))); const a = String(t || "").split(" ").filter(Boolean); if (a.length > max) err("ringkas", `${at}: lebih dari ${max} gambar`); if (new Set(a).size !== a.length && max < 4) err("ringkas", `${at}: gambar yang sama dua kali`); for (const n of a) if (!(n[0] === "@" ? adegan.includes(`  S.${n.slice(1)} = `) : W.GAMBAR.ada(n))) err("ringkas", `${at}: gambar "${n}" tidak ada di gambar.js`); return a.length; };
     for (const [id, l] of lessons) {
       const have = new Set(Object.keys(RK[id] || {}));
       l.steps.forEach((s, i) => { if (s.dunia) return;
@@ -286,7 +286,7 @@ if (L) {
   }
 }
 
-// ---- suara Wizlet: setiap teks yang dibacanya punya rekaman yang teksnya sama persis, sampai habis, di dua bahasa (rekam ulang dengan scripts/suara/rekam.py)
+// ---- suara Wizlet: setiap teks yang dibacanya punya rekaman yang teksnya sama persis, sampai habis, di dua bahasa (rekam ulang dengan scripts/suara/rekam.py untuk Indonesia, inggris.py untuk Inggris)
 {
   const want = daftar(), have = existsSync(join(ROOT, "voice/daftar.json")) ? JSON.parse(read("voice/daftar.json")) : { id: {}, en: {} };
   // bacaan Rinciannya dan pertanyaannya direkam per level: yang diputar app (RINCI dan SOAL di app.js) harus ada rekamannya, sisanya cuma diingatkan
@@ -300,7 +300,7 @@ if (L) {
       if (/^u.*r$/.test(k) && !(siap[i] || []).includes(tingkat[k.split("-")[0]]) && have[l][k] !== t) { antre[l]++; continue; }
       if (lvQ.has(k) && !(siapQ[i] || []).includes(lvQ.get(k)) && have[l][k] !== t) { antreQ[l]++; continue; }
       if (t.split(/\s+/).length > 30 || split(t).length > 5) err("suara", `${l}/${k}: ${t.split(/\s+/).length} kata dalam ${split(t).length} kalimat, terlalu panjang untuk didengar`);
-      if (have[l][k] !== t) err("suara", `${l}/${k}: ${have[l][k] ? "teksnya sudah berubah" : "belum direkam"}, jalankan scripts/suara/rekam.py`);
+      if (have[l][k] !== t) err("suara", `${l}/${k}: ${have[l][k] ? "teksnya sudah berubah" : "belum direkam"}, jalankan scripts/suara/${l === "en" ? "inggris" : "rekam"}.py`);
       if (!files.delete(`${k}.mp3`)) err("suara", `${l}/${k}.mp3 tidak ada`); else { const n = statSync(join(dir, `${k}.mp3`)).size; if (n < 4000 || n > 260000) err("suara", `${l}/${k}.mp3: ukurannya ${n} byte, tidak wajar`); }
     }
     for (const f of files) err("suara", `voice/${l}/${f} tidak dipakai`);

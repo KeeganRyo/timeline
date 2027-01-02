@@ -1,4 +1,4 @@
-// Semua kalimat yang diucapkan Wizlet: kunci rekaman -> teks, per bahasa. Dipakai rekam.py dan scripts/qa/check-data.mjs.
+// Semua kalimat yang diucapkan Wizlet: kunci rekaman -> teks, per bahasa. Dipakai rekam.py, inggris.py, dan scripts/qa/check-data.mjs.
 // Jalankan `node scripts/suara/daftar.mjs` untuk melihat daftarnya sebagai JSON, tiap teks sudah dipotong per kalimat.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

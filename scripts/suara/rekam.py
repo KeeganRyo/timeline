@@ -1,4 +1,4 @@
-"""Rekam suara Wizlet: setiap teks di daftar.mjs jadi voice/<id|en>/<kunci>.mp3, dengan catatannya di voice/daftar.json.
+"""Rekam suara Wizlet bahasa Indonesia: setiap teks di daftar.mjs jadi voice/id/<kunci>.mp3, dengan catatannya di voice/daftar.json. Suara Inggrisnya dibuat dengan inggris.py.
 
 Yang diucapkan adalah naskah.json (teks di layar yang ditulis seperti orang ngobrol), dan kalau tidak ada di sana, teks di layar itu sendiri.
 Suaranya dibuat dengan AI, memakai VoxCPM2 (OpenBMB, lisensi Apache 2.0), gratis dan tanpa internet. Suaranya rancangan sendiri, bukan tiruan suara orang:
@@ -104,7 +104,7 @@ potong_kalimat = lambda t: re.sub(r"""(\b(?:Mr|J|P))?([.!?…]["”’)]*)\s+(?=
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("model"); p.add_argument("dengar_id"); p.add_argument("dengar_en"); p.add_argument("--fonem"); p.add_argument("--sidik", help="model pengenal suara, untuk membuang versi yang terdengar seperti orang lain"); p.add_argument("--salah", help="json {kunci: [[kata, bunyi]]}: kata yang di rekaman lamanya salah dibaca"); p.add_argument("--ke", default=str(ROOT / "voice")); p.add_argument("--bahasa", choices=["id", "en"]); p.add_argument("kunci", nargs="*")
+    p.add_argument("model"); p.add_argument("dengar_id"); p.add_argument("dengar_en"); p.add_argument("--fonem"); p.add_argument("--sidik", help="model pengenal suara, untuk membuang versi yang terdengar seperti orang lain"); p.add_argument("--salah", help="json {kunci: [[kata, bunyi]]}: kata yang di rekaman lamanya salah dibaca"); p.add_argument("--ke", default=str(ROOT / "voice")); p.add_argument("--bahasa", choices=["id", "en"], default="id"); p.add_argument("kunci", nargs="*")
     a = p.parse_args(); ke = Path(a.ke); ke.mkdir(parents=True, exist_ok=True); salah0 = json.loads(Path(a.salah).read_text()) if a.salah else {}
     layar = {l: {k: " ".join(t) for k, t in o.items()} for l, o in json.loads(subprocess.run(["node", str(SUARA / "daftar.mjs")], capture_output=True, check=True, text=True).stdout).items()}
     naskah = json.loads((SUARA / "naskah.json").read_text()); baca = {l: {k: naskah[l].get(k, t) for k, t in layar[l].items()} for l in layar}

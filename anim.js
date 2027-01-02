@@ -697,6 +697,23 @@
     ${T(160, 20, "1667", { id: "y0", c: "tb", st: "opacity:0" })}${T(160, 20, "Kini", { id: "y1", c: "tb" })}`,
     a: [...pop("ck", .12, .22), ...fadeIn("lb", .16, .26), ...swap(["y0", "y1"], [.5]), K("bd", "transform", [[.5, "scaleY(.15)"], [.78, "scaleY(1)"]])] };
 
+  // versi Inggris memakai tiga adegan ini (lihat "anim" di learn.en.js)
+  S.matahari = { d: 5, cap: "Sinar matahari cukup untuk semua orang, jadi gratis. Mainan terbatas, jadi harus memilih.", svg: () => `
+    ${I("sun", 54, 1, 40, { id: "mt" })}${I("users-round", 43, 37, 62, { id: "or" })}
+    ${T(74, 114, "Sinar matahari", { c: "tb" })}<rect x="42" y="121" width="64" height="24" rx="8" class="tagb"/>${T(74, 137, "gratis", { id: "pw", c: "tb tu" })}
+    ${I("mobil", 216, 36, 60, { id: "dm" })}
+    ${T(246, 114, "Mainan", { c: "tb" })}<rect x="205" y="121" width="82" height="24" rx="8" class="tagb"/>${T(246, 137, "terbatas", { id: "pd", c: "tb td" })}`,
+    a: [...pop("mt", .03, .13), ...pop("or", .16, .26), ...pop("pw", .32, .42), ...pop("dm", .46, .56), ...pop("pd", .64, .74)] };
+  S.palalangka = { d: 5, cap: "Dulu pala cuma tumbuh di beberapa pulau kecil, jadi harganya mahal sekali.", svg: () => `
+    ${I("pala", 32, 12, 72, { id: "pl" })}${T(68, 100, "Pala", { c: "tb" })}<g data-a="hg"><rect x="11" y="110" width="114" height="26" rx="8" class="tagb"/>${T(68, 127, "mahal sekali", { c: "tb td" })}</g>
+    ${I("pulau", 136, 46, 54, { id: "p1" })}${I("pulau", 193, 14, 54, { id: "p2" })}${I("pulau", 250, 46, 54, { id: "p3" })}${T(220, 127, "cuma tumbuh di sini", { id: "tx" })}`,
+    a: [...pop("pl", .03, .13), ...pop("p1", .2, .29), ...pop("p2", .27, .36), ...pop("p3", .34, .43), ...fadeIn("tx", .4, .5), ...pop("hg", .6, .7)] };
+  S.pulaumanhattan = { d: 6, cap: "Dulu Belanda memilih pulau pala yang kecil dan melepas Manhattan, yang sekarang jadi pusat kota New York.", svg: () => `
+    ${I("pulau", 42, 20, 72, { id: "pu" })}${I("circle-check", 112, 20, 24, { id: "ck" })}${T(80, 116, "Pulau pala", { c: "tb" })}${T(80, 133, "dipilih Belanda", { id: "lb" })}
+    <ellipse cx="240" cy="88" rx="56" ry="11" class="fc"/><g data-a="bd" style="transform-origin:bottom"><rect x="208" y="42" width="18" height="44" rx="2" class="fm"/><rect x="231" y="20" width="18" height="68" rx="2" class="fa"/><rect x="254" y="50" width="18" height="36" rx="2" class="fm"/></g>
+    ${T(240, 116, "Manhattan", { c: "tb" })}${T(240, 133, "sekarang New York", { id: "ny" })}`,
+    a: [...pop("pu", .03, .13), ...pop("ck", .2, .3), ...fadeIn("lb", .24, .34), K("bd", "transform", [[.48, "scaleY(.15)"], [.74, "scaleY(1)"]]), ...fadeIn("ny", .7, .8)] };
+
   S.oikos = { d: 5, cap: "Oikos (rumah tangga) + nomos (pengelolaan) = oikonomia, mengurus rumah tangga. Dari situ lahir kata ekonomi.", svg: () => `
     ${I("house", 24, 30, 40, { id: "h" })}${T(44, 92, "oikos", { c: "tb" })}${T(44, 108, "rumah tangga")}
     ${T(104, 62, "+", { c: "big", id: "pl" })}
@@ -2271,7 +2288,7 @@
     duluan: "Pemegang obligasi dibayar lebih dulu", rapor: "Rapor jelek, bunganya harus lebih besar",
     ponzi: "Untung lama dibayar uang anggota baru",
     darurat: "Dana darurat: payung sebelum hujan",
-    pilihan: "Memilih satu berarti melepas yang lain", rak: "Mainannya lima, uangnya cukup untuk satu", udara: "Udara gratis, barang lain terbatas", lepas: "Pilih main, upahnya kamu lepas",
+    pilihan: "Memilih satu berarti melepas yang lain", rak: "Mainannya lima, uangnya cukup untuk satu", udara: "Udara gratis, barang lain terbatas", matahari: "Matahari gratis, mainan terbatas", lepas: "Pilih main, upahnya kamu lepas",
     digital: "Uang digital: angka pindah antar-rekening",
     polusi: "Murah karena biayanya ditanggung orang lain",
     timpang: "Ekonomi tumbuh, tapi tak semua ikut naik",
@@ -2313,6 +2330,8 @@
     hilir: "Olah di sini, nilai tambahnya tinggal di sini",
     langka: "Yang langka mahal, walau tak lebih penting",
     runmanhattan: "Nilai bisa berubah: pala dulu, Manhattan kini",
+    palalangka: "Yang langka jadi mahal",
+    pulaumanhattan: "Dulu dipilih karena palanya mahal",
     oikos: "Ekonomi asalnya: mengurus rumah tangga",
     rumahnegara: "Dari rumah tangga ke negara, lalu ke pilihan",
     temu: "Harga pasar = titik temu beli dan jual",
