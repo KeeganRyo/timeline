@@ -371,13 +371,13 @@
     ${coin(160, 120, 19, { id: "kn" })}`,
     a: [...RAK.flatMap((_, n) => [K("m" + n, "transform", [[.03 + n * .06, "translateY(-30px)"], [.12 + n * .06, "translateY(0px)"]], BOUNCE), K("m" + n, "opacity", [[.03 + n * .06, 0], [.08 + n * .06, 1], ...(n === 2 ? [] : [[.62, 1], [.72, .35]])])]), ...pop("kn", .42, .52), ...pop("ok", .58, .68)] };
 
-  // udara di mana-mana, barang lain terbatas
-  S.udara = { d: 5, cap: "Udara ada di mana-mana, jadi gratis. Barang lain jumlahnya terbatas.", svg: () => `
-    ${[[18, 34, 44], [56, 12, 38], [84, 40, 44]].map(([x, y, s], n) => I("awan", x, y, s, { id: "w" + n })).join("")}
-    ${T(74, 104, "Udara", { c: "tb" })}<rect x="42" y="113" width="64" height="24" rx="8" class="tagb"/>${T(74, 129, "gratis", { id: "pw", c: "tb tu" })}
-    ${I("mobil", 218, 28, 56, { id: "dm" })}
-    ${T(246, 104, "Barang lain", { c: "tb" })}<rect x="205" y="113" width="82" height="24" rx="8" class="tagb"/>${T(246, 129, "terbatas", { id: "pd", c: "tb td" })}`,
-    a: [...[0, 1, 2].flatMap(n => [...pop("w" + n, .04 + n * .07, .14 + n * .07)]), ...pop("pw", .32, .42), ...pop("dm", .46, .56), ...pop("pd", .64, .74)] };
+  // sinar matahari cukup untuk semua orang, mainan terbatas
+  S.matahari = { d: 5, cap: "Sinar matahari cukup untuk semua orang, jadi gratis. Mainan terbatas, jadi harus memilih.", svg: () => `
+    ${I("sun", 54, 1, 40, { id: "mt" })}${I("users-round", 43, 37, 62, { id: "or" })}
+    ${T(74, 114, "Sinar matahari", { c: "tb" })}<rect x="42" y="121" width="64" height="24" rx="8" class="tagb"/>${T(74, 137, "gratis", { id: "pw", c: "tb tu" })}
+    ${I("mobil", 216, 36, 60, { id: "dm" })}
+    ${T(246, 114, "Mainan", { c: "tb" })}<rect x="205" y="121" width="82" height="24" rx="8" class="tagb"/>${T(246, 137, "terbatas", { id: "pd", c: "tb td" })}`,
+    a: [...pop("mt", .03, .13), ...pop("or", .16, .26), ...pop("pw", .32, .42), ...pop("dm", .46, .56), ...pop("pd", .64, .74)] };
 
   S.lepas = { d: 5, cap: "Sabtu ini kamu bisa main atau jaga toko dan dapat upah. Kamu memilih main, jadi upahnya kamu lepas.", svg: () => `
     ${I("calendar", 14, 42, 42)}${T(35, 108, "Sabtu", { c: "tb" })}
@@ -688,14 +688,16 @@
     ${T(234, 102, "Berlian: langka", { c: "tb" })}<rect x="204" y="112" width="60" height="24" rx="8" class="tagb"/>${T(234, 128, "mahal", { id: "pd", c: "tb td" })}`,
     a: [...[0, 1, 2, 3, 4, 5].flatMap(n => pop("w" + n, .04 + n * .05, .12 + n * .05)), ...pop("dm", .42, .54), ...pop("pw", .6, .7), ...pop("pd", .66, .76)] };
 
-  S.runmanhattan = { d: 6, cap: "1667: Belanda memilih Pulau Run karena pala saat itu sangat langka. Nilai bisa berubah: Manhattan kini jadi pusat New York.", svg: () => `
-    <ellipse cx="80" cy="106" rx="58" ry="12" class="fc"/>${I("sprout", 64, 64, 32, { c: "cu" })}${T(80, 136, "Pulau Run", { c: "tb" })}
-    ${I("circle-check", 102, 46, 20, { id: "ck", c: "cu" })}${T(80, 36, "dipilih Belanda", { id: "lb" })}
-    <ellipse cx="240" cy="106" rx="58" ry="12" class="fc"/>
-    <g data-a="bd" style="transform-origin:bottom"><rect x="212" y="58" width="16" height="42" rx="2" class="fm"/><rect x="232" y="38" width="16" height="62" rx="2" class="fa"/><rect x="252" y="66" width="16" height="34" rx="2" class="fm"/></g>
-    ${T(240, 136, "Manhattan", { c: "tb" })}
-    ${T(160, 20, "1667", { id: "y0", c: "tb", st: "opacity:0" })}${T(160, 20, "Kini", { id: "y1", c: "tb" })}`,
-    a: [...pop("ck", .12, .22), ...fadeIn("lb", .16, .26), ...swap(["y0", "y1"], [.5]), K("bd", "transform", [[.5, "scaleY(.15)"], [.78, "scaleY(1)"]])] };
+  S.palalangka = { d: 5, cap: "Dulu pala cuma tumbuh di beberapa pulau kecil, jadi harganya mahal sekali.", svg: () => `
+    ${I("pala", 32, 12, 72, { id: "pl" })}${T(68, 100, "Pala", { c: "tb" })}<g data-a="hg"><rect x="11" y="110" width="114" height="26" rx="8" class="tagb"/>${T(68, 127, "mahal sekali", { c: "tb td" })}</g>
+    ${I("pulau", 136, 46, 54, { id: "p1" })}${I("pulau", 193, 14, 54, { id: "p2" })}${I("pulau", 250, 46, 54, { id: "p3" })}${T(220, 127, "cuma tumbuh di sini", { id: "tx" })}`,
+    a: [...pop("pl", .03, .13), ...pop("p1", .2, .29), ...pop("p2", .27, .36), ...pop("p3", .34, .43), ...fadeIn("tx", .4, .5), ...pop("hg", .6, .7)] };
+
+  S.runmanhattan = { d: 6, cap: "Dulu Belanda memilih pulau pala yang kecil dan melepas Manhattan, yang sekarang jadi pusat kota New York.", svg: () => `
+    ${I("pulau", 42, 20, 72, { id: "pu" })}${I("circle-check", 112, 20, 24, { id: "ck" })}${T(80, 116, "Pulau pala", { c: "tb" })}${T(80, 133, "dipilih Belanda", { id: "lb" })}
+    <ellipse cx="240" cy="88" rx="56" ry="11" class="fc"/><g data-a="bd" style="transform-origin:bottom"><rect x="208" y="42" width="18" height="44" rx="2" class="fm"/><rect x="231" y="20" width="18" height="68" rx="2" class="fa"/><rect x="254" y="50" width="18" height="36" rx="2" class="fm"/></g>
+    ${T(240, 116, "Manhattan", { c: "tb" })}${T(240, 133, "sekarang New York", { id: "ny" })}`,
+    a: [...pop("pu", .03, .13), ...pop("ck", .2, .3), ...fadeIn("lb", .24, .34), K("bd", "transform", [[.48, "scaleY(.15)"], [.74, "scaleY(1)"]]), ...fadeIn("ny", .7, .8)] };
 
   S.oikos = { d: 5, cap: "Oikos (rumah tangga) + nomos (pengelolaan) = oikonomia, mengurus rumah tangga. Dari situ lahir kata ekonomi.", svg: () => `
     ${I("house", 24, 30, 40, { id: "h" })}${T(44, 92, "oikos", { c: "tb" })}${T(44, 108, "rumah tangga")}
@@ -2042,7 +2044,7 @@
     "Kenapa utang melipatgandakan hasil": "lbo", "Vanderbilt: dari terkaya ke biasa": "vanderbilt",
     "No taxation without representation": "teh", "Dua kasir negara": "duakas", "Menghindar vs menggelapkan": "hindar", "Kenapa ada kasus pajak": "pindahlaba", "Laba yang berpindah": "pindahlaba", "Balapan ke bawah": "balapan", "Empat jawaban besar": "empat", "Masalah informasi": "informasi", "Dari Manifesto ke Uni Soviet": "manifesto", "Sosialis lewat kotak suara": "kotaksuara", "Komunis tapi pakai pasar": "dengxiao", "Pasal 33": "pasal33", "Satu pasal, banyak tafsir": "tafsir", "Melemah atau menguat": "jungkatkurs", "Devaluasi": "devaluasi", "Perang dagang": "perangdagang", "Satu barang, banyak negara": "rantai", "Pabrik dunia": "pabrikdunia", "Produsen terbesar dunia": "sawit", "Sawit jadi solar": "biodiesel", "Menghitung dari belanja": "cigx", "Per kapita": "kapita", "Riil, bukan nominal": "riil", "Siapa yang disebut menganggur": "nganggur", "Bekerja tapi rentan": "informal", "Giliran pekerjaan kantor": "kantor", "Halusinasi": "halusinasi", "Belajar seumur hidup": "seumur", "Garis kemiskinan": "garis", "Empat puluh tahun yang mengubah hidup": "turun", "Kurva Kuznets": "kuznets", "Institusi": "institusi", "Kutukan sumber daya": "kutukan", "Bonus demografi": "demografi", "Jebakan pendapatan menengah": "jebakan", "Pencemar membayar": "pigou", "Paris 2015": "paris", "Dilema batu bara": "batubara", "E, S, G": "esg", "Output gap": "gap", "Stabilisator otomatis dan crowding out": "stabil", "Kurva yang terkenal": "phillips", "Menu yang ternyata palsu": "stagflasi", "Hasil yang makin menyusut": "menyusut", "Mengejar ketertinggalan": "kejar", "Buku kas sebuah negara": "neracabayar", "Trilema": "trilema", "Kutipan palsu, pelajaran asli": "kutipan", "Rekan bisnis yang moody": "mrmarket", "Lingkaran yang kamu pahami": "lingkaran", "Balik masalahnya": "balik", "Lalu apa?": "patok", "Merkantilisme": "merkantil", "Fisiokrat: kekayaan dari tanah": "fisiokrat", "Adam Smith: kekayaan dari kerja": "pin", "Marx dan surplus value": "surplus", "Keynes: pemerintah harus turun tangan": "keynes", "Yang bertahan": "bertahan", "Superblok": "superblok", "Pajak final investasi": "final",
     "Seumur hampir 900 tahun": "venesia", "Money market untuk orang biasa": "pasaruang", "Anchoring": "jangkar", "Terlalu percaya diri": "pede", "FOMO": "fomo", "Takut saat orang lain serakah": "kontra", "Aturan sebelum membeli": "checklist", "Neraca: foto satu hari": "neraca", "Untung tapi kehabisan uang": "kas", "EPS dan P/E": "pe", "Dana yang dilindungi": "hedge", "Siapa yang boleh ikut": "gerbang", "Angel: uang pribadi, paling awal": "angel", "Tahap-tahap pendanaan": "tahap", "Wadah, bukan jenis investasi": "trust", "GP dan LP": "gplp", "Skema 2 and 20": "duapuluh", "Barbarians at the Gate": "lelang", "Siapa pemilik uangnya": "pemilik", "Pelajaran dari 1992 dan 1997": "panikmenyebar", "OJK mengawasi": "awas", "Jebakan bayar minimum": "minimum", "Paylater: kecil tapi banyak": "numpuk", "Flat dan efektif": "flat", "Legal dan ilegal": "legal", "Negara juga bisa tak sanggup bayar": "default", "Evergrande": "evergrande", "Melunasi lebih cepat": "lunas", "Indonesia ikut terguncang": "guncang", "Ekonomi direm mendadak": "lockdown", "Resesi 2020": "lockdown", "Subsidi": "subsidi", "Saat utang jadi masalah": "talangan", "Bonanza minyak": "bonanza", "Naik-turun bersama harga": "komoditas", "PTKP: bagian yang dibebaskan": "ptkp", "Rp500 juta pertama bebas": "umkm500",
-    "Jadi harus memilih": "udara", "Paradoks air dan berlian": "langka", "Pulau Run atau Manhattan?": "runmanhattan", "Oikos + nomos": "oikos", "Dari rumah ke negara": "rumahnegara", "Titik temu": "temu", "Dekret Diocletianus": "koinmenipis", "Minyak goreng langka di negeri sawit": "mengalir", "Monopoli pala VOC": "pala", "Elastis atau tidak": "elastis", "Mikro dan makro": "zoom", "Satu langkah lagi": "marjinal", "Jebakan sunk cost": "sunk", "Dua jenis biaya": "biaya", "Titik impas": "impas", "Sedikit pemain, satu pemain": "oligopoli", "Wasit persaingan": "wasit", "Pasar mobil bekas": "lemon", "Keputusan yang saling bergantung": "saling", "Dilema tahanan": "tahanan", "Kenapa kartel rapuh": "kartel", "Kenapa kertas bisa berharga?": "terima", "Suku bunga acuan": "tuas", "Uang yang tidak terasa": "ketuk", "Buku besar bersama": "ledger", "Aturan di Indonesia": "asetbukan", "Yuan digital dan rupiah digital": "cbdc", "Saat bunga sudah nol": "qe", "Pelajaran BLBI": "blbi", "Biaya kecil, efek besar": "biayakecil", "Murah dan sabar": "biayakecil", "Skema Ponzi": "ponzi2", "Nama besar bukan jaminan": "nama", "Drawdown": "drawdown", "Waktu meredam risiko": "waktu", "Markowitz dan matematika keranjang": "korelasi", "Asset allocation": "alokasi", "Rebalancing": "rebalance", "Bursa": "bursa", "Dari VOC ke Wall Street": "bursa", "Crash": "crash", "Indeks: satu angka untuk seluruh pasar": "indeks"
+    "Jadi harus memilih": "matahari", "Paradoks air dan berlian": "langka", "Pulau pala atau Manhattan?": "palalangka", "Oikos + nomos": "oikos", "Dari rumah ke negara": "rumahnegara", "Titik temu": "temu", "Dekret Diocletianus": "koinmenipis", "Minyak goreng langka di negeri sawit": "mengalir", "Monopoli pala VOC": "pala", "Elastis atau tidak": "elastis", "Mikro dan makro": "zoom", "Satu langkah lagi": "marjinal", "Jebakan sunk cost": "sunk", "Dua jenis biaya": "biaya", "Titik impas": "impas", "Sedikit pemain, satu pemain": "oligopoli", "Wasit persaingan": "wasit", "Pasar mobil bekas": "lemon", "Keputusan yang saling bergantung": "saling", "Dilema tahanan": "tahanan", "Kenapa kartel rapuh": "kartel", "Kenapa kertas bisa berharga?": "terima", "Suku bunga acuan": "tuas", "Uang yang tidak terasa": "ketuk", "Buku besar bersama": "ledger", "Aturan di Indonesia": "asetbukan", "Yuan digital dan rupiah digital": "cbdc", "Saat bunga sudah nol": "qe", "Pelajaran BLBI": "blbi", "Biaya kecil, efek besar": "biayakecil", "Murah dan sabar": "biayakecil", "Skema Ponzi": "ponzi2", "Nama besar bukan jaminan": "nama", "Drawdown": "drawdown", "Waktu meredam risiko": "waktu", "Markowitz dan matematika keranjang": "korelasi", "Asset allocation": "alokasi", "Rebalancing": "rebalance", "Bursa": "bursa", "Dari VOC ke Wall Street": "bursa", "Crash": "crash", "Indeks: satu angka untuk seluruh pasar": "indeks"
   };
   const RULES = [
     [/ponzi|skema piramida|investasi bodong|penipuan|terlalu bagus|money game/i, "ponzi"],
@@ -2271,7 +2273,7 @@
     duluan: "Pemegang obligasi dibayar lebih dulu", rapor: "Rapor jelek, bunganya harus lebih besar",
     ponzi: "Untung lama dibayar uang anggota baru",
     darurat: "Dana darurat: payung sebelum hujan",
-    pilihan: "Memilih satu berarti melepas yang lain", rak: "Mainannya lima, uangnya cukup untuk satu", udara: "Udara gratis, barang lain terbatas", lepas: "Pilih main, upahnya kamu lepas",
+    pilihan: "Memilih satu berarti melepas yang lain", rak: "Mainannya lima, uangnya cukup untuk satu", matahari: "Matahari gratis, mainan terbatas", lepas: "Pilih main, upahnya kamu lepas",
     digital: "Uang digital: angka pindah antar-rekening",
     polusi: "Murah karena biayanya ditanggung orang lain",
     timpang: "Ekonomi tumbuh, tapi tak semua ikut naik",
@@ -2312,7 +2314,8 @@
     utangdolar: "Utang dolar membengkak saat rupiah ambruk",
     hilir: "Olah di sini, nilai tambahnya tinggal di sini",
     langka: "Yang langka mahal, walau tak lebih penting",
-    runmanhattan: "Nilai bisa berubah: pala dulu, Manhattan kini",
+    palalangka: "Yang langka jadi mahal",
+    runmanhattan: "Dulu dipilih karena palanya mahal",
     oikos: "Ekonomi asalnya: mengurus rumah tangga",
     rumahnegara: "Dari rumah tangga ke negara, lalu ke pilihan",
     temu: "Harga pasar = titik temu beli dan jual",
@@ -2501,8 +2504,7 @@
     .75], peta: [1.5, .5], riak: [1.3, 1], pajak: [1.7, .25], saham: [1.9, 1], obligasi: [1.7, 1], iou: [1.9, 1], ikat: [1.9, 1], rapor: [1.1, 1], duluan: [1.6, 1], ponzi: [1.6, 1], pilihan:
     [1.2, 1], lepas: [1.2, 1], digital: [1.6, 1], polusi: [1.5, .75], pdb: [1.7, 1], koran: [1.4, .5], lari: [1.4, 1], duasisi: [1.9, 1], nol: [1.3, 1], tunggu: [1.4, 1], penabung: [1.9, .5],
     publik: [1.5, .75], blt: [1.3, .5], menetap: [1.9, 1], dolar: [1.2, 1], tukar: [1.3, 1], bahan: [1.9, .75], luddite: [1.3, 1], cepat: [1.5, .75], jalan: [1.1, 1], menular: [1.9, 1], ltcm:
-    [1.9, .5], monopoli: [1.4, .5], skala: [1.9, 1], bias: [1.9, 1], generasi: [1.2, 1], mall: [1.3, 1], raja: [1.6, 1], jungkat: [1.9, 1], hilir: [1.3, 1], langka: [1.4, 1], runmanhattan: [1.4,
-    .5], oikos: [1.9, 1], rumahnegara: [1.7, 1], elastis: [1.4, 1], sunk: [1.3, 1], oligopoli: [1.9, 1], lemon: [1.1, 1], saling: [1.5, .75], kartel: [1.9, 1], tuas: [1.8, 1], ledger: [1.3, .5],
+    [1.9, .5], monopoli: [1.4, .5], skala: [1.9, 1], bias: [1.9, 1], generasi: [1.2, 1], mall: [1.3, 1], raja: [1.6, 1], jungkat: [1.9, 1], hilir: [1.3, 1], langka: [1.4, 1], oikos: [1.9, 1], rumahnegara: [1.7, 1], elastis: [1.4, 1], sunk: [1.3, 1], oligopoli: [1.9, 1], lemon: [1.1, 1], saling: [1.5, .75], kartel: [1.9, 1], tuas: [1.8, 1], ledger: [1.3, .5],
     cbdc: [1.4, 1], qe: [1.3, 1], blbi: [1.2, 1], ponzi2: [1.3, 1], bursa: [1.8, 1], crash: [1.9, 1], venesia: [1.9, 1], pasaruang: [1.2, .25], jangkar: [1.5, 0], pede: [1.3, 0], kontra: [1.9,
     1], checklist: [1.9, 1], kas: [1.4, 0], hedge: [1.9, 1], tahap: [1.1, .75], trust: [1.3, 0], gplp: [1.1, 1], duapuluh: [1.8, 1], lelang: [1.2, .5], pemilik: [1.2, 1], minimum: [1.5, .5],
     numpuk: [1.5, 1], evergrande: [1.3, 0], lunas: [1.9, 1], subsidi: [1.8, 1], talangan: [1.1, .75], bonanza: [1.9, 1], omzet: [1.9, 1], emas: [1.5, .5], teh: [1.3, 1], duakas: [1.3, .5],

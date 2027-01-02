@@ -64,7 +64,7 @@ window.LEARN_IDEAS = [
           { t: "card", title: "Harga tinggi memanggil penjual", art: "megaphone", text: ["Harga tinggi itu seperti pengumuman: barang ini sedang dicari!"], flow: { h: "Naik turunnya harga cabai", s: [["trending-up", "Harga cabai melonjak.", "key"], ["sprout", "Petani jadi ingin menanam lebih banyak cabai."], ["truck", "Pedagang membawa cabai dari daerah lain."], ["trending-down", "Beberapa bulan kemudian harganya turun lagi.", "good"]] }, anim: "panggil" },
           { t: "tf", q: "Kalau harga sebuah barang naik tinggi, biasanya makin banyak orang yang ikut menjualnya.", a: true, why: "Menjualnya jadi lebih untung. Makin banyak penjual, pelan-pelan harganya turun lagi." },
           { t: "match", q: "Apa yang terjadi pada harganya?", pairs: [["Panen cabai gagal", "Barangnya sedikit, harga naik"], ["Semua petani panen bersamaan", "Barangnya banyak, harga turun"], ["Minuman baru sedang viral", "Banyak yang mau, harga naik"], ["Minuman itu sudah tidak viral", "Sedikit yang mau, harga turun"]], why: "Cukup lihat dua hal: berapa banyak barangnya, dan berapa banyak yang mau." },
-          { t: "blank", q: "Barang yang ___ biasanya mahal.", opts: ["langka", "banyak", "baru"], why: "Udara ada di mana-mana, jadi gratis. Air bersih di gurun bisa mahal sekali." }
+          { t: "blank", q: "Barang yang ___ biasanya mahal.", opts: ["langka", "banyak", "baru"], why: "Air bersih di gurun sangat langka, jadi bisa mahal sekali." }
         ] },
       { id: "u41l2", title: "Kalau harga dipaksa murah", icon: "lock",
         goal: "Mengerti kenapa harga yang dipaksa terlalu murah bisa membuat barang hilang.",

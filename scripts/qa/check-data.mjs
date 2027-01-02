@@ -179,8 +179,8 @@ if (L) {
   for (const id of Object.keys(MU)) if (!lessons.has(id)) err("mudah", `${id}: pelajaran tidak ada`);
   // ringkas.js: halaman kedua setiap kartu (dua bahasa, sama persis dengan yang dibacakan Wizlet) dan gambar untuk kartu, soal, dan pilihannya
   vm.runInContext(read("ringkas.js"), ctx);
-  { const RK = W.RINGKAS || {}, rinci = JSON.parse(read("scripts/suara/rinci.json")); let polos = 0;
-    const pic = (t, at, max = 3) => { const a = String(t || "").split(" ").filter(Boolean); if (a.length > max) err("ringkas", `${at}: lebih dari ${max} gambar`); if (new Set(a).size !== a.length && max < 4) err("ringkas", `${at}: gambar yang sama dua kali`); for (const n of a) if (!W.GAMBAR.ada(n)) err("ringkas", `${at}: gambar "${n}" tidak ada di gambar.js`); return a.length; };
+  { const RK = W.RINGKAS || {}, rinci = JSON.parse(read("scripts/suara/rinci.json")), adegan = read("anim.js"); let polos = 0; // "@nama": adegan di anim.js
+    const pic = (t, at, max = 3) => { const a = String(t || "").split(" ").filter(Boolean); if (a.length > max) err("ringkas", `${at}: lebih dari ${max} gambar`); if (new Set(a).size !== a.length && max < 4) err("ringkas", `${at}: gambar yang sama dua kali`); for (const n of a) if (!(n[0] === "@" ? adegan.includes(`  S.${n.slice(1)} = `) : W.GAMBAR.ada(n))) err("ringkas", `${at}: gambar "${n}" tidak ada di gambar.js`); return a.length; };
     for (const [id, l] of lessons) {
       const have = new Set(Object.keys(RK[id] || {}));
       l.steps.forEach((s, i) => { if (s.dunia) return;

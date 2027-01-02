@@ -6,7 +6,7 @@ import numpy as np, torch
 from transformers import Wav2Vec2Config, Wav2Vec2ForCTC
 
 # semua e dibaca ë, kecuali yang ditulis é di sini. Kata baru yang memakai é harus ditambahkan
-TALING = """koléra agrégat amérika anéh anéhnya antré antréan apoték argéntina asét asimétris bé béa bébannya bébas béda bédanya bénsin bénsinnya berbéda berédar berhémat bersepéda bésok boléh cék céléngan céléngannya célsius cétak daérah dé défénsif
+TALING = """koléra héwan agrégat amérika anéh anéhnya antré antréan apoték argéntina asét asimétris bé béa bébannya bébas béda bédanya bénsin bénsinnya berbéda berédar berhémat bersepéda bésok boléh cék céléngan céléngannya célsius cétak daérah dé défénsif
 défisit déh démografi dénmark dévaluasi dévisa déwasa diboléhkan dicétak dicorét diléma diperdébatkan ditémpél ditémpéli dividén dompét dompétmu écéran éf éfék éféknya éféktif éh ékonom ékonomi ékonomimu ékonominya ékor ékornya ékspansi ékspor
 ékspornya éksportir éksternalitas ékuitas él émbargo émbér émirat én énak éropa és ésnya générasi génératif gésér goréng goréngan goréngnya hébat hotél idé idénya ilégal indéks indéksnya indépéndén indonésia inséntif internét invéstasi
 invéstor jé jelék jérman kagét kakék kakéknya kaméra kaptén kartél keléréng kerén keséhatan konsér koréa krédit kué kuénya lébar léwat lokét macét matématika média médici méjanya melébar mémang membédakan membédakannya mencétak menconték
@@ -16,7 +16,7 @@ sé seénaknya séhat séktor sén séntral séntralnya sepéda sepédanya séwa
 cé ém ér gé jéi kéi té wé éks opék kéné
 dicék ékonomis énaknya cétaknya hébatnya hémat bésoknya déposito fasé métodé macétnya séptémber stratégi diékspor mengékspor ponsél ékuador ékuitasnya jénius pédal supermarkét viétnam présidénnya kebébasan"""
 # dua-duanya wajar, atau kata asing
-BEBAS = """pets abraham adam allocation amnesty amsterdam anchor anchoring and angel antarnegara arthur asset avalanche aversion avoidance banco banget barter baterai beban bebannya behavioral beneficiary benjamin big biodiesel bitcoin blockchain
+BEBAS = """pets online market antitrust abraham adam allocation amnesty amsterdam anchor anchoring and angel antarnegara arthur asset avalanche aversion avoidance banco banget barter baterai beban bebannya behavioral beneficiary benjamin big biodiesel bitcoin blockchain
 blue bond bootstrapping bubble buffett burger buyout capital carried ceiling charlie chile chip chipnya circle coaster competence compound compounding cost counterparty crash credit crowding curse default demand diversification
 dividend drawdown e easing easy economics ei einstein ember engels enggak eps equilibrium equity esg euro evasion evergrande exit fed fermat fixed flat floating ford fran free friedman friedrich fund gamestop gerbong graham
 greenwashing growth hanoi haven hedge henry hollywood hong index inversion invisible john kabel kapitalisme karena karl keynes klub kode koperasi kuznets lehman leverage leveraged london luddite mac malaysia manhattan manifesto
